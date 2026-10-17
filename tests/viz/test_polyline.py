@@ -57,6 +57,18 @@ def test_simplify_keeps_ends_and_tolerance():
     assert [100, 0] in out.tolist()
 
 
+def test_simplify_keeps_turnaround_on_same_line():
+    # zawrocenie: punkt lezy na przedluzeniu odcinka (0,0)-(50,0), 50 m poza nim
+    pts = np.array([[0, 0], [100, 0], [50, 0]], float)
+    assert simplify(pts, 2.0).tolist() == pts.tolist()
+
+
+def test_simplify_closed_loop_keeps_far_point():
+    # konce w tym samym miejscu (norma odcinka 0)
+    pts = np.array([[0, 0], [1, 0], [100, 0], [0, 0]], float)
+    assert [100, 0] in simplify(pts, 2.0).tolist()
+
+
 def test_project_repeated_points_do_not_crowd_out_second_pass():
     # powtorzone punkty ksztaltu (jak w GTFS) nie moga zajac wszystkich kandydatow
     line = np.array(

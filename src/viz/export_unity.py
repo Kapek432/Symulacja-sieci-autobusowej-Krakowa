@@ -4,11 +4,13 @@ Input: data/raw_A/vehicle_positions (logger) + GTFS schedule from data/raw_A/sta
 Output: <out>.jsonl (one row = one vehicle report) and <out>.meta.json.
 
 Delay is computed from positions and the schedule (ZTP TripUpdates carry no delays):
-- STOPPED_AT (1) at stop s: veh_ts - scheduled arrival at s,
+- STOPPED_AT (1) at stop s: veh_ts - scheduled arrival at s if early, veh_ts - scheduled
+  departure from s if late, 0 during the scheduled dwell in between,
 - en route to s (0, 2): scheduled time interpolated between departure from s-1 and
   arrival at s by straight-line distance to both stops.
 Service date: today or yesterday (local time), whichever gives the smaller |delay|.
 Vehicle waiting at the terminus before departure: layover=true, delay_s=null.
+Trip missing from the schedule: delay_s=null, service_date=null (position still exported).
 
 Examples:
   uv run src/viz/export_unity.py
@@ -35,7 +37,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def hms(col):
-    p = col.str.split(":", expand=True).astype(int)
+    # reindex: an empty column (no matched trips) splits into zero columns
+    p = col.str.split(":", expand=True).reindex(columns=range(3)).astype(int)
     return p[0] * 3600 + p[1] * 60 + p[2]
 
 
@@ -105,7 +108,12 @@ def load_schedule(zpath, trip_ids):
 
 
 def scheduled_offset(vp, st):
-    """Scheduled time (seconds since service-day midnight) at the report's place and time."""
+    """Scheduled window (seconds since service-day midnight) at the report's place.
+
+    Returns (lo, hi, dep_origin, at_origin): a stopped vehicle is on time anywhere
+    between arrival `lo` and departure `hi`; en route lo == hi. `dep_origin` is the
+    scheduled departure from the first stop, set only where `at_origin`.
+    """
     cur = st.rename(
         columns={
             "arr_s": "arr_cur",
@@ -142,16 +150,21 @@ def scheduled_offset(vp, st):
 
     stopped = (vp["current_status"] == 1).fillna(False).to_numpy()
     # the first stop of a trip has no previous stop: use that stop's schedule only
-    sched = np.where(stopped | np.isnan(between), df["arr_cur"].to_numpy(), between)
+    at_stop = stopped | np.isnan(between)
+    lo = np.where(at_stop, df["arr_cur"].to_numpy(), between)
+    hi = np.where(at_stop, df["dep_cur"].to_numpy(), between)
     # vehicle at the origin terminus: at stop 1, or "en route" to stop 2 but still near stop 1
     first = df["trip_id"].map(st.groupby("trip_id")["stop_sequence"].min()).to_numpy()
     seq = df["stop_sequence"].to_numpy(dtype=float)
-    at_origin = (seq == first) | ((seq == first + 1) & (d_prev < LAYOVER_RADIUS_M))
-    return sched, at_origin
+    on_first = seq == first
+    at_origin = on_first | ((seq == first + 1) & (d_prev < LAYOVER_RADIUS_M))
+    dep_origin = np.where(on_first, df["dep_cur"].to_numpy(), df["dep_prev"].to_numpy())
+    dep_origin = np.where(at_origin, dep_origin, np.nan)
+    return lo, hi, dep_origin, at_origin
 
 
 def build(vp, st):
-    sched, at_origin = scheduled_offset(vp, st)
+    sched, hi, dep_origin, at_origin = scheduled_offset(vp, st)
     local = pd.to_datetime(
         vp["veh_ts"].astype("int64"), unit="s", utc=True
     ).dt.tz_convert(TZ)
@@ -163,9 +176,11 @@ def build(vp, st):
     ts = vp["veh_ts"].astype("int64").to_numpy()
     use0 = np.abs(ts - (mid0 + sched)) <= np.abs(ts - (mid1 + sched))
     mid = np.where(use0, mid0, mid1)
-    delay = ts - (mid + sched)
+    t = ts - mid
+    # early before arrival, 0 during the scheduled dwell, late after departure
+    delay = t - np.clip(t, sched, hi)
     # before leaving the terminus a negative "delay" is just time to departure, not delay
-    layover = at_origin & (delay < 0)
+    layover = at_origin & ((delay < 0) | (t < dep_origin))
     delay = np.where(layover, np.nan, delay)
     sim_time = np.where(np.isnan(sched), np.nan, ts - mid)
 

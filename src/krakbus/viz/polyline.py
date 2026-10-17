@@ -151,11 +151,10 @@ def simplify(points: np.ndarray, tol_m: float = 2.0) -> np.ndarray:
             continue
         seg = pts[j] - pts[i]
         rel = pts[i + 1 : j] - pts[i]
-        norm = np.hypot(*seg)
-        if norm > 0:
-            d = np.abs(seg[0] * rel[:, 1] - seg[1] * rel[:, 0]) / norm
-        else:
-            d = np.hypot(*rel.T)
+        # odleglosc od odcinka, nie od prostej: inaczej znikaja zawrocenia
+        norm2 = seg @ seg
+        t = np.clip(rel @ seg / norm2, 0, 1) if norm2 > 0 else np.zeros(len(rel))
+        d = np.hypot(*(rel - t[:, None] * seg).T)
         m = int(np.argmax(d))
         if d[m] > tol_m:
             k = i + 1 + m
