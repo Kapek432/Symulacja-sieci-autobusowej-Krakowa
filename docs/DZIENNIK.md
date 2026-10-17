@@ -31,54 +31,54 @@ Zasady:
 
 ---
 
-## 2026-10-17 — konfiguracja Unity MCP dla Codex i Claude Code (tor U)
+## 2026-10-17 — wygląd autobusów i przystanków w planie Unity (tor U)
 
 **Kto:** Kacper Lipiec
-**Commity:** ten commit — `(docs) konfiguracja Unity MCP dla Codex i Claude Code`
+**Commity:** ten commit — `(docs) modele autobusów i przystanków w planie Unity`
 
 Zrobione:
-- Rozszerzona instrukcja `docs/UNITY_MCP.md`: wspólne uruchomienie serwera HTTP, konfiguracja Codex i Claude Code, sprawdzenie odczytu sceny oraz diagnostyka.
-- Wyjaśniona różnica między Unity MCP (CoplayDev) a Unity CLI/Pipeline; zaznaczona gotowość danych demonstracyjnych w repo i opcjonalność ponownego eksportu.
-- Uzupełniony punkt dokumentacji w kamieniu milowym toru U.
+- Decyzja 11 i skrót zakresu w `docs/PLAN_REALIZACJI.md`: modele autobusów, przystanków, oznaczenia opóźnień, LOD i etapowanie.
+- Checklista modeli w fazie 4 toru U oraz kryterium pokazu autobusów i przystanków na uzgodnionym fragmencie miasta.
+- Zachowane ustalenia o NMT, ortofotomapie, budynkach oraz ulicach/wodzie/zieleni; modele trafiają do wspólnego pokazu na fragmencie linii 179.
 
 Decyzje:
-- Jeden pakiet Unity MCP dla obu klientów — wersja 10.3.0 zawiera konfigurator Codex; poprzednia instrukcja opisywała wyłącznie Claude Code.
-- Konfiguracja serwera pozostaje lokalna w `~/.codex/config.toml`; dokumentacja podaje przykład bez zmiany ustawień użytkownika.
+- Najpierw jeden model autobusu i dwa warianty przystanku — wystarczy do integracji i sprawdzenia czytelności oraz wydajności; dalsze typy pojazdów i wierne rekonstrukcje przystanków później.
+- Zachowujemy malowanie autobusu, a opóźnienie pokazujemy oddzielnie. Brak informacji o wyposażeniu przystanku oznacza wariant umowny, nie potwierdzenie rzeczywistej wiaty.
+- Szczegółowe modele z bliska i uproszczone z daleka; geometria wizualna pozostaje niezależna od logiki symulacji.
 
 Sprawdzone:
-- Dokumentacja CoplayDev przez Context7 i kod zainstalowanego pakietu 10.3.0: `CodexConfigurator`, ścieżka TOML, pozycja menu i kontrolki połączenia HTTP.
-- Składnia `codex mcp add --url` w lokalnym CLI oraz oficjalna dokumentacja konfiguracji MCP w Codex.
-- Przegląd diffu dokumentacji i `git diff --check`.
+- Zgodność checklisty toru U z decyzjami 10–11 i dotychczasowymi ustaleniami; `git diff --check`.
 
 Otwarte / dalej:
-- Próba odczytu sceny przez MCP po uruchomieniu Unity i serwera; konfiguracja klienta sama nie potwierdza połączenia. W momencie sprawdzenia serwer na `127.0.0.1:8080` nie odpowiadał.
+- Przygotowanie lub wybór modeli oraz ich integracja i pomiar wydajności; ten wpis dokumentuje plan, nie wykonanie modeli.
 
 ---
 
-## 2026-10-16 — Unity replay v1: obserwacje GPS na grafie sieci (tor U, faza 1)
+## 2026-10-17 — automatyczne pobieranie NMT i ortofotomapy dla Unity (tor U)
 
-**Kto:** Bartek
-**Commity:** 865f7fc, 9437ca8, 34ae11a, d9252bc, 0b5a3dd, 6946e53, ef484f0, 5061e92, d10ad3c, bea3938, 827821d, 070bfa5, 1265c12 (spec i plan: 3363f88, 491ab06)
+**Kto:** Kacper Lipiec
+**Commity:** ten commit — `(feat) pobieranie NMT i ortofotomapy z Geoportalu`
 
 Zrobione:
-- Wspólny moduł `krakbus.viz.geo`, uproszczenie łamanych (Douglas-Peucker 2 m), `export-network` (przystanki i odcinki tras do `network.json`), projekt Unity z loaderami, kolorami wg `delay_s`, zegarem, sceną, HUD, panelem zaznaczenia i etykietami przystanków.
-- Instrukcja uruchomienia: `docs/UNITY_MCP.md`, sekcja „Replay v1”.
+- Komenda `fetch-geoportal` w `src/krakbus/ingest/geoportal.py`: obszar EPSG:2180, podział na kafelki, pobieranie NMT i ortofotomapy przez WCS, konwersja do GeoTIFF i kontrola georeferencji/danych.
+- Retry pustych, błędnych i przerwanych odpowiedzi, poprawne CA dla HTTPS, limit rozmiaru i liczby kafelków, zachowanie masek NoData, publikowanie zweryfikowanych plików i wznowienie po SHA-256 oraz parametrach żądania.
+- Definicje warstw i progi w `configs/config.yaml`, opcjonalna grupa zależności `geodata`, instrukcja `docs/GEOPORTAL.md` i odnośnik w README.
+- Decyzja 10 i uzupełnienie planu toru U: przygotowanie miasta równolegle z replayem, osobne zadania importu terenu, tekstur, budynków i geometrii OSM.
 
 Decyzje:
-- Ruch z pozycji GPS, nie ze zdarzeń przystankowych — pozycje dają płynny ruch bez interpolacji między zdarzeniami (alternatywa: zdarzenia, odrzucona w v1).
-- Tłem jest graf sieci (przystanki i trasy), nie mapa — zero zależności od zewnętrznych podkładów; miasto dojdzie później.
-- Wspólne `krakbus.viz.geo` dla exportera pozycji i sieci — ten sam rzut współrzędnych (Rynek, equirectangular) po obu stronach.
-- Rzut przystanków na łamaną programowaniem dynamicznym (monotoniczny, minimalna suma odległości) — kolejność przystanków nie cofa się wzdłuż trasy; przystanek dalej niż 100 m od kształtu daje odcinek prosty.
-- Python przygotowuje pliki, Unity tylko czyta — brak logiki modelu i GTFS w C#.
-- Czytelność z dystansu: linie jako siatka 1-px, skala autobusów rośnie z wysokością kamery; etykiety przystanków deduplikowane i omijają HUD.
+- NMT pobieramy jako wysokości AAIGrid w PL-EVRF2007-NH, a nie cieniowanie WMS; obie warstwy zapisujemy jako lokalne GeoTIFF-y EPSG:2180.
+- Parametry domyślne: NMT 1 m, ortofotomapa rastra 0,5 m, kafelki 500 m. Pobieranie sekwencyjne z limitami — duży obszar dzielimy na regiony lub świadomie zmieniamy konfigurację.
+- Dane i metadane pozostają w ignorowanym `data/geoportal/`. URL, czas pobrania i SHA-256 dokumentują lokalną migawkę; data pomiaru/rocznik mozaiki nie są utożsamiane z czasem pobrania.
 
 Sprawdzone:
-- Eksport sieci z prawdziwego GTFS (GTFS_KRK_A_20261012_123022.zip): 2829 przystanków, 3433 odcinków, 2 proste (trasa 270, przystanek 11701 > 100 m od kształtu), ok. 19 s; `network.json` 0,9 MB.
-- `obs_peak30.jsonl` (14.10.2026 07:30–08:00, 537 pojazdów): wczytanie w Unity ok. 2,6 s, ok. 508 autobusów widocznych kilka sekund po starcie.
-- Testy: Unity EditMode 27/27; Python `tests/viz` 37 passed.
+- `uv run --group geodata pytest -q`: 124 passed, w tym 22 testy pobierania (bez internetu).
+- `uv run --group geodata ruff check src tests`; `git diff --check`.
+- Rzeczywisty test: `uv run --group geodata fetch-geoportal --bbox 566967 244147 567167 244347 --out data/geoportal/rasters/smoke_rynek_20261017 --overwrite`. Obszar 200 × 200 m przy Rynku, NMT 200 × 200, RGB 400 × 400; obie warstwy 100% poprawnych danych, NMT 208,81–212,62 m. Wyniki lokalne, poza commitem.
+- Ponowienie bez `--overwrite`: zgodny cache; odczyt GeoTIFF-ów i weryfikacja georeferencji. `.gitignore` wyklucza wyniki i ich metadane.
 
 Otwarte / dalej:
-- Tło miasta (ortofoto/OSM/budynki), sterowanie czasem (suwak), filtr linii, odtwarzanie symulacji po łamanych z `network.json`, porównanie obs ‖ sym (fazy 2–3 toru U).
+- Import do Unity i dopasowanie układu lokalnego/wysokości autobusów, konwersja lokalnych budynków LoD1/LoD2, pozyskanie ulic/wody/zieleni OSM.
+- Wybór konkretnych roczników przez skorowidze WFS; obecne WCS udostępniają aktualizowane mozaiki. Duży obszar miasta nie był jeszcze pobierany tym narzędziem.
 
 ---
 
