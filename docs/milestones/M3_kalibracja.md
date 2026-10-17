@@ -4,6 +4,8 @@
 **Tor:** M (+ start batchy N — [N_siec_krakow.md](N_siec_krakow.md))  
 **Wymaga:** M1 (czyste opóźnienia + łańcuchy), M2 (silnik + szybka ścieżka z testem równoważności)
 
+**Status:** In progress — projekt kalibracji i etapu A do przeglądu (18.10.2026): [specyfikacja](../superpowers/specs/2026-10-18-m3-calibration-design.md). Split pozostaje propozycją; żaden fit nie został jeszcze uruchomiony.
+
 ## Cel
 
 Dopasować parametry na pilocie **i wspólne `u` na korytarzu** (i domknąć metodę) z uczciwą niepewnością; porównać γ=0 vs γ>0. **API kalibracji od razu per `route_id`**, żeby tor N mógł odpalać batche na całą sieć — nie „jednorazowy skrypt tylko dla 179”. Przed startem batchy N zamrozić prognozy **leave-line-out** dla linii walidacyjnych. Nie zużywać miar walidacyjnych w funkcji celu.
