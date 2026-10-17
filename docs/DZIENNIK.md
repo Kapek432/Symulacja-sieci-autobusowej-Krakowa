@@ -34,7 +34,7 @@ Zasady:
 ## 2026-10-17 — przywrócenie wpisów dziennika po scaleniu gałęzi Unity (tor U)
 
 **Kto:** Kacper Lipiec
-**Commity:** ten commit — `(docs) przywrócenie wpisów dziennika po scaleniu Unity`; odtworzenie z `c4ada639`
+**Commity:** f596ea79; odtworzenie z `c4ada639`
 
 Zrobione:
 - Przywrócone wpisy o konfiguracji MCP dla Codex/Claude Code i implementacji Unity replay v1, pominięte przy scaleniu z `main`.
@@ -54,7 +54,7 @@ Otwarte / dalej:
 ## 2026-10-17 — wygląd autobusów i przystanków w planie Unity (tor U)
 
 **Kto:** Kacper Lipiec
-**Commity:** ten commit — `(docs) modele autobusów i przystanków w planie Unity`
+**Commity:** 011ca28b
 
 Zrobione:
 - Decyzja 11 i skrót zakresu w `docs/PLAN_REALIZACJI.md`: modele autobusów, przystanków, oznaczenia opóźnień, LOD i etapowanie.
@@ -77,7 +77,7 @@ Otwarte / dalej:
 ## 2026-10-17 — automatyczne pobieranie NMT i ortofotomapy dla Unity (tor U)
 
 **Kto:** Kacper Lipiec
-**Commity:** ten commit — `(feat) pobieranie NMT i ortofotomapy z Geoportalu`
+**Commity:** 89eea0eb
 
 Zrobione:
 - Komenda `fetch-geoportal` w `src/krakbus/ingest/geoportal.py`: obszar EPSG:2180, podział na kafelki, pobieranie NMT i ortofotomapy przez WCS, konwersja do GeoTIFF i kontrola georeferencji/danych.
@@ -105,7 +105,7 @@ Otwarte / dalej:
 ## 2026-10-17 — konfiguracja Unity MCP dla Codex i Claude Code (tor U)
 
 **Kto:** Kacper Lipiec
-**Commity:** ten commit — `(docs) konfiguracja Unity MCP dla Codex i Claude Code`
+**Commity:** c4ada639
 
 Zrobione:
 - Rozszerzona instrukcja `docs/UNITY_MCP.md`: wspólne uruchomienie serwera HTTP, konfiguracja Codex i Claude Code, sprawdzenie odczytu sceny oraz diagnostyka.
