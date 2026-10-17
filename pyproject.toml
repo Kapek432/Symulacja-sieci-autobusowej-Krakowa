@@ -22,6 +22,7 @@ propose-split = "krakbus.observed.split:main"
 simulate = "krakbus.sim.run:main"
 marey = "krakbus.viz.marey:main"
 export-unity = "krakbus.viz.export_unity:main"
+export-network = "krakbus.viz.export_network:main"
 fetch-geoportal = "krakbus.ingest.geoportal:main"
 
 [build-system]
