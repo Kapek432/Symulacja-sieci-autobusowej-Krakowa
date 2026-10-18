@@ -8,9 +8,11 @@ dependencies = [
     "fastparquet>=2026.9.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.4",
+    "optuna>=5.0.0",
     "pandas>=3.0.6",
     "pyarrow>=26.0.0",
     "pyyaml>=6.0.3",
+    "salib>=1.5.2",
     "simpy>=4.1.2",
 ]
 
@@ -24,6 +26,16 @@ marey = "krakbus.viz.marey:main"
 export-unity = "krakbus.viz.export_unity:main"
 export-network = "krakbus.viz.export_network:main"
 fetch-geoportal = "krakbus.ingest.geoportal:main"
+prepare-calibration = "krakbus.calib.prepare:main"
+check-calibration = "krakbus.calib.check:main"
+calibrate-route = "krakbus.calib.fit:main"
+validate-calibration = "krakbus.calib.validation:main"
+calibrate-corridor = "krakbus.calib.corridor:main"
+assess-calibration = "krakbus.calib.stability:main"
+screen-calibration = "krakbus.calib.sensitivity:main"
+compare-sensitivity = "krakbus.calib.sensitivity_stability:main"
+refine-calibration = "krakbus.calib.refinement:main"
+profile-calibration = "krakbus.calib.profiles:main"
 
 [build-system]
 requires = ["uv_build>=0.9.17,<0.10"]

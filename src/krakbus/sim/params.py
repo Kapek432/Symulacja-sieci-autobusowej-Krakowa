@@ -1,6 +1,7 @@
 """Parametry symulacji z `configs/sim.yaml`."""
 
-from dataclasses import dataclass
+import math
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -35,6 +36,13 @@ class LoopParams:
 
 
 @dataclass(frozen=True)
+class RouteParams:
+    drift_s_per_min: dict[str, float]
+    eta: EtaParams
+    loop: LoopParams
+
+
+@dataclass(frozen=True)
 class ModelParams:
     periods: dict[str, tuple[int, int]]
     drift_s_per_min: dict[str, float]
@@ -43,6 +51,7 @@ class ModelParams:
     eta: EtaParams
     loop: LoopParams
     gamma: float
+    routes: dict[str, RouteParams] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -72,7 +81,46 @@ def _model(raw: dict, periods: dict[str, tuple[int, int]]) -> ModelParams:
             delta_sd_s=float(loop["delta_sd_s"]),
         ),
         gamma=float(raw["gamma"]),
+        routes={
+            str(route): _route(local, periods)
+            for route, local in raw.get("routes", {}).items()
+        },
     )
+
+
+def _route(raw: dict, periods: dict[str, tuple[int, int]]) -> RouteParams:
+    if set(raw) != {"drift_s_per_min", "eta", "loop"}:
+        raise ValueError(
+            "lokalne routes wymagają wyłącznie pełnego drift/eta/loop; u/e_d/gamma są wspólne"
+        )
+    drift = {k: float(v) for k, v in raw["drift_s_per_min"].items()}
+    if set(drift) != set(periods) | {OFF_PEAK}:
+        raise ValueError("niepełne lokalne pory dryfu")
+    eta = EtaParams(**{k: float(v) for k, v in raw["eta"].items()})
+    loop = LoopParams(**{k: float(v) for k, v in raw["loop"].items()})
+    if (
+        not all(
+            math.isfinite(v)
+            for v in [
+                *drift.values(),
+                eta.df,
+                eta.scale_s,
+                loop.l_min_s,
+                loop.delta_mean_s,
+                loop.delta_sd_s,
+            ]
+        )
+        or eta.df <= 0
+        or eta.scale_s < 0
+        or loop.l_min_s < 0
+        or loop.delta_sd_s < 0
+    ):
+        raise ValueError("niepoprawne lokalne skale/df/pętla")
+    return RouteParams(drift, eta, loop)
+
+
+def local_params(model: ModelParams, route: str) -> RouteParams | ModelParams:
+    return model.routes.get(str(route), model)
 
 
 def load_sim_config(path: Path = DEFAULT_SIM_CONFIG) -> SimConfig:
@@ -100,4 +148,6 @@ def load_sim_config(path: Path = DEFAULT_SIM_CONFIG) -> SimConfig:
     scopes = {
         k: None if v is None else [str(r) for r in v] for k, v in raw["scopes"].items()
     }
-    return SimConfig(scopes=scopes, model=model, boundary=raw["boundary"], seed=int(raw["seed"]))
+    return SimConfig(
+        scopes=scopes, model=model, boundary=raw["boundary"], seed=int(raw["seed"])
+    )
