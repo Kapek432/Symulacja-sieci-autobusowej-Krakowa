@@ -34,7 +34,7 @@ Zasady:
 
 ## 2026-10-18 — domknięcie M3: diagnostyka, grupy, batch i zamrożony leave-line-out
 
-**Kto:** Kacper Lipiec (realizacja i review z pomocą agentów Codex)
+**Kto:** Kacper Lipiec
 **Commity:** dda08506b0492e823de904e5d98d597f11f637e8
 
 Zrobione:
@@ -61,7 +61,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — profile rho/efektu dnia i ignorowanie ustawień Unity (M3 C)
 
-**Kto:** Kacper Lipiec (praca z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** eksperymenty na implementacji 7e2cac4b; aktualizacja dokumentacji i .gitignore w zmianach roboczych.
 
 Zrobione:
@@ -85,7 +85,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — zapis implementacji i aktualizacja stanu M3
 
-**Kto:** Kacper Lipiec (praca z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** 7e2cac4b — implementacja kalibracji M3 i diagnostyki parametrów.
 
 Zrobione:
@@ -108,7 +108,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — rejestr wyników M3 i pilotaż profilu u.sigma
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -135,7 +135,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalne dopracowanie dopasowania B2
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -162,7 +162,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — odporność lokalnego rankingu na ziarna DES (M3 C)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -191,7 +191,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalna wrażliwość wokół najlepszego modelu (M3 C)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -218,7 +218,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — narzędzie Morrisa i kontrola dziedziny statystyk (M3 C)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -246,7 +246,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — stabilność i budżet wspólnej kalibracji (M3 B2)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -273,7 +273,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalne parametry linii i wspólny fit korytarza (M3 B2)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -305,7 +305,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — osobna walidacja pilota 179 na valid (M3)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
@@ -334,7 +334,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalny fit Optuny, objective i wznowienie (M3 B)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** implementacja w zmianach roboczych gałęzi `feat/m3-implementatntion`; projekt M3 z `f0465868`.
 
 Zrobione:
@@ -366,7 +366,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — przygotowanie kalibracji: split, migawki i S (M3 A)
 
-**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Kto:** Kacper Lipiec
 **Commity:** f0465868 (projekt); implementacja pozostaje w zmianach roboczych gałęzi `codex/m3-calibration`.
 
 Zrobione:

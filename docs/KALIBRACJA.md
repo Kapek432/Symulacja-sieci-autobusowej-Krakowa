@@ -184,7 +184,7 @@ uv run screen-calibration --output data/processed/calib_sensitivity/morris-paral
 
 CLI korzysta z [Morrisa w SALib](https://salib.readthedocs.io/en/latest/api/SALib.sample.morris.html). Dla każdego parametru porównuje wyjścia w parach punktów różniących się tylko tą współrzędną. Projekt obejmuje pełne granice dotychczasowego fitu B2: 8 losowych trajektorii przy 4 poziomach, seed 731, łącznie 416 ocen dla 51 parametrów. Ustawienia `calibration.sensitivity` zapisujemy przed obliczeniami. Seedy DES 101/202/303, cechy/skale/wagi, linie i dni pozostają z fitu. Wskazanie fitu 519 wynika z najlepszego treningowego score, nie z dodatkowych seedów ani valid; po nadpisaniu wszystkich badanych parametrów liczy się jego kontrakt i stały kontekst.
 
-Analiza jest wykonywana we współrzędnych [0,1] pełnych granic. Dla eta.scale/df log-interpolacja odpowiada log-granicom używanym w optymalizacji. μ* oznacza średnią wartość bezwzględną efektów elementarnych względem takiej współrzędnej; porównanie zależy od wybranych granic. μ zachowuje znak, sigma opisuje zmienność efektów między trajektoriami (możliwe interakcje/nieliniowość oraz wpływ realizacji stochastycznych); nie jest samodzielnym dowodem interakcji.
+Analiza jest wykonywana we współrzędnych [0, 1] pełnych granic. Dla eta.scale/df log-interpolacja odpowiada log-granicom używanym w optymalizacji. μ* oznacza średnią wartość bezwzględną efektów elementarnych względem takiej współrzędnej; porównanie zależy od wybranych granic. μ zachowuje znak, sigma opisuje zmienność efektów między trajektoriami (możliwe interakcje/nieliniowość oraz wpływ realizacji stochastycznych); nie jest samodzielnym dowodem interakcji.
 
 Wyjściami są: pełna odległość d, ważone wkłady rodzin do d oraz każda podpisana różnica `(S_sim − S_obs)/scale`. Dzięki temu kompensacja w d nie ukrywa wpływu na poszczególne cechy. Wykres porównuje μ* odległości z sumą ważonych μ* cech. SALib `mu_star_conf` to bootstrapowa połowa szerokości przedziału estymatora μ* (1000 resampli trajektorii, poziom 95%, seed 732); nie obejmuje niepewności danych, dni lub parametrów. Przy 8 trajektoriach ranking jest wstępny.
 
@@ -210,7 +210,7 @@ uv run screen-calibration --scope local --snapshot data/processed/calib/m3-a-cor
 uv run screen-calibration --output data/processed/calib_sensitivity/morris-local10-v1 --verify
 ```
 
-`--scope global` pozostaje domyślne. `--scope local` używa środka z wybranego trialu SQLite i promienia `calibration.sensitivity.local_radius_fraction: 0.1`. Każdy parametr jest przeliczany do pierwotnej znormalizowanej współrzędnej fitu (liniowej albo logarytmicznej), a przedział center±0.1 przycinany do [0,1]. To ±10% pierwotnego zakresu, nie ±10% liczbowej wartości parametru; blisko granicy otoczenie jest asymetryczne. Nie dobieramy promienia na podstawie kompletności kolejnych wyników.
+`--scope global` pozostaje domyślne. `--scope local` używa środka z wybranego trialu SQLite i promienia `calibration.sensitivity.local_radius_fraction: 0.1`. Każdy parametr jest przeliczany do pierwotnej znormalizowanej współrzędnej fitu (liniowej albo logarytmicznej), a przedział center±0.1 przycinany do [0, 1]. To ±10% pierwotnego zakresu, nie ±10% liczbowej wartości parametru; blisko granicy otoczenie jest asymetryczne. Nie dobieramy promienia na podstawie kompletności kolejnych wyników.
 
 Przed oceną trajektorii narzędzie odtwarza S i d wybranego modelu na seedach fitu oraz sprawdza zgodność z treningowym score. Zapisuje `anchor.parquet`, center, scope, promień, granice globalne i efektywne lokalne. Wszystkie podlegają kontroli resume. Wykres i metadane oznaczają analizę jako lokalną. Jej μ* opisuje zmianę względem efektywnego zakresu lokalnego; nie można porównywać go wprost z indeksem dla pełnych globalnych granic.
 
@@ -244,8 +244,8 @@ Wynik jest immutable: kopie źródłowych indeksów/objective/projektów i manif
 
 Wynik 18.10.2026 (`morris-local10-mc2-v1`, `local10-mc-comparison-v1`): nowa grupa ma **416/416 poprawnych punktów** i komplet 122 aktywnych cech; oba raporty łącznie obejmują po jednym wyniku na tych samych 416 punktach dla dwóch rozłącznych grup seedów. SHA punktów projektu/objective i metadane środka/bounds/fit są zgodne. Anchor treningowy 4.455642974615088, anchor na nowych seedach 4.552465789403881; bez refitu i nowego wyboru parametrów.
 
-- Ranking μ* d: Spearman **0.9186425339**, wspólne **10/10** parametrów top10. Na obu pierwszych miejscach drift.poza 179 i eta.scale_s 173; zmienia się kolejność dalszych pozycji.
-- Ranking sumy ważonych μ* cech: Spearman **0.9766515837**, wspólne **9/10** top10. Pierwsze cztery pozycje identyczne: u.sigma_s i eta.scale_s linii 173/174/124. Do top10 w drugiej grupie wchodzi eta.df 174, a drift.poza 174 przechodzi poza dziesiątkę.
+- Ranking μ* d: Spearman **0.9186425339**, wspólne **10/10** parametrów top 10. Na obu pierwszych miejscach drift.poza 179 i eta.scale_s 173; zmienia się kolejność dalszych pozycji.
+- Ranking sumy ważonych μ* cech: Spearman **0.9766515837**, wspólne **9/10** top 10. Pierwsze cztery pozycje identyczne: u.sigma_s i eta.scale_s linii 173/174/124. Do top 10 w drugiej grupie wchodzi eta.df 174, a drift.poza 174 przechodzi poza dziesiątkę.
 
 To opisowe potwierdzenie podobieństwa czołówki lokalnego rankingu w dwóch badanych grupach seedów. Nie jest progiem „zbieżności” ani podstawą do automatycznego usuwania parametrów: pozostaje warunkowanie na jednym otoczeniu, stałych trajektoriach i pięciu dniach. Pełna dziedzina globalnych statystyk i identyfikowalność nadal wymagają osobnego projektu. Nowy raport i porównanie przeszły --verify; PNG/PDF obejrzane. Testy projektu: 225 passed, lint czysty.
 
@@ -300,9 +300,9 @@ Seedy samplera są wyprowadzone z pary (restart_seed, grid_index), a seedy trial
 
 To **lokalny, rzadki profil funkcji celu przy skończonym budżecie**, a nie profil likelihood, CI lub dowód identyfikowalności. Minimum dwóch ograniczonych restartów może być wyższe od prawdziwego minimum po pozostałych parametrach. Różnice między punktami mogą wynikać z niedokończonej optymalizacji; koniecznie oglądać rozrzut restartów i późny postęp. Nie wyznaczamy progu akceptacji parametrów z samego kształtu takiego wykresu.
 
-Wynik pilota 18.10.2026 (`data/processed/calib_profiles/u-sigma-v1/report`): sześć jobów ×48, wszystkie288 próby COMPLETE. Dla u.sigma_s=16.354138 /19.328146 /24.354138 uzyskano minima4.138542 /3.826312 /3.808539. Oceny bez dopasowania pozostałych parametrów wynosiły4.169801 /3.902795 /3.876488. Drugi koniec zakresu wyników restartów:4.167587 /3.902625 /3.876488.
+Wynik pilota 18.10.2026 (`data/processed/calib_profiles/u-sigma-v1/report`): sześć jobów × 48, wszystkie 288 próby COMPLETE. Dla u.sigma_s=16.354138 /19.328146 /24.354138 uzyskano minima 4.138542 /3.826312 /3.808539. Oceny bez dopasowania pozostałych parametrów wynosiły 4.169801 /3.902795 /3.876488. Drugi koniec zakresu wyników restartów: 4.167587 /3.902625 /3.876488.
 
-Różnica minimów między19.33 i24.35 wynosi0.01777, podczas gdy rozrzut dwóch ograniczonych restartów w tych punktach wynosi0.07631 i0.06795. W tym pilocie niższe u.sigma≈16.35 daje gorsze dopasowanie, lecz porównanie dwóch wyższych punktów nie rozstrzyga jednoznacznej wartości parametru. To porównanie opisowe przy skończonej optymalizacji, nie statystyczny test lub CI. Żaden job nie przekroczył progu2% poprawy ostatnich12 prób, jednak brak takiej flagi nie dowodzi osiągnięcia minimum przy50 wymiarach nuisance. Po4–7 parametrów nuisance leży blisko lokalnych granic.
+Różnica minimów między 19.33 i 24.35 wynosi 0.01777, podczas gdy rozrzut dwóch ograniczonych restartów w tych punktach wynosi 0.07631 i 0.06795. W tym pilocie niższe u.sigma≈16.35 daje gorsze dopasowanie, lecz porównanie dwóch wyższych punktów nie rozstrzyga jednoznacznej wartości parametru. To porównanie opisowe przy skończonej optymalizacji, nie statystyczny test lub CI. Żaden job nie przekroczył progu 2% poprawy ostatnich 12 prób, jednak brak takiej flagi nie dowodzi osiągnięcia minimum przy 50 wymiarach nuisance. Po 4–7 parametrów nuisance leży blisko lokalnych granic.
 
 Raport SHA poprawny, modele/SQLite/baseline/stały parametr sprawdzone dla każdego joba, wieloprocesowa ścieżka potwierdzona realnym pilotem. PNG/PDF zapisane, PNG obejrzany. Rejestr wyniku i dalszych kroków: WYNIKI_M3.md. Nie zastąpiono wybranego modelu B2 żadnym modelem diagnostycznym, nie zamrożono warstw.
 
@@ -310,9 +310,9 @@ Kontynuacja 18.10.2026: profile `u-rho-v1` i `day-effect-v1`, każdy 288 COMPLET
 
 ## Domknięcie M3: warstwy, batch i odłożone linie
 
-Wersja operacyjna globalna pochodzi z treningowego `expanded-v1/seed-1017`. To punkt do zamrożonej walidacji, nie twierdzenie o jednoznacznej identyfikacji parametrów. Profile96, dodatni Morris, warunkowy Sobol oraz MC30 są opisane w [WYNIKI_M3](WYNIKI_M3.md). Domyślny model ma gamma=0 i blocking_gain=0; warunkowe warianty interakcji dały mniej niż wcześniej ustalone2% poprawy d. Nie ma zidentyfikowanego przedziału ufności gamma; zakres0–0.1 jest zakresem eksploracji do M5, nie CI.
+Wersja operacyjna globalna pochodzi z treningowego `expanded-v1/seed-1017`. To punkt do zamrożonej walidacji, nie twierdzenie o jednoznacznej identyfikacji parametrów. Profile 96, dodatni Morris, warunkowy Sobol oraz MC 30 są opisane w [WYNIKI_M3](WYNIKI_M3.md). Domyślny model ma gamma=0 i blocking_gain=0; warunkowe warianty interakcji dały mniej niż wcześniej ustalone 2% poprawy d. Nie ma zidentyfikowanego przedziału ufności gamma; zakres 0–0.1 jest zakresem eksploracji do M5, nie CI.
 
-Grupy `frequent`/`regular` wyznaczamy z rozkładu: mediana dodatnich odstępów między odjazdami linii/kierunku, próg1155 s ustalony wyłącznie na sześciu liniach treningowych. Fit grup ma16 wspólnych parametrów lokalnych, globalne u/efekt dnia/gamma stałe,2 × 96 prób. Brak własnej grupy daje jawny `pooled` — medianę parametrów treningowych, nie osobną MLE.
+Grupy `frequent`/`regular` wyznaczamy z rozkładu: mediana dodatnich odstępów między odjazdami linii/kierunku, próg 1155 s ustalony wyłącznie na sześciu liniach treningowych. Fit grup ma 16 wspólnych parametrów lokalnych, globalne u/efekt dnia/gamma stałe, 2 × 96 prób. Brak własnej grupy daje jawny `pooled` — medianę parametrów treningowych, nie osobną MLE.
 
 ```bash
 uv run --no-sync -m krakbus.calib.group_fit \
@@ -352,6 +352,6 @@ uv run --no-sync -m krakbus.calib.freeze predictions \
   --model-commit "$(git rev-parse HEAD)"
 ```
 
-Polecenie sprawdza zawartość obu YAML w podanym commicie przez `git show` i zgodność SHA artefaktu, a dopiero potem tworzy `configs/calib/loo_freeze.yaml`. Ten plik należy także zacommitować. Batch oraz publiczne `calibrate-route`/`python -m krakbus.calib.route_cli` odmawiają dopasowania194/494/139/138/123/**704** bez pasującego zamrożenia. `krakbus.calib.fit` jest wewnętrznym legacy implementatorem; publicznym wejściem jest `route_cli`.
+Polecenie sprawdza zawartość obu YAML w podanym commicie przez `git show` i zgodność SHA artefaktu, a dopiero potem tworzy `configs/calib/loo_freeze.yaml`. Ten plik należy także zacommitować. Batch oraz publiczne `calibrate-route`/`python -m krakbus.calib.route_cli` odmawiają dopasowania 194/494/139/138/123/**704** bez pasującego zamrożenia. `krakbus.calib.fit` jest wewnętrznym legacy implementatorem; publicznym wejściem jest `route_cli`.
 
 Nowe polecenia konsolowe wymagają odświeżenia instalacji projektu (`uv sync --offline` przy dostępnych zależnościach). Odświeżenie zakończono poza sandboxem po przejściowym błędzie mechanizmu uprawnień; nowe wejścia CLI działają. Przywrócono także grupę geodata. Moduły podane wyżej działają przez `uv run --no-sync`.
