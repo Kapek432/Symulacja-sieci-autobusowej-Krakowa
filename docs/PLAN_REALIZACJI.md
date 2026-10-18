@@ -1,6 +1,6 @@
 # Plan realizacji: propagacja opóźnień w sieci autobusowej Krakowa
 
-Aktualizacja: 17.10.2026.
+Aktualizacja: 18.10.2026.
 
 Dokument roboczy zespołu (3 osoby). Opis tematu dla prowadzącego jest w `TEMAT.md` i tu go nie dublujemy ani nie redagujemy.
 
@@ -201,6 +201,8 @@ Pełne checklisty: [`milestones/`](milestones/README.md).
 - Rejestr wyników i wniosków M3: [WYNIKI_M3.md](WYNIKI_M3.md); aktualizować po każdym eksperymencie wraz z DZIENNIK.md.
 - M3 B2 refinement (18.10): dwa lokalne joby po 96 od dotychczasowego best, poprawa treningowego d 12.41%/11.30%, na dodatkowych seedach 11.35%/10.90%. Minima bliskie, ale parametry różne i późny postęp w jednym jobie; warstwy nadal provisional.
 - M3 profile (18.10): pilot u.sigma z dopasowaniem 50 pozostałych parametrów, 288 COMPLETE; niski punkt gorszy, porównanie dwóch wyższych nierozstrzygnięte przy ograniczonej optymalizacji. Wyniki i decyzje w WYNIKI_M3.md, bez zamrożenia. Wybrany model B2 nadal refinement617-v1, d=3.9027951276.
-- Następne w M3: profile rho/efektu dnia, ocena budżetu i granic lokalnego fitu oraz rozwiązanie dziedziny statystyk globalnych. Następnie pogłębiona analiza identyfikowalności/wrażliwości, gamma, warstwa grupowa i decyzja o zamrożeniu parametrów. Leave-line-out musi poprzedzać batche N na liniach walidacyjnych. Równolegle tor U faza 1.
+- M3 profile rho/efektu dnia (18.10): dodatkowe 576 COMPLETE, zero FAIL. Rho sugeruje sprawdzenie dolnej granicy, a efekt dnia ma rozstęp restartów do 0.11859 i późną poprawę 2.20%. Łącznie z sigma trzy pilotaże gotowe; identyfikowalność i zamrożenie nadal otwarte. Wyniki/ograniczenia w WYNIKI_M3.md.
+- M3 Done (18.10): profile96, fit 128 i MC30, dodatni Morris 416, warunkowy Sobol 1280, analiza i warianty interakcji, grupy 2 × 96, batch 179×64. Zamrożone global/grupy, route179 i6 linii leave-line-out na8 dniach; commit modeli dda08506, hashe w configs/calib/loo_freeze.yaml. Wybóroperacyjny gamma=0/gain=0, nie CI ani unikalna identyfikacja. RMSE valid 241–418 s i zaniżone ogony jawnie przekazane do M4.
+- Następne: M4 baseline’y, ablacje i ocena OOS oraz N batchkorytarza; heldout 6 odblokowane dopiero przez lol_frozen. 704 traktowana także jako odłożona linia porównawcza, przeniesiona do batcha3 N. Tor U pozostaje równoległy. Szczegóły i ograniczenia w WYNIKI_M3.md.
 
 Szczegóły liczb — `data/processed/week_report/report.txt`.

@@ -31,6 +31,58 @@ Zasady:
 
 ---
 
+
+## 2026-10-18 — domknięcie M3: diagnostyka, grupy, batch i zamrożony leave-line-out
+
+**Kto:** Kacper Lipiec (realizacja i review z pomocą agentów Codex)
+**Commity:** dda08506b0492e823de904e5d98d597f11f637e8
+
+Zrobione:
+- Profile 48→96 z kontrolą identycznych prefiksów 18 jobów. Odtworzono wszystkie 95 nieważnych punktów Morrisa; osobny projekt dodatniej dziedziny ma 416/416 poprawnych ocen. Warunkowy Sobol: 8 parametrów, 1280/1280 ocen. Rozszerzony wspólny fit 2×128, diagnoza 30 grup MC i osobny 179 z wolnymi parametrami globalnymi. Wyniki i metody zapisano w WYNIKI_M3.md.
+- Analiza FE, postoju i blokowania na czystym M1 sześciu linii treningowych; rozszerzenie SimPy o zakres route/stop i kolejkę, z zapisem odjazdów i zegarów oraz testem równoważności przy gamma=0. Cztery warunkowe fity gamma po 16 prób i porównanie wariantów blokowania.
+- API per route_id, cache i trwała pula replikacji; bank empiryczny wyłącznie z treningu. Wspólny fit 16 parametrów grupowych, 2×96 prób. Rejestr global→grupa→route i batch 179×64: d spadło z 3.833190 do 2.242950.
+- Warstwy opublikowane w configs/calib. Prognozy sześciu odłożonych linii na pięciu dniach calib i trzech valid, po trzy seedy: 601872 zdarzenia i wsparcie dla 48/48 par linia×dzień. RMSE, KS, ogony, sigma_e i slope zapisano po utrwaleniu prognoz. Rejestr lol_frozen sprawdza commit modeli oraz SHA prognoz i wyniku.
+- Ustawienia Unity .vscode ignorowane, lokalne pliki zachowane. Nowe CLI zainstalowane; grupa geodata przywrócona po uv sync. TEMAT.md bez zmian, data/ poza Git.
+
+Decyzje:
+- Zamrażamy punkt operacyjny expanded1017 (sigma=26.944233 s, rho=0.732930, SD dnia=1.521984 s), bez twierdzenia o unikalnej identyfikacji ani CI parametrów. MC30 pokazuje niepewny ranking bardzo bliskich modeli; profile i rozrzut pozostają w raporcie.
+- Bazowo gamma=0 i gain=0: największa warunkowa poprawa przez blokowanie to 1.23%, poniżej wcześniejszego progu 2%. Brak zidentyfikowanego CI gamma; 0–0.1 jest zakresem eksploracji M5. Nominalny zegar M2 pozostaje aproksymacją, a interakcje raportują korekty.
+- Grupy GTFS frequent/regular mają próg 1155 s ustalony wyłącznie na treningowych sześciu liniach. Pooled fallback to mediana parametrów lokalnych, nie osobna MLE. Linie 194/494/139/138/123 i 704 wykluczono z fitu i banku; 704 przeniesiono do batcha 3 toru N.
+- RMSE valid 241–418 s i zaniżone ogony (szczególnie 704) są jawnym ograniczeniem do M4. Po obejrzeniu OOS nie wybieramy nowego modelu.
+
+Sprawdzone:
+- Calib: 05/07/09/12/13.10.2026; valid: 06/08/14.10.2026; manifest dd5a166abd0e2966, split s-2a3c21f60441e1b2.
+- Pełny pytest: **274 passed**; ruff i git diff --check poprawne. Końcowy review wykrył obejście blokady przez stare publiczne CLI; naprawiono je wrapperem route_cli i testem RED/GREEN. Po poprawce niezależny review: 20 testów passed, brak dalszych P1/P2.
+- Komendy group_fit, batch, leave_line_out i freeze w KALIBRACJA.md. Źródła i konfiguracje eksperymentów są w niezmiennych snapshotach. Pełne SHA i commit w loo_freeze.yaml oraz WYNIKI_M3.
+
+Otwarte / dalej:
+- M4: baseline'y, ablacje, przedziały po dniach, ogony i korelacje OOS. N: batch pozostałych linii korytarza i dalsza sieć. U: osobny tor Unity. Ukończenie pipeline'u M3 nie dowodzi dobrej generalizacji modelu.
+
+
+## 2026-10-18 — profile rho/efektu dnia i ignorowanie ustawień Unity (M3 C)
+
+**Kto:** Kacper Lipiec (praca z agentem)
+**Commity:** eksperymenty na implementacji 7e2cac4b; aktualizacja dokumentacji i .gitignore w zmianach roboczych.
+
+Zrobione:
+- Dwa kolejne profile funkcji celu: u.rho oraz day_effect_sd_s, każdy 3 punkty × 2 restarty × 48 prób; 576 COMPLETE, zero FAIL. Projekt zapisany przed wynikami w superpowers/plans/2026-10-18-m3-global-profiles.md.
+- Wyniki i ograniczenia w WYNIKI_M3.md, komendy w KALIBRACJA.md; plan i milestone odzwierciedlają ukończone pilotaże wszystkich trzech parametrów globalnych.
+- Dodano unity/.vscode/ do .gitignore; lokalne pliki pozostają na dysku.
+
+Decyzje:
+- Rho: najniższy badany punkt lepszy, lecz leży na dolnej granicy lokalnego zakresu. Efekt dnia: różnica minimów środka/góry 0.04580 mniejsza od rozstępu restartów górnego punktu 0.11859; późna poprawa środka 2.20%. Brak podstaw do zamrożenia lub CI; wybrany B2 nadal refinement617-v1.
+- Najpierw osobno zaplanować większy budżet przy stałej siatce, zmianę granic badać odrębnie. Nie używano valid, nie zmieniano objective ani solvera; powtarzane między profilami seedy samplerów nie są dodatkowym niezależnym dowodem.
+
+Sprawdzone:
+- `uv run --no-sync profile-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/refinement617-v1 --parameter u.rho --output data/processed/calib_profiles/u-rho-v1`; analogicznie --parameter day_effect_sd_s i --output data/processed/calib_profiles/day-effect-v1. Calib 05/07/09/12/13.10.2026, manifest dd5a166abd0e2966, DES 101/202/303, 122 cechy i 50 pozostałych parametrów, restarty 817/818.
+- Minima rho 3.841460 / 3.871966 / 3.879653; efekt dnia 3.829910 / 3.778923 / 3.733120. Dane, modele i SQLite w niezmiennych raportach poza Git; oba --verify poprawne, PNG obejrzane, wspólne wejścia trzech profili zgodne.
+- `uv run --no-sync pytest -q`: 228 passed (45.12 s); `uv run --no-sync ruff check src tests`: bez błędów. Reguła git check-ignore obejmuje trzy lokalne pliki unity/.vscode/.
+
+Otwarte / dalej:
+- Budżet/granice profili, dziedzina statystyk globalnych i dalsza identyfikowalność/Sobol; gamma, warstwa grupowa, batche i leave-line-out. M3 nadal In progress; bez commit/push w tym etapie.
+
+---
+
 ## 2026-10-18 — zapis implementacji i aktualizacja stanu M3
 
 **Kto:** Kacper Lipiec (praca z agentem)

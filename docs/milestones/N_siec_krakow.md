@@ -17,13 +17,13 @@ Linie z `n` poniżej progu: nadal mają rekord; część parametrów z grupy (np
 
 ## Kolejność batchy (sugerowana)
 
-1. [ ] Pilot **179** (oba kierunki) — wzorzec joba, oraz **704** (krótkie zapasy na pętli — test, że job radzi sobie z silnym przenoszeniem, zanim pójdzie skala)
+1. [ ] Pilot **179** (oba kierunki) — wzorzec joba, ; **704** przeniesiona do batcha3, po zamrożeniu porównawczego leave-line-out M3F
 2. [ ] Korytarz: **169, 174, 173, 144, 124** (+ 608 jeśli w danych)
-3. [ ] Walidacyjne: **194, 494, 139, 138, 123** — **dopiero po zamrożeniu leave-line-out** (M3 F); job odmawia, jeśli `lol_frozen` nie jest ustawione
+3. [ ] Walidacyjne: **194, 494, 139, 138, 123 i 704** — **dopiero po zamrożeniu leave-line-out** (M3 F); job odmawia, jeśli `lol_frozen` nie jest ustawione
 4. [ ] Pozostałe linie malejąco po liczbie zdarzeń w dniach roboczych
 5. [ ] Domknięcie: coverage **100%** aktywnych `route_id` z GTFS dnia
 
-704 w batchu 1 nie jest linią walidacyjną przestrzenną (TEMAT: „przypadek porównawczy”), więc nie wymaga leave-line-out przed fitem. Jeśli zespół zdecyduje inaczej, przesunąć ją do batcha 3.
+Decyzja M3F (18.10.2026): zachowujemy704 także jako odłożony przypadek porównawczy i przesuwamy do batcha3. Wszystkie6 mają zamrożone prognozy oraz lol_frozen w configs/calib/loo_freeze.yaml. Publiczne joby odmawiają fitu bez zgodnego zamrożenia. Smoke179 ukończony, następny N to pełny batchkorytarza.
 
 ## Backlog
 

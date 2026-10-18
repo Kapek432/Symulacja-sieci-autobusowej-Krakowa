@@ -1,6 +1,6 @@
-# M3 — przygotowanie danych do kalibracji
+# M3 — kalibracja, warstwy i zamrożona walidacja
 
-Etap A przygotowuje split, samowystarczalną migawkę i wektor statystyk S. Etap B dodaje skale, wagi i lokalny fit pilota w Optunie; cała kalibracja M3 pozostaje w toku.
+Etap A przygotowuje split, samowystarczalną migawkę i wektor statystyk S. Etap B dodaje skale, wagi i lokalny fit pilota w Optunie; cały pipeline M3 jest ukończony. Aktualne warstwy i prognozy opisano w końcowej sekcji oraz WYNIKI_M3; wcześniejsze sekcje zachowują historię eksperymentów.
 
 ## Pierwsze przygotowanie
 
@@ -103,7 +103,7 @@ Każdy plik eksportu zapisywany jest atomowo; po przerwaniu między eksportami �
 
 Przerwanie jeszcze przed zapisaniem baseline nie publikuje katalogu eksperymentu — wtedy ponawiamy pierwszą komendę bez `--resume`. Stare, kompletne przygotowanie pozwala wznowić triale. Nowe dane oznaczają nową migawkę i nowy fit; triali/skali starego badania nie przenosimy automatycznie.
 
-Wynik pilota i rozrzut trialów nie są przedziałem ufności parametrów. W tej ścieżce nie oglądamy valid przy wyborze parametrów. Osobna walidacja, wspólny fit korytarza, warstwy global/group/route, wrażliwość i leave-line-out pozostają kolejnymi etapami M3/M4.
+Wynik pilota i rozrzut trialów nie są przedziałem ufności parametrów. W tej ścieżce nie oglądamy valid przy wyborze parametrów. Osobna walidacja, wspólny fit korytarza, warstwy global/group/route, wrażliwość i leave-line-out zostały następnie ukończone (sekcja końcowa).
 
 ## Osobna walidacja wybranego pilota
 
@@ -288,9 +288,11 @@ Zbiorcze wyniki i wnioski kolejnych eksperymentów zapisujemy w [WYNIKI_M3.md](W
 uv run profile-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/refinement617-v1 --parameter u.sigma_s --output data/processed/calib_profiles/u-sigma-v1
 # Po przerwaniu: ta sama komenda z --resume.
 uv run profile-calibration --output data/processed/calib_profiles/u-sigma-v1 --verify
+uv run profile-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/refinement617-v1 --parameter u.rho --output data/processed/calib_profiles/u-rho-v1
+uv run profile-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/refinement617-v1 --parameter day_effect_sd_s --output data/processed/calib_profiles/day-effect-v1
 ```
 
-Pilot ustala u.sigma_s kolejno na dolnej granicy odziedziczonego lokalnego zakresu, wartości źródłowego best i górnej granicy. Dla każdego punktu dwa niezależne joby (restart 817/818) dopasowują pozostałe 50 parametrów, każdy po 48 prób razem z baseline. Oba rozpoczynają od identycznych pozostałych parametrów źródłowego best; nie przenosimy dopasowań między punktami. Model utrzymuje ustaloną wartość, a Optuna nie ma jej w swoim zestawie zmiennych. Docelowo CLI obsługuje również u.rho i day_effect_sd_s, ale ich profile są osobnymi eksperymentami.
+Pilot ustala wybrany parametr kolejno na dolnej granicy odziedziczonego lokalnego zakresu, wartości źródłowego best i górnej granicy. Dla każdego punktu dwa niezależne joby (restart 817/818) dopasowują pozostałe 50 parametrów, każdy po 48 prób razem z baseline. Oba rozpoczynają od identycznych pozostałych parametrów źródłowego best; nie przenosimy dopasowań między punktami. Model utrzymuje ustaloną wartość, a Optuna nie ma jej w swoim zestawie zmiennych. CLI obsługuje u.sigma_s, u.rho i day_effect_sd_s; ich profile są osobnymi eksperymentami.
 
 Seedy samplera są wyprowadzone z pary (restart_seed, grid_index), a seedy trialów jak w fit_study. DES 101/202/303, calib 05/07/09/12/13.10.2026, frozen objective/122 cechy i pozostałe lokalne bounds nie zmieniają się. Nie używamy valid ani nie publikujemy nowego best modelu z punktów diagnostycznych. Do 3 procesów inicjalizuje niezależny cache kontekstu; checkpoint SQLite i --resume podlegają pełnej kontroli projektu/runtime/wejść.
 
@@ -302,4 +304,54 @@ Wynik pilota 18.10.2026 (`data/processed/calib_profiles/u-sigma-v1/report`): sze
 
 Różnica minimów między19.33 i24.35 wynosi0.01777, podczas gdy rozrzut dwóch ograniczonych restartów w tych punktach wynosi0.07631 i0.06795. W tym pilocie niższe u.sigma≈16.35 daje gorsze dopasowanie, lecz porównanie dwóch wyższych punktów nie rozstrzyga jednoznacznej wartości parametru. To porównanie opisowe przy skończonej optymalizacji, nie statystyczny test lub CI. Żaden job nie przekroczył progu2% poprawy ostatnich12 prób, jednak brak takiej flagi nie dowodzi osiągnięcia minimum przy50 wymiarach nuisance. Po4–7 parametrów nuisance leży blisko lokalnych granic.
 
-Raport SHA poprawny, modele/SQLite/baseline/stały parametr sprawdzone dla każdego joba, wieloprocesowa ścieżka potwierdzona realnym pilotem. PNG/PDF obejrzane. Rejestr wyniku i dalszych kroków: WYNIKI_M3.md. Nie zastąpiono wybranego modelu B2 żadnym modelem diagnostycznym, nie zamrożono warstw. Pozostają profile u.rho/efektu dnia i decyzja o większym budżecie lub gęstszej siatce przed wnioskowaniem o identyfikowalności.
+Raport SHA poprawny, modele/SQLite/baseline/stały parametr sprawdzone dla każdego joba, wieloprocesowa ścieżka potwierdzona realnym pilotem. PNG/PDF zapisane, PNG obejrzany. Rejestr wyniku i dalszych kroków: WYNIKI_M3.md. Nie zastąpiono wybranego modelu B2 żadnym modelem diagnostycznym, nie zamrożono warstw.
+
+Kontynuacja 18.10.2026: profile `u-rho-v1` i `day-effect-v1`, każdy 288 COMPLETE/zero FAIL, te same granice, źródło, ustawienia i budżety. W rho minima dla 0.463423 / 0.618311 / 0.653423 wyniosły 3.841460 / 3.871966 / 3.879653; najlepszy punkt leży na dolnej granicy badanego zakresu. Dla SD efektu dnia 0.211227 / 0.809205 / 1.411227 minima wyniosły 3.829910 / 3.778923 / 3.733120, ale rozstęp w górnym punkcie to 0.11859, większy od różnicy minimów środka/góry 0.04580. Środek ma późną poprawę 2.20%; przy 50 pozostałych parametrach nie uznajemy minimum za ustalone. Raporty SHA poprawne, PNG obejrzane. Seedy samplerów powtarzają schemat sigma — osobne profile nie są niezależnymi restartami tego samego zadania. Pełne wyniki, ograniczenia i decyzja o dalszym projekcie budżetu/granic: [WYNIKI_M3.md](WYNIKI_M3.md#łączna-decyzja-po-trzech-profilach).
+
+## Domknięcie M3: warstwy, batch i odłożone linie
+
+Wersja operacyjna globalna pochodzi z treningowego `expanded-v1/seed-1017`. To punkt do zamrożonej walidacji, nie twierdzenie o jednoznacznej identyfikacji parametrów. Profile96, dodatni Morris, warunkowy Sobol oraz MC30 są opisane w [WYNIKI_M3](WYNIKI_M3.md). Domyślny model ma gamma=0 i blocking_gain=0; warunkowe warianty interakcji dały mniej niż wcześniej ustalone2% poprawy d. Nie ma zidentyfikowanego przedziału ufności gamma; zakres0–0.1 jest zakresem eksploracji do M5, nie CI.
+
+Grupy `frequent`/`regular` wyznaczamy z rozkładu: mediana dodatnich odstępów między odjazdami linii/kierunku, próg1155 s ustalony wyłącznie na sześciu liniach treningowych. Fit grup ma16 wspólnych parametrów lokalnych, globalne u/efekt dnia/gamma stałe,2 × 96 prób. Brak własnej grupy daje jawny `pooled` — medianę parametrów treningowych, nie osobną MLE.
+
+```bash
+uv run --no-sync -m krakbus.calib.group_fit \
+  --snapshot data/processed/calib/m3-a-corridor-v2 \
+  --fit data/processed/calib_runs/expanded-v1/seed-1017 \
+  --interaction-report data/processed/calib_interactions/conditional-v1/report \
+  --output data/processed/calib_groups/frequency-v1
+uv run --no-sync -m krakbus.calib.freeze layers \
+  --snapshot data/processed/calib/m3-a-corridor-v2 \
+  --fit data/processed/calib_runs/expanded-v1/seed-1017 \
+  --groups-report data/processed/calib_groups/frequency-v1/report \
+  --output configs/calib
+uv run --no-sync -m krakbus.calib.batch \
+  --snapshot data/processed/calib/m3-a-corridor-v2 --registry configs/calib \
+  --routes 179 --output data/processed/calib_batch/pilot179-v1
+uv run --no-sync -m krakbus.calib.leave_line_out \
+  --snapshot data/processed/calib/m3-a-corridor-v2 --registry configs/calib \
+  --output data/processed/calib/leave_line_out/m3-v1
+```
+
+Powyższe istniejące katalogi są niezmienne: do nowego eksperymentu użyj nowej nazwy. Grupy i batch mają checkpointy SQLite; batch wznawiamy jawnym `--resume`. Udany raport batch jest końcowy. Batch zapisuje coverage ze stanami `ok`, `low_n`, `failed`, `inactive`, `not_in_snapshot`; `low_n` zachowuje grupowy fallback. Nowy snapshot musi faktycznie zawierać wsparcie żądanych linii — brak w snapshotcie nie jest nieaktywnością w GTFS.
+
+`ModelRegistry.resolve(..., leave_line_out=True)` używa tylko global+grupa, również po późniejszym dopasowaniu route-level. Zwykła symulacja może wczytać route overrides. `CalibrationAPI` filtruje route przed S/objective, cache'uje graf i utrzymuje procesy dla replikacji; nie wyznacza celu na valid. Warunek `observed` służy dopasowaniu na calib. Prognozy OOS dostają zamiast rzeczywistych końców kursów losowania z banku zbudowanego **wyłącznie z sześciu linii treningowych**; losowanie poprzednika jest niezależne od zakresu wybranych linii.
+
+Leave-line-out zapisuje osobną migawkę `m3-v1-predictions` **przed** odczytaniem opóźnień odłożonych linii do oceny. Wynik `m3-v1` zawiera RMSE średniej MC, opisowy KS rozkładów, ogony, sigma błędu odstępu po pozycji/godzinie oraz slope. Poprzednicy są ustaleni w pełnym GTFS; brak autobusu nie tworzy pary z dalszym poprzednikiem. Małe biny są niewyznaczone. KS nie służy testowi z niezależnymi obserwacjami; krzywe na trzech dniach valid nie dają mocnego CI. Global i grupy nie były ponownie dobierane po tej ocenie.
+
+Po nowych dniach zachowaj global/grupy i calib: `calibration_identity` porównuje SHA sieci, surowych dni calib, boundary i wsparcia, a nowe pliki valid nie zmieniają tej tożsamości. Nowa ocena dostaje nowy katalog; starych prognoz nie nadpisujemy. Przed nową prognozą valid sprawdzamy zgodność GTFS z utrwalonymi kluczami i czasami planowymi.
+
+### Commit modeli i odblokowanie N
+
+Aktualne `configs/calib/loo_freeze.yaml` ma `lol_frozen: true`, commit modeli `dda08506` i SHA wyniku. Poniższa komenda opisuje procedurę dla **nowej** wersji; istniejącego zamrożenia nie nadpisuje. Po commicie zawierającym global/groups tej wersji wykonaj:
+
+```bash
+uv run --no-sync -m krakbus.calib.freeze predictions \
+  --registry configs/calib \
+  --artifact data/processed/calib/leave_line_out/m3-v1 \
+  --model-commit "$(git rev-parse HEAD)"
+```
+
+Polecenie sprawdza zawartość obu YAML w podanym commicie przez `git show` i zgodność SHA artefaktu, a dopiero potem tworzy `configs/calib/loo_freeze.yaml`. Ten plik należy także zacommitować. Batch oraz publiczne `calibrate-route`/`python -m krakbus.calib.route_cli` odmawiają dopasowania194/494/139/138/123/**704** bez pasującego zamrożenia. `krakbus.calib.fit` jest wewnętrznym legacy implementatorem; publicznym wejściem jest `route_cli`.
+
+Nowe polecenia konsolowe wymagają odświeżenia instalacji projektu (`uv sync --offline` przy dostępnych zależnościach). Odświeżenie zakończono poza sandboxem po przejściowym błędzie mechanizmu uprawnień; nowe wejścia CLI działają. Przywrócono także grupę geodata. Moduły podane wyżej działają przez `uv run --no-sync`.
