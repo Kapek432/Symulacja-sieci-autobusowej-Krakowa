@@ -1,0 +1,106 @@
+scopes:
+  pilot:
+  - '179'
+  corridor:
+  - '179'
+  - '169'
+  - '174'
+  - '173'
+  - '144'
+  - '124'
+  city: null
+periods:
+  szczyt_rano:
+  - 7
+  - 9
+  szczyt_pop:
+  - 15
+  - 18
+model:
+  drift_s_per_min:
+    szczyt_rano: 3.5
+    szczyt_pop: 4.5
+    poza: 3.0
+  day_effect_sd_s: 1.5219844308832202
+  u:
+    spatial: independent
+    window_s: 900
+    sigma_s: 26.944233466059703
+    rho: 0.7329296895039855
+  eta:
+    df: 3.0
+    scale_s: 15.0
+  loop:
+    l_min_s: 60.0
+    delta_mean_s: 20.0
+    delta_sd_s: 20.0
+  gamma: 0.0
+boundary: observed
+seed: 0
+calibration:
+  schema_version: 1
+  calibration_identity:
+    days:
+    - '2026-10-05'
+    - '2026-10-07'
+    - '2026-10-09'
+    - '2026-10-12'
+    - '2026-10-13'
+    files:
+      boundary.parquet: 3bfebbbd5657e49160da8fd90f77d41f3e1f13f40e44515281edd43156474fe9
+      network/2026-10-05/segments.parquet: c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a
+      network/2026-10-05/stop_times.parquet: 5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002
+      network/2026-10-05/trips.parquet: 73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c
+      network/2026-10-07/segments.parquet: c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a
+      network/2026-10-07/stop_times.parquet: 5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002
+      network/2026-10-07/trips.parquet: 73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c
+      network/2026-10-09/segments.parquet: 80a048806b95822cf9e7a0ddb97b9f51806042985e1255ff592df7489fe6a9b7
+      network/2026-10-09/stop_times.parquet: b101fcc8a82c2a521671665af1c00649599ba4af8dfc9d9e784a7245a767b7be
+      network/2026-10-09/trips.parquet: 46a44e93af22b210bb044783688972d53963af98fa45f644136a551dc6f957da
+      network/2026-10-12/segments.parquet: 2eed5044857ee132a4b1da33208c840f16b8305b874d0547f0c9c1cb623b3a75
+      network/2026-10-12/stop_times.parquet: 43da1f570e6fde6f035c0631b222ad92e2000960e1e77a4f1910d09423f7d34d
+      network/2026-10-12/trips.parquet: 3aaa64e1fdeddd0b6a3e925857f8fa88183a463213cfb8c5ad4b4f979139a029
+      network/2026-10-13/segments.parquet: be8f8431ad4cdbc5c6be60473773f3197b019a692b6f9d2636adb182d753ef27
+      network/2026-10-13/stop_times.parquet: 5c9c31b84ee74eccc42ec73bbc379f76eb2f94d2427537d031639234aa3ebc3e
+      network/2026-10-13/trips.parquet: 35216ccfcb82e8541827a942657b6ac51fe616e0c6550b81a429878f7b5bef0b
+      observed.parquet: 8ab9d804f39dcf93e9621b1a3698cf9092c6155b5b33b58330178a55baf2f0dc
+      raw/chains/2026-10-05.parquet: ff5341642e85fdaf9bbd2426f1f1be6818451e07e9c66c4745f9e6bbb6e2917c
+      raw/chains/2026-10-07.parquet: 503d08d8e71a58060af579e4766cfbb98c88642a752d960d453d8b36362ad81a
+      raw/chains/2026-10-09.parquet: f8011fb6fa043fc24cc362e752e611fb2081a9cc72b7500d6cc76e35353da0a7
+      raw/chains/2026-10-12.parquet: 4b5b47ed2ba9eb9120ecb76f447845ea69863bdc7c7065277f366faecb5b996a
+      raw/chains/2026-10-13.parquet: ca8ca149cba38b8fa7fb01ee8691d0c62542f0bac2fdd3582b8dab3593642cbd
+      raw/events/2026-10-05.parquet: 6fcca50b096bed1cb00dd27b10a64c2213fe5a26e4f87188776ad32cfe060a0d
+      raw/events/2026-10-07.parquet: 1a418aa8d24049ffa216b5f245e22d70085a1d3d7455c06a57072ac1079588bf
+      raw/events/2026-10-09.parquet: b590241ecaf1b121c40ad2f29bd68980eb252a59eb0f129a54999fbb94db290d
+      raw/events/2026-10-12.parquet: 7646e050eee7be5ee5fba58fe483c12ff60b6d18366c1b1b4bc8169cc2e085f5
+      raw/events/2026-10-13.parquet: 1c686d52289e7b1ccf40b1593cbdc3d9ebc45937fdd4678e142a91f5089b5b96
+      sim.yaml: d4bcf36c4e336fb3daa0957d880acf748abdc05e879e3e3bb165956e2c4e702f
+      support/loops.parquet: dc50616a316462237f27ca6b817c71e7899f9b50c6b51e08ac78d367e8dbc309
+      support/segments.parquet: 92aea42d54faf926cfd54568c1db12c31b775f034714cebdb84a157084d17508
+  status: frozen_for_validation
+  training_routes:
+  - '124'
+  - '144'
+  - '169'
+  - '173'
+  - '174'
+  - '179'
+  excluded_routes:
+  - '123'
+  - '138'
+  - '139'
+  - '194'
+  - '494'
+  - '704'
+  source_fit_prepared_sha256: 71ddbb20f44197fa7dfd434ccbd2df5b43d989b8d68cbb861c2c66d4800f37e4
+  source_model_sha256: 51d5bb59d7a5bfdb0436c86ae54c8db90f2911aede6eb2560745e26826a8fc83
+  training_snapshot_sha256: 1405ee98407ee2165efeb33ac2df14c5386dbc78b2bc472c52738a1d0dd5fed9
+  selection: minimum training d; gamma=0, blocking_gain=0 after conditional comparison
+    below 2% material threshold
+  identifiability: Operational point, not unique parameter identification. Profile
+    compensations; MC30 mean delta vs warm -0.015625, 95% MC bootstrap [-0.034994,0.004069].
+    No parameter CI.
+  interaction_policy:
+    gamma_scope: route
+    clearance_window_s: 20.0
+    blocking_gain: 0.0

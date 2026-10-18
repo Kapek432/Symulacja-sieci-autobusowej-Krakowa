@@ -4,7 +4,7 @@ import numpy as np
 
 from krakbus.sim.network import Network
 from krakbus.sim.noise import Noise
-from krakbus.sim.params import OFF_PEAK, ModelParams
+from krakbus.sim.params import OFF_PEAK, ModelParams, local_params
 
 
 def base_increments(net: Network, noise: Noise, model: ModelParams) -> np.ndarray:
@@ -19,6 +19,13 @@ def base_increments(net: Network, noise: Noise, model: ModelParams) -> np.ndarra
     drift = np.full(len(st), model.drift_s_per_min[OFF_PEAK])
     for name, (h0, h1) in model.periods.items():
         drift[(hour >= h0) & (hour < h1)] = model.drift_s_per_min[name]
+    if model.routes:
+        route_of_row = net.trips.loc[st.trip_id, "route_id"].astype(str).to_numpy()
+        for route, local in model.routes.items():
+            mask = route_of_row == route
+            drift[mask] = local.drift_s_per_min[OFF_PEAK]
+            for name, (h0, h1) in model.periods.items():
+                drift[mask & (hour >= h0) & (hour < h1)] = local.drift_s_per_min[name]
     seg = st["seg_id"].to_numpy()
     has = seg >= 0
     u = np.zeros(len(st))
@@ -36,3 +43,10 @@ def loop_departure(
 ) -> np.ndarray | float:
     """Opoznienie odjazdu nastepnego kursu: max(opoznienie na koncu + l_min - zapas, delta)."""
     return np.maximum(end_delay + l_min_s - layover_s, delta)
+
+
+def trip_l_min(net: Network, model: ModelParams) -> np.ndarray:
+    """Reguła pętli według linii nadchodzącego kursu, także przy zmianie linii."""
+    return np.array(
+        [local_params(model, r).loop.l_min_s for r in net.trips.route_id], dtype=float
+    )

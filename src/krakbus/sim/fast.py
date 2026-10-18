@@ -2,13 +2,15 @@
 
 import numpy as np
 
-from krakbus.sim.model import base_increments, loop_departure
+from krakbus.sim.model import base_increments, loop_departure, trip_l_min
 from krakbus.sim.network import Network, chain_order
 from krakbus.sim.noise import Noise
 from krakbus.sim.params import ModelParams
 
 
-def _offsets(inc: np.ndarray, trip_of_row: np.ndarray, row_start: np.ndarray) -> np.ndarray:
+def _offsets(
+    inc: np.ndarray, trip_of_row: np.ndarray, row_start: np.ndarray
+) -> np.ndarray:
     """Suma przyrostow od poczatku kursu do wiersza, bez przyrostu z samego wiersza."""
     before = np.cumsum(inc) - inc
     return before - before[row_start[trip_of_row]]
@@ -42,7 +44,9 @@ def run_fast(
         ValueError: gamma != 0.
     """
     if model.gamma != 0:
-        raise ValueError("szybka sciezka liczy tylko gamma = 0; dla gamma != 0 silnik simpy")
+        raise ValueError(
+            "szybka sciezka liczy tylko gamma = 0; dla gamma != 0 silnik simpy"
+        )
     trips = net.trips
     row_start = trips["row_start"].to_numpy()
     n_rows = trips["n_rows"].to_numpy()
@@ -50,6 +54,7 @@ def run_fast(
     off = _offsets(base_increments(net, noise, model), trip_of_row, row_start)
     last_row = row_start + n_rows - 1
     layover = trips["layover_in_s"].to_numpy(float)
+    l_min = trip_l_min(net, model)
     start = noise.delta.astype(float).copy()
     for p, d0 in starts.items():
         start[p] = d0
@@ -64,7 +69,9 @@ def run_fast(
         d = start[p]
         inner = q >= 0
         end = dep[q[inner]] + off[last_row[q[inner]]]
-        d[inner] = loop_departure(end, layover[p[inner]], model.loop.l_min_s, noise.delta[p[inner]])
+        d[inner] = loop_departure(
+            end, layover[p[inner]], l_min[p[inner]], noise.delta[p[inner]]
+        )
         dep[p] = d
     delay = np.full(len(net.stop_times), np.nan)
     simulated = ~np.isnan(dep)[trip_of_row]

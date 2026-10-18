@@ -5,7 +5,7 @@ from collections.abc import Generator
 import numpy as np
 import simpy
 
-from krakbus.sim.model import base_increments, loop_departure
+from krakbus.sim.model import base_increments, loop_departure, trip_l_min
 from krakbus.sim.network import Network, chain_order
 from krakbus.sim.noise import Noise
 from krakbus.sim.params import ModelParams
@@ -39,7 +39,7 @@ def run_simpy(
     n_rows = trips["n_rows"].to_numpy()
     line = list(zip(trips["route_id"].to_numpy(), trips["direction_id"].to_numpy()))
     layover = trips["layover_in_s"].to_numpy(float)
-    l_min, gamma = model.loop.l_min_s, model.gamma
+    l_min, gamma = trip_l_min(net, model), model.gamma
     delay = np.full(len(st), np.nan)
     last: dict[tuple, tuple[float, float]] = {}
     env = simpy.Environment()
@@ -48,7 +48,9 @@ def run_simpy(
         end_delay = np.nan
         for p, prev_sel in chain:
             if prev_sel >= 0:
-                d = float(loop_departure(end_delay, layover[p], l_min, noise.delta[p]))
+                d = float(
+                    loop_departure(end_delay, layover[p], l_min[p], noise.delta[p])
+                )
             else:
                 d = starts.get(p, float(noise.delta[p]))
             for j in range(row_start[p], row_start[p] + n_rows[p]):

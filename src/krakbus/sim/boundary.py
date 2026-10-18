@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from krakbus.sim.model import loop_departure
+from krakbus.sim.model import loop_departure, trip_l_min
 from krakbus.sim.network import Network
 from krakbus.sim.noise import Noise
 from krakbus.sim.params import ModelParams
@@ -48,5 +48,9 @@ def boundary_starts(
         return dict(zip(cand.tolist(), delta.tolist()))
     obs = trips["prev_trip"].iloc[cand].map(end_delays).to_numpy(float)
     lay = trips["layover_in_s"].to_numpy(float)[cand]
-    start = np.where(np.isnan(obs), delta, loop_departure(obs, lay, model.loop.l_min_s, delta))
+    start = np.where(
+        np.isnan(obs),
+        delta,
+        loop_departure(obs, lay, trip_l_min(net, model)[cand], delta),
+    )
     return dict(zip(cand.tolist(), start.tolist()))
