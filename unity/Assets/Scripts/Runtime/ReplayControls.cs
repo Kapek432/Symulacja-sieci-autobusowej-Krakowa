@@ -1,0 +1,201 @@
+using System.Collections.Generic;
+using BusReplay.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace BusReplay
+{
+    /// <summary>Gest zaczety nad UI nie moze po opuszczeniu panelu sterowac mapa.</summary>
+    public sealed class ReplayPointerGate
+    {
+        bool captured;
+        public bool BlocksWorldInput { get; private set; }
+
+        public void Update(bool overUi, bool pressed, bool held)
+        {
+            if (overUi && pressed) captured = true;
+            BlocksWorldInput = overUi || captured;
+            // Blokada obowiazuje jeszcze w klatce puszczenia przycisku.
+            if (!held) captured = false;
+        }
+    }
+
+    /// <summary>Sterowanie wspolnym zegarem replayu, bez zmiany Time.timeScale.</summary>
+    [DefaultExecutionOrder(-1000)]
+    public class ReplayControls : MonoBehaviour
+    {
+        static ReplayControls current;
+        readonly ReplayPointerGate pointerGate = new ReplayPointerGate();
+        readonly List<Rect> screenRects = new List<Rect>();
+        readonly Vector3[] corners = new Vector3[4];
+        readonly Dictionary<float, Image> speedImages = new Dictionary<float, Image>();
+        readonly Color idleColor = new Color(.18f, .22f, .28f, 1);
+        readonly Color activeColor = new Color(.04f, .43f, .55f, 1);
+        ReplayApp app;
+        SelectionPanel selection;
+        RectTransform panel;
+        Slider timeline;
+        TMP_Text pauseLabel;
+        bool lastPaused;
+        float lastSpeed = -1;
+
+        public static bool WorldInputBlocked => current != null && current.pointerGate.BlocksWorldInput;
+
+        public void Init(ReplayApp replay, SelectionPanel selectionPanel)
+        {
+            app = replay;
+            selection = selectionPanel;
+            current = this;
+            var canvas = HudView.CreateCanvas(transform, "PlaybackCanvas", 12);
+            canvas.gameObject.AddComponent<GraphicRaycaster>();
+            if (EventSystem.current == null)
+            {
+                var events = new GameObject("ReplayEventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+                events.transform.SetParent(transform, false);
+            }
+
+            panel = ImageRect(canvas.transform, "PlaybackPanel", new Color(.035f, .045f, .065f, .94f));
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0);
+            panel.anchoredPosition = new Vector2(0, 20);
+            panel.sizeDelta = new Vector2(980, 156);
+
+            var pause = MakeButton("Pause", "Pauza", 24, 130);
+            pause.onClick.AddListener(() => { app.Clock.Paused = !app.Clock.Paused; Refresh(); });
+            pauseLabel = pause.GetComponentInChildren<TMP_Text>();
+            MakeButton("Restart", "Od początku", 166, 172).onClick.AddListener(app.Restart);
+            foreach (float speed in new[] { 1f, 10f, 60f })
+            {
+                float x = speed == 1 ? 370 : speed == 10 ? 478 : 586;
+                var button = MakeButton("Speed" + speed, "×" + speed, x, 96);
+                speedImages.Add(speed, button.GetComponent<Image>());
+                float value = speed;
+                button.onClick.AddListener(() => { app.Clock.Speed = value; Refresh(); });
+            }
+
+            timeline = MakeTimeline();
+            timeline.onValueChanged.AddListener(value => app.SeekNormalized(value));
+            MakeTimeLabel("RangeStart", app.Clock.TMin, TextAlignmentOptions.MidlineLeft, 24);
+            MakeTimeLabel("RangeEnd", app.Clock.TMax, TextAlignmentOptions.MidlineRight, 656);
+            app.TimeChanged += Refresh;
+            Refresh();
+        }
+
+        Button MakeButton(string name, string label, float x, float width)
+        {
+            var rect = ImageRect(panel, name, idleColor);
+            Place(rect, x, 94, width, 44);
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = rect.GetComponent<Image>();
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            var text = HudView.MakeText(rect, "Text", 25, TextAlignmentOptions.Center);
+            Stretch(text.rectTransform);
+            text.text = label;
+            return button;
+        }
+
+        Slider MakeTimeline()
+        {
+            var root = new GameObject("Timeline", typeof(RectTransform));
+            root.transform.SetParent(panel, false);
+            var rect = (RectTransform)root.transform;
+            Place(rect, 24, 38, 932, 36);
+            var track = ImageRect(rect, "Track", new Color(.30f, .35f, .42f));
+            track.anchorMin = new Vector2(0, .5f);
+            track.anchorMax = new Vector2(1, .5f);
+            track.sizeDelta = new Vector2(0, 10);
+            track.anchoredPosition = Vector2.zero;
+            var fill = ImageRect(track, "Fill", new Color(.13f, .66f, .76f));
+            Stretch(fill);
+            var handle = ImageRect(rect, "Handle", Color.white);
+            // Slider steruje pionowymi kotwicami 0..1; bez dodatkowego rozciagania.
+            handle.sizeDelta = new Vector2(18, 0);
+            var slider = root.AddComponent<Slider>();
+            slider.minValue = 0;
+            slider.maxValue = 1;
+            slider.fillRect = fill;
+            slider.handleRect = handle;
+            slider.targetGraphic = handle.GetComponent<Image>();
+            slider.navigation = new Navigation { mode = Navigation.Mode.None };
+            slider.interactable = app.Clock.Duration > 0;
+            return slider;
+        }
+
+        void MakeTimeLabel(string name, double time, TextAlignmentOptions alignment, float x)
+        {
+            var label = HudView.MakeText(panel, name, 22, alignment);
+            Place(label.rectTransform, x, 4, 300, 30);
+            label.text = PlaybackClock.LocalHms(time, app.Positions.LocalOffsetS);
+        }
+
+        static RectTransform ImageRect(Transform parent, string name, Color color)
+        {
+            var image = new GameObject(name).AddComponent<Image>();
+            image.transform.SetParent(parent, false);
+            image.color = color;
+            return image.rectTransform;
+        }
+
+        static void Place(RectTransform rect, float x, float y, float width, float height)
+        {
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.zero;
+            rect.anchoredPosition = new Vector2(x, y);
+            rect.sizeDelta = new Vector2(width, height);
+        }
+
+        static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+
+        void Update()
+        {
+            var mouse = Mouse.current;
+            if (mouse == null) { pointerGate.Update(false, false, false); return; }
+            screenRects.Clear();
+            GetScreenRects(screenRects);
+            if (selection != null) selection.GetScreenRects(screenRects);
+            Vector2 position = mouse.position.ReadValue();
+            bool over = screenRects.Exists(rect => rect.Contains(position));
+            bool pressed = mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame;
+            bool held = mouse.leftButton.isPressed || mouse.rightButton.isPressed || mouse.middleButton.isPressed;
+            pointerGate.Update(over, pressed, held);
+        }
+
+        void LateUpdate() => Refresh();
+
+        public void Refresh()
+        {
+            if (app == null || app.Clock == null || timeline == null) return;
+            timeline.SetValueWithoutNotify((float)app.Clock.NormalizedTime);
+            if (lastSpeed != app.Clock.Speed || lastPaused != app.Clock.Paused)
+            {
+                lastSpeed = app.Clock.Speed;
+                lastPaused = app.Clock.Paused;
+                pauseLabel.text = lastPaused ? "Wznów" : "Pauza";
+                foreach (var pair in speedImages)
+                    pair.Value.color = pair.Key == lastSpeed ? activeColor : idleColor;
+            }
+        }
+
+        public void GetScreenRects(List<Rect> into)
+        {
+            if (panel == null || !gameObject.activeInHierarchy) return;
+            panel.GetWorldCorners(corners);
+            into.Add(Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y));
+        }
+
+        void OnDisable() { if (current == this) current = null; }
+        void OnEnable() { if (app != null) current = this; }
+        void OnDestroy()
+        {
+            if (app != null) app.TimeChanged -= Refresh;
+            if (current == this) current = null;
+        }
+    }
+}

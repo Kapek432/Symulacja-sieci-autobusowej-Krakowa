@@ -45,7 +45,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 ### Faza 2 — replay dnia (‖ M3–M4)
 
 - [x] Wiele pojazdów naraz — 537 pojazdów, ok. 508 widocznych (replay v1, 16.10)
-- [ ] Suwak czasu / przyspieszenie (×10, ×60)
+- [x] Suwak czasu, pauza/wznowienie, powrót na początek oraz prędkości ×1, ×10 i ×60 — issue #2 (18.10); przewijanie odświeża flotę i zaznaczenie także podczas pauzy.
 - [x] Etykieta czasu symulacji
 - [ ] Podmiana sample → pełny eksport z DES
 

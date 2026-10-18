@@ -17,6 +17,7 @@ namespace BusReplay
         ReplayApp app;
         HudView hud;
         SelectionPanel selection;
+        ReplayControls controls;
         readonly List<TextMeshPro> pool = new List<TextMeshPro>();
         readonly NetworkStop[] assigned = new NetworkStop[PoolSize];
         readonly float[] assignedHeight = new float[PoolSize];
@@ -24,11 +25,12 @@ namespace BusReplay
         readonly List<Rect> blocked = new List<Rect>();
         float nextRefresh;
 
-        public void Init(ReplayApp replay, HudView hudView, SelectionPanel panel)
+        public void Init(ReplayApp replay, HudView hudView, SelectionPanel panel, ReplayControls playbackControls = null)
         {
             app = replay;
             hud = hudView;
             selection = panel;
+            controls = playbackControls;
             for (int i = 0; i < PoolSize; i++)
             {
                 var go = new GameObject("StopLabel" + i);
@@ -80,6 +82,7 @@ namespace BusReplay
             blocked.Clear();
             if (hud != null) hud.GetScreenRects(blocked);
             if (selection != null) selection.GetScreenRects(blocked);
+            if (controls != null) controls.GetScreenRects(blocked);
 
             candidates.Clear();
             foreach (var st in app.Network.Stops)

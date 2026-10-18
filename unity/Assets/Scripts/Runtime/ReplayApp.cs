@@ -20,6 +20,7 @@ namespace BusReplay
         public PlaybackClock Clock { get; private set; }
         public BusFleet Fleet { get; private set; }
         public event Action Loaded;
+        public event Action TimeChanged;
 
         void Start()
         {
@@ -69,7 +70,9 @@ namespace BusReplay
             hud.Init(this);
             var panel = new GameObject("SelectionPanel").AddComponent<SelectionPanel>();
             panel.Init(this);
-            new GameObject("StopLabels").AddComponent<StopLabels>().Init(this, hud, panel);
+            var controls = new GameObject("PlaybackControls").AddComponent<ReplayControls>();
+            controls.Init(this, panel);
+            new GameObject("StopLabels").AddComponent<StopLabels>().Init(this, hud, panel, controls);
             Loaded?.Invoke();
         }
 
@@ -91,10 +94,28 @@ namespace BusReplay
             ErrorOverlay.Show(msg);
         }
 
+        public void SeekNormalized(double fraction)
+        {
+            Clock.SeekNormalized(fraction);
+            RefreshReplay();
+        }
+
+        public void Restart()
+        {
+            Clock.Restart();
+            RefreshReplay();
+        }
+
+        void RefreshReplay()
+        {
+            Fleet.Tick(Clock.T);
+            TimeChanged?.Invoke();
+        }
+
         void Update()
         {
             if (Clock == null) return;
-            Clock.Advance(Time.deltaTime);
+            Clock.Advance(Time.unscaledDeltaTime);
             Fleet.Tick(Clock.T);
         }
     }
