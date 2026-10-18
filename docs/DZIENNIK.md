@@ -32,6 +32,32 @@ Zasady:
 ---
 
 
+
+## 2026-10-18 — sterowanie czasem replayu Unity (U, issue #2)
+
+**Kto:** Kacper Lipiec
+**Commity:** c0282a30
+
+Zrobione:
+- Panel pauza/wznowienie, powrót na początek, prędkości ×1, ×10 i ×60 oraz suwak całego zakresu eksportu. Przewijanie działa w obie strony podczas pauzy i od razu odświeża flotę oraz dane zaznaczonego autobusu.
+- Zegar z walidacją wejść, ograniczeniem przewijania do zakresu i obsługą eksportu z jedną chwilą. Ostatnia próbka jest dostępna przed zawinięciem pętli.
+- Gest rozpoczęty nad panelem blokuje kamerę i zaznaczanie mapy również poza panelem, do klatki puszczenia przycisku. Etykiety przystanków omijają panel. Instrukcja obsługi w UNITY_MCP.md, punkt fazy 2 oznaczony jako gotowy.
+
+Decyzje:
+- Pauza i restart zachowują wybrane tempo; restart zachowuje również pauzę. Jeden zegar dla całej floty, oparty na Time.unscaledDeltaTime, bez zmiany Time.timeScale.
+- UI powstaje w runtime z istniejącego uGUI i Input System. Nie zmieniano sceny, eksportów ani assetów fontu. Suwak nie zapisuje zaokrąglonej wartości z powrotem do zegara podczas samego odświeżania.
+
+Sprawdzone:
+- Unity MCP run_tests (EditMode): 47/47 testów passed, job c0ef893682cb4dd88c6ef0b494f569e4. Zakres: zegar, przewijanie w obie strony, natychmiastowa aktualizacja floty/zaznaczenia, przyciski, geometria suwaka, przejęcie gestu i blokady odbiorców wejścia.
+- Play Mode w Unity 6000.6.6f1, scena BusReplay, sample obs_peak30 z repo: 537 pojazdów; po skoku na około 75% zakresu porównanie całej floty z próbkowaniem danych dało 0 rozbieżności. Kliknięcia myszy potwierdziły pauzę, ×60, suwak i zachowanie zaznaczenia. Osobne wywołanie przycisków działającej sceny potwierdziło ×1/×10/×60, restart i wznowienie.
+- Review wykrył za wysoki uchwyt suwaka; poprawiono go i potwierdzono testem regresji RED/GREEN oraz obrazem Game View.
+- `uv run --no-sync pytest -q`: 274 passed (76.30 s); `uv run --no-sync ruff check src tests`: bez błędów. `git diff --check`: bez błędów.
+
+Otwarte / dalej:
+- Automatyzacja natywnego przeciągania myszy nie dostarczyła wiarygodnej próby rozpoczęcia gestu na suwaku i zakończenia poza panelem; ten scenariusz pokrywają testy przejęcia gestu i blokad kamery/zaznaczenia, ale warto powtórzyć go ręcznie przed demonstracją.
+- Kolejne zadania toru U: pełny eksport z DES, porównanie obs/sim, modele autobusów i przystanków oraz kontekst miasta. M4 pozostaje osobnym torem.
+
+
 ## 2026-10-18 — domknięcie M3: diagnostyka, grupy, batch i zamrożony leave-line-out
 
 **Kto:** Kacper Lipiec

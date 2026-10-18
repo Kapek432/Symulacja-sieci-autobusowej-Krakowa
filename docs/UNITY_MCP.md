@@ -87,4 +87,17 @@ Ponizsze kroki eksportu sa potrzebne dopiero przy przygotowywaniu wlasnego zesta
 
 Sterowanie kamera: lewy przycisk (przeciaganie) albo WASD = przesuw, kolko = zoom (150–25000 m), prawy przycisk (przeciaganie) = obrot. Klik w autobus otwiera panel z danymi. Nazwy przystankow pojawiaja sie ponizej 1500 m wysokosci kamery. Domyslnie predkosc x10, odtwarzanie w petli; kolor wg opoznienia (zielony -> zolty -> czerwony, niebieski = przed czasem, szary = brak danych).
 
+### Sterowanie czasem replayu
+
+Po kliknięciu Play na dole ekranu pojawia się panel sterowania:
+
+- **Pauza / Wznów** zatrzymuje i uruchamia wspólny zegar wszystkich autobusów.
+- **Od początku** wraca do początku eksportu, zachowując wybraną prędkość i stan pauzy.
+- **×1, ×10, ×60** wybiera tempo odtwarzania. Domyślnie obowiązuje ×10.
+- **Suwak** przewija w obie strony, również podczas pauzy. Pozycje autobusów i panel zaznaczonego pojazdu odświeżają się od razu; zaznaczenie znika, jeśli pojazd nie jest widoczny w nowej chwili. Pod suwakiem widnieje zakres czasu eksportu.
+
+Gest rozpoczęty nad panelem blokuje sterowanie mapą aż do puszczenia przycisku, także po opuszczeniu panelu. Zegar używa czasu rzeczywistego i nie zmienia `Time.timeScale`. Po przekroczeniu końca danych replay wraca w pętli; dla eksportu z jedną chwilą suwak jest nieaktywny.
+
+Przed zmianą skryptów wyłącz Play, poczekaj na kompilację i uruchom scenę ponownie. Przeładowanie domeny podczas Play może wyzerować wczytany stan replayu.
+
 Testy: Python `uv run pytest`; Unity EditMode przez Window > General > Test Runner albo MCP `run_tests`.
