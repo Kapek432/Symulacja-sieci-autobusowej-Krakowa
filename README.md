@@ -4,8 +4,10 @@ Propagacja opóźnień w sieci autobusowej Krakowa: symulacja zdarzeń dyskretny
 
 - Temat (dla prowadzącego): [`TEMAT.md`](TEMAT.md)
 - Plan realizacji i kamienie milowe: [`docs/PLAN_REALIZACJI.md`](docs/PLAN_REALIZACJI.md)
+- Zbiorcze wyniki i wnioski M3: [`docs/WYNIKI_M3.md`](docs/WYNIKI_M3.md).
 - Dziennik prac (co zrobione, decyzje; wpis po każdej implementacji): [`docs/DZIENNIK.md`](docs/DZIENNIK.md)
 - Opis skryptów danych: [`sandbox/gtfs-experiments/README_skrypty.md`](sandbox/gtfs-experiments/README_skrypty.md)
+- Kalibracja M3 i aktualizacja po dopływie dni: [`docs/KALIBRACJA.md`](docs/KALIBRACJA.md). Przygotowanie/fit: `prepare-calibration`, `calibrate-route`, `calibrate-corridor`, `refine-calibration`; diagnostyka: `validate-calibration`, `assess-calibration`, `screen-calibration`, `compare-sensitivity`, `profile-calibration`. Komendy uruchamiamy przez `uv run`.
 - NMT i ortofotomapa do Unity: [`docs/GEOPORTAL.md`](docs/GEOPORTAL.md), komenda `uv run --group geodata fetch-geoportal --bbox XMIN YMIN XMAX YMAX` (EPSG:2180).
 
 ## Szybki start

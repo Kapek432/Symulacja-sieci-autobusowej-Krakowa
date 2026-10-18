@@ -1,6 +1,6 @@
 # M3 — projekt kalibracji i pierwszy etap implementacji
 
-Data: 18.10.2026. Status: projekt do przeglądu; split nie jest jeszcze zamrożony, kalibracja nie została uruchomiona.
+Data: 18.10.2026. Status: zaakceptowany do realizacji; etap A wdrożony 18.10.2026. Split zamrożony, przygotowane wejścia i S; etap B ma lokalny pilot Optuny 179 z baseline i wznowieniem. Wspólna kalibracja korytarza i pozostałe etapy M3 pozostają otwarte.
 
 Podstawa: [M3](../../milestones/M3_kalibracja.md), decyzje 2–9 z [planu](../../PLAN_REALIZACJI.md). Celem M3 jest powtarzalna kalibracja 179, wspólnych zakłóceń na korytarzu oraz API pod kolejne linie, z oddzielną walidacją. Unity jest osobnym torem Bartka.
 
@@ -38,9 +38,22 @@ To propozycja wykorzystująca tylko daty, statusy i pokolenia rozkładu. Nie zmi
 
 `prepare-calibration` ma najpierw wyświetlić propozycję i pokrycie. Jawny tryb zamrożenia tworzy `configs/days_split.yaml` dopiero przy rozpoczęciu przygotowania pierwszego fitu. Plik zachowuje kompatybilne klucze `calib`, `valid`, `excluded` oraz dodaje wersję schematu, czas UTC, hash manifestu przy zamrożeniu i per-day odciski wejść. Dnia provisional nie wpisujemy na stałe do excluded.
 
-Kwalifikacja M3 wymaga jednocześnie roli i statusu complete oraz dnia roboczego bez wykluczenia specjalnego. Nowy pełny dzień spoza zamrożonego calib może wejść tylko do valid. Pełne weekendy nadal są odfiltrowane z tej kalibracji.
+Kwalifikacja M3 wymaga jednocześnie roli i statusu complete oraz dnia roboczego bez wykluczenia specjalnego. W ramach istniejącej wersji splitu nowy pełny dzień spoza zamrożonego calib może wejść tylko do valid; rozszerzenie calib wymaga nowej wersji opisanej poniżej. Pełne weekendy nadal są odfiltrowane z tej kalibracji.
 
-Migawka lokalnego eksperymentu w `data/processed/calib/<experiment_id>/` zawiera listę dni, hash configu splitu, fingerprinty manifestu oraz SHA-256 plików events/chains użytych dni. Każdy późniejszy artefakt wskazuje tę migawkę. Zmiana wejść istniejącego dnia calib powoduje błąd i wymaga świadomego utworzenia nowej migawki; dodanie nowego dnia valid nie unieważnia samo w sobie danych calib. Nie wystarczy porównywać całego bieżącego hasha manifestu z hashem zamrożenia.
+Migawka lokalnego eksperymentu w `data/processed/calib/<experiment_id>/` zawiera listę dni, hash configu splitu, fingerprinty manifestu oraz SHA-256 plików events/chains użytych dni. Każdy późniejszy artefakt wskazuje tę migawkę. Próba użycia zmienionych źródeł dnia calib pod identyfikatorem starej migawki powoduje błąd i wymaga nowej migawki; sam stary eksperyment nadal korzysta ze swoich utrwalonych danych. Dodanie nowego dnia valid nie unieważnia samo w sobie danych calib. Nie wystarczy porównywać całego bieżącego hasha manifestu z hashem zamrożenia.
+
+### Aktualizacja po dopływie nowych dni
+
+Zamrożenie dotyczy konkretnej wersji eksperymentu, nie całego projektu na zawsze. Przygotowanie ma obsługiwać dwa niezależne scenariusze:
+
+1. **Odświeżenie walidacji bez ponownego fitu.** Po `build-events` komenda przygotowania wykrywa nowe pełne dni robocze i dni, które przeszły z provisional do complete. Domyślnie są kandydatami valid; istniejąca lista calib i jej przygotowane dane pozostają bez zmian. Raport pokazuje dodane, nadal niepełne i wykluczone dni oraz nowe pokolenia GTFS. Uruchomienie walidacji tworzy nowy wynik z jawną listą faktycznie użytych dni, zamiast nadpisania starego raportu.
+2. **Rozszerzenie kalibracji.** Osobny jawny tryb tworzy nową wersję splitu z identyfikatorem rodzica i nowy experiment_id. Użytkownik wskazuje dodatkowe dni, a komenda weryfikuje status, dzień roboczy, wykluczenia i pokolenie GTFS. Przed zapisem pokazuje różnicę calib/valid oraz pokrycie warstw; zwykłe ponowienie nie zmienia przypisań. Oryginalne dni hold-out pozostają valid. Dni, które wykorzystano już do oceny modelu, nie są automatycznie przenoszone do calib; taki nowy projekt badania wymaga odrębnego hold-outu i jawnej informacji o utracie niezależności wcześniejszej walidacji.
+
+Wersje splitu zapisujemy jako niezmienne pliki `configs/calib/splits/<split_id>.yaml`. `configs/days_split.yaml` pozostaje pełną, kompatybilną kopią aktualnie wybranej wersji dla istniejącego pipeline'u; przełączenie aktywnej wersji jest jawne. Eksperyment zawsze wskazuje konkretny split_id i własny snapshot, a nie tylko ten aktywny plik. Poprzednia wersja może być odtworzona po identyfikatorze.
+
+Snapshot zawiera także utrwalone dane przygotowane do objective (zdarzenia, pary porównania, kontekst rozkładu i warunki brzegowe), a nie wyłącznie ścieżki do aktualnych `events/`. Dzięki temu późniejsze przeliczenie pipeline'u nie podmienia wejść starego eksperymentu. Wznowienie sprawdza sumy kontrolne snapshotu i korzysta z niego; przygotowanie na zmienionych źródłach tworzy nowy snapshot. Kopie i wyniki pozostają w ignorowanym `data/processed/calib/`.
+
+Nowa kalibracja przelicza wsparcie, S, skale i wagi dla własnego zbioru calib. Nie przejmuje po cichu skal ani trialów starej wersji. Ewentualny warm start używa poprzednich parametrów jako jawnego punktu startowego, ocenianego ponownie na nowych danych. Nie wymaga to zmiany kodu ani ręcznego przenoszenia dat między wieloma plikami. Docelowa instrukcja ma zawierać obie procedury oraz wariant dry-run aktualizacji.
 
 Zamrożonego splitu nie nadpisujemy zwykłym ponowieniem komendy. Brak wymaganych plików lub brak dni calib/valid jest błędem, a nie powodem cichego skracania listy. Statystyki przygotowania etapu A liczymy tylko na calib; valid służy na tym etapie do kontroli dat i dostępności.
 
@@ -83,6 +96,8 @@ Leave-line-out: 194, 494, 139, 138, 123 i porównawczo 704 nie uczestniczą w es
 ## Testy i kryteria pierwszego etapu A
 
 - Zamrożenie jest powtarzalne i chroni przed zmianą ról; nowe dni nie trafiają do calib.
+- Aktualizacja valid oraz przejście provisional → complete nie zmieniają starego calib. Rozszerzenie fitu tworzy potomną wersję splitu i nowy eksperyment; pierwotny hold-out pozostaje niezależny.
+- Stary eksperyment działa na własnym snapshotcie także po zmianie aktywnego splitu i przeliczeniu źródłowych plików. Ponowienie aktualizacji nie tworzy duplikatów dat; dry-run niczego nie zapisuje.
 - Weekend, special, gap, provisional, brak pliku i zmiana SHA dnia są obsłużone jawnie. Dodanie dnia valid nie blokuje starego calib.
 - Dla syntetyki znane są dokładne przyrosty, reset i pary łańcucha; brak środkowego przystanku nie tworzy fałszywego odcinka.
 - Znane dodatnie/zerowe wspólne zaburzenie korytarza oraz zerowa wariancja sprawdzają statystykę u i jej brak na pojedynczej linii.

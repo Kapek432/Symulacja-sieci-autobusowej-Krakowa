@@ -31,6 +31,316 @@ Zasady:
 
 ---
 
+## 2026-10-18 — zapis implementacji i aktualizacja stanu M3
+
+**Kto:** Kacper Lipiec (praca z agentem)
+**Commity:** 7e2cac4b — implementacja kalibracji M3 i diagnostyki parametrów.
+
+Zrobione:
+- Zapisano implementację: wersjonowany split/migawki i wspólne S, fit per linia/korytarz, osobna walidacja, checkpoint/resume, ocena stabilności, Morris i porównanie MC, lokalne dopracowanie oraz profile funkcji celu.
+- Uaktualniono status M3, plan i README; instrukcja w KALIBRACJA.md, wyniki i ograniczenia w WYNIKI_M3.md. Szczegółowe wcześniejsze wpisy pozostają historią kolejnych etapów przed ich zapisaniem w Git.
+
+Decyzje:
+- M3 pozostaje In progress; ukończone narzędzia i eksperymenty nie oznaczają identyfikowalności ani zamrożenia warstw. Wybrany model B2 nadal refinement617-v1, provisional.
+- Kod/config/testy i dokumentacja w osobnych commitach, aby dziennik wskazywał konkretny commit implementacji. Dane i artefakty eksperymentów pozostają poza Git.
+
+Sprawdzone:
+- Świeże `uv run --no-sync pytest -q`: 228 passed (35.96 s); `uv run --no-sync ruff check src tests`: bez błędów; `git diff --check` i kontrola indeksu bez błędów.
+- Wyniki badań odnoszą się do migawki m3-a-corridor-v2, manifest dd5a166abd0e2966, calib 05/07/09/12/13.10.2026. Komendy odtworzenia i ograniczenia opisane w KALIBRACJA.md i WYNIKI_M3.md.
+
+Otwarte / dalej:
+- Profile rho/efektu dnia, dziedzina statystyk globalnych, dalszy budżet/identyfikowalność i Sobol, gamma, warstwa grupowa/batche oraz leave-line-out. Brak podstaw do oznaczenia całego M3 jako Done.
+- Commity lokalne na feat/m3-implementatntion; bez push. Lokalne unity/.vscode/ zachowane poza commitami.
+
+---
+
+## 2026-10-18 — rejestr wyników M3 i pilotaż profilu u.sigma
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- Zbiorczy [WYNIKI_M3.md](WYNIKI_M3.md): dotychczasowe badania, wyniki, ograniczenia i decyzje; odnośnik w README i wskazanie aktualizacji po eksperymentach w planie.
+- CLI profile-calibration i FixedSpace: stały parametr poza Optuną, ponowne dopasowanie pozostałych parametrów, checkpoint/resume, cache per worker, źródło i zakres przypięte do fitu. Raport zawiera oba restarty, minimum, wariant bez reoptymalizacji, późny postęp/granice, modele i SQLite z SHA oraz PNG/PDF.
+- Pilot u.sigma w trzech punktach; aktualizacja planu, instrukcji i checklisty.
+
+Decyzje:
+- Profile funkcji celu przy skończonym budżecie, nie likelihood/CI lub dowód identyfikowalności. Pozostałe parametry dopasowane, bez przenoszenia warm-startu między punktami; modele diagnostyczne nie zastępują wybranego best B2.
+- Najpierw najbardziej wpływowy globalny parametr u.sigma; profile rho i efektu dnia osobno. Nie odczytywano valid, nie zmieniano S/skal/wag lub granic; progi w configu.
+
+Sprawdzone:
+- `uv run pytest -q`: 228 passed; `uv run ruff check src tests`: czysto. RED → GREEN: parametr wyłączony z Optuny i utrzymany w modelu, analityczna syntetyka, przerwanie/resume, baseline/SQLite/model, brak publikacji winnera. Świeży review bez istotnych usterek; po przeniesieniu progów do configu uzupełniono fixture i ponowiono testy. Rzeczywisty pilot pracował na kompletnym configu.
+- `uv run profile-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/refinement617-v1 --parameter u.sigma_s --output data/processed/calib_profiles/u-sigma-v1`; calib 05/07/09/12/13.10.2026, manifest dd5a166abd0e2966, DES101/202/303, 122 cechy, 50 nuisance, restarty817/818, 48 prób per job, 3 procesy. Wszystkie288 COMPLETE.
+- Stałe wartości16.354138/19.328146/24.354138; minima d4.138542/3.826312/3.808539. Wariant bez reoptymalizacji4.169801/3.902795/3.876488. Rozstępy restartów0.02905/0.07631/0.06795, po4–7 parametrów blisko granic. Brak flagi poprawy >2% ostatnich12 prób nie jest dowodem zbieżności.
+- Wniosek pilota: niski punkt gorszy, różnica dwóch wyższych0.01777 mniejsza od rozstępu ograniczonych restartów. Bez jednoznacznego zamrożenia u.sigma lub przedziału akceptacji.
+- --verify raportu poprawne, PNG/PDF obejrzane; izolacja workerów oraz zgodność stałego parametru/modelu/baseline/SQLite sprawdzone we wszystkich6 jobach.
+
+Otwarte / dalej:
+- Profile u.rho/efektu dnia, budżet i siatka dla nuisance; identyfikowalność, dziedzina statystyk globalnych, Sobol i reszta M3 nadal otwarte. Każdy kolejny wynik aktualizuje WYNIKI_M3 oraz dziennik.
+- Dane/artefakty poza Git, Unity zachowane; bez commit/push/merge.
+
+---
+
+## 2026-10-18 — lokalne dopracowanie dopasowania B2
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- CLI refine-calibration: pełny źródłowy best jako nowy baseline, reuse frozen objective bez bootstrapu, zweryfikowane lokalne bounds/środek/ancestry z raportu Morrisa. Crash-safe Optuna/resume i warstwy provisional zgodne z read_run/assess-calibration.
+- Dwa niezależne joby 617/618 po 96 od identycznego środka, 51 wolnych parametrów; ocena budżetu48/96, późnego postępu, parametrów i dodatkowych seedów. Docs/plan/checklista uzupełnione.
+
+Decyzje:
+- Dalszy fit w wcześniej zbadanym lokalnym zakresie zamiast automatycznej selekcji parametrów z rankingu. To ograniczony fit, nie dowód identyfikowalności całej przestrzeni. Bez valid, przenoszenia trialów lub optymalizacji na dodatkowych seedach.
+- Samplery 617/618, budżet 96 i okno 24 zapisane przed wynikami. Źródło przypinane pod blokadą, zwalnianą przed nową optymalizacją; oba kontrakty zgodne poza sampler_seed.
+- Warstwy pozostają provisional: poprawa dopasowania jest realna, lecz późny postęp i różne parametry przy bliskich score nie pozwalają jeszcze zamrozić global/group/route.
+
+Sprawdzone:
+- `uv run pytest -q`: 226 passed; `uv run ruff check src tests`: czysto. RED → GREEN: baseline best/frozen objective/local bounds, źródło/niekompletny raport/zmiana bounds, resume i zmiana samplera, zgodność read_run/eksportu. Świeży review bez istotnych błędów. Pierwszą asercję surowy JSON vs dataclass poprawiono na porównanie odtworzonych modeli (tuple/list, bez zmiany solvera).
+- `uv run refine-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/corridor-independent-519-v2 --neighborhood data/processed/calib_sensitivity/morris-local10-v1/report --output data/processed/calib_runs/refinement617-v1 --sampler-seed 617 --trials 96`; analogicznie618. Calib 05/07/09/12/13.10.2026, manifest dd5a166abd0e2966, DES 101/202/303, 122 cechy, promień 0.1. Wszystkie 192 COMPLETE, brak wspólnych kandydatów poza baseline.
+- Baseline 4.4556429746; best617=3.9027951276 (trial91), best618=3.9520427216 (trial83). Poprawa 12.41%/11.30%, rozrzut minimów1.26%. Przy48 próbach 4.1382886045/3.9520698675.
+- `uv run assess-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --runs data/processed/calib_runs/refinement617-v1 data/processed/calib_runs/refinement618-v1 --config data/processed/calib_stability/refinement-v1-config.yaml --output data/processed/calib_stability/refinement-v1/report`: needs_further_work, późna poprawa 617=3.64% (618≈0), rozstępy globalnych parametrów 36.96%–49.65% efektywnych lokalnych bounds; bez globalnej flagi granicy. To nie CI parametrów.
+- Dodatkowe DES 404/505/606: baseline 4.5524657894, modele 4.0358049167/4.0564493209; poprawa 11.35%/10.90%, pełne cechy i ranking bez zmian. Sampler617 wybrany treningowo. SHA raportu poprawne, PNG/PDF obejrzany, poprzednie wyniki zachowane.
+
+Otwarte / dalej:
+- Dalszy budżet, granice i identyfikowalność lokalnego fitu; Sobol/profile, dziedzina statystyk globalnych, zamrożenie warstw, gamma i leave-line-out. M3 nadal w toku.
+- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](KALIBRACJA.md#b2--lokalne-dopracowanie-najlepszego-fitu).
+
+---
+
+## 2026-10-18 — odporność lokalnego rankingu na ziarna DES (M3 C)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- Jawne --evaluation-seeds w screen-calibration: unikalne nieujemne całkowite seedy rozłączne z treningiem, osobna rekonstrukcja treningowego anchor i ocena na nowych seedach, pełna kontrola resume.
+- CLI compare-sensitivity: zgodność fitu/runtime/center/bounds/wersji/dni/design/physical/objective, pełne indeksy bez brakujących parametrów/wyjść; opisowe Spearman i top-k dla d oraz sumy ważonych efektów cech. Immutable raport z tabelami, kodem i PNG/PDF.
+- Druga grupa seedów na identycznym lokalnym projekcie oraz porównanie z wcześniejszą grupą; docs/plan/checklista uzupełnione.
+
+Decyzje:
+- DES 404/505/606 wobec 101/202/303, bez zmiany trajektorii, granic, środka lub objective. Brak valid/refitu/wyboru nowego modelu. Nowy score środka nie musi być równy treningowemu; oba utrwalone.
+- Spearman używa średnich rang dla remisów, top-k alfabetycznej reguły przy remisie granicznym. To miary opisowe; nie ustanawiamy progu „zbieżny”, nie usuwamy parametrów i nie zamrażamy warstw na podstawie dwóch grup.
+- Porównanie dopuszcza zmianę kontrolera sensitivity.py potrzebną do obsługi nadpisania seedów; historyczny kod solvera/statystyk/projektu i wszystkie dane muszą być zgodne. Nowy moduł porównania nie jest zależnością generowania wyników DES.
+
+Sprawdzone:
+- `uv run pytest -q`: 225 passed; `uv run ruff check src tests`: czysto. RED → GREEN: seedy i anchor, przerwanie/resume z dodatkowymi seedami, zmiana seedów odrzucona; rankingi/ties/stałe rangi, immutable report, zmienione punkty/runtime/wagi, nakładające seedy i brak indeksu odrzucone.
+- Świeży review: bez actionable findings, niezależnie 12 testów passed. Pierwszy przebieg testów wykrył równoległą edycję pliku źródłowego; ponowiony po ustabilizowaniu źródeł poprawny.
+- `uv run screen-calibration --scope local --evaluation-seeds 404 505 606 --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/corridor-independent-519-v2 --output data/processed/calib_sensitivity/morris-local10-mc2-v1`; calib 05/07/09/12/13.10.2026, manifest dd5a166abd0e2966, 51 parametrów, promień 0.1, design/bootstrap 731/732, 8 trajektorii/4 poziomy, 1000 resampli/95%, 3 procesy. Wszystkie 416 nowe punkty poprawne, 122 cechy/6477 indeksów.
+- Anchor treningowy 4.455642974615088, na nowych seedach 4.552465789403881; SHA frozen objective/projektu i center/bounds/fit identyczne z referencją.
+- `uv run compare-sensitivity --reports data/processed/calib_sensitivity/morris-local10-v1/report data/processed/calib_sensitivity/morris-local10-mc2-v1/report --output data/processed/calib_sensitivity/local10-mc-comparison-v1`: d Spearman=0.9186425339, top10 10/10; ważone cechy=0.9766515837, top10 9/10. Czołówka podobna w dwóch grupach, bez dowodu identyfikowalności lub uniwersalnej odporności MC.
+- Nowy eksperyment diagnostyczny i porównanie --verify poprawne; PNG/PDF obejrzane, wcześniejsze raporty zachowane.
+
+Otwarte / dalej:
+- Osobny projekt pogłębionej analizy (Sobol/profile), dziedzina globalnych statystyk, identyfikowalność i ewentualne zamrożenie global/group/route. Gamma i leave-line-out nadal otwarte.
+- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](KALIBRACJA.md#odporność-lokalnego-rankingu-na-realizacje-monte-carlo).
+
+---
+
+## 2026-10-18 — lokalna wrażliwość wokół najlepszego modelu (M3 C)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- `screen-calibration --scope local`: środek ze zweryfikowanego trialu SQLite, promień w pierwotnych współrzędnych liniowych/log, przycięcie do globalnych bounds. Scope, center, radius, anchor i oba zestawy granic utrwalone; wykres jawnie lokalny.
+- Odtworzenie score środka przed trajektoriami i kontrola zgodności z fitem. Testy lokalnego resume po przerwaniu, odrzucenia zmiany promienia i błędnego anchor.
+- Pełny lokalny eksperyment na 51 parametrach; instrukcja, plan i checklisty zaktualizowane.
+
+Decyzje:
+- Promień 0.1 ustalony przed wynikami: ±10% pierwotnego zakresu fitu (log dla log-parametrów), nie procent wartości parametru. Bez zawężania po pojawieniu się braków. Wybrany fit 519 według training score; bez valid/refitu/nowego wyboru modelu z punktów screeningu.
+- Lokalne μ* nie są indeksami pełnej przestrzeni ani dowodem identyfikowalności. Brak NaN w skończonym projekcie nie dowodzi poprawności wszystkich punktów pudełka. Nie zamrażamy warstw ani nie usuwamy parametrów.
+
+Sprawdzone:
+- `uv run pytest -q`: 221 passed; `uv run ruff check src tests`: czysto. RED → GREEN: bounds liniowe/log/przycięcie, niepoprawny radius i center, brak mutacji wejść, local metadata/anchor/resume. Świeży review: bez istotnych błędów, niezależnie 8 testów passed.
+- `uv run screen-calibration --scope local --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/corridor-independent-519-v2 --output data/processed/calib_sensitivity/morris-local10-v1`; calib 05/07/09/12/13.10.2026, manifest dd5a166abd0e2966, DES 101/202/303, design/bootstrap 731/732, 8 trajektorii, 4 poziomy, 1000 resampli/95%, 3 procesy.
+- Anchor dokładnie 4.455642974615088. Wszystkie 416 punktów i 8 trajektorii poprawne, komplet 122 cech, 127 wyjść/6477 indeksów. Kontrola wszystkich punktów: promień <=0.1 z tolerancją roundoff; 4 przedziały przycięte. Frozen objective identyczne SHA jak w ficie.
+- Największy ważony wpływ na cechy: u.sigma_s 1.126141, eta.scale_s linii 173/174/124/169/144: 0.802602/0.678661/0.591974/0.467652/0.464526. μ* d: drift.poza 179=0.275328 (bootstrap half-width 0.028701), eta.scale_s 173=0.254403 (0.097782). Brak zerowego ważonego efektu cech przy 1e−12.
+- `screen-calibration --output data/processed/calib_sensitivity/morris-local10-v1 --verify`: SHA poprawne; PNG/PDF obejrzane. Historyczny globalny raport nadal zgodny z SHA zapisanym w osobnej diagnozie, bez nadpisania.
+
+Otwarte / dalej:
+- Ocenić odporność lokalnego rankingu na realizacje Monte Carlo przed selekcją parametrów; szerokie przedziały części indeksów ograniczają pewność kolejności. Dziedzina statystyk globalnych, pełny screening/Sobol, identyfikowalność, zamrożenie warstw, gamma i leave-line-out nadal otwarte.
+- Dane/artefakty poza Git, Unity zachowane. [Szczegóły](KALIBRACJA.md#lokalny-eksperyment-wokół-wybranego-modelu).
+
+---
+
+## 2026-10-18 — narzędzie Morrisa i kontrola dziedziny statystyk (M3 C)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- SALib 1.6.0, CLI `screen-calibration`: deterministyczne trajektorie w [0,1], fizyczne mapowanie log/liniowe, frozen objective, osobne efekty d/rodzin/standaryzowanych cech, bootstrap μ*, niezmienny raport.
+- Atomowy checkpoint każdej oceny, kontrola pełnego runtime/wersji/wejść przy resume i równoległe liczenie w 3 procesach spawn (kontekst raz per worker; checkpointy zapisuje rodzic).
+- Pełny eksperyment 8 trajektorii × 52 punkty i osobna diagnoza kompletności z kodem, tabelą, PNG/PDF oraz odtworzeniem pierwszego nieważnego punktu.
+
+Decyzje:
+- Projekt na pełnych granicach B2, seed projektu 731, bootstrap 732/1000/95%, DES 101/202/303; bez valid i refitu. Morris dotyczy wybranych granic i nie dowodzi identyfikowalności; bootstrap μ* nie jest CI parametrów/danych.
+- Sekwencyjny pomiar kosztu morris-v1 przerwany po 70 punktach, zachowany. Nowy morris-parallel-v2 liczy cały identyczny projekt od początku, bez migracji checkpointów lub rozluźniania kontraktu. Zmiana dotyczyła kosztu wykonania, nie wartości wyników.
+- 95 nieważnych punktów oznacza incomplete_features: bez imputacji NaN i rankingu na wyselekcjonowanych trajektoriach. Etap naukowego screeningu C pozostaje otwarty; kolejne badanie wymaga jawnej decyzji o dziedzinie statystyk/zakresie, nie automatycznego zamrożenia parametrów.
+
+Sprawdzone:
+- `uv run pytest -q`: 220 passed; `uv run ruff check src tests`: czysto. Testy RED → GREEN dla projektu/log-mappingu, analitycznych efektów liniowych i zerowych, kompensacji d vs S, braków, przerwania/resume, zmiany kontraktu, uszkodzenia checkpointu, immutable report i spawn vs serial. Dodatkowa kontrola raportu incomplete_features bez indeksów.
+- Świeży końcowy review implementacji i puli: bez istotnych błędów; niezależnie 7 testów passed. Przerwanie aktywnej puli nie ma osobnego testu end-to-end; wznowienie sprawdzone szeregowo, równoległość osobno.
+- `uv run screen-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/corridor-independent-519-v2 --output data/processed/calib_sensitivity/morris-parallel-v2`; calib 05/07/09/12/13.10.2026, manifest dd5a166abd0e2966, 51 parametrów/122 cechy. Wybrany fit 519 według training score. Wszystkie 416 ocen wykonane: 321 kompletne, 95 nieważnych (22.84%); braki na trajektorię 0/0/0/15/30/28/17/5. Pełny ranking niewyznaczony.
+- 70 wspólnych checkpointów wykonania szeregowego i równoległego identyczne bitowo. `screen-calibration --output data/processed/calib_sensitivity/morris-parallel-v2 --verify`: SHA poprawne; osobny morris-diagnosis-v1 zweryfikowany, PNG obejrzany.
+- Odtworzony punkt 163: tylko zmiana drift.poza linii 173 z 4 do −12 s/min względem punktu 162. Seed101: chain/173/correlation=NaN, n=456, początki kursów zawsze 120 s (SD=0), SD końca poprzednika 298.2473511 s. Replikacje 202/303 kompletne. To przyczyna tego konkretnego braku; nie przypisujemy jej wszystkim 95 punktom bez odtworzenia.
+
+Otwarte / dalej:
+- Obsługa dziedziny nieokreślonej korelacji w analizie wrażliwości; nowy jawny eksperyment po uzasadnieniu podejścia. Morris/Sobol, identyfikowalność, warstwy global/group/route, gamma i leave-line-out nadal otwarte.
+- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](KALIBRACJA.md#c--screening-wrażliwości-morrisa).
+
+---
+
+## 2026-10-18 — stabilność i budżet wspólnej kalibracji (M3 B2)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- CLI `assess-calibration`: kontrola kontraktów/runtime/SQLite, krzywe budżetu, rozrzut parametrów, ocena finalistów na dodatkowych seedach i niezmienny raport z PNG/PDF oraz SHA.
+- Naprawione mapowanie seedów Optuny: SeedSequence[master_seed,trial_number] zamiast sumy. Wstępne restarty 518/519 współdzieliły 54 kandydatów; wyłączone z oceny niezależności, wyniki historyczne zachowane.
+- Trzy nowe niezależne restarty po 64 próby, kontrola dodatkowych seedów DES i aktualizacja planu/checklisty/instrukcji.
+
+Decyzje:
+- Warstwy pozostają provisional: score podobne, ale parametry globalne różne i dwa restarty nadal poprawiają się pod koniec budżetu. Następny krok: screening wrażliwości/identyfikowalności przed zwiększaniem budżetu i zamrożeniem.
+- Dodatkowe seedy nie służą do refitu ani wyboru nowego zwycięzcy. Rozrzut optymalizacji nie jest CI; nie używano valid. Diagnostyka dopuszcza późniejszą zmianę tylko własnych dwóch modułów, utrzymując ścisłą kontrolę historycznego kodu solvera/S/objective.
+
+Sprawdzone:
+- `uv run pytest -q`: 213 passed; `uv run ruff check src tests`: czysto. Testy regresji RNG i resume, raportowania budżetu/kontraktów/log-skali, immutable report. Końcowy review wykrył brak flagi przegranej z baseline na dodatkowych seedach przy stałym rankingu finalistów; poprawione, regresja RED → GREEN.
+- Calib 05/07/09/12/13.10.2026, manifest dd5a166abd0e2966, linie 124/144/169/173/174/179, 51 parametrów, 122 cechy. DES 101/202/303, samplery 517/518/519, 192 COMPLETE; zero wspólnych kandydatów poza baseline między każdą parą nowych restartów.
+- `uv run assess-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --runs data/processed/calib_runs/corridor-independent-517-v2 data/processed/calib_runs/corridor-independent-518-v2 data/processed/calib_runs/corridor-independent-519-v2 --output data/processed/calib_stability/b2-budget64-independent-v2/report`; ta sama ścieżka z `--verify`: SHA poprawne; wykres obejrzany.
+- Baseline 5.7371071; minima 517/518/519: 4.6544581 / 4.4903488 / 4.4556430 (rozrzut 4.46%). Poprawa ostatnich 16 prób: 7.76% / 10.82% / 0%. Rozstępy u.sigma/u.rho/day SD: 24.52% / 23.03% / 76.90% granic; werdykt needs_further_work.
+- Dodatkowe DES 404/505/606: baseline 5.5722886; modele 5.0674764 / 4.8474417 / 4.5524658, bez zmiany rankingu i braków cech.
+
+Otwarte / dalej:
+- Wrażliwość i identyfikowalność, dalszy budżet B2, zamrożenie global/group/route, gamma i leave-line-out. Cały M3 nadal w toku.
+- Dane/artefakty poza Git, lokalne pliki Unity zachowane. [Szczegóły i odtworzenie](KALIBRACJA.md#b2--stabilność-i-budżet).
+
+---
+
+## 2026-10-18 — lokalne parametry linii i wspólny fit korytarza (M3 B2)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- ModelParams.routes: pełne lokalne drift/eta/loop per linia, wspólne u/e_d/gamma. Domyślne modele zachowują wcześniejsze losowania i wyniki. Lokalne zmiany eta.df nie przelosowują u ani innych linii.
+- Fast, SimPy i observed boundary stosują minimalny postój linii nadchodzącego kursu, także przy zmianie linii w bloku.
+- Wspólna przestrzeń parametrów i CLI `calibrate-corridor`, reuse trwałego runnera/baseline/checkpointu. Jeden przebieg sieci na seed/dzień, bez składania niezależnych symulacji linii.
+- Eksport pełnego best.yaml i warstw layers/global.yaml oraz layers/routes/<id>.yaml ze statusem provisional i SHA pochodzenia.
+- RouteSpace naprawia lokalne dopasowanie po wczytaniu modelu routes: zmienia nadpisanie wybranej linii, a nie przesłonięty fallback globalny. Walidator rozpoznaje nowy kontrakt parameter_space=route.
+
+Decyzje:
+- Pierwszy fit korytarza pozostaje roboczy: 51 parametrów i 32 próby nie dowodzą identyfikacji ani zbieżności. Nie zastępujemy configs/calib/global.yaml i nie deklarujemy dopasowanej warstwy grupowej.
+- Warm-start 179 używa wyłącznie wcześniej wybranego na calib modelu, ocenionego ponownie w jobie korytarza; bez przenoszenia trialów/skal. Pozostałe linie startują z ustawień migawki i mają własne wolne parametry. Valid nie uczestniczy w objective.
+- Nowy runtime ma własny kontrakt; stare raporty pilota i valid pozostają niezmienione. Nie porównujemy bezpośrednio ich wartości d ze score korytarza o innym zestawie cech.
+
+Sprawdzone:
+- `uv run pytest -q`: 207 passed; `uv run ruff check src tests` i `git diff --check`: czysto.
+- Testy RED → GREEN: bitowa zgodność legacy i jawnych default overrides; izolacja RNG; lokalny dryf, next-route loop/boundary; fast=SimPy; loader YAML i zakaz lokalnego u; wspólny runner/CLI/resume/eksport.
+- Końcowy review wykrył ignorowanie parametrów lokalnego fitu po dodaniu routes. Test regresji i test odczytu/walidacji route-aware modelu potwierdzają poprawkę.
+- `uv run calibrate-corridor --snapshot data/processed/calib/m3-a-corridor-v2 --output data/processed/calib_runs/corridor-v2 --warm-start 179=data/processed/calib_runs/pilot179-v2/best.yaml --trials 30`, następnie ta sama komenda `--trials 32 --resume`.
+- Calib 05/07/09/12/13.10.2026, linie 124/144/169/173/174/179, 3 replikacje, 122 aktywne cechy (14 u), 51 parametrów, 32 COMPLETE. Baseline d=5.7371070979, best=4.6795010045 (trial 19); dodatkowe dwie próby nie poprawiły wyniku.
+- Roboczy punkt: sigma_u=25.9948 s, rho=0.893725, SD efektu dnia=5.38136 s/odcinek; bez interpretacji jako finalne oszacowanie/CI. Weryfikacja prepared, loader best.yaml i zgodność SHA siedmiu warstw poprawne.
+
+Otwarte / dalej:
+- Stabilność/budżet B2 i ocena identyfikowalności, finalne zamrożenie warstw oraz grupowanie/batche.
+- Gamma/SimPy, Morris/Sobol i leave-line-out przed dopasowaniem linii OOS. Cały M3 nadal w toku.
+- Dane i wyniki poza Git; lokalne Unity zachowane, brak commit/push/merge.
+
+---
+
+## 2026-10-18 — osobna walidacja pilota 179 na valid (M3)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+
+Zrobione:
+- CLI `validate-calibration`: przypięcie wybranego best do SQLite i kontraktu fitu, stałe klucze/skale/wagi/seedy, osobna referencja obs valid, bez optymalizacji.
+- Niezmienna migawka walidacji: kopie modeli i wejść valid, sieci i SHA feedów GTFS, boundary/wsparcie, porównanie cech i raport w snapshot.json. Odtwarzanie nie wymaga już aktualnego pipeline.
+- Kontrola pokrycia poprawnych kluczy przez GTFS oraz zgodności stop_id, route_id i czasów; brak kursu/przystanku nie skraca po cichu próby. Sprawdzenie runtime silnika/S i bibliotek z fitu. Partycja valid nie jest przyjmowana jako calib.
+- Dokumentacja, checklista oraz kontrola readiness korytarza na calib: 14 skończonych par u po 5 dni; para 124–174 bez wsparcia pozostaje nieaktywna.
+
+Decyzje:
+- Valid nie zmienia aktywnych kluczy ani wag. Brak dowolnej wymaganej wartości unieważnia odpowiedni pełny score, zamiast sumowania po podzbiorze cech.
+- Gate runtime obejmuje istniejące moduły sim i definicję S oraz zapisane wersje bibliotek; nowa obsługa walidacji/partycji ma własny zapis SHA. Zmiana równań lub statystyk wymaga zgodnego kodu, nie porównania starego fitu inną implementacją.
+- Obserwowane boundary oznacza ocenę warunkową, nie prognozę pozbawioną wejść z końców innych linii. Parametrów nie zmieniano po obejrzeniu valid.
+- Korytarz wymaga osobnych parametrów lokalnych linii pod wspólnym u. Nie traktujemy jednego lokalnego ModelParams dla całego zakresu jako ukończonego B2.
+
+Sprawdzone:
+- `uv run pytest -q`: 197 passed; `uv run ruff check src tests` i `git diff --check`: czysto.
+- Testy RED → GREEN: obs valid zamiast calib jako referencja, zamrożone wagi, jawne braki, ochrona modelu, odczyt bez feedu, partition gate i runtime. Review wykrył inner join ignorujący brak kursu; testy usunięcia kursu, zmiany stop_id i route_id potwierdzają poprawkę.
+- `uv run validate-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --fit data/processed/calib_runs/pilot179-v2 --output data/processed/calib_validation/pilot179-valid-v2`: dni 06/08/14.10.2026, seedy 101/202/303, 15089 odcinków, 463 pary pętli, komplet 19 aktywnych cech. Baseline d=5.9689114010, fitted d=4.9166535499; bez refitu.
+- `uv run validate-calibration --output data/processed/calib_validation/pilot179-valid-v2 --verify`: SHA poprawne. Wstępny raport v1 zachowany lokalnie; v2 ma dodatkowe kontrole GTFS/runtime i identyczny wynik liczbowy, model wybrany wcześniej pozostaje ten sam.
+
+Otwarte / dalej:
+- B2: API parametrów lokalnych per linia, wspólny fit u na calib korytarza i warstwy global/group/route; nie dobierać ich na wyniku valid pilota.
+- Gamma, wrażliwość, leave-line-out i reszta M3/M4 pozostają otwarte. Dane poza Git, pliki Unity zachowane.
+
+---
+
+## 2026-10-18 — lokalny fit Optuny, objective i wznowienie (M3 B)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** implementacja w zmianach roboczych gałęzi `feat/m3-implementatntion`; projekt M3 z `f0465868`.
+
+Zrobione:
+- Gałąź zmieniona z `codex/m3-calibration` na `feat/m3-implementatntion` zgodnie z poleceniem użytkownika; zachowane zmiany etapu A.
+- Skale z bootstrapu całych dni calib, dolne granice według jednostki, wagi rodzin i ustalone aktywne klucze. NaN/brak aktywnej cechy w dowolnej replice unieważnia trial.
+- Cache kontekstu sieci/wsparcia i boundary bez odczytów w trialach; stałe seedy replikacji z odrębnymi seedami dni.
+- `calibrate-route`: lokalne parametry dryfu, eta i pętli przy ustalonym u/efekcie dnia/gamma=0. Optuna SQLite, baseline jako kandydat, trwały kontrakt z SHA, jawne wznowienie i eksport best/trials/comparison.
+- Instrukcja `docs/KALIBRACJA.md`, plan etapu B i checklisty. Dane/SQLite/wyniki pozostają pod ignorowanym data/.
+
+Decyzje:
+- Pierwszy fit jest warunkowym pilotem lokalnym; identyfikacja globalnego u wymaga korytarza. Rozrzut trialów nie jest CI parametrów.
+- Wagi dzielone równo wewnątrz rodzin i normalizowane między aktywnymi rodzinami; pooled kwantyle przeliczane dla całych resamplowanych dni, nie pojedynczych odcinków.
+- Numer trialu ustala seed samplera; wznowienie bez serializacji RNG daje tę samą sekwencję co ciągły run. Przerwane RUNNING oznaczane jako FAIL pod wyłączną blokadą.
+- Końcowy review odtworzył blokadę ponowienia po przerwaniu baseline. Poprawka: staging i publikacja katalogu dopiero po kompletnym przygotowaniu; regresja RED → GREEN.
+
+Sprawdzone:
+- `uv run pytest -q`: 189 passed; `uv run ruff check src tests` i `git diff --check`: czysto.
+- Testy ważenia rodzin, odległości i braków cech, powtarzalnego bootstrapu dni, seedów/cache, zmiany parametrów, nieudanych/przerwanych trialów, zgodności ciągłego i wznowionego badania oraz ochrony kontraktu.
+- `uv run calibrate-route --snapshot data/processed/calib/m3-a-corridor-v2 --route 179 --output data/processed/calib_runs/pilot179-v2 --trials 20`, następnie identyczna komenda `--trials 22 --resume`: 5 dni calib (05/07/09/12/13.10), 3 replikacje, d baseline=6.0836486903, best=4.1859301224, najlepszy trial 11. Dwie dodatkowe próby nie poprawiły wyniku; bez deklaracji zbieżności.
+- Ten sam job dla `--route 169 --output data/processed/calib_runs/pilot169-v2 --trials 3`: baseline=best=3.3740592152. Smoke potwierdza wspólne API; nie jest skutecznym dopasowaniem 169.
+- SHA przygotowania obu eksperymentów oraz odczyt best.yaml przez load_sim_config poprawne. Valid nie uczestniczy w wyborze cech/parametrów; użyto utrwalonej migawki A v2 (manifest dd5a166abd0e2966).
+
+Otwarte / dalej:
+- Ocena budżetu i pilota, osobna walidacja bez dobierania parametrów na valid, wspólny fit korytarza B2 oraz global/group/route i batche.
+- Gamma/SimPy, wrażliwość i leave-line-out pozostają otwarte; cały M3 nie jest zakończony.
+- Brak commitu/push/merge; lokalne pliki Unity zachowane.
+
+---
+
+## 2026-10-18 — przygotowanie kalibracji: split, migawki i S (M3 A)
+
+**Kto:** Kacper Lipiec (implementacja i przegląd z agentem)
+**Commity:** f0465868 (projekt); implementacja pozostaje w zmianach roboczych gałęzi `codex/m3-calibration`.
+
+Zrobione:
+- `prepare-calibration`: podgląd bez zapisów, niezmienne wersje splitu, aktywna kopia, refresh valid i jawne rozszerzenie calib do wersji potomnej.
+- Zamrożony split `s-2a3c21f60441e1b2`: calib 05/07/09/12/13.10.2026; valid 06/08/14.10.2026. Migawka `data/processed/calib/m3-a-corridor-v2` zawiera rzeczywiste wejścia, sieci i konfiguracje, wsparcie porównań, boundary, SHA oraz S; dane poza Git.
+- Wspólne statystyki obs/sim na ustalonym wsparciu: kwantyle odcinków, reset na pętli, korelacje łańcuchów i wspólnych zakłóceń. Niezależne flagi arr_good/dep_good, bez skrótów przez brakujące przystanki, bez parowania po vehicle_id symulacji.
+- `check-calibration`: odtwarzalny smoke fast z migawki; instrukcja `docs/KALIBRACJA.md`, checklisty i plan.
+
+Decyzje:
+- Całe wcześniej zapisane valid pozostaje chronione, również przed pierwszą oceną — konserwatywna ochrona przed przeciekiem. Koszt: daty do nowego fitu trzeba wybrać przed zapisaniem ich przez refresh jako valid.
+- Aktywne dni statystyki u ustalone z obs; zerowa wariancja kandydata w takim dniu unieważnia cechę. Kontrola SHA kopii względem rewizji z inspekcji blokuje podmianę źródeł w trakcie przygotowania.
+- Etap A nie jest ukończeniem M3. Pokolenie 20261010 bez osobnego valid, a dane były wcześniej eksplorowane w M1.
+
+Sprawdzone:
+- `uv run pytest -q`: 179 passed; `uv run ruff check src tests`: czysto; `git diff --check`: czysto.
+- Testy regresji RED → GREEN, w tym nowe dni, provisional/status, brak pliku, idempotencja, immutable split/snapshot, zmiana źródeł, odczyt własnych kopii, równość obs/sim, zmiana kolejności, u i utrata aktywnego dnia.
+- `uv run prepare-calibration --freeze --snapshot m3-a-corridor-v2` (ponowne przygotowanie istniejącego splitu); `uv run prepare-calibration --verify-snapshot m3-a-corridor-v2`: poprawne SHA. Manifest wejściowy `dd5a166abd0e2966`.
+- `uv run check-calibration --snapshot data/processed/calib/m3-a-corridor-v2 --routes 179 --output data/processed/calib_checks/179-v2`: 5 dni, 30135 zdarzeń, 25249 odcinków, 791 par pętli; 19/21 skończonych cech (mało liczny przedział zapasu pozostaje NaN).
+- Analogiczna komenda `--routes 169 --output data/processed/calib_checks/169-v2`: 5 dni, 16615 zdarzeń, 14243 odcinki, 185 par pętli; 19/19 skończonych cech. Są to smoke roboczego modelu, nie dopasowanie.
+
+Otwarte / dalej:
+- Etap B: ustalenie aktywnych kluczy, skal i wag na calib, objective i Optuna dla pilota; następnie korytarz, gamma, wrażliwość i leave-line-out.
+- Dane i lokalne pliki Unity nie wchodzą do commitów M3; brak push/merge w tej implementacji.
+
+---
+
 ## 2026-10-17 — przywrócenie wpisów dziennika po scaleniu gałęzi Unity (tor U)
 
 **Kto:** Kacper Lipiec

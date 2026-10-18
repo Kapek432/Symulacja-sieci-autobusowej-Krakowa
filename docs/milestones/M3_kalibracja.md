@@ -4,7 +4,9 @@
 **Tor:** M (+ start batchy N — [N_siec_krakow.md](N_siec_krakow.md))  
 **Wymaga:** M1 (czyste opóźnienia + łańcuchy), M2 (silnik + szybka ścieżka z testem równoważności)
 
-**Status:** In progress — projekt kalibracji i etapu A do przeglądu (18.10.2026): [specyfikacja](../superpowers/specs/2026-10-18-m3-calibration-design.md). Split pozostaje propozycją; żaden fit nie został jeszcze uruchomiony.
+**Status:** In progress (18.10.2026). Etap A ukończony; działa fit Optuny per linia i wspólny fit korytarza, checkpoint/resume oraz osobna walidacja pilota. Wykonano ocenę 3 × 64 prób, lokalnego Morrisa z kontrolą MC, dopracowanie fitu 2 × 96 prób i pilot profilu `u.sigma` (288 prób). Wybrany model B2: `refinement617-v1`, d=3.9027951276; warstwy nadal **provisional**. Późna poprawa i różne parametry przy podobnych wynikach wymagają dalszej diagnostyki. Pełny ranking globalnego Morrisa pozostaje niewyznaczony z powodu brakujących statystyk. Otwarte: profile rho/efektu dnia, identyfikowalność, Sobol, gamma, warstwa grupowa/batche i leave-line-out.
+
+[Wyniki i wnioski](../WYNIKI_M3.md) · [Instrukcja](../KALIBRACJA.md) · [Specyfikacja](../superpowers/specs/2026-10-18-m3-calibration-design.md).
 
 ## Cel
 
@@ -31,38 +33,52 @@ Dopasować parametry na pilocie **i wspólne `u` na korytarzu** (i domknąć met
 
 ### A. Split i wektor S
 
-- [ ] Ustawić dni kalibracji vs walidacji (zapisane w YAML; nie tylko w głowie), zbalansowane względem wersji rozkładu; dni specjalne poza próbą; tylko dni ze statusem `complete` w `days.csv`
-- [ ] **Zamrozić listę dni kalibracyjnych** w `configs/days_split.yaml` (data zamrożenia + hash `manifest.json`) przy starcie pierwszego runu kalibracji. Reguła dla dni, które przyjdą później: każdy nowy dzień `complete` dostaje automatycznie rolę `valid` (walidacja out-of-time), nigdy `calib`
-- [ ] Każdy artefakt kalibracji zapisuje migawkę danych: listę użytych dni i hash `manifest.json`. Ponowna kalibracja na większej liczbie dni = świadoma decyzja z nową migawką, opisana w raporcie
-- [ ] Zaimplementować funkcję `summarize(events) → S` wspólną dla obs i sim
-- [ ] Składowe S (minimum):
+- [x] Ustawić dni kalibracji vs walidacji (zapisane w YAML; nie tylko w głowie), zbalansowane względem wersji rozkładu; dni specjalne poza próbą; tylko dni ze statusem `complete` w `days.csv`
+- [x] **Zamrozić listę dni kalibracyjnych** w `configs/days_split.yaml` (data zamrożenia + hash `manifest.json`) przy starcie pierwszego runu kalibracji. Reguła dla dni, które przyjdą później: każdy nowy dzień `complete` dostaje automatycznie rolę `valid` (walidacja out-of-time), nigdy `calib`
+- [x] Każdy artefakt kalibracji zapisuje migawkę danych: listę użytych dni i hash `manifest.json`. Ponowna kalibracja na większej liczbie dni = świadoma decyzja z nową migawką, opisana w raporcie
+- [x] Aktualizacja po dopływie danych: raport nowych dni complete i przejść provisional → complete, odświeżenie valid bez fitu oraz jawne rozszerzenie calib do nowej wersji splitu/eksperymentu; dry-run, zachowany pierwotny hold-out i odtwarzalność starych snapshotów (decyzja 8, spec M3 A1)
+- [x] Zaimplementować funkcję `summarize(events) → S` wspólną dla obs i sim
+- [x] Składowe S (minimum):
   - kwantyle przyrostu opóźnienia na odcinkach (np. po okresie dnia)
   - krzywa pochłaniania / reset na pętli (vs zapas)
   - korelacja opóźnień kolejnych kursów w łańcuchu
   - (tylko dla warstwy `u`) korelacja opóźnień różnych linii na wspólnych odcinkach korytarza, uśredniona po dniu
-- [ ] **Nie wkładać do S:** slope σ_e, pełny wzór dobowy σ_e, wzór dobowy korelacji między liniami, korelacje na liniach spoza korytarza — zostają na M4
-- [ ] Skale `s_k` (np. std z danych) i wagi `w_k` w configu
+- [x] **Nie wkładać do S:** slope σ_e, pełny wzór dobowy σ_e, wzór dobowy korelacji między liniami, korelacje na liniach spoza korytarza — zostają na M4
+- [x] Skale `s_k` (np. std z danych) i wagi `w_k` w configu
 
 ### B. Odległość i optymalizacja
 
-- [ ] d(S_sim, S_obs) = Σ w_k | (S_sim,k − S_obs,k) / s_k |
-- [ ] Wybrać narzędzie: **Optuna** (szybszy start) lub ABC-SMC (jeśli chcecie pełny bayesowski vibe)
+- [x] d(S_sim, S_obs) = Σ w_k | (S_sim,k − S_obs,k) / s_k |
+- [x] Wybrać narzędzie: **Optuna** (szybszy start) lub ABC-SMC (jeśli chcecie pełny bayesowski vibe)
 - [ ] Przestrzeń parametrów: a (dryf / okres×odcinek uproszczone), skala/ogon η, parametry u, ℓ_min, rozkład δ, e_d (efekt dnia), opcjonalnie γ
 - [ ] Osobne runy lub flaga: γ=0 (bazowy) vs γ wolne
 - [ ] Multistart / wystarczająco dużo trialów; seed runów zapisany
 - [ ] Joby przy γ=0 liczone szybką ścieżką; γ>0 tylko SimPy
 
+Pierwszy budżet pilota obejmuje lokalne parametry (dryf, eta, pętla), stałe seedy i baseline; nie jest dowodem zbieżności ani dopasowaniem `u`/efektu dnia. Szczegóły i wznowienie: [instrukcja](../KALIBRACJA.md).
+
+### Osobna ocena pilota
+
+- [x] `validate-calibration`: wybrany model i frozen objective przypięte do fitu; ocena na trzech dniach valid bez refitu, pełne raportowanie braków i niezmienna migawka. [Instrukcja](../KALIBRACJA.md).
+- [x] Kontrola runtime i GTFS: brak kursu/przystanku lub zmiana metadanych nie skraca po cichu próby; kontekst valid nie może być użyty jako calib.
+
 ### B2. Wspólne `u` na korytarzu
 
-Na samym 179 `u` zlewa się z `a` i `η` — wyróżnia je korelacja między liniami.
+Na samym 179 `u` zlewa się z `a` i `η` — wyróżnia je korelacja między liniami. Obecne calib daje 14 aktywnych par u (po 5 dni); para 124–174 bez wsparcia. Model ma już parametry lokalne per linia pod wspólnym u. `calibrate-corridor` liczy jeden przebieg sieci i zapisuje warstwy provisional; nie uznajemy pierwszego budżetu za zbieżny fit globalny.
 
-- [ ] Wspólny fit parametrów `u` (wariancja, skala czasowa, struktura przestrzenna wg decyzji z M2) na liniach korytarza 179, 169, 174, 173, 144, 124 naraz, z parametrami route-level tych linii jako wolnymi albo z ciepłego startu
+- [x] Wspólny job fitu u.sigma/rho i SD efektu dnia na 179/169/174/173/144/124 naraz, z wolnymi parametrami route-level i opcjonalnym warm-startem. Pierwszy budżet 30 prób; okno i struktura przestrzenna ustalone jak w M2, warstwy nadal provisional.
+- [x] Diagnostyka budżetu/stabilności: 3 niezależne restarty × 64 próby, krzywe 32/64, rozrzut parametrów i dodatkowe seedy DES na calib. Wynik needs_further_work; punkt „wystarczająco dużo trialów” pozostaje otwarty. [Wyniki i odtworzenie](../KALIBRACJA.md#b2--stabilność-i-budżet).
+- [x] Lokalne dopracowanie od treningowego best: nowe niezależne 617/618 × 96, wszystkie 51 parametrów zmienne w zakresie poprzedniego Morrisa; ten sam frozen objective. Poprawa d 12.41%/11.30%, na dodatkowych seedach 11.35%/10.90%. Diagnoza nadal needs_further_work (późna poprawa i rozstęp parametrów); warstwy provisional.
 - [ ] Porównanie: `u` z samego 179 vs `u` z korytarza — jeśli się różnią, raportujemy to jako argument za decyzją
 - [ ] Zamrozić warstwę globalną (`global.yaml`) do reuse w jobach per linia
 
 ### C. Wrażliwość (SALib)
 
-- [ ] Morris (screening) na parametrach
+- [x] CLI screen-calibration: SALib, frozen objective, mapowanie log, checkpoint/resume, równoległe oceny i niezmienny raport; pierwszy projekt 8 × 52 wykonany w całości.
+- [ ] Morris (screening) na parametrach — pierwszy projekt ma 95/416 nieważnych punktów i 3/8 kompletnych trajektorii, więc pełny ranking niewyznaczony. Odtworzony przykład: zerowa wariancja początku kursu → nieokreślona korelacja łańcucha. Najpierw rozwiązać dziedzinę statystyk, bez imputacji lub wybierania poprawnych trajektorii; [szczegóły](../KALIBRACJA.md#c--screening-wrażliwości-morrisa).
+- [x] Lokalny Morris wokół treningowego best: promień 10% pierwotnych zakresów (log tam, gdzie fit), 416/416 poprawnych punktów, wstępny ranking wpływu na S i d. Nie dowodzi poprawności całej przestrzeni ani identyfikowalności; bez automatycznej redukcji parametrów.
+- [x] Odporność lokalnego rankingu na MC: dodatkowe 416 poprawnych punktów dla DES 404/505/606 przy tym samym projekcie. W porównaniu z 101/202/303: Spearman d=0.919, top10 wspólne 10/10; ważone cechy=0.977 i 9/10. Dwie grupy dają opisowy wynik lokalny, bez automatycznej selekcji/zamrożenia.
+- [x] Pilot profilu u.sigma z reoptymalizacją pozostałych 50 parametrów: 3 wartości × 2 restarty × 48 prób, 288 COMPLETE. Niski punkt gorszy; dwie wyższe wartości nierozstrzygnięte przy rozrzucie optymalizacji. To nie CI/pełna identyfikowalność; profile rho/efektu dnia otwarte. [Zbiorcze wyniki](../WYNIKI_M3.md).
 - [ ] Sobol na istotnych (kosztowne — mniej parametrów, mniej N jeśli trzeba)
 - [ ] Wynik: które parametry realnie ruszają S; które są płaskie / niezidentyfikowalne
 
@@ -73,8 +89,8 @@ Na samym 179 `u` zlewa się z `a` i `η` — wyróżnia je korelacja między lin
 - [ ] `summarize` i objective przyjmują filtr `route_id`
 - [ ] Zapis/odczyt parametrów route-level + warstwa grupowa + warstwa globalna
 - [ ] Warunek brzegowy łańcuchów międzyliniowych: w jobie jednej linii kurs, który w łańcuchu następuje po kursie innej linii, startuje z obserwowanym opóźnieniem końca tamtego kursu (dni kalibracyjne) albo z rozkładu empirycznego (scenariusze)
-- [ ] Smoke: ten sam job na drugiej linii z rankingu (np. 169) — nawet jeśli wynik wstępny
-- [ ] Checkpoint trialów (crash-safe) pod długie batche N
+- [x] Smoke: ten sam job na drugiej linii z rankingu (np. 169) — nawet jeśli wynik wstępny
+- [x] Checkpoint trialów (crash-safe) pod długie batche N
 
 ### E. Identyfikowalność γ i interakcje autobus–autobus (decyzja 9 A)
 
