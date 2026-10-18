@@ -30,6 +30,7 @@ namespace BusReplay
 
         void Update()
         {
+            if (ReplayControls.WorldInputBlocked) return;
             var mouse = Mouse.current;
             var kb = Keyboard.current;
             Vector2 move = Vector2.zero;

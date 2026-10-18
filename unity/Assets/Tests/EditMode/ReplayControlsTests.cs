@@ -1,0 +1,169 @@
+using System.Linq;
+using System.Collections.Generic;
+using System.Reflection;
+using BusReplay.Core;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace BusReplay.Tests
+{
+    public class ReplayControlsTests
+    {
+        GameObject root;
+        ReplayApp app;
+        SelectionPanel panel;
+
+        [TearDown] public void Cleanup()
+        {
+            if (root != null) Object.DestroyImmediate(root);
+        }
+
+        void Setup(double start = 100, double end = 120)
+        {
+            root = new GameObject("Replay controls fixture");
+            app = root.AddComponent<ReplayApp>();
+            var data = new PositionsData { TMin = start, TMax = end };
+            data.Tracks["bus"] = new VehicleTrack("bus", new[] {100d, 110, 120},
+                new[] {0f, 10, 20}, new float[3], new float[3], new[] {0f, 30, 60},
+                new bool[3], new[] {"179", "169", "169"}, new[] {"a", "b", "b"});
+            var fleet = new GameObject("Fleet").AddComponent<BusFleet>();
+            fleet.transform.SetParent(root.transform);
+            fleet.Init(data, null);
+            foreach (var value in new (string name, object value)[] {
+                ("Positions", data), ("Clock", new PlaybackClock(start, end)), ("Fleet", fleet) })
+                typeof(ReplayApp).GetProperty(value.name).SetValue(app, value.value);
+            fleet.Tick(start);
+            panel = new GameObject("Selection").AddComponent<SelectionPanel>();
+            panel.transform.SetParent(root.transform);
+            panel.Init(app);
+        }
+
+        ReplayControls Controls()
+        {
+            var controls = new GameObject("Controls").AddComponent<ReplayControls>();
+            controls.transform.SetParent(root.transform);
+            controls.Init(app, panel);
+            return controls;
+        }
+
+        [Test] public void Seeking_refreshes_bus_and_selected_panel_immediately()
+        {
+            Setup();
+            panel.Select(app.Fleet.Views["bus"]);
+            app.Clock.Paused = true;
+            app.SeekNormalized(1);
+            Assert.AreEqual(20, app.Fleet.Views["bus"].transform.position.x);
+            Assert.AreEqual("b", panel.Selected.Current.TripId);
+            StringAssert.Contains("169", panel.GetComponentInChildren<TMP_Text>().text);
+            app.SeekNormalized(0);
+            Assert.AreEqual(0, app.Fleet.Views["bus"].transform.position.x);
+            StringAssert.Contains("179", panel.GetComponentInChildren<TMP_Text>().text);
+            Assert.IsTrue(app.Clock.Paused);
+        }
+
+        [Test] public void Seeking_to_same_time_restores_identical_bus_state_from_either_direction()
+        {
+            Setup();
+            app.Clock.Paused = true;
+            app.SeekNormalized(.25);
+            var first = app.Fleet.Views["bus"].Current;
+            app.SeekNormalized(.75);
+            app.SeekNormalized(.25);
+            Assert.AreEqual(first, app.Fleet.Views["bus"].Current);
+        }
+
+        [Test] public void Seeking_to_invisible_vehicle_clears_selection_immediately()
+        {
+            Setup(90, 130);
+            app.Fleet.Tick(100);
+            panel.Select(app.Fleet.Views["bus"]);
+            app.SeekNormalized(1);
+            Assert.IsFalse(app.Fleet.Views["bus"].gameObject.activeSelf);
+            Assert.IsNull(panel.Selected);
+        }
+
+        [Test] public void Controls_drive_pause_speed_restart_and_seek_without_feedback_loop()
+        {
+            Setup();
+            var controls = Controls();
+            var buttons = controls.GetComponentsInChildren<Button>();
+            buttons.Single(b => b.name == "Pause").onClick.Invoke();
+            Assert.IsTrue(app.Clock.Paused);
+            buttons.Single(b => b.name == "Speed60").onClick.Invoke();
+            Assert.AreEqual(60, app.Clock.Speed);
+            Assert.IsTrue(app.Clock.Paused);
+            var slider = controls.GetComponentInChildren<Slider>();
+            slider.value = .75f;
+            Assert.AreEqual(115, app.Clock.T);
+            Assert.AreEqual(15, app.Fleet.Views["bus"].transform.position.x);
+            buttons.Single(b => b.name == "Restart").onClick.Invoke();
+            Assert.AreEqual(100, app.Clock.T);
+            Assert.IsTrue(app.Clock.Paused);
+            Assert.AreEqual(60, app.Clock.Speed);
+            app.Clock.Seek(107.123456);
+            controls.Refresh();
+            Assert.AreEqual(107.123456, app.Clock.T, 1e-9);
+            Assert.AreEqual(.3561728f, slider.value, 1e-6);
+            buttons.Single(b => b.name == "Pause").onClick.Invoke();
+            Assert.IsFalse(app.Clock.Paused);
+        }
+
+        [Test] public void Timeline_handle_stays_inside_track_height_without_covering_labels()
+        {
+            Setup();
+            var controls = Controls();
+            Canvas.ForceUpdateCanvases();
+            var slider = controls.GetComponentInChildren<Slider>();
+            Assert.LessOrEqual(slider.handleRect.rect.height, ((RectTransform)slider.transform).rect.height);
+        }
+
+        [Test] public void Single_instant_disables_timeline()
+        {
+            Setup(100, 100);
+            var controls = Controls();
+            var slider = controls.GetComponentInChildren<Slider>();
+            Assert.IsFalse(slider.interactable);
+            Assert.AreEqual(0, slider.value);
+        }
+
+        [Test] public void Captured_pointer_blocks_camera_and_clears_pending_world_click()
+        {
+            Setup();
+            var controls = Controls();
+            panel.Select(app.Fleet.Views["bus"]);
+            var cameraObject = new GameObject("Input test camera", typeof(Camera), typeof(CameraRig));
+            cameraObject.transform.SetParent(root.transform);
+            cameraObject.transform.position = new Vector3(5, 6, 7);
+            var initialPosition = cameraObject.transform.position;
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var gate = (ReplayPointerGate)typeof(ReplayControls).GetField("pointerGate", flags).GetValue(controls);
+            gate.Update(true, true, true);
+            foreach (bool held in new[] { true, false })
+            {
+                gate.Update(false, false, held);
+                typeof(SelectionPanel).GetField("pressed", flags).SetValue(panel, true);
+                typeof(CameraRig).GetMethod("Update", flags).Invoke(cameraObject.GetComponent<CameraRig>(), null);
+                typeof(SelectionPanel).GetMethod("HandleClick", flags).Invoke(panel, null);
+                Assert.AreEqual(initialPosition, cameraObject.transform.position);
+                Assert.IsFalse((bool)typeof(SelectionPanel).GetField("pressed", flags).GetValue(panel));
+                Assert.AreSame(app.Fleet.Views["bus"], panel.Selected);
+            }
+        }
+
+        [Test] public void Pointer_capture_blocks_world_until_release_even_outside_ui()
+        {
+            var gate = new ReplayPointerGate();
+            gate.Update( true, true, true);
+            Assert.IsTrue(gate.BlocksWorldInput);
+            gate.Update( false, false, true);
+            Assert.IsTrue(gate.BlocksWorldInput);
+            gate.Update( false, false, false);
+            Assert.IsTrue(gate.BlocksWorldInput, "Release must not click through onto a bus");
+            gate.Update( false, false, false);
+            Assert.IsFalse(gate.BlocksWorldInput);
+        }
+    }
+}

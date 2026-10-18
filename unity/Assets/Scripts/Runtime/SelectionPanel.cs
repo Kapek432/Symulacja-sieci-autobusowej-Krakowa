@@ -36,6 +36,7 @@ namespace BusReplay
         public void Init(ReplayApp replay)
         {
             app = replay;
+            app.TimeChanged += RefreshFromReplay;
             var canvas = HudView.CreateCanvas(transform, "SelectionCanvas", 11);
             panel = new GameObject("Panel");
             panel.transform.SetParent(canvas.transform, false);
@@ -81,6 +82,7 @@ namespace BusReplay
 
         void HandleClick()
         {
+            if (ReplayControls.WorldInputBlocked) { pressed = false; return; }
             var mouse = Mouse.current;
             var cam = Camera.main;
             if (mouse == null || cam == null) return;
@@ -113,6 +115,18 @@ namespace BusReplay
             if (selected == null || panelRt == null) return;
             panelRt.GetWorldCorners(corners);
             into.Add(Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y));
+        }
+
+        void RefreshFromReplay()
+        {
+            if (selected == null) return;
+            if (!selected.Current.Visible) Select(null);
+            else Refresh();
+        }
+
+        void OnDestroy()
+        {
+            if (app != null) app.TimeChanged -= RefreshFromReplay;
         }
 
         void Refresh()

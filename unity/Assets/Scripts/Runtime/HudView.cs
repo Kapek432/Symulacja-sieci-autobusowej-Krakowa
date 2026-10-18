@@ -15,6 +15,7 @@ namespace BusReplay
         RectTransform legendBg;
         int lastSec = -1;
         float lastSpeed = -1f;
+        bool lastPaused;
         readonly Vector3[] corners = new Vector3[4];
 
         public static Canvas CreateCanvas(Transform parent, string name, int order)
@@ -89,11 +90,13 @@ namespace BusReplay
             if (app == null || app.Clock == null) return;
             int sec = (int)System.Math.Floor(app.Clock.T);
             float speed = app.Clock.Speed;
-            if (sec == lastSec && speed == lastSpeed) return;
+            if (sec == lastSec && speed == lastSpeed && app.Clock.Paused == lastPaused) return;
             lastSec = sec;
             lastSpeed = speed;
+            lastPaused = app.Clock.Paused;
             string hms = PlaybackClock.LocalHms(app.Clock.T, app.Positions.LocalOffsetS);
-            clockText.text = hms + "\n<size=60%>\u00d7" + speed.ToString("0.##", CultureInfo.InvariantCulture);
+            clockText.text = hms + "\n<size=60%>\u00d7" + speed.ToString("0.##", CultureInfo.InvariantCulture) +
+                (lastPaused ? " · pauza" : "") + "</size>";
         }
 
         /// <summary>Dopisuje prostokaty zegara i legendy (piksele ekranu).</summary>

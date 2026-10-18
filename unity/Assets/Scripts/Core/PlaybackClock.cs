@@ -3,33 +3,64 @@ using System.Globalization;
 
 namespace BusReplay.Core
 {
-    /// <summary>Zegar odtwarzania z zapetlaniem w zakresie [tMin, tMax].</summary>
+    /// <summary>Zegar replayu; pauza i przewijanie nie zmieniaja predkosci.</summary>
     public class PlaybackClock
     {
-        readonly double _tMin;
-        readonly double _tMax;
-
+        public double TMin { get; }
+        public double TMax { get; }
         public double T { get; private set; }
-        public float Speed { get; set; }
+        public bool Paused { get; set; }
+        public double Duration => TMax - TMin;
+        public double NormalizedTime => Duration > 0 ? (T - TMin) / Duration : 0;
+
+        float speed;
+        public float Speed
+        {
+            get => speed;
+            set
+            {
+                if (float.IsNaN(value) || float.IsInfinity(value) || value < 0)
+                    throw new ArgumentOutOfRangeException(nameof(value));
+                speed = value;
+            }
+        }
 
         public PlaybackClock(double tMin, double tMax, float speed = 10f)
         {
-            _tMin = tMin;
-            _tMax = tMax;
+            if (!Finite(tMin) || !Finite(tMax) || tMax < tMin || !Finite(tMax - tMin))
+                throw new ArgumentOutOfRangeException(nameof(tMax));
+            TMin = tMin;
+            TMax = tMax;
             Speed = speed;
             T = tMin;
         }
 
-        /// <summary>Przesuwa czas o dtReal * Speed; po przekroczeniu tMax zawija do tMin + nadmiar.</summary>
         public void Advance(float dtReal)
         {
+            if (float.IsNaN(dtReal) || float.IsInfinity(dtReal) || dtReal < 0)
+                throw new ArgumentOutOfRangeException(nameof(dtReal));
+            if (Paused || Duration == 0) return;
             T += dtReal * (double)Speed;
-            double span = _tMax - _tMin;
-            if (span > 0 && T > _tMax)
-                T = _tMin + (T - _tMin) % span;
+            // Ostatnia probka pozostaje osiagalna; zawijamy dopiero po jej przekroczeniu.
+            if (T > TMax) T = TMin + (T - TMin) % Duration;
         }
 
-        /// <summary>Czas lokalny HH:MM:SS dla czasu epoch t i przesuniecia lokalnego (s).</summary>
+        public void Seek(double time)
+        {
+            if (!Finite(time)) throw new ArgumentOutOfRangeException(nameof(time));
+            T = Math.Max(TMin, Math.Min(TMax, time));
+        }
+
+        public void SeekNormalized(double fraction)
+        {
+            if (!Finite(fraction)) throw new ArgumentOutOfRangeException(nameof(fraction));
+            Seek(TMin + Math.Max(0, Math.Min(1, fraction)) * Duration);
+        }
+
+        public void Restart() => T = TMin;
+        static bool Finite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
+
+        /// <summary>Czas lokalny HH:MM:SS dla czasu epoch i przesuniecia lokalnego.</summary>
         public static string LocalHms(double t, double localOffsetS)
         {
             double s = (t + localOffsetS) % 86400.0;
