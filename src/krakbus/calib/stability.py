@@ -113,6 +113,7 @@ def check_runtime(contract):
         if name in (
             "src/krakbus/calib/stability.py",
             "src/krakbus/calib/stability_metrics.py",
+            "src/krakbus/calib/validation.py",
         ):
             continue  # diagnostyka nie jest zależnością generowania modeli
         p = ROOT / name

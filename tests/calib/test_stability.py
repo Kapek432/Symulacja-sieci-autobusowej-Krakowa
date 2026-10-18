@@ -10,6 +10,30 @@ from krakbus.calib.stability import (
 )
 
 
+def test_runtime_diagnostic_controller_change_does_not_invalidate_legacy_solver():
+    import optuna
+
+    from krakbus.calib.snapshot import sha256
+    from krakbus.calib.stability import check_runtime
+    from krakbus.config import ROOT
+
+    contract = {
+        "code": {
+            str(p.relative_to(ROOT)): sha256(p) for p in (ROOT / "src").rglob("*.py")
+        },
+        "versions": {
+            "optuna": optuna.__version__,
+            "numpy": np.__version__,
+            "pandas": pd.__version__,
+        },
+    }
+    contract["code"]["src/krakbus/calib/validation.py"] = "archived-controller"
+    check_runtime(contract)
+    contract["code"]["src/krakbus/sim/noise.py"] = "changed-solver"
+    with pytest.raises(ValueError, match="runtime"):
+        check_runtime(contract)
+
+
 def test_curve_keeps_failed_attempts_and_checks_full_budget():
     trials = pd.DataFrame(
         {

@@ -30,6 +30,7 @@ data/geoportal/LoD*/*
 data/processed/*
 data/raw_A/*
 # Unity (project in unity/)
+unity/.vscode/
 unity/[Ll]ibrary/
 unity/[Tt]emp/
 unity/[Oo]bj/

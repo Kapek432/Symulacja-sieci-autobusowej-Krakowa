@@ -64,7 +64,20 @@ def score_validation(features, observed, baseline, fitted):
 
 
 def runtime_identity():
-    protected = list((ROOT / "src/krakbus/sim").glob("*.py")) + [
+    # Zależności legacy simulate(); nie rozszerzamy ich o nieimportowane warianty.
+    # Przy dodaniu importu do legacy runnera trzeba uzupełnić tę listę.
+    modules = (
+        "__init__.py",
+        "boundary.py",
+        "engine.py",
+        "fast.py",
+        "model.py",
+        "network.py",
+        "noise.py",
+        "params.py",
+        "run.py",
+    )
+    protected = [ROOT / "src/krakbus/sim" / name for name in modules] + [
         ROOT / "src/krakbus/calib/summary.py"
     ]
     return {

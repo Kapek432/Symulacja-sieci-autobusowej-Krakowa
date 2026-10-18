@@ -1,0 +1,17 @@
+schema_version: 1
+lol_frozen: false
+routes:
+- '123'
+- '138'
+- '139'
+- '194'
+- '494'
+- '704'
+model_hashes:
+  global.yaml: 47daa86e870777da8bb64ae5a02be84334127d1cc57995eaf4b13384e2d37cf9
+  groups.yaml: 7f5f820d1ed0d637b34a6e312c0e683e959b10e9b62c9bec3e5754a9af1396ec
+artifact: data/processed/calib/leave_line_out/m3-v1
+artifact_sha256: aac3c6db808deee5416cc8fa9e163b30cef0043e4e9e87ac84602fe95a5ab365
+prediction_sha256: cc035ff5a6553570a2c95ad1289e85dc0f096f13476cd8d6d98292aa4d3cfca3
+pending: Commit global/groups and verify its full hash with freeze-calibration predictions
+  before enabling N.

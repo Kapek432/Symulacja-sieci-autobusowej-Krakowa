@@ -14,6 +14,17 @@ from krakbus.sim.params import DEFAULT_SIM_CONFIG, load_sim_config
 from krakbus.sim.run import simulate
 
 
+def test_legacy_runtime_ignores_unimported_interaction_extension_but_protects_noise():
+    from krakbus.calib.validation import check_runtime
+
+    archived = runtime_identity()
+    archived["code"].pop("src/krakbus/sim/interactions.py", None)
+    check_runtime(archived)
+    archived["code"]["src/krakbus/sim/noise.py"] = "changed"
+    with pytest.raises(ValueError, match="runtime"):
+        check_runtime(archived)
+
+
 def fixture_fit(tmp_path, small_net, monkeypatch):
     net = replace(small_net, service_date="2026-10-07")
     cfg = load_sim_config()
