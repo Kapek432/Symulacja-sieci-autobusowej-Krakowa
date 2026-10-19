@@ -1,0 +1,37 @@
+\chapter{MODEL FORMALNY} \label{ch:procedure}
+
+Edycja tego rozdziału w pliku: \texttt{chapters/04-MODEL.tex}
+
+\textbf{Podpowiedź:}
+\textit{Omówienie szczegółów proponowanego modelu. Warto posiłkować się odpowiednimi wzorami \ref{eqn} i źródłami \cite{Araujo_13}.} 
+
+\begin{equation} \label{eqn}
+	E = {mc^2} 
+\end{equation}
+
+\textit{Mile widziane jest stosowanie definiowanie algorytmów w postaci schematu lub pesudokodu (zob. Algorytm \ref{alg:query_alg}), jesli jest to potrzebne dla lepszego zrozumienia struktury symulacji.}
+
+
+\begin{algorithm}[!htb]
+\caption{\small{\texttt{Przykład algorytmu}}
+\label{alg:query_alg}}
+\algorithmicrequire { $n \geq 0$}\\
+\algorithmicensure { $y = x^n$}
+\begin{algorithmic}[1]
+
+\STATE $y \gets 1$
+\STATE $X \gets x$
+\STATE $N \gets n$
+\WHILE{$N \neq 0$}
+\IF{$N$ is even}
+    \STATE $X \gets X \times X$
+    \STATE $N \gets \frac{N}{2}$  \COMMENT{This is a comment}
+\ELSIF{$N$ is odd}
+    \STATE $y \gets y \times X$
+    \STATE $N \gets N - 1$
+\ENDIF
+\ENDWHILE 
+
+\end{algorithmic}
+\end{algorithm}
+
