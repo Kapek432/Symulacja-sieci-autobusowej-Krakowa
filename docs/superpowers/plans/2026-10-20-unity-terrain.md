@@ -24,7 +24,7 @@ siatkę i współdzieli sampler wysokości z istniejącymi widokami.
   StopLabels/CameraRig. Regresja NUnit; wyodrębniona scena terenu.
 - [x] 4. Weryfikacja rzeczywistych danych: eksport, 3 punkty kontrolne, ruch,
   wybieranie, pauza/przewijanie i screenshot. Python suite, ruff, Unity suite.
-- [ ] 5. Dokumentacja odtworzenia, dziennik i checklisty; przegląd całego diffu,
+- [x] 5. Dokumentacja odtworzenia, dziennik i checklisty; przegląd całego diffu,
   commit/push, PR (bez autozamknięcia issue), etykiety zrobione/oczekuje review.
 
 ## Ledger
@@ -42,3 +42,8 @@ siatkę i współdzieli sampler wysokości z istniejącymi widokami.
 - Zastany git user.name nie jest ustawiony. Autor z zalogowanego GitHub:
   Bartosz Lech (l3chster); commit używa jednorazowego `git -c user.name`,
   z istniejącym e-mailem Git, bez zmiany globalnej konfiguracji.
+- PR: https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/48.
+  Bez merge i automatycznego zamknięcia issue; oczekuje review.
+- Kontrola automatyczna odrzuciła zbiorczą edycję checkboxów issue jako zbyt
+  szeroką zmianę jego treści. Ustawiono wyłącznie autoryzowane etykiety;
+  checklistę issue zachowano. Lokalna checklista toru U jest uzupełniona.

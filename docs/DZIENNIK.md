@@ -35,6 +35,7 @@ Zasady:
 
 **Kto:** Bartosz Lech
 **Commity:** 0a7dacc
+**PR:** [#48 — teren NMT i ortofotomapa](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/48)
 
 Zrobione:
 - Dodano `export-terrain`: reprojekcja GeoTIFF-ów z istniejącego `fetch-geoportal` do dokładnego układu replayu; float32 LE, konserwatywna maska NoData, PNG, georeferencja, pochodzenie i SHA-256 w manifeście.
