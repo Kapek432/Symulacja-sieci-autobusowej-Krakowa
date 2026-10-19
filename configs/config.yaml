@@ -33,6 +33,15 @@ days:
   valid_fraction: 0.34
 
 # Kontekst miasta dla Unity; bbox podajemy w EPSG:2180 (easting, northing).
+unity_terrain:
+  # AGH/UR – Muzeum Narodowe – Jubilat, linia 179, EPSG:2180 easting/northing.
+  bbox: [565800, 243600, 566800, 244600]
+  input_dir: data/geoportal/rasters/179_muzeum
+  output_dir: unity/Assets/StreamingAssets/data/terrain_179
+  grid_size: 257
+  texture_size: 2048
+  height_origin_m: 200.0
+
 geoportal:
   output_dir: data/geoportal/rasters
   tile_size_m: 500

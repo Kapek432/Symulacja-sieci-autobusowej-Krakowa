@@ -19,6 +19,7 @@ namespace BusReplay.Core
             [JsonProperty("schema_version")] public int SchemaVersion;
             [JsonProperty("gtfs")] public string Gtfs;
             [JsonProperty("bbox")] public BboxDto Bbox;
+            [JsonProperty("origin")] public TerrainManifest.OriginData Origin;
         }
         class StopDto
         {
@@ -51,6 +52,8 @@ namespace BusReplay.Core
                 throw new ReplayDataException("network.json: nieobslugiwany schema_version (oczekiwano 1)");
 
             var data = new NetworkData { Gtfs = root.Meta.Gtfs };
+            if (root.Meta.Origin != null)
+            { data.OriginLat=root.Meta.Origin.lat; data.OriginLon=root.Meta.Origin.lon; }
             var b = root.Meta.Bbox;
             if (b != null) data.Bbox = new Rect(b.XMin, b.ZMin, b.XMax - b.XMin, b.ZMax - b.ZMin);
 

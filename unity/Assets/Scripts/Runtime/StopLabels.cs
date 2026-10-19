@@ -87,7 +87,8 @@ namespace BusReplay
             candidates.Clear();
             foreach (var st in app.Network.Stops)
             {
-                Vector3 v = cam.WorldToViewportPoint(new Vector3(st.Pos.x, 0f, st.Pos.y));
+                if (!TerrainSurface.TryGround(app.Surface, st.Pos.x, st.Pos.y, out float groundY)) continue;
+                Vector3 v = cam.WorldToViewportPoint(new Vector3(st.Pos.x, groundY, st.Pos.y));
                 if (v.z <= 0f || v.x < 0f || v.x > 1f || v.y < 0f || v.y > 1f) continue;
                 if (IsBlocked(v)) continue;
                 float dx = v.x - 0.5f, dy = v.y - 0.5f;
@@ -112,7 +113,8 @@ namespace BusReplay
                     assigned[used] = st;
                     assignedHeight[used] = h;
                 }
-                t.transform.position = new Vector3(st.Pos.x, 12f + size * 0.05f, st.Pos.y);
+                TerrainSurface.TryGround(app.Surface, st.Pos.x, st.Pos.y, out float groundY);
+                t.transform.position = new Vector3(st.Pos.x, groundY + 12f + size * 0.05f, st.Pos.y);
                 t.transform.rotation = cam.transform.rotation;
                 if (!t.gameObject.activeSelf) t.gameObject.SetActive(true);
                 used++;

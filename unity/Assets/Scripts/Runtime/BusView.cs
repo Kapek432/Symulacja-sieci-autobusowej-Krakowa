@@ -11,6 +11,7 @@ namespace BusReplay
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
         public string VehicleId;
+        [System.NonSerialized] public TerrainSurface Surface;
         [System.NonSerialized] public TrackSample Current;
 
         Renderer rend;
@@ -28,10 +29,13 @@ namespace BusReplay
         public void Apply(TrackSample s)
         {
             EnsureInit();
+            float groundY = 0;
+            if (s.Visible && !TerrainSurface.TryGround(Surface, s.Pos.x, s.Pos.y, out groundY))
+                s.Visible = false;
             Current = s;
             if (gameObject.activeSelf != s.Visible) gameObject.SetActive(s.Visible);
             if (!s.Visible) return;
-            transform.position = new Vector3(s.Pos.x, BusY, s.Pos.y);
+            transform.position = new Vector3(s.Pos.x, groundY + transform.localScale.y * 0.5f, s.Pos.y);
             transform.rotation = Quaternion.Euler(0f, s.HeadingDeg, 0f);
             color = DelayColors.For(s.DelayS, s.Layover);
             PushColor();
@@ -56,6 +60,8 @@ namespace BusReplay
         void UpdateScale()
         {
             transform.localScale = DefaultScale * zoomScale * (highlighted ? 1.3f : 1f);
+            if (Current.Visible && TerrainSurface.TryGround(Surface, Current.Pos.x, Current.Pos.y, out float y))
+                transform.position = new Vector3(Current.Pos.x, y + transform.localScale.y * 0.5f, Current.Pos.y);
         }
 
         void PushColor()
