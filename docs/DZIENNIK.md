@@ -31,6 +31,33 @@ Zasady:
 
 ---
 
+## 2026-10-20 — teren NMT i ortofotomapa w replayu 179 (tor U, issue #3)
+
+**Kto:** Bartosz Lech
+**Commity:** 0a7dacc
+
+Zrobione:
+- Dodano `export-terrain`: reprojekcja GeoTIFF-ów z istniejącego `fetch-geoportal` do dokładnego układu replayu; float32 LE, konserwatywna maska NoData, PNG, georeferencja, pochodzenie i SHA-256 w manifeście.
+- Dodano scenę `BusReplayTerrain`, loader i siatkę podłoża z ortofotomapą. Autobusy, trasy, znaczniki i etykiety przystanków używają wspólnego samplera wysokości. Powiększanie i zaznaczanie autobusu zachowuje styk spodu bryły z podłożem.
+- Lokalnie pobrano cztery kafelki NMT oraz cztery ortofotomapy dla bbox EPSG:2180 `[565800,243600,566800,244600]` przy AGH/UR–Muzeum Narodowym–Jubilacie. Duże dane i pakiet runtime nie są w Git. Dokumentacja odtworzenia, punkty kontrolne i dwa zrzuty są w `docs/UNITY_TERRAIN.md`.
+
+Decyzje:
+- Reprojekcja do sferycznego układu `geo.to_xz`, zamiast odejmowania origin EPSG:2180 — zachowuje zgodną orientację autobusów i rastrów. Y = H_NMT − 200 m, datum PL-EVRF2007-NH.
+- Podłoże jako mesh z jawnymi dziurami; sampler interpoluje te same trójkąty SW–NE. Osobna scena zachowuje podstawowe demo bez pobierania geodanych.
+- Review wykrył utratę dziur mniejszych niż odstęp siatki. Regresje dla pojedynczego piksela NMT i ortho potwierdziły problem; minimum pokrycia footprintów oraz GDAL NoData −1 usuwają go bez dopisywania wysokości.
+- Zastanego importu `fcntl` w kalibracji nie portowano na Windows w ramach issue terenu. Zastane ustawienia Unity pozostają poza commitami. Autor commita pochodzi z zalogowanego konta GitHub; brak lokalnego `user.name` uzupełniono jednorazowym `git -c`, bez zmiany globalnych ustawień.
+
+Sprawdzone:
+- `uv run --group geodata pytest tests/viz tests/ingest/test_geoportal.py -q`: **80 PASS**, w tym 11 testów eksportera. `uv run --group geodata ruff check src tests`: PASS.
+- Unity MCP: **55/55 EditMode PASS**, brak błędów/warnings Console podczas końcowego Play; załadowano finalny pakiet po poprawce NoData.
+- Trzy punkty kontrolne: błąd Unity względem H−200 poniżej 0,000002 m; niezależny test zgodności projekcji z `geo.to_xz` do 1 mm. To zgodność obliczeń, nie dokładność NMT.
+- W Play zaznaczenie autobusu 49 / linia 179, przewijanie 35%→40% podczas pauzy, zachowanie panelu i styk spodu bryły z terenem; kamera blisko/daleko. Dane źródłowe miały 100% pokrycia, po obrocie prostokąta 96,798% poprawnych węzłów.
+- Próba całego Pythona z `--continue-on-collection-errors --tb=short`: **238 PASS, 8 FAIL, 12 collection errors**. Wszystkie 20 problemów wskazuje `ModuleNotFoundError: fcntl` w istniejącym `calib/fit.py`; identyczny import jest na main. Nie deklarujemy całego suite jako zielonego.
+
+Otwarte / dalej:
+- Review i merge PR dla #3; nie zamykać issue automatycznie przed review.
+- Budynki, otoczenie OSM, model autobusu i przystanki: #4–#7. NMT nie opisuje nawierzchni mostów; wycinek je omija. Poza wycinkiem pozostaje płaski widok sieci, z możliwym skokiem Y przy granicy.
+
 
 ## 2026-10-19 — wzorzec sprawozdania AGH SSD (M7)
 
