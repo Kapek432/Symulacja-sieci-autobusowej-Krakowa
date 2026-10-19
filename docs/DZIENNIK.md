@@ -32,6 +32,27 @@ Zasady:
 ---
 
 
+## 2026-10-19 — wzorzec sprawozdania AGH SSD (M7)
+
+**Kto:** Kacper Lipiec
+**Commity:** 856eb6af (oryginalny wzorzec AGH SSD)
+
+Zrobione:
+- Dodano 30 plików z `docs/AGH __ SSD __ dokumentacja projektu/`: źródła LaTeX, styl, parametry, bibliografię, grafiki i referencyjny PDF. Oryginalne materiały zachowano bez zmian; `.DS_Store` pozostał ignorowany.
+- Przeczytano instrukcję, źródło główne, wszystkie osiem rozdziałów, styl, parametry i strony pomocnicze oraz treść referencyjnego PDF. Issue #46 opisuje teraz obowiązujący schemat, zakres adaptacji i kryteria ukończenia. M7 odsyła do wzorca; nie oznaczono treści raportu jako gotowej.
+
+Decyzje:
+- Sprawozdanie powstaje w LaTeX według ośmiu rozdziałów AGH SSD, z bibliografią. Dotychczasowe tematy M7 stają się podrozdziałami tej struktury; abstrakt pozostaje opcjonalny zgodnie z instrukcją.
+- Oryginał służy jako wzorzec, a robocze sprawozdanie ma powstać w `docs/raport/`. Przykładowe metadane, data, równanie, algorytm, tabela, ilustracje i bibliografia wymagają zastąpienia materiałem projektu; data we wzorcu nie ustala terminu oddania.
+
+Sprawdzone:
+- Referencyjny PDF: 12 stron A4; odczyt tekstu wszystkich stron i wizualna kontrola spisu treści potwierdziły kolejność rozdziałów oraz podrozdziały realizacji praktycznej. Zgodność wejść `report.tex` z dostarczonymi plikami rozdziałów.
+- Archiwum zawiera wymagany styl, logo AGH, pliki parametrów i bibliografię. Zmiana dokumentacyjna; bez modyfikacji modelu, danych i kodu Unity.
+
+Otwarte / dalej:
+- Issue #46: adaptacja wzorca do projektu, treść raportu, odtwarzalna kompilacja i kontrola wyglądu finalnego PDF. W tym etapie nie tworzono sprawozdania ani nie potwierdzano kompilacji źródeł wzorca.
+
+
 
 ## 2026-10-18 — sterowanie czasem replayu Unity (U, issue #2)
 
