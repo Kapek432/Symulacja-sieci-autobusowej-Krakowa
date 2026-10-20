@@ -1,10 +1,6 @@
 # M3 A — Implementation Plan
 
-**Goal:** Powtarzalne przygotowanie kalibracji, aktualizowane bez przepisywania kodu po dopływie dni.
-**Architecture:** Osobne moduły splitu, statystyk, snapshotu i CLI; istniejący Network jako kontekst GTFS. Optymalizacja w następnym etapie.
-**Tech Stack:** Python, pandas, numpy, YAML, Parquet, pytest.
-**Spec:** ../specs/2026-10-18-m3-calibration-design.md
-**Execution:** Native, w bieżącej gałęzi codex/m3-calibration; użytkownik polecił rozpocząć realizację.
+**Goal:** Powtarzalne przygotowanie kalibracji, aktualizowane bez przepisywania kodu po dopływie dni. **Architecture:** Osobne moduły splitu, statystyk, snapshotu i CLI; istniejący Network jako kontekst GTFS. Optymalizacja w następnym etapie. **Tech Stack:** Python, pandas, numpy, YAML, Parquet, pytest. **Spec:** ../specs/2026-10-18-m3-calibration-design.md **Execution:** Native, w bieżącej gałęzi codex/m3-calibration; użytkownik polecił rozpocząć realizację.
 
 ## Global constraints
 

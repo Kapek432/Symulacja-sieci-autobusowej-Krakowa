@@ -31,11 +31,31 @@ Zasady:
 
 ---
 
+## 2026-10-20 — akapity Markdown i globalna reguła agenta (M0, #51)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z niniejszym wpisem (issue #51)
+
+Zrobione:
+- Usunięto 228 zbędnych przełamań linii w 18 śledzonych plikach Markdown. Zachowano treść, listy, tabele, bloki kodu i jawne przełamania Markdown.
+- Do globalnego `~/.codex/AGENTS.md` dodano zakaz fizycznego zawijania akapitów we wszystkich projektach, przy tworzeniu i edycji `.md`; formatter ma zachowywać akapity w jednej linii.
+- Tę samą zasadę zapisano w repozytoryjnym `AGENTS.md`, aby otrzymali ją także pozostali agenci i członkowie zespołu po pobraniu zmian.
+
+Decyzje:
+- Reguła jest w globalnym pliku instrukcji Codex, aby obowiązywała również poza tym repozytorium. Dotychczasowe globalne instrukcje pozostawiono.
+- Zmiany istniejących dokumentów ograniczono do formatowania; `TEMAT.md` pozostawiono bez zmian zgodnie z instrukcją projektu. Zachowano zastane zmiany robocze.
+
+Sprawdzone:
+- Parser CommonMark z obsługą tabel: identyczny wynik renderowania przed i po połączeniu linii dla każdego zmienionego dokumentu, z normalizacją wyłącznie miękkich przełamań do spacji. Kopie wejściowe i skrypt weryfikacji są lokalnie w `/tmp/krakbus-issue51/`.
+- Aplikacja dołączyła nową globalną regułę do instrukcji bieżącej rozmowy po zapisaniu pliku.
+
+Otwarte / dalej:
+- Włączenie zmian do `main` przez PR do zgłoszenia #51. M4 jest w osobnym PR #50; stare kopie robocze usunięto przed przygotowaniem commita #51. Osobna zmiana materiału Unity pozostaje poza commitem.
 
 ## 2026-10-20 — modele autobusu i przystanków w Unity (U, #6/#7)
 
-**Kto:** Kacper Lipiec
-**Commity:** 1ad436d7
+**Kto:** Kacper Lipiec **Commity:** 1ad436d7
 
 Zrobione:
 - Własny model przegubowego autobusu inspirowany referencją użytkownika: biało-niebieskie malowanie, zielone akcenty, koła, szyby, drzwi, lusterka i wyświetlacz aktualnej linii. Osobny wskaźnik opóźnienia i zaznaczenia zachowuje malowanie; z daleka działa uproszczony znacznik.
@@ -58,9 +78,7 @@ Otwarte / dalej:
 
 ## 2026-10-20 — teren NMT i ortofotomapa w replayu 179 (tor U, issue #3)
 
-**Kto:** Bartosz Lech
-**Commity:** 0a7dacc
-**PR:** [#48 — teren NMT i ortofotomapa](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/48)
+**Kto:** Bartosz Lech **Commity:** 0a7dacc **PR:** [#48 — teren NMT i ortofotomapa](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/48)
 
 Zrobione:
 - Dodano `export-terrain`: reprojekcja GeoTIFF-ów z istniejącego `fetch-geoportal` do dokładnego układu replayu; float32 LE, konserwatywna maska NoData, PNG, georeferencja, pochodzenie i SHA-256 w manifeście.
@@ -87,8 +105,7 @@ Otwarte / dalej:
 
 ## 2026-10-19 — wzorzec sprawozdania AGH SSD (M7)
 
-**Kto:** Kacper Lipiec
-**Commity:** 856eb6af (oryginalny wzorzec AGH SSD)
+**Kto:** Kacper Lipiec **Commity:** 856eb6af (oryginalny wzorzec AGH SSD)
 
 Zrobione:
 - Dodano 30 plików z `docs/AGH __ SSD __ dokumentacja projektu/`: źródła LaTeX, styl, parametry, bibliografię, grafiki i referencyjny PDF. Oryginalne materiały zachowano bez zmian; `.DS_Store` pozostał ignorowany.
@@ -109,8 +126,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — sterowanie czasem replayu Unity (U, issue #2)
 
-**Kto:** Kacper Lipiec
-**Commity:** c0282a30
+**Kto:** Kacper Lipiec **Commity:** c0282a30
 
 Zrobione:
 - Panel pauza/wznowienie, powrót na początek, prędkości ×1, ×10 i ×60 oraz suwak całego zakresu eksportu. Przewijanie działa w obie strony podczas pauzy i od razu odświeża flotę oraz dane zaznaczonego autobusu.
@@ -134,8 +150,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — domknięcie M3: diagnostyka, grupy, batch i zamrożony leave-line-out
 
-**Kto:** Kacper Lipiec
-**Commity:** dda08506b0492e823de904e5d98d597f11f637e8
+**Kto:** Kacper Lipiec **Commity:** dda08506b0492e823de904e5d98d597f11f637e8
 
 Zrobione:
 - Profile 48→96 z kontrolą identycznych prefiksów 18 jobów. Odtworzono wszystkie 95 nieważnych punktów Morrisa; osobny projekt dodatniej dziedziny ma 416/416 poprawnych ocen. Warunkowy Sobol: 8 parametrów, 1280/1280 ocen. Rozszerzony wspólny fit 2×128, diagnoza 30 grup MC i osobny 179 z wolnymi parametrami globalnymi. Wyniki i metody zapisano w WYNIKI_M3.md.
@@ -161,8 +176,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — profile rho/efektu dnia i ignorowanie ustawień Unity (M3 C)
 
-**Kto:** Kacper Lipiec
-**Commity:** eksperymenty na implementacji 7e2cac4b; aktualizacja dokumentacji i .gitignore w zmianach roboczych.
+**Kto:** Kacper Lipiec **Commity:** eksperymenty na implementacji 7e2cac4b; aktualizacja dokumentacji i .gitignore w zmianach roboczych.
 
 Zrobione:
 - Dwa kolejne profile funkcji celu: u.rho oraz day_effect_sd_s, każdy 3 punkty × 2 restarty × 48 prób; 576 COMPLETE, zero FAIL. Projekt zapisany przed wynikami w superpowers/plans/2026-10-18-m3-global-profiles.md.
@@ -185,8 +199,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — zapis implementacji i aktualizacja stanu M3
 
-**Kto:** Kacper Lipiec
-**Commity:** 7e2cac4b — implementacja kalibracji M3 i diagnostyki parametrów.
+**Kto:** Kacper Lipiec **Commity:** 7e2cac4b — implementacja kalibracji M3 i diagnostyki parametrów.
 
 Zrobione:
 - Zapisano implementację: wersjonowany split/migawki i wspólne S, fit per linia/korytarz, osobna walidacja, checkpoint/resume, ocena stabilności, Morris i porównanie MC, lokalne dopracowanie oraz profile funkcji celu.
@@ -208,8 +221,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — rejestr wyników M3 i pilotaż profilu u.sigma
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - Zbiorczy [WYNIKI_M3.md](WYNIKI_M3.md): dotychczasowe badania, wyniki, ograniczenia i decyzje; odnośnik w README i wskazanie aktualizacji po eksperymentach w planie.
@@ -235,8 +247,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalne dopracowanie dopasowania B2
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - CLI refine-calibration: pełny źródłowy best jako nowy baseline, reuse frozen objective bez bootstrapu, zweryfikowane lokalne bounds/środek/ancestry z raportu Morrisa. Crash-safe Optuna/resume i warstwy provisional zgodne z read_run/assess-calibration.
@@ -262,8 +273,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — odporność lokalnego rankingu na ziarna DES (M3 C)
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - Jawne --evaluation-seeds w screen-calibration: unikalne nieujemne całkowite seedy rozłączne z treningiem, osobna rekonstrukcja treningowego anchor i ocena na nowych seedach, pełna kontrola resume.
@@ -291,8 +301,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalna wrażliwość wokół najlepszego modelu (M3 C)
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - `screen-calibration --scope local`: środek ze zweryfikowanego trialu SQLite, promień w pierwotnych współrzędnych liniowych/log, przycięcie do globalnych bounds. Scope, center, radius, anchor i oba zestawy granic utrwalone; wykres jawnie lokalny.
@@ -318,8 +327,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — narzędzie Morrisa i kontrola dziedziny statystyk (M3 C)
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - SALib 1.6.0, CLI `screen-calibration`: deterministyczne trajektorie w [0,1], fizyczne mapowanie log/liniowe, frozen objective, osobne efekty d/rodzin/standaryzowanych cech, bootstrap μ*, niezmienny raport.
@@ -346,8 +354,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — stabilność i budżet wspólnej kalibracji (M3 B2)
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - CLI `assess-calibration`: kontrola kontraktów/runtime/SQLite, krzywe budżetu, rozrzut parametrów, ocena finalistów na dodatkowych seedach i niezmienny raport z PNG/PDF oraz SHA.
@@ -373,8 +380,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalne parametry linii i wspólny fit korytarza (M3 B2)
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - ModelParams.routes: pełne lokalne drift/eta/loop per linia, wspólne u/e_d/gamma. Domyślne modele zachowują wcześniejsze losowania i wyniki. Lokalne zmiany eta.df nie przelosowują u ani innych linii.
@@ -405,8 +411,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — osobna walidacja pilota 179 na valid (M3)
 
-**Kto:** Kacper Lipiec
-**Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
 - CLI `validate-calibration`: przypięcie wybranego best do SQLite i kontraktu fitu, stałe klucze/skale/wagi/seedy, osobna referencja obs valid, bez optymalizacji.
@@ -434,8 +439,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — lokalny fit Optuny, objective i wznowienie (M3 B)
 
-**Kto:** Kacper Lipiec
-**Commity:** implementacja w zmianach roboczych gałęzi `feat/m3-implementatntion`; projekt M3 z `f0465868`.
+**Kto:** Kacper Lipiec **Commity:** implementacja w zmianach roboczych gałęzi `feat/m3-implementatntion`; projekt M3 z `f0465868`.
 
 Zrobione:
 - Gałąź zmieniona z `codex/m3-calibration` na `feat/m3-implementatntion` zgodnie z poleceniem użytkownika; zachowane zmiany etapu A.
@@ -466,8 +470,7 @@ Otwarte / dalej:
 
 ## 2026-10-18 — przygotowanie kalibracji: split, migawki i S (M3 A)
 
-**Kto:** Kacper Lipiec
-**Commity:** f0465868 (projekt); implementacja pozostaje w zmianach roboczych gałęzi `codex/m3-calibration`.
+**Kto:** Kacper Lipiec **Commity:** f0465868 (projekt); implementacja pozostaje w zmianach roboczych gałęzi `codex/m3-calibration`.
 
 Zrobione:
 - `prepare-calibration`: podgląd bez zapisów, niezmienne wersje splitu, aktywna kopia, refresh valid i jawne rozszerzenie calib do wersji potomnej.
@@ -495,8 +498,7 @@ Otwarte / dalej:
 
 ## 2026-10-17 — przywrócenie wpisów dziennika po scaleniu gałęzi Unity (tor U)
 
-**Kto:** Kacper Lipiec
-**Commity:** f596ea79; odtworzenie z `c4ada639`
+**Kto:** Kacper Lipiec **Commity:** f596ea79; odtworzenie z `c4ada639`
 
 Zrobione:
 - Przywrócone wpisy o konfiguracji MCP dla Codex/Claude Code i implementacji Unity replay v1, pominięte przy scaleniu z `main`.
@@ -515,8 +517,7 @@ Otwarte / dalej:
 
 ## 2026-10-17 — wygląd autobusów i przystanków w planie Unity (tor U)
 
-**Kto:** Kacper Lipiec
-**Commity:** 011ca28b
+**Kto:** Kacper Lipiec **Commity:** 011ca28b
 
 Zrobione:
 - Decyzja 11 i skrót zakresu w `docs/PLAN_REALIZACJI.md`: modele autobusów, przystanków, oznaczenia opóźnień, LOD i etapowanie.
@@ -538,8 +539,7 @@ Otwarte / dalej:
 
 ## 2026-10-17 — automatyczne pobieranie NMT i ortofotomapy dla Unity (tor U)
 
-**Kto:** Kacper Lipiec
-**Commity:** 89eea0eb
+**Kto:** Kacper Lipiec **Commity:** 89eea0eb
 
 Zrobione:
 - Komenda `fetch-geoportal` w `src/krakbus/ingest/geoportal.py`: obszar EPSG:2180, podział na kafelki, pobieranie NMT i ortofotomapy przez WCS, konwersja do GeoTIFF i kontrola georeferencji/danych.
@@ -566,8 +566,7 @@ Otwarte / dalej:
 
 ## 2026-10-17 — konfiguracja Unity MCP dla Codex i Claude Code (tor U)
 
-**Kto:** Kacper Lipiec
-**Commity:** c4ada639
+**Kto:** Kacper Lipiec **Commity:** c4ada639
 
 Zrobione:
 - Rozszerzona instrukcja `docs/UNITY_MCP.md`: wspólne uruchomienie serwera HTTP, konfiguracja Codex i Claude Code, sprawdzenie odczytu sceny oraz diagnostyka.
@@ -590,8 +589,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — Unity replay v1: obserwacje GPS na grafie sieci (tor U, faza 1)
 
-**Kto:** Bartek
-**Commity:** 865f7fc, 9437ca8, 34ae11a, d9252bc, 0b5a3dd, 6946e53, ef484f0, 5061e92, d10ad3c, bea3938, 827821d, 070bfa5, 1265c12 (spec i plan: 3363f88, 491ab06)
+**Kto:** Bartek **Commity:** 865f7fc, 9437ca8, 34ae11a, d9252bc, 0b5a3dd, 6946e53, ef484f0, 5061e92, d10ad3c, bea3938, 827821d, 070bfa5, 1265c12 (spec i plan: 3363f88, 491ab06)
 
 Zrobione:
 - Wspólny moduł `krakbus.viz.geo`, uproszczenie łamanych (Douglas-Peucker 2 m), `export-network` (przystanki i odcinki tras do `network.json`), projekt Unity z loaderami, kolorami wg `delay_s`, zegarem, sceną, HUD, panelem zaznaczenia i etykietami przystanków.
@@ -617,8 +615,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — złożoność na trzech filarach: decyzja 9 (plan M3–M5)
 
-**Kto:** Kacper Lipiec
-**Commity:** a421509
+**Kto:** Kacper Lipiec **Commity:** a421509
 
 Zrobione:
 - Decyzja 9 w `docs/PLAN_REALIZACJI.md`; zadania w `M3_kalibracja.md` (E), `M4_walidacja.md` (C2, D), `M5_scenariusze.md` (E, DoD).
@@ -639,8 +636,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — DES etap 3: Marey obs ‖ sim, eksport dla Unity, M2 Done (M2 E, F; tor U)
 
-**Kto:** Kacper Lipiec
-**Commity:** f8f3e30, aabe019, 3dfe585
+**Kto:** Kacper Lipiec **Commity:** f8f3e30, aabe019, 3dfe585
 
 Zrobione:
 - Pakiet `src/krakbus/viz/`: `layers` (obserwacja i przebieg symulacji w jednym schemacie warstwy), `marey` (`uv run marey`, nakładka obserwacja ‖ symulacja), `export_unity` (`uv run export-unity`).
@@ -668,8 +664,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — DES etap 2: szybka ścieżka `fast` i równoważność z SimPy (M2 C2)
 
-**Kto:** Kacper Lipiec
-**Commity:** 09929cd (plany etapów 2 i 3), da7814f, 0d89378
+**Kto:** Kacper Lipiec **Commity:** 09929cd (plany etapów 2 i 3), da7814f, 0d89378
 
 Zrobione:
 - `src/krakbus/sim/fast.py`: `run_fast` z sygnaturą `run_simpy`; `uv run simulate --engine fast`.
@@ -693,8 +688,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — DES etap 1: sieć dnia, silnik SimPy, `simulate`, decyzja o `u` (M2 A–D)
 
-**Kto:** Kacper Lipiec
-**Commity:** f910361 (spec), c18f1bd, e2820dc (plan), bccab4b, 88ce472, 7041d7a, 7bdf134, af63b3a, 6fadc80, 587f4fd
+**Kto:** Kacper Lipiec **Commity:** f910361 (spec), c18f1bd, e2820dc (plan), bccab4b, 88ce472, 7041d7a, 7bdf134, af63b3a, 6fadc80, 587f4fd
 
 Zrobione:
 - Pakiet `src/krakbus/sim/`: `params` (`configs/sim.yaml`), `network` (sieć dnia z całego GTFS: kursy w kolejności bloków, zapasy na pętli, skierowane odcinki ze wspólnym `seg_id`), `noise` (szum losowany z góry), `model` (przyrost na odcinku, reguła pętli), `boundary` (warunek brzegowy), `engine` (proces SimPy na blok, opcjonalne γ), `run` (CLI `uv run simulate`).
@@ -723,8 +717,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — domknięcie M1: ranking linii, podział dni, CI, struktura u, Marey (M1 D)
 
-**Kto:** Kacper Lipiec
-**Commity:** d42c2e5
+**Kto:** Kacper Lipiec **Commity:** d42c2e5
 
 Zrobione:
 - `uv run route-ranking` (`src/krakbus/observed/routes.py`) → `data/processed/route_ranking.csv`.
@@ -757,8 +750,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — jakość zdarzeń: wrong_service_day i jeden filtr (M1 B)
 
-**Kto:** Kacper Lipiec
-**Commity:** fef3271
+**Kto:** Kacper Lipiec **Commity:** fef3271
 
 Zrobione:
 - `src/krakbus/observed/wrong_day.py`: przepinanie kursów zgłoszonych z `trip_id` innej doby na bliźniaka w usłudze aktywnej w faktycznej dobie; oryginał w `rt_trip_id`, flaga `trip_remapped`.
@@ -783,8 +775,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — łańcuchy kursów pojazdów (M1 C)
 
-**Kto:** Kacper Lipiec
-**Commity:** fabf091
+**Kto:** Kacper Lipiec **Commity:** fabf091
 
 Zrobione:
 - `src/krakbus/observed/chains.py`: jeden wiersz na kurs pojazdu w dobie (`chain_idx`), z następnym kursem pojazdu, zapasem rozkładowym na pętli, opóźnieniem na końcu kursu i na odjeździe następnego, flagami `follows_block`, `cross_route`, `carried`. Zapis `data/processed/chains/D.parquet`, odczyt `store.load_chains`.
@@ -811,8 +802,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — przetwarzanie przyrostowe i pakiet `krakbus` (M1 A2, M2 A)
 
-**Kto:** Kacper Lipiec
-**Commity:** 4ff3f12, fe08379
+**Kto:** Kacper Lipiec **Commity:** 4ff3f12, fe08379
 
 Zrobione:
 - Pakiet `src/krakbus/` (uv_build), komendy `uv run build-events` i `uv run events-quality`; `gtfs_versions.py` przeniesiony do `src/krakbus/ingest/`, stary `sandbox/.../build_events.py` usunięty.
@@ -840,8 +830,7 @@ Otwarte / dalej:
 
 ## 2026-10-16 — dopływ danych i rutyna wgrywania (decyzja 8)
 
-**Kto:** Kacper Lipiec
-**Commity:** 8d9c1c3, bf10fa1
+**Kto:** Kacper Lipiec **Commity:** 8d9c1c3, bf10fa1
 
 Decyzje:
 - Dane z PC loggera trafiają co jakiś czas na wspólny Google Drive; każdy pobiera i scala je u siebie ręcznie (`rsync --size-only` / `robocopy /XO`), bez usuwania. Procedura w M0.
@@ -850,8 +839,7 @@ Decyzje:
 
 ## 2026-10-16 — przegląd planu (PLAN_REALIZACJI, milestones)
 
-**Kto:** Kacper Lipiec
-**Commity:** 94d9f2c
+**Kto:** Kacper Lipiec **Commity:** 94d9f2c
 
 Decyzje (szczegóły: decyzje 1–7 w `PLAN_REALIZACJI.md`):
 - Walidacja leave-line-out zamrożona w M3 przed kalibracją per linia.
@@ -860,8 +848,7 @@ Decyzje (szczegóły: decyzje 1–7 w `PLAN_REALIZACJI.md`):
 
 ## 2026-10-16 — dopasowanie wersji GTFS i data obsługi (M1 A)
 
-**Kto:** Kacper Lipiec
-**Commity:** 3fa2661
+**Kto:** Kacper Lipiec **Commity:** 3fa2661
 
 Zrobione:
 - `gtfs_versions.py`: łączenie wszystkich wersji rozkładu, kalendarz efektywny, przypisanie daty obsługi; 13 testów.

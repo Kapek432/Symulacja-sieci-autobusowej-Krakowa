@@ -1,8 +1,6 @@
 # M3 B2 — lokalne dopracowanie fitu
 
-**Goal:** Poprawić fit od dotychczasowego best w zbadanym zakresie i ocenić postęp bez przedwczesnego zamrożenia.
-**Spec:** ../specs/2026-10-18-m3-calibration-design.md; kontynuacja B/B2 po lokalnym screeningu i sprawdzeniu MC.
-**Execution:** Native, feat/m3-implementatntion, bez commit/push.
+**Goal:** Poprawić fit od dotychczasowego best w zbadanym zakresie i ocenić postęp bez przedwczesnego zamrożenia. **Spec:** ../specs/2026-10-18-m3-calibration-design.md; kontynuacja B/B2 po lokalnym screeningu i sprawdzeniu MC. **Execution:** Native, feat/m3-implementatntion, bez commit/push.
 
 ## Projekt przed wynikami
 

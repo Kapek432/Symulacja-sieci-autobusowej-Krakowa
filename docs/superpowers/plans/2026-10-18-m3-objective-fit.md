@@ -1,9 +1,6 @@
 # M3 B — objective i fit pilota
 
-**Goal:** Dopasowanie lokalnych parametrów 179 z możliwością wznowienia i tą samą ścieżką dla 169.
-**Spec:** ../specs/2026-10-18-m3-calibration-design.md
-**Architecture:** Snapshot etapu A → cache sieci/wsparcia → zamrożone cechy i skale → wspólne replikacje DES → odległość → trwałe badanie Optuny. Valid nie uczestniczy w tej ścieżce.
-**Execution:** Native, kontynuacja zatwierdzona przez użytkownika; gałąź feat/m3-implementatntion.
+**Goal:** Dopasowanie lokalnych parametrów 179 z możliwością wznowienia i tą samą ścieżką dla 169. **Spec:** ../specs/2026-10-18-m3-calibration-design.md **Architecture:** Snapshot etapu A → cache sieci/wsparcia → zamrożone cechy i skale → wspólne replikacje DES → odległość → trwałe badanie Optuny. Valid nie uczestniczy w tej ścieżce. **Execution:** Native, kontynuacja zatwierdzona przez użytkownika; gałąź feat/m3-implementatntion.
 
 ## Kontrakt
 
