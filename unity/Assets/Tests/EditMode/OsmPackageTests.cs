@@ -89,6 +89,19 @@ namespace BusReplay.Tests
         }
 
         [Test]
+        public void RouteColorStandsOutOnRoadsAndGreen()
+        {
+            // Szare trasy (Route.mat) ginely na bialych jezdniach stylu mapy.
+            Color route = OsmStyle.RouteColor;
+            foreach (var layer in new[] {"road", "road_casing", "footway", "green"})
+            {
+                Color c = OsmStyle.Color(layer);
+                float distance = Mathf.Abs(route.r - c.r) + Mathf.Abs(route.g - c.g) + Mathf.Abs(route.b - c.b);
+                Assert.Greater(distance, 0.6f, layer);
+            }
+        }
+
+        [Test]
         public void OffsetsAreOrderedBelowRoutes()
         {
             string[] order = {"green", "water", "footway", "road_casing", "road"};

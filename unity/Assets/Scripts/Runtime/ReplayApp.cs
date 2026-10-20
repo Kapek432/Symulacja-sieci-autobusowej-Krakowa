@@ -28,6 +28,7 @@ namespace BusReplay
         /// <summary>null, gdy warstw OSM nie wczytano (brak paczki nie zatrzymuje replayu).</summary>
         public OsmView Osm { get; private set; }
         public event Action Loaded;
+        Material routeMaterial;
         public event Action TimeChanged;
 
         void Start()
@@ -68,7 +69,7 @@ namespace BusReplay
                 }
                 var furniture = new GameObject("StopFurniture").AddComponent<StopFurniture>();
                 furniture.InitDefault(Network, Surface);
-                NetworkRenderer.Build(Network, ground, route, stop, Surface, furniture.PlacedStopIds);
+                NetworkRenderer.Build(Network, ground, routeMaterial != null ? routeMaterial : route, stop, Surface, furniture.PlacedStopIds);
                 Fleet = new GameObject("Fleet").AddComponent<BusFleet>();
                 Fleet.Init(Positions, bus, Surface);
                 Clock = new PlaybackClock(Positions.TMin, Positions.TMax, speed);
@@ -114,7 +115,9 @@ namespace BusReplay
             try
             {
                 Osm = OsmView.Load(path, Surface, Terrain.ManifestSha256, route);
-                Terrain.SetMapStyle(true);
+                // Kopia: zmiana koloru nie moze trafic do assetu Route.mat w edytorze.
+                routeMaterial = new Material(route) { name = "Route (styl mapy)" };
+                SetMapStyle(true);
             }
             catch (Exception ex)
             {
@@ -128,7 +131,18 @@ namespace BusReplay
         {
             if (Osm == null) return;
             Osm.Visible = !Osm.Visible;
-            Terrain.SetMapStyle(Osm.Visible);
+            SetMapStyle(Osm.Visible);
+        }
+
+        void SetMapStyle(bool on)
+        {
+            Terrain.SetMapStyle(on);
+            routeMaterial.color = on ? (Color)OsmStyle.RouteColor : route.color;
+        }
+
+        void OnDestroy()
+        {
+            if (routeMaterial != null) Destroy(routeMaterial);
         }
 
         static void Fail(string msg)

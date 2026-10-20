@@ -100,6 +100,8 @@ namespace BusReplay.Core
         public const float RouteOffset = 0.25f;
         public const float MapSaturation = 0.25f;
         public const float MapBrightness = 0.75f;
+        /// <summary>Kolor tras przy wlaczonej mapie (jak na makiecie stylu mapy); szary Route.mat ginie na jezdniach.</summary>
+        public static readonly Color32 RouteColor = new Color32(235, 120, 20, 255);
 
         static readonly Dictionary<string, (Color32 color, float offset, int order)> Layers =
             new Dictionary<string, (Color32, float, int)>
