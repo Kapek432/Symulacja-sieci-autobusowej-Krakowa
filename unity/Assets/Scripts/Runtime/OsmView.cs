@@ -96,22 +96,34 @@ namespace BusReplay
         {
             var bounds = surface.Bounds;
             var vertices = new Vector3[data.XZ.Length];
-            var valid = new bool[vertices.Length];
+            var nearEdge = new bool[vertices.Length];
             for (int i = 0; i < vertices.Length; i++)
             {
                 // Eksport zaokragla do 1 mm: punkt na brzegu wycinka moze wyjsc odrobine poza.
                 float x = Mathf.Clamp(data.XZ[i].x, bounds.xMin, bounds.xMax);
                 float z = Mathf.Clamp(data.XZ[i].y, bounds.yMin, bounds.yMax);
-                bool nearEdge = Mathf.Abs(x - data.XZ[i].x) < .01f && Mathf.Abs(z - data.XZ[i].y) < .01f;
-                float y = 0;
-                valid[i] = nearEdge && surface.TryHeight(x, z, out y);
-                vertices[i] = new Vector3(data.XZ[i].x, valid[i] ? y + offset : 0, data.XZ[i].y);
+                nearEdge[i] = Mathf.Abs(x - data.XZ[i].x) < .01f && Mathf.Abs(z - data.XZ[i].y) < .01f;
+                vertices[i] = new Vector3(x, 0, z);
             }
             var indices = new List<int>(data.Indices.Length);
             for (int i = 0; i + 2 < data.Indices.Length; i += 3)
             {
                 int a = data.Indices[i], b = data.Indices[i + 1], c = data.Indices[i + 2];
-                if (valid[a] && valid[b] && valid[c]) { indices.Add(a); indices.Add(b); indices.Add(c); }
+                if (!nearEdge[a] || !nearEdge[b] || !nearEdge[c]) continue;
+                // The exporter splits triangles along terrain cells. Select the owning
+                // cell by the centroid; a shared vertex must not sample a NoData neighbour.
+                var centre = (vertices[a] + vertices[b] + vertices[c]) / 3f;
+                int col = Mathf.Clamp(Mathf.FloorToInt((centre.x - bounds.xMin) / bounds.width * (surface.Size-1)), 0, surface.Size-2);
+                int row = Mathf.Clamp(Mathf.FloorToInt((centre.z - bounds.yMin) / bounds.height * (surface.Size-1)), 0, surface.Size-2);
+                if (!surface.CellValid(row, col)) continue;
+                bool Sample(int index, out float height) =>
+                    surface.TryHeight(vertices[index].x, vertices[index].z, out height) ||
+                    surface.TryHeightInCell(vertices[index].x, vertices[index].z, row, col, out height);
+                if (!Sample(a, out float ya) || !Sample(b, out float yb) || !Sample(c, out float yc)) continue;
+                vertices[a].y = ya + offset;
+                vertices[b].y = yb + offset;
+                vertices[c].y = yc + offset;
+                indices.Add(a); indices.Add(b); indices.Add(c);
             }
             var mesh = new Mesh {indexFormat = IndexFormat.UInt32, vertices = vertices};
             mesh.SetTriangles(indices, 0);

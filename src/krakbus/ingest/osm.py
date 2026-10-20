@@ -11,6 +11,7 @@ import ssl
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 
 from krakbus.viz.export_terrain import sha256
@@ -60,12 +61,25 @@ def _download(url: str, path: Path) -> None:
     part.replace(path)
 
 
-def ensure_pbf(url: str, path: Path, *, expected_sha256: str | None) -> dict:
-    """Pobiera PBF tylko, gdy go brak; zapisuje i zwraca metadane z sidecara."""
+def ensure_pbf(
+    url: str, path: Path, *, expected_sha256: str | None, refresh: bool = False
+) -> dict:
+    """Pobiera i sprawdza nowy PBF przed zastapieniem lokalnego snapshotu."""
     path = Path(path)
     sidecar = path.with_name(path.name + ".meta.json")
-    if not path.exists():
-        _download(url, path)
+    downloading = refresh or not path.exists()
+    if downloading:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=path.parent, prefix=".pbf-") as temp:
+            candidate = Path(temp) / path.name
+            _download(url, candidate)
+            digest = sha256(candidate)
+            if expected_sha256 and digest != expected_sha256:
+                raise ValueError(
+                    f"SHA-256 {path} = {digest}, oczekiwano {expected_sha256} (unity_osm.pbf_sha256)"
+                )
+            timestamp = _header_timestamp(candidate)
+            candidate.replace(path)
         downloaded = datetime.now(UTC).isoformat()
     elif sidecar.exists():
         downloaded = json.loads(sidecar.read_text(encoding="utf-8"))[
@@ -73,6 +87,8 @@ def ensure_pbf(url: str, path: Path, *, expected_sha256: str | None) -> dict:
         ]
     else:
         downloaded = datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat()
+    if not downloading:
+        timestamp = _header_timestamp(path)
     digest = sha256(path)
     if expected_sha256 and digest != expected_sha256:
         raise ValueError(
@@ -82,7 +98,7 @@ def ensure_pbf(url: str, path: Path, *, expected_sha256: str | None) -> dict:
         "url": url,
         "sha256": digest,
         "downloaded_at_utc": downloaded,
-        "data_timestamp": _header_timestamp(path),
+        "data_timestamp": timestamp,
     }
     sidecar.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta
