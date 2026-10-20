@@ -66,12 +66,13 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 
 #### Modele autobusów i przystanków (decyzja 11)
 
-- [ ] Jeden rozpoznawalny model autobusu 3D: koła, szyby i malowanie; prefab podłączony do pozycji i kierunku z replayu
-- [ ] Zachować zaznaczanie autobusu i panel danych po zamianie bryły na model
-- [ ] Opóźnienia jako osobny znacznik/obwódka, bez utraty malowania; czytelne rozróżnienie obserwacji i symulacji
-- [ ] Dwa warianty przystanku: słupek z nazwą oraz słupek + wiata + ławka + fragment peronu
-- [ ] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
-- [ ] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów
+- [x] Jeden rozpoznawalny model autobusu 3D: koła, szyby i malowanie; prefab podłączony do pozycji i kierunku z replayu
+- [x] Zachować zaznaczanie autobusu i panel danych po zamianie bryły na model
+- [x] Opóźnienia jako osobny znacznik, bez utraty malowania; przegubowy autobus i sześć modeli przystanków na NMT — [modele i weryfikacja](../UNITY_MODELS.md), issues #6/#7.
+- [ ] Rozróżnienie źródeł obs/sim niezależne od koloru opóźnienia — issue #9.
+- [x] Dwa warianty przystanku: słupek z nazwą oraz słupek + wiata + ławka + fragment peronu
+- [x] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
+- [x] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów
 - [ ] Próbny fragment linii 179: autobusy i oba warianty przystanku na wspólnym podłożu NMT/ortofotomapy, z budynkami oraz ulicami/wodą/zielenią
 - [ ] Po sprawdzeniu podstawy: kolejne typy autobusów i dokładniejsze modele wybranych przystanków
 

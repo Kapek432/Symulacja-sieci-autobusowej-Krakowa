@@ -117,8 +117,7 @@ NMT opisuje grunt, nie jezdnię na moście/wiadukcie ani dachy. Ten wycinek
 omija mosty. Rozszerzenie na Wisłę wymaga osobnych, jawnie udokumentowanych
 wysokości nawierzchni; samo próbkowanie NMT byłoby tam błędne. GPS może
 wskazywać chodnik lub pobliski budynek — nie wykonujemy nowego map-matchingu.
-Model autobusu i jego skala nadal są umownymi bryłami z dotychczasowego demo;
-model 3D i przystanki z wiatą pozostają w #6/#7.
+Autobus i przystanki mają już modele 3D z issues #6/#7; ich wygląd, konfigurację umownego wyposażenia i pomiary opisuje [UNITY_MODELS.md](UNITY_MODELS.md).
 
 ```powershell
 uv run --group geodata pytest tests/viz tests/ingest/test_geoportal.py -q

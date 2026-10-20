@@ -17,14 +17,13 @@ namespace BusReplay
 
         public void Init(PositionsData data, Material bus, TerrainSurface surface = null)
         {
+            var prefab = Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
+            if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
             foreach (var kv in data.Tracks)
             {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var go = Instantiate(prefab, transform, false);
                 go.name = "Bus " + kv.Key;
-                go.transform.SetParent(transform, false);
-                go.transform.localScale = BusView.DefaultScale;
-                go.GetComponent<Renderer>().sharedMaterial = bus;
-                var view = go.AddComponent<BusView>();
+                var view = go.GetComponent<BusView>();
                 view.VehicleId = kv.Key;
                 view.Surface = surface;
                 go.SetActive(false);

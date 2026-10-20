@@ -14,6 +14,7 @@ namespace BusReplay
         [System.NonSerialized] public TerrainSurface Surface;
         [System.NonSerialized] public TrackSample Current;
 
+        BusAppearance appearance;
         Renderer rend;
         MaterialPropertyBlock block;
         Color color = Color.white;
@@ -22,6 +23,7 @@ namespace BusReplay
 
         void EnsureInit()
         {
+            if (appearance == null) appearance = GetComponent<BusAppearance>();
             if (rend == null) rend = GetComponent<Renderer>();
             if (block == null) block = new MaterialPropertyBlock();
         }
@@ -35,7 +37,7 @@ namespace BusReplay
             Current = s;
             if (gameObject.activeSelf != s.Visible) gameObject.SetActive(s.Visible);
             if (!s.Visible) return;
-            transform.position = new Vector3(s.Pos.x, groundY + transform.localScale.y * 0.5f, s.Pos.y);
+            transform.position = new Vector3(s.Pos.x, groundY + (appearance != null ? 0 : transform.localScale.y * 0.5f), s.Pos.y);
             transform.rotation = Quaternion.Euler(0f, s.HeadingDeg, 0f);
             color = DelayColors.For(s.DelayS, s.Layover);
             PushColor();
@@ -59,13 +61,19 @@ namespace BusReplay
 
         void UpdateScale()
         {
-            transform.localScale = DefaultScale * zoomScale * (highlighted ? 1.3f : 1f);
+            transform.localScale = appearance != null ? Vector3.one : DefaultScale * zoomScale * (highlighted ? 1.3f : 1f);
             if (Current.Visible && TerrainSurface.TryGround(Surface, Current.Pos.x, Current.Pos.y, out float y))
-                transform.position = new Vector3(Current.Pos.x, y + transform.localScale.y * 0.5f, Current.Pos.y);
+                transform.position = new Vector3(Current.Pos.x, y + (appearance != null ? 0 : transform.localScale.y * 0.5f), Current.Pos.y);
         }
 
         void PushColor()
         {
+            if (appearance != null)
+            {
+                appearance.Refresh(color, highlighted, zoomScale, Current.RouteId);
+                return;
+            }
+            if (rend == null) return;
             Color c = highlighted ? Color.Lerp(color, Color.white, 0.5f) : color;
             rend.GetPropertyBlock(block);
             block.SetColor(BaseColorId, c);

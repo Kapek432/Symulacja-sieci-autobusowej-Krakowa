@@ -1,0 +1,10 @@
+{
+  "stops": [
+    { "stop_id": "12306", "variant": "shelter", "yaw_deg": 0, "offset_x": -3, "offset_z": 0 },
+    { "stop_id": "12307", "variant": "pole", "yaw_deg": 180, "offset_x": 3, "offset_z": 0 },
+    { "stop_id": "12940", "variant": "shelter", "yaw_deg": 0, "offset_x": -3, "offset_z": 0 },
+    { "stop_id": "12941", "variant": "pole", "yaw_deg": 180, "offset_x": 3, "offset_z": 0 },
+    { "stop_id": "11248", "variant": "shelter", "yaw_deg": 0, "offset_x": -3, "offset_z": 0 },
+    { "stop_id": "12967", "variant": "pole", "yaw_deg": 180, "offset_x": 3, "offset_z": 0 }
+  ]
+}

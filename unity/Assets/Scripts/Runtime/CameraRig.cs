@@ -7,7 +7,7 @@ namespace BusReplay
     /// <summary>Kamera znad mapy: przesuwanie, zoom kolkiem, obrot prawym przyciskiem.</summary>
     public class CameraRig : MonoBehaviour
     {
-        public const float MinHeight = 150f;
+        public const float MinHeight = 12f;
         public const float MaxHeight = 25000f;
 
         public Vector2 focus = Vector2.zero;
