@@ -1,0 +1,28 @@
+\chapter{Dyskusja wyników}
+Trzy doby valid nie wystarczają do silnych wniosków o stabilności sezonowej.
+Przedziały bootstrapowe opisują dostępne dni i nie zastępują dłuższego okresu
+obserwacji. Weekendów i dni specjalnych nie mieszamy ze zwykłymi dniami
+roboczymi. Ocena przyszłych dni out-of-time pozostaje zależna od dopływu
+kompletnych danych.
+
+Warstwy dryfu, efektu dnia i wspólnego zakłócenia mogą częściowo kompensować
+się podczas dopasowania. Wartości parametrów nie są automatycznie
+identyfikowalne przyczynowo. Korelacja linii na wspólnym odcinku, użyta
+w kalibracji, nie jest niezależną walidacją tego samego zjawiska.
+Transfer na odcinki spoza korytarza i zależności blokowe są osobnymi kontrolami.
+
+Wariant A szacuje efekt ocenianego dnia z jego obserwowanych przyrostów.
+Jest diagnostyką warunkową z użyciem informacji z dnia testowego, nie prognozą
+bezwarunkową i nie obserwacją prawdziwej zmiennej ukrytej. Podstawą porównania
+predykcyjnego jest wariant B, losujący efekt dnia z zamrożonego rozkładu.
+
+Modele po indywidualnej kalibracji linii LOO mają etykietę
+\texttt{post\_route\_fit}. Ich ocena czasowa nadal może korzystać z dni
+nieużytych w treningu, ale nie stanowi już generalizacji przestrzennej.
+Pierwotna walidacja przestrzenna pozostaje oparta na zamrożonych prognozach.
+
+Pokrycie zdarzeń fitami lokalnymi jest miarą wykonania kalibracji, a nie
+trafności modelu. Ubogie wsparcie, nieokreślona korelacja oraz brak
+kwalifikujących kontroli są raportowane jawnie. Brak estymaty nie oznacza
+zerowego efektu. Podobnie dodatnie interakcje mogą być słabo identyfikowalne
+przy obecnym okresie danych i jakości rekonstrukcji zdarzeń.

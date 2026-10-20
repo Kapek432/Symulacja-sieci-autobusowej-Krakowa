@@ -1,0 +1,31 @@
+\chapter{Dane porównawcze}
+\section{Źródła i zgodność rozkładu}
+Wejściem są lokalnie zapisane wersje statycznego GTFS oraz komunikaty GTFS-RT.
+Feed rozkładowy jest kroczący: różne wersje mogą zawierać różne pokolenia usług.
+Dla danego identyfikatora kursu wybieramy najnowszą dostępną wersję jego
+rozkładu. Kalendarz dnia pochodzi z najnowszej wersji zawierającej wpis na ten
+dzień. Przed porównaniem sprawdzamy zgodność identyfikatorów, kolejności
+przystanków i zaplanowanych czasów.
+
+Dobę obsługi przetwarzamy z komunikatów UTC obejmujących dni poprzedni,
+bieżący i następny. Czasy po północy pozostają częścią właściwej doby GTFS.
+Braki, niepewne przypisania pojazdów i niepoprawne opóźnienia nie stają się
+zerowymi opóźnieniami. Początek kursu może mieć dobry odjazd bez dobrego
+przyjazdu; taki wiersz pozostaje użyteczny dla przyrostów i pętli.
+
+\section{Podział eksperymentu}
+Zamrożone dni kalibracji to 5, 7, 9, 12 i 13 października 2026 r.
+Dni walidacji czasowej to 6, 8 i 14 października. Migawka bazowa ma identyfikator
+\texttt{m3-a-corridor-v2}; split: \texttt{s-2a3c21f60441e1b2}.
+Ocena korytarza obejmuje 61\,710 poprawnych przyjazdów na sześciu liniach.
+Bank warunków brzegowych obejmuje 3216 końców kursów wyłącznie z kalibracji.
+
+Weekendy 10 i 11 października stanowią osobną kohortę. Nowe kompletne dni po
+zamrożonym okresie przypisujemy do osobnej oceny out-of-time. Dni specjalne
+również pozostają oddzielne. Dzień 15 października ma status provisional;
+nie jest pełnym dniem oceny. W obecnej migawce brak dostępnych kohort
+out-of-time i dni specjalnych.
+
+Walidacja przestrzenna obejmuje linie 123, 138, 139, 194, 494 i 704.
+Ocenia pierwotne zamrożone prognozy warstw globalnej i grupowej, bez lokalnego
+fitu tych linii. Ich późniejsza kalibracja nie zmienia tej oceny.

@@ -18,6 +18,11 @@ Oddawalny pakiet: raport końcowy, repo odtwarzalne, prezentacja / FAQ. Bez dopi
 
 ## Kolejność
 
+Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/
+weryfikacja/kalibracja i dostępne wyniki. Kompilacja i kontrola PDF wykonane;
+liczby oraz figury generuje `krakbus.validation.latex_export` ze zweryfikowanego
+raportu. Poniższe punkty dotyczą końcowej redakcji M7, obejmującej również M5–M6.
+
 ### A. Raport — szkielet treści
 
 - [x] Zachowany wzorzec AGH SSD: źródła, styl, parametry i referencyjny PDF. Docelowy raport zachowuje osiem rozdziałów: cel i zakres, charakterystyka problemu, dane porównawcze, model formalny, realizacja praktyczna, rezultaty symulacji, dyskusja wyników, podsumowanie; poniższe tematy umieszczamy jako podrozdziały tej struktury.

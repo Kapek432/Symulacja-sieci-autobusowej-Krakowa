@@ -1,0 +1,31 @@
+% Adaptacja typografii dostarczonego ju_cse_report.sty.
+% Zachowano A4, marginesy, Times, 12 pt (w main.tex) i interlinię 1,5.
+% Pominięto przykładowe metadane, indeks i nieużywane dodatki szablonu.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{agh_ssd}[2026/10/20 AGH SSD project draft]
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{polski}
+  \RequirePackage{times}
+\else
+  \RequirePackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+  \RequirePackage[polish]{babel}
+\fi
+\RequirePackage[a4paper,top=1.25in,bottom=1in,left=1.5in,right=1in]{geometry}
+\RequirePackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5mm}
+\setlength{\emergencystretch}{2em}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath,amssymb,booktabs}
+\RequirePackage[final,colorlinks,linkcolor=black,citecolor=blue,urlcolor=black]{hyperref}
+\RequirePackage{url}
+\setcounter{secnumdepth}{2}
+\AtBeginDocument{\renewcommand{\bibname}{Bibliografia}}
