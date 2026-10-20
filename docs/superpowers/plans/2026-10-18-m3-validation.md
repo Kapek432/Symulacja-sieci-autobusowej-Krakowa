@@ -1,8 +1,6 @@
 # M3 — osobna walidacja pilota
 
-**Goal:** Ocenić zamrożony pilot179-v2 na valid bez dalszego doboru parametrów.
-**Spec:** ../specs/2026-10-18-m3-calibration-design.md
-**Execution:** Native, kontynuacja użytkownika na feat/m3-implementatntion.
+**Goal:** Ocenić zamrożony pilot179-v2 na valid bez dalszego doboru parametrów. **Spec:** ../specs/2026-10-18-m3-calibration-design.md **Execution:** Native, kontynuacja użytkownika na feat/m3-implementatntion.
 
 ## Kontrakt i decyzje
 

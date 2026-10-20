@@ -1,8 +1,6 @@
 # M3 C — lokalne otoczenie najlepszego modelu
 
-**Goal:** Sprawdzić kompletność S i lokalną wrażliwość w otoczeniu wcześniej wybranego modelu B2.
-**Spec:** ../specs/2026-10-18-m3-calibration-design.md; kontynuacja zatwierdzonej w rozmowie propozycji sprawdzenia blisko najlepszego modelu.
-**Execution:** Native na feat/m3-implementatntion, bez commit/push.
+**Goal:** Sprawdzić kompletność S i lokalną wrażliwość w otoczeniu wcześniej wybranego modelu B2. **Spec:** ../specs/2026-10-18-m3-calibration-design.md; kontynuacja zatwierdzonej w rozmowie propozycji sprawdzenia blisko najlepszego modelu. **Execution:** Native na feat/m3-implementatntion, bez commit/push.
 
 ## Zamrożony projekt przed wynikami
 

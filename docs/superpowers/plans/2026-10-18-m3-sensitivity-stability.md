@@ -1,8 +1,6 @@
 # M3 C — odporność lokalnego rankingu na Monte Carlo
 
-**Goal:** Porównać lokalny Morris na identycznych punktach przy rozłącznych grupach seedów DES.
-**Spec:** ../specs/2026-10-18-m3-calibration-design.md; kontynuacja lokalnego planu i zaakceptowanego w rozmowie sprawdzenia stabilności rankingu.
-**Execution:** Native, feat/m3-implementatntion, bez commit/push.
+**Goal:** Porównać lokalny Morris na identycznych punktach przy rozłącznych grupach seedów DES. **Spec:** ../specs/2026-10-18-m3-calibration-design.md; kontynuacja lokalnego planu i zaakceptowanego w rozmowie sprawdzenia stabilności rankingu. **Execution:** Native, feat/m3-implementatntion, bez commit/push.
 
 ## Projekt przed wynikami
 
