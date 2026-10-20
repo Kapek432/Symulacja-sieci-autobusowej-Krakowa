@@ -15,6 +15,8 @@ namespace BusReplay
         public float speed = 10f;
         public bool loadTerrain;
         public string terrainFile = "terrain_179/terrain.json";
+        public bool loadOsm;
+        public string osmFile = "osm_179/osm.json";
         public Material ground, route, stop, bus;
 
         public NetworkData Network { get; private set; }
@@ -22,7 +24,11 @@ namespace BusReplay
         public PlaybackClock Clock { get; private set; }
         public BusFleet Fleet { get; private set; }
         public TerrainSurface Surface { get; private set; }
+        public TerrainView Terrain { get; private set; }
+        /// <summary>null, gdy warstw OSM nie wczytano (brak paczki nie zatrzymuje replayu).</summary>
+        public OsmView Osm { get; private set; }
         public event Action Loaded;
+        Material routeMaterial;
         public event Action TimeChanged;
 
         void Start()
@@ -55,13 +61,15 @@ namespace BusReplay
                 {
                     if (Math.Abs(Network.OriginLat-50.0617)>1e-7 || Math.Abs(Network.OriginLon-19.9373)>1e-7)
                         throw new ReplayDataException("Origin sieci niezgodny z ukladem terenu");
-                    Surface = TerrainView.Load(Path.Combine(dir,terrainFile),ground).Surface;
+                    Terrain = TerrainView.Load(Path.Combine(dir,terrainFile),ground);
+                    Surface = Terrain.Surface;
+                    if (loadOsm) LoadOsm(Path.Combine(dir,osmFile));
                     var rig = Camera.main != null ? Camera.main.GetComponent<CameraRig>() : null;
                     if (rig != null) { rig.Surface=Surface; rig.focus=Surface.Bounds.center; rig.height=650; }
                 }
                 var furniture = new GameObject("StopFurniture").AddComponent<StopFurniture>();
                 furniture.InitDefault(Network, Surface);
-                NetworkRenderer.Build(Network, ground, route, stop, Surface, furniture.PlacedStopIds);
+                NetworkRenderer.Build(Network, ground, routeMaterial != null ? routeMaterial : route, stop, Surface, furniture.PlacedStopIds);
                 Fleet = new GameObject("Fleet").AddComponent<BusFleet>();
                 Fleet.Init(Positions, bus, Surface);
                 Clock = new PlaybackClock(Positions.TMin, Positions.TMax, speed);
@@ -99,6 +107,42 @@ namespace BusReplay
                 $"Brak pliku danych: {name}\n(oczekiwano w {path})\n" +
                 "Wygeneruj: " + cmd + "\n" +
                 "i skopiuj do unity/Assets/StreamingAssets/data/");
+        }
+
+        // Warstwy OSM sa dekoracja: kazdy ich problem konczy sie komunikatem, nie zatrzymaniem replayu.
+        void LoadOsm(string path)
+        {
+            try
+            {
+                Osm = OsmView.Load(path, Surface, Terrain.ManifestSha256, route);
+                // Kopia: zmiana koloru nie moze trafic do assetu Route.mat w edytorze.
+                routeMaterial = new Material(route) { name = "Route (styl mapy)" };
+                SetMapStyle(true);
+            }
+            catch (Exception ex)
+            {
+                Osm = null;
+                Debug.LogWarning("Warstwy OSM pominiete: " + ex.Message);
+                NoticeOverlay.Show("Warstwy OSM pominiete: " + ex.Message);
+            }
+        }
+
+        public void ToggleOsm()
+        {
+            if (Osm == null) return;
+            Osm.Visible = !Osm.Visible;
+            SetMapStyle(Osm.Visible);
+        }
+
+        void SetMapStyle(bool on)
+        {
+            Terrain.SetMapStyle(on);
+            routeMaterial.color = on ? (Color)OsmStyle.RouteColor : route.color;
+        }
+
+        void OnDestroy()
+        {
+            if (routeMaterial != null) Destroy(routeMaterial);
         }
 
         static void Fail(string msg)

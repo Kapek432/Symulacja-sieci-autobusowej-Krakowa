@@ -93,8 +93,19 @@ namespace BusReplay.Core
             float gz = (z - Manifest.ZMin) / (Manifest.ZMax - Manifest.ZMin) * (Size-1);
             int col = Mathf.Min(Mathf.FloorToInt(gx), Size-2);
             int row = Mathf.Min(Mathf.FloorToInt(gz), Size-2);
+            return TryHeightInCell(x, z, row, col, out y);
+        }
+
+        /// <summary>Sample in an explicitly selected cell, including its shared edges.</summary>
+        public bool TryHeightInCell(float x, float z, int row, int col, out float y)
+        {
+            y = 0;
+            if (!Contains(x,z) || row < 0 || row >= Size-1 || col < 0 || col >= Size-1)
+                return false;
             if (!CellValid(row,col)) return false;
-            float fx = gx-col, fz = gz-row;
+            // OSM vertices are rounded to 1 mm and may cross the cell edge slightly.
+            float fx = Mathf.Clamp01((x - Manifest.XMin) / (Manifest.XMax - Manifest.XMin) * (Size-1) - col);
+            float fz = Mathf.Clamp01((z - Manifest.ZMin) / (Manifest.ZMax - Manifest.ZMin) * (Size-1) - row);
             int i = row * Size + col;
             float sw = heights[i], se = heights[i+1], nw = heights[i+Size], ne = heights[i+Size+1];
             y = fx >= fz ? sw + fx*(se-sw) + fz*(ne-se) : sw + fz*(nw-sw) + fx*(ne-nw);
