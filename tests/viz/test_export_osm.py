@@ -133,7 +133,7 @@ def test_manifest_and_hashes(tmp_path, terrain):
         "lon": ORIGIN_LON,
     }
     assert m["local_rect"] == {"x_min": 0.0, "z_min": 0.0, "x_max": 20.0, "z_max": 20.0}
-    assert m["source_bbox"] == BBOX and m["grid_step_m"] == pytest.approx(2.0)
+    assert m["source_bbox"] == BBOX and m["grid_step_m"] == pytest.approx([2.0, 2.0])
     assert m["terrain_manifest_sha256"] == sha256(terrain)
     assert (
         m["attribution"] == "© OpenStreetMap contributors"
@@ -184,3 +184,36 @@ def test_same_input_same_generation(tmp_path, terrain):
     second = {e["file"] for e in export(tmp_path, terrain)["meshes"]}
     assert first == second
     assert {p.name for p in (tmp_path / "out").glob("osm_*.bin")} == first
+
+
+def test_triangles_fit_in_one_terrain_triangle():
+    # Teren dzieli komorke przekatna SW-NE (TerrainSurface.TryHeight): trojkat warstwy
+    # przecinajacy ja moglby zejsc pod powierzchnie na wypuklym terenie.
+    tris = eo.triangulate(
+        shapely.box(0.3, 0.3, 5.7, 5.7), rect=(0, 0, 10, 10), step=2.0
+    )
+    cell = np.floor(tris.mean(axis=1) / 2.0)
+    f = tris / 2.0 - cell[:, None, :]  # wspolrzedne w komorce 0..1
+    side = np.sign((f[..., 0] - f[..., 1]).sum(axis=1))
+    assert np.all((f[..., 0] - f[..., 1]) * side[:, None] >= -1e-9)
+    assert np.isclose(np.abs(area(tris)).sum(), 5.4 * 5.4)
+
+
+def test_non_square_terrain_cells():
+    # Prostokat terenu nie jest kwadratem (realnie 3,9446 x 3,9557 m): kazda os ma wlasny krok.
+    tris = eo.triangulate(
+        shapely.box(0, 0, 10, 12), rect=(0, 0, 10, 12), step=(2.0, 2.4)
+    )
+    f = tris / [2.0, 2.4]
+    cell = np.floor(f.mean(axis=1))
+    local = f - cell[:, None, :]
+    assert np.all((local >= -1e-9) & (local <= 1 + 1e-9))
+    side = np.sign((local[..., 0] - local[..., 1]).sum(axis=1))
+    assert np.all((local[..., 0] - local[..., 1]) * side[:, None] >= -1e-9)
+
+
+def test_manifest_steps_follow_terrain_axes(tmp_path, terrain):
+    data = json.loads(terrain.read_text(encoding="utf-8"))
+    data["z_max"] = 24.0
+    terrain.write_text(json.dumps(data), encoding="utf-8")
+    assert export(tmp_path, terrain)["grid_step_m"] == pytest.approx([2.0, 2.4])
