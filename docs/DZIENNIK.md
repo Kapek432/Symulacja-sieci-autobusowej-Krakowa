@@ -40,6 +40,7 @@ Zasady:
 Zrobione:
 - Usunięto 228 zbędnych przełamań linii w 18 śledzonych plikach Markdown. Zachowano treść, listy, tabele, bloki kodu i jawne przełamania Markdown.
 - Do globalnego `~/.codex/AGENTS.md` dodano zakaz fizycznego zawijania akapitów we wszystkich projektach, przy tworzeniu i edycji `.md`; formatter ma zachowywać akapity w jednej linii.
+- Tę samą zasadę zapisano w repozytoryjnym `AGENTS.md`, aby otrzymali ją także pozostali agenci i członkowie zespołu po pobraniu zmian.
 
 Decyzje:
 - Reguła jest w globalnym pliku instrukcji Codex, aby obowiązywała również poza tym repozytorium. Dotychczasowe globalne instrukcje pozostawiono.

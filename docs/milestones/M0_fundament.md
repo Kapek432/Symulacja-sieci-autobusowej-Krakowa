@@ -20,7 +20,7 @@ Utrzymać zbieranie danych i mieć wspólny punkt odniesienia: temat, skrypty, p
 
 ## Stałe obowiązki (cały projekt)
 
-- [x] #51: akapity Markdown w jednej fizycznej linii; istniejąca dokumentacja uporządkowana, globalna reguła agenta w `~/.codex/AGENTS.md` (z zachowaniem składni Markdown i zakazu edycji `TEMAT.md`).
+- [x] #51: akapity Markdown w jednej fizycznej linii; istniejąca dokumentacja uporządkowana, reguła dla całego zespołu w repozytoryjnym `AGENTS.md` oraz globalna reguła agenta w `~/.codex/AGENTS.md` (z zachowaniem składni Markdown i zakazu edycji `TEMAT.md`).
 
 ### Rutyna po każdym wgraniu danych z maszyny loggera
 
