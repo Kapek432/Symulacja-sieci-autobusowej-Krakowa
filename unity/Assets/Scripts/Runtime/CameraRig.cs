@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using BusReplay.Core;
 
 namespace BusReplay
 {
@@ -13,6 +14,7 @@ namespace BusReplay
         public float height = 12000f;
         public float pitch = 55f;
         public float yaw = 0f;
+        [System.NonSerialized] public TerrainSurface Surface;
 
         /// <summary>Jedno "oczko" kolka = +-10% wysokosci, niezaleznie od skali scrolla (Input System daje +-1 lub +-120).</summary>
         public static float ZoomHeight(float height, float scroll)
@@ -67,7 +69,8 @@ namespace BusReplay
         void Apply()
         {
             var rot = Quaternion.Euler(pitch, yaw, 0f);
-            var target = new Vector3(focus.x, 0f, focus.y);
+            TerrainSurface.TryGround(Surface, focus.x, focus.y, out float groundY);
+            var target = new Vector3(focus.x, groundY, focus.y);
             float dist = height / Mathf.Sin(pitch * Mathf.Deg2Rad);
             transform.rotation = rot;
             transform.position = target - rot * Vector3.forward * dist;

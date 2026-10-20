@@ -13,14 +13,66 @@ namespace BusReplay
         public const int StopSides = 16;
         public const float GroundMargin = 1000f;
 
-        public static GameObject Build(NetworkData net, Material ground, Material route, Material stop)
+        public static GameObject Build(NetworkData net, Material ground, Material route, Material stop,
+                                       TerrainSurface surface = null)
         {
             var root = new GameObject("Network");
-            AddMeshObject(root, "Ground", BuildGround(net.Bbox), ground);
-            AddMeshObject(root, "Routes", BuildRoutes(net.Segments), route);
-            AddMeshObject(root, "RouteLines", BuildRouteLines(net.Segments), route);
-            AddMeshObject(root, "Stops", BuildStops(net.Stops), stop);
+            var segments = surface == null ? net.Segments : Densify(net.Segments, surface);
+            AddMeshObject(root, "Ground", BuildGround(net.Bbox, surface), ground);
+            AddMeshObject(root, "Routes", OnSurface(BuildRoutes(segments), surface), route);
+            AddMeshObject(root, "RouteLines", OnSurface(BuildRouteLines(segments), surface), route);
+            AddMeshObject(root, "Stops", OnSurface(BuildStops(net.Stops), surface), stop);
             return root;
+        }
+
+        // Terrain has a few-metre grid: original long route segments would cut through hills.
+        static NetworkSegment[] Densify(NetworkSegment[] segments, TerrainSurface surface)
+        {
+            var result = new NetworkSegment[segments.Length];
+            float step = Mathf.Min(surface.Bounds.width, surface.Bounds.height)/(surface.Size-1);
+            for (int k=0; k<segments.Length; k++)
+            {
+                var seg=segments[k];
+                var points=new List<Vector2>();
+                for (int i=0; i+1<seg.Points.Length; i++)
+                {
+                    Vector2 a=seg.Points[i], b=seg.Points[i+1];
+                    var rect=Rect.MinMaxRect(Mathf.Min(a.x,b.x)-1,Mathf.Min(a.y,b.y)-1,
+                                            Mathf.Max(a.x,b.x)+1,Mathf.Max(a.y,b.y)+1);
+                    int count=surface.Bounds.Overlaps(rect) ? Mathf.CeilToInt(Vector2.Distance(a,b)/step) : 1;
+                    count=Mathf.Max(1,count);
+                    for(int j=0;j<count;j++) points.Add(Vector2.Lerp(a,b,(float)j/count));
+                }
+                if(seg.Points.Length>0) points.Add(seg.Points[seg.Points.Length-1]);
+                result[k]=new NetworkSegment {FromStop=seg.FromStop,ToStop=seg.ToStop,Routes=seg.Routes,Points=points.ToArray()};
+            }
+            return result;
+        }
+
+        static Mesh OnSurface(Mesh mesh, TerrainSurface surface)
+        {
+            if(surface==null) return mesh;
+            var v=mesh.vertices;
+            var valid=new bool[v.Length];
+            for(int i=0;i<v.Length;i++)
+            {
+                valid[i]=TerrainSurface.TryGround(surface,v[i].x,v[i].z,out float y);
+                v[i].y=y+v[i].y+0.25f;
+            }
+            mesh.vertices=v;
+            var topology=mesh.GetTopology(0);
+            int stride=topology==MeshTopology.Lines ? 2 : 3;
+            var original=mesh.GetIndices(0);
+            var indices=new List<int>();
+            for(int i=0;i<original.Length;i+=stride)
+            {
+                bool ok=true;
+                for(int j=0;j<stride;j++) ok &= valid[original[i+j]];
+                if(ok) for(int j=0;j<stride;j++) indices.Add(original[i+j]);
+            }
+            mesh.SetIndices(indices.ToArray(),topology,0);
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         /// <summary>Cienkie linie 1 px, widoczne z duzej wysokosci.</summary>
@@ -57,10 +109,31 @@ namespace BusReplay
             mr.receiveShadows = false;
         }
 
-        static Mesh BuildGround(Rect bbox)
+        static Mesh BuildGround(Rect bbox, TerrainSurface surface)
         {
             float x0 = bbox.xMin - GroundMargin, x1 = bbox.xMax + GroundMargin;
             float z0 = bbox.yMin - GroundMargin, z1 = bbox.yMax + GroundMargin;
+            if(surface!=null)
+            {
+                var b=surface.Bounds;
+                var vertices=new List<Vector3>();
+                var triangles=new List<int>();
+                void Quad(float a,float c,float d,float e)
+                {
+                    if(a>=d || c>=e) return;
+                    int i=vertices.Count;
+                    vertices.Add(new Vector3(a,0,c)); vertices.Add(new Vector3(a,0,e));
+                    vertices.Add(new Vector3(d,0,e)); vertices.Add(new Vector3(d,0,c));
+                    triangles.AddRange(new[] {i,i+1,i+2,i,i+2,i+3});
+                }
+                float left=Mathf.Clamp(b.xMin,x0,x1), right=Mathf.Clamp(b.xMax,x0,x1);
+                float bottom=Mathf.Clamp(b.yMin,z0,z1), top=Mathf.Clamp(b.yMax,z0,z1);
+                Quad(x0,z0,left,z1); Quad(right,z0,x1,z1);
+                Quad(left,z0,right,bottom); Quad(left,top,right,z1);
+                var cut=new Mesh {name="GroundOutsideMeasuredTerrain"};
+                cut.SetVertices(vertices); cut.SetTriangles(triangles,0); cut.RecalculateBounds();
+                return cut;
+            }
             var mesh = new Mesh { name = "Ground" };
             mesh.vertices = new[]
             {

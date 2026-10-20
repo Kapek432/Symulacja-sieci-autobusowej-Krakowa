@@ -23,6 +23,7 @@ namespace BusReplay.Core
     public class NetworkData
     {
         public string Gtfs;
+        public double OriginLat = 50.0617, OriginLon = 19.9373;
         public NetworkStop[] Stops;
         public NetworkSegment[] Segments;
         public Rect Bbox;

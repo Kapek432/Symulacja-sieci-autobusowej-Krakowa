@@ -15,7 +15,7 @@ namespace BusReplay
         public IReadOnlyDictionary<string, BusView> Views => views;
         public int VisibleCount { get; private set; }
 
-        public void Init(PositionsData data, Material bus)
+        public void Init(PositionsData data, Material bus, TerrainSurface surface = null)
         {
             foreach (var kv in data.Tracks)
             {
@@ -26,6 +26,7 @@ namespace BusReplay
                 go.GetComponent<Renderer>().sharedMaterial = bus;
                 var view = go.AddComponent<BusView>();
                 view.VehicleId = kv.Key;
+                view.Surface = surface;
                 go.SetActive(false);
                 views[kv.Key] = view;
                 items.Add((kv.Value, view));
@@ -42,7 +43,7 @@ namespace BusReplay
                 view.SetZoomScale(zs);
                 var s = track.Sample(T);
                 view.Apply(s);
-                if (s.Visible) n++;
+                if (view.Current.Visible) n++;
             }
             VisibleCount = n;
         }

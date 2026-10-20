@@ -9,6 +9,7 @@ Propagacja opóźnień w sieci autobusowej Krakowa: symulacja zdarzeń dyskretny
 - Opis skryptów danych: [`sandbox/gtfs-experiments/README_skrypty.md`](sandbox/gtfs-experiments/README_skrypty.md)
 - Kalibracja M3 i aktualizacja po dopływie dni: [`docs/KALIBRACJA.md`](docs/KALIBRACJA.md). Przygotowanie/fit: `prepare-calibration`, `calibrate-route`, `calibrate-corridor`, `refine-calibration`; diagnostyka: `validate-calibration`, `assess-calibration`, `screen-calibration`, `compare-sensitivity`, `profile-calibration`. Komendy uruchamiamy przez `uv run`.
 - NMT i ortofotomapa do Unity: [`docs/GEOPORTAL.md`](docs/GEOPORTAL.md), komenda `uv run --group geodata fetch-geoportal --bbox XMIN YMIN XMAX YMAX` (EPSG:2180).
+- Demo terenu linii 179: [`docs/UNITY_TERRAIN.md`](docs/UNITY_TERRAIN.md), `uv run --group geodata export-terrain` i scena `BusReplayTerrain`.
 
 ## Szybki start
 

@@ -68,6 +68,10 @@ Projekt ma także pakiet `com.unity.pipeline`, używany przez **Unity CLI**. To 
 
 ## Replay v1: uruchomienie
 
+Teren NMT i ortofotomapa na próbnym fragmencie 179 mają osobną scenę
+`BusReplayTerrain` oraz [instrukcję pobrania danych i eksportu](UNITY_TERRAIN.md).
+Podstawowa scena `BusReplay` nadal korzysta wyłącznie z trzech plików demo.
+
 Odtwarzanie pozycji GPS autobusow (obs) na grafie sieci. **Gotowe demo jest w repo:** `network.json`, `obs_peak30.jsonl` i `obs_peak30.meta.json` w `unity/Assets/StreamingAssets/data/`. Do jego uruchomienia wystarczy otworzyc scene `BusReplay` i kliknac Play; MCP nie jest wymagane do recznego ogladania demo.
 
 Ponizsze kroki eksportu sa potrzebne dopiero przy przygotowywaniu wlasnego zestawu danych. Wymagaja lokalnych danych z loggera, ktorych nie ma w repozytorium.

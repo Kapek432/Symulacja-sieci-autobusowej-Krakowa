@@ -13,12 +13,15 @@ namespace BusReplay
         public string networkFile = "network.json";
         public string positionsFile = "obs_peak30.jsonl";
         public float speed = 10f;
+        public bool loadTerrain;
+        public string terrainFile = "terrain_179/terrain.json";
         public Material ground, route, stop, bus;
 
         public NetworkData Network { get; private set; }
         public PositionsData Positions { get; private set; }
         public PlaybackClock Clock { get; private set; }
         public BusFleet Fleet { get; private set; }
+        public TerrainSurface Surface { get; private set; }
         public event Action Loaded;
         public event Action TimeChanged;
 
@@ -48,9 +51,17 @@ namespace BusReplay
                 if (Positions.SkippedLines > 0)
                     Debug.LogWarning($"Pominieto {Positions.SkippedLines} blednych linii pozycji");
 
-                NetworkRenderer.Build(Network, ground, route, stop);
+                if (loadTerrain)
+                {
+                    if (Math.Abs(Network.OriginLat-50.0617)>1e-7 || Math.Abs(Network.OriginLon-19.9373)>1e-7)
+                        throw new ReplayDataException("Origin sieci niezgodny z ukladem terenu");
+                    Surface = TerrainView.Load(Path.Combine(dir,terrainFile),ground).Surface;
+                    var rig = Camera.main != null ? Camera.main.GetComponent<CameraRig>() : null;
+                    if (rig != null) { rig.Surface=Surface; rig.focus=Surface.Bounds.center; rig.height=650; }
+                }
+                NetworkRenderer.Build(Network, ground, route, stop, Surface);
                 Fleet = new GameObject("Fleet").AddComponent<BusFleet>();
-                Fleet.Init(Positions, bus);
+                Fleet.Init(Positions, bus, Surface);
                 Clock = new PlaybackClock(Positions.TMin, Positions.TMax, speed);
                 Fleet.Tick(Clock.T);
                 sw.Stop();
