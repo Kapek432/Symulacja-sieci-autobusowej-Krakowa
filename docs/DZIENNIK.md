@@ -31,6 +31,31 @@ Zasady:
 
 ---
 
+## 2026-10-20 — warstwy OSM w replayu Unity (U, #5)
+
+**Kto:** trojancoding
+**Commity:** 5abd76e, a9d0957, e4c2b6f, 8bee6c7, d3d9bfe, ecc27e8, f499562, fa9c8c8
+
+Zrobione:
+- `uv run --group geodata export-osm`: lokalny PBF Geofabrik → snapshot obiektów z obszaru terenu (`data/osm/179_muzeum/`) → warstwy jezdni, obwódek, chodników, zieleni i wody w układzie replayu → siatki w kafelkach 250 m z manifestem `osm.json` w `StreamingAssets/data/osm_179/`. Projekt i plan w `docs/superpowers/specs|plans/2026-10-20-unity-osm*`.
+- Unity: `OsmView` osadza warstwy na samplerze terenu w stylu mapy (przygaszona, odbarwiona ortofotomapa, białe jezdnie, zieleń, pomarańczowe trasy), przycisk „Mapa OSM” i klawisz M, atrybucja „© OpenStreetMap contributors”, nieblokujący komunikat przy braku/niezgodności paczki. Włączone w `BusReplayTerrain`; `BusReplay` bez zmian. Instrukcja, tabele i ograniczenia: [UNITY_OSM.md](UNITY_OSM.md).
+
+Decyzje:
+- Geofabrik zamiast Overpass — Overpass kilkakrotnie odrzucał zapytania z powodu przeciążenia i odradza automatyczne użycie. Powtarzalna jest procedura, nie identyczne dane (`-latest` zmienia się codziennie); SHA-256 i data danych w metadanych, opcjonalne wymuszenie `unity_osm.pbf_sha256`.
+- Wygląd: styl mapy wybrany z trzech makiet na prawdziwych danych (subtelny nalot, mapa, kontury) — najczytelniejszy. Szare trasy ginęły na białych jezdniach, więc przy włączonej mapie trasy są pomarańczowe (kopia materiału, asset bez zmian).
+- Szerokości jezdni: `width` → `lanes` × 3 m → umowna tabela klas; tunele, `layer<0` i drogi w budowie pomijane.
+- Obszar zostaje 1 km² terenu #3 (bez Wisły i mostów) zgodnie z kolejnością toru U; eksporter przyjmuje dowolny bbox i kafelkuje wynik pod #10.
+- Problem z paczką OSM nie zatrzymuje replayu (w odróżnieniu od terenu); paczka pamięta SHA-256 manifestu terenu, dla którego powstała.
+- Trójkąty warstw mieszczą się w trójkątach siatki NMT (przekątna SW–NE, osobne kroki x/z 3,9446/3,9557 m) — pierwsza wersja z jednym krokiem pokazywała teren przebijający przez jezdnie.
+
+Sprawdzone:
+- `uv run --group geodata pytest -q`: 310 passed, 5 skipped (brak `data/raw_A/static`); `uv run ruff check src tests`: bez błędów. Unity EditMode `BusReplay.Tests`: 77/77 (MCP run_tests).
+- Dane z `2026-10-19T20:21:11Z` (PBF SHA-256 `8b7ac51fa675…`): 1966 obiektów, 98 siatek, 194 285 trójkątów; eksport z cache ok. 14 s, pierwsze pobranie z wycięciem ok. 1,5 min.
+- Play Mode (Linux, Unity 6000.6.6f1): zgodność z ortofotomapą przy Al. Mickiewicza, Muzeum Narodowym i AGH; brak przebijania terenu z 35/60/220 m; widok z 2000 m czytelny; przycisk przełącza warstwy, atrybucję i teksturę w obie strony; brak `osm.json` i ponowny `export-terrain` dają komunikat, replay działa. Zrzuty w `docs/images/osm_179_*.png`. Klawisz M nie był wciskany syntetycznie (ta sama ścieżka co przycisk).
+
+Otwarte / dalej:
+- W obszarze prawie nie ma wody (jeden staw) — Wisła z rozszerzeniem terenu i mostami (#10). Inne style mapy jako dodatek do `OsmStyle`. Budynki (#4) położą się nad warstwami OSM.
+
 
 ## 2026-10-20 — modele autobusu i przystanków w Unity (U, #6/#7)
 
