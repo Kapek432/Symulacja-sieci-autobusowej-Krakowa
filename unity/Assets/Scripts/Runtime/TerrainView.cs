@@ -12,9 +12,11 @@ namespace BusReplay
     public class TerrainView : MonoBehaviour
     {
         public TerrainSurface Surface { get; private set; }
+        /// <summary>SHA-256 bajtow terrain.json; paczka OSM zapisuje, dla ktorego terenu powstala.</summary>
+        public string ManifestSha256 { get; private set; }
         Mesh mesh;
         Material material;
-        Texture2D texture;
+        Texture2D texture, mapTexture;
 
         public static TerrainView Load(string manifestPath, Material template)
         {
@@ -33,6 +35,8 @@ namespace BusReplay
             try
             {
                 view.Surface = surface;
+                using (var sha = SHA256.Create())
+                    view.ManifestSha256 = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(manifestPath))).Replace("-","").ToLowerInvariant();
                 view.texture = new Texture2D(2,2,TextureFormat.RGBA32,false);
                 if (!view.texture.LoadImage(png)) throw new ReplayDataException("Nieprawidlowy PNG terenu");
                 if (view.texture.width > 4096 || view.texture.height > 4096)
@@ -88,8 +92,36 @@ namespace BusReplay
             return mesh;
         }
 
+        /// <summary>Styl mapy OSM: przygaszona i odbarwiona ortofotomapa; false przywraca oryginal.</summary>
+        public void SetMapStyle(bool on)
+        {
+            if (on && mapTexture == null)
+            {
+                mapTexture = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false)
+                    { name = "Ortofotomapa (styl mapy)", wrapMode = TextureWrapMode.Clamp };
+                mapTexture.SetPixels32(MapStyle(texture.GetPixels32(), OsmStyle.MapSaturation, OsmStyle.MapBrightness));
+                mapTexture.Apply();
+            }
+            material.mainTexture = on ? mapTexture : texture;
+        }
+
+        /// <summary>Luminancja Rec. 601; rgb = lerp(lum, rgb, saturation) * brightness, alfa bez zmian.</summary>
+        public static Color32[] MapStyle(Color32[] pixels, float saturation, float brightness)
+        {
+            var result = new Color32[pixels.Length];
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                var p = pixels[i];
+                float lum = .299f*p.r + .587f*p.g + .114f*p.b;
+                byte Channel(byte c) => (byte)Mathf.Clamp(Mathf.RoundToInt((lum + (c - lum)*saturation) * brightness), 0, 255);
+                result[i] = new Color32(Channel(p.r), Channel(p.g), Channel(p.b), p.a);
+            }
+            return result;
+        }
+
         void OnDestroy()
         {
+            if(mapTexture!=null) Destroy(mapTexture);
             if(mesh!=null) Destroy(mesh);
             if(material!=null) Destroy(material);
             if(texture!=null) Destroy(texture);

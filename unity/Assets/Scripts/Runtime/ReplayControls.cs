@@ -40,6 +40,7 @@ namespace BusReplay
         RectTransform panel;
         Slider timeline;
         TMP_Text pauseLabel;
+        Image osmImage;
         bool lastPaused;
         float lastSpeed = -1;
 
@@ -75,6 +76,11 @@ namespace BusReplay
                 float value = speed;
                 button.onClick.AddListener(() => { app.Clock.Speed = value; Refresh(); });
             }
+
+            var osm = MakeButton("OsmToggle", "Mapa OSM", 700, 150);
+            osm.interactable = app.Osm != null;
+            osm.onClick.AddListener(() => { app.ToggleOsm(); Refresh(); });
+            osmImage = osm.GetComponent<Image>();
 
             timeline = MakeTimeline();
             timeline.onValueChanged.AddListener(value => app.SeekNormalized(value));
@@ -155,6 +161,9 @@ namespace BusReplay
 
         void Update()
         {
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.mKey.wasPressedThisFrame && app != null && app.Osm != null)
+                app.ToggleOsm();
             var mouse = Mouse.current;
             if (mouse == null) { pointerGate.Update(false, false, false); return; }
             screenRects.Clear();
@@ -173,6 +182,7 @@ namespace BusReplay
         {
             if (app == null || app.Clock == null || timeline == null) return;
             timeline.SetValueWithoutNotify((float)app.Clock.NormalizedTime);
+            if (osmImage != null) osmImage.color = app.Osm != null && app.Osm.Visible ? activeColor : idleColor;
             if (lastSpeed != app.Clock.Speed || lastPaused != app.Clock.Paused)
             {
                 lastSpeed = app.Clock.Speed;
