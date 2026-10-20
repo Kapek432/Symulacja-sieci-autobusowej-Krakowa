@@ -61,6 +61,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Import NMT jako terenu Unity i ortofotomapy jako tekstury; wspólny układ z autobusami i zgodne wysokości — issue #3, scena `BusReplayTerrain`, wycinek przy 179 i [instrukcja odtworzenia](../UNITY_TERRAIN.md) (20.10)
 - [ ] Import budynków (Geoportal LoD1 lub OSM) — uproszczenie OK
 - [x] Ulice, woda i zieleń z OSM; próbny fragment przy linii 179 — issue #5, styl mapy z przełącznikiem w `BusReplayTerrain`, [instrukcja i ograniczenia](../UNITY_OSM.md) (20.10); rozszerzenie obszaru razem z #10
+- [x] Regresje OSM po review #52: zachowanie warstw przy NoData i bezpieczne odświeżanie PBF; scalenie main bez utraty wpisów dziennika (20.10).
 - [ ] Performance wizualizacji: bbox / LOD; **dane city-wide** mogą być downsamplowane (nie mylić z modelem — model ma jechać całą sieć w Pythonie)
 - [ ] Opcja: warstwa „cała sieć” jako uproszczone trajektorie + szczegół na korytarzu
 

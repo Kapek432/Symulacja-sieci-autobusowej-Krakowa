@@ -183,3 +183,40 @@ def test_snapshot_rebuilt_after_extractor_change(osm_file, tmp_path, monkeypatch
     monkeypatch.setattr(osm, "EXTRACT_VERSION", osm.EXTRACT_VERSION + 1)
     osm.load_snapshot(meta_for(osm_file), BBOX_2180, tmp_path / "s")
     assert calls == [1]
+
+
+@pytest.mark.parametrize("failure", ["network", "sha", "header"])
+def test_failed_refresh_preserves_pbf_and_metadata(osm_file, monkeypatch, failure):
+    osm.ensure_pbf("unused", osm_file, expected_sha256=None)
+    sidecar = osm_file.with_name(osm_file.name + ".meta.json")
+    original, metadata = osm_file.read_bytes(), sidecar.read_bytes()
+
+    def download(url, target):
+        target.write_bytes(b"replacement")
+        if failure == "network":
+            raise OSError("offline")
+
+    monkeypatch.setattr(osm, "_download", download)
+    if failure == "header":
+        def bad_header(path):
+            raise RuntimeError("bad PBF")
+
+        monkeypatch.setattr(osm, "_header_timestamp", bad_header)
+    expected = hashlib.sha256(original).hexdigest() if failure == "sha" else None
+    with pytest.raises((OSError, ValueError, RuntimeError)):
+        osm.ensure_pbf("unused", osm_file, expected_sha256=expected, refresh=True)
+    assert osm_file.read_bytes() == original
+    assert sidecar.read_bytes() == metadata
+    assert not list(osm_file.parent.glob(".pbf-*"))
+
+
+def test_successful_refresh_replaces_pbf_and_metadata(osm_file, monkeypatch):
+    osm.ensure_pbf("old", osm_file, expected_sha256=None)
+    replacement = osm_file.read_bytes() + b"new snapshot"
+    monkeypatch.setattr(osm, "_download", lambda url, target: target.write_bytes(replacement))
+    monkeypatch.setattr(osm, "_header_timestamp", lambda p: "new timestamp")
+    expected = hashlib.sha256(replacement).hexdigest()
+    meta = osm.ensure_pbf("new", osm_file, expected_sha256=expected, refresh=True)
+    assert osm_file.read_bytes() == replacement
+    assert meta["sha256"] == expected and meta["data_timestamp"] == "new timestamp"
+    assert meta["url"] == "new"

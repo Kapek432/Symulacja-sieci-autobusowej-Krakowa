@@ -44,6 +44,37 @@ namespace BusReplay.Tests
         }
 
         [Test]
+        public void KeepsValidCellTrianglesTouchingNoDataNeighbour()
+        {
+            // Left cell is valid, right cell is missing its south-east corner.
+            // x=20 belongs to the valid cell too, even though TryHeight selects the right one.
+            var mask = new byte[] {1,1,0,1,1,1,1,1,1};
+            var data = new OsmMesh(
+                new[] {new Vector2(10,20), new Vector2(10,30),
+                       new Vector2(20,30), new Vector2(20,20)},
+                new[] {0,1,2, 0,2,3});
+            var mesh = OsmView.BuildMesh(data, Surface(mask), OsmStyle.Offset("road"));
+            try
+            {
+                Assert.AreEqual(data.Indices, mesh.GetIndices(0));
+                Assert.AreEqual(20.14f, mesh.vertices[3].y, 1e-4f);
+            }
+            finally { Object.DestroyImmediate(mesh); }
+        }
+
+        [Test]
+        public void DropsInvalidCellEvenWhenBoundaryVerticesHaveValidNeighbours()
+        {
+            var mask = new byte[] {0,1,1,1,1,1,1,1,1};
+            var data = new OsmMesh(
+                new[] {new Vector2(10,30), new Vector2(20,30), new Vector2(20,20)},
+                new[] {0,1,2});
+            var mesh = OsmView.BuildMesh(data, Surface(mask), OsmStyle.Offset("road"));
+            try { Assert.IsEmpty(mesh.GetIndices(0)); }
+            finally { Object.DestroyImmediate(mesh); }
+        }
+
+        [Test]
         public void VerticesFollowTerrainPlusOffset()
         {
             var data = new OsmMesh(new[] {new Vector2(15,25), new Vector2(15,35), new Vector2(25,25)}, new[] {0,1,2});

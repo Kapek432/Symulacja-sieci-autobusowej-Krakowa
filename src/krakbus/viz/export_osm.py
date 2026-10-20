@@ -272,12 +272,9 @@ def main():
     settings, bbox = config["unity_osm"], config["unity_terrain"]["bbox"]
     try:
         pbf = Path(settings["pbf_path"])
-        if args.refresh:
-            for path in (pbf, pbf.with_name(pbf.name + ".meta.json")):
-                path.unlink(missing_ok=True)
-            (Path(settings["snapshot_dir"]) / "snapshot.json").unlink(missing_ok=True)
         meta = ensure_pbf(
-            settings["pbf_url"], pbf, expected_sha256=settings.get("pbf_sha256")
+            settings["pbf_url"], pbf, expected_sha256=settings.get("pbf_sha256"),
+            refresh=args.refresh,
         )
         features, snapshot = load_snapshot(
             meta | {"path": str(pbf)}, bbox, Path(settings["snapshot_dir"])

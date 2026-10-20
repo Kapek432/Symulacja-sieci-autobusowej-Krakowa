@@ -68,9 +68,7 @@ Projekt ma także pakiet `com.unity.pipeline`, używany przez **Unity CLI**. To 
 
 ## Replay v1: uruchomienie
 
-Teren NMT i ortofotomapa na próbnym fragmencie 179 mają osobną scenę
-`BusReplayTerrain` oraz [instrukcję pobrania danych i eksportu](UNITY_TERRAIN.md).
-Podstawowa scena `BusReplay` nadal korzysta wyłącznie z trzech plików demo.
+Teren NMT i ortofotomapa na próbnym fragmencie 179 mają osobną scenę `BusReplayTerrain` oraz [instrukcję pobrania danych i eksportu](UNITY_TERRAIN.md). Podstawowa scena `BusReplay` nadal korzysta wyłącznie z trzech plików demo.
 
 W tej samej scenie warstwy OSM (ulice, chodniki, zieleń, woda) w stylu mapy, z przyciskiem „Mapa OSM” i klawiszem M: [UNITY_OSM.md](UNITY_OSM.md), komenda `uv run --group geodata export-osm`.
 

@@ -17,7 +17,7 @@ uv run --group geodata export-terrain
 uv run --group geodata export-osm
 ```
 
-Otwórz `BusReplayTerrain` i kliknij Play. Pierwsze `export-osm` pobiera wycinek województwa małopolskiego z Geofabrik (ok. 203 MB, ok. 1,5 min z wycięciem obszaru); kolejne korzystają z lokalnego cache i trwają ok. 15 s. `--refresh` usuwa pobrany PBF i snapshot, żeby świadomie wziąć nowsze dane. Każde ponowne `export-terrain` zmienia manifest terenu, więc trzeba po nim powtórzyć `export-osm`.
+Otwórz `BusReplayTerrain` i kliknij Play. Pierwsze `export-osm` pobiera wycinek województwa małopolskiego z Geofabrik (ok. 203 MB, ok. 1,5 min z wycięciem obszaru); kolejne korzystają z lokalnego cache i trwają ok. 15 s. `--refresh` pobiera i weryfikuje nowy PBF przed zastąpieniem lokalnego pliku; błąd pobierania, SHA-256 lub nagłówka zachowuje poprzedni PBF i metadane. Snapshot jest przebudowywany, gdy zmieni się SHA-256 źródła. Każde ponowne `export-terrain` zmienia manifest terenu, więc trzeba po nim powtórzyć `export-osm`.
 
 Ustawienia są w sekcji `unity_osm` w `configs/config.yaml`. Obszar nie ma osobnego ustawienia: eksport używa `unity_terrain.bbox` i lokalnego prostokąta z `terrain.json`, więc OSM zawsze pokrywa dokładnie teren. Duże dane zostają poza Gitem: PBF i snapshot w `data/osm/`, paczka dla Unity w `unity/Assets/StreamingAssets/data/osm_179/`.
 
