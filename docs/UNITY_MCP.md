@@ -89,7 +89,7 @@ Ponizsze kroki eksportu sa potrzebne dopiero przy przygotowywaniu wlasnego zesta
 3. **Kopiowanie** trzech plikow (`network.json`, `obs_peak30.jsonl`, `obs_peak30.meta.json`) do `unity/Assets/StreamingAssets/data/`. Nadpisanie tych nazw zmienia sledzone pliki demonstracyjne; pozostale eksporty sa ignorowane przez Git.
 4. **Unity:** otworz scene `BusReplay`, Play. Wczytanie ok. 2,6 s; kilka sekund po starcie widac ok. 500 autobusow. Przy brakujacym pliku na ekranie pojawia sie komunikat z oczekiwana sciezka.
 
-Sterowanie kamera: lewy przycisk (przeciaganie) albo WASD = przesuw, kolko = zoom (150–25000 m), prawy przycisk (przeciaganie) = obrot. Klik w autobus otwiera panel z danymi. Nazwy przystankow pojawiaja sie ponizej 1500 m wysokosci kamery. Domyslnie predkosc x10, odtwarzanie w petli; kolor wg opoznienia (zielony -> zolty -> czerwony, niebieski = przed czasem, szary = brak danych).
+Sterowanie kamera: lewy przycisk (przeciaganie) albo WASD = przesuw, kolko = zoom (12–25000 m), prawy przycisk (przeciaganie) = obrot. Klik w autobus otwiera panel z danymi. Nazwy przystankow pojawiaja sie ponizej 1500 m wysokosci kamery. Domyslnie predkosc x10, odtwarzanie w petli; kolor wg opoznienia (zielony -> zolty -> czerwony, niebieski = przed czasem, szary = brak danych).
 
 ### Sterowanie czasem replayu
 
@@ -105,3 +105,5 @@ Gest rozpoczęty nad panelem blokuje sterowanie mapą aż do puszczenia przycisk
 Przed zmianą skryptów wyłącz Play, poczekaj na kompilację i uruchom scenę ponownie. Przeładowanie domeny podczas Play może wyzerować wczytany stan replayu.
 
 Testy: Python `uv run pytest`; Unity EditMode przez Window > General > Test Runner albo MCP `run_tests`.
+
+Modele autobusu i przystanków, konfiguracja rozmieszczenia i pomiary LOD: [UNITY_MODELS.md](UNITY_MODELS.md).

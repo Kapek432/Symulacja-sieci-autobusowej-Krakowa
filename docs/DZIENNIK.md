@@ -31,6 +31,31 @@ Zasady:
 
 ---
 
+
+## 2026-10-20 — modele autobusu i przystanków w Unity (U, #6/#7)
+
+**Kto:** Kacper Lipiec
+**Commity:** 1ad436d7
+
+Zrobione:
+- Własny model przegubowego autobusu inspirowany referencją użytkownika: biało-niebieskie malowanie, zielone akcenty, koła, szyby, drzwi, lusterka i wyświetlacz aktualnej linii. Osobny wskaźnik opóźnienia i zaznaczenia zachowuje malowanie; z daleka działa uproszczony znacznik.
+- Prefaby słupka oraz wiaty z szybami, ławką, tablicą i peronem. Sześć konfiguracji przy AGH / UR, Muzeum Narodowym i Jubilacie; nazwy/pozycje z GTFS, yaw/offset/wariant zapisane w JSON. Modele używają samplera NMT. Stare kółka pod wymodelowanymi przystankami wyłączono.
+- Prefaby, współdzielone siatki i materiały w Resources/CityModels; oryginalny generator odtwarza je przez menu KrakBus. Minimalny zoom 12 m. Instrukcja, ograniczenia, zrzuty i pomiary w UNITY_MODELS.md; odpowiednie punkty U oznaczone jako wykonane.
+
+Decyzje:
+- Jeden umowny typ autobusu dla wszystkich pojazdów sample; przegub wizualny, bez niezależnej trajektorii tylnego członu. Zdjęcia są referencją wyglądu, nie teksturami ani źródłem danych o taborze.
+- Wyposażenie i orientacja przystanków są jawnie umowne. GTFS nie potwierdza wiat; dokładne rekonstrukcje pozostają w #43. Fizyczne modele nie rosną wraz z zoomem; skaluje się znacznik i collider wyboru.
+- Rozróżnienie obs/sim pozostaje w #9; kolor opóźnienia nie zmienia malowania. Domknięcie miasta i szerszy benchmark pozostają w #10.
+
+Sprawdzone:
+- Unity EditMode: 63/63 passed, job 4f2a3b4fcb4d463ea1be6102dec7c498. RED/GREEN dla brakujących modeli, zoomu, pierwszej brakującej linii (nie pokazuje przykładowej 179) i starego znacznika pod peronem (17 → 0 wierzchołków). Review po poprawkach: brak dalszych P1/P2.
+- Play Mode: BusReplayTerrain, 537 tracków i 513 widocznych w 40% sample obs_peak30. Sześć modeli przystanków. Przewijanie 35% → 40% podczas pauzy przesunęło autobus 49 o około 485 m, zachowując zaznaczenie i linię 179; raycast trafia collider. Maksymalna różnica Y pivotu widocznych autobusów względem samplera: 0 m. Po wznowieniu zegar i frameCount rosną. Console bez błędów na końcu próby.
+- M1 Pro, 2560 × 1440, Editor: po 120 próbek endFrameRendering, 10 rozgrzewkowych pominięto. Widok 650 m: mediana 6,24 ms, 257 draw calls, 593084 trójkąty; 18 m: 5,02 ms, 152 draw calls, 568520 trójkątów. To różne widoki całej sceny, nie porównanie przed/po ani benchmark buildu.
+- `uv run --no-sync pytest -q`: 285 passed (84,12 s); `uv run --no-sync ruff check src tests`: bez błędów. Testy i sprawdzanie zmian nie wymagają nowych danych. Przywrócono ustawienie runInBackground=false i automatyczne zmiany assetów fontu; brak zmian w data/ i TEMAT.md.
+
+Otwarte / dalej:
+- Ocena wyglądu przez użytkownika i PR dla #6/#7. Przegub dynamiczny, kolejne typy taboru i dokładne modele przystanków nie należą do tej podstawy. Odtwarzanie DES po geometrii tras (#8) i warstwy obs/sim (#9).
+
 ## 2026-10-20 — teren NMT i ortofotomapa w replayu 179 (tor U, issue #3)
 
 **Kto:** Bartosz Lech
