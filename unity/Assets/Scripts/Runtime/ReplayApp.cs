@@ -59,7 +59,9 @@ namespace BusReplay
                     var rig = Camera.main != null ? Camera.main.GetComponent<CameraRig>() : null;
                     if (rig != null) { rig.Surface=Surface; rig.focus=Surface.Bounds.center; rig.height=650; }
                 }
-                NetworkRenderer.Build(Network, ground, route, stop, Surface);
+                var furniture = new GameObject("StopFurniture").AddComponent<StopFurniture>();
+                furniture.InitDefault(Network, Surface);
+                NetworkRenderer.Build(Network, ground, route, stop, Surface, furniture.PlacedStopIds);
                 Fleet = new GameObject("Fleet").AddComponent<BusFleet>();
                 Fleet.Init(Positions, bus, Surface);
                 Clock = new PlaybackClock(Positions.TMin, Positions.TMax, speed);

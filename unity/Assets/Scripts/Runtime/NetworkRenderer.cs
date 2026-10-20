@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using BusReplay.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -14,14 +15,14 @@ namespace BusReplay
         public const float GroundMargin = 1000f;
 
         public static GameObject Build(NetworkData net, Material ground, Material route, Material stop,
-                                       TerrainSurface surface = null)
+                                       TerrainSurface surface = null, ISet<string> modeledStops = null)
         {
             var root = new GameObject("Network");
             var segments = surface == null ? net.Segments : Densify(net.Segments, surface);
             AddMeshObject(root, "Ground", BuildGround(net.Bbox, surface), ground);
             AddMeshObject(root, "Routes", OnSurface(BuildRoutes(segments), surface), route);
             AddMeshObject(root, "RouteLines", OnSurface(BuildRouteLines(segments), surface), route);
-            AddMeshObject(root, "Stops", OnSurface(BuildStops(net.Stops), surface), stop);
+            AddMeshObject(root, "Stops", OnSurface(BuildStops(modeledStops == null ? net.Stops : net.Stops.Where(s => !modeledStops.Contains(s.StopId)).ToArray()), surface), stop);
             return root;
         }
 
