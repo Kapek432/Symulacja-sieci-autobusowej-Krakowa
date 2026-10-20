@@ -27,7 +27,7 @@ Dane: [Geofabrik, `malopolskie-latest.osm.pbf`](https://download.geofabrik.de/eu
 
 Publiczne Overpass API podczas przygotowania kilkakrotnie odrzucało zapytania z powodu przeciążenia i samo odradza automatyczne użycie, dlatego czytamy lokalny PBF. Plik `-latest` zmienia się codziennie: powtarzalna jest procedura, nie identyczne dane. Sidecar `data/osm/malopolskie-latest.osm.pbf.meta.json` zapisuje URL, SHA-256, czas pobrania i datę danych z nagłówka PBF, a `data/osm/179_muzeum/snapshot.json` także bbox, klucze i SHA-256 wyciętych obiektów; to samo trafia do `osm.json`. Żeby wymusić konkretny snapshot, wpisz jego SHA-256 w `unity_osm.pbf_sha256` — niezgodny plik kończy eksport błędem.
 
-Próba z 20.10.2026: dane z `2026-10-19T20:21:11Z`, PBF SHA-256 `8b7ac51fa675…`, 1966 obiektów w obszarze (3 obiekty OSM bez poprawnej geometrii pominięte).
+Próba z 20.10.2026: dane z `2026-10-19T20:21:11Z`, PBF SHA-256 `8b7ac51fa675…`, 1953 obiekty w obszarze (3 obiekty OSM bez poprawnej geometrii pominięte). Zamknięte drogi z `area=yes` (np. place piesze) są jedną powierzchnią, bez dodatkowego obrysu; relacje multipolygon z `highway` (np. `area:highway`) też są powierzchniami.
 
 ## Warstwy i reguły
 
@@ -57,7 +57,7 @@ Obwódka jezdni ma 0,75 m z każdej strony. Linie są buforowane płaskimi końc
 
 Python przycina warstwy do prostokąta terenu i tnie je na trójkąty siatki NMT: każda komórka terenu (3,9446 × 3,9557 m — prostokąt nie jest kwadratem) jest dzielona przekątną SW–NE dokładnie jak w `TerrainView`, a każdy kawałek triangulowany osobno. Dzięki temu po nadaniu wysokości z tego samego samplera warstwa leży dokładnie na płaszczyźnie terenu i nie przecina wzniesień. Pierwsza wersja z jednym krokiem dla obu osi i bez przekątnej pokazywała w scenie teren przebijający przez jezdnie — dlatego oba warunki mają testy.
 
-`osm.json` (schema_version 1) zapisuje origin, lokalny prostokąt, bbox EPSG:2180, SHA-256 manifestu terenu, kroki siatki, snapshot, atrybucję, tabelę szerokości i listę siatek. Siatki są w kafelkach 250 m, po jednym pliku na kafelek i warstwę: `osm_<generacja>_<ix>_<iz>_<warstwa>.bin`, little-endian `int32 V`, `int32 I`, `float32[2V]` (x, z w metrach lokalnych), `int32[I]`, trójkąty zgodnie z ruchem wskazówek zegara patrząc z góry. Wierzchołki nie mają wysokości — Y nadaje Unity. Eksport usuwa pliki starszych generacji. Wynik próby: 98 siatek, 194 285 trójkątów (zieleń 40 936, woda 110, chodniki 59 519, obwódki 48 603, jezdnie 45 117).
+`osm.json` (schema_version 1) zapisuje origin, lokalny prostokąt, bbox EPSG:2180, SHA-256 manifestu terenu, kroki siatki, snapshot, atrybucję, tabelę szerokości i listę siatek. Siatki są w kafelkach 250 m, po jednym pliku na kafelek i warstwę: `osm_<generacja>_<ix>_<iz>_<warstwa>.bin`, little-endian `int32 V`, `int32 I`, `float32[2V]` (x, z w metrach lokalnych), `int32[I]`, trójkąty zgodnie z ruchem wskazówek zegara patrząc z góry. Wierzchołki nie mają wysokości — Y nadaje Unity. Eksport usuwa pliki starszych generacji. Wynik próby: 98 siatek, 193 257 trójkątów (zieleń 40 936, woda 110, chodniki 58 491, obwódki 48 603, jezdnie 45 117).
 
 W Unity `OsmView` sprawdza manifest i SHA-256 każdego pliku, a dopiero potem tworzy obiekty. Y = teren + uniesienie warstwy: zieleń 0,04 m, woda 0,05 m, chodniki 0,08 m, obwódki 0,11 m, jezdnie 0,14 m — wszystko poniżej tras (+0,25 m). Trójkąty z wierzchołkiem w dziurze NoData są pomijane (w próbie ok. 9 tys. przy zachodnim brzegu wycinka). Materiały są kopiami nieoświetlonego `Route.mat` z kolejnością rysowania zgodną z wysokościami.
 

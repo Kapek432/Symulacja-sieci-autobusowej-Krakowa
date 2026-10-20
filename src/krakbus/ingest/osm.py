@@ -17,6 +17,8 @@ from krakbus.viz.export_terrain import sha256
 
 log = logging.getLogger(__name__)
 KEYS = ("highway", "leisure", "landuse", "natural", "water", "waterway")
+# Zwieksz po zmianie regul w extract_features: stary snapshot w cache jest wtedy odbudowany.
+EXTRACT_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -105,11 +107,12 @@ def extract_features(pbf: Path, bbox_wgs84) -> tuple[list[Feature], str | None]:
         tags = dict(obj.tags)
         try:
             if obj.is_area():
-                # Zamknieta droga bez area=yes jest linia, nie powierzchnia.
-                if "highway" in tags and tags.get("area") != "yes":
+                # Zamknieta droga bez area=yes jest linia, nie powierzchnia; relacja
+                # multipolygon z highway (np. area:highway) jest zawsze powierzchnia.
+                if obj.from_way() and "highway" in tags and tags.get("area") != "yes":
                     continue
                 geom, osm_id = factory.create_multipolygon(obj), f"a{obj.id}"
-            elif obj.is_way() and "highway" in tags:
+            elif obj.is_way() and "highway" in tags and tags.get("area") != "yes":
                 geom, osm_id = factory.create_linestring(obj), f"w{obj.id}"
             else:
                 continue
@@ -147,6 +150,7 @@ def load_snapshot(
         "pbf_sha256": pbf_meta["sha256"],
         "bbox_2180": list(bbox_2180),
         "keys": list(KEYS),
+        "extract_version": EXTRACT_VERSION,
     }
     if meta_path.exists() and data_path.exists():
         snap = json.loads(meta_path.read_text(encoding="utf-8"))

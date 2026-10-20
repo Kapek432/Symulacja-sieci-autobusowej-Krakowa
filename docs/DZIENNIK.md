@@ -34,7 +34,7 @@ Zasady:
 ## 2026-10-20 — warstwy OSM w replayu Unity (U, #5)
 
 **Kto:** trojancoding
-**Commity:** 5abd76e, a9d0957, e4c2b6f, 8bee6c7, d3d9bfe, ecc27e8, f499562, fa9c8c8
+**Commity:** 5abd76e, a9d0957, e4c2b6f, 8bee6c7, d3d9bfe, ecc27e8, f499562, fa9c8c8, da9dd61 oraz poprawka po recenzji (obszary highway)
 
 Zrobione:
 - `uv run --group geodata export-osm`: lokalny PBF Geofabrik → snapshot obiektów z obszaru terenu (`data/osm/179_muzeum/`) → warstwy jezdni, obwódek, chodników, zieleni i wody w układzie replayu → siatki w kafelkach 250 m z manifestem `osm.json` w `StreamingAssets/data/osm_179/`. Projekt i plan w `docs/superpowers/specs|plans/2026-10-20-unity-osm*`.
@@ -50,7 +50,7 @@ Decyzje:
 
 Sprawdzone:
 - `uv run --group geodata pytest -q`: 310 passed, 5 skipped (brak `data/raw_A/static`); `uv run ruff check src tests`: bez błędów. Unity EditMode `BusReplay.Tests`: 77/77 (MCP run_tests).
-- Dane z `2026-10-19T20:21:11Z` (PBF SHA-256 `8b7ac51fa675…`): 1966 obiektów, 98 siatek, 194 285 trójkątów; eksport z cache ok. 14 s, pierwsze pobranie z wycięciem ok. 1,5 min.
+- Dane z `2026-10-19T20:21:11Z` (PBF SHA-256 `8b7ac51fa675…`): 1953 obiekty, 98 siatek, 193 257 trójkątów; eksport z cache ok. 14 s, pierwsze pobranie z wycięciem ok. 1,5 min.
 - Play Mode (Linux, Unity 6000.6.6f1): zgodność z ortofotomapą przy Al. Mickiewicza, Muzeum Narodowym i AGH; brak przebijania terenu z 35/60/220 m; widok z 2000 m czytelny; przycisk przełącza warstwy, atrybucję i teksturę w obie strony; brak `osm.json` i ponowny `export-terrain` dają komunikat, replay działa. Zrzuty w `docs/images/osm_179_*.png`. Klawisz M nie był wciskany syntetycznie (ta sama ścieżka co przycisk).
 
 Otwarte / dalej:

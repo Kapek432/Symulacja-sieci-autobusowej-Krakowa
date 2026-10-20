@@ -42,6 +42,15 @@ def osm_file(tmp_path):
         25: (19.9284, 50.0624),
         26: (19.9284, 50.0631),
         27: (19.9276, 50.0631),
+        # plac pieszy (droga zamknieta z area=yes) i relacja multipolygon z highway
+        30: (19.9240, 50.0570),
+        31: (19.9250, 50.0570),
+        32: (19.9250, 50.0577),
+        33: (19.9240, 50.0577),
+        40: (19.9300, 50.0570),
+        41: (19.9310, 50.0570),
+        42: (19.9310, 50.0577),
+        43: (19.9300, 50.0577),
     }
     with osmium.SimpleWriter(str(path), header=header) as w:
         for i, (lon, lat) in nodes.items():
@@ -55,6 +64,27 @@ def osm_file(tmp_path):
         w.add_way(Way(id=5, nodes=[20, 21, 22, 23, 20], version=1))
         w.add_way(Way(id=6, nodes=[24, 25, 26, 27, 24], version=1))
         w.add_way(Way(id=7, nodes=[10, 11, 12], tags={"building": "yes"}, version=1))
+        w.add_way(
+            Way(
+                id=8,
+                nodes=[30, 31, 32, 33, 30],
+                tags={"highway": "pedestrian", "area": "yes"},
+                version=1,
+            )
+        )
+        w.add_way(Way(id=9, nodes=[40, 41, 42, 43, 40], version=1))
+        w.add_relation(
+            Relation(
+                id=2,
+                members=[("w", 9, "outer")],
+                tags={
+                    "type": "multipolygon",
+                    "highway": "footway",
+                    "area:highway": "footway",
+                },
+                version=1,
+            )
+        )
         w.add_relation(
             Relation(
                 id=1,
@@ -130,3 +160,26 @@ def test_ensure_pbf_uses_existing_file_and_checks_sha(osm_file):
     assert meta["data_timestamp"] == TIMESTAMP
     with pytest.raises(ValueError, match="SHA-256"):
         osm.ensure_pbf("http://unused", osm_file, expected_sha256="0" * 64)
+
+
+def test_highway_area_way_emitted_once_as_polygon(osm_file):
+    feats, _ = osm.extract_features(osm_file, BBOX_WGS84)
+    square = [f for f in feats if f.tags.get("highway") == "pedestrian"]
+    assert len(square) == 1
+    assert square[0].geometry.geom_type in ("Polygon", "MultiPolygon")
+
+
+def test_highway_multipolygon_relation_is_kept(osm_file):
+    feats, _ = osm.extract_features(osm_file, BBOX_WGS84)
+    rel = [f for f in feats if "area:highway" in f.tags]
+    assert len(rel) == 1 and rel[0].geometry.geom_type in ("Polygon", "MultiPolygon")
+
+
+def test_snapshot_rebuilt_after_extractor_change(osm_file, tmp_path, monkeypatch):
+    osm.load_snapshot(meta_for(osm_file), BBOX_2180, tmp_path / "s")
+    calls = []
+    real = osm.extract_features
+    monkeypatch.setattr(osm, "extract_features", lambda *a: calls.append(1) or real(*a))
+    monkeypatch.setattr(osm, "EXTRACT_VERSION", osm.EXTRACT_VERSION + 1)
+    osm.load_snapshot(meta_for(osm_file), BBOX_2180, tmp_path / "s")
+    assert calls == [1]
