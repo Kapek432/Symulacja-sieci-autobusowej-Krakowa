@@ -40,6 +40,34 @@ namespace BusReplay.Tests
             }
             tile["levels"]=levels;return CityManifest.Parse(json.ToString());
         }
+        [Test] public void BakedOverviewUsesMapTextureAndAccurateMemory()
+        {
+            string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());
+            var material=new Material(Shader.Find("Universal Render Pipeline/Unlit"));CityTileView view=null;
+            try
+            {
+                var manifest=Bundle(root);var level=manifest.Tiles[0].Levels[3];
+                var texture=new Texture2D(256,256,TextureFormat.RGBA32,false);
+                var pixels=new Color32[256*256];for(int i=0;i<pixels.Length;i++)pixels[i]=new Color32(120,185,100,255);
+                texture.SetPixels32(pixels);texture.Apply();var data=texture.EncodeToPNG();UnityEngine.Object.DestroyImmediate(texture);
+                level.MapTexture="0_0/baked.png";level.MapTextureSize=256;
+                File.WriteAllBytes(Path.Combine(root,level.MapTexture),data);
+                level.Files[level.MapTexture]=new CityManifest.FileInfo{Sha256=Hash(data),Bytes=data.Length};
+                // Valid baked mode must not load vector OSM at all.
+                File.WriteAllText(Path.Combine(root,level.Osm),"broken unused OSM");
+                view=CityTileView.Load(root,manifest,manifest.Tiles[0],3,material,material);
+                Assert.AreEqual(0,view.transform.childCount);
+                Assert.AreEqual((128L*128+256L*256)*4,view.TextureBytes);
+                Assert.AreEqual(256,view.GetComponent<MeshRenderer>().sharedMaterial.mainTexture.width);
+                view.SetMapStyle(false);Assert.AreEqual(128,view.GetComponent<MeshRenderer>().sharedMaterial.mainTexture.width);
+                view.SetMapStyle(true);Assert.AreEqual(256,view.GetComponent<MeshRenderer>().sharedMaterial.mainTexture.width);
+            }
+            finally
+            {
+                if(view!=null)UnityEngine.Object.DestroyImmediate(view.gameObject);
+                UnityEngine.Object.DestroyImmediate(material);if(Directory.Exists(root))Directory.Delete(root,true);
+            }
+        }
         [Test] public void CoarseReactivationUpdatesSamplerEvenWhenMaskUnchanged()
         {
             string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());

@@ -78,5 +78,20 @@ def export_osm_tile(
         (Path(out) / name).parent.mkdir(parents=True, exist_ok=True)
         (Path(out) / name).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         files[name] = file_info(Path(out) / name)
-        result.append({"osm": name, "files": files})
+        item = {"osm": name, "files": files}
+        if number >= 2:
+            from krakbus.viz.city.overview import bake_level
+
+            complete = raster | {"osm": name, "files": raster["files"] | files}
+            baked = bake_level(
+                Path(out), complete, settings.get("overview_texture_size", 256)
+            )
+            item.update(
+                map_texture=baked["map_texture"],
+                map_texture_size=baked["map_texture_size"],
+            )
+            item["files"] = files | {
+                baked["map_texture"]: baked["files"][baked["map_texture"]]
+            }
+        result.append(item)
     return result

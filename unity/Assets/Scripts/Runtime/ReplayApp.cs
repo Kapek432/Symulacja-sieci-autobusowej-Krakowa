@@ -203,7 +203,7 @@ namespace BusReplay
 
         void RefreshReplay()
         {
-            Fleet.Tick(Clock.T);
+            Fleet.Tick(Clock.T,true);
             TimeChanged?.Invoke();
         }
 

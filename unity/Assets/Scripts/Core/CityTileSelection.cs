@@ -54,14 +54,19 @@ namespace BusReplay.Core
             } while(changed);
         }
 
+        public static long EstimateTextures(CityManifest manifest,CityManifest.Tile tile,int lod)
+        {
+            long photo=manifest.Levels[lod].TextureSize,map=tile.Levels[lod].MapTexture!=null?tile.Levels[lod].MapTextureSize:photo;
+            return (photo*photo+map*map)*4;
+        }
         public static long EstimateGeometry(CityManifest manifest,CityManifest.Tile tile,int lod)
         {
-            long bytes=0;foreach(var f in tile.Levels[lod].Files) if(f.Key.EndsWith(".bin"))bytes+=f.Value.Bytes*4;
+            long bytes=0;foreach(var f in tile.Levels[lod].Files) if(tile.Levels[lod].MapTexture==null&&f.Key.EndsWith(".bin"))bytes+=f.Value.Bytes*4;
             int n=manifest.Levels[lod].GridSize;
             return bytes+(long)n*n*32+(long)(n-1)*(n-1)*24;
         }
 
-        public static Dictionary<string,int> Limit(CityManifest manifest,Dictionary<string,int> desired,Vector3 camera,long? residentOverviewGeometry=null)
+        public static Dictionary<string,int> Limit(CityManifest manifest,Dictionary<string,int> desired,Vector3 camera,long? residentOverviewGeometry=null,long? residentOverviewTextures=null)
         {
             int max=manifest.Levels.Length-1;
             int countTiles=manifest.Tiles.Length;
@@ -83,7 +88,8 @@ namespace BusReplay.Core
             }
             var focus=new Vector2(camera.x,camera.z);
             ordered.Sort((a,b)=>(manifest.Tiles[a].Bounds.center-focus).sqrMagnitude.CompareTo((manifest.Tiles[b].Bounds.center-focus).sqrMagnitude));
-            long baseTextures=(long)countTiles*manifest.Levels[max].TextureSize*manifest.Levels[max].TextureSize*8;
+            long baseTextures=0;foreach(var tile in manifest.Tiles)baseTextures+=EstimateTextures(manifest,tile,max);
+            if(residentOverviewTextures.HasValue)baseTextures=residentOverviewTextures.Value;
             long baseGeometry=0;
             var geometryCosts=new long[countTiles,max+1];
             for(int i=0;i<countTiles;i++) for(int lod=0;lod<=max;lod++)
@@ -109,7 +115,7 @@ namespace BusReplay.Core
                     }
                     int count=0;long bytes=baseTextures,geometry=baseGeometry,textureHeadroom=0,geometryHeadroom=0;
                     for(int i=0;i<countTiles;i++) if(candidate[i]<max)
-                    {count++;long t=manifest.Levels[candidate[i]].TextureSize;bytes+=t*t*8;geometry+=geometryCosts[i,candidate[i]];textureHeadroom=Math.Max(textureHeadroom,t*t*8);geometryHeadroom=Math.Max(geometryHeadroom,geometryCosts[i,candidate[i]]);}
+                    {count++;long texture=EstimateTextures(manifest,manifest.Tiles[i],candidate[i]);bytes+=texture;geometry+=geometryCosts[i,candidate[i]];textureHeadroom=Math.Max(textureHeadroom,texture);geometryHeadroom=Math.Max(geometryHeadroom,geometryCosts[i,candidate[i]]);}
                     if(count<=manifest.Runtime.DetailTileLimit&&bytes+textureHeadroom<=manifest.Runtime.TextureBudgetMiB*1048576L*.85&&
                         geometry+geometryHeadroom<=manifest.Runtime.GeometryBudgetMiB*1048576L*.85)
                     {values=candidate;break;}

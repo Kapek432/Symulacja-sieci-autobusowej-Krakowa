@@ -48,7 +48,14 @@ namespace BusReplay
                 go.AddComponent<MeshFilter>().sharedMesh=view.terrainMesh;
                 var groundRenderer=go.AddComponent<MeshRenderer>();groundRenderer.sharedMaterial=view.groundMaterial;
                 groundRenderer.shadowCastingMode=ShadowCastingMode.Off;groundRenderer.receiveShadows=false;
-                try {view.LoadOsm(root,level,osm);} catch(Exception ex) {Debug.LogWarning("OSM "+tile.Id+": "+ex.Message);}
+                if(level.MapTexture!=null)
+                {
+                    view.map=new Texture2D(2,2,TextureFormat.RGBA32,false);
+                    if(!view.map.LoadImage(CityManifest.ReadFile(root,level.MapTexture,level.Files))||view.map.width!=level.MapTextureSize||view.map.height!=level.MapTextureSize)
+                        throw new ReplayDataException("Nieprawidlowa wypalona tekstura mapy");
+                    view.map.wrapMode=TextureWrapMode.Clamp;view.map.filterMode=FilterMode.Bilinear;
+                }
+                else try {view.LoadOsm(root,level,osm);} catch(Exception ex) {Debug.LogWarning("OSM "+tile.Id+": "+ex.Message);}
                 view.SetMapStyle(true);
                 view.UpdateMemory();
                 return view;
@@ -212,7 +219,7 @@ namespace BusReplay
 
         void UpdateMemory()
         {
-            TextureBytes=photo!=null?(long)photo.width*photo.height*4*(map!=null?2:1):0;
+            TextureBytes=(photo!=null?(long)photo.width*photo.height*4:0)+(map!=null?(long)map.width*map.height*4:0);
             GeometryBytes=0;foreach(var mesh in meshes) GeometryBytes+=(long)mesh.vertexCount*32+(long)mesh.GetIndexCount(0)*4;
         }
         void OnDestroy()

@@ -32,7 +32,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument(
-        "--stage", choices=["plan", "fetch", "export", "check", "all"], default="all"
+        "--stage",
+        choices=["plan", "fetch", "export", "check", "overview", "all"],
+        default="all",
     )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--tile", action="append")
@@ -81,6 +83,10 @@ def execute(
         Path(settings["source_dir"]),
         Path(settings["output_dir"]),
     )
+    if stage == "overview":
+        from krakbus.viz.city.overview import bake_bundle
+
+        return bake_bundle(destination, settings.get("overview_texture_size", 256))
     source_root.mkdir(parents=True, exist_ok=True)
     if stage == "check":
         manifest = json.loads((destination / "city.json").read_text())
@@ -218,6 +224,9 @@ def execute(
         for r, o in zip(raster["levels"], layers, strict=True):
             r["osm"] = o["osm"]
             r["files"].update(o["files"])
+            for field in ("map_texture", "map_texture_size"):
+                if field in o:
+                    r[field] = o[field]
         completed.write_text(json.dumps(raster, indent=2))
         tiles.append(raster)
         log.info("Eksport miasta: %d/%d (%s)", i + 1, len(plan["tiles"]), tile["id"])

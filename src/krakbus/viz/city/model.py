@@ -115,6 +115,14 @@ def validate_city_manifest(value: dict) -> dict:
                         or info["bytes"] < 0
                     ):
                         raise ValueError("Niepoprawny SHA-256 lub rozmiar pliku")
+                if "map_texture" in level:
+                    name = safe_path(level["map_texture"])
+                    if (
+                        name not in level["files"]
+                        or type(level.get("map_texture_size")) is not int
+                        or not 16 <= level["map_texture_size"] <= 4096
+                    ):
+                        raise ValueError("Niepoprawna tekstura mapy")
                 for name in level["files"]:
                     safe_path(name)
         return value

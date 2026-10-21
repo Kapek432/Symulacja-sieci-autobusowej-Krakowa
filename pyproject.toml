@@ -62,6 +62,7 @@ dev = [
     "ruff>=0.17.1",
 ]
 geodata = [
+    "pillow>=11",
     "certifi>=2026.7.22",
     "osmium>=4.3.2",
     "rasterio>=1.4.4",

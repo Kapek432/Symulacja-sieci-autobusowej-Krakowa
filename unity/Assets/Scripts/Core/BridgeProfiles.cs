@@ -14,13 +14,17 @@ namespace BusReplay.Core
             [JsonProperty("routes")] public string[] Routes;
             [JsonProperty("points")] public float[][] Points;
             [JsonProperty("tolerance_m")] public float Tolerance=12;
+            [JsonIgnore] public Rect Bounds;
         }
         [JsonProperty("schema_version")] public int SchemaVersion;
         [JsonProperty("height_origin_m")] public float HeightOrigin;
         [JsonProperty("profiles")] public Profile[] Profiles;
         NetworkData network;
         readonly Dictionary<string,List<Profile>> bySegment=new Dictionary<string,List<Profile>>(StringComparer.Ordinal);
-        readonly Dictionary<string,List<Profile>> byRoute=new Dictionary<string,List<Profile>>(StringComparer.Ordinal);
+        readonly Dictionary<string,List<string>> byRoute=new Dictionary<string,List<string>>(StringComparer.Ordinal);
+        readonly Dictionary<string,Rect> segmentBounds=new Dictionary<string,Rect>(StringComparer.Ordinal);
+        public int LastProfileSegmentTests {get;private set;}
+        static bool Inside(Rect bounds,float x,float z)=>x>=bounds.xMin&&x<=bounds.xMax&&z>=bounds.yMin&&z<=bounds.yMax;
         readonly Dictionary<string,List<NetworkSegment>> routeSegments=new Dictionary<string,List<NetworkSegment>>(StringComparer.Ordinal);
         public void BindNetwork(NetworkData value)
         {
@@ -45,13 +49,20 @@ namespace BusReplay.Core
                         throw new ReplayDataException("Niepoprawny profil mostu");
                     foreach(var xyz in p.Points) if(xyz==null||xyz.Length!=3||!Array.TrueForAll(xyz,float.IsFinite))
                         throw new ReplayDataException("Niepoprawne punkty mostu");
+                    float minX=float.PositiveInfinity,minZ=float.PositiveInfinity,maxX=float.NegativeInfinity,maxZ=float.NegativeInfinity;
+                    foreach(var xyz in p.Points){minX=Mathf.Min(minX,xyz[0]);minZ=Mathf.Min(minZ,xyz[1]);maxX=Mathf.Max(maxX,xyz[0]);maxZ=Mathf.Max(maxZ,xyz[1]);}
+                    float margin=p.Tolerance+.001f;
+                    p.Bounds=Rect.MinMaxRect(minX-margin,minZ-margin,maxX+margin,maxZ+margin);
+                    if(result.segmentBounds.TryGetValue(p.SegmentId,out var before))
+                        result.segmentBounds[p.SegmentId]=Rect.MinMaxRect(Mathf.Min(before.xMin,p.Bounds.xMin),Mathf.Min(before.yMin,p.Bounds.yMin),Mathf.Max(before.xMax,p.Bounds.xMax),Mathf.Max(before.yMax,p.Bounds.yMax));
+                    else result.segmentBounds[p.SegmentId]=p.Bounds;
                     if(!result.bySegment.TryGetValue(p.SegmentId,out var segment))result.bySegment[p.SegmentId]=segment=new List<Profile>();
                     segment.Add(p);
                     foreach(string route in p.Routes)
                     {
                         if(string.IsNullOrEmpty(route))throw new ReplayDataException("Niepoprawna linia profilu mostu");
-                        if(!result.byRoute.TryGetValue(route,out var list))result.byRoute[route]=list=new List<Profile>();
-                        list.Add(p);
+                        if(!result.byRoute.TryGetValue(route,out var list))result.byRoute[route]=list=new List<string>();
+                        if(!list.Contains(p.SegmentId))list.Add(p.SegmentId);
                     }
                 }
                 return result;
@@ -60,13 +71,15 @@ namespace BusReplay.Core
         }
         public bool TryHeight(string segmentId,float x,float z,out float y)
         {
-            y=0;float best=float.PositiveInfinity;bool found=false;
+            y=0;LastProfileSegmentTests=0;float best=float.PositiveInfinity;bool found=false;
+            if(!segmentBounds.TryGetValue(segmentId,out var bounds)||!Inside(bounds,x,z))return false;
             if(!bySegment.TryGetValue(segmentId,out var candidates))return false;
             foreach(var p in candidates)
             {
+                if(!Inside(p.Bounds,x,z))continue;
                 for(int i=0;i+1<p.Points.Length;i++)
                 {
-                    var a=p.Points[i];var b=p.Points[i+1];
+                    LastProfileSegmentTests++;var a=p.Points[i];var b=p.Points[i+1];
                     float d=Distance(new Vector2(x,z),new Vector2(a[0],a[1]),new Vector2(b[0],b[1]),out float f);
                     if(d<=p.Tolerance&&d<best) {best=d;y=Mathf.Lerp(a[2],b[2],f)-HeightOrigin;found=true;}
                 }
@@ -77,7 +90,7 @@ namespace BusReplay.Core
         {
             y=0;if(network==null||routeId==null||!byRoute.TryGetValue(routeId,out var candidates)) return false;
             bool near=false;
-            foreach(var p in candidates) if(TryHeight(p.SegmentId,x,z,out _)) {near=true;break;}
+            foreach(string segmentId in candidates) if(TryHeight(segmentId,x,z,out _)) {near=true;break;}
             if(!near) return false;
             string bestId=null;float best=float.PositiveInfinity;bool ambiguous=false;
             if(!routeSegments.TryGetValue(routeId,out var segments))return false;

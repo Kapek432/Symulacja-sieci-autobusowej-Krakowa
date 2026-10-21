@@ -19,6 +19,8 @@ namespace BusReplay.Core
             [JsonProperty("mask")] public string Mask;
             [JsonProperty("texture")] public string Texture;
             [JsonProperty("osm")] public string Osm;
+            [JsonProperty("map_texture")] public string MapTexture;
+            [JsonProperty("map_texture_size")] public int MapTextureSize;
             [JsonProperty("files")] public Dictionary<string,FileInfo> Files;
         }
         public class Tile
@@ -38,6 +40,7 @@ namespace BusReplay.Core
             [JsonProperty("build_budget_ms")] public float BuildBudgetMs=4;
             [JsonProperty("lod_pixels")] public float[] LodPixels={512,256,128};
             [JsonProperty("hysteresis")] public float Hysteresis=.15f;
+            [JsonProperty("camera_settle_s")] public float CameraSettleSeconds=.2f;
         }
         [JsonProperty("schema_version")] public int SchemaVersion;
         [JsonProperty("origin")] public TerrainManifest.OriginData Origin;
@@ -112,6 +115,12 @@ namespace BusReplay.Core
                             SafePath(name);
                             if(!level.Files.ContainsKey(name)) throw new ReplayDataException("city.json: brak pliku w indeksie");
                         }
+                        if(level.MapTexture!=null)
+                        {
+                            SafePath(level.MapTexture);
+                            if(!level.Files.ContainsKey(level.MapTexture)||level.MapTextureSize<16||level.MapTextureSize>4096)
+                                throw new ReplayDataException("city.json: niepoprawna tekstura mapy");
+                        }
                         foreach(var pair in level.Files)
                         {
                             SafePath(pair.Key);
@@ -122,6 +131,7 @@ namespace BusReplay.Core
                     }
                 }
                 if(m.Runtime==null||m.Runtime.TextureBudgetMiB<1||m.Runtime.GeometryBudgetMiB<1||m.Runtime.DetailTileLimit<1||
+                    !float.IsFinite(m.Runtime.CameraSettleSeconds)||m.Runtime.CameraSettleSeconds<0||m.Runtime.CameraSettleSeconds>5||
                     !float.IsFinite(m.Runtime.BuildBudgetMs)||m.Runtime.BuildBudgetMs<=0||m.Runtime.LodPixels==null||
                     m.Runtime.LodPixels.Length!=m.Levels.Length-1||!float.IsFinite(m.Runtime.Hysteresis)||
                     m.Runtime.Hysteresis<0||m.Runtime.Hysteresis>=1)

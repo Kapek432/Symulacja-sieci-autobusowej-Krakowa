@@ -60,6 +60,7 @@ days:
 
 # Kafelkowa mapa calego Krakowa; osobna paczka zachowuje probny wycinek 179.
 unity_city:
+  overview_texture_size: 256
   tile_size_m: 1000
   source_margin_m: 16
   source_dir: data/geoportal/city
@@ -82,6 +83,7 @@ unity_city:
     build_budget_ms: 4
     lod_pixels: [512, 256, 128]
     hysteresis: 0.15
+    camera_settle_s: 0.2
 
 # Kontekst miasta dla Unity; bbox podajemy w EPSG:2180 (easting, northing).
 unity_terrain:

@@ -12,7 +12,10 @@ namespace BusReplay
         public BoxCollider pickCollider;
         MaterialPropertyBlock block;
         string lastRoute;
-        bool hasRoute;
+        bool hasRoute,hasAppearance,lastSelected;
+        Color lastDelay;
+        float lastScale;
+        public int AppearanceUpdates {get;private set;}
         static readonly int ColorId = Shader.PropertyToID("_BaseColor");
 
         void Tint(Renderer r, Color color)
@@ -23,6 +26,9 @@ namespace BusReplay
         }
         public void Refresh(Color delay, bool selected, float overviewScale, string route)
         {
+            float nextScale=Mathf.Max(1,overviewScale);
+            if(hasAppearance&&lastDelay==delay&&lastSelected==selected&&Mathf.Approximately(lastScale,nextScale)&&lastRoute==route)return;
+            hasAppearance=true;lastDelay=delay;lastSelected=selected;lastScale=nextScale;AppearanceUpdates++;
             Tint(indicator,delay); Tint(overview,delay);
             float scale = Mathf.Max(1, overviewScale);
             if (overview != null) overview.transform.localScale = new Vector3(scale,1,scale);
@@ -35,7 +41,8 @@ namespace BusReplay
                 selection.localScale = new Vector3(scale,1,scale);
             }
             if (routeDisplay != null && (!hasRoute || lastRoute != route))
-            { hasRoute=true; lastRoute = route; routeDisplay.text = string.IsNullOrEmpty(route) ? "—" : route; }
+                routeDisplay.text = string.IsNullOrEmpty(route) ? "—" : route;
+            hasRoute=true;lastRoute=route;
         }
     }
 }
