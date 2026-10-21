@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 import rasterio
 from rasterio.transform import from_bounds
 
@@ -93,3 +94,36 @@ def test_resume_and_changed_sources(tmp_path):
     export_raster_tile(tile, src, SETTINGS, out)
     assert first.stat().st_size == 33 * 33 * 4
     assert json.loads((out / "0_0/raster.json").read_text())["levels"][0]["files"]
+    before = np.fromfile(first, "<f4")[33 * 16 + 16]
+    with rasterio.open(src["nmt"][0], "r+") as ds:
+        ds.write(ds.read() + 10)
+    changed = export_raster_tile(tile, src, SETTINGS, out)
+    assert changed["identity"] != m["identity"]
+    assert np.fromfile(out / changed["levels"][0]["heights"], "<f4")[
+        33 * 16 + 16
+    ] == pytest.approx(before + 10)
+
+
+def test_source_windows_are_bounded(tmp_path):
+    huge = tmp_path / "huge.tif"
+    with rasterio.open(
+        huge,
+        "w",
+        driver="GTiff",
+        width=5000,
+        height=5000,
+        count=1,
+        dtype="float32",
+        crs=LOCAL_CRS,
+        transform=from_bounds(0, 0, 5000, 5000, 5000, 5000),
+        tiled=True,
+        SPARSE_OK=True,
+    ):
+        pass
+    with pytest.raises(ValueError, match="16 mln"):
+        export_raster_tile(
+            {"id": "0_0", "rect": [0, 0, 100, 100]},
+            {"nmt": [str(huge)], "ortho": [str(huge)]},
+            SETTINGS,
+            tmp_path / "out",
+        )

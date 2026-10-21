@@ -77,6 +77,8 @@ def plan_city(boundary: dict, settings: dict) -> dict:
     for j in range(jmin, jmax):
         for i in range(imin, imax):
             rect = [i * size, j * size, (i + 1) * size, (j + 1) * size]
+            if not geom.intersects(shapely.box(*rect)):
+                continue
             bbox = np.array(
                 transform_bounds(LOCAL_CRS, "EPSG:2180", *rect, densify_pts=21)
             )

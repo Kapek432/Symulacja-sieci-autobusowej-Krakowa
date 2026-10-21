@@ -68,6 +68,8 @@ unity_city:
   height_origin_m: 200.0
   source_resolution_m: {nmt: 2, ortho: 1}
   download_workers: 4
+  source_timeout_s: 120
+  source_attempts: 3
   levels:
     - {grid_size: 257, texture_size: 1024}
     - {grid_size: 129, texture_size: 512}
@@ -75,7 +77,7 @@ unity_city:
     - {grid_size: 33, texture_size: 128}
   runtime:
     texture_budget_mib: 256
-    geometry_budget_mib: 128
+    geometry_budget_mib: 256
     detail_tile_limit: 32
     build_budget_ms: 4
     lod_pixels: [512, 256, 128]

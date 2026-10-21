@@ -32,6 +32,8 @@ def prepare_sources(plan: dict, settings: dict) -> dict:
         for k, v in cfg["layers"].items()
     }
     cfg["tile_size_m"], cfg["max_tiles"] = 2000, 16
+    cfg["timeout_s"] = settings.get("source_timeout_s", cfg["timeout_s"])
+    cfg["attempts"] = settings.get("source_attempts", cfg["attempts"])
     source_settings = Settings(**cfg)
 
     def fetch(tile):
