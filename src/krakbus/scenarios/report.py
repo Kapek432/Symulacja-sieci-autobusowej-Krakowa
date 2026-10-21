@@ -1,0 +1,186 @@
+"""Ponowne liczenie metryk i wykresów ze zweryfikowanych partycji zdarzeń."""
+
+import hashlib
+import json
+from html import escape
+from importlib.metadata import version
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
+from krakbus.config import ROOT
+from krakbus.observed.manifest import atomic_write_bytes
+from krakbus.scenarios.metrics import score_replication
+from krakbus.scenarios.runner import protocol_record, read_plan
+from krakbus.scenarios.uncertainty import summarize_effects
+from krakbus.validation.artifacts import completed_partition
+
+
+def _identity(run, protocol):
+    identity = json.loads((run / "run.json").read_text())["identity"]
+    if identity["protocol"] != protocol_record(protocol):
+        raise ValueError("niezgodny protokół raportowania i symulacji")
+    return identity
+
+
+def write_metrics(run: Path, protocol) -> Path:
+    identity = _identity(run, protocol)
+    plan = read_plan(run)
+    frames, reserves = [], []
+    products = {}
+    for key in identity["tasks"]:
+        if not completed_partition(run, key):
+            raise ValueError(f"niekompletna para {key}")
+        root = run / "partitions" / key
+        products[key] = sha256(root / "snapshot.json")
+        events = pd.read_parquet(root / "events.parquet")
+        if set(events.variant) != {v.name for v in protocol.variants}:
+            raise ValueError("niekompletne warianty pary")
+        day = events.service_date.unique()
+        replication = events.replication.unique()
+        if (
+            len(day) != 1
+            or len(replication) != 1
+            or key != f"pair-{day[0]}-{replication[0]:04d}"
+        ):
+            raise ValueError("niespójna tożsamość pary")
+        daily_plan = plan.loc[plan.service_date.eq(day[0])]
+        for _, ev in events.groupby("variant", sort=True):
+            frames.append(score_replication(ev, daily_plan, protocol.metrics))
+        if replication[0] == 0:
+            reserves.append(pd.read_parquet(root / "reserve.parquet"))
+    metrics = pd.concat(frames, ignore_index=True)
+    summary = summarize_effects(metrics, protocol)
+    metadata = {
+        "protocol": protocol_record(protocol),
+        "partitions": products,
+        "inputs_sha": sha256(run / "partitions/inputs/snapshot.json"),
+        "code": {
+            str(p.relative_to(ROOT)): sha256(p)
+            for p in sorted((ROOT / "src/krakbus").rglob("*.py"))
+        },
+        "libraries": {
+            name: version(name)
+            for name in ("numpy", "pandas", "scipy", "pyarrow", "matplotlib")
+        },
+    }
+    digest = hashlib.sha256(json.dumps(metadata, sort_keys=True).encode()).hexdigest()[
+        :16
+    ]
+    analysis = create_snapshot(
+        run / "analyses",
+        f"metrics-{digest}",
+        metadata,
+        {
+            "metrics.parquet": metrics,
+            "summary.parquet": summary,
+            "reserve.parquet": pd.concat(reserves, ignore_index=True),
+        },
+        {},
+    )
+    summary.to_csv(analysis / "summary.csv", index=False)
+    atomic_write_bytes(
+        run / "analysis.json",
+        json.dumps({"path": str(analysis.relative_to(run))}).encode(),
+    )
+    return analysis
+
+
+def render_report(run: Path, protocol) -> Path:
+    _identity(run, protocol)
+    relative = json.loads((run / "analysis.json").read_text())["path"]
+    analysis = run / relative
+    if not analysis.resolve().is_relative_to(run.resolve()):
+        raise ValueError("raport poza katalogiem")
+    record = verify_snapshot(analysis)
+    if record["metadata"]["protocol"] != protocol_record(protocol):
+        raise ValueError("niezgodny protokół metryk")
+    for key, expected in record["metadata"]["partitions"].items():
+        if (
+            not completed_partition(run, key)
+            or sha256(run / "partitions" / key / "snapshot.json") != expected
+        ):
+            raise ValueError("zmienione zdarzenia względem raportu")
+    summary = pd.read_parquet(analysis / "summary.parquet")
+    metrics = pd.read_parquet(analysis / "metrics.parquet")
+    reserves = pd.read_parquet(analysis / "reserve.parquet")
+    output = run / "reports" / analysis.name
+    output.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4), constrained_layout=True)
+    for ax, metric in zip(axes, ["delay_median_s", "loop_absorption_s", "waiting_s"]):
+        part = summary.loc[
+            summary.metric.eq(metric)
+            & summary.variant.ne("baseline")
+            & summary.status.eq("ok")
+        ]
+        for variant, rows in part.groupby("variant", sort=True):
+            x = np.arange(len(rows))
+            ax.errorbar(
+                x,
+                rows.effect,
+                yerr=[rows.effect - rows.ci_low, rows.ci_high - rows.effect],
+                marker="o",
+                capsize=3,
+                label=variant,
+            )
+            ax.set_xticks(x, rows.route_id)
+        ax.axhline(0, color="gray", lw=0.8)
+        ax.set(title=metric, ylabel="scenariusz − baseline [s]")
+        if not part.empty:
+            ax.legend(fontsize=8)
+    fig.savefig(output / "effects.png", dpi=150)
+    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(10, 5), constrained_layout=True)
+    part = metrics.loc[
+        metrics.metric.eq("sigma_e_position_s") & metrics.status.eq("ok")
+    ]
+    for (route, variant), group in part.groupby(["route_id", "variant"], sort=True):
+        curve = group.groupby("position_bin").value.mean()
+        ax.plot(
+            (curve.index + 0.5) / protocol.metrics.position_bins,
+            curve,
+            label=f"{route} {variant}",
+        )
+    ax.set(
+        xlabel="Pozycja na trasie",
+        ylabel="sigma_e [s]",
+        title="Średnie po dniach i replikacjach",
+    )
+    if not part.empty:
+        ax.legend(fontsize=7, ncols=3)
+    fig.savefig(output / "sigma-position.png", dpi=150)
+    plt.close(fig)
+    cost = (
+        reserves.groupby(["service_date", "variant"])
+        .agg(
+            n_transitions=("eligible", "sum"),
+            n_changed=("changed", "sum"),
+            total_change_s=("change_s", "sum"),
+            median_change_s=("change_s", "median"),
+        )
+        .reset_index()
+    )
+    heading = (
+        "SMOKE — wynik techniczny, nie pełny eksperyment"
+        if protocol.smoke
+        else "Pełny eksperyment"
+    )
+    text = f"""<!doctype html><html lang="pl"><meta charset="utf-8"><title>M5 {escape(protocol.name)}</title>
+<style>body{{font:15px system-ui;max-width:1500px;margin:30px auto;padding:0 20px}}table{{border-collapse:collapse;font-size:12px}}td,th{{border:1px solid #ccc;padding:5px}}img{{max-width:100%}}</style>
+<h1>M5 {escape(protocol.name)}</h1><h2>{heading}</h2>
+<p>{protocol.replications} replikacji; dni: {escape(", ".join(protocol.days))}. Efekt = scenariusz minus baseline.</p>
+<p>CI Monte Carlo ({protocol.confidence:.0%}) opisuje średni sparowany efekt warunkowo na zamrożonym modelu i tych dniach. Nie obejmuje niepewności kalibracji ani reprezentatywności dni.</p>
+<p>S1 zmienia efektywny zapas w regule pętli bez przebudowy rozkładu. Nie jest to gotowy plan obiegów ani oszacowanie kosztu floty.</p>
+<p>W przybliża oczekiwanie losowo przychodzących pasażerów, bez ograniczeń pojemności i bez planowania przyjścia według rozkładu; uwzględnia tylko kompletne odstępy w ustalonym oknie. sigma_e to odchylenie błędu odstępu według kolejności rozkładowej. Korelacja wspólnych przyrostów nie dowodzi kierunku przyczynowego.</p>
+<img src="effects.png" alt="Efekty z CI"><img src="sigma-position.png" alt="Rozrzut wzdłuż trasy">
+<h2>Efekty i liczebności</h2>{summary.to_html(index=False, na_rep="brak wyniku", float_format=lambda x: f"{x:.4g}")}
+<h2>Zmiana zapasu (sekundy na przejście i suma; nie koszt finansowy)</h2>{cost.to_html(index=False)}
+<p>Rezerwy policzono raz na dzień, bez mnożenia przez replikacje. Źródło: {escape(str(analysis))}.</p></html>"""
+    (output / "index.html").write_text(text, encoding="utf-8")
+    return output / "index.html"

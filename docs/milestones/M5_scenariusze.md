@@ -8,6 +8,10 @@
 
 Odpowiedzi na pytania badawcze z `TEMAT.md` przez kontrolowane eksperymenty: 3 scenariusze oparte na danych + 2 warunkowe, z replikacjami i CI. **S2/S3 także w wariancie sieciowym** (`scope=city` lub duży subset), nie tylko korytarz.
 
+## Stan realizacji (21.10.2026)
+
+Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../SCENARIUSZE.md). S2–S5 i analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
+
 ## Wejście
 
 - Model korytarza + dostępny rejestr city (nawet niepełny — wtedy subset)
@@ -43,26 +47,27 @@ Dla S4/S5: siatka 2–3 wartości założenia + wykres wrażliwości.
 
 ### A. Infrastruktura eksperymentów
 
-- [ ] YAML scenariusza: nazwa, seed bazowy, N replikacji, override parametrów, linie, dzień typowy
-- [ ] Runner: N runów, wspólne losowe strumienie do porównań (CRN jeśli możliwe)
-- [ ] Agregacja → parquet wyników + tabela summary
-- [ ] N = 30 minimum; cel 50–100 jeśli wydajność pozwala
+- [x] YAML scenariusza: nazwa, seed bazowy, N replikacji, override parametrów, linie, dzień typowy
+- [x] Runner: N runów, wspólne losowe strumienie do porównań (CRN jeśli możliwe)
+- [x] Agregacja → parquet wyników + tabela summary
+- [x] N = 30 minimum; cel 50–100 jeśli wydajność pozwala
 
 ### B. Metryki
 
-- [ ] Opóźnienie: mediana, p90
-- [ ] Rozrzut / σ_e (slope jeśli liczony)
-- [ ] Pochłonięte opóźnienie na pętli
-- [ ] Kontagion (korelacje / macierz między liniami na korytarzu)
-- [ ] Oczekiwany czas oczekiwania: W = E[h]/2 * (1 + CV_h²)
-- [ ] CI (bootstrap lub percentyle z replikacji)
+- [x] Opóźnienie: mediana, p90
+- [x] Rozrzut / σ_e (slope jeśli liczony)
+- [x] Pochłonięte opóźnienie na pętli
+- [x] Kontagion (korelacje / macierz między liniami na korytarzu)
+- [x] Oczekiwany czas oczekiwania: W = E[h]/2 * (1 + CV_h²)
+- [x] CI (bootstrap lub percentyle z replikacji)
 
 ### C. Uruchomienia
 
-- [ ] S1, S2, S3 na korytarzu
+- [x] S1 na korytarzu: `m5-s1-v1`, N=30 na każdy z trzech dni; [wyniki i ograniczenia](../WYNIKI_M5.md)
+- [ ] S2 i S3 na korytarzu
 - [ ] S2 (i jeśli perf pozwala S3) na `scope=city` / dużym subsecie z parametrami per linia; zakłócenie rozchodzi się zgodnie ze strukturą przestrzenną `u` z decyzji M2 (opisać w wynikach, bo od niej zależy zasięg kontagionu)
 - [ ] S4, S5 z wrażliwością (korytarz wystarczy, jeśli city za drogie — ale nie wykreślamy S2 city)
-- [ ] Baseline = model bazowy bez interwencji (te same seed’y)
+- [x] Baseline = model bazowy bez interwencji (te same seed’y)
 
 ### E. Analizy złożoności (decyzja 9 B, A)
 
