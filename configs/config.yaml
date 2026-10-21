@@ -68,6 +68,19 @@ unity_terrain:
   texture_size: 2048
   height_origin_m: 200.0
 
+# Issue #5: warstwy OSM na obszarze unity_terrain.bbox (bez wlasnego bbox).
+unity_osm:
+  pbf_url: https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf
+  pbf_path: data/osm/malopolskie-latest.osm.pbf
+  pbf_sha256: null            # opcjonalnie wymusza konkretny snapshot
+  snapshot_dir: data/osm/179_muzeum
+  terrain_manifest: unity/Assets/StreamingAssets/data/terrain_179/terrain.json
+  output_dir: unity/Assets/StreamingAssets/data/osm_179
+  tile_size_m: 250
+  lane_width_m: 3.0
+  casing_m: 0.75
+  widths_m: {primary: 14, primary_link: 7, secondary: 11, secondary_link: 7, tertiary: 9, tertiary_link: 6, residential: 6, unclassified: 6, living_street: 5, service: 4, pedestrian: 4, platform: 3, footway: 2.2, cycleway: 2.2, steps: 2.2, path: 1.6}
+
 geoportal:
   output_dir: data/geoportal/rasters
   tile_size_m: 500

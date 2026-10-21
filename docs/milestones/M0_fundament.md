@@ -20,6 +20,8 @@ Utrzymać zbieranie danych i mieć wspólny punkt odniesienia: temat, skrypty, p
 
 ## Stałe obowiązki (cały projekt)
 
+- [x] #51: akapity Markdown w jednej fizycznej linii; istniejąca dokumentacja uporządkowana, reguła dla całego zespołu w repozytoryjnym `AGENTS.md` oraz globalna reguła agenta w `~/.codex/AGENTS.md` (z zachowaniem składni Markdown i zakazu edycji `TEMAT.md`).
+
 ### Rutyna po każdym wgraniu danych z maszyny loggera
 
 Dane trafiają z komputera loggera na Google Drive, a każdy pobiera je stamtąd ręcznie. Dane z loggera tylko przybywają (nowe pliki `part-*` co ~10 min, nowe wersje GTFS w `static/`), więc przy scalaniu niczego nie usuwamy, tylko dokładamy nowe pliki. Zasady przetwarzania: decyzja 8 w [`PLAN_REALIZACJI.md`](../PLAN_REALIZACJI.md).

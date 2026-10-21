@@ -31,6 +31,90 @@ Zasady:
 
 ---
 
+## 2026-10-21 — scalenie main do M4 (PR #50)
+
+**Kto:** Kacper Lipiec **Commity:** b5778b4b (M4), 08c41bf8 (main)
+
+Zrobione:
+- Scalono aktualny main do feature/m4-validation, zachowując komplet wpisów M4, OSM i #51 w dzienniku oraz zmiany konfiguracji i zależności obu gałęzi.
+
+Decyzje:
+- Konflikt dziennika rozwiązano przez zachowanie obu zestawów wpisów; nie zastępowano jednej historii drugą. Format akapitów bez fizycznego zawijania pozostaje zachowany.
+
+Sprawdzone:
+- Wszystkie nagłówki wpisów z obu gałęzi zachowane; brak znaczników konfliktu i nierozwiązanych plików w indeksie. Pełny suite z grupami geodata/visualization: 397 passed w 65,12 s; Ruff i git diff --check bez błędów.
+
+Otwarte / dalej:
+- Scalenie PR #50 do main po kontroli CI.
+
+## 2026-10-20 — poprawki po review OSM i scalenie main (#52, U)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit scalający z niniejszym wpisem, baza OSM 078d865
+
+Zrobione:
+- Zachowano warstwy nad poprawnymi komórkami NMT na granicy NoData: komórkę trójkąta wskazuje jego środek, a współdzielone wierzchołki mogą korzystać z tej komórki, gdy standardowy sampler wybiera brakującego sąsiada.
+- Odświeżanie PBF pobiera plik tymczasowy i sprawdza SHA-256 oraz nagłówek przed zastąpieniem źródła. Błędy zachowują poprzedni PBF i metadane; cache snapshotu unieważnia zmiana SHA-256.
+- Scalono aktualny main, zachowując oba wpisy dziennika w konflikcie (#51 i OSM #5).
+
+Decyzje:
+- Walidacja NoData dotyczy komórki trójkąta, aby nie tworzyć dodatkowych dziur na jej współdzielonych krawędziach; trójkąty nad nieważnymi komórkami nadal są pomijane.
+- Poprawki trafiają do osobnego PR kierowanego na feature/5-unity-osm, aby aktualizacja #52 była osobno przeglądalna.
+
+Sprawdzone:
+- Python: 317 passed, 5 skipped (brak lokalnych danych raw_A/static), w tym 37 testów OSM; Ruff src/tests: bez błędów. Unity EditMode BusReplay.Tests: 79/79 passed, w tym dwie nowe regresje NoData.
+- Regresje odświeżania: błąd sieci, niezgodne SHA-256 i błędny nagłówek zachowują źródło i metadane; poprawne odświeżanie je aktualizuje.
+
+Otwarte / dalej:
+- Scalenie PR z poprawkami do gałęzi #52, potem #52 do main. Ocena wizualna w Play Mode nie była powtarzana.
+
+## 2026-10-20 — warstwy OSM w replayu Unity (U, #5)
+
+**Kto:** trojancoding
+**Commity:** 5abd76e, a9d0957, e4c2b6f, 8bee6c7, d3d9bfe, ecc27e8, f499562, fa9c8c8, da9dd61 oraz poprawka po recenzji (obszary highway)
+
+Zrobione:
+- `uv run --group geodata export-osm`: lokalny PBF Geofabrik → snapshot obiektów z obszaru terenu (`data/osm/179_muzeum/`) → warstwy jezdni, obwódek, chodników, zieleni i wody w układzie replayu → siatki w kafelkach 250 m z manifestem `osm.json` w `StreamingAssets/data/osm_179/`. Projekt i plan w `docs/superpowers/specs|plans/2026-10-20-unity-osm*`.
+- Unity: `OsmView` osadza warstwy na samplerze terenu w stylu mapy (przygaszona, odbarwiona ortofotomapa, białe jezdnie, zieleń, pomarańczowe trasy), przycisk „Mapa OSM” i klawisz M, atrybucja „© OpenStreetMap contributors”, nieblokujący komunikat przy braku/niezgodności paczki. Włączone w `BusReplayTerrain`; `BusReplay` bez zmian. Instrukcja, tabele i ograniczenia: [UNITY_OSM.md](UNITY_OSM.md).
+
+Decyzje:
+- Geofabrik zamiast Overpass — Overpass kilkakrotnie odrzucał zapytania z powodu przeciążenia i odradza automatyczne użycie. Powtarzalna jest procedura, nie identyczne dane (`-latest` zmienia się codziennie); SHA-256 i data danych w metadanych, opcjonalne wymuszenie `unity_osm.pbf_sha256`.
+- Wygląd: styl mapy wybrany z trzech makiet na prawdziwych danych (subtelny nalot, mapa, kontury) — najczytelniejszy. Szare trasy ginęły na białych jezdniach, więc przy włączonej mapie trasy są pomarańczowe (kopia materiału, asset bez zmian).
+- Szerokości jezdni: `width` → `lanes` × 3 m → umowna tabela klas; tunele, `layer<0` i drogi w budowie pomijane.
+- Obszar zostaje 1 km² terenu #3 (bez Wisły i mostów) zgodnie z kolejnością toru U; eksporter przyjmuje dowolny bbox i kafelkuje wynik pod #10.
+- Problem z paczką OSM nie zatrzymuje replayu (w odróżnieniu od terenu); paczka pamięta SHA-256 manifestu terenu, dla którego powstała.
+- Trójkąty warstw mieszczą się w trójkątach siatki NMT (przekątna SW–NE, osobne kroki x/z 3,9446/3,9557 m) — pierwsza wersja z jednym krokiem pokazywała teren przebijający przez jezdnie.
+
+Sprawdzone:
+- `uv run --group geodata pytest -q`: 310 passed, 5 skipped (brak `data/raw_A/static`); `uv run ruff check src tests`: bez błędów. Unity EditMode `BusReplay.Tests`: 77/77 (MCP run_tests).
+- Dane z `2026-10-19T20:21:11Z` (PBF SHA-256 `8b7ac51fa675…`): 1953 obiekty, 98 siatek, 193 257 trójkątów; eksport z cache ok. 14 s, pierwsze pobranie z wycięciem ok. 1,5 min.
+- Play Mode (Linux, Unity 6000.6.6f1): zgodność z ortofotomapą przy Al. Mickiewicza, Muzeum Narodowym i AGH; brak przebijania terenu z 35/60/220 m; widok z 2000 m czytelny; przycisk przełącza warstwy, atrybucję i teksturę w obie strony; brak `osm.json` i ponowny `export-terrain` dają komunikat, replay działa. Zrzuty w `docs/images/osm_179_*.png`. Klawisz M nie był wciskany syntetycznie (ta sama ścieżka co przycisk).
+
+Otwarte / dalej:
+- W obszarze prawie nie ma wody (jeden staw) — Wisła z rozszerzeniem terenu i mostami (#10). Inne style mapy jako dodatek do `OsmStyle`. Budynki (#4) położą się nad warstwami OSM.
+
+## 2026-10-20 — akapity Markdown i globalna reguła agenta (M0, #51)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z niniejszym wpisem (issue #51)
+
+Zrobione:
+- Usunięto 228 zbędnych przełamań linii w 18 śledzonych plikach Markdown. Zachowano treść, listy, tabele, bloki kodu i jawne przełamania Markdown.
+- Do globalnego `~/.codex/AGENTS.md` dodano zakaz fizycznego zawijania akapitów we wszystkich projektach, przy tworzeniu i edycji `.md`; formatter ma zachowywać akapity w jednej linii.
+- Tę samą zasadę zapisano w repozytoryjnym `AGENTS.md`, aby otrzymali ją także pozostali agenci i członkowie zespołu po pobraniu zmian.
+
+Decyzje:
+- Reguła jest w globalnym pliku instrukcji Codex, aby obowiązywała również poza tym repozytorium. Dotychczasowe globalne instrukcje pozostawiono.
+- Zmiany istniejących dokumentów ograniczono do formatowania; `TEMAT.md` pozostawiono bez zmian zgodnie z instrukcją projektu. Zachowano zastane zmiany robocze.
+
+Sprawdzone:
+- Parser CommonMark z obsługą tabel: identyczny wynik renderowania przed i po połączeniu linii dla każdego zmienionego dokumentu, z normalizacją wyłącznie miękkich przełamań do spacji. Kopie wejściowe i skrypt weryfikacji są lokalnie w `/tmp/krakbus-issue51/`.
+- Aplikacja dołączyła nową globalną regułę do instrukcji bieżącej rozmowy po zapisaniu pliku.
+
+Otwarte / dalej:
+- Włączenie zmian do `main` przez PR do zgłoszenia #51. M4 jest w osobnym PR #50; stare kopie robocze usunięto przed przygotowaniem commita #51. Osobna zmiana materiału Unity pozostaje poza commitem.
+
 ## 2026-10-20 — walidacja M4, kalibracja sieci i draft AGH
 
 **Kto:** Kacper Lipiec **Commity:** 82b79640 — walidacja M4 i kalibracja kolejnych linii
@@ -114,7 +198,6 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Przegląd pisemnej specyfikacji, następnie szczegółowy plan implementacji. Żadnego punktu wykonania M4 nie oznaczono jako ukończonego.
-
 
 ## 2026-10-20 — modele autobusu i przystanków w Unity (U, #6/#7)
 

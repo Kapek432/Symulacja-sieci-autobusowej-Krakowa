@@ -1,8 +1,6 @@
 # M3 B2 — stabilność i budżet na calib
 
-**Goal:** Ocena powtarzalności optymalizacji przed zamrożeniem warstw; nie analiza CI parametrów.
-**Spec:** ../specs/2026-10-18-m3-calibration-design.md
-**Execution:** Native, kontynuacja użytkownika na feat/m3-implementatntion.
+**Goal:** Ocena powtarzalności optymalizacji przed zamrożeniem warstw; nie analiza CI parametrów. **Spec:** ../specs/2026-10-18-m3-calibration-design.md **Execution:** Native, kontynuacja użytkownika na feat/m3-implementatntion.
 
 ## Zamrożony eksperyment (przed obejrzeniem wyników)
 

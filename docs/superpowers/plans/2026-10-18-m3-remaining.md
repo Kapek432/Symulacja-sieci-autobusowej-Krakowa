@@ -2,9 +2,7 @@
 
 > Wykonanie: superpowers:executing-plans. Kontynuacja zaakceptowanej specyfikacji ../specs/2026-10-18-m3-calibration-design.md i pełnej checklisty ../../milestones/M3_kalibracja.md; użytkownik zlecił wykonanie wszystkich etapów po kolei.
 
-**Cel:** wykonać i udokumentować pozostałe zadania M3 bez utożsamiania poprawnego działania narzędzi z potwierdzeniem hipotezy naukowej.
-**Architektura:** istniejące migawki, frozen objective i trwałe badania; nowe eksperymenty mają nowe identyfikatory. Zmiany metodologiczne i implementacje mają oddzielne testy, wersje i uzasadnienie. Zachować istniejącą gałąź feat/m3-implementatntion i lokalne dane.
-**Technologie:** istniejący pakiet krakbus, Optuna, SALib, numpy/pandas, SimPy.
+**Cel:** wykonać i udokumentować pozostałe zadania M3 bez utożsamiania poprawnego działania narzędzi z potwierdzeniem hipotezy naukowej. **Architektura:** istniejące migawki, frozen objective i trwałe badania; nowe eksperymenty mają nowe identyfikatory. Zmiany metodologiczne i implementacje mają oddzielne testy, wersje i uzasadnienie. Zachować istniejącą gałąź feat/m3-implementatntion i lokalne dane. **Technologie:** istniejący pakiet krakbus, Optuna, SALib, numpy/pandas, SimPy.
 
 ## Ograniczenia
 
