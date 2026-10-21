@@ -74,10 +74,43 @@ class MetricSettings:
 
 
 @dataclass(frozen=True)
+class SegmentShock:
+    from_stop: str
+    to_stop: str
+    start_s: int
+    end_s: int
+    delay_s: float
+
+    def __post_init__(self):
+        if not self.from_stop or not self.to_stop or self.from_stop == self.to_stop:
+            raise ValueError("niepoprawny odcinek zakłócenia")
+        number(self.start_s, "start_s", integer=True)
+        number(self.end_s, "end_s", integer=True)
+        number(self.delay_s, "delay_s")
+        if self.end_s <= self.start_s:
+            raise ValueError("puste okno zakłócenia")
+
+
+@dataclass(frozen=True)
+class ImpactSettings:
+    threshold_s: float = 30
+    bin_s: int = 900
+    recovery_threshold_s: float = 10
+    recovery_bins: int = 3
+
+    def __post_init__(self):
+        number(self.threshold_s, "threshold_s", minimum=0.000001)
+        number(self.bin_s, "bin_s", minimum=1, integer=True)
+        number(self.recovery_threshold_s, "recovery_threshold_s")
+        number(self.recovery_bins, "recovery_bins", minimum=1, integer=True)
+
+
+@dataclass(frozen=True)
 class Variant:
     name: str
     layover_factor: float = 1.0
     overrides: dict[str, float] = field(default_factory=dict)
+    shocks: tuple[SegmentShock, ...] = ()
 
     def __post_init__(self):
         identifier(self.name)
@@ -103,7 +136,9 @@ class Variant:
             number(value, key, minimum=minimum)
             if key == "u.rho" and value >= 1:
                 raise ValueError("rho musi być <1")
-        if self.name == "baseline" and (self.layover_factor != 1 or self.overrides):
+        if self.name == "baseline" and (
+            self.layover_factor != 1 or self.overrides or self.shocks
+        ):
             raise ValueError("baseline bez interwencji")
 
 
@@ -124,6 +159,7 @@ class ScenarioProtocol:
     bootstrap_resamples: int = 1000
     confidence: float = 0.95
     metrics: MetricSettings = field(default_factory=MetricSettings)
+    impact: ImpactSettings = field(default_factory=ImpactSettings)
 
     def __post_init__(self):
         identifier(self.name)
@@ -163,6 +199,25 @@ class ScenarioProtocol:
         ):
             raise ValueError("fast wymaga gamma=0")
 
+        geometries = {
+            tuple(
+                sorted((s.from_stop, s.to_stop, s.start_s, s.end_s) for s in v.shocks)
+            )
+            for v in self.variants
+            if v.shocks
+        }
+        if len(geometries) > 1:
+            raise ValueError("S2 wymaga wspólnej geometrii i okna wariantów")
+        if geometries:
+            if any(v.overrides or v.layover_factor != 1 for v in self.variants):
+                raise ValueError("S2 bez równoczesnych innych interwencji")
+            if any(
+                s.end_s >= self.metrics.analysis_end_s
+                for v in self.variants
+                for s in v.shocks
+            ):
+                raise ValueError("brak horyzontu obserwacji po zakłóceniu")
+
 
 def replication_seeds(base_seed: int, n: int) -> tuple[int, ...]:
     number(base_seed, "base_seed", integer=True)
@@ -180,7 +235,31 @@ def load_protocol(path: Path, config: Path) -> ScenarioProtocol:
     values["metrics"] = MetricSettings(
         **(defaults.get("metrics", {}) | raw.get("metrics", {}))
     )
-    values["variants"] = tuple(Variant(**v) for v in values["variants"])
+    values["impact"] = ImpactSettings(
+        **(defaults.get("impact", {}) | raw.get("impact", {}))
+    )
+    values["variants"] = tuple(
+        Variant(
+            **(
+                v
+                | {
+                    "shocks": tuple(
+                        SegmentShock(
+                            **(
+                                s
+                                | {
+                                    "from_stop": str(s["from_stop"]),
+                                    "to_stop": str(s["to_stop"]),
+                                }
+                            )
+                        )
+                        for s in v.get("shocks", [])
+                    )
+                }
+            )
+        )
+        for v in values["variants"]
+    )
     values["routes"] = tuple(map(str, values["routes"]))
     values["days"] = tuple(map(str, values["days"]))
     for key in ("snapshot", "registry"):

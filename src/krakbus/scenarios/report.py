@@ -18,6 +18,7 @@ from krakbus.config import ROOT
 from krakbus.observed.manifest import atomic_write_bytes
 from krakbus.scenarios.metrics import score_replication
 from krakbus.scenarios.runner import protocol_record, read_plan
+from krakbus.scenarios.shock_metrics import score_impact_pair
 from krakbus.scenarios.uncertainty import summarize_effects
 from krakbus.validation.artifacts import completed_partition
 
@@ -32,7 +33,7 @@ def _identity(run, protocol):
 def write_metrics(run: Path, protocol) -> Path:
     identity = _identity(run, protocol)
     plan = read_plan(run)
-    frames, reserves = [], []
+    frames, reserves, profiles = [], [], []
     products = {}
     for key in identity["tasks"]:
         if not completed_partition(run, key):
@@ -53,6 +54,10 @@ def write_metrics(run: Path, protocol) -> Path:
         daily_plan = plan.loc[plan.service_date.eq(day[0])]
         for _, ev in events.groupby("variant", sort=True):
             frames.append(score_replication(ev, daily_plan, protocol.metrics))
+        impact, profile = score_impact_pair(events, daily_plan, protocol)
+        if not impact.empty:
+            frames.append(impact)
+            profiles.append(profile)
         if replication[0] == 0:
             reserves.append(pd.read_parquet(root / "reserve.parquet"))
     metrics = pd.concat(frames, ignore_index=True)
@@ -81,6 +86,11 @@ def write_metrics(run: Path, protocol) -> Path:
             "metrics.parquet": metrics,
             "summary.parquet": summary,
             "reserve.parquet": pd.concat(reserves, ignore_index=True),
+            **(
+                {"impact-profiles.parquet": pd.concat(profiles, ignore_index=True)}
+                if profiles
+                else {}
+            ),
         },
         {},
     )
@@ -101,6 +111,12 @@ def render_report(run: Path, protocol) -> Path:
     record = verify_snapshot(analysis)
     if record["metadata"]["protocol"] != protocol_record(protocol):
         raise ValueError("niezgodny protokół metryk")
+    if (
+        sha256(run / "partitions/inputs/snapshot.json")
+        != record["metadata"]["inputs_sha"]
+    ):
+        raise ValueError("zmienione wejścia względem analizy")
+    verify_snapshot(run / "partitions/inputs")
     for key, expected in record["metadata"]["partitions"].items():
         if (
             not completed_partition(run, key)
@@ -171,12 +187,23 @@ def render_report(run: Path, protocol) -> Path:
         if protocol.smoke
         else "Pełny eksperyment"
     )
+    s2_html = ""
+    if any(v.shocks for v in protocol.variants):
+        from krakbus.scenarios.shock_report import render_shock_figures
+
+        s2_html = render_shock_figures(run, analysis, output, protocol, summary)
+    scenario_note = (
+        "S2: lokalny skok u; u.spatial=independent oznacza brak automatycznej fali między sąsiednimi odcinkami. Dalsze skutki przechodzą przez symulowane obiegi. Zakłócenie jest wybierane według rozkładowego czasu odjazdu, zgodnie z modelem M3."
+        if s2_html
+        else "S1 zmienia efektywny zapas w regule pętli bez przebudowy rozkładu. Nie jest to gotowy plan obiegów ani oszacowanie kosztu floty."
+    )
     text = f"""<!doctype html><html lang="pl"><meta charset="utf-8"><title>M5 {escape(protocol.name)}</title>
 <style>body{{font:15px system-ui;max-width:1500px;margin:30px auto;padding:0 20px}}table{{border-collapse:collapse;font-size:12px}}td,th{{border:1px solid #ccc;padding:5px}}img{{max-width:100%}}</style>
 <h1>M5 {escape(protocol.name)}</h1><h2>{heading}</h2>
 <p>{protocol.replications} replikacji; dni: {escape(", ".join(protocol.days))}. Efekt = scenariusz minus baseline.</p>
 <p>CI Monte Carlo ({protocol.confidence:.0%}) opisuje średni sparowany efekt warunkowo na zamrożonym modelu i tych dniach. Nie obejmuje niepewności kalibracji ani reprezentatywności dni.</p>
-<p>S1 zmienia efektywny zapas w regule pętli bez przebudowy rozkładu. Nie jest to gotowy plan obiegów ani oszacowanie kosztu floty.</p>
+<p>{scenario_note}</p>
+{s2_html}
 <p>W przybliża oczekiwanie losowo przychodzących pasażerów, bez ograniczeń pojemności i bez planowania przyjścia według rozkładu; uwzględnia tylko kompletne odstępy w ustalonym oknie. sigma_e to odchylenie błędu odstępu według kolejności rozkładowej. Korelacja wspólnych przyrostów nie dowodzi kierunku przyczynowego.</p>
 <img src="effects.png" alt="Efekty z CI"><img src="sigma-position.png" alt="Rozrzut wzdłuż trasy">
 <h2>Efekty i liczebności</h2>{summary.to_html(index=False, na_rep="brak wyniku", float_format=lambda x: f"{x:.4g}")}

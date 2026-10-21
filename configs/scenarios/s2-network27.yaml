@@ -1,0 +1,68 @@
+name: s2-network27-v1
+snapshot: data/processed/calib/m3-a-corridor-v2
+registry: data/processed/validation/m4-scaleout-v2/registries/batch-017
+model_mode: post_route_fit
+routes:
+- '102'
+- '123'
+- '124'
+- '128'
+- '132'
+- '138'
+- '139'
+- '144'
+- '163'
+- '164'
+- '169'
+- '173'
+- '174'
+- '179'
+- '183'
+- '192'
+- '194'
+- '199'
+- '300'
+- '304'
+- '310'
+- '494'
+- '502'
+- '503'
+- '608'
+- '704'
+- '708'
+days:
+- '2026-10-06'
+- '2026-10-08'
+- '2026-10-14'
+engine: fast
+base_seed: 404
+replications: 30
+smoke: false
+variants:
+- name: baseline
+- name: identity
+  shocks:
+  - from_stop: '12940'
+    to_stop: '12967'
+    start_s: 25200
+    end_s: 27000
+    delay_s: 0
+- name: plus120
+  shocks:
+  - from_stop: '12940'
+    to_stop: '12967'
+    start_s: 25200
+    end_s: 27000
+    delay_s: 120
+- name: plus300
+  shocks:
+  - from_stop: '12940'
+    to_stop: '12967'
+    start_s: 25200
+    end_s: 27000
+    delay_s: 300
+impact:
+  threshold_s: 30
+  bin_s: 900
+  recovery_threshold_s: 10
+  recovery_bins: 3

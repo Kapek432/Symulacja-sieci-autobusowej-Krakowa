@@ -10,7 +10,7 @@ Odpowiedzi na pytania badawcze z `TEMAT.md` przez kontrolowane eksperymenty: 3 s
 
 ## Stan realizacji (21.10.2026)
 
-Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../SCENARIUSZE.md). S2–S5 i analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
+Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. S3–S5 i analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
 
 ## Wejście
 
@@ -64,8 +64,10 @@ Dla S4/S5: siatka 2–3 wartości założenia + wykres wrażliwości.
 ### C. Uruchomienia
 
 - [x] S1 na korytarzu: `m5-s1-v1`, N=30 na każdy z trzech dni; [wyniki i ograniczenia](../WYNIKI_M5.md)
-- [ ] S2 i S3 na korytarzu
-- [ ] S2 (i jeśli perf pozwala S3) na `scope=city` / dużym subsecie z parametrami per linia; zakłócenie rozchodzi się zgodnie ze strukturą przestrzenną `u` z decyzji M2 (opisać w wynikach, bo od niej zależy zasięg kontagionu)
+- [x] S2 na korytarzu: `m5-s2-corridor-v1`, N=30 na każdy z trzech dni
+- [ ] S3 na korytarzu
+- [x] S2 na dużym subsecie 27 linii z indywidualnymi parametrami M4: `m5-s2-network27-v1`, N=30 na trzy dni; ograniczenia `u.spatial=independent` i ucięcia obiegów opisano w wynikach
+- [ ] S3 na szerszym zakresie, jeśli wydajność pozwala
 - [ ] S4, S5 z wrażliwością (korytarz wystarczy, jeśli city za drogie — ale nie wykreślamy S2 city)
 - [x] Baseline = model bazowy bez interwencji (te same seed’y)
 
