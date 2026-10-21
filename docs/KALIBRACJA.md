@@ -4,18 +4,14 @@ Etap A przygotowuje split, samowystarczalną migawkę i wektor statystyk S. Etap
 
 ## Pierwsze przygotowanie
 
-M4 dodaje niezależną ocenę zamrożonego modelu. Kontrola danych i pochodzenia
-przed uruchomieniem porównań:
+M4 dodaje niezależną ocenę zamrożonego modelu. Kontrola danych i pochodzenia przed uruchomieniem porównań:
 
 ```bash
 uv run validate-model --snapshot data/processed/calib/m3-a-corridor-v2 \
   --registry configs/calib --output data/processed/validation/m4-audit-v1 --stage audit
 ```
 
-Polecenie zapisuje manifest oraz zweryfikowane wejścia w niezmiennej partycji
-`audit`. Wznowienie wymaga `--resume` i zgodnych hashy danych, modeli, konfiguracji
-oraz kodu. Zmiana protokołu wymaga nowego katalogu. Sam audit nie wykonuje fitu
-ani oceny jakości modelu. Dane valid nie trafiają do banku warunków brzegowych.
+Polecenie zapisuje manifest oraz zweryfikowane wejścia w niezmiennej partycji `audit`. Wznowienie wymaga `--resume` i zgodnych hashy danych, modeli, konfiguracji oraz kodu. Zmiana protokołu wymaga nowego katalogu. Sam audit nie wykonuje fitu ani oceny jakości modelu. Dane valid nie trafiają do banku warunków brzegowych.
 
 ### Przygotowanie M3
 

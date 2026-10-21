@@ -25,12 +25,7 @@ Linie z `n` poniżej progu: nadal mają rekord; część parametrów z grupy (np
 
 Decyzja M3 F (18.10.2026): zachowujemy linię 704 jako odłożony przypadek porównawczy i przesuwamy ją do batcha 3. Wszystkie sześć linii ma zamrożone prognozy oraz flagę `lol_frozen` w `configs/calib/loo_freeze.yaml`. Publiczne polecenia odmawiają kalibracji bez zgodnego zamrożenia. Testowe uruchomienie dla linii 179 jest ukończone; następny etap toru N to pełny batch korytarza.
 
-Stan M4 (20.10.2026): `m4-scaleout-v2` ukończył korytarz, batch 3 i ranking
-do 27 indywidualnych modeli, pokrywających 50,36% dobrych przyjazdów calib.
-Rejestr: `data/processed/validation/m4-scaleout-v2/registries/batch-017`;
-`coverage.csv`, `outcomes.csv` i `result.json` zachowują wynik. Global/groups
-i oryginalne LOO pozostają bez zmian. Pełna doba smoke obejmuje 27 lokalnych
-i 133 grupowe modele; 100% kalibracji nadal należy do M6.
+Stan M4 (20.10.2026): `m4-scaleout-v2` ukończył korytarz, batch 3 i ranking do 27 indywidualnych modeli, pokrywających 50,36% dobrych przyjazdów calib. Rejestr: `data/processed/validation/m4-scaleout-v2/registries/batch-017`; `coverage.csv`, `outcomes.csv` i `result.json` zachowują wynik. Global/groups i oryginalne LOO pozostają bez zmian. Pełna doba smoke obejmuje 27 lokalnych i 133 grupowe modele; 100% kalibracji nadal należy do M6.
 
 ## Backlog
 
