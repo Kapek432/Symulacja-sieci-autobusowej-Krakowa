@@ -33,6 +33,29 @@ Zasady:
 
 
 
+## 2026-10-21 — oddzielne sceny wycinka i całego Krakowa (U, #57)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z niniejszym wpisem.
+
+Zrobione:
+
+- Dodano `Assets/Scenes/BusReplayCity.unity` z własnym GUID i `loadCity=true`. Dotychczasowa `BusReplayTerrain` ponownie ma `loadCity=false`, zachowując NMT, ortofotomapę i OSM małego wycinka 179. Nie trzeba ręcznie przełączać opcji. Uaktualniono instrukcje i listę demonstracji w README.
+
+Decyzje:
+
+- Oddzielne zasoby scen umożliwiają niezależne uruchamianie małej demonstracji i rozszerzonego miasta. Wspólny kod replayu pozostaje współdzielony; dane lokalne pozostają poza Gitem. Nie zmieniano istniejącej listy scen buildu, która nadal uruchamia podstawowy replay.
+
+Sprawdzone:
+
+- Uruchomiono obie zapisane sceny w Unity: `BusReplayTerrain` — `loadCity=false`, NMT i OSM załadowane, 513 pojazdów, bez CityView; `BusReplayCity` — `loadCity=true`, CityView gotowy, 397 kafelków, 432 pojazdy. W nowej scenie potwierdzono postęp klatek i zegara. Konsola bez błędów obu prób. Sceny mają różne GUID. Ponowione Unity EditMode: 111/111 zaliczonych (1,77 s).
+
+Otwarte / dalej:
+
+- Pozostają ograniczenia wydajności całego miasta opisane w [UNITY_CITY.md](UNITY_CITY.md). Rozdzielenie scen nie zmienia wyników dotychczasowego benchmarku.
+
+
 ## 2026-10-21 — optymalizacja mapy miasta i floty (U, #57)
 
 **Kto:** Kacper Lipiec

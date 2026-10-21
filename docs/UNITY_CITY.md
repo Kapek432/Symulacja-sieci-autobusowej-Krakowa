@@ -1,6 +1,6 @@
 # Mapa całego Krakowa w Unity
 
-Issue #57 rozszerza dotychczasowy wycinek 1 × 1 km na całe miasto Kraków w granicach administracyjnych. Scena `unity/Assets/Scenes/BusReplayTerrain.unity` uruchamia tryb `ReplayApp.loadCity`. Obejmuje NMT, ortofotomapę i dotychczasowe warstwy ulic, chodników, zieleni oraz wody z OSM. Replay GPS, panel pojazdu i sterowanie czasem pozostają częścią tej samej sceny. Budynki oraz porównanie obserwacji z DES są osobnymi zadaniami.
+Issue #57 rozszerza dotychczasowy wycinek 1 × 1 km na całe miasto Kraków w granicach administracyjnych. Osobna scena `unity/Assets/Scenes/BusReplayCity.unity` uruchamia tryb `ReplayApp.loadCity`. Dotychczasowa `BusReplayTerrain` pozostaje sceną małego wycinka 179 z NMT i OSM. Obejmuje NMT, ortofotomapę i dotychczasowe warstwy ulic, chodników, zieleni oraz wody z OSM. Replay GPS, panel pojazdu i sterowanie czasem pozostają częścią tej samej sceny. Budynki oraz porównanie obserwacji z DES są osobnymi zadaniami.
 
 ## Uruchomienie
 
@@ -15,7 +15,7 @@ uv run --group geodata export-city --stage check
 
 Dane replayu `network.json`, plik pozycji i jego `.meta.json` przygotowuje się zgodnie z [kontraktem eksportu](EXPORT_UNITY.md). Ich nazwy ustawia komponent `ReplayApp`. Eksporter miasta korzysta z `network.json` również do przypisania profili mostów. Origin sieci musi być zgodny z mapą; niezgodność zatrzymuje ładowanie z komunikatem.
 
-Po zakończeniu eksportu otwórz `BusReplayTerrain` w Unity 6000.6.6f1 i kliknij Play. Kamera zaczyna nad miastem; kółko przybliża, przeciąganie lewym przyciskiem i WASD przesuwają widok, prawy przycisk obraca. Przełącznik stylu pokazuje ortofotomapę albo mapę z OSM. Suwak czasu, pauza, prędkość i wybór autobusu działają jak w [replayu podstawowym](UNITY_MCP.md). Pierwsze budowanie geometrii jest widoczne stopniowo; do pokazu warto uruchomić scenę wcześniej.
+Po zakończeniu eksportu otwórz `BusReplayCity` w Unity 6000.6.6f1 i kliknij Play. Kamera zaczyna nad miastem; kółko przybliża, przeciąganie lewym przyciskiem i WASD przesuwają widok, prawy przycisk obraca. Przełącznik stylu pokazuje ortofotomapę albo mapę z OSM. Suwak czasu, pauza, prędkość i wybór autobusu działają jak w [replayu podstawowym](UNITY_MCP.md). Pierwsze budowanie geometrii jest widoczne stopniowo; do pokazu warto uruchomić scenę wcześniej.
 
 `--stage fetch` pobiera tylko rastry; `--stage export --resume` wykorzystuje istniejące źródła. `--tile 0_0` można podać wielokrotnie do prób częściowych: ich wynik pozostaje w katalogu roboczym, bez zastępowania pełnego `city.json`. `--stage check` sprawdza SHA plików i pokrycie już opublikowanej paczki, bez połączenia z WCS. `--resume` porównuje konfigurację, snapshot PBF, treść sieci, źródeł, kod eksportera i wersje bibliotek; zmiana zależności nie może po cichu zachować starych profili mostów. Źródłowy PBF jest potrzebny do ponownego eksportu, ale nie do odtwarzania gotowej paczki.
 
@@ -55,7 +55,7 @@ Modele autobusów poza kadrem są ukrywane. Dane wszystkich pojazdów pozostają
 
 ## Weryfikacja
 
-Python: **473 testy zaliczone**, w tym 27 testów miasta; `uv run ruff check src tests` bez uwag. Unity: **111/111 EditMode**, w tym maski NoData, narożniki, LOD, cache i pamięć przejściowa, spójność samplera, odświeżenie przy pauzie, profile mostów i niezgodny origin. Polecenie `export-city --stage check` potwierdziło kompletność opublikowanej paczki. Niezależny przegląd kodu zakończył się bez pozostałych uwag Critical/Important po poprawkach. Próba runtime zachowanych trybów: `BusReplay` — 512 widocznych pojazdów; wycinek `BusReplayTerrain` z tymczasowo wyłączonym `loadCity` — 513 pojazdów, NMT i OSM załadowane, konsola bez błędów. Po próbie przywrócono scenę całego miasta, bez zapisu tymczasowych ustawień.
+Python: **473 testy zaliczone**, w tym 27 testów miasta; `uv run ruff check src tests` bez uwag. Unity: **111/111 EditMode**, w tym maski NoData, narożniki, LOD, cache i pamięć przejściowa, spójność samplera, odświeżenie przy pauzie, profile mostów i niezgodny origin. Polecenie `export-city --stage check` potwierdziło kompletność opublikowanej paczki. Niezależny przegląd kodu zakończył się bez pozostałych uwag Critical/Important po poprawkach. Próba runtime zachowanych trybów: `BusReplay` — 512 widocznych pojazdów; wycinek `BusReplayTerrain` (we wcześniejszej kontroli z tymczasowo wyłączonym `loadCity`) — 513 pojazdów, NMT i OSM załadowane, konsola bez błędów. Po próbie przywrócono scenę całego miasta, bez zapisu tymczasowych ustawień.
 
 Pomiar lokalny zapisuje komponent `CityBenchmark`: `Begin(path, label, 30, 5, moveCamera)`. Wynik zawiera medianę/p95/max czasu klatki, liczbę pojazdów, draw calls, trójkąty, pamięć, parametry kamery i sprzęt. `map_load_ms` mierzy wczytanie terenu ogólnego; nie obejmuje późniejszego budowania całej geometrii sieci. Pełne raporty pozostają w ignorowanym `unity/Logs/`.
 
@@ -84,4 +84,4 @@ Obejrzano widok całego miasta oraz zbliżenia centrum, Nowej Huty, zachodu i po
 
 ## Powrót do wycinka
 
-Scena `BusReplay` zachowuje tryb podstawowy bez rastrów. Dla poprzedniej paczki 179 wyłącz w komponencie `ReplayApp` opcję `loadCity`, pozostaw `loadTerrain` i `loadOsm` oraz ścieżki `terrain_179/terrain.json` i `osm_179/osm.json`. Instrukcje przygotowania: [NMT i ortofotomapa](UNITY_TERRAIN.md), [OSM](UNITY_OSM.md). Ustawienia można zmienić tymczasowo przed Play; nie trzeba nadpisywać gotowej sceny całego miasta.
+Otwórz `Assets/Scenes/BusReplayTerrain.unity` i kliknij Play — scena zachowuje mały wycinek 179, NMT, ortofotomapę i OSM. Nie wymaga przełączania opcji: ma zapisane `loadCity=false`, `loadTerrain=true`, `loadOsm=true` oraz ścieżki `terrain_179/terrain.json` i `osm_179/osm.json`. Nowa `BusReplayCity` jest niezależnym zasobem sceny z własnym GUID i `loadCity=true`. Scena `BusReplay` zachowuje tryb podstawowy bez rastrów. Instrukcje przygotowania wycinka: [NMT i ortofotomapa](UNITY_TERRAIN.md), [OSM](UNITY_OSM.md).

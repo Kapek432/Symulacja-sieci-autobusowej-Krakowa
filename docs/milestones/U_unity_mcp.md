@@ -59,7 +59,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 
 - [x] Automatyczne pobieranie NMT i ortofotomapy z WCS Geoportalu: kafelki GeoTIFF + metadane, retry, kontrola i cache — [GEOPORTAL.md](../GEOPORTAL.md), decyzja 10 (17.10)
 - [x] Import NMT jako terenu Unity i ortofotomapy jako tekstury; wspólny układ z autobusami i zgodne wysokości — issue #3, scena `BusReplayTerrain`, wycinek przy 179 i [instrukcja odtworzenia](../UNITY_TERRAIN.md) (20.10)
-- [x] NMT, ortofotomapa i OSM dla całego administracyjnego Krakowa — #57: 397 kafelków, 100% pokrycia; [odtworzenie i ograniczenia](../UNITY_CITY.md).
+- [x] NMT, ortofotomapa i OSM dla całego administracyjnego Krakowa — #57: osobna scena `BusReplayCity`, zachowany wycinek `BusReplayTerrain`, 397 kafelków, 100% pokrycia; [odtworzenie i ograniczenia](../UNITY_CITY.md).
 - [ ] Import budynków (Geoportal LoD1 lub OSM) — uproszczenie OK
 - [x] Ulice, woda i zieleń z OSM; próbny fragment przy linii 179 — issue #5, styl mapy z przełącznikiem w `BusReplayTerrain`, [instrukcja i ograniczenia](../UNITY_OSM.md) (20.10); rozszerzenie obszaru do całego miasta: #57, [UNITY_CITY.md](../UNITY_CITY.md)
 - [x] Regresje OSM po review #52: zachowanie warstw przy NoData i bezpieczne odświeżanie PBF; scalenie main bez utraty wpisów dziennika (20.10).

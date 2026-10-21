@@ -388,7 +388,7 @@ MonoBehaviour:
   positionsFile: obs_peak30.jsonl
   speed: 10
   loadTerrain: 1
-  loadCity: 1
+  loadCity: 0
   cityFile: city_krakow/city.json
   terrainFile: terrain_179/terrain.json
   loadOsm: 1
