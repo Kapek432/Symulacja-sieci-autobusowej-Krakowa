@@ -63,6 +63,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [ ] Import budynków (Geoportal LoD1 lub OSM) — uproszczenie OK
 - [x] Ulice, woda i zieleń z OSM; próbny fragment przy linii 179 — issue #5, styl mapy z przełącznikiem w `BusReplayTerrain`, [instrukcja i ograniczenia](../UNITY_OSM.md) (20.10); rozszerzenie obszaru do całego miasta: #57, [UNITY_CITY.md](../UNITY_CITY.md)
 - [x] Regresje OSM po review #52: zachowanie warstw przy NoData i bezpieczne odświeżanie PBF; scalenie main bez utraty wpisów dziennika (20.10).
+- [x] Ograniczenie kosztu miasta: wypalone dalekie poziomy OSM, szczegóły po zatrzymaniu kamery, ukrywanie modeli poza kadrem i ograniczenie aktualizacji floty; 111/111 EditMode, [pomiary i ograniczenia](../UNITY_CITY.md) (21.10).
 - [ ] Performance wizualizacji: bbox / LOD; **dane city-wide** mogą być downsamplowane (nie mylić z modelem — model ma jechać całą sieć w Pythonie)
 - [ ] Opcja: warstwa „cała sieć” jako uproszczone trajektorie + szczegół na korytarzu
 

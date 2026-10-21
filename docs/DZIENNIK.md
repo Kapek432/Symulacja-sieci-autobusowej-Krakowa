@@ -33,6 +33,34 @@ Zasady:
 
 
 
+## 2026-10-21 — optymalizacja mapy miasta i floty (U, #57)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** fd11d59a — implementacja i regresje; dokumentacja w commicie z tym wpisem.
+
+Zrobione:
+
+- Wypalono dalekie warstwy OSM do tekstur, dodano migrację istniejącej paczki bez PBF (`export-city --stage overview`). Lokalna generacja `a5bcd19116cabc7b2895` zachowuje 397 kafelków i pełne pokrycie; poprzednia generacja pozostaje dostępna. Nowe PNG i indeks są publikowane atomowo, z kontrolą SHA.
+- Przebudowa LOD czeka na 200 ms spokoju kamery. Modele poza kadrem są ukrywane, dalekie znaczniki odświeżane rotacyjnie, a dane replayu pozostają aktualne co klatkę. Zaznaczenie, seek i zmiana powierzchni wymuszają aktualizację. Przyspieszono sampler zszytych brzegów i odrzucanie odległych profili mostów.
+
+Decyzje:
+
+- Zachowano geometrię bliskich poziomów i stare paczki. Tekstura mapy 256 × 256 zmniejsza geometrię i wywołania rysowania kosztem większej pamięci tekstur. Dodatkowy cache siatek odłożono: wymagałby pamięci, a bramka ruchu ograniczyła zmierzony koszt przejazdu. IO i budowanie pozostają synchroniczne.
+- Rozdzielono liczbę pojazdów danych od liczby renderowanych. Model i zegar nie są ograniczane do kadru. Indeks profili mostów zachowuje reguły kontekstu odcinka i niejednoznaczności.
+
+Sprawdzone:
+
+- Python: 473/473 (27 testów miasta), Ruff bez uwag. Unity EditMode: 111/111. Świeży przegląd kodu bez pozostałych uwag Critical/Important po poprawce atomowego zapisu PNG; test regresji obejmuje częściowy PNG i współdzielony stary plik.
+- Kontrola paczki: 100% pokrycia, 397 kafelków, brak braków. Oba style obejrzane w Unity. Pauza, wybór autobusu 516/194, seek i zmiana LOD zachowują pozycję i wysokość: przy t=1791955808 Y=4,256378 m na profilu mostu. W zbliżeniu 383 pojazdy danych i 14 renderowanych modeli.
+- QHD/M1 Pro, Editor, 5 s stabilizacji +30 s: zbliżenie mediana/p95 7,0/42,8 ms, przejazd 6,2/32,4 ms (wcześniej 97,3/460,2 ms). Całe miasto 129,5/198,0 ms, czyli regresja wobec wcześniejszej serii. Geometria ogólna 121,6→22,5 MiB, trójkąty 6,91→1,99 mln, draw calls 6097→3192, tekstury 49,6→124,1 MiB. [Pełny raport i warunki](UNITY_CITY.md).
+
+Otwarte / dalej:
+
+- Odbiór wydajności całego miasta pozostaje otwarty: niestabilny pełny widok, pojedyncza klatka przejazdu do 1195 ms i ostrzeżenie Metal Graphics Ring Buffer. Niski p95 przejazdu nie gwarantuje braku zacięć. Przebiegi miały inne czasy replayu; powtórzony przejazd zmienił wysokość, a późniejsza próba całego miasta straciła fokus — nie użyto ich do zgodnego porównania.
+- Kolejny zakres: przenieść IO/obliczenia poza główny wątek i profilować pełny widok w stabilnych warunkach. Nie oznaczono całości performance jako wykonanej. Ograniczenia mostów, budynki i DES pozostają osobnymi zadaniami.
+
+
 ## 2026-10-21 — mapa całego administracyjnego Krakowa w Unity (U, #57)
 
 **Kto:** Kacper Lipiec
