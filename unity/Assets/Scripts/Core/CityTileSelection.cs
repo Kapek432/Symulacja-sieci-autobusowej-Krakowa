@@ -54,25 +54,69 @@ namespace BusReplay.Core
             } while(changed);
         }
 
-        public static Dictionary<string,int> Limit(CityManifest manifest,Dictionary<string,int> desired,Vector3 camera)
+        public static long EstimateGeometry(CityManifest manifest,CityManifest.Tile tile,int lod)
+        {
+            long bytes=0;foreach(var f in tile.Levels[lod].Files) if(f.Key.EndsWith(".bin"))bytes+=f.Value.Bytes*4;
+            int n=manifest.Levels[lod].GridSize;
+            return bytes+(long)n*n*32+(long)(n-1)*(n-1)*24;
+        }
+
+        public static Dictionary<string,int> Limit(CityManifest manifest,Dictionary<string,int> desired,Vector3 camera,long? residentOverviewGeometry=null)
         {
             int max=manifest.Levels.Length-1;
-            var result=new Dictionary<string,int>();foreach(var tile in manifest.Tiles) result[tile.Id]=max;
-            var ordered=new List<CityManifest.Tile>(manifest.Tiles);
-            ordered.Sort((a,b)=>Vector2.Distance(a.Bounds.center,new Vector2(camera.x,camera.z)).CompareTo(Vector2.Distance(b.Bounds.center,new Vector2(camera.x,camera.z))));
-            long baseTextures=(long)manifest.Tiles.Length*manifest.Levels[max].TextureSize*manifest.Levels[max].TextureSize*8;
-            foreach(var tile in ordered)
+            int countTiles=manifest.Tiles.Length;
+            var indices=new Dictionary<Vector2Int,int>();
+            var byId=new Dictionary<string,int>();
+            var values=new int[countTiles];var ordered=new List<int>();
+            for(int i=0;i<countTiles;i++)
             {
-                if(!desired.TryGetValue(tile.Id,out int wanted)) continue;
+                var tile=manifest.Tiles[i];indices[new Vector2Int(tile.IX,tile.IZ)]=i;
+                byId[tile.Id]=i;values[i]=max;ordered.Add(i);
+            }
+            var neighbours=new List<int>[countTiles];
+            var directions=new[]{Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left};
+            for(int i=0;i<countTiles;i++)
+            {
+                neighbours[i]=new List<int>(4);var tile=manifest.Tiles[i];
+                foreach(var d in directions)
+                    if(indices.TryGetValue(new Vector2Int(tile.IX,tile.IZ)+d,out int n)) neighbours[i].Add(n);
+            }
+            var focus=new Vector2(camera.x,camera.z);
+            ordered.Sort((a,b)=>(manifest.Tiles[a].Bounds.center-focus).sqrMagnitude.CompareTo((manifest.Tiles[b].Bounds.center-focus).sqrMagnitude));
+            long baseTextures=(long)countTiles*manifest.Levels[max].TextureSize*manifest.Levels[max].TextureSize*8;
+            long baseGeometry=0;
+            var geometryCosts=new long[countTiles,max+1];
+            for(int i=0;i<countTiles;i++) for(int lod=0;lod<=max;lod++)
+            {
+                long cost=EstimateGeometry(manifest,manifest.Tiles[i],lod);geometryCosts[i,lod]=cost;
+                if(lod==max)baseGeometry+=cost;
+            }
+            if(residentOverviewGeometry.HasValue)baseGeometry=residentOverviewGeometry.Value;
+            var queue=new Queue<int>();
+            foreach(int index in ordered)
+            {
+                if(!desired.TryGetValue(manifest.Tiles[index].Id,out int wanted)) continue;
                 for(int next=wanted;next<max;next++)
                 {
-                    var candidate=new Dictionary<string,int>(result);candidate[tile.Id]=next;Balance(candidate,max);
-                    int count=0;long bytes=baseTextures;
-                    foreach(var p in candidate) if(p.Value<max) {count++;long t=manifest.Levels[p.Value].TextureSize;bytes+=t*t*8;}
-                    if(count<=manifest.Runtime.DetailTileLimit&&bytes<=manifest.Runtime.TextureBudgetMiB*1048576L*.85)
-                    {result=candidate;break;}
+                    var candidate=(int[])values.Clone();candidate[index]=Math.Min(candidate[index],next);
+                    queue.Clear();queue.Enqueue(index);
+                    while(queue.Count>0)
+                    {
+                        int current=queue.Dequeue();
+                        foreach(int neighbour in neighbours[current])
+                            if(candidate[neighbour]>candidate[current]+1)
+                            {candidate[neighbour]=candidate[current]+1;queue.Enqueue(neighbour);}
+                    }
+                    int count=0;long bytes=baseTextures,geometry=baseGeometry,textureHeadroom=0,geometryHeadroom=0;
+                    for(int i=0;i<countTiles;i++) if(candidate[i]<max)
+                    {count++;long t=manifest.Levels[candidate[i]].TextureSize;bytes+=t*t*8;geometry+=geometryCosts[i,candidate[i]];textureHeadroom=Math.Max(textureHeadroom,t*t*8);geometryHeadroom=Math.Max(geometryHeadroom,geometryCosts[i,candidate[i]]);}
+                    if(count<=manifest.Runtime.DetailTileLimit&&bytes+textureHeadroom<=manifest.Runtime.TextureBudgetMiB*1048576L*.85&&
+                        geometry+geometryHeadroom<=manifest.Runtime.GeometryBudgetMiB*1048576L*.85)
+                    {values=candidate;break;}
                 }
             }
+            var result=new Dictionary<string,int>(countTiles);
+            foreach(var tile in manifest.Tiles) result[tile.Id]=values[byId[tile.Id]];
             return result;
         }
     }

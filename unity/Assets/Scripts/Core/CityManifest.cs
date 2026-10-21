@@ -53,6 +53,13 @@ namespace BusReplay.Core
         [JsonProperty("extra_files")] public Dictionary<string,FileInfo> ExtraFiles;
         [JsonIgnore] public Rect Bounds => Rect.MinMaxRect(LocalRect[0],LocalRect[1],LocalRect[2],LocalRect[3]);
 
+        public void CheckNetworkOrigin(NetworkData network)
+        {
+            if(network==null||!double.IsFinite(network.OriginLat)||!double.IsFinite(network.OriginLon)||
+                Math.Abs(network.OriginLat-Origin.lat)>1e-7||Math.Abs(network.OriginLon-Origin.lon)>1e-7)
+                throw new ReplayDataException("Origin sieci niezgodny z ukladem miasta");
+        }
+
         public static string SafePath(string name)
         {
             if(string.IsNullOrEmpty(name)||name.Contains("\\")||name.Contains(":")||Path.IsPathRooted(name))

@@ -24,7 +24,9 @@ def work_identity(settings: dict, pbf_sha: str, tile_ids) -> str:
     ).hexdigest()
 
 
-def load_complete(destination: Path, identity: str, runtime: dict) -> dict | None:
+def load_complete(
+    destination: Path, identity: str, runtime: dict, dependencies: dict | None = None
+) -> dict | None:
     index = Path(destination) / "city.json"
     if not index.is_file():
         return None
@@ -32,6 +34,7 @@ def load_complete(destination: Path, identity: str, runtime: dict) -> dict | Non
     if (
         manifest.get("build_identity") != identity
         or manifest.get("runtime") != runtime
+        or (dependencies is not None and manifest.get("exporter") != dependencies)
         or not manifest.get("complete")
     ):
         return None

@@ -72,3 +72,39 @@ def test_completed_bundle_resume_rechecks_hashes(tmp_path):
     data.write_bytes(b"corrupt")
     with pytest.raises(ValueError, match="uszkodzony"):
         load_complete(dest, "identity", {})
+
+
+def test_resume_rejects_changed_exporter_dependencies(tmp_path, monkeypatch):
+    from krakbus.viz.city import bundle
+
+    manifest = {
+        "build_identity": "id",
+        "runtime": {},
+        "complete": True,
+        "generation": "generations/old",
+        "exporter": {"network_sha256": "old"},
+    }
+    (tmp_path / "city.json").write_text(json.dumps(manifest))
+    monkeypatch.setattr(bundle, "check_coverage", lambda *args: {"complete": True})
+    assert load_complete(tmp_path, "id", {}, {"network_sha256": "new"}) is None
+    assert load_complete(tmp_path, "id", {}, {"network_sha256": "old"}) == manifest
+
+
+def test_exporter_fingerprint_tracks_network_and_raster_content(tmp_path):
+    from krakbus.viz.city.cli import exporter_dependencies
+
+    network = tmp_path / "network.json"
+    raster = tmp_path / "source.tif"
+    network.write_text("first")
+    raster.write_bytes(b"source")
+    settings = {"network_file": str(network)}
+    sources = {"0_0": {"nmt": [str(raster)], "ortho": []}}
+    before = exporter_dependencies(settings, sources)
+    network.write_text("second")
+    changed = exporter_dependencies(settings, sources)
+    assert before["network_sha256"] != changed["network_sha256"]
+    raster.write_bytes(b"changed")
+    assert (
+        changed["sources_sha256"]
+        != exporter_dependencies(settings, sources)["sources_sha256"]
+    )

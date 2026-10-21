@@ -30,7 +30,11 @@ namespace BusReplay
         readonly HashSet<string> failures=new HashSet<string>();
         readonly CityTileSelection selection=new CityTileSelection();
         CityTileCache cache;
+        long overviewGeometry;
         float lastSelection=-100;
+        Matrix4x4 lastView,lastProjection;
+        int lastPixelHeight;
+        public double LoadTimeMs {get;private set;}
         Dictionary<string,int> desired;
         GameObject attribution;
         public string LastError {get;private set;}
@@ -54,6 +58,7 @@ namespace BusReplay
         IEnumerator Start() => Initialize();
         public IEnumerator Initialize()
         {
+            var total=System.Diagnostics.Stopwatch.StartNew();
             var clock=System.Diagnostics.Stopwatch.StartNew();int lod=Manifest.Levels.Length-1;
             foreach(var tile in Manifest.Tiles)
             {
@@ -67,6 +72,7 @@ namespace BusReplay
                 if(clock.Elapsed.TotalMilliseconds>=Manifest.Runtime.BuildBudgetMs) {yield return null;clock.Restart();}
             }
             UpdateMemory();
+            overviewGeometry=GeometryBytes;
             long textureLimit=Math.Max(1,Manifest.Runtime.TextureBudgetMiB*1048576L-TextureBytes);
             long geometryLimit=Math.Max(1,Manifest.Runtime.GeometryBudgetMiB*1048576L-GeometryBytes);
             cache=new CityTileCache(textureLimit,geometryLimit,Manifest.Runtime.DetailTileLimit);
@@ -76,6 +82,7 @@ namespace BusReplay
             var rect=text.rectTransform;rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(1,0);
             rect.anchoredPosition=new Vector2(-16,10);rect.sizeDelta=new Vector2(740,30);attribution=canvas.gameObject;
             attribution.SetActive(MapStyle);
+            LoadTimeMs=total.Elapsed.TotalMilliseconds;
             Ready=true;ReadyChanged?.Invoke();
             Debug.Log($"Mapa Krakowa: {OverviewCount} kafelkow ogolnych, tekstury {TextureBytes/1048576f:F1} MiB, geometria {GeometryBytes/1048576f:F1} MiB");
         }
@@ -84,19 +91,19 @@ namespace BusReplay
         {
             if(!Ready||camera==null) return;
             cache.CollectReleased();
-            if(Time.unscaledTime-lastSelection>=.25f)
+            if(Time.unscaledTime-lastSelection>=.25f&&(desired==null||lastView!=camera.worldToCameraMatrix||lastProjection!=camera.projectionMatrix||lastPixelHeight!=camera.pixelHeight))
             {
-                desired=CityTileSelection.Limit(Manifest,selection.Select(Manifest,camera),camera.transform.position);
-                lastSelection=Time.unscaledTime;
+                desired=CityTileSelection.Limit(Manifest,selection.Select(Manifest,camera),camera.transform.position,overviewGeometry);
+                lastSelection=Time.unscaledTime;lastView=camera.worldToCameraMatrix;lastProjection=camera.projectionMatrix;lastPixelHeight=camera.pixelHeight;
             }
             if(desired==null) return;
             int max=Manifest.Levels.Length-1;
             var watch=System.Diagnostics.Stopwatch.StartNew();
             // Coarsening first frees resources. Refine at most one level, retaining 2:1 transitions.
-            foreach(var tile in Manifest.Tiles)
+            for(int pass=0;pass<2;pass++) foreach(var tile in Manifest.Tiles)
             {
                 int current=Current(tile.Id).Lod,wanted=desired[tile.Id];
-                if(current==wanted) continue;
+                if(current==wanted||(wanted>current)!=(pass==0)) continue;
                 int next=current+(wanted>current?1:-1);
                 if(!NeighboursAllow(tile,next)) continue;
                 string failure=tile.Id+":"+next;
@@ -111,9 +118,8 @@ namespace BusReplay
                     string key=tile.Id+":"+next;
                     long token=cache.Request(key);
                     var level=tile.Levels[next];long t=Manifest.Levels[next].TextureSize;
-                    long geometry=0;foreach(var f in level.Files) if(f.Key.EndsWith(".bin")) geometry+=f.Value.Bytes*4;
-                    int n=Manifest.Levels[next].GridSize;geometry+=(long)n*n*32+(long)(n-1)*(n-1)*24;
-                    if(!cache.TryReserve(key,token,t*t*8,geometry)) {cache.Release(key,token);continue;}
+                    long geometry=CityTileSelection.EstimateGeometry(Manifest,tile,next);
+                    if(!cache.TryReserve(key,token,t*t*8,geometry,details.TryGetValue(tile.Id,out var replacing)?tile.Id+":"+replacing.Lod:null)) {cache.Release(key,token);continue;}
                     CityTileView loaded=null;
                     try {loaded=CityTileView.Load(root,Manifest,tile,next,groundMaterial,osmMaterial);}
                     catch(Exception ex) {LastError=ex.Message;failures.Add(failure);Debug.LogWarning("Kafelek miasta: "+ex.Message);NoticeOverlay.Show(ex.Message);}
@@ -123,7 +129,7 @@ namespace BusReplay
                     overview[tile.Id].gameObject.SetActive(false);
                     Restitch(tile);UpdateMemory();
                 }
-                if(watch.Elapsed.TotalMilliseconds>=Manifest.Runtime.BuildBudgetMs) break;
+                if(watch.Elapsed.TotalMilliseconds>=Manifest.Runtime.BuildBudgetMs) return;
             }
         }
 

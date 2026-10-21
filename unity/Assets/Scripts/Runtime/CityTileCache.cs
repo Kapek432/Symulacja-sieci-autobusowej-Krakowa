@@ -21,9 +21,10 @@ namespace BusReplay
             var entry=new Entry{Token=++sequence};entries[key]=entry;return entry.Token;
         }
         public bool IsCurrent(string key,long token) => entries.TryGetValue(key,out var e)&&e.Token==token&&!e.Released;
-        public bool TryReserve(string key,long token,long texture,long geometry)
+        public bool TryReserve(string key,long token,long texture,long geometry,string replacing=null)
         {
-            if(!IsCurrent(key,token)||texture<0||geometry<0||Count>=countLimit||TextureBytes+texture>textureLimit||GeometryBytes+geometry>geometryLimit) return false;
+            int replaced=replacing!=null&&entries.TryGetValue(replacing,out var previous)&&previous.Reserved&&!previous.Released?1:0;
+            if(!IsCurrent(key,token)||texture<0||geometry<0||Count-replaced>=countLimit||TextureBytes+texture>textureLimit||GeometryBytes+geometry>geometryLimit) return false;
             var e=entries[key];if(e.Reserved) return false;
             e.Reserved=true;e.Texture=texture;e.Geometry=geometry;
             TextureBytes+=texture;GeometryBytes+=geometry;Count++;return true;

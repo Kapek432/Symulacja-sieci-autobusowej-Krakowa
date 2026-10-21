@@ -1,8 +1,10 @@
 """Build and check an offline city bundle without replacing a working partial run."""
 
 import argparse
+import hashlib
 import json
 import logging
+import shutil
 from importlib.metadata import version
 from pathlib import Path
 
@@ -40,6 +42,36 @@ def main():
         execute(load_city_settings(args.config), args.stage, args.resume, args.tile)
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(1, f"export-city: {exc}\n")
+
+
+def exporter_dependencies(settings: dict, sources: dict) -> dict:
+    network_path = Path(
+        settings.get("network_file", "unity/Assets/StreamingAssets/data/network.json")
+    )
+    package = Path(__file__).resolve().parent
+    code_files = list(package.glob("*.py")) + [
+        package.parent / name
+        for name in ("export_terrain.py", "export_osm.py", "osm_layers.py", "geo.py")
+    ]
+    code_files += [
+        package.parents[1] / "ingest" / name for name in ("geoportal.py", "osm.py")
+    ]
+    result = {
+        "files_sha256": {
+            str(p.relative_to(package.parents[2])): sha256(p) for p in code_files
+        },
+        "dependencies": {
+            name: version(name) for name in ("rasterio", "shapely", "numpy", "osmium")
+        },
+        "network_sha256": sha256(network_path),
+    }
+    result["sources_sha256"] = {
+        str(p): sha256(Path(p))
+        for tile in sources.values()
+        for paths in tile.values()
+        for p in paths
+    }
+    return result
 
 
 def execute(
@@ -88,7 +120,15 @@ def execute(
         return plan
     identity = work_identity(settings, boundary["pbf_sha256"], tile_ids)
     if resume and not tile_ids and stage in ("export", "all"):
-        complete = load_complete(destination, identity, settings["runtime"])
+        cached_sources = source_root / "sources.json"
+        dependencies = (
+            exporter_dependencies(settings, json.loads(cached_sources.read_text()))
+            if cached_sources.is_file()
+            else {}
+        )
+        complete = load_complete(
+            destination, identity, settings["runtime"], dependencies
+        )
         if complete is not None:
             log.info(
                 "Kompletna paczka miasta ma poprawne SHA; wznowienie bez ponownego eksportu"
@@ -100,21 +140,52 @@ def execute(
         sources = json.loads((source_root / "sources.json").read_text())
     if stage == "fetch":
         return sources
-    token = identity[:16]
+    current = exporter_dependencies(settings, sources)
+    geometry_keys = {
+        k: v
+        for k, v in current["files_sha256"].items()
+        if not k.endswith(("city/cli.py", "city/bundle.py"))
+    }
+    build = {
+        "identity": identity,
+        "geometry": geometry_keys,
+        "dependencies": current["dependencies"],
+    }
+    token = hashlib.sha256(json.dumps(build, sort_keys=True).encode()).hexdigest()[:16]
     work = destination / (".staging-" + token)
     if resume:
         for candidate in destination.glob(".staging-*"):
             metadata = candidate / "build.json"
-            if (
-                metadata.is_file()
-                and json.loads(metadata.read_text()).get("identity") == identity
-            ):
+            if metadata.is_file() and json.loads(metadata.read_text()) == build:
                 work = candidate
                 break
     if work.exists() and not resume:
         raise ValueError("Istnieje eksport roboczy; uzyj --resume")
+    # Reuse verified tile artifacts when only publication code/network metadata changed.
+    # Raster identities still rehash sources below; changed geometry code/dependencies rebuilds.
+    previous_index = destination / "city.json"
+    if resume and not work.exists() and previous_index.is_file():
+        previous = json.loads(previous_index.read_text())
+        old = previous.get("exporter", {})
+        geometry_keys = {
+            k: v
+            for k, v in current["files_sha256"].items()
+            if not k.endswith(("city/cli.py", "city/bundle.py"))
+        }
+        if (
+            previous.get("build_identity") == identity
+            and old.get("dependencies") == current["dependencies"]
+            and all(
+                old.get("files_sha256", {}).get(k) == v
+                for k, v in geometry_keys.items()
+            )
+        ):
+            shutil.copytree(
+                destination / previous["generation"], work, copy_function=shutil.copy2
+            )
     work.mkdir(parents=True, exist_ok=True)
-    (work / "build.json").write_text(json.dumps({"identity": identity}))
+    (work / "build.json").unlink(missing_ok=True)
+    (work / "build.json").write_text(json.dumps(build))
     features, snapshot = load_snapshot(
         pbf_meta | {"path": str(pbf)},
         plan["source_bbox"],
@@ -188,23 +259,7 @@ def execute(
     manifest["extra_files"]["sources-provenance.json"] = file_info(
         work / "sources-provenance.json"
     )
-    package = Path(__file__).resolve().parent
-    code_files = list(package.glob("*.py")) + [
-        package.parent / name
-        for name in ("export_terrain.py", "export_osm.py", "osm_layers.py", "geo.py")
-    ]
-    code_files += [
-        package.parents[1] / "ingest" / name for name in ("geoportal.py", "osm.py")
-    ]
-    manifest["exporter"] = {
-        "files_sha256": {
-            str(p.relative_to(package.parents[2])): sha256(p) for p in code_files
-        },
-        "dependencies": {
-            name: version(name) for name in ("rasterio", "shapely", "numpy", "osmium")
-        },
-        "network_sha256": sha256(network_path),
-    }
+    manifest["exporter"] = exporter_dependencies(settings, sources)
     report = check_coverage(manifest, work)
     (work / "coverage.json").write_text(json.dumps(report, indent=2))
     (work / "city.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))

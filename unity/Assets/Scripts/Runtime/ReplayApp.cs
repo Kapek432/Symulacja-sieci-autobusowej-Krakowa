@@ -64,6 +64,7 @@ namespace BusReplay
 
                 if(loadCity)
                 {
+                    CityManifest.Parse(File.ReadAllText(Path.Combine(dir,cityFile))).CheckNetworkOrigin(Network);
                     routeMaterial=new Material(route){name="Route (mapa Krakowa)",color=OsmStyle.RouteColor};
                     City=CityView.Load(Path.Combine(dir,cityFile),ground,route);
                     Surface=City.Surface;

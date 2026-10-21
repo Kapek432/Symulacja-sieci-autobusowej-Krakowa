@@ -67,6 +67,7 @@ namespace BusReplay
                 process_bytes=System.Diagnostics.Process.GetCurrentProcess().WorkingSet64,
                 unity_allocated_bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong(),
                 texture_bytes=city!=null?city.TextureBytes:0,geometry_bytes=city!=null?city.GeometryBytes:0,
+                map_load_ms=city!=null?city.LoadTimeMs:0,
                 overview_tiles=city!=null?city.OverviewCount:0,detail_tiles=city!=null?city.DetailCount:0,
                 vehicles=app!=null&&app.Fleet!=null?app.Fleet.VisibleCount:0,
                 width=Screen.width,height=Screen.height,cpu=SystemInfo.processorType,gpu=SystemInfo.graphicsDeviceName,
