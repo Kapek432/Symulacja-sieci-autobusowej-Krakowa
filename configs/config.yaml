@@ -58,6 +58,33 @@ days:
   # docelowy udzial dni walidacyjnych w kazdej warstwie (typ dnia x pokolenie rozkladu) propozycji
   valid_fraction: 0.34
 
+# Kafelkowa mapa calego Krakowa; osobna paczka zachowuje probny wycinek 179.
+unity_city:
+  overview_texture_size: 256
+  tile_size_m: 1000
+  source_margin_m: 16
+  source_dir: data/geoportal/city
+  snapshot_dir: data/osm/city
+  output_dir: unity/Assets/StreamingAssets/data/city_krakow
+  height_origin_m: 200.0
+  source_resolution_m: {nmt: 2, ortho: 1}
+  download_workers: 4
+  source_timeout_s: 120
+  source_attempts: 3
+  levels:
+    - {grid_size: 257, texture_size: 1024}
+    - {grid_size: 129, texture_size: 512}
+    - {grid_size: 65, texture_size: 256}
+    - {grid_size: 33, texture_size: 128}
+  runtime:
+    texture_budget_mib: 256
+    geometry_budget_mib: 256
+    detail_tile_limit: 32
+    build_budget_ms: 4
+    lod_pixels: [512, 256, 128]
+    hysteresis: 0.15
+    camera_settle_s: 0.2
+
 # Kontekst miasta dla Unity; bbox podajemy w EPSG:2180 (easting, northing).
 unity_terrain:
   # AGH/UR – Muzeum Narodowe – Jubilat, linia 179, EPSG:2180 easting/northing.

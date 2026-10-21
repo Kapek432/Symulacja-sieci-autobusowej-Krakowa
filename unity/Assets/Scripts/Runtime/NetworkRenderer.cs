@@ -15,22 +15,22 @@ namespace BusReplay
         public const float GroundMargin = 1000f;
 
         public static GameObject Build(NetworkData net, Material ground, Material route, Material stop,
-                                       TerrainSurface surface = null, ISet<string> modeledStops = null)
+                                       IReplaySurface surface = null, ISet<string> modeledStops = null, BridgeProfiles bridges = null)
         {
             var root = new GameObject("Network");
             var segments = surface == null ? net.Segments : Densify(net.Segments, surface);
             AddMeshObject(root, "Ground", BuildGround(net.Bbox, surface), ground);
-            AddMeshObject(root, "Routes", OnSurface(BuildRoutes(segments), surface), route);
-            AddMeshObject(root, "RouteLines", OnSurface(BuildRouteLines(segments), surface), route);
+            AddMeshObject(root, "Routes", OnSurface(BuildRoutes(segments,surface,bridges), surface), route);
+            AddMeshObject(root, "RouteLines", OnSurface(BuildRouteLines(segments,surface,bridges), surface), route);
             AddMeshObject(root, "Stops", OnSurface(BuildStops(modeledStops == null ? net.Stops : net.Stops.Where(s => !modeledStops.Contains(s.StopId)).ToArray()), surface), stop);
             return root;
         }
 
         // Terrain has a few-metre grid: original long route segments would cut through hills.
-        static NetworkSegment[] Densify(NetworkSegment[] segments, TerrainSurface surface)
+        static NetworkSegment[] Densify(NetworkSegment[] segments, IReplaySurface surface)
         {
             var result = new NetworkSegment[segments.Length];
-            float step = Mathf.Min(surface.Bounds.width, surface.Bounds.height)/(surface.Size-1);
+
             for (int k=0; k<segments.Length; k++)
             {
                 var seg=segments[k];
@@ -38,6 +38,7 @@ namespace BusReplay
                 for (int i=0; i+1<seg.Points.Length; i++)
                 {
                     Vector2 a=seg.Points[i], b=seg.Points[i+1];
+                    float step=Mathf.Min(surface.SpacingAt(a.x,a.y),surface.SpacingAt(b.x,b.y));
                     var rect=Rect.MinMaxRect(Mathf.Min(a.x,b.x)-1,Mathf.Min(a.y,b.y)-1,
                                             Mathf.Max(a.x,b.x)+1,Mathf.Max(a.y,b.y)+1);
                     int count=surface.Bounds.Overlaps(rect) ? Mathf.CeilToInt(Vector2.Distance(a,b)/step) : 1;
@@ -50,7 +51,7 @@ namespace BusReplay
             return result;
         }
 
-        static Mesh OnSurface(Mesh mesh, TerrainSurface surface)
+        static Mesh OnSurface(Mesh mesh, IReplaySurface surface)
         {
             if(surface==null) return mesh;
             var v=mesh.vertices;
@@ -77,7 +78,7 @@ namespace BusReplay
         }
 
         /// <summary>Cienkie linie 1 px, widoczne z duzej wysokosci.</summary>
-        static Mesh BuildRouteLines(NetworkSegment[] segments)
+        static Mesh BuildRouteLines(NetworkSegment[] segments,IReplaySurface surface=null,BridgeProfiles bridges=null)
         {
             var verts = new List<Vector3>();
             var idx = new List<int>();
@@ -87,8 +88,8 @@ namespace BusReplay
                 for (int i = 0; i + 1 < p.Length; i++)
                 {
                     int b = verts.Count;
-                    verts.Add(new Vector3(p[i].x, 0.06f, p[i].y));
-                    verts.Add(new Vector3(p[i + 1].x, 0.06f, p[i + 1].y));
+                    verts.Add(RouteVertex(p[i],.06f,seg,surface,bridges));
+                    verts.Add(RouteVertex(p[i+1],.06f,seg,surface,bridges));
                     idx.Add(b); idx.Add(b + 1);
                 }
             }
@@ -110,7 +111,7 @@ namespace BusReplay
             mr.receiveShadows = false;
         }
 
-        static Mesh BuildGround(Rect bbox, TerrainSurface surface)
+        static Mesh BuildGround(Rect bbox, IReplaySurface surface)
         {
             float x0 = bbox.xMin - GroundMargin, x1 = bbox.xMax + GroundMargin;
             float z0 = bbox.yMin - GroundMargin, z1 = bbox.yMax + GroundMargin;
@@ -146,7 +147,15 @@ namespace BusReplay
             return mesh;
         }
 
-        static Mesh BuildRoutes(NetworkSegment[] segments)
+        static Vector3 RouteVertex(Vector2 point,float offset,NetworkSegment segment,IReplaySurface surface,BridgeProfiles bridges)
+        {
+            float extra=0;
+            if(bridges!=null&&bridges.TryHeight(segment.FromStop+">"+segment.ToStop,point.x,point.y,out float deck)&&
+                TerrainSurface.TryGround(surface,point.x,point.y,out float ground)) extra=deck-ground;
+            return new Vector3(point.x,offset+extra,point.y);
+        }
+
+        static Mesh BuildRoutes(NetworkSegment[] segments,IReplaySurface surface=null,BridgeProfiles bridges=null)
         {
             var verts = new List<Vector3>();
             var tris = new List<int>();
@@ -162,10 +171,10 @@ namespace BusReplay
                     d /= len;
                     Vector2 r = new Vector2(d.y, -d.x) * half;
                     int b = verts.Count;
-                    verts.Add(new Vector3(p[i].x - r.x, 0.05f, p[i].y - r.y));
-                    verts.Add(new Vector3(p[i + 1].x - r.x, 0.05f, p[i + 1].y - r.y));
-                    verts.Add(new Vector3(p[i + 1].x + r.x, 0.05f, p[i + 1].y + r.y));
-                    verts.Add(new Vector3(p[i].x + r.x, 0.05f, p[i].y + r.y));
+                    verts.Add(RouteVertex(p[i]-r,.05f,seg,surface,bridges));
+                    verts.Add(RouteVertex(p[i+1]-r,.05f,seg,surface,bridges));
+                    verts.Add(RouteVertex(p[i+1]+r,.05f,seg,surface,bridges));
+                    verts.Add(RouteVertex(p[i]+r,.05f,seg,surface,bridges));
                     tris.Add(b); tris.Add(b + 1); tris.Add(b + 2);
                     tris.Add(b); tris.Add(b + 2); tris.Add(b + 3);
                 }

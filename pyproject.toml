@@ -27,6 +27,7 @@ export-unity = "krakbus.viz.export_unity:main"
 export-network = "krakbus.viz.export_network:main"
 export-terrain = "krakbus.viz.export_terrain:main"
 export-osm = "krakbus.viz.export_osm:main"
+export-city = "krakbus.viz.city.cli:main"
 fetch-geoportal = "krakbus.ingest.geoportal:main"
 prepare-calibration = "krakbus.calib.prepare:main"
 check-calibration = "krakbus.calib.check:main"
@@ -61,6 +62,7 @@ dev = [
     "ruff>=0.17.1",
 ]
 geodata = [
+    "pillow>=11",
     "certifi>=2026.7.22",
     "osmium>=4.3.2",
     "rasterio>=1.4.4",

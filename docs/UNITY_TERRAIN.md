@@ -1,5 +1,7 @@
 # NMT i ortofotomapa: wycinek linii 179
 
+**Aktualizacja #57:** `BusReplayTerrain` zachowuje mały wycinek 179. Całe miasto ma osobną scenę `BusReplayCity`; przygotowanie danych opisuje [UNITY_CITY.md](UNITY_CITY.md). Obie sceny uruchamiają właściwy wariant bez przełączania opcji.
+
 Issue #3. Scena **`unity/Assets/Scenes/BusReplayTerrain.unity`** dodaje rzeczywiste podłoże do replayu GPS. Zwykła scena `BusReplay` nadal działa bez rastrów. To wizualizacja obserwacji; nie zmienia DES ani parametrów modelu.
 
 ## Odtworzenie

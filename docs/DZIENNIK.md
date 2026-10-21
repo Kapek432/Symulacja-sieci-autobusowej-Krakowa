@@ -32,6 +32,86 @@ Zasady:
 ---
 
 
+
+## 2026-10-21 — oddzielne sceny wycinka i całego Krakowa (U, #57)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z niniejszym wpisem.
+
+Zrobione:
+
+- Dodano `Assets/Scenes/BusReplayCity.unity` z własnym GUID i `loadCity=true`. Dotychczasowa `BusReplayTerrain` ponownie ma `loadCity=false`, zachowując NMT, ortofotomapę i OSM małego wycinka 179. Nie trzeba ręcznie przełączać opcji. Uaktualniono instrukcje i listę demonstracji w README.
+
+Decyzje:
+
+- Oddzielne zasoby scen umożliwiają niezależne uruchamianie małej demonstracji i rozszerzonego miasta. Wspólny kod replayu pozostaje współdzielony; dane lokalne pozostają poza Gitem. Nie zmieniano istniejącej listy scen buildu, która nadal uruchamia podstawowy replay.
+
+Sprawdzone:
+
+- Uruchomiono obie zapisane sceny w Unity: `BusReplayTerrain` — `loadCity=false`, NMT i OSM załadowane, 513 pojazdów, bez CityView; `BusReplayCity` — `loadCity=true`, CityView gotowy, 397 kafelków, 432 pojazdy. W nowej scenie potwierdzono postęp klatek i zegara. Konsola bez błędów obu prób. Sceny mają różne GUID. Ponowione Unity EditMode: 111/111 zaliczonych (1,77 s).
+
+Otwarte / dalej:
+
+- Pozostają ograniczenia wydajności całego miasta opisane w [UNITY_CITY.md](UNITY_CITY.md). Rozdzielenie scen nie zmienia wyników dotychczasowego benchmarku.
+
+
+## 2026-10-21 — optymalizacja mapy miasta i floty (U, #57)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** fd11d59a — implementacja i regresje; dokumentacja w commicie z tym wpisem.
+
+Zrobione:
+
+- Wypalono dalekie warstwy OSM do tekstur, dodano migrację istniejącej paczki bez PBF (`export-city --stage overview`). Lokalna generacja `a5bcd19116cabc7b2895` zachowuje 397 kafelków i pełne pokrycie; poprzednia generacja pozostaje dostępna. Nowe PNG i indeks są publikowane atomowo, z kontrolą SHA.
+- Przebudowa LOD czeka na 200 ms spokoju kamery. Modele poza kadrem są ukrywane, dalekie znaczniki odświeżane rotacyjnie, a dane replayu pozostają aktualne co klatkę. Zaznaczenie, seek i zmiana powierzchni wymuszają aktualizację. Przyspieszono sampler zszytych brzegów i odrzucanie odległych profili mostów.
+
+Decyzje:
+
+- Zachowano geometrię bliskich poziomów i stare paczki. Tekstura mapy 256 × 256 zmniejsza geometrię i wywołania rysowania kosztem większej pamięci tekstur. Dodatkowy cache siatek odłożono: wymagałby pamięci, a bramka ruchu ograniczyła zmierzony koszt przejazdu. IO i budowanie pozostają synchroniczne.
+- Rozdzielono liczbę pojazdów danych od liczby renderowanych. Model i zegar nie są ograniczane do kadru. Indeks profili mostów zachowuje reguły kontekstu odcinka i niejednoznaczności.
+
+Sprawdzone:
+
+- Python: 473/473 (27 testów miasta), Ruff bez uwag. Unity EditMode: 111/111. Świeży przegląd kodu bez pozostałych uwag Critical/Important po poprawce atomowego zapisu PNG; test regresji obejmuje częściowy PNG i współdzielony stary plik.
+- Kontrola paczki: 100% pokrycia, 397 kafelków, brak braków. Oba style obejrzane w Unity. Pauza, wybór autobusu 516/194, seek i zmiana LOD zachowują pozycję i wysokość: przy t=1791955808 Y=4,256378 m na profilu mostu. W zbliżeniu 383 pojazdy danych i 14 renderowanych modeli.
+- QHD/M1 Pro, Editor, 5 s stabilizacji +30 s: zbliżenie mediana/p95 7,0/42,8 ms, przejazd 6,2/32,4 ms (wcześniej 97,3/460,2 ms). Całe miasto 129,5/198,0 ms, czyli regresja wobec wcześniejszej serii. Geometria ogólna 121,6→22,5 MiB, trójkąty 6,91→1,99 mln, draw calls 6097→3192, tekstury 49,6→124,1 MiB. [Pełny raport i warunki](UNITY_CITY.md).
+
+Otwarte / dalej:
+
+- Odbiór wydajności całego miasta pozostaje otwarty: niestabilny pełny widok, pojedyncza klatka przejazdu do 1195 ms i ostrzeżenie Metal Graphics Ring Buffer. Niski p95 przejazdu nie gwarantuje braku zacięć. Przebiegi miały inne czasy replayu; powtórzony przejazd zmienił wysokość, a późniejsza próba całego miasta straciła fokus — nie użyto ich do zgodnego porównania.
+- Kolejny zakres: przenieść IO/obliczenia poza główny wątek i profilować pełny widok w stabilnych warunkach. Nie oznaczono całości performance jako wykonanej. Ograniczenia mostów, budynki i DES pozostają osobnymi zadaniami.
+
+
+## 2026-10-21 — mapa całego administracyjnego Krakowa w Unity (U, #57)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** f316d776, 6ce73c12, 2a85368d, 5666cef2, c39813d1, 59ec144f.
+
+Zrobione:
+
+- Rozszerzono wycinek 1 × 1 km na 397 kafelków NMT, ortofotomapy i OSM dla całego miasta. Gotowa lokalna generacja `6551d1a0402474440296` obejmuje 325 680 854,06 m² granicy administracyjnej; pokrycie poprawnymi źródłami wynosi 100%, bez brakujących kafelków.
+- Dodano `export-city`, wznowienie z kontrolą SHA zależności i atomową publikację pełnej paczki. Unity utrzymuje widok ogólny i dobiera ograniczony szczegół LOD; wspólne wysokości aktualizują trasy, przystanki i autobusy także podczas pauzy. Zachowano starszy tryb wycinka.
+- Dodano 827 przybliżonych profili mostowych z kontekstem odcinka sieci. Opis odtworzenia, źródeł, pomiarów i ograniczeń: [UNITY_CITY.md](UNITY_CITY.md).
+
+Decyzje:
+
+- Zasięg wyznacza relacja administracyjna OSM 2768922, a nie prostokąt aglomeracji. Źródła NMT 2 m i RGB 1 m są eksportowane na zagnieżdżone siatki 257/129/65/33 i tekstury 1024/512/256/128. Lokalne Y pozostaje H−200 m.
+- Budżet geometrii podniesiono do 256 MiB po pomiarze około 122 MiB dla samego widoku ogólnego; tekstury mają 256 MiB, szczegół maksymalnie 32 kafelki. Planer pozostawia pamięć na zamianę LOD, a cache uwzględnia opóźnione zwolnienie starego zasobu. Budżet 4 ms jest sprawdzany między całymi kafelkami, bez gwarancji twardego czasu pojedynczej operacji.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 469 zaliczonych; testy miasta 23/23. `uv run ruff check src tests`: bez uwag. Unity EditMode: 104/104 po końcowych poprawkach. Niezależny przegląd bez pozostałych uwag Critical/Important.
+- `uv run --group geodata export-city --stage check`: 397 kafelków, `complete=true`, `missing=[]`. Wznowiono cztery timeouty WCS; końcowy timeout to 120 s, trzy próby. Pełny widok renderuje się w scenie `BusReplayTerrain`. Sprawdzono zbliżenia centrum, Nowej Huty, zachodu i południa, pauzę/seek, oba style, zaznaczenie i rzeczywisty autobus 516/194 na profilu mostu. Zachowane tryby `BusReplay` i wycinka NMT/OSM uruchomiono bez błędów, z 512/513 widocznymi pojazdami.
+
+Otwarte / dalej:
+
+- Cel p95≤33,3 ms nie został osiągnięty: w aktywnym Unity p95 wyniosło 73,4 ms dla miasta, 54,9 ms dla zbliżenia oraz 460,2/420,7 ms przy pierwszym/powtórzonym ruchu kamery. Pomiary QHD na M1 Pro i ograniczenia opisano w [UNITY_CITY.md](UNITY_CITY.md); odbiór wydajności pozostaje otwarty.
+- 135 nierozstrzygniętych przypadków mostów pozostaje w diagnostyce. Budynki, pełny eksport DES oraz obs/sim są osobnym zakresem. Duże dane nie trafiają do Gita.
+
+
 ## 2026-10-21 — lokalne zakłócenie i hotspot 27 linii (M5 S2, #30)
 
 **Kto:** Kacper Lipiec

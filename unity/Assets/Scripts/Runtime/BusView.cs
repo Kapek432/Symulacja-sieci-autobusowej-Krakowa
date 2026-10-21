@@ -11,7 +11,8 @@ namespace BusReplay
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
         public string VehicleId;
-        [System.NonSerialized] public TerrainSurface Surface;
+        [System.NonSerialized] public IReplaySurface Surface;
+        [System.NonSerialized] public BridgeProfiles Bridges;
         [System.NonSerialized] public TrackSample Current;
 
         BusAppearance appearance;
@@ -19,6 +20,7 @@ namespace BusReplay
         MaterialPropertyBlock block;
         Color color = Color.white;
         bool highlighted;
+        public bool IsHighlighted=>highlighted;
         float zoomScale = 1f;
 
         void EnsureInit()
@@ -28,17 +30,21 @@ namespace BusReplay
             if (block == null) block = new MaterialPropertyBlock();
         }
 
-        public void Apply(TrackSample s)
+        public void Apply(TrackSample s,Plane[] frustum=null,bool updateVisual=true)
         {
             EnsureInit();
             float groundY = 0;
-            if (s.Visible && !TerrainSurface.TryGround(Surface, s.Pos.x, s.Pos.y, out groundY))
+            if (s.Visible && !SampleGround(s, out groundY))
                 s.Visible = false;
             Current = s;
-            if (gameObject.activeSelf != s.Visible) gameObject.SetActive(s.Visible);
-            if (!s.Visible) return;
-            transform.position = new Vector3(s.Pos.x, groundY + (appearance != null ? 0 : transform.localScale.y * 0.5f), s.Pos.y);
-            transform.rotation = Quaternion.Euler(0f, s.HeadingDeg, 0f);
+            var position=new Vector3(s.Pos.x,groundY+(appearance!=null?0:transform.localScale.y*.5f),s.Pos.y);
+            bool render=s.Visible&&(frustum==null||GeometryUtility.TestPlanesAABB(frustum,new Bounds(position,Vector3.one*100*Mathf.Max(1,zoomScale))));
+            if(!render){if(gameObject.activeSelf)gameObject.SetActive(false);return;}
+            if(!updateVisual)return;
+            if(!gameObject.activeSelf)gameObject.SetActive(true);
+            if(transform.position!=position)transform.position=position;
+            var rotation=Quaternion.Euler(0f,s.HeadingDeg,0f);
+            if(transform.rotation!=rotation)transform.rotation=rotation;
             color = DelayColors.For(s.DelayS, s.Layover);
             PushColor();
         }
@@ -62,7 +68,7 @@ namespace BusReplay
         void UpdateScale()
         {
             transform.localScale = appearance != null ? Vector3.one : DefaultScale * zoomScale * (highlighted ? 1.3f : 1f);
-            if (Current.Visible && TerrainSurface.TryGround(Surface, Current.Pos.x, Current.Pos.y, out float y))
+            if (Current.Visible && SampleGround(Current, out float y))
                 transform.position = new Vector3(Current.Pos.x, y + (appearance != null ? 0 : transform.localScale.y * 0.5f), Current.Pos.y);
         }
 
@@ -78,6 +84,12 @@ namespace BusReplay
             rend.GetPropertyBlock(block);
             block.SetColor(BaseColorId, c);
             rend.SetPropertyBlock(block);
+        }
+
+        bool SampleGround(TrackSample sample,out float y)
+        {
+            if(Bridges!=null&&Bridges.TryRouteHeight(sample.RouteId,sample.Pos.x,sample.Pos.y,out y)) return true;
+            return TerrainSurface.TryGround(Surface,sample.Pos.x,sample.Pos.y,out y);
         }
     }
 }

@@ -14,9 +14,14 @@ namespace BusReplay
 
         public IReadOnlyDictionary<string, BusView> Views => views;
         public int VisibleCount { get; private set; }
+        public int RenderedCount {get;private set;}
+        int cursor;bool initialized;
+        IReplaySurface currentSurface;
+        readonly HashSet<BusView> heightDirty=new HashSet<BusView>();
 
-        public void Init(PositionsData data, Material bus, TerrainSurface surface = null)
+        public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null)
         {
+            currentSurface=surface;if(surface!=null)surface.Changed+=SurfaceChanged;
             var prefab = Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
             if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
             foreach (var kv in data.Tracks)
@@ -26,25 +31,36 @@ namespace BusReplay
                 var view = go.GetComponent<BusView>();
                 view.VehicleId = kv.Key;
                 view.Surface = surface;
+                view.Bridges = bridges;
                 go.SetActive(false);
                 views[kv.Key] = view;
                 items.Add((kv.Value, view));
             }
         }
 
-        public void Tick(double T)
+        void SurfaceChanged(Rect rect)
         {
-            int n = 0;
-            var cam = Camera.main;
-            float zs = cam != null ? Mathf.Max(1f, cam.transform.position.y / ScaleRefHeight) : 1f;
-            foreach (var (track, view) in items)
+            foreach(var pair in items)if(rect.Contains(pair.view.Current.Pos))heightDirty.Add(pair.view);
+        }
+        void OnDestroy(){if(currentSurface!=null)currentSurface.Changed-=SurfaceChanged;}
+        public void Tick(double T,bool force=false)
+        {
+            int n=0,rendered=0;
+            var cam=Camera.main;
+            float zs=cam!=null?Mathf.Max(1,cam.transform.position.y/ScaleRefHeight):1;
+            bool full=force||!initialized||cam==null||cam.transform.position.y<ScaleRefHeight;
+            var planes=cam!=null?GeometryUtility.CalculateFrustumPlanes(cam):null;
+            int count=items.Count;
+            int budget=Mathf.Max(1,Mathf.CeilToInt(count*Mathf.Min(Time.unscaledDeltaTime,.02f)/.1f));
+            for(int i=0;i<count;i++)
             {
-                view.SetZoomScale(zs);
-                var s = track.Sample(T);
-                view.Apply(s);
-                if (view.Current.Visible) n++;
+                var (track,view)=items[i];
+                bool update=full||view.IsHighlighted||heightDirty.Remove(view)||((i-cursor+count)%count)<budget;
+                if(update)view.SetZoomScale(zs);view.Apply(track.Sample(T),planes,update);
+                if(view.Current.Visible)n++;if(view.gameObject.activeSelf)rendered++;
             }
-            VisibleCount = n;
+            initialized=true;if(count>0)cursor=(cursor+budget)%count;
+            VisibleCount=n;RenderedCount=rendered;
         }
     }
 }
