@@ -8,7 +8,7 @@
 
 **Tech Stack:** Istniejące Python/uv, rasterio, numpy, shapely, pyosmium, YAML; Unity 6000.6.6f1, C#, Newtonsoft.Json, Unity MCP i Unity CLI. Nie aktualizować pakietów Unity w ramach tego zadania.
 
-**Spec:** [2026-10-21-unity-city-map-design.md](../specs/2026-10-21-unity-city-map-design.md), zatwierdzona przez użytkownika 21.10.2026. Plan oczekuje na przegląd i wybór sposobu wykonania.
+**Spec:** [2026-10-21-unity-city-map-design.md](../specs/2026-10-21-unity-city-map-design.md), zatwierdzona przez użytkownika 21.10.2026. Plan zatwierdzony; wykonanie inline. Stan i odstępstwa: [UNITY_CITY.md](../../UNITY_CITY.md) oraz lokalny ledger.
 
 ## Global Constraints
 
@@ -43,11 +43,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `load_city_settings(config: Path) -> dict`, `validate_city_manifest(value: dict) -> dict`; C# `CityManifest.Parse(string json) -> CityManifest`. Indeksy kafelków są całkowite; poziom 0 oznacza największą szczegółowość, 3 widok ogólny. Manifest C# ma odpowiedniki wszystkich pól potrzebnych do ładowania i walidacji.
 
-- [ ] Napisać testy `test_nested_levels_and_safe_relative_paths`: poziomy 257/129/65/33 i 1024/512/256/128 przechodzą; `../x`, ścieżka bezwzględna, NaN, pusty/hash niespełniający SHA-256, powtórzone ID i niezgodne granice kończą się błędem. `CityManifestTests` sprawdzają ten sam syntetyczny indeks.
-- [ ] Uruchomić `uv run --group geodata pytest tests/viz/city/test_model.py -q`; potwierdzić błąd brakującej implementacji, a nie zależności.
-- [ ] Zaimplementować walidację i sekcję `unity_city`: osobne katalogi `data/geoportal/city`, `data/osm/city`, `unity/Assets/StreamingAssets/data/city_krakow`; rozmiary ze specyfikacji. Początkowe limity runtime: 256 MiB tekstur, 128 MiB geometrii szczegółowej, 32 szczegółowe kafelki, 4 ms budowania zasobów na klatkę; raportować i wliczać zasoby widoku ogólnego osobno.
-- [ ] Powtórzyć testy Python; przez MCP uruchomić EditMode `CityManifestTests` i sprawdzić wynik oraz konsolę kompilacji.
-- [ ] Utworzyć commit `(feat) kontrakt i konfiguracja kafelkowej mapy miasta`, stage tylko wymienionych plików i ich `.meta`.
+- [x] Napisać testy `test_nested_levels_and_safe_relative_paths`: poziomy 257/129/65/33 i 1024/512/256/128 przechodzą; `../x`, ścieżka bezwzględna, NaN, pusty/hash niespełniający SHA-256, powtórzone ID i niezgodne granice kończą się błędem. `CityManifestTests` sprawdzają ten sam syntetyczny indeks.
+- [x] Uruchomić `uv run --group geodata pytest tests/viz/city/test_model.py -q`; potwierdzić błąd brakującej implementacji, a nie zależności.
+- [x] Zaimplementować walidację i sekcję `unity_city`: osobne katalogi `data/geoportal/city`, `data/osm/city`, `unity/Assets/StreamingAssets/data/city_krakow`; rozmiary ze specyfikacji. Początkowe limity runtime: 256 MiB tekstur, 128 MiB geometrii szczegółowej, 32 szczegółowe kafelki, 4 ms budowania zasobów na klatkę; raportować i wliczać zasoby widoku ogólnego osobno.
+- [x] Powtórzyć testy Python; przez MCP uruchomić EditMode `CityManifestTests` i sprawdzić wynik oraz konsolę kompilacji.
+- [x] Utworzyć commit `(feat) kontrakt i konfiguracja kafelkowej mapy miasta`, stage tylko wymienionych plików i ich `.meta`.
 
 ## Zadanie 2: granica Krakowa i deterministyczny plan źródeł
 
@@ -55,11 +55,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `read_city_boundary(pbf: Path) -> dict` zwraca GeoJSON, identyfikator relacji i pochodzenie; `plan_city(boundary: dict, settings: dict) -> dict` zwraca kafelki X/Z oraz źródłowe bbox EPSG:2180 z zakładką. Indeksy `ix/iz` zakotwiczone w wielokrotnościach 1000 m względem lokalnego zera. Wszystkie kafelki pokrywają prostokąt miasta; coverage liczy właściwą granicę oddzielnie.
 
-- [ ] Napisać testy: `test_boundary_requires_unambiguous_city_relation`, `test_plan_covers_city_and_shared_edges`, `test_negative_indices_and_projection_margin`. Sprawdzić brak/niejednoznaczność relacji, multipolygon, ujemne X/Z i identyczne współrzędne wspólnych krawędzi; każdy fragment granicy musi leżeć wewnątrz sumy kafelków.
-- [ ] Uruchomić `uv run --group geodata pytest tests/viz/city/test_boundary.py -q` i potwierdzić RED.
-- [ ] Wyodrębnić relację administracyjną na podstawie nazwy Kraków, `boundary=administrative`, `admin_level=8`; zapisać wszystkie tagi i zweryfikować geometrię. Gdy kandydat nie jest jednoznaczny, odmówić zamiast wybierać największy obiekt. Wyznaczyć bbox przez transformację całej geometrii i dodać zakładkę co najmniej dwóch pikseli źródłowych dla interpolacji.
-- [ ] Potwierdzić GREEN. Odczytać realny PBF, zapisać lokalny plan i sprawdzić geometrię, liczbę kafelków, przewidywaną liczbę zapytań i bajtów przed pobieraniem rastrów.
-- [ ] Commit `(feat) granica Krakowa i plan kafelkow mapy`.
+- [x] Napisać testy: `test_boundary_requires_unambiguous_city_relation`, `test_plan_covers_city_and_shared_edges`, `test_negative_indices_and_projection_margin`. Sprawdzić brak/niejednoznaczność relacji, multipolygon, ujemne X/Z i identyczne współrzędne wspólnych krawędzi; każdy fragment granicy musi leżeć wewnątrz sumy kafelków.
+- [x] Uruchomić `uv run --group geodata pytest tests/viz/city/test_boundary.py -q` i potwierdzić RED.
+- [x] Wyodrębnić relację administracyjną na podstawie nazwy Kraków, `boundary=administrative`, `admin_level=8`; zapisać wszystkie tagi i zweryfikować geometrię. Gdy kandydat nie jest jednoznaczny, odmówić zamiast wybierać największy obiekt. Wyznaczyć bbox przez transformację całej geometrii i dodać zakładkę co najmniej dwóch pikseli źródłowych dla interpolacji.
+- [x] Potwierdzić GREEN. Odczytać realny PBF, zapisać lokalny plan i sprawdzić geometrię, liczbę kafelków, przewidywaną liczbę zapytań i bajtów przed pobieraniem rastrów.
+- [x] Commit `(feat) granica Krakowa i plan kafelkow mapy`.
 
 ## Zadanie 3: eksport rastrów i zagnieżdżonych poziomów
 
@@ -67,11 +67,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `prepare_sources(plan: dict, settings: dict) -> dict` zapisuje katalog źródeł i ich SHA; `export_raster_tile(tile: dict, sources: dict, settings: dict, out: Path) -> dict` zwraca poziomy kafelka. Pobieranie korzysta z istniejącego `fetch_area`, lecz każda partia ma własny stabilny katalog cache i mieści się w limitach.
 
-- [ ] Napisać `test_adjacent_tiles_share_heights_and_north_texture`, `test_nested_lods_preserve_nodata`, `test_source_windows_are_bounded`, `test_resume_and_changed_sources`. Syntetyczny gradient i RGB wykazują identyczne wysokości na brzegach, właściwą orientację, równość wspólnych węzłów LOD, zachowanie pojedynczej dziury i brak odczytu całej mozaiki.
-- [ ] Potwierdzić RED: `uv run --group geodata pytest tests/viz/city/test_rasters.py -q`.
-- [ ] Zaimplementować reprojekcję na wspólną lokalną siatkę z okien źródłowych; jednorazowy bufor nie przekracza limitu mozaiki istniejącego eksportera. Niższe wysokości pobierać z węzłów nadrzędnych; maski zachowują brak pokrycia we wnętrzu większej komórki, nie tylko na jej narożnikach. Tekstury downsamplować z właściwą maską i zakładką, żeby nie wprowadzać szwów. Źródła WCS i ich rozdzielczości pochodzą z konfiguracji; cache sprawdza parametry i SHA.
-- [ ] Potwierdzić GREEN i regresję `tests/viz/test_export_terrain.py` oraz `tests/ingest/test_geoportal.py`. Wygenerować lokalny zestaw 2 × 2 sąsiednich kafelków obejmujący istniejący wycinek; zapisać statystyki pamięci etapu.
-- [ ] Commit `(feat) okienkowy eksport rastrów miasta i poziomow LOD`.
+- [x] Napisać `test_adjacent_tiles_share_heights_and_north_texture`, `test_nested_lods_preserve_nodata`, `test_source_windows_are_bounded`, `test_resume_and_changed_sources`. Syntetyczny gradient i RGB wykazują identyczne wysokości na brzegach, właściwą orientację, równość wspólnych węzłów LOD, zachowanie pojedynczej dziury i brak odczytu całej mozaiki.
+- [x] Potwierdzić RED: `uv run --group geodata pytest tests/viz/city/test_rasters.py -q`.
+- [x] Zaimplementować reprojekcję na wspólną lokalną siatkę z okien źródłowych; jednorazowy bufor nie przekracza limitu mozaiki istniejącego eksportera. Niższe wysokości pobierać z węzłów nadrzędnych; maski zachowują brak pokrycia we wnętrzu większej komórki, nie tylko na jej narożnikach. Tekstury downsamplować z właściwą maską i zakładką, żeby nie wprowadzać szwów. Źródła WCS i ich rozdzielczości pochodzą z konfiguracji; cache sprawdza parametry i SHA.
+- [x] Potwierdzić GREEN i regresję `tests/viz/test_export_terrain.py` oraz `tests/ingest/test_geoportal.py`. Wygenerować lokalny zestaw 2 × 2 sąsiednich kafelków obejmujący istniejący wycinek; zapisać statystyki pamięci etapu.
+- [x] Commit `(feat) okienkowy eksport rastrów miasta i poziomow LOD`.
 
 ## Zadanie 4: warstwy OSM, publikacja paczki i CLI
 
@@ -79,11 +79,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `export_osm_tile(tile: dict, features: list, terrain: dict, settings: dict, out: Path) -> dict`; `check_coverage(manifest: dict, root: Path) -> dict`; `publish_city(staging: Path, destination: Path) -> dict`; `cli.main()`. Nowa komenda `export-city --stage plan|fetch|export|check|all --config PATH [--resume] [--tile ID]`. Selekcja `--tile` tworzy jawnie niekompletną paczkę testową i nie może podmienić kompletnego indeksu miasta.
 
-- [ ] Napisać testy: przycięcie warstw do kafelków/poziomów, otwory w wodzie, zgodność z lokalną triangulacją terenu, brak ponownego czytania PBF dla każdego kafelka; błędny SHA, przerwanie publikacji, zmiana configu przy resume i coverage z brakującym kafelkiem. `test_failed_publish_preserves_previous_city` wymaga niezmienionych bajtów starego indeksu i plików po zasymulowanym błędzie.
-- [ ] Potwierdzić RED: `uv run --group geodata pytest tests/viz/city/test_layers.py tests/viz/city/test_bundle.py tests/viz/city/test_cli.py -q`.
-- [ ] Użyć jednego snapshotu obiektów OSM oraz indeksu przestrzennego; eksportować każdą warstwę kafelka osobno, z krokami i wysokościami danego LOD. Poziomy 0/1 zachowują wszystkie obecne klasy, 2/3 mogą pomijać footway/path/steps i upraszczać obrysy z tolerancją nie większą niż połowa kroku geometrii. Sprawdzić SHA i limity plików przed atomowym zastąpieniem indeksu; zapisać coverage NMT/RGB miasta i replayu oraz błędy źródeł. Uzupełnić entry point i walidację etapów CLI.
-- [ ] Potwierdzić GREEN oraz regresje `test_export_osm.py`, `test_osm_layers.py` i `tests/ingest/test_osm.py`. `export-city --stage check` odmawia kompletności po usunięciu jednego wymaganego kafelka.
-- [ ] Commit `(feat) paczka miasta z OSM coverage i wznawialnym eksportem`.
+- [x] Napisać testy: przycięcie warstw do kafelków/poziomów, otwory w wodzie, zgodność z lokalną triangulacją terenu, brak ponownego czytania PBF dla każdego kafelka; błędny SHA, przerwanie publikacji, zmiana configu przy resume i coverage z brakującym kafelkiem. `test_failed_publish_preserves_previous_city` wymaga niezmienionych bajtów starego indeksu i plików po zasymulowanym błędzie.
+- [x] Potwierdzić RED: `uv run --group geodata pytest tests/viz/city/test_layers.py tests/viz/city/test_bundle.py tests/viz/city/test_cli.py -q`.
+- [x] Użyć jednego snapshotu obiektów OSM oraz indeksu przestrzennego; eksportować każdą warstwę kafelka osobno, z krokami i wysokościami danego LOD. Poziomy 0/1 zachowują wszystkie obecne klasy, 2/3 mogą pomijać footway/path/steps i upraszczać obrysy z tolerancją nie większą niż połowa kroku geometrii. Sprawdzić SHA i limity plików przed atomowym zastąpieniem indeksu; zapisać coverage NMT/RGB miasta i replayu oraz błędy źródeł. Uzupełnić entry point i walidację etapów CLI.
+- [x] Potwierdzić GREEN oraz regresje `test_export_osm.py`, `test_osm_layers.py` i `tests/ingest/test_osm.py`. `export-city --stage check` odmawia kompletności po usunięciu jednego wymaganego kafelka.
+- [x] Commit `(feat) paczka miasta z OSM coverage i wznawialnym eksportem`.
 
 ## Zadanie 5: wspólny sampler powierzchni i zgodność starego replayu
 
@@ -91,11 +91,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `IReplaySurface` udostępnia `Rect Bounds`, `bool Contains(float x,float z)`, `bool TryHeight(float x,float z,out float y)`, `float SpacingAt(float x,float z)` i `event Action<Rect> Changed`. `TerrainSurface` implementuje ten kontrakt; statyczne `TerrainSurface.TryGround` przyjmuje `IReplaySurface`, zachowując dotychczasowe zachowanie poza granicą starego wycinka. `CitySurface.SetTile(string id,int lod,TerrainSurface tile,int[] indices)` rejestruje rzeczywiste trójkąty renderowanego kafelka i emituje zmianę obszaru; `indices` obejmuje zszyte brzegi. `CitySurface` nie zależy od tekstur.
 
-- [ ] Dodać `FourTileCornerUsesValidNeighbour`, `HeightMatchesRenderedTriangles`, `LodChangeEmitsAffectedBounds`, `TextureEvictionDoesNotResetHeight`. Sprawdzić narożnik czterech kafelków z dziurą w jednym, wierzchołki wspólnych krawędzi i interpolację wewnątrz zszytych trójkątów. Stare testy nadal muszą się kompilować.
-- [ ] Uruchomić testy EditMode przez MCP i zapisać RED.
-- [ ] Wprowadzić kontrakt bez przenoszenia logiki eksportu do C#. Sampler wybiera komórkę/triangulację faktycznie wyświetlanego kafelka, a przy poprawnej wspólnej krawędzi sprawdza sąsiadów. Nie traktuje niewczytanej tekstury jako braku wysokości. Densyfikacja tras używa `SpacingAt` na odcinku, zamiast globalnego `Size` jednej siatki.
-- [ ] Sprawdzić kompilację, GREEN nowych testów oraz regresje `TerrainSurfaceTests`, `OsmViewTests`, `CityModelsTests`, `CameraRigTests` i podstawowego replayu.
-- [ ] Commit `(feat) wspolny sampler terenu dla replayu i kafelkow miasta`.
+- [x] Dodać `FourTileCornerUsesValidNeighbour`, `HeightMatchesRenderedTriangles`, `LodChangeEmitsAffectedBounds`, `TextureEvictionDoesNotResetHeight`. Sprawdzić narożnik czterech kafelków z dziurą w jednym, wierzchołki wspólnych krawędzi i interpolację wewnątrz zszytych trójkątów. Stare testy nadal muszą się kompilować.
+- [x] Uruchomić testy EditMode przez MCP i zapisać RED.
+- [x] Wprowadzić kontrakt bez przenoszenia logiki eksportu do C#. Sampler wybiera komórkę/triangulację faktycznie wyświetlanego kafelka, a przy poprawnej wspólnej krawędzi sprawdza sąsiadów. Nie traktuje niewczytanej tekstury jako braku wysokości. Densyfikacja tras używa `SpacingAt` na odcinku, zamiast globalnego `Size` jednej siatki.
+- [x] Sprawdzić kompilację, GREEN nowych testów oraz regresje `TerrainSurfaceTests`, `OsmViewTests`, `CityModelsTests`, `CameraRigTests` i podstawowego replayu.
+- [x] Commit `(feat) wspolny sampler terenu dla replayu i kafelkow miasta`.
 
 ## Zadanie 6: wybór LOD, zszywanie i rysowanie kafelków
 
@@ -103,11 +103,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `CityTileSelection.Select(CityManifest manifest,Camera camera) -> Dictionary<string,int>` zwraca żądany LOD; `CityTileView.Load(string root,CityManifest.Tile tile,int lod,Material ground,Material osm) -> CityTileView`; `CityTileView.SetMapStyle(bool on)`; `CityTileView.BuildIndices(TerrainSurface surface,int neighbourMask) -> int[]`. Maska oznacza N/E/S/W sąsiadów o jeden poziom rzadszych; tę samą listę trójkątów otrzymuje `CitySurface.SetTile`.
 
-- [ ] Napisać testy wyboru z histerezą, ograniczenia różnicy sąsiadów do jednego LOD i zgodności krawędzi; w testach szwu każde otwarte oczko po jednej stronie ma odpowiadającą krawędź po drugiej. Sprawdzić obiekt OSM przy NoData i styl po świeżym załadowaniu.
-- [ ] Potwierdzić RED nowych testów EditMode.
-- [ ] Wybrać poziom przez ekranową wielkość kafelka: początkowe progi 512/256/128 px, histereza 15%; wyrównać różnicę sąsiadów do maksymalnie 1. Zszywać granice przez zgodną triangulację, nie przez zakrywanie szczeliny pionową ścianą. Wysokości, OSM i sampler przełączać jako jeden gotowy zestaw; w trakcie przygotowania pozostawić stary poziom.
-- [ ] Potwierdzić GREEN na syntetycznym zestawie 2 × 2, obejrzeć w Unity styk LOD na pochyłym terenie i sprawdzić konsolę.
-- [ ] Commit `(feat) poziomy szczegolowosci i zszywanie kafelkow miasta`.
+- [x] Napisać testy wyboru z histerezą, ograniczenia różnicy sąsiadów do jednego LOD i zgodności krawędzi; w testach szwu każde otwarte oczko po jednej stronie ma odpowiadającą krawędź po drugiej. Sprawdzić obiekt OSM przy NoData i styl po świeżym załadowaniu.
+- [x] Potwierdzić RED nowych testów EditMode.
+- [x] Wybrać poziom przez ekranową wielkość kafelka: początkowe progi 512/256/128 px, histereza 15%; wyrównać różnicę sąsiadów do maksymalnie 1. Zszywać granice przez zgodną triangulację, nie przez zakrywanie szczeliny pionową ścianą. Wysokości, OSM i sampler przełączać jako jeden gotowy zestaw; w trakcie przygotowania pozostawić stary poziom.
+- [x] Potwierdzić GREEN na syntetycznym zestawie 2 × 2, obejrzeć w Unity styk LOD na pochyłym terenie i sprawdzić konsolę.
+- [x] Commit `(feat) poziomy szczegolowosci i zszywanie kafelkow miasta`.
 
 ## Zadanie 7: ograniczony cache, ładowanie i integracja sceny
 
@@ -115,11 +115,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `CityView.Load(string manifestPath,Material ground,Material osm) -> CityView`, właściwość `CitySurface Surface`, `Tick(Camera camera)`, `SetMapStyle(bool on)`. `CityTileCache` używa tożsamości `(generation,id,lod)` i tokenu żądania; limit odnosi się do rzeczywistych żywych zasobów, także oczekujących na zwolnienie. `ReplayApp` otrzymuje `bool loadCity` i `string cityFile`; publiczna `Surface` ma typ `IReplaySurface`.
 
-- [ ] Dodać `LateLoadCannotResurrectEvictedTile`, `CacheAccountsPendingReleases`, `MissingFineTileKeepsOverview`, `StyleChangeAppliesToFutureLoads`. Testy wielokrotnie przesuwają żądany obszar przy pełnym cache i sprawdzają brak wycieku oraz poprawność tokenów.
-- [ ] Potwierdzić RED przez EditMode.
+- [x] Dodać `LateLoadCannotResurrectEvictedTile`, `CacheAccountsPendingReleases`, `MissingFineTileKeepsOverview`, `StyleChangeAppliesToFutureLoads`. Testy wielokrotnie przesuwają żądany obszar przy pełnym cache i sprawdzają brak wycieku oraz poprawność tokenów.
+- [x] Potwierdzić RED przez EditMode.
 - [ ] Wczytać i zweryfikować poziom ogólny, potem ładować szczegóły kolejką z budżetem 4 ms; odczyt plików oddzielić od tworzenia obiektów Unity. Limity z zadania 1 stosować do sumy materiałów, obu wariantów tekstury i siatek; odległe szczegóły zwalniać. Kamera początkowo obejmuje granice miasta; stary tryb nadal ładuje `terrainFile`/`osmFile`. Nie zapisywać sceny podczas Play ani nie zmieniać cudzych assetów.
-- [ ] Potwierdzić GREEN, kompilację i działanie w scenie na małej paczce; wykonać dwa odczyty pozycji/czasu w Play potwierdzające ruch, przełączenie stylu i powrót kamery do wcześniej wypartego obszaru.
-- [ ] Commit `(feat) strumieniowanie kafelkow miasta w scenie replayu`.
+- [x] Potwierdzić GREEN, kompilację i działanie w scenie na małej paczce; wykonać dwa odczyty pozycji/czasu w Play potwierdzające ruch, przełączenie stylu i powrót kamery do wcześniej wypartego obszaru.
+- [x] Commit `(feat) strumieniowanie kafelkow miasta w scenie replayu`.
 
 ## Zadanie 8: odświeżanie obiektów i profile mostów
 
@@ -127,11 +127,11 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** `export_bridge_profiles(network: dict,features: list,sample_height,out: Path) -> dict` zapisuje profile z identyfikatorem segmentu trasy, punktami X/Z/Y, źródłem i statusem przyczółków. C# `BridgeProfiles.TryHeight(string segmentId,float x,float z,out float y)` wymaga kontekstu odcinka; brak jednoznacznego kontekstu nie podnosi pobliskiego GPS. `CityNetworkView.Bind(NetworkData network,IReplaySurface surface)` subskrybuje `Changed`, przebudowuje tylko dotkniętą geometrię i odświeża zależne obiekty.
 
-- [ ] Napisać `test_bridge_interpolates_verified_abutments`, `test_ambiguous_bridge_is_reported`, `PausedLodChangeRefreshesObjects`, `LowerCrossingRouteKeepsGroundHeight`. Sprawdzić zgodność Y trasy i autobusu na tym samym segmencie oraz niezmienione X/Z; dolna krzyżująca się trasa nie korzysta z profilu mostu.
-- [ ] Potwierdzić RED: Python `uv run --group geodata pytest tests/viz/city/test_bridges.py -q` i nowe testy EditMode.
-- [ ] W Pythonie wyznaczyć profile z mostowych obiektów OSM i wysokości przyczółków; zapisać jawne przybliżenie i diagnostykę przypadków niejednoznacznych. Istniejącą geometrię sieci wykorzystać do jednoznacznego przypisania odcinka bez przesuwania GPS na jezdnię. W Unity interpolować tylko profil właściwego odcinka; przy niejednoznaczności wyświetlić ostrzeżenie i ująć ograniczenie w raporcie. Subskrypcje zmian zwalniać w `OnDestroy`; obsłużyć aktualizację podczas pauzy.
-- [ ] Potwierdzić GREEN i realny przejazd przynajmniej przez jeden most dostępnego replayu. Sprawdzić etykiety, wybór pojazdu, oba warianty przystanku oraz brak dryfu wysokości po wielokrotnej zmianie LOD.
-- [ ] Commit `(feat) zgodne wysokosci obiektow i profile mostow w replayu miasta`.
+- [x] Napisać `test_bridge_interpolates_verified_abutments`, `test_ambiguous_bridge_is_reported`, `PausedLodChangeRefreshesObjects`, `LowerCrossingRouteKeepsGroundHeight`. Sprawdzić zgodność Y trasy i autobusu na tym samym segmencie oraz niezmienione X/Z; dolna krzyżująca się trasa nie korzysta z profilu mostu.
+- [x] Potwierdzić RED: Python `uv run --group geodata pytest tests/viz/city/test_bridges.py -q` i nowe testy EditMode.
+- [x] W Pythonie wyznaczyć profile z mostowych obiektów OSM i wysokości przyczółków; zapisać jawne przybliżenie i diagnostykę przypadków niejednoznacznych. Istniejącą geometrię sieci wykorzystać do jednoznacznego przypisania odcinka bez przesuwania GPS na jezdnię. W Unity interpolować tylko profil właściwego odcinka; przy niejednoznaczności wyświetlić ostrzeżenie i ująć ograniczenie w raporcie. Subskrypcje zmian zwalniać w `OnDestroy`; obsłużyć aktualizację podczas pauzy.
+- [x] Potwierdzić GREEN i realny przejazd przynajmniej przez jeden most dostępnego replayu. Sprawdzić etykiety, wybór pojazdu, oba warianty przystanku oraz brak dryfu wysokości po wielokrotnej zmianie LOD.
+- [x] Implementacja wysokości i profili mostów zapisana w 5666cef2 oraz c39813d1.
 
 ## Zadanie 9: pełne dane miasta, odbiór i dokumentacja
 
@@ -139,13 +139,17 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 **Interfejsy:** ukończona komenda `export-city` z zadania 4 i paczka zgodna z `CityManifest`. Dokumentacja podaje źródła, rozdzielczości, wersję modelu mapy, katalogi, dokładne komendy i wynik `--stage check`.
 
-- [ ] Uruchomić `uv run --group geodata export-city --stage plan`, obejrzeć liczbę kafelków i przewidywany koszt; następnie `--stage all --resume`. Sprawdzić pełne pokrycie granicy miasta i raport braków źródłowych. W razie braku wymaganych danych zachować działającą paczkę i rozwiązać przyczynę; nie oznaczać #57 jako ukończonego dla wycinka.
-- [ ] Uruchomić `uv run --group geodata --group visualization pytest -q` i `uv run ruff check src tests`; uruchomić cały zestaw Unity EditMode przez MCP. Sprawdzić również stary `BusReplay` i próbny teren, bez nadpisywania cudzych danych/scen. Nie przypisywać starych błędów whitespace w `ShelterGlass.mat` do zakresu zadania.
-- [ ] Otworzyć pełną paczkę w Unity: widok miasta i zbliżenia centrum, Nowej Huty, zachodu i południa. Sprawdzić ruch w dwóch różnych chwilach, pauzę/przewijanie, wybór autobusu, most, styl, szwy LOD i brak błędów konsoli.
-- [ ] Na tym samym sprzęcie i rozdzielczości zapisać czas ładowania, pamięć procesu/tekstur/geometrii, liczbę kafelków, trójkątów, pojazdów i draw calls oraz medianę/p95 czasu klatki. Każdy z widoków ogólny/bliski/ruch kamery mierzyć przez 30 s po 5 s stabilizacji, powtórzyć przejazd po rozgrzaniu cache. Cel p95 ≤33,3 ms; jeśli nieosiągnięty, dostroić parametry, ponowić te same pomiary i podać faktyczne ograniczenia.
-- [ ] Zapisać zrzuty i dokumentację odtworzenia, w tym pochodzenie granicy, coverage NMT/RGB i ograniczenia mostów. Odhaczyć tylko potwierdzone punkty toru U. Dopisać wpis dziennika z autorem, commitami, decyzjami i rzeczywistymi wynikami.
-- [ ] Sprawdzić diff ograniczony do zadania, brak danych w indeksie Git i brak zmian `TEMAT.md`, cudzej specyfikacji i assetów; commit `(docs) mapa calego Krakowa instrukcja i wyniki odbioru`. Gotowość do zamknięcia #57 wynika z pełnego pokrycia i odbioru, nie z samego istnienia kodu.
+- [x] Uruchomić `uv run --group geodata export-city --stage plan`, obejrzeć liczbę kafelków i przewidywany koszt; następnie `--stage all --resume`. Sprawdzić pełne pokrycie granicy miasta i raport braków źródłowych. W razie braku wymaganych danych zachować działającą paczkę i rozwiązać przyczynę; nie oznaczać #57 jako ukończonego dla wycinka.
+- [x] Uruchomić `uv run --group geodata --group visualization pytest -q` i `uv run ruff check src tests`; uruchomić cały zestaw Unity EditMode przez MCP. Sprawdzić również stary `BusReplay` i próbny teren, bez nadpisywania cudzych danych/scen. Nie przypisywać starych błędów whitespace w `ShelterGlass.mat` do zakresu zadania.
+- [x] Otworzyć pełną paczkę w Unity: widok miasta i zbliżenia centrum, Nowej Huty, zachodu i południa. Sprawdzić ruch w dwóch różnych chwilach, pauzę/przewijanie, wybór autobusu, most, styl, szwy LOD i brak błędów konsoli.
+- [x] Na tym samym sprzęcie i rozdzielczości zapisać czas ładowania, pamięć procesu/tekstur/geometrii, liczbę kafelków, trójkątów, pojazdów i draw calls oraz medianę/p95 czasu klatki. Każdy z widoków ogólny/bliski/ruch kamery mierzyć przez 30 s po 5 s stabilizacji, powtórzyć przejazd po rozgrzaniu cache. Cel p95 ≤33,3 ms; jeśli nieosiągnięty, dostroić parametry, ponowić te same pomiary i podać faktyczne ograniczenia.
+- [x] Zapisać zrzuty i dokumentację odtworzenia, w tym pochodzenie granicy, coverage NMT/RGB i ograniczenia mostów. Odhaczyć tylko potwierdzone punkty toru U. Dopisać wpis dziennika z autorem, commitami, decyzjami i rzeczywistymi wynikami.
+- [x] Sprawdzić diff ograniczony do zadania, brak danych w indeksie Git i brak zmian `TEMAT.md`, cudzej specyfikacji i assetów; commit `(docs) mapa calego Krakowa instrukcja i wyniki odbioru`. Gotowość do zamknięcia #57 wynika z pełnego pokrycia i odbioru, nie z samego istnienia kodu.
 
 ## Samokontrola planu
 
 Każda część specyfikacji ma zadanie: granica i plan (2), kontrakt (1), rastry (3), OSM/publikacja/coverage (4), wspólne wysokości (5), LOD/szwy (6), cache/scena (7), obiekty/mosty (8), pełny Kraków i pomiary (9). Pięć przypadków z Review Focus ma wskazane testy. Wszystkie nowe interfejsy są zdefiniowane powyżej; brak placeholderów oznaczających odłożone decyzje. Bieżący plik jest planem, a nie dowodem wykonania którejkolwiek implementacji lub pomiarów.
+
+## Stan odbioru 21.10.2026
+
+Pełne dane i funkcje są wdrożone, testy oraz przegląd kodu przechodzą. Niezaznaczony krok rozdzielenia IO od tworzenia obiektów nie został spełniony: odczyt i budowa całego kafelka nadal mogą przekroczyć 4 ms. Cel p95 33,3 ms pozostaje otwarty; pomiary i ograniczenia są częścią [UNITY_CITY.md](../../UNITY_CITY.md). Checkboxy odbioru odnoszą się do faktycznie wykonanych prób, bez deklarowania płynności na podstawie samych testów.

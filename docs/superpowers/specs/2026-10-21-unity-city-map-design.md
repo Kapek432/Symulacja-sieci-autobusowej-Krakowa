@@ -1,6 +1,6 @@
 # Issue #57 — teren i mapa całego Krakowa w Unity
 
-Status: kierunek i niniejsza specyfikacja zatwierdzone przez użytkownika 21.10.2026. Issue: [#57](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/57).
+Status: kierunek i specyfikacja zatwierdzone 21.10.2026; pełna mapa wdrożona i pokrycie potwierdzone. Cel wydajności pozostaje otwarty; wyniki i ograniczenia w [UNITY_CITY.md](../../UNITY_CITY.md). Issue: [#57](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/57).
 
 ## Cel i granice
 

@@ -1,5 +1,7 @@
 # Ulice, chodniki, zieleń i woda z OSM: wycinek linii 179
 
+**Aktualizacja #57:** scena `BusReplayTerrain` domyślnie pokazuje całe miasto. Poniższa instrukcja opisuje zachowany tryb wycinka; dla nowej mapy użyj [UNITY_CITY.md](UNITY_CITY.md). Aby obejrzeć wycinek, wyłącz `ReplayApp.loadCity` przed Play.
+
 Issue #5. Scena **`unity/Assets/Scenes/BusReplayTerrain.unity`** nakłada na teren NMT z ortofotomapą ([UNITY_TERRAIN.md](UNITY_TERRAIN.md)) warstwy OpenStreetMap w stylu mapy: białe jezdnie z szarą obwódką, beżowe chodniki i ścieżki, zielone tereny zielone i niebieską wodę. Ortofotomapa jest wtedy przygaszona i odbarwiona, a trasy dostają kontrastowy pomarańczowy kolor. To wyłącznie wizualizacja: graf GTFS, `network.json` i DES się nie zmieniają.
 
 ![Wycinek z warstwami OSM, widok z ok. 650 m](images/osm_179_overview.png)
