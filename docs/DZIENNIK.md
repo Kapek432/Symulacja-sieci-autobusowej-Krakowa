@@ -32,6 +32,33 @@ Zasady:
 ---
 
 
+## 2026-10-22 — S3: częstotliwość 179 i przebudowa obiegów (M5, #31)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** f51ce942d54d — implementacja S3, testy, protokoły oraz wyniki; wpis dziennika w osobnym commicie dokumentacji.
+
+Zrobione:
+
+- Dodano `baseline`, `reblock_control`, `fewer` i `more`, pełne plany dnia/wariantu, lineage, domknięcie oryginalnych bloków i deterministyczną przebudowę z terminalami oraz obrotem 360 s. CRN mapuje zachowane kursy i zdarzenia po ID; nowe kursy mają niezależne stabilne strumienie z lokalnymi parametrami.
+- Wykonano S3 na sześciu i 27 liniach, interwencja na 179, dni 06/08/14.10.2026, N=30 na każdy dzień. Łącznie 180 sparowanych replikacji, 720 realizacji i 41 003 460 zdarzeń. Wyniki, hashe i ograniczenia: [WYNIKI_M5.md](WYNIKI_M5.md); komendy odtworzenia i aktualizacji: [SCENARIUSZE.md](SCENARIUSZE.md).
+
+Decyzje:
+
+- Główna referencja to kontrola przebudowy, a GTFS pokazuje efekt całkowity: samo przeplanowanie zwiększa medianę opóźnienia 179 o 26,78 s. Nie przypisujemy tego efektu samej częstotliwości. Wariant częstszy wobec kontroli skraca W o 18,70 s, ale zwiększa medianę opóźnienia o 23,90 s; przydział algorytmu rośnie z 13 do 17 bloków. To kompromis warunkowy na modelu, nie empiryczna prognoza korzyści ani optimum floty.
+- Zakres 27 linii uruchomiono po technicznym pomiarze trzech dni N=1: estymacja pełnego przebiegu 989,46 s z zapasem inicjalizacji, poniżej limitu 20 min. Nie dobierano seedów ani interwencji na podstawie efektów.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 499/499; `uv run ruff check src tests`: bez uwag. Testy obejmują oba kierunki, bloki mieszane, brak terminala/obrotu, horyzont GTFS, mapowanie CRN, własne plany, referencje, NaN, SHA i resume.
+- Wszystkie 180 partycji przeszły SHA. Pełne audyty dnia/wariantu mają poprawnych poprzedników, terminale i minimalny obrót; zdarzenia pierwszej replikacji każdego dnia odpowiadają własnym planom. Wznowienie ukończonego korytarza zachowało wszystkie 90 plików zdarzeń bez ponownego zapisu. Sprawdzono raport i wykresy obu zakresów.
+- Jeden niezależny przegląd całości: naprawiono po RED→GREEN audyt rezerw z niewłaściwej sieci, pomijanie dni z NaN na wykresie i etykiety pojedynczej referencji innej niż baseline; pełna regresja po poprawkach zaliczona.
+
+Otwarte / dalej:
+
+- S4/S5 i analizy złożoności M5 pozostają otwarte. Drobna optymalizacja: ponowna weryfikacja SHA i odczyt planów przy każdej realizacji; obecne kontrole integralności zachowane. Brak kosztów pieniężnych, pracy kierowców i zajezdni, sprzężenia popytu/pojemności/kongestii. Nowa kalibracja wymaga ponowienia całego kompletu wariantów.
+
+
 
 ## 2026-10-21 — oddzielne sceny wycinka i całego Krakowa (U, #57)
 
