@@ -2,7 +2,7 @@
 
 ## Zakres ukończonego eksperymentu
 
-Ukończono infrastrukturę #27, metryki #28, pierwszy eksperyment S1 (#29) i S2 na korytarzu oraz 27 liniach (#30). Nie oznacza to ukończenia całego M5: S3–S5 oraz analizy progu, kaskad i zbijania pozostają otwarte. Instrukcja uruchamiania i aktualizacji: [SCENARIUSZE.md](SCENARIUSZE.md).
+Ukończono infrastrukturę #27, metryki #28, pierwszy eksperyment S1 (#29) i S2 na korytarzu oraz 27 liniach (#30), a także S3 (#31) w obu zakresach. Nie oznacza to ukończenia całego M5: S4–S5 oraz analizy progu, kaskad i zbijania pozostają otwarte. Instrukcja uruchamiania i aktualizacji: [SCENARIUSZE.md](SCENARIUSZE.md).
 
 Eksperyment `m5-s1-v1` wykonano 21.10.2026 dla linii 179, 169, 174, 173, 144 i 124 na rozkładach dni 06/08/14.10.2026. Użyto zamrożonej migawki `data/processed/calib/m3-a-corridor-v2` oraz rejestru `data/processed/validation/m4-scaleout-v2/registries/batch-017` w trybie `post_route_fit`. To modele po indywidualnych fitach M4, nie pierwotne zamrożone predykcje LOO. Pomocnicza migawka scaleout-support nie jest zgodna z tożsamością wsparcia rejestru i nie zastępuje wejścia wybranego przez audyt.
 
@@ -60,7 +60,7 @@ Duże wartości wynikają ze skalowania całej przerwy GTFS, także długich prz
 
 W zamrożonym modelu korytarza obecny zapas silnie ogranicza propagację opóźnień: jego skrócenie o połowę pogarsza wyniki znacznie mocniej, niż wydłużenie o połowę je poprawia. Jest to wniosek warunkowy na modelu M4, jego ograniczeniach jakości predykcji oraz użytych rozkładach. Nie jest empirycznym pomiarem efektu zmiany organizacji komunikacji.
 
-Nowe dni najpierw służą ocenie zamrożonego modelu. Jeśli zostanie przyjęta nowa kalibracja, baseline i scenariusze należy ponowić razem dla nowej wersji danych/modelu; kod i YAML interwencji pozostają do wykorzystania. S2 (#30) ukończono w eksperymentach opisanych poniżej. Następne zadanie M5 to #31 (częstotliwość ze spójną przebudową łańcuchów).
+Nowe dni najpierw służą ocenie zamrożonego modelu. Jeśli zostanie przyjęta nowa kalibracja, baseline i scenariusze należy ponowić razem dla nowej wersji danych/modelu; kod i YAML interwencji pozostają do wykorzystania. S2 (#30) ukończono w eksperymentach opisanych poniżej. S3 (#31) opisano poniżej; otwarte pozostają S4/S5 i analizy złożoności.
 
 ## Sprawdzenie implementacji
 
@@ -111,3 +111,49 @@ Wniosek: lokalny półgodzinny skok czasu przejazdu pozostawia w modelu skutki p
 - Wszystkie 180 par przeszły kontrolę SHA, zgodności kluczy/seedów i dokładnej tożsamości wariantu zerowego. Monotoniczność wymuszenia potwierdzono z tolerancją 1 µs; największe ujemne różnice zaokrągleń wyniosły około 1,52 ns i wynikają z sumowania/subtrakcji prefiksów w szybkiej ścieżce. Nie wpływają na próg 30 s ani wnioski.
 - Wznowienie ukończonego korytarza zachowało wszystkie 90 plików zdarzeń bez ponownego zapisu. Wykresy obu zakresów sprawdzono wizualnie.
 - 49 testów M5, w tym 14 nowych dla S2; pełna regresja 446 testów zaliczona. Ruff i `git diff --check` bez uwag. Uwagę niezależnego przeglądu dotyczącą przypięcia mapy do SHA wejść analizy odtworzono RED i poprawiono GREEN. Optymalizacja budowania zbiorów macierzy zachowała wszystkie miary rzeczywistej pary smoke.
+
+## S3 — częstotliwość i przebudowa obiegów (#31, 22.10.2026)
+
+Zrealizowano dwa pełne eksperymenty: korytarz sześciu linii i podzbiór 27 linii, w obu interwencja na 179 w dwóch kierunkach. Zamrożona migawka `m3-a-corridor-v2`, rejestr `m4-scaleout-v2/registries/batch-017`, silnik fast (gamma=0), seed bazowy 405, dni 06/08/14.10.2026, po 30 replikacji i cztery warianty. W każdym zakresie jest 90 kompletnych sparowanych replikacji i 360 realizacji; nie są to wyniki smoke.
+
+### Rozkład i zasoby
+
+Interwencja dotyczy odjazdów 05:00–23:00; grupowanie po linii, kierunku i pełnym wzorcu przystanków. Usuwamy co czwarty kurs wewnętrzny albo dodajemy kurs w połowie co czwartej dodatniej przerwy, z zachowaniem skrajnych kursów i kursów poza oknem. Statystyki poniżej dotyczą całej doby. Oryginalny GTFS jest punktem odniesienia dla całkowitego efektu; główne efekty częstotliwości odnoszą się do `reblock_control`, czyli tego samego rozkładu z przebudowanymi obiegami.
+
+We wszystkich trzech dniach statystyki rozkładowe 179 są identyczne:
+
+- `baseline`: 246 kursów (0,00% względem GTFS), 15 bloków, szczyt 12 równoczesnych kursów; mediana/p90 odstępu 600,00/600,00 s; suma czasów kursów 152,90 h i zajęcia bloków 236,85 h.
+- `reblock_control`: 246 kursów (0,00% względem GTFS), 13 bloków, szczyt 12 równoczesnych kursów; mediana/p90 odstępu 600,00/600,00 s; suma czasów kursów 152,90 h i zajęcia bloków 206,48 h.
+- `fewer`: 188 kursów (-23,58% względem GTFS), 11 bloków, szczyt 10 równoczesnych kursów; mediana/p90 odstępu 600,00/1200,00 s; suma czasów kursów 116,50 h i zajęcia bloków 176,18 h.
+- `more`: 305 kursów (23,98% względem GTFS), 17 bloków, szczyt 16 równoczesnych kursów; mediana/p90 odstępu 420,00/600,00 s; suma czasów kursów 189,80 h i zajęcia bloków 267,38 h.
+
+Bloki wyznacza deterministyczny algorytm zachłanny, wymagający tego samego terminala i co najmniej 360 s obrotu. Liczba bloków nie jest dowodem minimalnej floty. Szczyt jednoczesnych kursów nie uwzględnia obrotów ani przejazdów technicznych; zajęcie bloku obejmuje jego przerwy w zakresie, bez pracy zajezdni i kierowców. Parametr 360 s jest założeniem operacyjnym, nie ponownym fitem parametru pętli.
+
+### Efekt częstotliwości na 179
+
+Efekt = wariant minus `reblock_control`. Najpierw liczymy statystykę dnia/replikacji, następnie równo ważymy trzy dni i bootstrapujemy całe sparowane replikacje (1000 losowań, 95% CI Monte Carlo). To zmiana średniej dziennych statystyk, nie wspólna mediana wszystkich dni.
+
+- `fewer`: W: efekt 134,00 s, CI [133,22; 134,76] s; wartość wariantu 418,03 s; mediana opóźnienia: efekt -12,87 s, CI [-14,85; -10,83] s; wartość wariantu 208,33 s; p90 opóźnienia: efekt -19,50 s, CI [-22,42; -16,47] s; wartość wariantu 456,69 s; sigma_e: efekt 8,74 s, CI [6,73; 10,88] s; wartość wariantu 118,49 s.
+- `more`: W: efekt -18,70 s, CI [-20,51; -16,97] s; wartość wariantu 265,33 s; mediana opóźnienia: efekt 23,90 s, CI [21,08; 26,71] s; wartość wariantu 245,11 s; p90 opóźnienia: efekt 72,83 s, CI [59,00; 87,57] s; wartość wariantu 549,02 s; sigma_e: efekt 77,72 s, CI [66,41; 89,28] s; wartość wariantu 187,47 s.
+
+### Wpływ samej przebudowy i zakresu sieci
+
+- Sama przebudowa wobec GTFS, W: 3,98 s, CI [3,32; 4,68] s.
+- Sama przebudowa wobec GTFS, mediana opóźnienia: 26,78 s, CI [23,96; 29,39] s.
+- Sama przebudowa wobec GTFS, p90 opóźnienia: 43,29 s, CI [38,20; 48,58] s.
+- Sama przebudowa wobec GTFS, sigma_e: 21,06 s, CI [17,98; 24,35] s.
+
+Wyniki efektów 179 w obu zakresach są zgodne do maksymalnej różnicy 5.43e-11 s dla metryk sekundowych. Kontrola zdarzeń pierwszej replikacji każdego dnia wykazała maksymalną zmianę opóźnienia linii poza 179 względem baseline 2.56e-09 s. Przy gamma=0 i braku innych linii w przebudowanych blokach nie ma mechanizmu oddziaływania dodanych autobusów przez ruch uliczny; różnice na nietkniętych liniach mieszczą się w tolerancji numerycznej 1 µs. Nie przedstawiamy podzbioru 27 linii jako całej sieci Krakowa.
+
+### Artefakty i weryfikacja
+
+- `corridor`: `data/processed/scenarios/m5-s3-corridor-v1`, 8 327 250 zdarzeń; manifest SHA-256 `cad388610e2fe407aa146350fc00e7858497703f3ce09626714edd20cd24de3f`; analiza `metrics-7b37622e3b02b5fd`, SHA `73e13f1b220cea2ad5f7152d3556f04767d35e578ce76afba5c25c331a01ddc3`. Czas pełnego polecenia 246,69 s (oba zakresy wykonywane równolegle).
+- `network27`: `data/processed/scenarios/m5-s3-network27-v1`, 32 676 210 zdarzeń; manifest SHA-256 `27a37f3ce039fbd4ff92742d5e724a00e3903409ef5d33ae1f0bee117bd858b4`; analiza `metrics-557221e18f8b70ca`, SHA `b5338c05ec364bc835de3827f5eb0a7a68680d2b7da4a1d680a28eb156114a49`. Czas pełnego polecenia 780,79 s (oba zakresy wykonywane równolegle).
+
+Raporty HTML znajdują się w `reports/<analiza>/index.html`; `resources.csv`, `frequency-headways.png`, `frequency-blocks.png`, `effects.png` i `sigma-position.png` pokazują zasoby i efekty. Plany są osobne dla dnia/wariantu, z lineage i audytem w partycji wejść. `checks.json` zawiera kontrolę SHA wszystkich 180 par obu zakresów, liczebności, kluczy własnych planów dla pierwszej replikacji każdego dnia oraz zgodności terminali i obrotów całych zapisanych audytów. Dane i obrazy pozostają lokalne w ignorowanym `data/`.
+
+CRN zachowuje istniejące losowania po identyfikatorach kursu/zdarzenia, a nowe kursy mają niezależne strumienie z lokalnymi parametrami; efekt dnia i u są wspólne. Testy odtwarzają też zmianę liczby i kolejności zdarzeń, mieszane bloki, odrzucenie brakującego zakresu i horyzontu, uszkodzenie poprawnego Parquet oraz wznowienie. Pełna regresja: 499 testów, w tym 26 nowych; Ruff bez uwag. Niezależny przegląd wykrył błędny audyt rezerw starej sieci i pomijanie dni bez wsparcia na wykresie; oba naprawiono po odtworzeniu w testach RED→GREEN. Poprawiono też etykietę dozwolonej pojedynczej referencji innej niż baseline. Pozostaje drobna optymalizacja powtarzanej kontroli SHA/odczytu planów; obecne sprawdzanie integralności pozostaje włączone.
+
+### Interpretacja i ograniczenia
+
+W tym eksperymencie częstszy wariant skraca W o 18,70 s względem kontroli (CI [−20,51; −16,97] s), ale zwiększa medianę opóźnienia o 23,90 s i sigma_e o 77,72 s. Algorytm przydziela mu 17 zamiast 13 bloków linii 179. Rzadszy wariant zwiększa W o 134,00 s, mimo niższej mediany opóźnienia. Nie ma więc wspólnego polepszenia wszystkich miar. Większa liczba kursów skraca rozkładowe odstępy, lecz jej wpływ na rozrzut i opóźnienia wynika także z przyjętych obiegów i reguły pętli. Właśnie dlatego pokazujemy osobno kontrolę przebudowy. CI opisuje niepewność Monte Carlo warunkową na zamrożonym modelu i trzech dniach; nie uwzględnia błędu kalibracji, reprezentatywności dni ani niepewności algorytmu obiegów. W przybliża oczekiwanie losowo przychodzących pasażerów na kompletnych odstępach, bez popytu, pojemności i czasu wymiany pasażerów. Nie szacujemy zmian kongestii, kosztu pieniężnego ani minimalnej floty. Po nowej kalibracji cały baseline, kontrolę i oba warianty należy przeliczyć razem.

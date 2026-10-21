@@ -32,43 +32,51 @@ def summarize_effects(metrics, protocol):
         if set(indexed.index) != set(expected):
             raise ValueError("niekompletne sparowane replikacje/dni/warianty")
         values = indexed.value.unstack("variant")
-        baseline = values["baseline"]
-        for variant in [v.name for v in protocol.variants]:
-            difference = values[variant] - baseline
-            # Missing days are never silently reweighted to the available days.
-            effects = (
-                difference.groupby("replication")
-                .agg(lambda s: s.mean() if s.notna().all() else np.nan)
-                .reindex(range(protocol.replications))
-            )
-            absolute = (
-                values[variant]
-                .groupby("replication")
-                .agg(lambda s: s.mean() if s.notna().all() else np.nan)
-            )
-            ok = np.isfinite(effects).all()
-            if ok:
-                low, high = np.quantile(
-                    effects.to_numpy()[draws].mean(axis=1), [alpha, 1 - alpha]
+        for reference in protocol.references:
+            baseline = values[reference]
+            for variant in [v.name for v in protocol.variants]:
+                if protocol.references != ("baseline",) and variant == reference:
+                    continue
+                difference = values[variant] - baseline
+                # Missing days are never silently reweighted to the available days.
+                effects = (
+                    difference.groupby("replication")
+                    .agg(lambda s: s.mean() if s.notna().all() else np.nan)
+                    .reindex(range(protocol.replications))
                 )
-            else:
-                low, high = np.nan, np.nan
-            rows.append(
-                dict(zip(GROUPS, key))
-                | {
-                    "variant": variant,
-                    "value": float(absolute.mean())
-                    if absolute.notna().all()
-                    else np.nan,
-                    "effect": float(effects.mean()) if ok else np.nan,
-                    "ci_low": float(low),
-                    "ci_high": float(high),
-                    "n_replications": protocol.replications,
-                    "n_valid_replications": int(effects.notna().sum()),
-                    "n_days": len(protocol.days),
-                    "n": int(group.loc[group.variant.eq(variant), "n"].sum()),
-                    "status": "ok" if ok else "undefined_metric",
-                    "uncertainty": "Monte Carlo conditional on fixed model and days",
-                }
-            )
+                absolute = (
+                    values[variant]
+                    .groupby("replication")
+                    .agg(lambda s: s.mean() if s.notna().all() else np.nan)
+                )
+                ok = np.isfinite(effects).all()
+                if ok:
+                    low, high = np.quantile(
+                        effects.to_numpy()[draws].mean(axis=1), [alpha, 1 - alpha]
+                    )
+                else:
+                    low, high = np.nan, np.nan
+                rows.append(
+                    dict(zip(GROUPS, key))
+                    | {
+                        **(
+                            {"reference": reference}
+                            if protocol.references != ("baseline",)
+                            else {}
+                        ),
+                        "variant": variant,
+                        "value": float(absolute.mean())
+                        if absolute.notna().all()
+                        else np.nan,
+                        "effect": float(effects.mean()) if ok else np.nan,
+                        "ci_low": float(low),
+                        "ci_high": float(high),
+                        "n_replications": protocol.replications,
+                        "n_valid_replications": int(effects.notna().sum()),
+                        "n_days": len(protocol.days),
+                        "n": int(group.loc[group.variant.eq(variant), "n"].sum()),
+                        "status": "ok" if ok else "undefined_metric",
+                        "uncertainty": "Monte Carlo conditional on fixed model and days",
+                    }
+                )
     return pd.DataFrame(rows)

@@ -1,0 +1,51 @@
+name: s3-corridor-v1
+snapshot: data/processed/calib/m3-a-corridor-v2
+registry: data/processed/validation/m4-scaleout-v2/registries/batch-017
+model_mode: post_route_fit
+routes:
+- '179'
+- '169'
+- '174'
+- '173'
+- '144'
+- '124'
+days:
+- '2026-10-06'
+- '2026-10-08'
+- '2026-10-14'
+engine: fast
+base_seed: 405
+replications: 30
+smoke: false
+variants:
+- name: baseline
+- name: reblock_control
+  frequency:
+    routes:
+    - '179'
+    mode: control
+    every: 4
+    start_s: 18000
+    end_s: 82800
+    min_turnaround_s: 360
+- name: fewer
+  frequency:
+    routes:
+    - '179'
+    mode: thin
+    every: 4
+    start_s: 18000
+    end_s: 82800
+    min_turnaround_s: 360
+- name: more
+  frequency:
+    routes:
+    - '179'
+    mode: insert
+    every: 4
+    start_s: 18000
+    end_s: 82800
+    min_turnaround_s: 360
+references:
+- baseline
+- reblock_control

@@ -8,9 +8,9 @@
 
 Odpowiedzi na pytania badawcze z `TEMAT.md` przez kontrolowane eksperymenty: 3 scenariusze oparte na danych + 2 warunkowe, z replikacjami i CI. **S2/S3 także w wariancie sieciowym** (`scope=city` lub duży subset), nie tylko korytarz.
 
-## Stan realizacji (21.10.2026)
+## Stan realizacji (22.10.2026)
 
-Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. S3–S5 i analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
+Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. S4–S5 i analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
 
 ## Wejście
 
@@ -65,9 +65,9 @@ Dla S4/S5: siatka 2–3 wartości założenia + wykres wrażliwości.
 
 - [x] S1 na korytarzu: `m5-s1-v1`, N=30 na każdy z trzech dni; [wyniki i ograniczenia](../WYNIKI_M5.md)
 - [x] S2 na korytarzu: `m5-s2-corridor-v1`, N=30 na każdy z trzech dni
-- [ ] S3 na korytarzu
+- [x] S3 na korytarzu: `m5-s3-corridor-v1`, cztery warianty, N=30 na trzy dni
 - [x] S2 na dużym subsecie 27 linii z indywidualnymi parametrami M4: `m5-s2-network27-v1`, N=30 na trzy dni; ograniczenia `u.spatial=independent` i ucięcia obiegów opisano w wynikach
-- [ ] S3 na szerszym zakresie, jeśli wydajność pozwala
+- [x] S3 na podzbiorze 27 linii: `m5-s3-network27-v1`, N=30 na trzy dni; interwencja na 179, zasoby i kontrola przebudowy opisane w wynikach
 - [ ] S4, S5 z wrażliwością (korytarz wystarczy, jeśli city za drogie — ale nie wykreślamy S2 city)
 - [x] Baseline = model bazowy bez interwencji (te same seed’y)
 

@@ -30,16 +30,16 @@ Etapy te odczytują kompletne partycje zdarzeń i plany. Nie wymagają ponownego
 
 ## Definicje i ograniczenia
 
-- Efekt = scenariusz minus baseline. Dla opóźnienia, sigma_e i oczekiwania wartość ujemna oznacza obniżenie miary; dla pochłaniania dodatnia oznacza większą redukcję opóźnienia między końcem a następnym startem.
+- Efekt = scenariusz minus wskazana referencja (domyślnie baseline; w S3 także kontrola przebudowy obiegów). Dla opóźnienia, sigma_e i oczekiwania wartość ujemna oznacza obniżenie miary; dla pochłaniania dodatnia oznacza większą redukcję opóźnienia między końcem a następnym startem.
 - Mediana i p90 dotyczą opóźnień zdarzeń w ustalonym oknie czasu rozkładowego. `sigma_e` to odchylenie standardowe błędu odstępu między sąsiadami rozkładowymi zgodnie z definicją M4, z filtrem odstępów i osobnymi przedziałami pozycji na trasie.
 - Czas oczekiwania `W = E[h²]/(2E[h])` wykorzystuje odstępy rzeczywistych przyjazdów w grupach linia/kierunek/przystanek, także po wyprzedzaniu. Oba końce odstępu muszą być we wspólnym oknie analizy. Jest to przybliżenie dla losowo przychodzących pasażerów, bez ograniczeń pojemności i bez planowania przyjścia według rozkładu. Połączenie odstępów grup oznacza ważenie długością objętych odstępów, nie popytem pasażerskim. Nie uwzględniamy oczekiwania przed pierwszym i po ostatnim przyjeździe okna.
-- Metryki pętli obejmują pełną dobę usługi (pozostałe miary korzystają z ustawionego okna analizy). Pochłanianie na pętli = opóźnienie końca poprzednika minus opóźnienie odjazdu następnego kursu. Korelacja przenoszenia używa par prawdziwych poprzedników GTFS obecnych w zakresie; przejścia spoza zakresu mają diagnostykę zapasu, lecz nie są traktowane jako pełne symulowane pary.
+- Metryki pętli obejmują pełną dobę usługi (pozostałe miary korzystają z ustawionego okna analizy). Pochłanianie na pętli = opóźnienie końca poprzednika minus opóźnienie odjazdu następnego kursu. Korelacja przenoszenia używa par poprzedników planu danego wariantu obecnych w zakresie; przejścia spoza zakresu mają diagnostykę zapasu, lecz nie są traktowane jako pełne symulowane pary.
 - Miara zależności linii to korelacja średnich reszt przyrostów opóźnienia w oknach na wspólnych skierowanych odcinkach. Centrowanie jest wykonywane osobno dla realizacji i linii/odcinka. Nie jest to estymacja przyczynowego kierunku kontagionu.
 - Najpierw liczymy miary dnia/replikacji/wariantu, następnie równo ważymy dni w replikacji. Bootstrap losuje całe sparowane replikacje. CI Monte Carlo opisuje niepewność średniego efektu symulacji warunkowo na modelu i wybranych dniach; nie obejmuje niepewności fitu ani reprezentatywności dni. Brak danych lub zerowa wariancja korelacji ma jawny status. Brak choćby jednego wymaganego dnia nie jest usuwany przez zmianę wag.
 
 S1 skaluje efektywny zapas na kwalifikowanych przejściach do kursów wskazanych linii. Mnożnik 1 jest kontrolą tożsamości. Brak poprzednika, niefinitywna lub ujemna przerwa pozostają bez zmian. Nie przebudowujemy rozkładu ani obiegów. Sekundy zmienionego zapasu nie są kosztem floty i nie dowodzą wykonalności operacyjnej.
 
-CRN jest dokładne dla S1: te same tablice szumu i te same losowania banku. Dla nadpisań liczbowych parametrów zachowujemy bazowe losowania istniejącego `draw_noise`; zrealizowane wartości zmieniają się wraz ze skalą lub korelacją. Nadpisania drift/eta/loop dotyczą też rozstrzygniętych warstw per linia, wspólne parametry pozostają globalne. Zmiana topologii, rozkładu, `eta.df` i struktury okien nie jest obsługiwana. Fast wymaga gamma=0; dodatnie gamma wymaga SimPy.
+CRN jest dokładne dla S1: te same tablice szumu i te same losowania banku. Dla nadpisań liczbowych parametrów zachowujemy bazowe losowania istniejącego `draw_noise`; zrealizowane wartości zmieniają się wraz ze skalą lub korelacją. Nadpisania drift/eta/loop dotyczą też rozstrzygniętych warstw per linia, wspólne parametry pozostają globalne. Nadpisania parametrów nie obsługują zmiany topologii, rozkładu, `eta.df` ani struktury okien; osobny mechanizm S3 opisany poniżej obsługuje zmianę liczby kursów przy zachowanej siatce `u`. Fast wymaga gamma=0; dodatnie gamma wymaga SimPy.
 
 ## Nowe dane i nowa kalibracja
 
@@ -80,3 +80,23 @@ Bootstrap obejmuje całe sparowane replikacje z równymi wagami dni, tak jak w S
 ### Artefakty S2
 
 Runner archiwizuje współrzędne przystanków i plan w partycji wejść oraz ekspozycję w `exposure.parquet` każdej pary. Analiza dodaje `impact-profiles.parquet`, skalary zasięgu i macierz bloków do tabel metryk. Raport zawiera `shock-map.png` (lokalny GTFS, bez zewnętrznych kafelków) oraz `shock-recovery.png`. Przed rysowaniem mapa sprawdza nie tylko integralność bieżącej migawki, lecz również zgodność jej SHA z wejściem zapisanym w analizie. Dotychczasowe protokoły S1 zachowują format bez nowych pustych pól; rygor sprawdzania kodu przy wznowieniu nadal obowiązuje.
+
+## S3 — częstotliwość i wykonalne obiegi (#31)
+
+`configs/scenarios/s3-frequency.yaml` obejmuje sześć linii, a `s3-frequency-network27.yaml` — 27 linii z parametrami M4. W obu zmieniamy tylko 179, oba kierunki, odjazdy 05:00–23:00 w sekundach usługi GTFS. Grupujemy po linii, kierunku i pełnej sekwencji przystanków. Wariant `fewer` usuwa co czwarty kurs wewnętrzny grupy, zachowując skrajne kursy okna; `more` dodaje kurs w połowie co czwartej dodatniej przerwy, z geometrią wcześniejszego kursu i jednakowym przesunięciem wszystkich czasów. Raport podaje rzeczywistą zmianę liczebności, zamiast zakładać dokładne ±25%.
+
+```bash
+uv run run-scenarios --scenario configs/scenarios/s3-frequency.yaml --output data/processed/scenarios/m5-s3-corridor-v1 --stage audit
+uv run run-scenarios --scenario configs/scenarios/s3-frequency.yaml --output data/processed/scenarios/m5-s3-corridor-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/s3-frequency-network27.yaml --output data/processed/scenarios/m5-s3-network27-v1 --stage all
+```
+
+`baseline` zachowuje oryginalny GTFS. `reblock_control` zachowuje rozkład i przebudowuje obiegi. `fewer` i `more` zmieniają rozkład i przebudowują te same oryginalne bloki. Główne efekty częstotliwości liczymy wobec `reblock_control`; tabela `reference=baseline` pokazuje efekt całkowity i wpływ samego przeplanowania. Przebudowa nie jest kontrolą tożsamości i może zmienić trajektorie nawet bez zmiany rozkładu.
+
+Dotknięty zbiór wyznaczamy przed usuwaniem: wszystkie kursy wszystkich oryginalnych bloków zawierających linię interwencji, także innych linii. Audyt odrzuca zakres, który nie obejmuje całego tego zbioru. Chronologiczny algorytm wybiera najpóźniej gotowy pojazd kończący na dokładnie tym samym terminalu, z co najmniej 360 s obrotu; w przeciwnym razie tworzy nowy blok. Nie zakłada przejazdów technicznych. Liczba bloków jest kosztem tego algorytmu, nie minimalną flotą, a szczyt jednocześnie trwających kursów nie obejmuje obrotów i dojazdów. Suma zajęcia bloków obejmuje przerwy pomiędzy pierwszym i ostatnim kursem w danym zakresie, bez dojazdów z zajezdni. Statystyki obejmują całą dobę rozkładową, choć sama interwencja ma ograniczone okno.
+
+S3 losuje szum raz na oryginalnej pełnej sieci. Zachowane kursy otrzymują tę samą `delta` po `trip_id` i `eta` po `(trip_id, stop_sequence)`. Nowe kursy mają niezależne stabilne strumienie SHA-256 z lokalnymi parametrami modelu; nie kopiują szumu wzorca. Efekt dnia i tablica `u` pozostają wspólne. Przesunięty odjazd może trafić do innego okna `u`; przekroczenie horyzontu oryginalnej sieci jest odrzucane. Czasy GTFS ponad 24:00 pozostają sekundami usługi, bez zawijania do początku doby. W S3 nie łączymy zmiany częstotliwości z szokiem S2 ani nadpisaniem parametrów S1.
+
+Każdy wariant ma własny plan w `partitions/inputs/plans/<dzień>/<wariant>.parquet`. Metryki wymagają kompletu zdarzeń względem tego planu; różne warianty mogą mieć różne klucze i liczby zdarzeń. `lineage/`, `audit/` i `resources/` archiwizują pochodzenie, obiegi i zasoby. Plany i tabele są objęte fingerprintem uruchomienia i SHA migawki. Wznowienie i raport odrzucają zmienione pliki. Raport dodaje `resources.csv`, `frequency-headways.png` i `frequency-blocks.png`; CSV podaje wyniki osobno dla każdego dnia, wariantu, linii i całego zakresu.
+
+Warianty korzystają z tych samych zamrożonych modeli, dni i sparowanych seedów; porównania wymagają ponowienia całego kompletu po nowej kalibracji. CI ma tę samą warunkową interpretację Monte Carlo co S1/S2. Gamma=0 nie przewiduje wpływu liczby autobusów na korki. Bez modelu popytu, pojemności i wymiany pasażerów nie interpretujemy różnicy W jako prognozy rzeczywistego zachowania pasażerów ani zmiany czasu obsługi. Nie wyliczamy kosztów pieniężnych, kierowców czy pracy zajezdni.
