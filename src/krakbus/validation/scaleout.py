@@ -1,0 +1,141 @@
+"""Ranking calib, zweryfikowane modele per linia i coverage bez fallbacków."""
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+from krakbus.calib.leave_line_out import calibration_identity
+from krakbus.calib.registry import ModelRegistry, require_loo_freeze
+from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
+from krakbus.sim.params import _route
+
+
+def _counts(training):
+    if "partition" not in training:
+        raise ValueError("ranking wymaga jawnych ról partition=calib")
+    frame = training.loc[
+        training.partition.eq("calib") & np.isfinite(training.arr_delay_s)
+    ]
+    counts = frame.groupby("route_id").size().rename("n_good").reset_index()
+    if counts.empty:
+        raise ValueError("brak poprawnych przyjazdów calib")
+    counts["route_id"] = counts.route_id.astype(str)
+    return counts.sort_values(
+        ["n_good", "route_id"], ascending=[False, True]
+    ).reset_index(drop=True)
+
+
+def rank_routes(training: pd.DataFrame, target: float) -> pd.DataFrame:
+    if not 0 < target <= 1:
+        raise ValueError("cel coverage poza (0,1]")
+    result = _counts(training)
+    result["event_share"] = result.n_good / result.n_good.sum()
+    result["cumulative_share"] = result.event_share.cumsum()
+    result["selected"] = result.cumulative_share.sub(result.event_share).lt(target)
+    return result
+
+
+def _verified_route(path, registry):
+    payload = yaml.safe_load(path.read_text())
+    route = str(payload["route_id"])
+    require_loo_freeze(registry, [route])
+    if payload.get("provenance", {}).get("model_hashes") != registry.hashes:
+        raise ValueError("model linii nie odpowiada globalnym warstwom M3")
+    _route(payload["params"], registry.base.model.periods)
+    report = next((p for p in path.parents if (p / "snapshot.json").is_file()), None)
+    if report is None:
+        raise ValueError("model per linia wymaga zweryfikowanego raportu batch")
+    record = verify_snapshot(report)
+    if record["files"].get(str(path.relative_to(report))) != sha256(path):
+        raise ValueError("model poza manifestem batch")
+    if record["metadata"].get("model_hashes") != registry.hashes:
+        raise ValueError("raport batch ma inne globalne warstwy")
+    training = json.loads((report / "inputs/training-snapshot.json").read_text())
+    identity = training["metadata"].get(
+        "parent_training_identity", calibration_identity(training)
+    )
+    expected = yaml.safe_load((registry.root / "global.yaml").read_text())[
+        "calibration"
+    ]["calibration_identity"]
+    if identity != expected:
+        raise ValueError("model linii używa innych danych treningowych")
+    success = [
+        r
+        for r in record["metadata"].get("results", [])
+        if str(r["route_id"]) == route and r.get("status") == "ok"
+    ]
+    if len(success) != 1 or not np.isfinite(payload["provenance"]["best_value"]):
+        raise ValueError("brak pojedynczego udanego wyniku per linia")
+    prepared = path.parent / "prepared"
+    preparation = verify_snapshot(prepared)
+    contract = preparation["metadata"]["contract"]
+    if (
+        sha256(prepared / "snapshot.json")
+        != payload["provenance"]["fit_prepared_sha256"]
+        or contract.get("global_group_hashes") != registry.hashes
+        or str(contract.get("route")) != route
+        or contract.get("parameter_space") != "route"
+    ):
+        raise ValueError("niespójne pochodzenie modelu per linia")
+    return route, {
+        "report_sha256": sha256(report / "snapshot.json"),
+        "route_sha256": sha256(path),
+    }
+
+
+def build_registry(base: Path, route_artifacts: list[Path], output: Path) -> Path:
+    registry = ModelRegistry.load(base)
+    previous = (
+        verify_snapshot(base)["metadata"] if (base / "snapshot.json").exists() else {}
+    )
+    accepted = set(previous.get("accepted_routes", []))
+    origins = dict(previous.get("route_origins", {}))
+    sources = {name: base / name for name in ("global.yaml", "groups.yaml")}
+    if (base / "loo_freeze.yaml").exists():
+        sources["loo_freeze.yaml"] = base / "loo_freeze.yaml"
+    sources.update(
+        {f"routes/{route}.yaml": base / f"routes/{route}.yaml" for route in accepted}
+    )
+    for path in route_artifacts:
+        path = Path(path)
+        route, origin = _verified_route(path, registry)
+        accepted.add(route)
+        origins[route] = origin
+        sources[f"routes/{route}.yaml"] = path
+    return create_snapshot(
+        output.parent,
+        output.name,
+        {
+            "model_hashes": registry.hashes,
+            "accepted_routes": sorted(accepted),
+            "route_origins": origins,
+        },
+        {},
+        sources,
+    )
+
+
+def coverage(training: pd.DataFrame, registry: Path) -> pd.DataFrame:
+    reg = ModelRegistry.load(registry)
+    metadata = (
+        verify_snapshot(registry)["metadata"]
+        if (registry / "snapshot.json").exists()
+        else {}
+    )
+    accepted = set(metadata.get("accepted_routes", []))
+    result = _counts(training)
+    total = result.n_good.sum()
+    routes = sorted(set(result.route_id) | set(reg.assignments))
+    result = result.set_index("route_id").reindex(routes)
+    result["n_good"] = result.n_good.fillna(0).astype(int)
+    result = result.reset_index()
+    result["calibrated"] = result.route_id.isin(accepted)
+    result["event_share"] = result.n_good / total
+    result["status"] = np.where(result.calibrated, "ok", "group_only")
+    result.loc[result.n_good.eq(0), "status"] = "no_good_arrivals"
+    _, sources = reg.resolve(result.route_id.tolist())
+    result["source"] = result.route_id.map(sources)
+    return result

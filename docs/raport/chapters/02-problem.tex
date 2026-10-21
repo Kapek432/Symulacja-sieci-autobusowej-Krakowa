@@ -1,0 +1,6 @@
+\chapter{Charakterystyka problemu}
+Opóźnienie kursu może pochodzić zarówno z bieżącego przejazdu, jak i z poprzedniego kursu tego samego pojazdu. Zaplanowany postój na pętli pozwala pochłonąć część opóźnienia. Linie korzystające ze wspólnych odcinków mogą jednocześnie doświadczać podobnych zakłóceń, nawet jeśli nie współdzielą pojazdów.
+
+GTFS Schedule opisuje ofertę rozkładową, w tym kursy, przystanki i ich kolejność; GTFS Realtime dostarcza aktualizacji dotyczących rzeczywistego ruchu \cite{gtfs}. W projekcie standardy te służą do powiązania obserwowanych zdarzeń z właściwą wersją rozkładu. Nie utożsamiamy kolejnego komunikatu GTFS-RT z niezależną obserwacją przyjazdu: kolejne komunikaty dotyczące tego samego zdarzenia są agregowane i oceniane pod względem jakości.
+
+Opis modelu przedstawia jego obiekty, procesy, dane wejściowe i składniki losowe. Punktem odniesienia jest ODD (ang. \emph{Overview, Design concepts, Details}), czyli schemat dokumentowania modeli symulacyjnych: ogólny opis, założenia projektowe i szczegóły odtworzenia modelu \cite{odd}. ODD porządkuje opis modelu, lecz nie określa algorytmu symulacji. Raport zachowuje wymaganą strukturę AGH SSD; nie deklarujemy pełnej zgodności jego układu z ODD. Silnik referencyjny wykorzystuje SimPy, środowisko procesowej symulacji zdarzeń dyskretnych \cite{simpy}.

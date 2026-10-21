@@ -4,6 +4,8 @@
 **Tor:** M + N (+ viz pydeck)  
 **Wymaga:** M3 (parametry, `u` korytarza, zamrożony leave-line-out, API per-route), M1, M2
 
+Projekt pipeline'u i protokołu oceny: [specyfikacja M4](../superpowers/specs/2026-10-20-m4-validation-design.md) (specyfikacja i [plan implementacji](../superpowers/plans/2026-10-20-m4-validation.md) zatwierdzone; wykonanie samodzielne w tym czacie). Wyniki i ograniczenia: [WYNIKI_M4.md](../WYNIKI_M4.md).
+
 ## Cel
 
 Udowodnić wartość modelu poza dopasowaniem S; domknąć **korytarz**; **domknąć MVP z `TEMAT.md`** (sekcja 4) jako zobowiązanie wobec prowadzącego; równolegle odpalić **pierwsze batche kalibracji per linia** poza korytarzem (tor N). Nie czekamy z city-wide do M6.
@@ -28,23 +30,23 @@ Udowodnić wartość modelu poza dopasowaniem S; domknąć **korytarz**; **domkn
 
 ### A. Walidacja czasowa (dni OOS) — pilot / korytarz
 
-- [ ] Model z parametrami M3 na dniach walidacyjnych
-- [ ] Wariant A: znany `e_d`; wariant B: `e_d` z rozkładu kalibracyjnego
-- [ ] RMSE, KS, korelacje kolejnych kursów; bootstrap → CI
-- [ ] Weekendy jako reżim dodatkowy (jeśli dane są)
+- [x] Model z parametrami M3 na dniach walidacyjnych
+- [x] Wariant A: jawnie warunkowy, szacowany `e_d`; wariant B: `e_d` z rozkładu kalibracyjnego
+- [x] RMSE, KS, korelacje kolejnych kursów; bootstrap całych dni → opisowe CI
+- [x] Weekendy jako reżim dodatkowy: 10–11.10.2026, osobno od valid
 - [ ] Dni specjalne (z `special_days.yaml`) raportowane osobno, nie w średniej OOS
 - [ ] Walidacja out-of-time: dni `complete`, które przyszły po zamrożeniu podziału w M3 (rola `valid` z automatu), raportowane osobno od dni walidacyjnych wybranych przed kalibracją; tabela odświeżana po każdym wgraniu bez ponownej kalibracji
-- [ ] Każda tabela walidacyjna ma migawkę danych (lista dni + hash `manifest.json`)
+- [x] Każda tabela walidacyjna ma migawkę danych (lista dni + hash `manifest.json`)
 
 ### B. Walidacja przestrzenna (linie OOS) — leave-line-out
 
 Linie walidacyjne walidujemy wynikami z M3 F (warstwa global + grupa, bez danych tej linii). To jest walidacja z TEMAT.
 
-- [ ] 194, 494, 139 (częściowo wspólne z korytarzem)
-- [ ] 138, 123 (zewnętrzne wg TEMAT)
-- [ ] 704 porównawczo (krótkie zapasy na pętli)
-- [ ] Sprawdzić, że wyniki pochodzą z zamrożonego configu (hash z M3 F), a nie z rejestru po batchach N
-- [ ] Osobno, jako **dopasowanie** (nie walidacja): te same metryki po kalibracji per linia w torze N — różnica „leave-line-out vs per linia” pokazuje, ile daje warstwa route-level
+- [x] 194, 494, 139 (częściowo wspólne z korytarzem)
+- [x] 138, 123 (zewnętrzne wg TEMAT)
+- [x] 704 porównawczo (krótkie zapasy na pętli)
+- [x] Sprawdzić, że wyniki pochodzą z zamrożonego configu (hash z M3 F), a nie z rejestru po batchach N
+- [x] Osobno jako `post_route_fit`: te same metryki po kalibracji per linia w torze N; ocena czasowa nie jest ponowną walidacją przestrzenną
 
 ### C. Nietrywialne vs konstrukcja
 
@@ -57,44 +59,44 @@ Linie walidacyjne walidujemy wynikami z M3 F (warstwa global + grupa, bez danych
 
 ### C2. Sprzężenie pośrednie przez bloki (decyzja 9 C)
 
-- [ ] Graf linii: krawędź „wspólny odcinek” i krawędź „blok przechodzący między liniami”; wybrać pary linii połączone tylko blokami (bez wspólnych odcinków)
-- [ ] Dane: korelacja opóźnień takich par (po dniu i oknie, względem par losowych o tej samej częstotliwości) na dniach walidacyjnych
-- [ ] Symulacja `scope=city` z parametrami M3: ta sama statystyka; porównanie sim vs obs z CI. Statystyka nie jest w S (predykcja, nie dopasowanie)
-- [ ] Ablacja: ten sam model z blokami rozciętymi na granicach linii → korelacja par powinna zniknąć
+- [x] Graf linii: wspólny odcinek i przejście bloku; 16 par połączonych tylko blokami
+- [x] Korelacje po dniu i oknie, kontrole o częstościach ±20%; jawne braki wsparcia
+- [x] Pełne city z M3 i porównaniem sim vs obs oraz opisowymi CI
+- [x] Ablacja rozcięcia bloków wykonana; brak przekonującego zaniku korelacji na dostępnym wsparciu (szczegóły w WYNIKI_M4)
 
 ### D. Ablacje + baseline’y
 
-- [ ] Bez łańcuchów; bez `u`; bez `e_d`; bez bloków międzyliniowych; bez interakcji na słupku (γ = 0) — wkład każdego filaru z decyzji 9
-- [ ] Baseline: rozkład; AR wzdłuż trasy; empiryczny (linia, odcinek, godzina)
-- [ ] Tabela vs nasz model na OOS
+- [x] Bez łańcuchów, `u`, `e_d`, bloków międzyliniowych i interakcji; γ=0 jako kontrola tożsamości, dodatnie historyczne kandydaty osobno
+- [x] Baseline: rozkład, AR wzdłuż trasy, empiryczny (linia, odcinek, godzina)
+- [x] Tabele vs model na OOS, bez strojenia na valid
 
 ### E. Korytarz w symulacji
 
 `u` korytarza jest skalibrowane w M3 B2; tutaj korytarz jedzie end-to-end i jest walidowany.
 
-- [ ] 169, 174, 173, 144, 124 (+ 608 jeśli aktywna)
-- [ ] Wspólne `u` na odcinkach; sanity korelacji sim vs obs na dniach OOS
-- [ ] Łańcuchy międzyliniowe w korytarzu: przenoszenie sim vs obs
-- [ ] Przesiadki: pomijamy
+- [x] 169, 174, 173, 144, 124 oraz aktywna 608 (city i post_route_fit)
+- [x] Wspólne `u`, profile korelacji na wspólnych odcinkach i kontrole OOS
+- [x] Łańcuchy międzyliniowe: statystyki sim vs obs, z ograniczeniami wsparcia
+- [x] Przesiadki: pomijamy zgodnie z zakresem
 
 ### F. Start city-wide (tor N — obowiązkowy w M4, nie „jak będzie czas”)
 
-- [ ] Batch 2: wszystkie linie korytarza skalibrowane per route
-- [ ] Batch 3: linie walidacyjne (po zamrożeniu leave-line-out) i 704, następnie kolejne z rankingu (cel: znaczący % zdarzeń sieci, np. ≥50–70%)
-- [ ] Coverage CSV zaktualizowany
-- [ ] Smoke `scope=city` z dotychczasowym rejestrem (brakujące linie: warstwa grupowa — jawnie oznaczone, dociągane w M6)
+- [x] Batch 2: wszystkie linie korytarza skalibrowane per route, także 608
+- [x] Batch 3 i ranking: 27 zweryfikowanych modeli, 50,36% poprawnych przyjazdów calib
+- [x] Coverage CSV: `m4-scaleout-v2/coverage.csv`; global/groups/LOO bez zmian
+- [x] Pełna doba city po batchach: 27 modeli lokalnych, 133 grupowe; 218 758 zdarzeń na wariant
 
 Szczegóły batchy: [N_siec_krakow.md](N_siec_krakow.md).
 
 ### G. Viz
 
-- [ ] pydeck, kontagion korytarza, Marey real vs sim
+- [x] pydeck różnic przyrostów po dniu/oknie, profile, krzywe pętli i Marey real vs sim; korelacje bez wniosku przyczynowego
 
 ### H. Draft raportu
 
-- [ ] Szkielet z [M7](M7_raport.md) A w repo (`docs/raport/` lub uzgodniony format)
-- [ ] Napisane rozdziały: dane (z regułą wersji rozkładu i listą dni), model, weryfikacja (testy M2, test równoważności fast vs SimPy), kalibracja (S, hierarchia warstw, `u` korytarza, leave-line-out)
-- [ ] Figurki z M1–M4 podpięte ścieżkami z `data/processed/` (nie wklejane ręcznie)
+- [x] Szkielet AGH z [M7](M7_raport.md) A: osiem rozdziałów w `docs/raport/`, PDF skompilowany i sprawdzony
+- [x] Draft rozdziałów: dane, model, weryfikacja, kalibracja, walidacja i ograniczenia
+- [x] Liczby i figury M4 eksportowane programowo z data/processed do ignorowanego generated/, z manifestem SHA; szerszy zestaw M1–M3 pozostaje redakcją M7
 
 ## Definition of Done
 

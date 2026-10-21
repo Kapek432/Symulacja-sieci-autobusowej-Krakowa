@@ -1,0 +1,20 @@
+\chapter{Realizacja praktyczna}
+\section{Założenia}
+Eksperymenty zachowują rozdzielenie danych treningowych i oceny. Zbiór statystyk $S$, ich skale i wagi są wyznaczane na kalibracji. Optymalizacja minimalizuje ważoną odległość bezwzględną znormalizowanych statystyk. Nie dostrajamy parametrów po obejrzeniu wyniku valid. Zamrożenie LOO jest warunkiem uruchomienia fitów lokalnych linii walidacyjnych.
+
+\section{Komponenty sprzętowe}
+Przebiegi wykonano lokalnie. Joby kalibracji wykorzystują trzy procesy do równoległych replikacji. Nie wykonano niezależnego benchmarku sprzętowego; czasy w logach opisują konkretne uruchomienie i nie stanowią gwarancji wydajności na innym komputerze.
+
+\section{Oprogramowanie}
+Implementacja obliczeniowa jest pakietem Python zarządzanym przez \texttt{uv}. NumPy i pandas obsługują sieci i tabele, SimPy silnik referencyjny, Optuna kalibrację, Matplotlib wykresy, a pydeck mapy. Wersje bibliotek i sumy SHA zapisują manifesty eksperymentów. Unity przedstawia wyniki symulacji; renderowanie miasta i pojazdów nie zmienia procesu kalibracji.
+
+\section{Szczegóły implementacji}
+\subsection{Kalibracja i odtwarzalność}
+Budżet lokalnego fitu wynosi 64 próby na linię. Ranking kolejnych linii opiera się na liczbie dobrych przyjazdów calib. Pokrycie oznacza udział zdarzeń linii z ukończonym, zweryfikowanym fitem lokalnym; fallbacki grupowe nie zwiększają tego wskaźnika. Cel M4 wynosi co najmniej 50\%. Nowe modele trafiają do osobnego rejestru artefaktu, bez nadpisywania zamrożonych warstw globalnej i grupowej.
+
+Każdy przebieg zapisuje protokół, podział dni, źródła modeli, wersje bibliotek i sumy plików. Kopia kodu procesu kalibracji pozwala wznowić checkpoint również wtedy, gdy równolegle rozwijany jest raport. Wyniki dobowe są zapisywane atomowo i nie są nadpisywane pod tym samym identyfikatorem.
+
+\subsection{Weryfikacja i ocena}
+Testy sprawdzają następstwo kursów, zachowanie losowań po zmianie kolejności wierszy, równoważność szybkiej ścieżki i SimPy przy $\gamma=0$, warunki brzegowe oraz ochronę przed użyciem valid do treningu. Brak predykcji na wymaganym wsparciu przerywa ocenę.
+
+Raport obejmuje RMSE średniej prognozy po replikacjach, odległość KS, kwantyle i ogony, korelacje kolejnych kursów, profile odchylenia standardowego błędu odstępu między kursami oraz pochłanianie na pętlach. Miary są liczone po dniu i linii, a następnie uśredniane z równą wagą dni. Bootstrap losuje sparowane całe dni; replikacje Monte Carlo nie są traktowane jako niezależne doby.

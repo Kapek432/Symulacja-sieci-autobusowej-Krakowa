@@ -17,45 +17,47 @@ Linie z `n` poniżej progu: nadal mają rekord; część parametrów z grupy (np
 
 ## Kolejność batchy (sugerowana)
 
-1. [ ] Pilot **179** (oba kierunki) — wzorzec joba. Linia **704** jest w batchu 3, po zamrożeniu porównawczego leave-line-out (M3 F).
-2. [ ] Korytarz: **169, 174, 173, 144, 124** (+ 608 jeśli w danych)
-3. [ ] Walidacyjne: **194, 494, 139, 138, 123 i 704** — **dopiero po zamrożeniu leave-line-out** (M3 F); job odmawia, jeśli `lol_frozen` nie jest ustawione
+1. [x] Pilot **179** (oba kierunki) — zweryfikowany indywidualny fit 64 prób.
+2. [x] Korytarz: **169, 174, 173, 144, 124 i 608** — batch M4 ukończony.
+3. [x] Walidacyjne: **194, 494, 139, 138, 123 i 704** — ukończone po freeze M3 F.
 4. [ ] Pozostałe linie malejąco po liczbie zdarzeń w dniach roboczych
 5. [ ] Domknięcie: coverage **100%** aktywnych `route_id` z GTFS dnia
 
 Decyzja M3 F (18.10.2026): zachowujemy linię 704 jako odłożony przypadek porównawczy i przesuwamy ją do batcha 3. Wszystkie sześć linii ma zamrożone prognozy oraz flagę `lol_frozen` w `configs/calib/loo_freeze.yaml`. Publiczne polecenia odmawiają kalibracji bez zgodnego zamrożenia. Testowe uruchomienie dla linii 179 jest ukończone; następny etap toru N to pełny batch korytarza.
 
+Stan M4 (20.10.2026): `m4-scaleout-v2` ukończył korytarz, batch 3 i ranking do 27 indywidualnych modeli, pokrywających 50,36% dobrych przyjazdów calib. Rejestr: `data/processed/validation/m4-scaleout-v2/registries/batch-017`; `coverage.csv`, `outcomes.csv` i `result.json` zachowują wynik. Global/groups i oryginalne LOO pozostają bez zmian. Pełna doba smoke obejmuje 27 lokalnych i 133 grupowe modele; 100% kalibracji nadal należy do M6.
+
 ## Backlog
 
 ### A. Infrastruktura (start ‖ M2)
 
-- [ ] Loader: graf + łańcuchy dla `scope=city` (wszystkie route_id)
-- [ ] Config: lista linii, progi `min_events`, ścieżki artefaktów
-- [ ] Coverage report: skrypt → tabela/Markdown `%` linii gotowych
-- [ ] Jedno polecenie: `calibrate-route --route 179` i `calibrate-batch --file batch1.yaml`
+- [x] Loader: graf + łańcuchy pełnej sieci GTFS
+- [x] Config: lista linii, progi zdarzeń, ścieżki i budżet
+- [x] Coverage report: CSV z n_good/status/source/share i udziałem zdarzeń
+- [x] Polecenia `calibrate-batch --routes ...` i kolejka `python -m krakbus.validation.scaleout_run` (patrz WALIDACJA.md)
 
 ### B. Compute i wydajność (‖ M3–M4)
 
 - [ ] Profil doby city-wide (cel orientacyjny: jedna replika w czasie akceptowalnym na CI/laptopie lub oznaczona maszyna), osobno SimPy i szybka ścieżka `sim.fast`
-- [ ] Joby kalibracyjne przy γ=0 na `sim.fast` (po teście równoważności z M2 C2); SimPy do walidacji i scenariuszy
-- [ ] Cache GTFS/grafu; minimum logowania w batchach
-- [ ] Równoległe joby per linia (procesy); kolejka (nawet prosta: shell + GNU parallel / Python multiprocessing)
+- [x] Joby kalibracyjne przy γ=0 na `sim.fast`; dodatnie interakcje na SimPy
+- [x] Cache GTFS/grafu w migawce, logi i zamrożony kod workerów
+- [x] Kolejka linii z trzema równoległymi procesami replikacji wewnątrz fitu
 - [ ] Warm-start: init parametrów z linii sąsiedniej / mediany korytarza
-- [ ] Checkpointowanie trialów Optuna (crash nie zeruje dnia pracy)
+- [x] Checkpointowanie trialów Optuna i wznowienie zgodnej kolejki
 
 ### C. Kalibracja gęsta (‖ M3–M6)
 
-- [ ] Wspólna funkcja S działająca na filtrze `route_id` (i opcjonalnie dir)
-- [ ] Job per linia: Optuna/ABC z fixed global `u`/`e_d`/`γ` z korytarza (M3 B2), potem ewentualny drugi przebieg globalny
+- [x] Wspólna funkcja S działająca na filtrze `route_id`
+- [x] Job per linia: Optuna z zamrożonym global `u`/`e_d`/`γ`
 - [ ] Warunek brzegowy łańcuchów międzyliniowych w jobie (M3 D); linie z wysokim udziałem `cross_route` oznaczone w coverage
-- [ ] Blokada: linia z listy walidacyjnej bez `lol_frozen` nie wchodzi do kolejki
+- [x] Blokada: linia walidacyjna bez zgodnego `lol_frozen` nie wchodzi do kolejki
 - [ ] Drugi przebieg (opcjonalnie, wysoka wartość): lekki refit wspólnych `u` przy zamrożonych route-level
 - [ ] Rejestr nieudanych linii + retry z uproszczoną przestrzenią parametrów
 - [ ] Test: po skalibrowaniu batcha korytarza korelacja między liniami na wspólnych odcinkach nie znika
 
 ### D. Symulacja city-wide (‖ M4–M6)
 
-- [ ] Uruchomienie pełnej doby `scope=city` z parametrami z rejestru
+- [x] Pełna doba city z rozszerzonym rejestrem, zdarzenia i diagnostyka zapisane
 - [ ] Sanity: liczba kursów / pojazdów w sim vs rząd wielkości z observed
 - [ ] Eksport downsamplowany pod Unity/pydeck (nie pełny dump wszystkich pozycji co 1 s, jeśli zabija dysk)
 

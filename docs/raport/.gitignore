@@ -1,0 +1,9 @@
+/generated/
+/*.pdf
+/*.aux
+/*.log
+/*.toc
+/*.out
+/*.bbl
+/*.blg
+/*.synctex.gz

@@ -45,6 +45,7 @@ calibrate-groups = "krakbus.calib.group_fit:main"
 calibrate-batch = "krakbus.calib.batch:main"
 freeze-calibration = "krakbus.calib.freeze:main"
 validate-leave-line-out = "krakbus.calib.leave_line_out:main"
+validate-model = "krakbus.validation.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.9.17,<0.10"]
@@ -63,6 +64,9 @@ geodata = [
     "osmium>=4.3.2",
     "rasterio>=1.4.4",
     "shapely>=2.2.0",
+]
+visualization = [
+    "pydeck>=0.9.3",
 ]
 
 [tool.pytest.ini_options]

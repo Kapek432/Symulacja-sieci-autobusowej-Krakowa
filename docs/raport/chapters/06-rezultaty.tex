@@ -1,0 +1,26 @@
+\chapter{Rezultaty symulacji}
+Wyniki tabeli i figur są eksportowane programowo ze zweryfikowanego raportu. Plik \texttt{generated/sources.json} identyfikuje źródłowy manifest i sumy figur. Nie są to ręcznie przepisywane wyniki eksperymentów.
+
+\input{generated/results.tex}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{generated/rmse.png}
+\caption{RMSE średniej prognozy po replikacjach, uśrednione po dniach valid. Przedziały bootstrapu trzech dni mają charakter opisowy.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{generated/position-179.png}
+\caption{Profil odchylenia standardowego błędu odstępu między kursami wzdłuż trasy 179 na wspólnym wsparciu obserwacji. Kierunki są uśrednione w obrębie dnia; szczegółowe tabele pozostają w raporcie HTML.}
+\end{figure}
+
+\section{Porównania i pełna sieć}
+W ocenie sześciu linii AR uzyskuje niższe punktowe RMSE na pięciu liniach; na linii 179 lepszy jest M3. Odpowiedź na pytanie o użyteczność modelu wymaga również porównania rozkładów, ogonów i zależności, a nie tylko jednego błędu punktowego. Wariant bez interakcji jest dla bazowego $\gamma=0$ kontrolą tożsamości. Historyczne kandydaty z dodatnimi interakcjami są porównaniem osobnych zamrożonych modeli, a nie ablacją zagnieżdżoną najnowszego fitu.
+
+Przebieg \texttt{m4-city-v1} objął 60 realizacji dobowych i ponad 13 mln zdarzeń. Graf treningowy wskazał 16 par linii powiązanych tylko blokami; dla jednej nie znaleziono odpowiednich kontroli. Przy wymaganiu pięciu wspólnych okien dwugodzinnych tylko para 229--310 daje skończoną sparowaną różnicę korelacji na wszystkich trzech dniach. Różnica M3 minus rozcięte bloki wynosi około $-0{,}004$, z opisowym przedziałem obejmującym zero. Nie potwierdza to przekonującego zaniku korelacji po rozcięciu bloków.
+
+\section{Rozszerzona kalibracja per linia}
+Ukończono 27 zweryfikowanych fitów lokalnych, obejmujących 50,36\% z 694\,572 dobrych przyjazdów treningowych. Osiąga to cel pokrycia M4, lecz nie oznacza kalibracji całej sieci ani gwarancji poprawy predykcji. Wynik identyfikuje artefakt \texttt{m4-scaleout-v2/result.json}.
+
+Ocena czasowa \texttt{m4-post-route-fit-v1} obejmuje 209\,588 przyjazdów valid na 27 liniach. Dla sześciu dawnych linii LOO błąd RMSE jest po lokalnym ficie mniejszy na 194 i 494, a większy na 123, 138, 139 i 704. Zespoły mają różne ustalone liczby seedów (3 w oryginalnym LOO i 10 w ocenie po fitach), więc jest to opisowy kontrast prognoz, bez interpretacji jako kontrolowana ablacja. Nie dostrajano modelu ponownie na podstawie tego wyniku.
+
+Pełnodobowy smoke z rozszerzonym rejestrem ukończył 218\,758 zdarzeń na wariant, z 27 modelami lokalnymi i 133 grupowymi. Pozostała część sieci nadal wymaga indywidualnej kalibracji.

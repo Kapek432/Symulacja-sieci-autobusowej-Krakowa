@@ -1,3 +1,29 @@
+validation:
+  schema_version: 1
+  seeds: [404, 505, 606, 707, 808, 909, 1010, 1111, 1212, 1313]
+  bootstrap_seed: 1421
+  bootstrap_resamples: 1000
+  confidence: 0.95
+  min_n: 10
+  min_training_n: 30
+  window_s: 7200
+  coverage_target: 0.5
+  workers: 3
+  controls_per_pair: 5
+  control_frequency_tolerance: 0.2
+  block_min_windows: 5
+  shared_pairs_limit: 10
+  routes: ['179', '169', '174', '173', '144', '124']
+  cohorts:
+    valid: ['2026-10-06', '2026-10-08', '2026-10-14']
+    out_of_time: []
+    weekend: []
+    special: []
+  variants: [m3, schedule, ar, empirical, no_chains, no_u, no_day_effect, no_cross_route_blocks, no_interactions, m3_known_day]
+  model_mode: temporal_route
+  calibration_days: ['2026-10-05', '2026-10-07', '2026-10-09', '2026-10-12', '2026-10-13']
+  excluded_routes: ['123', '138', '139', '194', '494', '704']
+
 data:
   raw_dir: data/raw_A
   processed_dir: data/processed

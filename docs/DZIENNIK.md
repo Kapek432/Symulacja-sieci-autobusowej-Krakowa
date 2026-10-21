@@ -31,6 +31,22 @@ Zasady:
 
 ---
 
+## 2026-10-21 — scalenie main do M4 (PR #50)
+
+**Kto:** Kacper Lipiec **Commity:** b5778b4b (M4), 08c41bf8 (main)
+
+Zrobione:
+- Scalono aktualny main do feature/m4-validation, zachowując komplet wpisów M4, OSM i #51 w dzienniku oraz zmiany konfiguracji i zależności obu gałęzi.
+
+Decyzje:
+- Konflikt dziennika rozwiązano przez zachowanie obu zestawów wpisów; nie zastępowano jednej historii drugą. Format akapitów bez fizycznego zawijania pozostaje zachowany.
+
+Sprawdzone:
+- Wszystkie nagłówki wpisów z obu gałęzi zachowane; brak znaczników konfliktu i nierozwiązanych plików w indeksie. Pełny suite z grupami geodata/visualization: 397 passed w 65,12 s; Ruff i git diff --check bez błędów.
+
+Otwarte / dalej:
+- Scalenie PR #50 do main po kontroli CI.
+
 ## 2026-10-20 — poprawki po review OSM i scalenie main (#52, U)
 
 **Kto:** Kacper Lipiec
@@ -98,6 +114,90 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Włączenie zmian do `main` przez PR do zgłoszenia #51. M4 jest w osobnym PR #50; stare kopie robocze usunięto przed przygotowaniem commita #51. Osobna zmiana materiału Unity pozostaje poza commitem.
+
+## 2026-10-20 — walidacja M4, kalibracja sieci i draft AGH
+
+**Kto:** Kacper Lipiec **Commity:** 82b79640 — walidacja M4 i kalibracja kolejnych linii
+
+Zrobione:
+- Ukończono ocenę korytarza, baseline’y, ablacje, warunkową diagnostykę efektu dnia, oryginalne LOO i porównanie historycznych interakcji. Weekendy 10–11.10 oceniono oddzielnie: 23 194 przyjazdy, obok 61 710 przyjazdów valid.
+- Pełna sieć: 60 przebiegów i 13 130 120 zdarzeń; graf par blokowych, kontrole, profile wspólnych odcinków i pętle. Wyniki, w tym brak przekonującego zaniku korelacji po rozcięciu bloków, zapisano w WYNIKI_M4.md.
+- Kolejka m4-scaleout-v2 ukończyła 26 nowych fitów po 64 próby i wykorzystała zweryfikowany fit 179: 27 modeli, 50,3612% z 694 572 dobrych przyjazdów calib. Nowy rejestr pozostaje w artefakcie, poza aktywnym configs/calib.
+- Ocena post_route_fit objęła 209 588 przyjazdów valid. Pełnodobowy smoke city ukończył po 218 758 zdarzeń na wariant z 27 modelami lokalnymi i 133 grupowymi.
+- Dodano niezmienne raporty HTML/PNG/CSV/parquet, mapy pydeck, Marey i krzywe pętli; instrukcję WALIDACJA.md oraz odświeżenie danych bez przebudowy treningu.
+- Powstał draft docs/raport zgodny z ośmioma rozdziałami wzorca AGH SSD; liczby i figury eksportowane z raportu, PDF skompilowany i obejrzany.
+
+Decyzje:
+- Coverage liczy wyłącznie ukończone indywidualne fity. Wspólne dopasowanie korytarza i fallback grupowy nie zwiększają tego wskaźnika.
+- Parametry global/groups i zamrożone LOO pozostają bez zmian; nowe modele mają osobną ocenę post_route_fit. Kontrast RMSE z LOO jest opisowy (3 vs 10 seedów), bez strojenia na valid.
+- Proces kalibracji używa archiwum kodu i budżetu, by równoległe prace nad raportem nie zmieniały checkpointów.
+- Obserwowane pętle wymagają zgodnego pojazdu; po review usunięto 11 par korytarza i 54 pary city ze zmianą autobusu. Metryki przeliczono z identycznych predykcji, bez ponownego DES/fitu. Sigma_e opisuje błąd odstępu między kursami.
+
+Sprawdzone:
+- Pełny suite: 360 passed w 53,01 s; ruff check src tests i git diff --check bez błędów.
+- Niezależny review i fix pass: poprawiono wsparcie pętli, pusty zakres, niekompletny raport warunkowy oraz etykietę sigma_e; reprodukcje RED→GREEN. Ponowny przegląd nie znalazł błędów blokujących.
+- Potwierdzono identyczne SHA zachowanych prognoz po rescore; poprawne wsparcie pętli: 1656 par korytarza i 16 289 city.
+- Kompilacja w edytorze i Tectonic, kontrola polskich znaków, tabel i figur PDF; lokalny podgląd HTML i map. Artefakty i komendy w WYNIKI_M4.md/WALIDACJA.md.
+
+Otwarte / dalej:
+- Nowe kompletne dni out-of-time i specjalne oczekują na dane; 15.10 pozostaje provisional.
+- Pozostałe fity sieci należą do M6, scenariusze do M5. Fit lokalny nie gwarantuje poprawy predykcji: RMSE sześciu dawnych linii LOO poprawiło się na 194/494, wzrosło na pozostałych czterech.
+
+## 2026-10-20 — wejścia, artefakty i pierwsze oceny M4
+
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze na feature/m4-validation, bez commita
+
+Zrobione:
+- Dodano pakiet validation: jawny protokół, kontrolę calib/valid i GTFS, niezmienne partycje oraz CLI validate-model z etapami audit/predict/compare i wznowieniem po zgodnej tożsamości.
+- Uruchomiono m4-temporal-v1 na 61 710 poprawnych przyjazdach valid dla korytarza i m4-loo-v1 na 55 185 przyjazdach sześciu chronionych linii, z oryginalnych zamrożonych predykcji. Metryki, krzywe, pętle, bootstrap dni i zmienność MC zapisano w artefaktach; szczegóły w WYNIKI_M4.md.
+
+Decyzje:
+- Protokół jawnie zawiera dni calib i wykluczenia LOO, aby również publiczne API baseline'ów mogło odmówić treningu na obcych dniach i liniach.
+- W treningu zachowano poprawne odjazdy bez przyjazdu; bank początków korzysta z odjazdów calib. Punktowa ocena przyjazdów zachowuje dotychczasowe wsparcie.
+- Przerwane niepełne partycje można odbudować po zachowaniu diagnostyki; gotowych lub uszkodzonych wyników nie nadpisujemy.
+
+Sprawdzone:
+- Pełny zestaw po pierwszych modułach: 314 passed (68,53 s), bez skipów po dołączeniu grupy geodata. Następne testy regresji banku początków: RED→GREEN; aktualnie 31 testów M4 passed.
+- Audit, predykcja i porównanie wykonane przez CLI; freeze LOO zaakceptowany. Brak fitu na valid, brak zmian modeli M3, brak commitów data/ i TEMAT.md.
+
+Otwarte / dalej:
+- Dokończenie porównania baseline'ów po poprawce banku początków, następnie ablacje, bloki, batch sieci, wizualizacje i draft raportu. M4 pozostaje w realizacji.
+
+## 2026-10-20 — zatwierdzona specyfikacja i plan wykonania M4
+
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze, bez commita
+
+Zrobione:
+- Użytkownik zatwierdził pisemną specyfikację M4. Zapisano [plan implementacji](superpowers/plans/2026-10-20-m4-validation.md) obejmujący dziewięć zadań, interfejsy modułów, testy i uruchomienia eksperymentów.
+
+Decyzje:
+- Wspólne kontrakty wejść i artefaktów łączą ocenę czasową, przestrzenną, baseline'y i ablacje. Rozszerzenie sieci korzysta z istniejącego runnera batch zamiast nowego mechanizmu kalibracji.
+- Plan ustala przed oceną dziesięć seedów symulacji, 1000 replik bootstrapu dni i cel coverage 50%; implementacja ma zapisać te ustawienia w konfiguracji i manifestach uruchomień.
+
+Sprawdzone:
+- Pokrycie wymagań specyfikacji zadaniami planu, spójność interfejsów i obecność testów dla pięciu wskazanych ryzyk. Odczytano rzeczywiste interfejsy simulate, banku empirycznego, CalibrationAPI i batch.calibrate.
+- Dokumenty nie oznaczają żadnego eksperymentu M4 jako ukończonego. Zmiana dokumentacyjna nie wymaga ponownego uruchomienia testów kodu.
+
+Otwarte / dalej:
+- Przegląd planu i wybór wykonania przez użytkownika, następnie implementacja od protokołu i wejść.
+
+## 2026-10-20 — projekt walidacji M4
+
+**Kto:** Kacper Lipiec **Commity:** zmiany robocze, bez commita
+
+Zrobione:
+- Po akceptacji kierunku prac zapisano [specyfikację M4](superpowers/specs/2026-10-20-m4-validation-design.md): pipeline oceny, baseline'y, ablacje, korytarz, rozszerzenie sieci i raport. Dokument oczekuje na przegląd; nie rozpoczęto implementacji ani eksperymentów M4.
+
+Decyzje:
+- Główna ocena używa losowanego efektu dnia. Efekt oszacowany z obserwacji valid służy osobnej diagnostyce warunkowej, żeby nie przedstawiać go jako prognozy bez znajomości dnia.
+- Nowe kompletne dni otrzymują osobną ocenę out-of-time przy zamrożonym modelu. Wyniki przestrzennego leave-line-out pozostają oddzielone od wyników po kalibracji per linia.
+
+Sprawdzone:
+- `ModelRegistry.load(Path("configs/calib"))` i `require_loo_freeze(registry, registry.excluded_routes)` zaakceptowały zamrożenie sześciu linii. Odczytano podział `s-2a3c21f60441e1b2`, manifest `dd5a166abd0e2966`, oraz lokalne `days.csv`: valid 06/08/14.10.2026, weekendy 10–11.10, dzień 15.10 provisional.
+- Przejrzano zgodność specyfikacji z API snapshotów, podziałów, rejestru, symulacji i batchy M3. Zmiany dotyczą dokumentacji; nie uruchamiano ponownie testów kodu.
+
+Otwarte / dalej:
+- Przegląd pisemnej specyfikacji, następnie szczegółowy plan implementacji. Żadnego punktu wykonania M4 nie oznaczono jako ukończonego.
 
 ## 2026-10-20 — modele autobusu i przystanków w Unity (U, #6/#7)
 
