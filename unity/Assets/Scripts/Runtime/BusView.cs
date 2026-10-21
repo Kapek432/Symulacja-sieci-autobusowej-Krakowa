@@ -11,7 +11,8 @@ namespace BusReplay
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
         public string VehicleId;
-        [System.NonSerialized] public TerrainSurface Surface;
+        [System.NonSerialized] public IReplaySurface Surface;
+        [System.NonSerialized] public BridgeProfiles Bridges;
         [System.NonSerialized] public TrackSample Current;
 
         BusAppearance appearance;
@@ -32,7 +33,7 @@ namespace BusReplay
         {
             EnsureInit();
             float groundY = 0;
-            if (s.Visible && !TerrainSurface.TryGround(Surface, s.Pos.x, s.Pos.y, out groundY))
+            if (s.Visible && !SampleGround(s, out groundY))
                 s.Visible = false;
             Current = s;
             if (gameObject.activeSelf != s.Visible) gameObject.SetActive(s.Visible);
@@ -62,7 +63,7 @@ namespace BusReplay
         void UpdateScale()
         {
             transform.localScale = appearance != null ? Vector3.one : DefaultScale * zoomScale * (highlighted ? 1.3f : 1f);
-            if (Current.Visible && TerrainSurface.TryGround(Surface, Current.Pos.x, Current.Pos.y, out float y))
+            if (Current.Visible && SampleGround(Current, out float y))
                 transform.position = new Vector3(Current.Pos.x, y + (appearance != null ? 0 : transform.localScale.y * 0.5f), Current.Pos.y);
         }
 
@@ -78,6 +79,12 @@ namespace BusReplay
             rend.GetPropertyBlock(block);
             block.SetColor(BaseColorId, c);
             rend.SetPropertyBlock(block);
+        }
+
+        bool SampleGround(TrackSample sample,out float y)
+        {
+            if(Bridges!=null&&Bridges.TryRouteHeight(sample.RouteId,sample.Pos.x,sample.Pos.y,out y)) return true;
+            return TerrainSurface.TryGround(Surface,sample.Pos.x,sample.Pos.y,out y);
         }
     }
 }

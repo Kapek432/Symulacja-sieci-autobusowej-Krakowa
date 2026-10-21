@@ -28,7 +28,7 @@ namespace BusReplay.Core
             [JsonProperty("iz")] public int IZ;
             [JsonProperty("rect")] public float[] Rect;
             [JsonProperty("levels")] public TileLevel[] Levels;
-            public Rect Bounds => UnityEngine.Rect.MinMaxRect(Rect[0],Rect[1],Rect[2],Rect[3]);
+            [JsonIgnore] public Rect Bounds => UnityEngine.Rect.MinMaxRect(Rect[0],Rect[1],Rect[2],Rect[3]);
         }
         public class RuntimeSettings
         {
@@ -49,7 +49,9 @@ namespace BusReplay.Core
         [JsonProperty("levels")] public Level[] Levels;
         [JsonProperty("tiles")] public Tile[] Tiles;
         [JsonProperty("runtime")] public RuntimeSettings Runtime=new RuntimeSettings();
-        public Rect Bounds => Rect.MinMaxRect(LocalRect[0],LocalRect[1],LocalRect[2],LocalRect[3]);
+        [JsonProperty("bridges_file")] public string BridgesFile;
+        [JsonProperty("extra_files")] public Dictionary<string,FileInfo> ExtraFiles;
+        [JsonIgnore] public Rect Bounds => Rect.MinMaxRect(LocalRect[0],LocalRect[1],LocalRect[2],LocalRect[3]);
 
         public static string SafePath(string name)
         {
@@ -72,6 +74,11 @@ namespace BusReplay.Core
                     throw new ReplayDataException("city.json: niezgodny format lub uklad miasta");
                 CheckRect(m.LocalRect);
                 if(m.Generation!=null) SafePath(m.Generation);
+                if(m.BridgesFile!=null)
+                {
+                    SafePath(m.BridgesFile);
+                    if(m.ExtraFiles==null||!m.ExtraFiles.ContainsKey(m.BridgesFile)) throw new ReplayDataException("city.json: brak SHA profili mostow");
+                }
                 if(m.Levels==null||m.Levels.Length==0||m.Levels.Length>8||m.Tiles==null||m.Tiles.Length==0||m.Tiles.Length>10000)
                     throw new ReplayDataException("city.json: brak lub nadmiar poziomow/kafelkow");
                 for(int i=0;i<m.Levels.Length;i++)

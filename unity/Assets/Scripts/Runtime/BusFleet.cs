@@ -15,7 +15,7 @@ namespace BusReplay
         public IReadOnlyDictionary<string, BusView> Views => views;
         public int VisibleCount { get; private set; }
 
-        public void Init(PositionsData data, Material bus, TerrainSurface surface = null)
+        public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null)
         {
             var prefab = Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
             if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
@@ -26,6 +26,7 @@ namespace BusReplay
                 var view = go.GetComponent<BusView>();
                 view.VehicleId = kv.Key;
                 view.Surface = surface;
+                view.Bridges = bridges;
                 go.SetActive(false);
                 views[kv.Key] = view;
                 items.Add((kv.Value, view));

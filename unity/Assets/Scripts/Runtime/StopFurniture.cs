@@ -22,8 +22,12 @@ namespace BusReplay
     {
         public readonly HashSet<string> PlacedStopIds = new HashSet<string>();
         public readonly List<GameObject> Models = new List<GameObject>();
-        public void Init(NetworkData net, TerrainSurface surface, StopModelSettings settings)
+        IReplaySurface currentSurface;
+        public void Init(NetworkData net, IReplaySurface surface, StopModelSettings settings)
         {
+            if(currentSurface!=null) currentSurface.Changed-=RefreshHeights;
+            currentSurface=surface;
+            if(currentSurface!=null) currentSurface.Changed+=RefreshHeights;
             foreach (var item in settings.stops)
             {
                 var stop = net.Stops.FirstOrDefault(s => s.StopId == item.stop_id);
@@ -43,7 +47,18 @@ namespace BusReplay
                 PlacedStopIds.Add(stop.StopId);
             }
         }
-        public void InitDefault(NetworkData net, TerrainSurface surface)
+        void RefreshHeights(Rect changed)
+        {
+            foreach(var model in Models)
+            {
+                var p=model.transform.position;
+                if(!changed.Contains(new Vector2(p.x,p.z))) continue;
+                bool valid=TerrainSurface.TryGround(currentSurface,p.x,p.z,out float y);
+                model.SetActive(valid);if(valid) model.transform.position=new Vector3(p.x,y,p.z);
+            }
+        }
+        void OnDestroy() {if(currentSurface!=null) currentSurface.Changed-=RefreshHeights;}
+        public void InitDefault(NetworkData net, IReplaySurface surface)
         {
             var json=Resources.Load<TextAsset>("CityModels/stop_models");
             if(json==null) throw new InvalidOperationException("Brak konfiguracji stop_models");

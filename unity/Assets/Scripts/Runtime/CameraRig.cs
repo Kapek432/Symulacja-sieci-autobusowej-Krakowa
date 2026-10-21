@@ -14,7 +14,7 @@ namespace BusReplay
         public float height = 12000f;
         public float pitch = 55f;
         public float yaw = 0f;
-        [System.NonSerialized] public TerrainSurface Surface;
+        [System.NonSerialized] public IReplaySurface Surface;
 
         /// <summary>Jedno "oczko" kolka = +-10% wysokosci, niezaleznie od skali scrolla (Input System daje +-1 lub +-120).</summary>
         public static float ZoomHeight(float height, float scroll)

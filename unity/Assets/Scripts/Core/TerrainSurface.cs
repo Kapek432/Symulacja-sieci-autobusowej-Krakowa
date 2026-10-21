@@ -45,13 +45,15 @@ namespace BusReplay.Core
     }
 
     /// <summary>South-first grid. Sampling uses exactly the SW–NE triangles rendered by TerrainView.</summary>
-    public class TerrainSurface
+    public class TerrainSurface : IReplaySurface
     {
         public TerrainManifest Manifest { get; private set; }
         public Rect Bounds => Rect.MinMaxRect(Manifest.XMin, Manifest.ZMin, Manifest.XMax, Manifest.ZMax);
         public int Size => Manifest.GridSize;
         float[] heights;
         byte[] valid;
+        public event Action<Rect> Changed { add {} remove {} }
+        public float SpacingAt(float x,float z) => Mathf.Min(Bounds.width,Bounds.height)/(Size-1);
 
         public static TerrainSurface Parse(string json, byte[] heights, byte[] valid)
         {
@@ -84,6 +86,7 @@ namespace BusReplay.Core
             int i = row * Size + col;
             return valid[i] == 1 && valid[i+1] == 1 && valid[i+Size] == 1 && valid[i+Size+1] == 1;
         }
+        public bool NodeValid(int row,int col) => row>=0&&col>=0&&row<Size&&col<Size&&valid[row*Size+col]==1;
 
         public bool TryHeight(float x, float z, out float y)
         {
@@ -112,10 +115,11 @@ namespace BusReplay.Core
             return true;
         }
 
-        /// <summary>Outside the measured patch replay stays on the original flat overview.</summary>
-        public static bool TryGround(TerrainSurface surface, float x, float z, out float y)
+        /// <summary>Legacy patches retain a flat overview; city mode requires measured coverage.</summary>
+        public static bool TryGround(IReplaySurface surface, float x, float z, out float y)
         {
             y = 0;
+            if(surface is CitySurface) return surface.TryHeight(x,z,out y);
             return surface == null || !surface.Contains(x,z) || surface.TryHeight(x,z,out y);
         }
     }
