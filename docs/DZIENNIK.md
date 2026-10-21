@@ -32,6 +32,35 @@ Zasady:
 ---
 
 
+## 2026-10-21 — lokalne zakłócenie i hotspot 27 linii (M5 S2, #30)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** fd9886ba3e08 — implementacja, testy, konfiguracje i wyniki S2.
+
+Zrobione:
+
+- Rozszerzono runner o lokalny skok u według stabilnych identyfikatorów przystanków, bez zmiany wspólnych losowań. Dodano ekspozycję, zasięg bezpośredni i przez bloki, macierz osiągalności między liniami, profile i jawne cenzurowanie czasu powrotu.
+- Ukończono S2 korytarza i 27 linii: po 30 replikacji na dni 06/08/14.10.2026, cztery warianty, 180 par, 40 998 960 zdarzeń. Wyniki, SHA, mapy i ograniczenia: [WYNIKI_M5.md](WYNIKI_M5.md#s2--lokalny-skok-u-i-zasięg-przez-obiegi-30). Instrukcja: [SCENARIUSZE.md](SCENARIUSZE.md).
+
+Decyzje:
+
+- Skoki +120/+300 s przez 07:00–07:30 dotyczą czasu rozkładowego, zgodnie z istniejącym u. `independent` nie generuje automatycznej fali przestrzennej; skutki przechodzą przez kursy i symulowane obiegi. Nie nazywamy podzbioru 27 linii pełnym miastem.
+- Próg dotknięcia to 30 s; powrót wymaga trzech obserwowanych okien 15-minutowych poniżej 10 s, po ostatnim obserwowanym przekroczeniu. Brak potwierdzenia to cenzura, nie zero. CI obejmuje Monte Carlo warunkowo na modelu i wybranych dniach.
+- Korytarz i podzbiór mają różne miejsca wymuszenia, więc ich kontrast nie izoluje skutku samego rozszerzenia zakresu. Macierz bloków opisuje osiągalność, bez osobnego przypisywania przyczynowego wkładu źródeł.
+
+Sprawdzone:
+
+- 49 testów M5 (14 nowych S2), pełna regresja 446 testów zaliczona, Ruff i kontrola diffu bez uwag. Uwagę review dotyczącą SHA wejść mapy odtworzono RED i poprawiono GREEN.
+- Wszystkie 180 par: poprawne SHA, wspólne klucze/seedy, dokładna tożsamość zerowego skoku, monotoniczność z tolerancją 1 µs. Wznowienie korytarza nie zmieniło 90 plików zdarzeń. Raporty i wykresy sprawdzone.
+- +300 s: korytarz średnio 14,73 dotkniętego kursu, w tym 2,73 pośrednio; czas powrotu 55,67 min. Podzbiór 27 linii: 33,89 kursu, w tym 4,89 pośrednio; czas powrotu 92 min, CI [85; 102] min. Dokładne definicje i pozostałe CI są w wynikach.
+
+Otwarte / dalej:
+
+- #31: zmiana częstotliwości ze spójną przebudową łańcuchów. S3–S5 i analizy złożoności pozostają otwarte.
+- Dane i duże artefakty pozostają lokalne; `ShelterGlass.mat` poza zakresem PR.
+
+
 ## 2026-10-21 — runner scenariuszy, metryki i S1 (M5, #27–#29)
 
 **Kto:** Kacper Lipiec

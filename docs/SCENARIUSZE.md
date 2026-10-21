@@ -46,3 +46,37 @@ CRN jest dokładne dla S1: te same tablice szumu i te same losowania banku. Dla 
 Nowe dni można najpierw ocenić przez mechanizm refresh M4 bez zmiany modelu. Sam napływ danych nie uruchamia fitu i nie nadpisuje wcześniejszego podziału calib/valid.
 
 Nowa kalibracja oznacza nową tożsamość treningu, rejestr i walidację. Kopiujemy YAML scenariusza, wskazujemy zgodną nową migawkę/rejestr/dni oraz nowy katalog i ponawiamy baseline i interwencje razem. Nie porównujemy baseline starego modelu ze scenariuszem nowego. Dotychczasowy runner, metryki i konfiguracje interwencji pozostają do ponownego użycia.
+
+## S2 — lokalne zakłócenie korytarza i szerszej sieci
+
+`configs/scenarios/s2-corridor.yaml` obejmuje sześć linii i odcinek Konopnickiej (10560) → Jubilat (11248). `configs/scenarios/s2-network27.yaml` obejmuje 27 linii z indywidualnymi modelami M4 i odcinek Muzeum Narodowe (12940) → Jubilat (12967). Zakres 27 linii jest dużym skalibrowanym podzbiorem, nie pełną siecią Krakowa. Wyboru odcinków dokonano na GTFS dnia calib 05.10 według liczby obsługujących linii i przejazdów: odpowiednio pięć i 14 linii w całej dobie. Ekspozycję w konkretnym oknie wyznacza się osobno; nie każda z tych linii musi przejeżdżać wtedy przez odcinek.
+
+Każdy YAML ma baseline, kontrolę zerową `identity` oraz warianty `plus120` i `plus300`. Do wspólnego składnika `u` dodaje się odpowiednio 0/120/300 s na wybranym skierowanym odcinku w oknie 07:00–07:30 czasu usługi GTFS. Przynależność do okna zależy od rozkładowego odjazdu z początku odcinka, zgodnie z istniejącym modelem M3; nie jest to model korka reagującego na rzeczywisty czas wjazdu. Końce okna muszą pasować do siatki `u.window_s`; końcowa granica jest wyłączona. Efekt dotyczy każdego przejazdu tego odcinka w oknie, nie każdego dalszego odcinka trasy.
+
+```bash
+uv run run-scenarios --scenario configs/scenarios/s2-corridor.yaml --output data/processed/scenarios/m5-s2-corridor-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/s2-network27.yaml --output data/processed/scenarios/m5-s2-network27-v1 --stage all
+```
+
+Oba eksperymenty używają zamrożonych wejść M4, dni 06/08/14.10.2026, po 30 replikacji na dzień i tych samych seedów wariantów. Nie zmieniają dopasowanych parametrów. Skok jest deterministycznie dodawany do kopii `u`; wszystkie pozostałe szumy oraz losowania banku pozostają wspólne. Identyfikatory odcinków w YAML są parami identyfikatorów przystanków, nie niestabilnymi numerami wierszy `seg_id`.
+
+`u.spatial=independent` oznacza niezależne bazowe procesy na różnych odcinkach. Wymuszony skok jest wspólną przyczyną dla autobusów przejeżdżających przez ten sam odcinek, ale nie generuje automatycznie fali na sąsiednich ulicach. Przy gamma=0 dalsze skutki biegną przez pozostałe przystanki dotkniętych kursów i ich następców w blokach. Powiązania przez kursy spoza wybranego zakresu są ucięte: bank calib zastępuje taki warunek brzegowy i nie przenosi interwencji z niewłączonego kursu. Wyniku podzbioru nie należy przedstawiać jako pełnego zasięgu miejskiego.
+
+### Miary zasięgu i wygasania
+
+Dodatkowe miary powstają z różnicy zdarzenie po zdarzeniu scenariusz minus baseline w jednej replikacji. Liczby i odsetki są wynikiem symulacji na ustalonym modelu, nie liczbą empirycznie potwierdzonych poszkodowanych kursów.
+
+- `affected_courses`: kursy z maksymalnym przyrostem opóźnienia przyjazdu ≥30 s w przedziale od początku zakłócenia do 23:00. Mianownik `affected_fraction` obejmuje kursy z co najmniej jednym zdarzeniem w tym przedziale. `affected_lines` liczy unikalne linie tych kursów.
+- `direct_affected_courses`: dotknięte kursy przejeżdżające odcinek w oknie. `indirect_affected_courses`: dotknięci następcy w symulowanym grafie bloków, bez własnego przejazdu odcinka w oknie. `other_affected_courses` pozostawia osobną kategorię dla skutków poza tym grafem; przy użytym gamma=0 oczekiwane jest zero.
+- `mean_extra_s` i `max_extra_s`: odpowiednio średni i maksymalny przyrost opóźnienia na wszystkich zdarzeniach ustalonego zakresu i horyzontu. Średnia jest ważona zdarzeniami, nie pasażerami ani długością kursu.
+- `block_spread_courses`: macierz linia bezpośredniej ekspozycji × linia docelowa; komórka liczy dotknięte kursy docelowe osiągalne od eksponowanych kursów danej linii w blokach. Zbiory różnych źródeł mogą się nakładać. To opis strukturalnego zasięgu wymuszenia w modelu, nie identyfikacja przyczynowej siły przenoszenia między liniami z danych obserwowanych.
+
+Powrót jest oceniany w kursach bezpośrednio eksponowanych i ich symulowanych następcach, osobno dla całego zakresu i linii. W kolejnych 15-minutowych oknach od końca interwencji liczymy średni przyrost opóźnienia zdarzeń; okno musi zawierać minimum 10 zdarzeń. `recovery_time_s` oznacza początek pierwszej serii trzech kolejnych obserwowanych okien ze średnim przyrostem ≤10 s, po ostatnim obserwowanym przekroczeniu 10 s. Późniejszy nawrót unieważnia wcześniejszą serię, a brakujące okno przerywa ciąg. Czas jest wyrażony w sekundach od 07:30. Przebieg identyczny z baseline ma czas 0; linia poza grafem ekspozycji ma status `not_exposed`.
+
+Jeśli nie uda się potwierdzić takiej serii przed końcem pełnych okien horyzontu, czas ma NaN i status `right_censored`, zamiast zera lub deklaracji powrotu. `recovery_censored` zapisuje wskaźnik cenzury, a `recovery_restricted_s` podstawia czas do końca horyzontu — to wielkość ograniczona horyzontem, nie estymacja rzeczywistego późniejszego powrotu. Brak liczebności do potwierdzenia powrotu również oznacza brak potwierdzenia; zanik obserwowanych kursów nie dowodzi zaniku skutków.
+
+Bootstrap obejmuje całe sparowane replikacje z równymi wagami dni, tak jak w S1. CI dla rzeczywistego czasu powrotu jest niezdefiniowane, gdy wymagana replikacja/dzień ma czas cenzurowany lub brak ekspozycji; nie usuwamy tych przypadków, by otrzymać węższy przedział. Osobno raportujemy odsetek cenzury i czas ograniczony horyzontem.
+
+### Artefakty S2
+
+Runner archiwizuje współrzędne przystanków i plan w partycji wejść oraz ekspozycję w `exposure.parquet` każdej pary. Analiza dodaje `impact-profiles.parquet`, skalary zasięgu i macierz bloków do tabel metryk. Raport zawiera `shock-map.png` (lokalny GTFS, bez zewnętrznych kafelków) oraz `shock-recovery.png`. Przed rysowaniem mapa sprawdza nie tylko integralność bieżącej migawki, lecz również zgodność jej SHA z wejściem zapisanym w analizie. Dotychczasowe protokoły S1 zachowują format bez nowych pustych pól; rygor sprawdzania kodu przy wznowieniu nadal obowiązuje.

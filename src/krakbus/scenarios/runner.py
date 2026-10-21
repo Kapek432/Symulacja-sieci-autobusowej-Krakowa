@@ -13,13 +13,21 @@ from krakbus.config import ROOT
 from krakbus.scenarios.inputs import load_scenario_inputs
 from krakbus.scenarios.interventions import apply_variant, simulate_pair
 from krakbus.scenarios.protocol import replication_seeds
+from krakbus.scenarios.shocks import shock_exposure
 from krakbus.validation.artifacts import completed_partition, open_run, write_partition
 
 logger = logging.getLogger(__name__)
 
 
 def protocol_record(protocol):
-    return json.loads(json.dumps(asdict(protocol), default=str, allow_nan=False))
+    result = json.loads(json.dumps(asdict(protocol), default=str, allow_nan=False))
+    # Keep existing S1 manifests readable after extending the protocol.
+    if not any(v["shocks"] for v in result["variants"]):
+        result.pop("impact")
+    for variant in result["variants"]:
+        if not variant["shocks"]:
+            variant.pop("shocks")
+    return result
 
 
 def pair_keys(protocol):
@@ -44,14 +52,18 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
             for name in ("numpy", "pandas", "pyarrow", "simpy", "PyYAML")
         },
         "tasks": pair_keys(protocol),
-        "crn": "same network/order/seeds; S1 identical noise and boundary draws; parameter overrides share base draws with existing draw_noise",
+        "crn": "same network/order/seeds; S1 identical noise and boundary draws; S2 adds deterministic local u without resampling; parameter overrides share base draws with existing draw_noise",
     }
     open_run(output, identity, resume=resume)
     if not completed_partition(output, "inputs"):
         write_partition(
             output,
             "inputs",
-            {"plan.parquet": inputs.plan, "boundary.parquet": inputs.boundary.table},
+            {
+                "plan.parquet": inputs.plan,
+                "boundary.parquet": inputs.boundary.table,
+                "stops.parquet": inputs.source.stops,
+            },
             sources={"config.yaml": config},
         )
     for day in protocol.days:
@@ -62,19 +74,27 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
             ],
             ignore_index=True,
         )
+        exposures = []
+        for v in protocol.variants:
+            if v.shocks:
+                exposed = shock_exposure(inputs.networks[day], v.shocks)
+                exposures.append(
+                    exposed.loc[
+                        exposed.route_id.astype(str).isin(protocol.routes)
+                    ].assign(variant=v.name, service_date=day)
+                )
         for replication in range(protocol.replications):
             key = f"pair-{day}-{replication:04d}"
             if completed_partition(output, key):
                 continue
             frames = simulate_pair(inputs, protocol, day, replication)
-            write_partition(
-                output,
-                key,
-                {
-                    "events.parquet": pd.concat(frames.values(), ignore_index=True),
-                    "reserve.parquet": diagnostics,
-                },
-            )
+            tables = {
+                "events.parquet": pd.concat(frames.values(), ignore_index=True),
+                "reserve.parquet": diagnostics,
+            }
+            if exposures:
+                tables["exposure.parquet"] = pd.concat(exposures, ignore_index=True)
+            write_partition(output, key, tables)
             logger.info("ukończono %s (%s wariantów)", key, len(frames))
     return output
 

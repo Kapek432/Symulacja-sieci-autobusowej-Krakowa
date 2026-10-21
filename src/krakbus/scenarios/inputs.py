@@ -59,5 +59,15 @@ def load_scenario_inputs(protocol: ScenarioProtocol, config: Path) -> ScenarioIn
     cfg, origins = source.registry.resolve(protocol.routes)
     if protocol.engine == "fast" and cfg.model.gamma != 0:
         raise ValueError("fast wymaga gamma=0")
+    from krakbus.scenarios.shocks import resolve_shocks, shock_exposure
+
+    for day in protocol.days:
+        net = source.networks[day]
+        for variant in protocol.variants:
+            resolve_shocks(net, cfg.model, variant.shocks)
+            if variant.shocks:
+                exposed = shock_exposure(net, variant.shocks)
+                if not exposed.route_id.astype(str).isin(protocol.routes).any():
+                    raise ValueError("brak eksponowanych kursów w zakresie/oknie")
     source.fingerprints["config"] = sha256(config)
     return ScenarioInputs(source, replace(cfg, boundary="observed"), origins)

@@ -6,6 +6,7 @@ import numpy as np
 
 from krakbus.calib.context import CalibrationContext
 from krakbus.scenarios.protocol import replication_seeds
+from krakbus.scenarios.shocks import apply_shocks
 from krakbus.sim.boundary import boundary_starts
 from krakbus.sim.network import select_trips
 from krakbus.sim.noise import draw_noise
@@ -65,6 +66,7 @@ def simulate_pair(inputs, protocol, day, replication):
     for variant in protocol.variants:
         target, cfg, _ = apply_variant(net, inputs.cfg, variant, protocol.routes)
         noise = draw_noise(net, cfg.model, seed) if variant.overrides else base_noise
+        noise = apply_shocks(noise, target, cfg.model, variant.shocks)
         starts = boundary_starts(target, selected, noise, cfg.model, ends)
         delay = ENGINES[protocol.engine](target, selected, noise, cfg.model, starts)
         events = to_events(
