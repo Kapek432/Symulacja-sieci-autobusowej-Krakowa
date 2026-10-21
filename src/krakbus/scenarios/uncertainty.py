@@ -1,0 +1,74 @@
+"""Bootstrap całych sparowanych replikacji, warunkowy na dniach i modelu."""
+
+import numpy as np
+import pandas as pd
+
+GROUPS = ["route_id", "other_route", "position_bin", "metric", "unit"]
+
+
+def summarize_effects(metrics, protocol):
+    keys = GROUPS + ["service_date", "replication", "variant"]
+    if metrics.duplicated(keys).any():
+        raise ValueError("duplikat sparowanej replikacji")
+    expected = pd.MultiIndex.from_product(
+        [
+            protocol.days,
+            range(protocol.replications),
+            [v.name for v in protocol.variants],
+        ],
+        names=["service_date", "replication", "variant"],
+    )
+    rows = []
+    alpha = (1 - protocol.confidence) / 2
+    rng = np.random.default_rng(protocol.bootstrap_seed)
+    # Same bootstrap indices for all metrics, days and variants.
+    draws = rng.integers(
+        0, protocol.replications, (protocol.bootstrap_resamples, protocol.replications)
+    )
+    for key, group in metrics.groupby(GROUPS, sort=True, dropna=False):
+        indexed = group.set_index(
+            ["service_date", "replication", "variant"]
+        ).sort_index()
+        if set(indexed.index) != set(expected):
+            raise ValueError("niekompletne sparowane replikacje/dni/warianty")
+        values = indexed.value.unstack("variant")
+        baseline = values["baseline"]
+        for variant in [v.name for v in protocol.variants]:
+            difference = values[variant] - baseline
+            # Missing days are never silently reweighted to the available days.
+            effects = (
+                difference.groupby("replication")
+                .agg(lambda s: s.mean() if s.notna().all() else np.nan)
+                .reindex(range(protocol.replications))
+            )
+            absolute = (
+                values[variant]
+                .groupby("replication")
+                .agg(lambda s: s.mean() if s.notna().all() else np.nan)
+            )
+            ok = np.isfinite(effects).all()
+            if ok:
+                low, high = np.quantile(
+                    effects.to_numpy()[draws].mean(axis=1), [alpha, 1 - alpha]
+                )
+            else:
+                low, high = np.nan, np.nan
+            rows.append(
+                dict(zip(GROUPS, key))
+                | {
+                    "variant": variant,
+                    "value": float(absolute.mean())
+                    if absolute.notna().all()
+                    else np.nan,
+                    "effect": float(effects.mean()) if ok else np.nan,
+                    "ci_low": float(low),
+                    "ci_high": float(high),
+                    "n_replications": protocol.replications,
+                    "n_valid_replications": int(effects.notna().sum()),
+                    "n_days": len(protocol.days),
+                    "n": int(group.loc[group.variant.eq(variant), "n"].sum()),
+                    "status": "ok" if ok else "undefined_metric",
+                    "uncertainty": "Monte Carlo conditional on fixed model and days",
+                }
+            )
+    return pd.DataFrame(rows)

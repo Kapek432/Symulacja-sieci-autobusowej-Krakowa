@@ -233,3 +233,17 @@ calibration:
     workers: 3
     boundary_fraction: 0.05
     late_improvement_tol: 0.02
+
+# Eksperymenty M5; konkretne wejścia i interwencje w configs/scenarios/.
+scenarios:
+  bootstrap_seed: 1421
+  bootstrap_resamples: 1000
+  confidence: 0.95
+  metrics:
+    min_n: 10
+    window_s: 7200
+    analysis_start_s: 18000
+    analysis_end_s: 82800
+    position_bins: 10
+    min_headway_s: 180
+    max_headway_s: 3600

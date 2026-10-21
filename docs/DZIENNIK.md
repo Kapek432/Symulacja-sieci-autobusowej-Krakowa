@@ -31,6 +31,37 @@ Zasady:
 
 ---
 
+
+## 2026-10-21 — runner scenariuszy, metryki i S1 (M5, #27–#29)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** bd1b2604a716 — implementacja, testy, konfiguracja i wyniki M5.
+
+Zrobione:
+
+- Dodano `run-scenarios`, walidowane YAML, wspólne losowania baseline/interwencji, atomowe partycje, wznowienie z kontrolą hashy i raportowanie bez ponownej symulacji.
+- Dodano metryki opóźnień, sigma_e, pętli, wspólnych odcinków i W oraz sparowane CI Monte Carlo.
+- Ukończono `m5-s1-v1`: sześć linii, rozkłady 06/08/14.10.2026, 30 replikacji na dzień, baseline i zapas ×0,5/×1/×1,5; 90 par i 8 325 000 zdarzeń. Pełne wyniki, identyfikatory i SHA: [WYNIKI_M5.md](WYNIKI_M5.md).
+
+Decyzje:
+
+- S1 zmienia efektywny zapas w regule pętli bez przebudowy GTFS; to wrażliwość modelu, nie gotowy rozkład i koszt floty. Przy skalowaniu występują także długie przerwy w blokach, co ogranicza interpretację operacyjną.
+- Użyto oryginalnej zgodnej migawki `m3-a-corridor-v2` i rejestru po fitach M4 `batch-017`; nie obchodzono odmowy dla niezgodnego wsparcia scaleout.
+- Nowe dane najpierw można ocenić bez ponownego fitu. Nowa kalibracja wymaga ponowienia baseline i scenariuszy na tej samej nowej wersji; starych wyników nie nadpisujemy.
+- CI dotyczy Monte Carlo warunkowo na modelu i dniach, nie niepewności kalibracji; braki wsparcia metryk mają jawny status.
+
+Sprawdzone:
+
+- 35 testów M5, pełna regresja 432 testy zaliczone, `uv run ruff check src tests` bez uwag. Trzy uwagi przeglądu odtworzono RED i poprawiono GREEN.
+- Wszystkie 90 par mają poprawne SHA i wspólne klucze/seedy; ×1 daje dokładną tożsamość, a większy zapas nie zwiększa opóźnienia żadnego zdarzenia przy tym samym szumie.
+- Efekt ×1,5 na średnią dziennych median opóźnienia: od −4,51 do −29,44 s; ×0,5: od +84,48 do +309,31 s. Raport i wykresy sprawdzone; artefakty pozostają w ignorowanym `data/`.
+
+Otwarte / dalej:
+
+- #30: zakłócenie na korytarzu i hotspot city; #31: zmiana częstotliwości ze spójnymi łańcuchami. Reszta M5 pozostaje otwarta.
+- Artefakty w `data/` pozostają lokalne. Zmiana Unity `ShelterGlass.mat` poza zakresem PR.
+
 ## 2026-10-21 — scalenie main do M4 (PR #50)
 
 **Kto:** Kacper Lipiec **Commity:** b5778b4b (M4), 08c41bf8 (main)
