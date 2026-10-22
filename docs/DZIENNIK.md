@@ -32,6 +32,29 @@ Zasady:
 ---
 
 
+## 2026-10-23 — mapa Krakowa w porównaniu GPS/DES (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Włączono `loadCity` w `BusReplayComparison179`: mapa całego Krakowa, wspólny NMT i profile mostów dla obu flot. Uzupełniono instrukcję, znaczenie liczników i zrzut widoku.
+
+Decyzje:
+
+- Wykorzystano istniejący zestaw `city_krakow`, obejmujący trasę 179; zachowano osobne sceny pilota i małego fragmentu.
+
+Sprawdzone:
+
+- Unity Play: mapa gotowa, 397 kafli, GPS 13 i DES 13 przy t=1791955808; przykładowy DES ma y=31,34 m zamiast płaskiego y=0. Działa przełączanie OSM/ortofotomapy i niezależne ukrycie DES bez zmiany zegara. Sprawdzono zrzut z panelem źródła.
+- Konsola: 0 błędów, 1 ostrzeżenie Graphics Ring Buffer.
+
+Otwarte / dalej:
+
+- Akceptacja płynności mapy miasta pozostaje osobnym pomiarem; nie wynika z tej kontroli funkcjonalnej.
+
 ## 2026-10-23 — porównanie GPS i DES na wspólnym zegarze (U, #9)
 
 **Kto:** Kacper Lipiec

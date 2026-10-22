@@ -389,7 +389,7 @@ MonoBehaviour:
   comparisonFile: des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl
   speed: 10
   loadTerrain: 0
-  loadCity: 0
+  loadCity: 1
   cityFile: city_krakow/city.json
   terrainFile: terrain_179/terrain.json
   loadOsm: 0

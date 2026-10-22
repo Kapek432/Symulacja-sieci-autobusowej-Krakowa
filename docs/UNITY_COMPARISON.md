@@ -15,7 +15,9 @@ uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --r
 
 Przebieg `2026-10-14_pilot_simpy_s0` musi już istnieć albo zostać wygenerowany zgodnie z [instrukcją eksportu](EXPORT_UNITY.md). Scena wskazuje `des_179/network.json`, `des_179/obs_179.jsonl` i `des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl`, wraz z metadanymi. Dane pozostają poza Gitem. Inny run wymaga zmiany `ReplayApp.comparisonFile`; plik GPS wskazuje `positionsFile`. Puste `comparisonFile` zachowuje tryb jednego źródła.
 
-Otwórz `BusReplayComparison179`, kliknij Play i przybliż wybrany fragment 179. Pauza, suwak, restart i ×1/×10/×60 sterują obiema flotami. Przyciski „GPS — koło” i „DES — romb” pokazują dostępność, liczbę widocznych w czasie pojazdów i stan warstwy; niezależnie ukrywają każde źródło. Licznik dotyczy danych w danej chwili, nie tylko modeli mieszczących się w kadrze. Kolor opóźnienia pozostaje na dotychczasowym znaczniku, a białe obrysy oznaczają źródło: koło GPS, romb DES. Kształty działają z bliska i z oddalenia. Panel wybranego pojazdu zawiera źródło, run i dzień obsługi. Wyłączenie warstwy czyści jej zaznaczenie; po włączeniu model wraca do aktualnej chwili.
+Scena korzysta z mapy całego Krakowa (`city_krakow/city.json`) przygotowanej według [UNITY_CITY.md](UNITY_CITY.md); ten lokalny zestaw danych również musi istnieć. Obie floty korzystają z tego samego NMT i profili mostów. Przycisk „Mapa OSM” przełącza nakładkę OSM i ortofotomapę.
+
+Otwórz `BusReplayComparison179`, kliknij Play i przybliż wybrany fragment 179. Pauza, suwak, restart i ×1/×10/×60 sterują obiema flotami. Przyciski „GPS — koło” i „DES — romb” pokazują dostępność, liczbę widocznych w czasie pojazdów i stan warstwy; niezależnie ukrywają każde źródło. Liczba w nawiasach, np. „GPS — koło (13)”, oznacza 13 pojazdów tej warstwy z pozycją dostępną w danej chwili i prawidłowym pokryciem terenu. Obejmuje także pojazdy poza kadrem; ukrycie warstwy nie zeruje jej licznika. Kolor opóźnienia pozostaje na dotychczasowym znaczniku, a białe obrysy oznaczają źródło: koło GPS, romb DES. Kształty działają z bliska i z oddalenia. Panel wybranego pojazdu zawiera źródło, run i dzień obsługi. Wyłączenie warstwy czyści jej zaznaczenie; po włączeniu model wraca do aktualnej chwili.
 
 ## Zegar, zgodność i braki
 
@@ -39,4 +41,6 @@ Przy t=1791955808 obie floty miały po 13 pojazdów widocznych w danych. Przycis
 
 Końcowa kontrola Unity EditMode: **127/127** zaliczonych. Niezależny przegląd nie pozostawił uwag Important/Critical po poprawce walidacji nieprawidłowych czasów. Panel źródła i run_id mieści się w swoim obszarze; konsola poprawnego przebiegu nie zgłasza ostrzeżeń ani błędów.
 
-![Porównanie 179 i panel źródła DES](images/unity_comparison_179.png)
+Po podłączeniu mapy wczytano 397 kafli; przy t=1791955808 obie warstwy nadal miały po 13 pojazdów. Sprawdzono przełączenie OSM/ortofotomapa oraz niezależne ukrywanie DES przy niezmiennym zegarze. Konsola nie zgłosiła błędów; wystąpiło ostrzeżenie Unity o pojemności Graphics Ring Buffer. Ta kontrola nie stanowi pomiaru płynności mapy całego miasta.
+
+![Porównanie 179 na mapie Krakowa i panel źródła DES](images/unity_comparison_179.png)

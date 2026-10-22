@@ -51,7 +51,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 
 ### Faza 3 — rzeczywistość ‖ symulacja (‖ M4–M5)
 
-- [x] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem — #9, osobna scena `BusReplayComparison179`, kontrola dat/origin/GTFS i niezależność braków; [instrukcja](../UNITY_COMPARISON.md) (23.10).
+- [x] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem — #9, osobna scena `BusReplayComparison179` na mapie całego Krakowa, kontrola dat/origin/GTFS i niezależność braków; [instrukcja](../UNITY_COMPARISON.md) (23.10).
 - [x] Rozróżnienie źródeł niezależne od opóźnienia: koło GPS, romb DES, przełączniki i panel z run_id — #9 (23.10).
 - [x] Linia 179 do pokazu GPS/DES w oknie 07:30–08:00 z 14.10.2026 — #9; roboczy model i jawne pominięcia kursów (23.10).
 
