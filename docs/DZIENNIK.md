@@ -32,6 +32,32 @@ Zasady:
 ---
 
 
+## 2026-10-23 — wycinek mapy dla porównania 179 (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Scena `BusReplayComparison179` korzysta z osobnej paczki `city_179`, zawierającej 21 kafli przecinających pełną trasę 179 z marginesem 300 m zamiast 397 kafli Krakowa.
+- Dodano `export-city-corridor`: wybór geometrii wskazanej linii, kontrola origin, SHA i pokrycia NMT, samodzielna paczka ze wszystkimi LOD i atomowa publikacja. Instrukcja zawiera polecenie odtworzenia; dane pozostają poza Gitem.
+
+Decyzje:
+
+- Wykorzystano gotową paczkę miasta bez ponownego pobierania danych. Margines jest w `unity_city.corridor_margin_m`. Całe miasto i dotychczasowy mały fragment zachowują własne sceny oraz dane.
+- Kopiowanie wybranych plików pozwala odtwarzać porównanie bez pełnego miasta. Nie zmieniano kodu odtwarzania Unity.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 516/516; po rozszerzeniu testów eksportera jego osobna kontrola: 8/8. Regresje obejmują brak pokrycia, NoData, niezgodny origin, uszkodzenie pliku, samodzielność paczki i zachowanie poprzedniego indeksu przy błędzie.
+- Linia 179: kompletne pokrycie korytarza; 2775 pozycji GPS i 166340 widocznych pozycji DES wewnątrz wybranych kafli. Polecenie eksportu i ścieżki w `docs/UNITY_COMPARISON.md`.
+- Unity Play: 21 kafli, inicjalizacja widoku ogólnego około 362 ms w pojedynczej próbie; przy t=1791955808 GPS 13 / DES 13. Działają OSM/ortofotomapa oraz niezależne ukrywanie źródeł, konsola bez błędów i ostrzeżeń. Sprawdzono zrzut panelu i mapy.
+
+Otwarte / dalej:
+
+- Czas inicjalizacji nie jest pomiarem FPS ani zimnego startu. Paczkę trzeba ponownie wyeksportować po zmianie geometrii trasy.
+
 ## 2026-10-23 — mapa Krakowa w porównaniu GPS/DES (U, #9)
 
 **Kto:** Kacper Lipiec

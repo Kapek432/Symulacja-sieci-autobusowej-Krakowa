@@ -15,7 +15,13 @@ uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --r
 
 Przebieg `2026-10-14_pilot_simpy_s0` musi już istnieć albo zostać wygenerowany zgodnie z [instrukcją eksportu](EXPORT_UNITY.md). Scena wskazuje `des_179/network.json`, `des_179/obs_179.jsonl` i `des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl`, wraz z metadanymi. Dane pozostają poza Gitem. Inny run wymaga zmiany `ReplayApp.comparisonFile`; plik GPS wskazuje `positionsFile`. Puste `comparisonFile` zachowuje tryb jednego źródła.
 
-Scena korzysta z mapy całego Krakowa (`city_krakow/city.json`) przygotowanej według [UNITY_CITY.md](UNITY_CITY.md); ten lokalny zestaw danych również musi istnieć. Obie floty korzystają z tego samego NMT i profili mostów. Przycisk „Mapa OSM” przełącza nakładkę OSM i ortofotomapę.
+Scena korzysta z osobnej paczki `city_179/city.json`: tylko kafle przecinające pełną geometrię linii 179 z marginesem 300 m (`unity_city.corridor_margin_m` w konfiguracji; opcjonalnie `--margin-m`). Wycinek przygotuj raz z istniejącej mapy opisanej w [UNITY_CITY.md](UNITY_CITY.md), przy wyłączonym Play:
+
+```bash
+uv run --group geodata export-city-corridor --city unity/Assets/StreamingAssets/data/city_krakow --network unity/Assets/StreamingAssets/data/des_179/network.json --route 179 --out unity/Assets/StreamingAssets/data/city_179
+```
+
+Eksporter kopiuje wyłącznie wybrane kafle wszystkich LOD, tekstury OSM/ortofotomapy i pliki pomocnicze, sprawdzając SHA i pokrycie całego korytarza prawidłowym NMT. Nie pobiera danych. Brak pokrycia lub uszkodzony plik nie zastępuje poprzedniej paczki. Po eksporcie odtwarzanie wycinka nie wymaga katalogu `city_krakow`. Mapy pozostają poza Gitem; sceny `BusReplayCity` i `BusReplayTerrain` zachowują własne paczki. Obie floty porównania korzystają ze wspólnego NMT i profili mostów. Przycisk „Mapa OSM” przełącza nakładkę OSM i ortofotomapę.
 
 Otwórz `BusReplayComparison179`, kliknij Play i przybliż wybrany fragment 179. Pauza, suwak, restart i ×1/×10/×60 sterują obiema flotami. Przyciski „GPS — koło” i „DES — romb” pokazują dostępność, liczbę widocznych w czasie pojazdów i stan warstwy; niezależnie ukrywają każde źródło. Liczba w nawiasach, np. „GPS — koło (13)”, oznacza 13 pojazdów tej warstwy z pozycją dostępną w danej chwili i prawidłowym pokryciem terenu. Obejmuje także pojazdy poza kadrem; ukrycie warstwy nie zeruje jej licznika. Kolor opóźnienia pozostaje na dotychczasowym znaczniku, a białe obrysy oznaczają źródło: koło GPS, romb DES. Kształty działają z bliska i z oddalenia. Panel wybranego pojazdu zawiera źródło, run i dzień obsługi. Wyłączenie warstwy czyści jej zaznaczenie; po włączeniu model wraca do aktualnej chwili.
 
@@ -41,6 +47,6 @@ Przy t=1791955808 obie floty miały po 13 pojazdów widocznych w danych. Przycis
 
 Końcowa kontrola Unity EditMode: **127/127** zaliczonych. Niezależny przegląd nie pozostawił uwag Important/Critical po poprawce walidacji nieprawidłowych czasów. Panel źródła i run_id mieści się w swoim obszarze; konsola poprawnego przebiegu nie zgłasza ostrzeżeń ani błędów.
 
-Po podłączeniu mapy wczytano 397 kafli; przy t=1791955808 obie warstwy nadal miały po 13 pojazdów. Sprawdzono przełączenie OSM/ortofotomapa oraz niezależne ukrywanie DES przy niezmiennym zegarze. Konsola nie zgłosiła błędów; wystąpiło ostrzeżenie Unity o pojemności Graphics Ring Buffer. Ta kontrola nie stanowi pomiaru płynności mapy całego miasta.
+Wycinek ma 21 kafli zamiast 397 (około 95% mniej), obejmuje pełną geometrię 179 z marginesem 300 m i ma 100% pokrycia NMT korytarza. Wszystkie 2775 pozycji GPS i 166340 widocznych pozycji DES z plików pilota mieszczą się na wybranych kaflach. Przy t=1791955808 obie warstwy mają po 13 pojazdów. Sprawdzono przełączenie OSM/ortofotomapa oraz niezależne ukrywanie DES. Inicjalizacja widoku ogólnego wycinka w jednej próbie Unity Editor trwała około 362 ms; to czas inicjalizacji, nie pomiar płynności ani porównanie zimnego startu. Konsola tej próby nie zgłosiła błędów ani ostrzeżeń.
 
 ![Porównanie 179 na mapie Krakowa i panel źródła DES](images/unity_comparison_179.png)
