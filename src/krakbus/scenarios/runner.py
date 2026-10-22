@@ -1,5 +1,6 @@
 """Atomowe pary realizacji, identyfikacja wejść i kontrolowane wznowienie."""
 
+import hashlib
 import json
 import logging
 from dataclasses import asdict
@@ -24,7 +25,11 @@ def protocol_record(protocol):
     # Keep existing S1 manifests readable after extending the protocol.
     if not any(v["shocks"] for v in result["variants"]):
         result.pop("impact")
+    if result.get("references") == ["baseline"]:
+        result.pop("references")
     for variant in result["variants"]:
+        if not variant.get("frequency"):
+            variant.pop("frequency", None)
         if not variant["shocks"]:
             variant.pop("shocks")
     return result
@@ -54,6 +59,37 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
         "tasks": pair_keys(protocol),
         "crn": "same network/order/seeds; S1 identical noise and boundary draws; S2 adds deterministic local u without resampling; parameter overrides share base draws with existing draw_noise",
     }
+    extra_tables = {}
+    if inputs.frequency:
+        from krakbus.scenarios.frequency_blocks import resource_summary
+
+        for day in protocol.days:
+            for v in protocol.variants:
+                prepared = inputs.frequency.get((day, v.name))
+                plan = (
+                    prepared.plan
+                    if prepared
+                    else inputs.plan.loc[inputs.plan.service_date.eq(day)]
+                )
+                plan = plan.loc[
+                    plan.route_id.astype(str).isin(protocol.routes)
+                ].reset_index(drop=True)
+                extra_tables[f"plans/{day}/{v.name}.parquet"] = plan
+                resources = (
+                    prepared.resources
+                    if prepared
+                    else resource_summary(inputs.networks[day], protocol.routes)
+                )
+                extra_tables[f"resources/{day}/{v.name}.parquet"] = resources
+                if prepared:
+                    extra_tables[f"lineage/{day}/{v.name}.parquet"] = prepared.lineage
+                    extra_tables[f"audit/{day}/{v.name}.parquet"] = prepared.audit
+        identity["frequency_tables"] = {
+            name: table_fingerprint(table) for name, table in extra_tables.items()
+        }
+        identity["crn"] = (
+            "S3-v1: original draws mapped by trip_id and stop_sequence; synthetic SHA256 keyed independent streams; unchanged e_d/u; calib boundary keyed by original predecessor"
+        )
     open_run(output, identity, resume=resume)
     if not completed_partition(output, "inputs"):
         write_partition(
@@ -63,13 +99,21 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
                 "plan.parquet": inputs.plan,
                 "boundary.parquet": inputs.boundary.table,
                 "stops.parquet": inputs.source.stops,
+                **extra_tables,
             },
             sources={"config.yaml": config},
         )
     for day in protocol.days:
         diagnostics = pd.concat(
             [
-                apply_variant(inputs.networks[day], inputs.cfg, v, protocol.routes)[2]
+                apply_variant(
+                    inputs.frequency[day, v.name].network
+                    if v.frequency
+                    else inputs.networks[day],
+                    inputs.cfg,
+                    v,
+                    protocol.routes,
+                )[2]
                 for v in protocol.variants
             ],
             ignore_index=True,
@@ -116,3 +160,23 @@ def read_events(output: Path) -> pd.DataFrame:
 def read_plan(output: Path) -> pd.DataFrame:
     verify_snapshot(output / "partitions/inputs")
     return pd.read_parquet(output / "partitions/inputs/plan.parquet")
+
+
+def table_fingerprint(table: pd.DataFrame) -> str:
+    schema = json.dumps([(str(c), str(t)) for c, t in zip(table.columns, table.dtypes)])
+    return hashlib.sha256(
+        schema.encode()
+        + pd.util.hash_pandas_object(table, index=True).to_numpy().tobytes()
+    ).hexdigest()
+
+
+def read_variant_plan(output: Path, day: str, variant: str) -> pd.DataFrame:
+    record = verify_snapshot(output / "partitions/inputs")
+    name = f"plans/{day}/{variant}.parquet"
+    if name in record["files"]:
+        return pd.read_parquet(output / "partitions/inputs" / name)
+    identity = json.loads((output / "run.json").read_text())["identity"]
+    if "frequency_tables" in identity:
+        raise ValueError("brak planu wariantu S3")
+    plan = read_plan(output)
+    return plan.loc[plan.service_date.eq(day)].copy()

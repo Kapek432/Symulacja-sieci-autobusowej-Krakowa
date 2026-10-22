@@ -106,11 +106,35 @@ class ImpactSettings:
 
 
 @dataclass(frozen=True)
+class FrequencyChange:
+    routes: tuple[str, ...]
+    mode: str
+    every: int = 4
+    start_s: int = 18000
+    end_s: int = 82800
+    min_turnaround_s: int = 360
+
+    def __post_init__(self):
+        if not self.routes or len(set(self.routes)) != len(self.routes):
+            raise ValueError("wymagane unikalne linie interwencji")
+        for route in self.routes:
+            identifier(route)
+        if self.mode not in {"control", "thin", "insert"}:
+            raise ValueError("nieobsługiwany tryb częstotliwości")
+        number(self.every, "every", minimum=2, integer=True)
+        for key in ("start_s", "end_s", "min_turnaround_s"):
+            number(getattr(self, key), key, integer=True)
+        if self.end_s <= self.start_s:
+            raise ValueError("puste okno częstotliwości")
+
+
+@dataclass(frozen=True)
 class Variant:
     name: str
     layover_factor: float = 1.0
     overrides: dict[str, float] = field(default_factory=dict)
     shocks: tuple[SegmentShock, ...] = ()
+    frequency: FrequencyChange | None = None
 
     def __post_init__(self):
         identifier(self.name)
@@ -136,8 +160,12 @@ class Variant:
             number(value, key, minimum=minimum)
             if key == "u.rho" and value >= 1:
                 raise ValueError("rho musi być <1")
+        if self.frequency and (
+            self.shocks or self.overrides or self.layover_factor != 1
+        ):
+            raise ValueError("S3 bez równoczesnych innych interwencji")
         if self.name == "baseline" and (
-            self.layover_factor != 1 or self.overrides or self.shocks
+            self.layover_factor != 1 or self.overrides or self.shocks or self.frequency
         ):
             raise ValueError("baseline bez interwencji")
 
@@ -160,6 +188,7 @@ class ScenarioProtocol:
     confidence: float = 0.95
     metrics: MetricSettings = field(default_factory=MetricSettings)
     impact: ImpactSettings = field(default_factory=ImpactSettings)
+    references: tuple[str, ...] = ("baseline",)
 
     def __post_init__(self):
         identifier(self.name)
@@ -194,6 +223,24 @@ class ScenarioProtocol:
         names = [v.name for v in self.variants]
         if not names or len(names) != len(set(names)) or "baseline" not in names:
             raise ValueError("wymagany jeden baseline i unikalne warianty")
+        if (
+            not self.references
+            or len(set(self.references)) != len(self.references)
+            or not set(self.references) <= set(names)
+        ):
+            raise ValueError("niepoprawne referencje wariantów")
+        changes = [v.frequency for v in self.variants if v.frequency]
+        if changes:
+            geometry = {
+                (c.routes, c.every, c.start_s, c.end_s, c.min_turnaround_s)
+                for c in changes
+            }
+            if len(geometry) != 1 or not set(changes[0].routes) <= set(self.routes):
+                raise ValueError("S3 wymaga wspólnej interwencji w zakresie")
+            if any(
+                v.shocks or v.overrides or v.layover_factor != 1 for v in self.variants
+            ):
+                raise ValueError("S3 bez równoczesnych innych interwencji")
         if self.engine == "fast" and any(
             v.overrides.get("gamma", 0) != 0 for v in self.variants
         ):
@@ -243,6 +290,14 @@ def load_protocol(path: Path, config: Path) -> ScenarioProtocol:
             **(
                 v
                 | {
+                    "frequency": FrequencyChange(
+                        **(
+                            v["frequency"]
+                            | {"routes": tuple(map(str, v["frequency"]["routes"]))}
+                        )
+                    )
+                    if v.get("frequency")
+                    else None,
                     "shocks": tuple(
                         SegmentShock(
                             **(
@@ -254,12 +309,13 @@ def load_protocol(path: Path, config: Path) -> ScenarioProtocol:
                             )
                         )
                         for s in v.get("shocks", [])
-                    )
+                    ),
                 }
             )
         )
         for v in values["variants"]
     )
+    values["references"] = tuple(values.get("references", ("baseline",)))
     values["routes"] = tuple(map(str, values["routes"]))
     values["days"] = tuple(map(str, values["days"]))
     for key in ("snapshot", "registry"):

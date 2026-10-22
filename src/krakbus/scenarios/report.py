@@ -17,7 +17,7 @@ from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
 from krakbus.config import ROOT
 from krakbus.observed.manifest import atomic_write_bytes
 from krakbus.scenarios.metrics import score_replication
-from krakbus.scenarios.runner import protocol_record, read_plan
+from krakbus.scenarios.runner import protocol_record, read_plan, read_variant_plan
 from krakbus.scenarios.shock_metrics import score_impact_pair
 from krakbus.scenarios.uncertainty import summarize_effects
 from krakbus.validation.artifacts import completed_partition
@@ -52,8 +52,13 @@ def write_metrics(run: Path, protocol) -> Path:
         ):
             raise ValueError("niespójna tożsamość pary")
         daily_plan = plan.loc[plan.service_date.eq(day[0])]
-        for _, ev in events.groupby("variant", sort=True):
-            frames.append(score_replication(ev, daily_plan, protocol.metrics))
+        for variant, ev in events.groupby("variant", sort=True):
+            own_plan = (
+                read_variant_plan(run, day[0], variant)
+                if "frequency_tables" in identity
+                else daily_plan
+            )
+            frames.append(score_replication(ev, own_plan, protocol.metrics))
         impact, profile = score_impact_pair(events, daily_plan, protocol)
         if not impact.empty:
             frames.append(impact)
@@ -128,12 +133,22 @@ def render_report(run: Path, protocol) -> Path:
     reserves = pd.read_parquet(analysis / "reserve.parquet")
     output = run / "reports" / analysis.name
     output.mkdir(parents=True, exist_ok=True)
+    reference = (
+        "reblock_control"
+        if "reblock_control" in protocol.references
+        else protocol.references[0]
+    )
+    plot_summary = (
+        summary.loc[summary.reference.eq(reference)]
+        if "reference" in summary
+        else summary
+    )
     fig, axes = plt.subplots(1, 3, figsize=(14, 4), constrained_layout=True)
     for ax, metric in zip(axes, ["delay_median_s", "loop_absorption_s", "waiting_s"]):
-        part = summary.loc[
-            summary.metric.eq(metric)
-            & summary.variant.ne("baseline")
-            & summary.status.eq("ok")
+        part = plot_summary.loc[
+            plot_summary.metric.eq(metric)
+            & plot_summary.variant.ne(reference)
+            & plot_summary.status.eq("ok")
         ]
         for variant, rows in part.groupby("variant", sort=True):
             x = np.arange(len(rows))
@@ -147,17 +162,15 @@ def render_report(run: Path, protocol) -> Path:
             )
             ax.set_xticks(x, rows.route_id)
         ax.axhline(0, color="gray", lw=0.8)
-        ax.set(title=metric, ylabel="scenariusz − baseline [s]")
+        ax.set(title=metric, ylabel=f"scenariusz − {reference} [s]")
         if not part.empty:
             ax.legend(fontsize=8)
     fig.savefig(output / "effects.png", dpi=150)
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(10, 5), constrained_layout=True)
-    part = metrics.loc[
-        metrics.metric.eq("sigma_e_position_s") & metrics.status.eq("ok")
-    ]
+    part = mean_position_curves(metrics)
     for (route, variant), group in part.groupby(["route_id", "variant"], sort=True):
-        curve = group.groupby("position_bin").value.mean()
+        curve = group.set_index("position_bin").value
         ax.plot(
             (curve.index + 0.5) / protocol.metrics.position_bins,
             curve,
@@ -197,17 +210,53 @@ def render_report(run: Path, protocol) -> Path:
         if s2_html
         else "S1 zmienia efektywny zapas w regule pętli bez przebudowy rozkładu. Nie jest to gotowy plan obiegów ani oszacowanie kosztu floty."
     )
+    s3_html = ""
+    if any(v.frequency for v in protocol.variants):
+        from krakbus.scenarios.frequency_report import render_frequency_figures
+
+        paths = render_frequency_figures(run, protocol, analysis)
+        resources = pd.read_csv(paths["resources"])
+        s3_html = "<h2>S3: zasoby rozkładowe</h2>" + resources.to_html(index=False)
+        s3_html += '<img src="frequency-headways.png" alt="Odstępy"><img src="frequency-blocks.png" alt="Obiegi">'
+        scenario_note = "S3: główny efekt częstotliwości względem reblock_control; osobne referencje w tabeli. Obiegi zachłanne z obrotem 360 s i zgodnymi terminalami. Liczba bloków nie dowodzi minimalnej floty. Bez kosztów finansowych, kierowców i zajezdni; gamma=0, bez sprzężenia popytu, pojemności i obsługi."
+    effect_note = (
+        f"Referencja efektu wskazana w kolumnie reference; główne wykresy względem {escape(reference)}."
+        if "reference" in summary
+        else "Efekt = scenariusz minus baseline."
+    )
+    reserve_html = (
+        "<h2>Zmiana zapasu (sekundy na przejście i suma; nie koszt finansowy)</h2>"
+        + cost.to_html(index=False)
+    )
+    if s3_html:
+        transitions = cost[["service_date", "variant", "n_transitions"]]
+        reserve_html = (
+            "<h2>Rzeczywiste przejścia w planie wariantu</h2>"
+            + transitions.to_html(index=False)
+        )
+        reserve_html += "<p>Zmiana poprzednika wynika z przebudowy obiegu; nie interpretujemy różnicy przerw jako interwencji mnożnikiem S1. Pełny audyt poprzedników znajduje się w tabelach audit.</p>"
     text = f"""<!doctype html><html lang="pl"><meta charset="utf-8"><title>M5 {escape(protocol.name)}</title>
 <style>body{{font:15px system-ui;max-width:1500px;margin:30px auto;padding:0 20px}}table{{border-collapse:collapse;font-size:12px}}td,th{{border:1px solid #ccc;padding:5px}}img{{max-width:100%}}</style>
 <h1>M5 {escape(protocol.name)}</h1><h2>{heading}</h2>
-<p>{protocol.replications} replikacji; dni: {escape(", ".join(protocol.days))}. Efekt = scenariusz minus baseline.</p>
+<p>{protocol.replications} replikacji; dni: {escape(", ".join(protocol.days))}. {effect_note}</p>
 <p>CI Monte Carlo ({protocol.confidence:.0%}) opisuje średni sparowany efekt warunkowo na zamrożonym modelu i tych dniach. Nie obejmuje niepewności kalibracji ani reprezentatywności dni.</p>
 <p>{scenario_note}</p>
 {s2_html}
+{s3_html}
 <p>W przybliża oczekiwanie losowo przychodzących pasażerów, bez ograniczeń pojemności i bez planowania przyjścia według rozkładu; uwzględnia tylko kompletne odstępy w ustalonym oknie. sigma_e to odchylenie błędu odstępu według kolejności rozkładowej. Korelacja wspólnych przyrostów nie dowodzi kierunku przyczynowego.</p>
 <img src="effects.png" alt="Efekty z CI"><img src="sigma-position.png" alt="Rozrzut wzdłuż trasy">
 <h2>Efekty i liczebności</h2>{summary.to_html(index=False, na_rep="brak wyniku", float_format=lambda x: f"{x:.4g}")}
-<h2>Zmiana zapasu (sekundy na przejście i suma; nie koszt finansowy)</h2>{cost.to_html(index=False)}
+{reserve_html}
 <p>Rezerwy policzono raz na dzień, bez mnożenia przez replikacje. Źródło: {escape(str(analysis))}.</p></html>"""
     (output / "index.html").write_text(text, encoding="utf-8")
     return output / "index.html"
+
+
+def mean_position_curves(metrics: pd.DataFrame) -> pd.DataFrame:
+    """Preserve missing days/replications instead of silently reweighting support."""
+    part = metrics.loc[metrics.metric.eq("sigma_e_position_s")]
+    return (
+        part.groupby(["route_id", "variant", "position_bin"], sort=True)
+        .value.agg(lambda s: s.mean() if s.notna().all() else np.nan)
+        .reset_index()
+    )

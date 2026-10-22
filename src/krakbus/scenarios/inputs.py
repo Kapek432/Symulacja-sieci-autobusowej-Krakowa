@@ -1,9 +1,11 @@
 """Wejścia M5 z zamrożonego rejestru i banku calib M4."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from krakbus.calib.snapshot import sha256
+from krakbus.scenarios.frequency import FrequencyPlan, prepare_frequency
+from krakbus.scenarios.frequency_noise import validate_frequency_horizon
 from krakbus.scenarios.protocol import ScenarioProtocol
 from krakbus.validation.inputs import Inputs, load_inputs
 from krakbus.validation.protocol import load_protocol
@@ -14,6 +16,7 @@ class ScenarioInputs:
     source: Inputs
     cfg: object
     origins: dict
+    frequency: dict[tuple[str, str], FrequencyPlan] = field(default_factory=dict)
 
     @property
     def networks(self):
@@ -70,4 +73,13 @@ def load_scenario_inputs(protocol: ScenarioProtocol, config: Path) -> ScenarioIn
                 if not exposed.route_id.astype(str).isin(protocol.routes).any():
                     raise ValueError("brak eksponowanych kursów w zakresie/oknie")
     source.fingerprints["config"] = sha256(config)
-    return ScenarioInputs(source, replace(cfg, boundary="observed"), origins)
+    frequency = {}
+    for day in protocol.days:
+        for variant in protocol.variants:
+            if variant.frequency:
+                prepared = prepare_frequency(
+                    source.networks[day], variant.frequency, protocol.routes
+                )
+                validate_frequency_horizon(source.networks[day], prepared.network)
+                frequency[day, variant.name] = prepared
+    return ScenarioInputs(source, replace(cfg, boundary="observed"), origins, frequency)
