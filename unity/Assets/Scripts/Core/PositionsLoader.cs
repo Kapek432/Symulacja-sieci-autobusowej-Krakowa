@@ -9,6 +9,8 @@ namespace BusReplay.Core
     {
         public int SchemaVersion;
         public string Gtfs;
+        public string Source, RunId, ServiceDate;
+        public int? Seed;
         public double TMin;
         public double TMax;
     }
@@ -31,6 +33,10 @@ namespace BusReplay.Core
         {
             [JsonProperty("schema_version")] public int SchemaVersion;
             [JsonProperty("gtfs")] public string Gtfs;
+            [JsonProperty("source")] public string Source;
+            [JsonProperty("run_id")] public string RunId;
+            [JsonProperty("service_date")] public string ServiceDate;
+            [JsonProperty("seed")] public int? Seed;
             [JsonProperty("t_min")] public double TMin;
             [JsonProperty("t_max")] public double TMax;
         }
@@ -47,6 +53,7 @@ namespace BusReplay.Core
             [JsonProperty("bearing")] public float? Bearing;
             [JsonProperty("delay_s")] public float? DelayS;
             [JsonProperty("layover")] public bool? Layover;
+            [JsonProperty("visible")] public bool? Visible;
         }
 
         /// <summary>Parsuje meta; zla wersja schematu daje ReplayDataException.</summary>
@@ -57,7 +64,8 @@ namespace BusReplay.Core
             catch (JsonException e) { throw new ReplayDataException("positions meta: " + e.Message); }
             if (m == null || m.SchemaVersion != 1)
                 throw new ReplayDataException("positions meta: nieobslugiwany schema_version (oczekiwano 1)");
-            return new PositionsMeta { SchemaVersion = m.SchemaVersion, Gtfs = m.Gtfs, TMin = m.TMin, TMax = m.TMax };
+            return new PositionsMeta { SchemaVersion = m.SchemaVersion, Gtfs = m.Gtfs, TMin = m.TMin, TMax = m.TMax,
+                Source=m.Source,RunId=m.RunId,ServiceDate=m.ServiceDate,Seed=m.Seed };
         }
 
         // brak kierunku: bierzemy poprzedni znany, a wiodace braki z pierwszego znanego (calosc pusta -> 0)
@@ -119,17 +127,18 @@ namespace BusReplay.Core
 
                 int n = rows.Count;
                 var t = new double[n]; var x = new float[n]; var z = new float[n]; var br = new float[n];
-                var dl = new float[n]; var lay = new bool[n]; var rt = new string[n]; var tr = new string[n];
+                var dl = new float[n]; var lay = new bool[n]; var rt = new string[n]; var tr = new string[n]; var visible=new bool[n];
                 for (int k = 0; k < n; k++)
                 {
                     var r = rows[idx[k]];
                     t[k] = r.T.Value; x[k] = r.X.Value; z[k] = r.Z.Value; br[k] = r.Bearing ?? float.NaN;
                     dl[k] = r.DelayS ?? float.NaN; lay[k] = r.Layover ?? false;
+                    visible[k]=r.Visible??true;
                     rt[k] = r.RouteId == null ? null : string.Intern(r.RouteId);
                     tr[k] = r.TripId == null ? null : string.Intern(r.TripId);
                 }
                 FillBearings(br);
-                data.Tracks[kv.Key] = new VehicleTrack(kv.Key, t, x, z, br, dl, lay, rt, tr);
+                data.Tracks[kv.Key] = new VehicleTrack(kv.Key, t, x, z, br, dl, lay, rt, tr,visible);
             }
 
             if (groups.Count == 0)

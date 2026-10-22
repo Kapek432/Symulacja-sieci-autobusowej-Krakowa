@@ -23,6 +23,7 @@ namespace BusReplay
 
         public NetworkData Network { get; private set; }
         public PositionsData Positions { get; private set; }
+        public PositionsMeta ReplayMetadata {get;private set;}
         public PlaybackClock Clock { get; private set; }
         public BusFleet Fleet { get; private set; }
         public IReplaySurface Surface { get; private set; }
@@ -55,6 +56,7 @@ namespace BusReplay
 
                 Network = NetworkLoader.Parse(File.ReadAllText(netPath));
                 var meta = PositionsLoader.ParseMeta(File.ReadAllText(metaPath));
+                ReplayMetadata=meta;
                 Positions = PositionsLoader.Parse(File.ReadLines(posPath));
 
                 if (!string.IsNullOrEmpty(meta.Gtfs) && !string.IsNullOrEmpty(Network.Gtfs) && meta.Gtfs != Network.Gtfs)
