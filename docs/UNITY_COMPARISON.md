@@ -1,0 +1,42 @@
+# Porównanie GPS i DES — pilot 179
+
+Issue #9 dodaje osobną scenę `Assets/Scenes/BusReplayComparison179.unity`: obserwacje GPS i symulacja DES są odtwarzane na jednym zegarze Unix UTC, w tym samym układzie przestrzennym. Pozostałe sceny, w tym samodzielny pilot `BusReplayDes179`, pozostają dostępne. To porównanie wizualne; ocena statystyczna i dobór parametrów nie odbywają się w Unity.
+
+## Dane i uruchomienie
+
+Przy wyłączonym Play, z korzenia repozytorium:
+
+```bash
+# Przygotowanie sieci i DES: komendy pilota z EXPORT_UNITY.md (#8).
+uv run export-network --gtfs data/raw_A/static/GTFS_KRK_A_20261012_123022.zip --routes 179 --out unity/Assets/StreamingAssets/data/des_179
+uv run export-unity --replay --sim 2026-10-14_pilot_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
+uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --routes 179 --out unity/Assets/StreamingAssets/data/des_179/obs_179
+```
+
+Przebieg `2026-10-14_pilot_simpy_s0` musi już istnieć albo zostać wygenerowany zgodnie z [instrukcją eksportu](EXPORT_UNITY.md). Scena wskazuje `des_179/network.json`, `des_179/obs_179.jsonl` i `des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl`, wraz z metadanymi. Dane pozostają poza Gitem. Inny run wymaga zmiany `ReplayApp.comparisonFile`; plik GPS wskazuje `positionsFile`. Puste `comparisonFile` zachowuje tryb jednego źródła.
+
+Otwórz `BusReplayComparison179`, kliknij Play i przybliż wybrany fragment 179. Pauza, suwak, restart i ×1/×10/×60 sterują obiema flotami. Przyciski „GPS — koło” i „DES — romb” pokazują dostępność, liczbę widocznych w czasie pojazdów i stan warstwy; niezależnie ukrywają każde źródło. Licznik dotyczy danych w danej chwili, nie tylko modeli mieszczących się w kadrze. Kolor opóźnienia pozostaje na dotychczasowym znaczniku, a białe obrysy oznaczają źródło: koło GPS, romb DES. Kształty działają z bliska i z oddalenia. Panel wybranego pojazdu zawiera źródło, run i dzień obsługi. Wyłączenie warstwy czyści jej zaznaczenie; po włączeniu model wraca do aktualnej chwili.
+
+## Zegar, zgodność i braki
+
+Dwie floty korzystają z jednego `PlaybackClock`; ukrycie warstwy nie zatrzymuje jej danych ani zegara. Oś pokazu jest zakresem obserwacji GPS. Nie przycinamy pliku DES do tego okna, więc można go nadal użyć w samodzielnej scenie. Jeśli GPS jest niedostępne, dostępny DES wyznacza oś czasu. Poza zakresem pojedynczego pojazdu lub w jego jawnej luce model znika, a drugie źródło działa dalej.
+
+Przed porównaniem sprawdzane są source w metadanych i wierszach, origin, wersja GTFS, spójny dzień obsługi oraz stałe przesunięcie `sim_time_s − t`. Wiersze z niefinitywnym t/x/z/sim_time_s są pomijane; zakres warstwy musi mieć skończony czas początku, końca i długość. Nie przesuwamy sekund doby ani dat automatycznie, aby pozornie dopasować przebiegi. `sim_time_s` może przekraczać 86400, więc kurs po północy może nadal należeć do poprzedniego dnia obsługi. Ten przypadek jest objęty testem.
+
+Błędna, brakująca lub niezgodna warstwa jest pomijana z diagnostyką konsoli i nieaktywnym przyciskiem „brak danych”. Poprawna warstwa nadal działa; dotyczy to również braku głównego pliku GPS. Niezgodność dnia lub czasu pomiędzy dwiema osobno poprawnymi warstwami pozostawia GPS i pomija DES. Brak obu poprawnych źródeł lub niezbędnej sieci zatrzymuje scenę z komunikatem. Przełączniki nie przeładowują plików z dysku; po przygotowaniu brakujących danych trzeba ponownie uruchomić Play.
+
+## Identyfikatory i interpretacja
+
+`vehicle_id` z GPS jest identyfikatorem rzeczywistego pojazdu, a z DES kluczem bloku. Nie utożsamiamy ich, nie łączymy flot po numerze i nie deklarujemy par pojazd–pojazd. Każde źródło ma osobny słownik widoków; nawet identyczny tekst ID nie powoduje kolizji. Panel pokazuje surowy identyfikator wraz ze źródłem.
+
+Możliwym punktem odniesienia jest zgodny kurs GTFS (`trip_id`) w tym samym dniu i rozkładzie. Obecny pokaz nie wymusza takiego dopasowania: brak obserwacji kursu, zmiana przypisania autobusu czy pominięty kurs DES pozostają brakami. Zbliżenie dwóch modeli na ekranie nie dowodzi, że reprezentują tę samą realizację kursu. Opóźnienia GPS są wyznaczone z pozycji i rozkładu, a DES pochodzi z modelu; rozbieżność należy oceniać również względem tych przybliżeń.
+
+## Sprawdzony przykład (23.10.2026)
+
+Obserwacje z 14.10.2026 w oknie 07:30–08:00 dały 2775 próbek i 15 pojazdów 179, z GTFS `GTFS_KRK_A_20261012_123022.zip`. Zakres zapisanych GPS to t=1791955802…1791957599. Symulacja używa roboczego runu z #8: 15 bloków, 200 przyjętych kursów i 46 kursów pominiętych z powodu niespójnych czasów. Nie jest to wynik końcowej kalibracji; diagnostyka i ograniczenia modelu pozostają aktualne z [EXPORT_UNITY.md](EXPORT_UNITY.md).
+
+Przy t=1791955808 obie floty miały po 13 pojazdów widocznych w danych. Przycisk DES ukrył wyłącznie jego modele i natychmiast wyczyścił zaznaczenie; GPS i wspólny czas pozostały aktywne. Seek w obie strony podczas pauzy przywrócił pozycje GPS 59 i bloku DES `20261013_1|179-07` z błędem 0 m względem wcześniejszej próbki. W próbach braku GPS działał sam DES, a przy braku DES działało GPS; tymczasowych ścieżek nie zapisano do sceny.
+
+Końcowa kontrola Unity EditMode: **127/127** zaliczonych. Niezależny przegląd nie pozostawił uwag Important/Critical po poprawce walidacji nieprawidłowych czasów. Panel źródła i run_id mieści się w swoim obszarze; konsola poprawnego przebiegu nie zgłasza ostrzeżeń ani błędów.
+
+![Porównanie 179 i panel źródła DES](images/unity_comparison_179.png)

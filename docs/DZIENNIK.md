@@ -32,6 +32,36 @@ Zasady:
 ---
 
 
+## 2026-10-23 — porównanie GPS i DES na wspólnym zegarze (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** eccba970 — warstwy, walidacja, sterowanie, scena i regresje; dokumentacja w commicie z tym wpisem.
+
+Zrobione:
+
+- Dodano opcjonalny drugi plik pozycji i dwie niezależne floty sterowane jednym zegarem, pauzą, suwakiem, restartem i prędkością. Osobna scena `BusReplayComparison179` pokazuje GPS i DES 179; pozostałe sceny pozostają bez zmian.
+- Przyciski GPS/DES ukrywają tylko wybrane źródło, zachowując aktualność jego danych. Zaznaczenie ukrytej warstwy jest czyszczone. Koło GPS i romb DES są niezależne od koloru opóźnienia; panel pokazuje source, run i dzień obsługi.
+- Przed porównaniem kontrolowane są źródła, origin, GTFS, dzień i przesunięcie czasu. Błędna lub brakująca warstwa nie zatrzymuje poprawnej. Dodano odrzucanie niefinitywnych wierszy i zakresów, aby nie psuły wspólnego zegara.
+
+Decyzje:
+
+- Oś pokazu ma zakres GPS; przy braku GPS wyznacza ją DES. Nie przesuwamy czasów na siłę. Surowe identyfikatory pojazdów są rozdzielone między floty: vehicle_id GPS nie jest utożsamiane z blokiem DES. Kurs GTFS może być punktem odniesienia, ale automatycznego parowania nie dodano.
+- Scena porównania zachowuje płaskie podłoże pilota #8. Budynki i dalsze rozszerzenie obszaru nie należą do tego zadania. Szczegóły i komendy: [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
+
+Sprawdzone:
+
+- Unity EditMode: 127/127 (1,89 s), w tym północ, niezgodny dzień/origin/GTFS/source, przesunięcie czasu, niefinitywne wiersze i zakresy, identyczne ID obu źródeł, niezależne kształty, przyciski, czyszczenie zaznaczenia i seek ukrytej warstwy. Ruff src/tests bez uwag. Kod Python nie był zmieniany w #9.
+- Eksport GPS 179 dla 14.10.2026, 07:30–08:00: 2775 próbek, 15 pojazdów, GTFS `GTFS_KRK_A_20261012_123022.zip`, zakres t=1791955802…1791957599. DES to run z #8, z jawnym pominięciem 46 kursów o niespójnych czasach.
+- W rzeczywistym runtime przy t=1791955808 obie warstwy miały po 13 widocznych w danych pojazdów. Przycisk DES ukrywał tylko jego modele i czyścił zaznaczenie; powrót po seek przywrócił pozycję GPS 59 i DES `20261013_1|179-07` z błędem 0 m. Przy brakującym GPS działał sam DES, przy brakującym DES działało GPS. Tymczasowe ścieżki przywrócono bez zapisu.
+- Sprawdzono obraz gry z panelem i kontrolkami: 8 wierszy panelu mieści się w 306 px wysokości, bez overflow; poprawny przebieg bez ostrzeżeń i błędów konsoli. Zrzut w instrukcji. Niezależny przegląd zakończony bez uwag Important/Critical po poprawce walidacji czasu i regresjach.
+
+Otwarte / dalej:
+
+- Przebieg DES pozostaje roboczy, a porównanie jest wizualne, bez wnioskowania o jakości końcowej kalibracji. Ograniczenia geometrii i pominiętych kursów z #8 nadal obowiązują. Przełączniki nie przeładowują plików z dysku.
+- PR odłożony zgodnie z decyzją użytkownika; zmiany #8 i #9 są lokalnie na `feature/8-des-replay`. Rozszerzenie poza 179 pozostaje w #41.
+
+
 ## 2026-10-23 — replay DES po trasach pilota 179 (U, #8)
 
 **Kto:** Kacper Lipiec

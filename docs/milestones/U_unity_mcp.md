@@ -51,9 +51,9 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 
 ### Faza 3 — rzeczywistość ‖ symulacja (‖ M4–M5)
 
-- [ ] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem
-- [ ] Rozróżnialne wizualnie (np. dwa odcienie / outline)
-- [ ] Co najmniej jedna linia / jeden korytarz do pokazu
+- [x] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem — #9, osobna scena `BusReplayComparison179`, kontrola dat/origin/GTFS i niezależność braków; [instrukcja](../UNITY_COMPARISON.md) (23.10).
+- [x] Rozróżnienie źródeł niezależne od opóźnienia: koło GPS, romb DES, przełączniki i panel z run_id — #9 (23.10).
+- [x] Linia 179 do pokazu GPS/DES w oknie 07:30–08:00 z 14.10.2026 — #9; roboczy model i jawne pominięcia kursów (23.10).
 
 ### Faza 4 — kontekst miasta (przygotowanie równolegle z replayem)
 
@@ -72,7 +72,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Jeden rozpoznawalny model autobusu 3D: koła, szyby i malowanie; prefab podłączony do pozycji i kierunku z replayu
 - [x] Zachować zaznaczanie autobusu i panel danych po zamianie bryły na model
 - [x] Opóźnienia jako osobny znacznik, bez utraty malowania; przegubowy autobus i sześć modeli przystanków na NMT — [modele i weryfikacja](../UNITY_MODELS.md), issues #6/#7.
-- [ ] Rozróżnienie źródeł obs/sim niezależne od koloru opóźnienia — issue #9.
+- [x] Rozróżnienie źródeł obs/sim niezależne od koloru opóźnienia — issue #9, koło/romb i oznaczenie źródła w panelu (23.10).
 - [x] Dwa warianty przystanku: słupek z nazwą oraz słupek + wiata + ławka + fragment peronu
 - [x] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
 - [x] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów
