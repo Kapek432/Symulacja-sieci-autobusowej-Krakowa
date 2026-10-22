@@ -32,6 +32,35 @@ Zasady:
 ---
 
 
+## 2026-10-23 — replay DES po trasach pilota 179 (U, #8)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** 461ea2f6 — eksport, loader, scena i regresje; dokumentacja w commicie z tym wpisem.
+
+Zrobione:
+
+- Dodano `export-unity --replay --sim RUN --network FILE`, generujący pozycje DES po łamanych sieci z postojami arr/dep, dokładnymi czasami zakrętów, metadanymi źródła i SHA wejść. Domyślny krok i tolerancja łączników są w `configs/config.yaml`.
+- Loader obsługuje opcjonalne `visible=false`, dzięki czemu brak geometrii i niepołączone kursy nie powodują przejazdu prostą. Zachowuje run_id, seed, datę i source; stare GPS bez pola widoczności zachowują dotychczasowe zachowanie.
+- Dodano osobną scenę `BusReplayDes179` na płaskim podłożu, pozostawiając pozostałe sceny bez zmian. [Komendy odtworzenia i ograniczenia](EXPORT_UNITY.md).
+
+Decyzje:
+
+- Prędkość pomiędzy słupkami jest stała względem długości łamanej, a postoje i czasy zdarzeń pochodzą z DES. To animacja wyniku modelu, bez przenoszenia symulacji do C# i bez deklarowania rzeczywistej prędkości chwilowej.
+- Kursy z odwróconą kolejnością czasów są pomijane i identyfikowane w diagnostyce; nie zmieniamy czasów wejściowych. Stan ostatniego przyjętego kursu jest zachowywany również po odrzuceniu kolejnego, aby następny kurs nie nadpisywał poprawnych próbek. Regresję dodano po niezależnym przeglądzie.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 510/510 (110,12 s), w tym 11 nowych testów replayu. Ruff bez uwag. Unity EditMode: 113/113 (5,1 s), w tym ukryty krótki przedział i zachowanie metadanych. Niezależny ponowny przegląd bez uwag Important/Critical.
+- Istniejący run `2026-10-14_pilot_simpy_s0`, seed 0, dzień 2026-10-14: z 246 kursów odrzucono 46 zawierających 48 odwróconych odcinków czasu. Dla pozostałych 200 kursów wyeksportowano 166371 próbek 15 bloków, bez brakujących odcinków geometrii. Sieć GTFS `GTFS_KRK_A_20261012_123022.zip`: 47 słupków, 47 odcinków, bez prostych zastępczych. Źródła i duże eksporty poza Gitem.
+- Uruchomiono zapisaną scenę, potwierdzono postęp klatek, zegara i pozycji, pauzę, wznowienie, wybór i seek w obie strony. Przy t=1791955808 widocznych było 13 pojazdów. Trzy przyjazdy z surowych zdarzeń zgadzają się z pozycją słupka i modelu (0 m błędu przy precyzji float). Powrót do czasu odtworzył pozycję zaznaczonego bloku. Konsola bez ostrzeżeń i błędów. Testy obejmują również północ, postój, brak geometrii i nakładanie kursów.
+
+Otwarte / dalej:
+
+- #9: wspólny zegar obs/sim, przełączniki i oznaczenia źródeł. Rozszerzenie poza pilota pozostaje w #41. Zapisane SHA są informacją o pochodzeniu; Unity nie wymusza jeszcze ich kontroli.
+- Roboczy przebieg ma parametry M2 i niespójne czasy części kursów; eksport ich nie naprawia. Nie traktować demonstracji jako końcowego wyniku kalibracji ani walidacji statystycznej. Przyczyna 48 odwróconych odcinków wymaga oddzielnej analizy modelu. Replay pozostaje przybliżeniem geometrii grafu i stałej prędkości między przystankami.
+
+
 ## 2026-10-22 — S3: częstotliwość 179 i przebudowa obiegów (M5, #31)
 
 **Kto:** Kacper Lipiec

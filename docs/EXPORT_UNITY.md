@@ -40,7 +40,7 @@ Obserwacja zawiera tylko zdarzenia z `delay_class` = `ok`. W symulacji postój n
 
 ## Odtwarzanie
 
-Pozycja pojazdu w chwili `T`: dwa kolejne wiersze pojazdu z `t1 ≤ T < t2`; między nimi interpolacja liniowa `lat`, `lon` (albo po geometrii `shapes.txt`, jeśli scena ją ma). Przerwa między końcem kursu a startem następnego to postój na pętli. Pojazd nie istnieje przed pierwszym i po ostatnim wierszu. Kolor wg `delay_s` z ostatniego wiersza przed `T`.
+To eksport zdarzeń, nie plik pozycji obsługiwany bezpośrednio przez `PositionsLoader`. Aby odtwarzać DES po trasach, użyj trybu `--replay` opisanego poniżej. Samo połączenie przystanków prostymi mogłoby ścinać zakręty i błędnie przedstawiać luki między kursami.
 
 ## Metadane (`<nazwa>.meta.json`)
 
@@ -93,3 +93,32 @@ Pozycje pojazdów w stałym kroku czasu, jeden wiersz JSON na pojazd i chwilę.
 | `source` | str | `obs` albo `sim` |
 
 Metadane (`obs_peak30.meta.json`): `schema_version`, `run_id`, `gtfs` (nazwa ZIP-a w `data/raw_*/static`), `origin`, `t_min`, `t_max`, `rows`, `vehicles`, `routes`.
+
+## Replay DES linii 179 — issue #8
+
+Osobna scena `Assets/Scenes/BusReplayDes179.unity` odtwarza wyłącznie symulację, po geometrii sieci na płaskim podłożu. Nie zmienia `BusReplay`, małego wycinka `BusReplayTerrain` ani mapy `BusReplayCity`. Wspólny replay obs/sim jest osobnym zakresem #9. C# nadal odpowiada tylko za odtwarzanie; model i budowanie trajektorii działają w Pythonie.
+
+Z korzenia repozytorium, przy wyłączonym Play:
+
+```bash
+# Jeśli nie ma jeszcze wskazanego przebiegu: roboczy pilot na parametrach configs/sim.yaml.
+uv run simulate --date 2026-10-14 --scope pilot --seed 0 --engine simpy
+uv run export-network --gtfs data/raw_A/static/GTFS_KRK_A_20261012_123022.zip --routes 179 --out unity/Assets/StreamingAssets/data/des_179
+uv run export-unity --replay --sim 2026-10-14_pilot_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
+```
+
+Ostatnia komenda zapisuje `2026-10-14_pilot_simpy_s0_replay_179.jsonl` i pasujące `.meta.json`, czyli pliki wskazane przez scenę. Dla innego runu trzeba zmienić `ReplayApp.positionsFile`; nazwa zawiera run_id i filtr linii. Bez `--replay` dotychczasowy eksport zdarzeń pozostaje dostępny. Oba tryby nie nadpisują sobie wyników. Dane w `StreamingAssets/data/` i `data/` pozostają lokalne i ignorowane przez Git.
+
+Trajektoria jedzie ze stałą średnią prędkością na odcinku od odjazdu do kolejnego przyjazdu, proporcjonalnie do długości łamanej `network.json`. To przybliżenie animacji, nie model przyspieszeń ani obserwowana prędkość chwilowa. Oprócz kroku `unity_replay.step_s` (domyślnie 5 s, nadpisywane przez `--step-s`) zapisywane są dokładne czasy wierzchołków łamanej i granic postoju, więc liniowa interpolacja Unity nie ścina zakrętów. Krok nie może przekraczać 120 s, zgodnie z istniejącym limitem luk loadera.
+
+Między arr a dep pozycja pozostaje na słupku. W czasie postoju używane jest opóźnienie przyjazdu, a od odjazdu opóźnienie odjazdu; na pętli `layover=true` i opóźnienie jest puste. Postój między kursami jest widoczny tylko przy zgodnym stop_id. Zmiana słupka bez geometrii dojazdu jest ukrywana i zliczana, bez dorysowywania przejazdu na skróty. Każdy wiersz zachowuje blok pojazdu, kurs, linię, `source=sim`, run_id, seed i datę obsługi. `sim_time_s` liczy sekundy od lokalnej północy dnia obsługi i może przekraczać 86400.
+
+Opcjonalne pole pozycji `visible=false` ukrywa przedział aż do następnej próbki, także gdy luka jest krótsza niż 120 s. Brak tego pola w starym GPS oznacza `true`. Brak odcinka, niezgodność linii lub zbyt odległy koniec geometrii nie uruchamiają nowego prostego połączenia. Dołączenie rzutu shape do pozycji słupka jest dopuszczone w granicy `unity_replay.geometry_tolerance_m` (100 m); liczba takich łączników trafia do diagnostyki. Odcinki proste już obecne w `network.json` należy oceniać na podstawie `meta.n_straight` eksportu sieci.
+
+Origin musi odpowiadać wspólnemu układowi, a wersja GTFS sieci musi występować w wersjach zapisanych przy runie. Metadane pozycji zachowują źródło, datę, run_id, seed, wersję GTFS, SHA sieci/zdarzeń/run.json i JSONL, liczbę kursów wejściowych/przyjętych oraz diagnostykę z identyfikatorami odrzuconych kursów. SHA służą odtworzeniu pochodzenia plików; obecny loader Unity nie wymusza ich kontroli. Nie gwarantuje to zgodności pojedynczego kursu między wszystkimi wersjami łączonego GTFS; brakująca geometria pozostaje jawna.
+
+### Kontrola lokalnego pilota (23.10.2026)
+
+Sprawdzony istniejący run `2026-10-14_pilot_simpy_s0` ma robocze parametry M2 zapisane w swoim `run.json`; nie przedstawia końcowego wyniku kalibracji. Zawiera 246 kursów. W 46 z nich występuje co najmniej jeden przyjazd przed poprzednim odjazdem (łącznie 48 takich odcinków). Eksporter pomija te kursy i zapisuje ich identyfikatory; nie przestawia czasów, nie naprawia modelu i nie łączy sąsiednich kursów przez pominięty fragment. Dla pozostałych 200 kursów powstało 166371 próbek, 15 bloków pojazdów i brak brakujących odcinków sieci. Sieć 179 obejmuje 47 słupków i 47 odcinków bez zastępczych prostych. Powtórna symulacja na zmienionych parametrach może dać inne liczby.
+
+W Unity sprawdzono postęp klatek i zegara, 13 widocznych pojazdów przy t=1791955808, pauzę, wznowienie, wybór autobusu oraz seek w obie strony. Dla bloku `20261013_1|179-07` powrót do tej chwili przywrócił X/Z=1425,45/−3647,75. Trzy czasy przyjazdów z surowego `events.parquet` (1791955804,6046014; 1791956013,9411213; 1791956236,7920976) dały po seek pozycję słupka i pozycję modelu z błędem 0 m przy precyzji float Unity. Testy syntetyczne obejmują również postój, zakręt, zmianę kursu, brak geometrii, nakładające się kursy i przejazd po północy. Kontrola eksportu i animacji nie jest walidacją statystyczną modelu.

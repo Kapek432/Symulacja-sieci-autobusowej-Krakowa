@@ -38,7 +38,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Projekt Unity w repo (albo podkatalog uzgodniony; duże Library/ w gitignore)
 - [x] Przez Unity MCP: pusta scena + obiekt „Bus” + kamera
 - [x] Loader pliku eksportu (Editor play mode / runtime)
-- [x] Pojazd jedzie po polyline trasy 179 (z shapes lub uproszczonych punktów) — v1 jedzie po pozycjach GPS na grafie sieci (`network.json`); jazda po łamanych to kolejny krok
+- [x] Pojazd jedzie po polyline trasy 179 (z shapes lub uproszczonych punktów) — v1 odtwarza GPS; #8 dodaje trajektorie DES po łamanych `network.json` w osobnej scenie pilota (23.10)
 - [x] Kolor / materiał zależny od `delay_s`
 - [x] Smoke-test: załadowanie sample → 1 autobus się rusza
 
@@ -47,7 +47,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Wiele pojazdów naraz — 537 pojazdów, ok. 508 widocznych (replay v1, 16.10)
 - [x] Suwak czasu, pauza/wznowienie, powrót na początek oraz prędkości ×1, ×10 i ×60 — issue #2 (18.10); przewijanie odświeża flotę i zaznaczenie także podczas pauzy.
 - [x] Etykieta czasu symulacji
-- [ ] Podmiana sample → pełny eksport z DES
+- [x] Replay eksportu DES dla pilota 179 — #8, osobna scena `BusReplayDes179`, trajektorie po sieci, postoje i jawne luki; [odtworzenie i ograniczenia przebiegu](../EXPORT_UNITY.md) (23.10).
 
 ### Faza 3 — rzeczywistość ‖ symulacja (‖ M4–M5)
 
