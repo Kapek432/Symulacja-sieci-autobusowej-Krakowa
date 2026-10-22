@@ -32,6 +32,7 @@ namespace BusReplay.Tests
             var fleet = new GameObject("Fleet").AddComponent<BusFleet>();
             fleet.transform.SetParent(root.transform);
             fleet.Init(data, null);
+            ((List<ReplayApp.ReplayLayer>)app.Layers).Add(new ReplayApp.ReplayLayer{Positions=data,Metadata=new PositionsMeta(),Fleet=fleet});
             foreach (var value in new (string name, object value)[] {
                 ("Positions", data), ("Clock", new PlaybackClock(start, end)), ("Fleet", fleet) })
                 typeof(ReplayApp).GetProperty(value.name).SetValue(app, value.value);
@@ -62,6 +63,44 @@ namespace BusReplay.Tests
             Assert.AreEqual(0, app.Fleet.Views["bus"].transform.position.x);
             StringAssert.Contains("179", panel.GetComponentInChildren<TMP_Text>().text);
             Assert.IsTrue(app.Clock.Paused);
+        }
+
+        [Test] public void Source_buttons_hide_only_their_layer_and_seek_refreshes_hidden_data()
+        {
+            Setup();app.comparisonFile="sim.jsonl";
+            ((List<ReplayApp.ReplayLayer>)app.Layers)[0].Metadata.Source="obs";
+            var go=new GameObject("Second fleet");go.transform.SetParent(root.transform);
+            var fleet=go.AddComponent<BusFleet>();
+            fleet.Init(app.Positions,null,metadata:new PositionsMeta{Source="sim",RunId="run-sim"});
+            ((List<ReplayApp.ReplayLayer>)app.Layers).Add(new ReplayApp.ReplayLayer{
+                Positions=app.Positions,Metadata=new PositionsMeta{Source="sim"},Fleet=fleet});
+            fleet.Tick(100,true);panel.Select(fleet.Views["bus"]);
+            var controls=Controls();
+            var toggle=controls.GetComponentsInChildren<Button>().Single(b=>b.name=="DesToggle");
+            toggle.onClick.Invoke();
+            Assert.IsFalse(fleet.gameObject.activeInHierarchy);
+            Assert.IsTrue(app.Fleet.gameObject.activeInHierarchy);
+            Assert.IsNull(panel.Selected);
+            app.Clock.Paused=true;app.SeekNormalized(.75);
+            Assert.AreEqual(15,app.Fleet.Views["bus"].Current.Pos.x);
+            Assert.AreEqual(15,fleet.Views["bus"].Current.Pos.x);
+            toggle.onClick.Invoke();
+            Assert.IsTrue(fleet.gameObject.activeInHierarchy);
+            Assert.AreEqual(15,fleet.Views["bus"].transform.position.x);
+            Assert.IsTrue(app.Clock.Paused);
+        }
+
+        [Test] public void Missing_source_button_does_not_disable_clock_or_available_layer()
+        {
+            Setup();app.comparisonFile="missing.jsonl";
+            ((List<ReplayApp.ReplayLayer>)app.Layers)[0].Metadata.Source="obs";
+            var controls=Controls();
+            var buttons=controls.GetComponentsInChildren<Button>();
+            Assert.IsFalse(buttons.Single(b=>b.name=="DesToggle").interactable);
+            Assert.IsTrue(buttons.Single(b=>b.name=="GpsToggle").interactable);
+            app.SeekNormalized(.5);
+            Assert.AreEqual(110,app.Clock.T);
+            Assert.AreEqual(10,app.Fleet.Views["bus"].Current.Pos.x);
         }
 
         [Test] public void Seeking_to_same_time_restores_identical_bus_state_from_either_direction()

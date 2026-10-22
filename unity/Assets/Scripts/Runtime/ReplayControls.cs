@@ -41,6 +41,7 @@ namespace BusReplay
         Slider timeline;
         TMP_Text pauseLabel;
         Image osmImage;
+        Button gpsButton,desButton;
         bool lastPaused;
         float lastSpeed = -1;
 
@@ -63,6 +64,14 @@ namespace BusReplay
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0);
             panel.anchoredPosition = new Vector2(0, 20);
             panel.sizeDelta = new Vector2(980, 156);
+            if(app.Comparing)
+            {
+                panel.sizeDelta=new Vector2(980,220);
+                gpsButton=MakeButton("GpsToggle","GPS — koło",24,440,158);
+                desButton=MakeButton("DesToggle","DES — romb",480,470,158);
+                gpsButton.onClick.AddListener(()=>{var layer=app.GetLayer("obs");if(layer!=null)app.SetSourceVisible("obs",!layer.Shown);});
+                desButton.onClick.AddListener(()=>{var layer=app.GetLayer("sim");if(layer!=null)app.SetSourceVisible("sim",!layer.Shown);});
+            }
 
             var pause = MakeButton("Pause", "Pauza", 24, 130);
             pause.onClick.AddListener(() => { app.Clock.Paused = !app.Clock.Paused; Refresh(); });
@@ -90,10 +99,10 @@ namespace BusReplay
             Refresh();
         }
 
-        Button MakeButton(string name, string label, float x, float width)
+        Button MakeButton(string name, string label, float x, float width,float y=94)
         {
             var rect = ImageRect(panel, name, idleColor);
-            Place(rect, x, 94, width, 44);
+            Place(rect, x, y, width, 44);
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = rect.GetComponent<Image>();
             button.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -182,6 +191,7 @@ namespace BusReplay
         {
             if (app == null || app.Clock == null || timeline == null) return;
             timeline.SetValueWithoutNotify((float)app.Clock.NormalizedTime);
+            RefreshSource(gpsButton,"obs","GPS — koło");RefreshSource(desButton,"sim","DES — romb");
             if (osmImage != null) osmImage.color = app.OsmVisible ? activeColor : idleColor;
             if (lastSpeed != app.Clock.Speed || lastPaused != app.Clock.Paused)
             {
@@ -191,6 +201,15 @@ namespace BusReplay
                 foreach (var pair in speedImages)
                     pair.Value.color = pair.Key == lastSpeed ? activeColor : idleColor;
             }
+        }
+
+        void RefreshSource(Button button,string source,string label)
+        {
+            if(button==null)return;
+            var layer=app.GetLayer(source);button.interactable=layer!=null;
+            button.GetComponent<Image>().color=layer!=null&&layer.Shown?activeColor:idleColor;
+            string text=label+(layer==null?": brak danych":layer.Shown?" ("+layer.Fleet.VisibleCount+")":": ukryte");
+            var body=button.GetComponentInChildren<TMP_Text>();if(body.text!=text)body.text=text;
         }
 
         public void GetScreenRects(List<Rect> into)

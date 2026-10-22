@@ -11,6 +11,8 @@ namespace BusReplay
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
         public string VehicleId;
+        [System.NonSerialized] public string Source,RunId,ServiceDate;
+        [System.NonSerialized] public int? Seed;
         [System.NonSerialized] public IReplaySurface Surface;
         [System.NonSerialized] public BridgeProfiles Bridges;
         [System.NonSerialized] public TrackSample Current;

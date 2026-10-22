@@ -46,7 +46,7 @@ namespace BusReplay
             var rt = panelRt = bg.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
             rt.anchoredPosition = new Vector2(-20f, -20f);
-            rt.sizeDelta = new Vector2(620f, 220f);
+            rt.sizeDelta = new Vector2(760f, 330f);
 
             body = HudView.MakeText(panel.transform, "Body", 28, TextAlignmentOptions.TopLeft);
             var brt = body.rectTransform;
@@ -76,7 +76,7 @@ namespace BusReplay
         {
             HandleClick();
             if (selected == null) return;
-            if (!selected.Current.Visible) { Select(null); return; }
+            if (!selected.Current.Visible||!selected.gameObject.activeInHierarchy) { Select(null); return; }
             if (Time.unscaledTime >= nextRefresh) Refresh();
         }
 
@@ -104,7 +104,7 @@ namespace BusReplay
                 if ((pos - pressPos).magnitude >= DragThresholdPx) return;
                 BusView hit = null;
                 if (Physics.Raycast(cam.ScreenPointToRay(pressPos), out var info))
-                    hit = info.collider.GetComponent<BusView>();
+                    hit = info.collider.GetComponentInParent<BusView>();
                 Select(hit);
             }
         }
@@ -120,7 +120,7 @@ namespace BusReplay
         void RefreshFromReplay()
         {
             if (selected == null) return;
-            if (!selected.Current.Visible) Select(null);
+            if (!selected.Current.Visible||!selected.gameObject.activeInHierarchy) Select(null);
             else Refresh();
         }
 
@@ -138,7 +138,9 @@ namespace BusReplay
                 "\nKurs: " + s.TripId +
                 "\nPojazd: " + selected.VehicleId +
                 "\nOp\u00f3\u017anienie: " + FormatDelay(s.DelayS) +
-                "\nNa p\u0119tli: " + (s.Layover ? "tak" : "nie");
+                "\nNa p\u0119tli: " + (s.Layover ? "tak" : "nie")+
+                (string.IsNullOrEmpty(selected.Source)?"":"\nŹródło: "+(selected.Source=="obs"?"GPS — obserwacje":"DES — symulacja")+
+                "\nRun: "+selected.RunId+"\nDzień: "+selected.ServiceDate);
         }
     }
 }

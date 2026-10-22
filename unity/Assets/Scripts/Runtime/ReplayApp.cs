@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Collections.Generic;
 using BusReplay.Core;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
@@ -12,6 +13,7 @@ namespace BusReplay
     {
         public string networkFile = "network.json";
         public string positionsFile = "obs_peak30.jsonl";
+        public string comparisonFile = "";
         public float speed = 10f;
         public bool loadTerrain;
         public bool loadCity;
@@ -24,6 +26,18 @@ namespace BusReplay
         public NetworkData Network { get; private set; }
         public PositionsData Positions { get; private set; }
         public PositionsMeta ReplayMetadata {get;private set;}
+        public sealed class ReplayLayer
+        {
+            public PositionsData Positions;
+            public PositionsMeta Metadata;
+            public BusFleet Fleet;
+            public bool Shown=true;
+            public string Source=>Metadata.Source;
+        }
+        readonly List<ReplayLayer> layers=new List<ReplayLayer>();
+        public IReadOnlyList<ReplayLayer> Layers=>layers;
+        public bool Comparing=>!string.IsNullOrEmpty(comparisonFile);
+        public BusFleet ComparisonFleet=>layers.Count>1?layers[1].Fleet:null;
         public PlaybackClock Clock { get; private set; }
         public BusFleet Fleet { get; private set; }
         public IReplaySurface Surface { get; private set; }
@@ -44,25 +58,24 @@ namespace BusReplay
                 var sw = Stopwatch.StartNew();
                 string dir = Path.Combine(Application.streamingAssetsPath, "data");
                 string netPath = Path.Combine(dir, networkFile);
-                string posPath = Path.Combine(dir, positionsFile);
-                string metaName = positionsFile.EndsWith(".jsonl", StringComparison.OrdinalIgnoreCase)
-                    ? positionsFile.Substring(0, positionsFile.Length - 6) + ".meta.json"
-                    : positionsFile + ".meta.json";
-                string metaPath = Path.Combine(dir, metaName);
-
                 RequireFile(netPath, networkFile, NetworkCmd);
-                RequireFile(posPath, positionsFile, PositionsCmd);
-                RequireFile(metaPath, metaName, PositionsCmd);
-
                 Network = NetworkLoader.Parse(File.ReadAllText(netPath));
-                var meta = PositionsLoader.ParseMeta(File.ReadAllText(metaPath));
-                ReplayMetadata=meta;
-                Positions = PositionsLoader.Parse(File.ReadLines(posPath));
-
-                if (!string.IsNullOrEmpty(meta.Gtfs) && !string.IsNullOrEmpty(Network.Gtfs) && meta.Gtfs != Network.Gtfs)
-                    Debug.LogWarning($"Rozne GTFS: siec '{Network.Gtfs}', pozycje '{meta.Gtfs}'");
-                if (Positions.SkippedLines > 0)
-                    Debug.LogWarning($"Pominieto {Positions.SkippedLines} blednych linii pozycji");
+                if(Comparing)
+                {
+                    var primary=TryComparisonLayer(dir,positionsFile,"obs");
+                    var secondary=TryComparisonLayer(dir,comparisonFile,"sim");
+                    if(primary!=null&&secondary!=null)
+                    {
+                        try {ReplayLayerData.CheckPair(ReplayLayerData.Create(primary.Positions,primary.Metadata,Network,"obs"),
+                            ReplayLayerData.Create(secondary.Positions,secondary.Metadata,Network,"sim"));}
+                        catch(Exception ex){Debug.LogWarning("DES pominiete: "+ex.Message);secondary=null;}
+                    }
+                    if(primary!=null)layers.Add(primary);
+                    if(secondary!=null)layers.Add(secondary);
+                    if(layers.Count==0)throw new ReplayDataException("Brak poprawnych danych GPS i DES do porownania");
+                }
+                else layers.Add(ReadLayer(dir,positionsFile));
+                Positions=layers[0].Positions;ReplayMetadata=layers[0].Metadata;
 
                 if(loadCity)
                 {
@@ -104,10 +117,15 @@ namespace BusReplay
                     furniture.InitDefault(Network, Surface);
                     NetworkRenderer.Build(Network, ground, routeMaterial != null ? routeMaterial : route, stop, Surface, furniture.PlacedStopIds);
                 }
-                Fleet = new GameObject("Fleet").AddComponent<BusFleet>();
-                Fleet.Init(Positions, bus, Surface,City!=null?City.Bridges:null);
+                foreach(var layer in layers)
+                {
+                    layer.Fleet=new GameObject("Fleet "+layer.Source).AddComponent<BusFleet>();
+                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,Comparing);
+                }
+                Fleet=layers[0].Fleet;
+                // GPS window anchors the comparison. If GPS is unavailable, DES defines the window.
                 Clock = new PlaybackClock(Positions.TMin, Positions.TMax, speed);
-                Fleet.Tick(Clock.T);
+                TickLayers(true);
                 sw.Stop();
                 Debug.Log($"BusReplay: wczytano {Positions.Tracks.Count} pojazdow w {sw.ElapsedMilliseconds} ms");
             }
@@ -133,6 +151,41 @@ namespace BusReplay
 
         const string NetworkCmd = "uv run export-network --positions data/processed/unity_samples/obs_peak30.meta.json";
         const string PositionsCmd = "uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --out data/processed/unity_samples/obs_peak30";
+
+        ReplayLayer ReadLayer(string dir,string file)
+        {
+            string path=Path.Combine(dir,file);
+            string metaPath=Path.Combine(dir,file.EndsWith(".jsonl",StringComparison.OrdinalIgnoreCase)?file.Substring(0,file.Length-6)+".meta.json":file+".meta.json");
+            RequireFile(path,file,PositionsCmd);RequireFile(metaPath,file+" meta",PositionsCmd);
+            var meta=PositionsLoader.ParseMeta(File.ReadAllText(metaPath));
+            var data=PositionsLoader.Parse(File.ReadLines(path));
+            if(!string.IsNullOrEmpty(meta.Gtfs)&&meta.Gtfs!=Network.Gtfs)Debug.LogWarning("Rozne GTFS sieci i pozycji: "+file);
+            if(data.SkippedLines>0)Debug.LogWarning("Pominieto bledne wiersze: "+data.SkippedLines);
+            return new ReplayLayer{Positions=data,Metadata=meta};
+        }
+
+        ReplayLayer TryComparisonLayer(string dir,string file,string source)
+        {
+            try
+            {
+                var layer=ReadLayer(dir,file);
+                ReplayLayerData.Create(layer.Positions,layer.Metadata,Network,source);
+                return layer;
+            }
+            catch(Exception ex){Debug.LogWarning(source+" pominiete: "+ex.Message);return null;}
+        }
+
+        public ReplayLayer GetLayer(string source)=>layers.Find(layer=>layer.Source==source);
+        public void SetSourceVisible(string source,bool shown)
+        {
+            var layer=GetLayer(source);if(layer==null)return;
+            layer.Shown=shown;layer.Fleet.gameObject.SetActive(shown);RefreshReplay();
+        }
+
+        void TickLayers(bool force=false)
+        {
+            foreach(var layer in layers)layer.Fleet.Tick(Clock.T,force);
+        }
 
         static void RequireFile(string path, string name, string cmd)
         {
@@ -205,7 +258,7 @@ namespace BusReplay
 
         void RefreshReplay()
         {
-            Fleet.Tick(Clock.T,true);
+            TickLayers(true);
             TimeChanged?.Invoke();
         }
 
@@ -213,7 +266,7 @@ namespace BusReplay
         {
             if (Clock == null) return;
             Clock.Advance(Time.unscaledDeltaTime);
-            Fleet.Tick(Clock.T);
+            TickLayers();
         }
     }
 }
