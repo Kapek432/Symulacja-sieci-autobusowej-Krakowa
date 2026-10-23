@@ -96,7 +96,7 @@ Metadane (`obs_peak30.meta.json`): `schema_version`, `run_id`, `gtfs` (nazwa ZIP
 
 ## Replay DES linii 179 — issue #8
 
-Osobna scena `Assets/Scenes/BusReplayDes179.unity` odtwarza wyłącznie symulację po geometrii sieci na wycinku mapy pełnej trasy 179 (`city_179/city.json`). Przygotowanie paczki mapy opisano w [UNITY_COMPARISON.md](UNITY_COMPARISON.md); po eksporcie nie wymaga ona danych całego Krakowa. Scena ma te same kontrastowe romby DES i przycisk „Autobusy ×1/×2/×4” co porównanie, domyślnie ×2, oraz przełącznik DES z liczbą aktywnych bloków. Kamera przy starcie kadruje pierwszy aktywny autobus zamiast widoku całej trasy, w którym pojedynczy model mógł wypadać pod panelem. Nie zmienia `BusReplay`, małego wycinka `BusReplayTerrain` ani mapy `BusReplayCity`. Wspólny replay obs/sim jest dostępny w `BusReplayComparison179` (#9). Samodzielny DES zachowuje pełny zakres czasu przebiegu, więc na jego początku może być aktywny tylko pierwszy blok; okno 07:30–08:00 odpowiada pokazowi porównawczemu. C# nadal odpowiada tylko za odtwarzanie; model i budowanie trajektorii działają w Pythonie.
+Osobna scena `Assets/Scenes/BusReplayDes179.unity` odtwarza wyłącznie symulację po geometrii sieci na wycinku mapy pełnej trasy 179 (`city_179/city.json`). Przygotowanie paczki mapy opisano w [UNITY_COMPARISON.md](UNITY_COMPARISON.md); po eksporcie nie wymaga ona danych całego Krakowa. Scena ma te same kontrastowe romby DES w kolorach opóźnienia i przycisk „Autobusy ×1/×2/×4” co porównanie, domyślnie ×2, oraz przełącznik DES z liczbą aktywnych bloków. Kamera przy starcie kadruje pierwszy aktywny autobus zamiast widoku całej trasy, w którym pojedynczy model mógł wypadać pod panelem. Nie zmienia `BusReplay`, małego wycinka `BusReplayTerrain` ani mapy `BusReplayCity`. Wspólny replay obs/sim jest dostępny w `BusReplayComparison179` (#9). Samodzielny DES zachowuje pełny zakres czasu przebiegu, więc na jego początku może być aktywny tylko pierwszy blok; okno 07:30–08:00 odpowiada pokazowi porównawczemu. C# nadal odpowiada tylko za odtwarzanie; model i budowanie trajektorii działają w Pythonie.
 
 Z korzenia repozytorium, przy wyłączonym Play:
 
@@ -125,4 +125,4 @@ W Unity sprawdzono postęp klatek i zegara, 13 widocznych pojazdów przy t=17919
 
 Porównanie GPS i DES na wspólnym zegarze oraz instrukcję sceny `BusReplayComparison179` opisuje [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
 
-![Start samodzielnego DES 179 z kamerą na pierwszym aktywnym autobusie](images/unity_des179.png)
+![Samodzielny DES 179 z rombami w kolorach opóźnienia](images/unity_des179.png)

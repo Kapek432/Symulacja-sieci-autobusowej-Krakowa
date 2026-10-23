@@ -32,6 +32,30 @@ Zasady:
 ---
 
 
+## 2026-10-23 — kolor opóźnienia na kołach GPS i rombach DES (U, #8/#9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Koło GPS i romb DES pokazują teraz opóźnienie tym samym kolorem co dotychczasowy znacznik autobusu i legenda. Czarna obwódka, orientacja do kamery i minimalny rozmiar pozostają aktywne w porównaniu i samodzielnym DES.
+- Kolor jest własnością renderera konkretnego autobusu; współdzielony materiał nie jest zmieniany. Zaznaczenie, pauza i seek nie zastępują koloru opóźnienia bielą, a postój i brak danych pozostają szare.
+
+Decyzje:
+
+- Kształt rozróżnia źródło, a barwa opóźnienie. Dzięki temu sygnał opóźnienia jest czytelny także wtedy, gdy mały znacznik na modelu jest niewidoczny; malowanie autobusu pozostaje zachowane.
+
+Sprawdzone:
+
+- Unity EditMode: 133/133. Dwa testy najpierw wykazały brak koloru na oznaczeniach, następnie sprawdziły GPS/DES, zielony/czerwony/niebieski, seek wstecz, szary przy postoju i braku danych, niezależność kolorów autobusów i czarną obwódkę.
+- Unity Play: romb DES przy opóźnieniu 244,6 s ma kolor zgodny z legendą. Sprawdzono koło GPS oraz obie sceny, odczyt koloru z renderera i zrzuty. Konsola porównania bez błędów i ostrzeżeń.
+
+Otwarte / dalej:
+
+- Bliskie pozycje mogą nakładać symbole; przełączniki źródeł pozostają dostępne.
+
 ## 2026-10-23 — poprawki widoczności także w samodzielnym DES (U, #8)
 
 **Kto:** Kacper Lipiec

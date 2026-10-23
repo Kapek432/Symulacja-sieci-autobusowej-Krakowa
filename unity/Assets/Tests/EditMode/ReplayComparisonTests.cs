@@ -122,5 +122,45 @@ namespace BusReplay.Tests
             }
             finally{Object.DestroyImmediate(root);Object.DestroyImmediate(cameraObject);Object.DestroyImmediate(texture);}
         }
+
+        [TestCase("obs",32)][TestCase("sim",4)]
+        public void Source_shape_tracks_delay_and_seek_without_recolouring_other_buses_or_casing(string source,int points)
+        {
+            var root=new GameObject("Source delay colours");
+            try
+            {
+                var data=PositionsLoader.Parse(new[]{
+                    "{\"t\":100,\"vehicle_id\":\"a\",\"x\":0,\"z\":0,\"delay_s\":0}",
+                    "{\"t\":110,\"vehicle_id\":\"a\",\"x\":0,\"z\":0,\"delay_s\":600}",
+                    "{\"t\":120,\"vehicle_id\":\"a\",\"x\":0,\"z\":0,\"delay_s\":-120}",
+                    "{\"t\":100,\"vehicle_id\":\"b\",\"x\":0,\"z\":0,\"delay_s\":600}",
+                    "{\"t\":120,\"vehicle_id\":\"b\",\"x\":0,\"z\":0,\"delay_s\":600}"});
+                var fleet=root.AddComponent<BusFleet>();
+                fleet.Init(data,null,metadata:Meta(source),showSource:true);
+                var a=fleet.Views["a"];var b=fleet.Views["b"];
+                var line=a.GetComponentInChildren<LineRenderer>();
+                var other=b.GetComponentInChildren<LineRenderer>();
+                Assert.AreEqual(points,line.positionCount);
+                var block=new MaterialPropertyBlock();int color=Shader.PropertyToID("_BaseColor");
+                void AssertColour(LineRenderer renderer,Color expected)
+                {
+                    renderer.GetPropertyBlock(block);
+                    Assert.Less(Vector4.Distance(expected,block.GetColor(color)),.00001f);
+                }
+                foreach(var pair in new[]{(100d,DelayColors.Green),(110d,DelayColors.Red),(120d,DelayColors.Blue),(100d,DelayColors.Green)})
+                {
+                    fleet.Tick(pair.Item1,true);
+                    AssertColour(line,pair.Item2);
+                    AssertColour(other,DelayColors.Red);
+                    var casing=a.GetComponentsInChildren<LineRenderer>()[1];
+                    Assert.AreEqual(Color.black,casing.sharedMaterial.color);
+                }
+                a.Apply(new TrackSample{Visible=true,DelayS=600,Layover=true});
+                AssertColour(line,DelayColors.Grey);
+                a.Apply(new TrackSample{Visible=true,DelayS=float.NaN});
+                AssertColour(line,DelayColors.Grey);
+            }
+            finally{Object.DestroyImmediate(root);}
+        }
     }
 }

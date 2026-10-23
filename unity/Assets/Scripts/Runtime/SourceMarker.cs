@@ -2,11 +2,15 @@ using UnityEngine;
 
 namespace BusReplay
 {
-    /// <summary>Camera-facing source symbol with a dark casing, independent of delay colour and terrain depth.</summary>
+    /// <summary>Camera-facing source shape coloured by delay, with a dark casing independent of terrain depth.</summary>
     public sealed class SourceMarker:MonoBehaviour
     {
         Transform marker;
         LineRenderer foreground,outline;
+        MaterialPropertyBlock colours;
+        Color lastColour;
+        bool hasColour;
+        static readonly int ColourId=Shader.PropertyToID("_BaseColor");
         public void Init(string source,Material material,Material casing)
         {
             var go=new GameObject("Source "+source);go.transform.SetParent(transform,false);
@@ -27,6 +31,13 @@ namespace BusReplay
         {
             line.sharedMaterial=material;line.useWorldSpace=false;line.loop=true;line.positionCount=count;
             line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.receiveShadows=false;
+        }
+        public void SetDelayColour(Color colour)
+        {
+            if(foreground==null||(hasColour&&lastColour==colour))return;
+            if(colours==null)colours=new MaterialPropertyBlock();
+            foreground.GetPropertyBlock(colours);colours.SetColor(ColourId,colour);foreground.SetPropertyBlock(colours);
+            lastColour=colour;hasColour=true;
         }
         void LateUpdate()=>Refresh(Camera.main);
         public void Refresh(Camera camera)

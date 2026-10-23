@@ -18,6 +18,8 @@ namespace BusReplay
         [System.NonSerialized] public TrackSample Current;
 
         BusAppearance appearance;
+        SourceMarker sourceMarker;
+        bool sourceChecked;
         Renderer rend;
         MaterialPropertyBlock block;
         Color color = Color.white;
@@ -29,6 +31,7 @@ namespace BusReplay
         void EnsureInit()
         {
             if (appearance == null) appearance = GetComponent<BusAppearance>();
+            if(!sourceChecked){sourceMarker=GetComponent<SourceMarker>();sourceChecked=true;}
             if (rend == null) rend = GetComponent<Renderer>();
             if (block == null) block = new MaterialPropertyBlock();
         }
@@ -85,6 +88,7 @@ namespace BusReplay
 
         void PushColor()
         {
+            sourceMarker?.SetDelayColour(color);
             if (appearance != null)
             {
                 appearance.Refresh(color, highlighted, zoomScale, Current.RouteId);
