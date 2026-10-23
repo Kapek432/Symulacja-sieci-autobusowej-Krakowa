@@ -32,6 +32,32 @@ Zasady:
 ---
 
 
+## 2026-10-23 — lista wyboru i opisy scenariuszy w Unity (#44, PR #61)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Cykliczny przycisk zastąpiono listą rozwijaną `Scenariusz do wczytania`, opisem wybranego wariantu i przyciskiem `Wczytaj`. W obu scenach 179 dodano opisy: bazowy pozostawia zwykłe opóźnienia modelu, a zakłócenie oznacza dodatkowe 120 s na odcinku Konopnickiej → Jubilat w godzinach 07:00–07:30.
+- Podpis `Aktywny` i run_id odnoszą się do rzeczywiście wczytanego przebiegu, niezależnie od podglądu na liście. Wybranie aktywnego wariantu wyłącza zbędne ponowne wczytanie; błędne wczytanie zachowuje podgląd do ponowienia próby. Instrukcję zaktualizowano w [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md).
+
+Decyzje:
+
+- Sam wybór opcji pokazuje opis; dopiero jawne `Wczytaj` zmienia flotę. Pozwala to zrozumieć wariant przed kilkusekundowym wczytywaniem i odróżnić wybór od aktywnego stanu. Rozwinięta lista blokuje sterowanie światem, także przy kliknięciu poza nią w celu zamknięcia.
+
+Sprawdzone:
+
+- Unity EditMode: 148/148 zaliczonych, w tym nowe regresje podglądu bez zmiany floty, jawnego zastosowania, aktywnej etykiety i ponowienia po błędzie. Niezależny przegląd bez otwartych usterek.
+- Play Mode `BusReplayComparison179`: widoczne obie opcje i pełny opis, wybór zakłócenia pozostawia bazowy run, a `Wczytaj` przełącza DES przy zachowaniu GPS, pauzy i godziny 07:35. Etykieta aktywnego wariantu aktualizuje się, przycisk wyłącza się po zastosowaniu; rozwinięta lista blokuje wejście mapy. Postęp klatek potwierdzony, konsola bez błędów i ostrzeżeń.
+- Obie sceny mają te same opisane warianty; zmiana dotyczy UI i konfiguracji scen, bez ponownej generacji danych ani zmiany modelu. Cache fontu wygenerowany przez edytor pominięto.
+
+Otwarte / dalej:
+
+- #10: powtarzalny pokaz i pomiar płynności; synchroniczne wczytywanie eksportu pozostaje jak w poprzednim etapie.
+
+
 ## 2026-10-23 — przełączanie scenariuszy 179 bez restartu Unity (#44)
 
 **Kto:** Kacper Lipiec

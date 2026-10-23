@@ -1,6 +1,6 @@
 # Przełączanie scenariuszy 179 w Unity (#44)
 
-`BusReplayDes179` i `BusReplayComparison179` mają przycisk `Scenariusz`, który przełącza przygotowane eksporty: `Bazowy` oraz `Zakłócenie +120 s`. Wymieniana jest flota DES, a mapa, kamera i GPS pozostają na miejscu. Zachowane są bieżąca godzina, pauza, prędkość, skala autobusów oraz widoczność warstwy DES. Zaznaczenie starego autobusu DES jest zamykane; zaznaczenie GPS pozostaje. Przycisk pokazuje nazwę aktywnego scenariusza, a podpis poniżej jego run_id.
+`BusReplayDes179` i `BusReplayComparison179` mają listę rozwijaną `Scenariusz do wczytania` z przygotowanymi eksportami: `Bazowy` oraz `Zakłócenie +120 s`. Wymieniana jest flota DES, a mapa, kamera i GPS pozostają na miejscu. Zachowane są bieżąca godzina, pauza, prędkość, skala autobusów oraz widoczność warstwy DES. Zaznaczenie starego autobusu DES jest zamykane; zaznaczenie GPS pozostaje. Wybór na liście pokazuje opis wariantu, a przycisk `Wczytaj` uruchamia jego wczytanie. Samo otwarcie listy ani podgląd innego wariantu nie zmienia replayu. Podpis `Aktywny` i run_id odnoszą się do rzeczywiście wczytanego przebiegu. Przycisk jest nieaktywny, gdy wybrano już aktywny wariant.
 
 ## Przygotowanie danych
 
@@ -20,7 +20,7 @@ Parametry M3 są punktem startowym wariantu chronologicznego, który wymaga osob
 
 1. Otwórz jedną z dwóch scen 179 i uruchom Play. Scenariusz początkowy to `Bazowy`.
 2. Ustaw np. 07:35, zatrzymaj odtwarzanie i wybierz autobus DES `20261013_1|179-14` albo `20261013_1|179-13`.
-3. Kliknij `Scenariusz`. Po wymianie floty wybierz ponownie autobus DES; kamera i godzina pozostają na miejscu, a panel pokazuje run zakłócony. Kolejne kliknięcie przywraca bazowy przebieg.
+3. Rozwiń listę `Scenariusz do wczytania`, wybierz `Zakłócenie +120 s` i przeczytaj opis: Konopnickiej → Jubilat, 07:00–07:30, dodatkowe 120 s na przejazd wskazanego odcinka. Kliknij `Wczytaj`. Po wymianie floty wybierz ponownie autobus DES; kamera i godzina pozostają na miejscu, a podpis `Aktywny` pokazuje wariant zakłócony. Aby wrócić, wybierz `Bazowy` i ponownie kliknij `Wczytaj`.
 4. W scenie porównania GPS pozostaje tym samym źródłem odniesienia. GPS wyznacza zakres zegara; gdy GPS nie ma, zakres wynika z DES. W samodzielnym DES etykiety początku i końca osi aktualizują się według wybranego eksportu.
 
 Nowy plik jest wczytywany, sprawdzany i budowany przed usunięciem starej floty. Wymagana jest zgodność źródła, origin, GTFS, daty, lokalnego zegara, `scenario_pair_id`, seeda, wariantu modelu i minimum czasu odcinka. `scenario_pair_id` jest hashem wspólnej konfiguracji pary i opisem jej interwencji; nie służy jako uniwersalny identyfikator scenariusza między różnymi eksperymentami.
@@ -29,6 +29,8 @@ Integralność kandydata jest sprawdzana przez `sha256` JSONL z nagłówka. Brak
 
 ## Weryfikacja
 
-Obie trajektorie obejmują po 246/246 kursów, 6027 zdarzeń i 15 bloków; eksporty mają po 212672 próbek. W obu minimalny czas odcinka wynosi 1 s, bez błędów chronologii. Zakłócenie obejmuje cztery przejazdy odcinka i zmienia 32 zdarzenia przyjazdu w czterech kursach; maksymalna różnica opóźnienia wynosi 120 s. Szczegóły pochodzenia i kontroli są w `docs/benchmarks/unity_scenarios_2026-10-23.json`. Testy: 533/533 Python, 146/146 Unity EditMode oraz `uv run ruff check src tests` bez uwag.
+Obie trajektorie obejmują po 246/246 kursów, 6027 zdarzeń i 15 bloków; eksporty mają po 212672 próbek. W obu minimalny czas odcinka wynosi 1 s, bez błędów chronologii. Zakłócenie obejmuje cztery przejazdy odcinka i zmienia 32 zdarzenia przyjazdu w czterech kursach; maksymalna różnica opóźnienia wynosi 120 s. Szczegóły pochodzenia i kontroli są w `docs/benchmarks/unity_scenarios_2026-10-23.json`. Testy: 533/533 Python, 148/148 Unity EditMode oraz `uv run ruff check src tests` bez uwag.
 
 W kontroli Play Mode potwierdzono rzeczywisty postęp klatek, powrót `Bazowy → Zakłócenie +120 s → Bazowy` i zachowanie GPS, mapy, kamery, pauzy i godziny 07:35. Nazwa scenariusza i run_id mieszczą się w panelu. Pierwsza zmiana scenariusza zajęła około 5 s na komputerze użytym do kontroli; plik jest wczytywany synchronicznie, więc na ten czas odtwarzanie może się zatrzymać. To pomiar pojedynczego przełączenia, nie benchmark FPS.
+
+Rozwinięta lista przechwytuje kliknięcia, więc wybór opcji i kliknięcie poza listą w celu jej zamknięcia nie sterują kamerą ani nie zaznaczają autobusu w tle. Opis `Bazowy` oznacza brak dodatkowego zakłócenia, a nie brak zwykłych opóźnień modelu.

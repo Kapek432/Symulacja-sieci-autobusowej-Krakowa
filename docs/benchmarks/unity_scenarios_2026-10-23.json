@@ -36,7 +36,7 @@
     },
     "plus120": {
       "run_id": "2026-10-14_179_demo_plus120_simpy_s0",
-      "scenario_name": "Zak\u0142\u00f3cenie +120 s",
+      "scenario_name": "Zakłócenie +120 s",
       "scenario_pair_id": "4d4c0491306f3b56e14f67792efddb21523cc9efeae7d0aa150ea271cbdf7d81",
       "input_trips": 246,
       "accepted_trips": 246,
@@ -85,5 +85,17 @@
     },
     "console_errors": 0,
     "note": "Expected warning induced by missing-file test; switch time is one observation, not an FPS benchmark."
+  },
+  "scenario_selector": {
+    "ui": "dropdown preview plus explicit load button",
+    "unity_editmode_tests": 148,
+    "preview_preserves_active_run": true,
+    "loaded_scenario": "Zakłócenie +120 s",
+    "epoch_preserved": 1791956100,
+    "gps_preserved": true,
+    "paused_preserved": true,
+    "expanded_dropdown_blocks_world_input": true,
+    "console_errors": 0,
+    "console_warnings": 0
   }
 }

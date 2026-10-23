@@ -65,6 +65,52 @@ namespace BusReplay.Tests
         bool Switch(int index)=>(bool)typeof(ReplayApp).GetMethod("SwitchScenario").Invoke(app,new object[]{index});
         [TearDown] public void Cleanup(){if(root!=null)Object.DestroyImmediate(root);var notice=GameObject.Find("NoticeOverlay");if(notice!=null)Object.DestroyImmediate(notice);if(folder!=null)Directory.Delete(Path.Combine(Application.streamingAssetsPath,"data",folder),true);}
 
+        ReplayControls ScenarioControls()
+        {
+            app.positionsFile=FileName("base");
+            var description=typeof(ReplayApp.ScenarioChoice).GetField("description");
+            description?.SetValue(app.scenarios[0],"Bez dodatkowego zakłócenia; te same losowania.");
+            description?.SetValue(app.scenarios[1],"Konopnickiej → Jubilat, 07:00–07:30. +120 s na przejazd odcinka.");
+            var selection=new GameObject("Selection").AddComponent<SelectionPanel>();selection.transform.SetParent(root.transform);selection.Init(app);
+            var controls=new GameObject("Controls").AddComponent<ReplayControls>();controls.transform.SetParent(root.transform);controls.Init(app,selection);
+            return controls;
+        }
+
+        [Test] public void Dropdown_previews_choice_without_loading_then_explicitly_applies_it()
+        {
+            Setup();var controls=ScenarioControls();
+            var dropdown=controls.GetComponentInChildren<TMPro.TMP_Dropdown>();
+            Assert.NotNull(dropdown,"An explicit dropdown must replace the cycling button");
+            CollectionAssert.AreEqual(new[]{"Bazowy","Zakłócenie +120 s"},dropdown.options.Select(o=>o.text));
+            var load=controls.GetComponentsInChildren<UnityEngine.UI.Button>().Single(b=>b.name=="ScenarioLoad");
+            Assert.IsFalse(load.interactable,"Opening the selector must not reload the active export");
+            var original=app.Fleet;dropdown.value=1;
+            Assert.AreSame(original,app.Fleet);Assert.AreEqual(0,app.ScenarioIndex);
+            var details=controls.GetComponentsInChildren<TMPro.TMP_Text>().Single(t=>t.name=="ScenarioDescription");
+            StringAssert.Contains("Konopnickiej",details.text);StringAssert.Contains("07:00",details.text);StringAssert.Contains("120 s",details.text);
+            Assert.IsTrue(load.interactable);load.onClick.Invoke();
+            Assert.AreEqual(1,app.ScenarioIndex);Assert.AreEqual("shock",app.GetLayer("sim").Metadata.RunId);
+            Assert.IsFalse(load.interactable);Assert.AreEqual(Start+30,app.Clock.T);Assert.IsTrue(app.Clock.Paused);
+            dropdown.value=0;
+            StringAssert.Contains("Bez dodatkowego",details.text);
+            var active=controls.GetComponentsInChildren<TMPro.TMP_Text>().Single(t=>t.name=="ScenarioActive");
+            StringAssert.Contains("Zakłócenie +120 s",active.text);
+            Assert.AreEqual("shock",app.GetLayer("sim").Metadata.RunId,"Preview must not change the active run");
+        }
+
+        [Test] public void Failed_dropdown_choice_keeps_active_label_and_allows_retry()
+        {
+            Setup();var controls=ScenarioControls();
+            var dropdown=controls.GetComponentInChildren<TMPro.TMP_Dropdown>();Assert.NotNull(dropdown);
+            var load=controls.GetComponentsInChildren<UnityEngine.UI.Button>().Single(b=>b.name=="ScenarioLoad");
+            File.Delete(Path.Combine(Application.streamingAssetsPath,"data",FileName("shock")));
+            var fleet=app.Fleet;dropdown.value=1;load.onClick.Invoke();
+            Assert.AreSame(fleet,app.Fleet);Assert.AreEqual(0,app.ScenarioIndex);Assert.AreEqual(1,dropdown.value);
+            StringAssert.Contains("Bazowy",controls.GetComponentsInChildren<TMPro.TMP_Text>().Single(t=>t.name=="ScenarioActive").text);
+            Assert.IsTrue(load.interactable);
+            Write("shock",Meta("sim","shock"));load.onClick.Invoke();Assert.AreEqual(1,app.ScenarioIndex);
+        }
+
         [TestCase(false)][TestCase(true)] public void Switching_replaces_only_des_and_preserves_clock_and_visibility(bool comparing)
         {
             Setup(comparing);var old=app.GetLayer("sim").Fleet;var gps=app.GetLayer("obs");

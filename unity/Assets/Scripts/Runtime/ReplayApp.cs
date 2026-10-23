@@ -14,7 +14,7 @@ namespace BusReplay
         public string networkFile = "network.json";
         public string positionsFile = "obs_peak30.jsonl";
         public string comparisonFile = "";
-        [Serializable] public sealed class ScenarioChoice { public string name; public string file; }
+        [Serializable] public sealed class ScenarioChoice { public string name; public string file; [TextArea] public string description; }
         public ScenarioChoice[] scenarios = Array.Empty<ScenarioChoice>();
         public string ActiveScenario => GetLayer("sim")?.Metadata.ScenarioName ?? "";
         public int ScenarioIndex => Array.FindIndex(scenarios, s=>s.file==(Comparing?comparisonFile:positionsFile));
