@@ -40,7 +40,7 @@ namespace BusReplay
         RectTransform panel;
         Slider timeline;
         TMP_Text pauseLabel;
-        Image osmImage;
+        Image osmImage, buildingsImage;
         Button gpsButton,desButton;
         TMP_Text busSizeLabel,scenarioDescription,scenarioActive,scenarioRunLabel,rangeStart,rangeEnd;
         TMP_Dropdown scenarioDropdown;
@@ -118,10 +118,14 @@ namespace BusReplay
                 button.onClick.AddListener(() => { app.Clock.Speed = value; Refresh(); });
             }
 
-            var osm = MakeButton("OsmToggle", "Mapa OSM", 700, 150);
+            var osm = MakeButton("OsmToggle", "Mapa OSM", 700, 130);
             osm.interactable = app.HasOsm;
             osm.onClick.AddListener(() => { app.ToggleOsm(); Refresh(); });
             osmImage = osm.GetComponent<Image>();
+            var buildings = MakeButton("BuildingsToggle", "Budynki", 842, 114);
+            buildings.interactable = app.HasBuildings;
+            buildings.onClick.AddListener(() => { app.ToggleBuildings(); Refresh(); });
+            buildingsImage = buildings.GetComponent<Image>();
 
             timeline = MakeTimeline();
             timeline.onValueChanged.AddListener(value => app.SeekNormalized(value));
@@ -232,6 +236,8 @@ namespace BusReplay
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.mKey.wasPressedThisFrame && app != null && app.HasOsm)
                 app.ToggleOsm();
+            if (keyboard != null && keyboard.bKey.wasPressedThisFrame && app != null && app.HasBuildings)
+                app.ToggleBuildings();
             var mouse = Mouse.current;
             if (mouse == null) { pointerGate.Update(false, false, false); return; }
             screenRects.Clear();
@@ -270,6 +276,7 @@ namespace BusReplay
             if(scenarioRunLabel!=null)scenarioRunLabel.text="DES · "+(app.GetLayer("sim")?.Metadata.RunId??"brak danych");
             if(busSizeLabel!=null)busSizeLabel.text="Autobusy ×"+app.busDisplayScale;
             if (osmImage != null) osmImage.color = app.OsmVisible ? activeColor : idleColor;
+            if (buildingsImage != null) buildingsImage.color = app.BuildingsVisible ? activeColor : idleColor;
             if (lastSpeed != app.Clock.Speed || lastPaused != app.Clock.Paused)
             {
                 lastSpeed = app.Clock.Speed;

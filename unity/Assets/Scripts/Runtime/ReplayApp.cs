@@ -28,6 +28,8 @@ namespace BusReplay
         public string terrainFile = "terrain_179/terrain.json";
         public bool loadOsm;
         public string osmFile = "osm_179/osm.json";
+        public bool loadBuildings;
+        public string buildingsFile = "buildings_179/buildings.json";
         public Material ground, route, stop, bus;
 
         public NetworkData Network { get; private set; }
@@ -55,6 +57,10 @@ namespace BusReplay
         public bool OsmVisible => City!=null ? City.MapStyle : Osm!=null && Osm.Visible;
         /// <summary>null, gdy warstw OSM nie wczytano (brak paczki nie zatrzymuje replayu).</summary>
         public OsmView Osm { get; private set; }
+        /// <summary>null, gdy budynkow LoD1 nie wczytano (brak paczki nie zatrzymuje replayu).</summary>
+        public BuildingsView Buildings { get; private set; }
+        public bool HasBuildings => Buildings != null;
+        public bool BuildingsVisible => Buildings != null && Buildings.Visible;
         public event Action Loaded;
         Material routeMaterial;
         public event Action TimeChanged;
@@ -106,6 +112,7 @@ namespace BusReplay
                     Terrain = TerrainView.Load(Path.Combine(dir,terrainFile),ground);
                     Surface = Terrain.Surface;
                     if (loadOsm) LoadOsm(Path.Combine(dir,osmFile));
+                    if (loadBuildings) LoadBuildings(Path.Combine(dir,buildingsFile));
                     var rig = Camera.main != null ? Camera.main.GetComponent<CameraRig>() : null;
                     if (rig != null) { rig.Surface=Surface; rig.focus=Surface.Bounds.center; rig.height=650; }
                 }
@@ -305,6 +312,28 @@ namespace BusReplay
                 Debug.LogWarning("Warstwy OSM pominiete: " + ex.Message);
                 NoticeOverlay.Show("Warstwy OSM pominiete: " + ex.Message);
             }
+        }
+
+        // Jak OSM: budynki sa dekoracja, problem z paczka daje komunikat zamiast bledu replayu.
+        void LoadBuildings(string path)
+        {
+            try
+            {
+                // Bus.mat to oswietlony URP/Lit; kopie materialow robi BuildingsView.
+                Buildings = BuildingsView.Load(path, Terrain.ManifestSha256, bus);
+                Debug.Log($"BusReplay: wczytano {Buildings.BuildingCount} budynkow LoD1");
+            }
+            catch (Exception ex)
+            {
+                Buildings = null;
+                Debug.LogWarning("Budynki LoD1 pominiete: " + ex.Message);
+                NoticeOverlay.Show("Budynki LoD1 pominiete: " + ex.Message);
+            }
+        }
+
+        public void ToggleBuildings()
+        {
+            if (Buildings != null) Buildings.Visible = !Buildings.Visible;
         }
 
         public void ToggleOsm()
