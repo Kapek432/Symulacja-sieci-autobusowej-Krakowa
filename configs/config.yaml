@@ -113,6 +113,17 @@ unity_osm:
   casing_m: 0.75
   widths_m: {primary: 14, primary_link: 7, secondary: 11, secondary_link: 7, tertiary: 9, tertiary_link: 6, residential: 6, unclassified: 6, living_street: 5, service: 4, pedestrian: 4, platform: 3, footway: 2.2, cycleway: 2.2, steps: 2.2, path: 1.6}
 
+# Issue #4: budynki LoD1 GUGiK (powiat Krakow, TERYT 1261) na obszarze unity_terrain.bbox.
+unity_buildings:
+  dataset: Modele 3D budynkow LoD1 2024, powiat Krakow (1261)
+  url: https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/12/1261.zip
+  zip_path: data/geoportal/LoD1_Krakow_2024/1261.zip
+  zip_sha256: null            # opcjonalnie wymusza konkretne archiwum
+  terrain_manifest: unity/Assets/StreamingAssets/data/terrain_179/terrain.json
+  output_dir: unity/Assets/StreamingAssets/data/buildings_179
+  tile_size_m: 250
+  base_margin_m: 0.2          # podstawa ponizej najnizszego wezla NMT pod obrysem
+
 geoportal:
   output_dir: data/geoportal/rasters
   tile_size_m: 500

@@ -14,6 +14,7 @@ Propagacja opóźnień w sieci autobusowej Krakowa: symulacja zdarzeń dyskretny
 - Demo terenu linii 179: [`docs/UNITY_TERRAIN.md`](docs/UNITY_TERRAIN.md), `uv run --group geodata export-terrain` i scena `BusReplayTerrain`.
 - Mapa całego Krakowa: [`docs/UNITY_CITY.md`](docs/UNITY_CITY.md), `uv run --group geodata export-city --stage all --resume` i osobna scena `BusReplayCity`.
 - Warstwy OSM na tym terenie: [`docs/UNITY_OSM.md`](docs/UNITY_OSM.md), `uv run --group geodata export-osm` (po `export-terrain`).
+- Budynki LoD1 na tym terenie: [`docs/UNITY_BUILDINGS.md`](docs/UNITY_BUILDINGS.md), `uv run --group geodata export-buildings` (po `export-terrain`).
 
 ## Szybki start
 
