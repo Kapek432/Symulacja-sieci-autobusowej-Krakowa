@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-14",
+  "seed": 0,
+  "model_variant": "chronological-v1",
+  "min_travel_s": 1,
+  "shock": {
+    "from_stop": "10560",
+    "to_stop": "11248",
+    "start_s": 25200,
+    "end_s": 27000,
+    "delay_s": 120
+  },
+  "variants": {
+    "base": {
+      "run_id": "2026-10-14_179_demo_base_simpy_s0",
+      "scenario_name": "Bazowy",
+      "scenario_pair_id": "4d4c0491306f3b56e14f67792efddb21523cc9efeae7d0aa150ea271cbdf7d81",
+      "input_trips": 246,
+      "accepted_trips": 246,
+      "rows": 212672,
+      "vehicles": 15,
+      "sha256": "e610fc500d6b613687b30c62ada428a7027276896bb03190c9c4b369ebaedb4e",
+      "events_sha256": "36aaecbbdd8973c1e56557746653f6c48fd9f8a7b31946685e9fa1892b437abd",
+      "run_sha256": "b12ae2724794a489212f1e6ebf10d41320daf8ca5953a1d61ace208dd8022e8f",
+      "network_sha256": "ea1dafde46aa3273eb6babe700e0abdf82b5f68b2e40aedebf1a2491e6fe7170",
+      "minimum_travel_s": 1.0,
+      "below_minimum": 0,
+      "diagnostics": {
+        "missing_segments": 0,
+        "disconnected_transfers": 0,
+        "missing_stops": 0,
+        "endpoint_connectors": 11562,
+        "invalid_trips": 0,
+        "invalid_trip_ids": []
+      }
+    },
+    "plus120": {
+      "run_id": "2026-10-14_179_demo_plus120_simpy_s0",
+      "scenario_name": "Zak\u0142\u00f3cenie +120 s",
+      "scenario_pair_id": "4d4c0491306f3b56e14f67792efddb21523cc9efeae7d0aa150ea271cbdf7d81",
+      "input_trips": 246,
+      "accepted_trips": 246,
+      "rows": 212672,
+      "vehicles": 15,
+      "sha256": "e59724e0746e19dda34e7757c099bfe290e11ba9caa61dcb7fb0230556255b2f",
+      "events_sha256": "862c38b1f27cef750c0f5e496f82b9d4b5f3c41cc960b74d2cbd8277f93fe361",
+      "run_sha256": "e1a4fa600ae4c29e90dae3cec54a423d93831b65b7dd074d1bfe6eb198e90f00",
+      "network_sha256": "ea1dafde46aa3273eb6babe700e0abdf82b5f68b2e40aedebf1a2491e6fe7170",
+      "minimum_travel_s": 1.0,
+      "below_minimum": 0,
+      "diagnostics": {
+        "missing_segments": 0,
+        "disconnected_transfers": 0,
+        "missing_stops": 0,
+        "endpoint_connectors": 11562,
+        "invalid_trips": 0,
+        "invalid_trip_ids": []
+      }
+    }
+  },
+  "effect": {
+    "changed_arrivals": 32,
+    "changed_trips": 4,
+    "max_delay_change_s": 120.00000000000006
+  },
+  "verification": {
+    "python_tests": 533,
+    "unity_editmode_tests": 146,
+    "comparison": {
+      "epoch": 1791956100,
+      "gps_preserved": true,
+      "city_preserved": true,
+      "camera_preserved": true,
+      "paused_preserved": true,
+      "selection_cleared": true,
+      "switch_ms": 4952,
+      "position_change_m": 470.2216,
+      "roundtrip_baseline_delay_s": 295.2799
+    },
+    "standalone": {
+      "epoch": 1791956100,
+      "missing_file_kept_fleet": true,
+      "successful_switch": true,
+      "visible_des": 14
+    },
+    "console_errors": 0,
+    "note": "Expected warning induced by missing-file test; switch time is one observation, not an FPS benchmark."
+  }
+}

@@ -42,7 +42,7 @@ namespace BusReplay
         TMP_Text pauseLabel;
         Image osmImage;
         Button gpsButton,desButton;
-        TMP_Text busSizeLabel;
+        TMP_Text busSizeLabel,scenarioLabel,scenarioRunLabel,rangeStart,rangeEnd;
         bool lastPaused;
         float lastSpeed = -1;
 
@@ -81,6 +81,16 @@ namespace BusReplay
                 desButton.onClick.AddListener(()=>{var layer=app.GetLayer("sim");if(layer!=null)app.SetSourceVisible("sim",!layer.Shown);});
             }
 
+            if(app.scenarios.Length>0)
+            {
+                panel.sizeDelta=new Vector2(980,320);
+                var scenario=MakeButton("ScenarioSwitch","Scenariusz",24,932,260);
+                scenarioLabel=scenario.GetComponentInChildren<TMP_Text>();
+                scenario.onClick.AddListener(()=>{app.SwitchScenario((app.ScenarioIndex+1)%app.scenarios.Length);Refresh();});
+                scenarioRunLabel=HudView.MakeText(panel,"ScenarioRun",18,TextAlignmentOptions.MidlineLeft);
+                Place(scenarioRunLabel.rectTransform,24,226,932,30);
+            }
+
             var pause = MakeButton("Pause", "Pauza", 24, 130);
             pause.onClick.AddListener(() => { app.Clock.Paused = !app.Clock.Paused; Refresh(); });
             pauseLabel = pause.GetComponentInChildren<TMP_Text>();
@@ -101,8 +111,8 @@ namespace BusReplay
 
             timeline = MakeTimeline();
             timeline.onValueChanged.AddListener(value => app.SeekNormalized(value));
-            MakeTimeLabel("RangeStart", app.Clock.TMin, TextAlignmentOptions.MidlineLeft, 24);
-            MakeTimeLabel("RangeEnd", app.Clock.TMax, TextAlignmentOptions.MidlineRight, 656);
+            rangeStart=MakeTimeLabel("RangeStart", app.Clock.TMin, TextAlignmentOptions.MidlineLeft, 24);
+            rangeEnd=MakeTimeLabel("RangeEnd", app.Clock.TMax, TextAlignmentOptions.MidlineRight, 656);
             app.TimeChanged += Refresh;
             Refresh();
         }
@@ -147,11 +157,12 @@ namespace BusReplay
             return slider;
         }
 
-        void MakeTimeLabel(string name, double time, TextAlignmentOptions alignment, float x)
+        TMP_Text MakeTimeLabel(string name, double time, TextAlignmentOptions alignment, float x)
         {
             var label = HudView.MakeText(panel, name, 22, alignment);
             Place(label.rectTransform, x, 4, 300, 30);
             label.text = PlaybackClock.LocalHms(time, app.Positions.LocalOffsetS);
+            return label;
         }
 
         static RectTransform ImageRect(Transform parent, string name, Color color)
@@ -200,6 +211,10 @@ namespace BusReplay
             if (app == null || app.Clock == null || timeline == null) return;
             timeline.SetValueWithoutNotify((float)app.Clock.NormalizedTime);
             RefreshSource(gpsButton,"obs","GPS — koło");RefreshSource(desButton,"sim","DES — romb");
+            if(rangeStart!=null)rangeStart.text=PlaybackClock.LocalHms(app.Clock.TMin,app.Positions.LocalOffsetS);
+            if(rangeEnd!=null)rangeEnd.text=PlaybackClock.LocalHms(app.Clock.TMax,app.Positions.LocalOffsetS);
+            if(scenarioLabel!=null)scenarioLabel.text="Scenariusz: "+(string.IsNullOrEmpty(app.ActiveScenario)?"wybierz":app.ActiveScenario)+"  ›";
+            if(scenarioRunLabel!=null)scenarioRunLabel.text="DES · "+(app.GetLayer("sim")?.Metadata.RunId??"brak danych");
             if(busSizeLabel!=null)busSizeLabel.text="Autobusy ×"+app.busDisplayScale;
             if (osmImage != null) osmImage.color = app.OsmVisible ? activeColor : idleColor;
             if (lastSpeed != app.Clock.Speed || lastPaused != app.Clock.Paused)

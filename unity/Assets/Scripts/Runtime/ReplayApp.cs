@@ -14,6 +14,12 @@ namespace BusReplay
         public string networkFile = "network.json";
         public string positionsFile = "obs_peak30.jsonl";
         public string comparisonFile = "";
+        [Serializable] public sealed class ScenarioChoice { public string name; public string file; }
+        public ScenarioChoice[] scenarios = Array.Empty<ScenarioChoice>();
+        public string ActiveScenario => GetLayer("sim")?.Metadata.ScenarioName ?? "";
+        public int ScenarioIndex => Array.FindIndex(scenarios, s=>s.file==(Comparing?comparisonFile:positionsFile));
+        public string ScenarioError {get;private set;}
+
         public float speed = 10f;
         public float busDisplayScale = 1f;
         public bool loadTerrain;
@@ -156,12 +162,20 @@ namespace BusReplay
         const string NetworkCmd = "uv run export-network --positions data/processed/unity_samples/obs_peak30.meta.json";
         const string PositionsCmd = "uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --out data/processed/unity_samples/obs_peak30";
 
-        ReplayLayer ReadLayer(string dir,string file)
+        ReplayLayer ReadLayer(string dir,string file,bool verifyHash=false)
         {
             string path=Path.Combine(dir,file);
             string metaPath=Path.Combine(dir,file.EndsWith(".jsonl",StringComparison.OrdinalIgnoreCase)?file.Substring(0,file.Length-6)+".meta.json":file+".meta.json");
             RequireFile(path,file,PositionsCmd);RequireFile(metaPath,file+" meta",PositionsCmd);
             var meta=PositionsLoader.ParseMeta(File.ReadAllText(metaPath));
+            if(verifyHash)
+            {
+                using var sha=System.Security.Cryptography.SHA256.Create();
+                using var stream=File.OpenRead(path);
+                string hash=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","");
+                if(!string.Equals(hash,meta.Sha256,StringComparison.OrdinalIgnoreCase))
+                    throw new ReplayDataException("Niezgodny SHA256 eksportu: "+file);
+            }
             var data=PositionsLoader.Parse(File.ReadLines(path));
             if(!string.IsNullOrEmpty(meta.Gtfs)&&meta.Gtfs!=Network.Gtfs)Debug.LogWarning("Rozne GTFS sieci i pozycji: "+file);
             if(data.SkippedLines>0)Debug.LogWarning("Pominieto bledne wiersze: "+data.SkippedLines);
@@ -177,6 +191,60 @@ namespace BusReplay
                 return layer;
             }
             catch(Exception ex){Debug.LogWarning(source+" pominiete: "+ex.Message);return null;}
+        }
+
+        /// <summary>Wczytaj i zbuduj kandydata przed wymianą floty; mapa i GPS pozostają na miejscu.</summary>
+        public bool SwitchScenario(int index)
+        {
+            ReplayLayer next=null,old=null,primary=null;
+            PlaybackClock clock=null;
+            ScenarioChoice choice=null;
+            try
+            {
+                if(Clock==null||index<0||index>=scenarios.Length)throw new ReplayDataException("Nieznany scenariusz");
+                choice=scenarios[index];
+                next=ReadLayer(Path.Combine(Application.streamingAssetsPath,"data"),choice.file,true);
+                if(string.IsNullOrWhiteSpace(next.Metadata.ScenarioName))next.Metadata.ScenarioName=choice.name;
+                var validated=ReplayLayerData.Create(next.Positions,next.Metadata,Network,"sim");
+                old=GetLayer("sim");
+                ReplayLayerData.CheckScenario(validated,old==null?null:ReplayLayerData.Create(old.Positions,old.Metadata,Network,"sim"));
+                var gps=GetLayer("obs");
+                if(gps!=null)ReplayLayerData.CheckPair(ReplayLayerData.Create(gps.Positions,gps.Metadata,Network,"obs"),validated);
+                primary=gps??next;
+                clock=new PlaybackClock(primary.Positions.TMin,primary.Positions.TMax,Clock.Speed){Paused=Clock.Paused};
+                if(Clock.T<clock.TMin||Clock.T>clock.TMax)
+                    throw new ReplayDataException("Bieżąca godzina jest poza zakresem scenariusza; przewiń do wspólnego zakresu");
+                clock.Seek(Clock.T);
+                var go=new GameObject("Fleet sim");go.transform.SetParent(transform,false);go.SetActive(false);
+                next.Fleet=go.AddComponent<BusFleet>();
+                next.Fleet.Init(next.Positions,bus,Surface,City!=null?City.Bridges:null,next.Metadata,true);
+                foreach(var v in next.Fleet.Views.Values)v.SetDisplayScale(busDisplayScale);
+                next.Fleet.Tick(clock.T,true);
+                next.Shown=old?.Shown??true;
+            }
+            catch(Exception ex)
+            {
+                if(next?.Fleet!=null)DisposeFleet(next.Fleet);
+                ScenarioError="Nie zmieniono scenariusza: "+ex.Message.Split('\n')[0];
+                Debug.LogWarning(ScenarioError);NoticeOverlay.Show(ScenarioError);
+                return false;
+            }
+            // Commit only after validation and construction have succeeded.
+            var selection=UnityEngine.Object.FindAnyObjectByType<SelectionPanel>();
+            if(selection?.Selected!=null&&selection.Selected.Source=="sim")selection.Select(null);
+            if(old!=null){layers[layers.IndexOf(old)]=next;old.Fleet.gameObject.SetActive(false);DisposeFleet(old.Fleet);}
+            else layers.Add(next);
+            Positions=primary.Positions;ReplayMetadata=primary.Metadata;Fleet=primary.Fleet;Clock=clock;
+            if(Comparing)comparisonFile=choice.file;else positionsFile=choice.file;
+            next.Fleet.gameObject.SetActive(next.Shown);
+            ScenarioError=null;NoticeOverlay.Clear();
+            RefreshReplay();
+            return true;
+        }
+
+        static void DisposeFleet(BusFleet fleet)
+        {
+            if(Application.isPlaying)Destroy(fleet.gameObject);else DestroyImmediate(fleet.gameObject);
         }
 
         public ReplayLayer GetLayer(string source)=>layers.Find(layer=>layer.Source==source);

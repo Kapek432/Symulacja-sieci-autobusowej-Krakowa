@@ -32,6 +32,34 @@ Zasady:
 ---
 
 
+## 2026-10-23 — przełączanie scenariuszy 179 bez restartu Unity (#44)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Dodano przycisk `Scenariusz` w `BusReplayDes179` i `BusReplayComparison179`: `Bazowy` / `Zakłócenie +120 s`, podpis aktywnego runu i wymiana floty DES bez przebudowy mapy ani GPS. Kamera, pauza, prędkość, aktualna godzina, skala i widoczność DES są zachowane; zaznaczenie starego DES jest zamykane.
+- Dodano odtwarzalny generator `uv run python -m krakbus.viz.scenario_demo`, dwie sparowane trajektorie chronological-v1 dla 179, dnia 14.10.2026 i seeda 0. Użyto istniejącej mechaniki S2: +120 s do u na odcinku 10560 → 11248 w oknach 07:00–07:30. Instrukcja w [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md), pochodzenie i wyniki w `docs/benchmarks/unity_scenarios_2026-10-23.json`.
+- Dodano SHA256 JSONL przed wymianą, zgodność pary/seeda/modelu/minimum/GTFS/origin/daty/czasu oraz komunikat pozostawiający działającą flotę przy błędzie. Zakres zegara i podpisy aktualizują się; zakres wykluczający bieżącą godzinę jest odrzucany bez automatycznego przesunięcia czasu.
+
+Decyzje:
+
+- Scenariusz jest przygotowywany w Pythonie; C# przełącza eksporty. Historycznych wyników i rejestrów M3–M5 nie modyfikowano. Parametry M3 w wariancie chronologicznym nadal wymagają ponownej oceny; pojedyncza para służy demonstracji, nie wnioskowaniu statystycznemu.
+- Dane pozostają lokalne i ignorowane przez Git; generator nie nadpisuje istniejącej pary. Nie zmieniano sceny małego fragmentu miasta.
+
+Sprawdzone:
+
+- Oba warianty: po 246/246 kursów, 6027 zdarzeń, 15 bloków i 212672 próbek; brak odcinków poniżej 1 s i błędów chronologii. Cztery przejazdy odcinka zostały eksponowane, zmieniły się 32 zdarzenia w czterech kursach, maksymalna różnica opóźnienia 120 s.
+- `uv run pytest -q`: 533/533 zaliczonych; `uv run ruff check src tests`: bez uwag. Unity EditMode: 146/146 zaliczonych. Regresje obejmują powrót do bazowego przebiegu, zachowanie zegara/GPS, niezgodność metadanych, brak pliku, uszkodzone wiersze, ucięcie na granicy JSONL i zakres wykluczający bieżącą godzinę.
+- Play Mode w obu scenach: postęp klatek, działający przycisk, zachowana godzina 07:35 i kamera, prawidłowa nazwa/run_id. W porównaniu zachowano tę samą flotę GPS i mapę, a powrót przywrócił bazową pozycję/opóźnienie. Samodzielny DES zachował flotę przy celowym braku pliku i poprawnie przełączył się po przywróceniu konfiguracji. Konsola bez błędów; oczekiwane ostrzeżenie z celowego testu braku pliku. Niezależny przegląd bez otwartych usterek po poprawce SHA.
+
+Otwarte / dalej:
+
+- #10: powtarzalny pokaz i pomiar płynności. Wczytanie pełnego eksportu jest synchroniczne; jedno przełączenie trwało 4952 ms na tym komputerze i chwilowo zatrzymuje odtwarzanie. To pojedynczy pomiar, bez wniosku o FPS. Przy przyszłym rozszerzeniu katalogu warto rozważyć cache lub wczytywanie w tle.
+
+
 ## 2026-10-23 — osobny wariant chronologiczny DES i pełny replay 179 (M2/U)
 
 **Kto:** Kacper Lipiec

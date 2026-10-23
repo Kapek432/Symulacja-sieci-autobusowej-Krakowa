@@ -83,7 +83,7 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 
 ### Faza 5 — interakcja (tylko jeśli Fazy 1–3 Done i raport nie płonie)
 
-- [ ] Proste przełączanie scenariusza / run_id z wyeksportowanych plików
+- [x] Proste przełączanie scenariusza / run_id z wyeksportowanych plików — #44, `Bazowy` / `Zakłócenie +120 s` w obu scenach 179; wymiana DES bez restartu, zachowanie GPS/kamery/godziny/pauzy, kontrola SHA i zgodności pary. Odtworzenie: [UNITY_SCENARIOS.md](../UNITY_SCENARIOS.md) (23.10.2026).
 - [ ] Nie budować pełnego UI „co by było gdyby” w Unity, jeśli pydeck + wykresy wystarczą do ocen
 
 ## Definition of Done (tor U na poziomie M6)

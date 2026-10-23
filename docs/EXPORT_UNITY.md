@@ -128,3 +128,5 @@ Dla historycznego M2 w Unity sprawdzono postęp klatek i zegara, 13 widocznych p
 Porównanie GPS i DES na wspólnym zegarze oraz instrukcję sceny `BusReplayComparison179` opisuje [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
 
 ![Samodzielny DES 179 z rombami w kolorach opóźnienia](images/unity_des179.png)
+
+Przełączanie przygotowanej pary `Bazowy` / `Zakłócenie +120 s` bez restartu edytora opisuje [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md). Początkowy DES obu scen wskazuje teraz `2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl`; polecenie `uv run python -m krakbus.viz.scenario_demo` przygotowuje oba pliki wraz z metadanymi pary. Wcześniejsze runy pozostają lokalnie dostępne.

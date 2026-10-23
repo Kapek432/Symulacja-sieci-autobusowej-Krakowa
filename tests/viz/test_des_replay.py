@@ -210,7 +210,14 @@ def test_rejected_overlap_does_not_allow_a_third_trip_to_overwrite_valid_samples
 
 def test_replay_preserves_model_variant():
     ev, net, run = fixture()
-    run |= {"model_variant": "chronological-v1", "model": {"min_travel_s": 1.0}}
+    run |= {
+        "model_variant": "chronological-v1",
+        "model": {"min_travel_s": 1.0},
+        "scenario_pair_id": "pair",
+        "scenario_name": "Bazowy",
+    }
     _, meta = build_positions(ev, net, run)
     assert meta["model_variant"] == "chronological-v1"
     assert meta["min_travel_s"] == 1.0
+    assert meta["scenario_pair_id"] == "pair"
+    assert meta["scenario_name"] == "Bazowy"

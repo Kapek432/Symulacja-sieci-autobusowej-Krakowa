@@ -50,3 +50,5 @@ Końcowa kontrola Unity EditMode po dodaniu kolorów opóźnienia do oznaczeń: 
 Wycinek ma 21 kafli zamiast 397 (około 95% mniej), obejmuje pełną geometrię 179 z marginesem 300 m i ma 100% pokrycia NMT korytarza. Wszystkie 2775 pozycji GPS i 166340 widocznych pozycji DES z plików pilota mieszczą się na wybranych kaflach. Przy t=1791955808 obie warstwy mają po 13 pojazdów. Sprawdzono przełączenie OSM/ortofotomapa oraz niezależne ukrywanie DES. Inicjalizacja widoku ogólnego wycinka w jednej próbie Unity Editor trwała około 362 ms; to czas inicjalizacji, nie pomiar płynności ani porównanie zimnego startu. Konsola tej próby nie zgłosiła błędów ani ostrzeżeń.
 
 ![Porównanie 179 na mapie Krakowa i panel źródła DES](images/unity_comparison_179.png)
+
+Przełączanie przygotowanej pary `Bazowy` / `Zakłócenie +120 s` bez restartu edytora opisuje [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md). Początkowy DES obu scen wskazuje teraz `2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl`; polecenie `uv run python -m krakbus.viz.scenario_demo` przygotowuje oba pliki wraz z metadanymi pary. Wcześniejsze runy pozostają lokalnie dostępne.

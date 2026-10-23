@@ -385,8 +385,13 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: BusReplay::BusReplay.ReplayApp
   networkFile: des_179/network.json
-  positionsFile: des_179/2026-10-14_179_m3_c1_simpy_s0_replay_179.jsonl
+  positionsFile: des_179/2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl
   comparisonFile:
+  scenarios:
+  - name: Bazowy
+    file: des_179/2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl
+  - name: "Zak\u0142\xF3cenie +120 s"
+    file: des_179/2026-10-14_179_demo_plus120_simpy_s0_replay_179.jsonl
   speed: 10
   busDisplayScale: 2
   loadTerrain: 0
