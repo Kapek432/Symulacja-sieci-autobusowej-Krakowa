@@ -32,6 +32,30 @@ Zasady:
 ---
 
 
+## 2026-10-23 — czytelne koła GPS i romby DES (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Zastąpiono cienkie obrysy przy ziemi symbolami zwróconymi do kamery: biały kształt 3 px z ciemnym podkładem 7 px i minimalnym promieniem 14 px przed mnożnikiem rozmiaru autobusów. Koło i romb zachowują rozróżnienie źródeł, a kolor opóźnienia pozostaje na autobusie.
+- Dodano shader znacznika w Resources: bez oświetlenia i testu głębokości terenu. Materiały białej linii i czarnej obwódki są współdzielone w obrębie floty i zwalniane razem z nią.
+
+Decyzje:
+
+- Diagnostyka potwierdziła 11/32 punktów przykładowego koła GPS pod NMT oraz stałą szerokość linii 0,6 m. Symbol jest pomocą ekranową, dlatego pozostaje nad mapą i nie jest obrysem pojazdu na powierzchni ziemi.
+
+Sprawdzone:
+
+- Unity EditMode: 129/129. Test przed poprawką wykazał brak kontrastowej obwódki; po zmianie sprawdza dwa obrysy, kontrast, orientację do kamery i minimalny rozmiar przy odległościach 1000 i 15000 m. Zachowano testy źródeł i powiększania obu flot.
+- Unity Play: widok bliski i ogólny trasy 179 (wysokości kamery 650/900 i 5000 m), pełne koła i romby na mapie. Sprawdzono zrzuty; konsola bez błędów i ostrzeżeń.
+
+Otwarte / dalej:
+
+- Bliskie pozycje nadal mogą powodować nakładanie symboli; niezależne przełączniki GPS/DES pozwalają odczytać każdą warstwę osobno.
+
 ## 2026-10-23 — regulacja widoczności autobusów w porównaniu (U, #9)
 
 **Kto:** Kacper Lipiec

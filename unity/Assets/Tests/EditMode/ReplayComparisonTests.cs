@@ -85,5 +85,42 @@ namespace BusReplay.Tests
             }
             finally {Object.DestroyImmediate(a);Object.DestroyImmediate(b);}
         }
+
+        [Test] public void Source_shape_faces_camera_has_contrasting_outline_and_keeps_screen_size_when_zooming_out()
+        {
+            var root=new GameObject("Source readability test");
+            var cameraObject=new GameObject("Source camera",typeof(Camera));
+            var texture=new RenderTexture(800,600,16);
+            try
+            {
+                cameraObject.tag="MainCamera";
+                var camera=cameraObject.GetComponent<Camera>();camera.targetTexture=texture;
+                var fleet=root.AddComponent<BusFleet>();
+                fleet.Init(Data("sim"),null,metadata:Meta("sim"),showSource:true);
+                fleet.Tick(1792015200,true);
+                var view=fleet.Views["same"];
+                var marker=view.GetComponent<SourceMarker>();
+                foreach(float distance in new[]{1000f,15000f})
+                {
+                    camera.transform.position=view.transform.position+new Vector3(0,distance,-distance);
+                    camera.transform.LookAt(view.transform.position);
+                    marker.Refresh(camera);
+                    var lines=marker.GetComponentsInChildren<LineRenderer>();
+                    Assert.AreEqual(2,lines.Length,"Dark casing must separate white shape from bright map roads");
+                    var line=lines[0];var outline=lines[1];
+                    Assert.Greater(outline.widthMultiplier,line.widthMultiplier);
+                    Assert.AreEqual(Color.white,line.sharedMaterial.color);
+                    Assert.AreEqual(Color.black,outline.sharedMaterial.color);
+                    var p0=line.transform.TransformPoint(line.GetPosition(0));
+                    var p1=line.transform.TransformPoint(line.GetPosition(1));
+                    var p2=line.transform.TransformPoint(line.GetPosition(2));
+                    var normal=Vector3.Cross(p1-p0,p2-p0).normalized;
+                    Assert.Greater(Mathf.Abs(Vector3.Dot(normal,camera.transform.forward)),.999f);
+                    var center=camera.WorldToScreenPoint(view.transform.position);
+                    Assert.GreaterOrEqual(Vector2.Distance(camera.WorldToScreenPoint(p0),center),13.9f);
+                }
+            }
+            finally{Object.DestroyImmediate(root);Object.DestroyImmediate(cameraObject);Object.DestroyImmediate(texture);}
+        }
     }
 }

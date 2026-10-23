@@ -18,7 +18,7 @@ namespace BusReplay
         int cursor;bool initialized;
         IReplaySurface currentSurface;
         readonly HashSet<BusView> heightDirty=new HashSet<BusView>();
-        Material sourceMaterial;
+        Material sourceMaterial,sourceOutlineMaterial;
 
         public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null,
                          PositionsMeta metadata=null,bool showSource=false)
@@ -28,8 +28,9 @@ namespace BusReplay
             if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
             if(showSource)
             {
-                sourceMaterial=new Material(prefab.GetComponent<BusAppearance>().indicator.sharedMaterial);
-                sourceMaterial.color=Color.white;
+                var shader=Resources.Load<Shader>("SourceMarker");
+                sourceMaterial=new Material(shader){color=Color.white,renderQueue=4001};
+                sourceOutlineMaterial=new Material(shader){color=Color.black,renderQueue=4000};
             }
             foreach (var kv in data.Tracks)
             {
@@ -38,7 +39,7 @@ namespace BusReplay
                 var view = go.GetComponent<BusView>();
                 view.VehicleId = kv.Key;
                 view.Source=metadata?.Source;view.RunId=metadata?.RunId;view.ServiceDate=metadata?.ServiceDate;view.Seed=metadata?.Seed;
-                if(showSource)go.AddComponent<SourceMarker>().Init(metadata.Source,sourceMaterial);
+                if(showSource)go.AddComponent<SourceMarker>().Init(metadata.Source,sourceMaterial,sourceOutlineMaterial);
                 view.Surface = surface;
                 view.Bridges = bridges;
                 go.SetActive(false);
@@ -55,6 +56,7 @@ namespace BusReplay
         {
             if(currentSurface!=null)currentSurface.Changed-=SurfaceChanged;
             if(sourceMaterial!=null){if(Application.isPlaying)Destroy(sourceMaterial);else DestroyImmediate(sourceMaterial);}
+            if(sourceOutlineMaterial!=null){if(Application.isPlaying)Destroy(sourceOutlineMaterial);else DestroyImmediate(sourceOutlineMaterial);}
         }
         public void Tick(double T,bool force=false)
         {

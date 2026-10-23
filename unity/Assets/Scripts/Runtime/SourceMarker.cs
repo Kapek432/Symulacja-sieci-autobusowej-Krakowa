@@ -2,28 +2,44 @@ using UnityEngine;
 
 namespace BusReplay
 {
-    /// <summary>Neutral source outline: circle=GPS, diamond=DES; delay keeps its colour.</summary>
+    /// <summary>Camera-facing source symbol with a dark casing, independent of delay colour and terrain depth.</summary>
     public sealed class SourceMarker:MonoBehaviour
     {
         Transform marker;
-        public void Init(string source,Material material)
+        LineRenderer foreground,outline;
+        public void Init(string source,Material material,Material casing)
         {
             var go=new GameObject("Source "+source);go.transform.SetParent(transform,false);
             marker=go.transform;
-            var line=go.AddComponent<LineRenderer>();
-            line.sharedMaterial=material;line.useWorldSpace=false;line.loop=true;line.widthMultiplier=.6f;
-            int n=source=="sim"?4:32;line.positionCount=n;
+            foreground=go.AddComponent<LineRenderer>();
+            var backing=new GameObject("Source outline");backing.transform.SetParent(marker,false);
+            outline=backing.AddComponent<LineRenderer>();
+            int n=source=="sim"?4:32;
+            Configure(foreground,material,n);Configure(outline,casing,n);
             for(int i=0;i<n;i++)
             {
                 float angle=i*Mathf.PI*2/n;
-                line.SetPosition(i,new Vector3(Mathf.Sin(angle)*12,.25f,Mathf.Cos(angle)*12));
+                var position=new Vector3(Mathf.Sin(angle)*12,.25f,Mathf.Cos(angle)*12);
+                foreground.SetPosition(i,position);outline.SetPosition(i,position);
             }
         }
-        void LateUpdate()
+        static void Configure(LineRenderer line,Material material,int count)
         {
-            if(marker==null)return;
-            float height=Camera.main!=null?Camera.main.transform.position.y:0;
-            marker.localScale=Vector3.one*Mathf.Max(1,height/BusFleet.ScaleRefHeight*3);
+            line.sharedMaterial=material;line.useWorldSpace=false;line.loop=true;line.positionCount=count;
+            line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.receiveShadows=false;
+        }
+        void LateUpdate()=>Refresh(Camera.main);
+        public void Refresh(Camera camera)
+        {
+            if(marker==null||camera==null)return;
+            float depth=Vector3.Dot(transform.position-camera.transform.position,camera.transform.forward);
+            if(depth<=0)return;
+            float height=camera.orthographic?camera.orthographicSize*2:2*depth*Mathf.Tan(camera.fieldOfView*Mathf.Deg2Rad*.5f);
+            float unitsPerPixel=height/Mathf.Max(1,camera.pixelHeight);
+            marker.rotation=camera.transform.rotation*Quaternion.Euler(90,0,0);
+            marker.localScale=Vector3.one*Mathf.Max(1,unitsPerPixel*14/12);
+            foreground.widthMultiplier=unitsPerPixel*3;
+            outline.widthMultiplier=unitsPerPixel*7;
         }
     }
 }
