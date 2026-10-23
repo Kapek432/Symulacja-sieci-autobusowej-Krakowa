@@ -1,3 +1,7 @@
+unity_replay:
+  step_s: 5
+  geometry_tolerance_m: 100
+
 validation:
   schema_version: 1
   seeds: [404, 505, 606, 707, 808, 909, 1010, 1111, 1212, 1313]
@@ -60,6 +64,7 @@ days:
 
 # Kafelkowa mapa calego Krakowa; osobna paczka zachowuje probny wycinek 179.
 unity_city:
+  corridor_margin_m: 300
   overview_texture_size: 256
   tile_size_m: 1000
   source_margin_m: 16

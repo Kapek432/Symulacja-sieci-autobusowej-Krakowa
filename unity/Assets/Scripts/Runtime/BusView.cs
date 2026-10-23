@@ -11,21 +11,27 @@ namespace BusReplay
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
         public string VehicleId;
+        [System.NonSerialized] public string Source,RunId,ServiceDate;
+        [System.NonSerialized] public int? Seed;
         [System.NonSerialized] public IReplaySurface Surface;
         [System.NonSerialized] public BridgeProfiles Bridges;
         [System.NonSerialized] public TrackSample Current;
 
         BusAppearance appearance;
+        SourceMarker sourceMarker;
+        bool sourceChecked;
         Renderer rend;
         MaterialPropertyBlock block;
         Color color = Color.white;
         bool highlighted;
         public bool IsHighlighted=>highlighted;
         float zoomScale = 1f;
+        float displayScale = 1f;
 
         void EnsureInit()
         {
             if (appearance == null) appearance = GetComponent<BusAppearance>();
+            if(!sourceChecked){sourceMarker=GetComponent<SourceMarker>();sourceChecked=true;}
             if (rend == null) rend = GetComponent<Renderer>();
             if (block == null) block = new MaterialPropertyBlock();
         }
@@ -38,7 +44,7 @@ namespace BusReplay
                 s.Visible = false;
             Current = s;
             var position=new Vector3(s.Pos.x,groundY+(appearance!=null?0:transform.localScale.y*.5f),s.Pos.y);
-            bool render=s.Visible&&(frustum==null||GeometryUtility.TestPlanesAABB(frustum,new Bounds(position,Vector3.one*100*Mathf.Max(1,zoomScale))));
+            bool render=s.Visible&&(frustum==null||GeometryUtility.TestPlanesAABB(frustum,new Bounds(position,Vector3.one*100*Mathf.Max(1,zoomScale)*displayScale)));
             if(!render){if(gameObject.activeSelf)gameObject.SetActive(false);return;}
             if(!updateVisual)return;
             if(!gameObject.activeSelf)gameObject.SetActive(true);
@@ -65,15 +71,24 @@ namespace BusReplay
             UpdateScale();
         }
 
+        public void SetDisplayScale(float scale)
+        {
+            EnsureInit();
+            displayScale = scale;
+            UpdateScale();
+            PushColor();
+        }
+
         void UpdateScale()
         {
-            transform.localScale = appearance != null ? Vector3.one : DefaultScale * zoomScale * (highlighted ? 1.3f : 1f);
+            transform.localScale = appearance != null ? Vector3.one * displayScale : DefaultScale * zoomScale * displayScale * (highlighted ? 1.3f : 1f);
             if (Current.Visible && SampleGround(Current, out float y))
                 transform.position = new Vector3(Current.Pos.x, y + (appearance != null ? 0 : transform.localScale.y * 0.5f), Current.Pos.y);
         }
 
         void PushColor()
         {
+            sourceMarker?.SetDelayColour(color);
             if (appearance != null)
             {
                 appearance.Refresh(color, highlighted, zoomScale, Current.RouteId);

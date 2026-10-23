@@ -9,6 +9,9 @@ namespace BusReplay.Core
     {
         public int SchemaVersion;
         public string Gtfs;
+        public string Source, RunId, ServiceDate;
+        public int? Seed;
+        public double? OriginLat,OriginLon;
         public double TMin;
         public double TMax;
     }
@@ -22,6 +25,9 @@ namespace BusReplay.Core
         /// <summary>sim_time_s - t z pierwszego poprawnego wiersza; zegar lokalny = (T + LocalOffsetS) mod 86400.</summary>
         public double LocalOffsetS;
         public int SkippedLines;
+        public bool HasLocalOffset,ConsistentLocalOffset=true;
+        public HashSet<string> ServiceDates=new HashSet<string>();
+        public HashSet<string> Sources=new HashSet<string>();
     }
 
     /// <summary>Parser meta i wierszy JSONL z pozycjami pojazdow.</summary>
@@ -31,8 +37,18 @@ namespace BusReplay.Core
         {
             [JsonProperty("schema_version")] public int SchemaVersion;
             [JsonProperty("gtfs")] public string Gtfs;
+            [JsonProperty("source")] public string Source;
+            [JsonProperty("run_id")] public string RunId;
+            [JsonProperty("service_date")] public string ServiceDate;
+            [JsonProperty("seed")] public int? Seed;
+            [JsonProperty("origin")] public OriginDto Origin;
             [JsonProperty("t_min")] public double TMin;
             [JsonProperty("t_max")] public double TMax;
+        }
+        class OriginDto
+        {
+            [JsonProperty("lat")] public double? Lat;
+            [JsonProperty("lon")] public double? Lon;
         }
 
         class RowDto
@@ -47,6 +63,9 @@ namespace BusReplay.Core
             [JsonProperty("bearing")] public float? Bearing;
             [JsonProperty("delay_s")] public float? DelayS;
             [JsonProperty("layover")] public bool? Layover;
+            [JsonProperty("visible")] public bool? Visible;
+            [JsonProperty("source")] public string Source;
+            [JsonProperty("service_date")] public string ServiceDate;
         }
 
         /// <summary>Parsuje meta; zla wersja schematu daje ReplayDataException.</summary>
@@ -57,7 +76,9 @@ namespace BusReplay.Core
             catch (JsonException e) { throw new ReplayDataException("positions meta: " + e.Message); }
             if (m == null || m.SchemaVersion != 1)
                 throw new ReplayDataException("positions meta: nieobslugiwany schema_version (oczekiwano 1)");
-            return new PositionsMeta { SchemaVersion = m.SchemaVersion, Gtfs = m.Gtfs, TMin = m.TMin, TMax = m.TMax };
+            return new PositionsMeta { SchemaVersion = m.SchemaVersion, Gtfs = m.Gtfs, TMin = m.TMin, TMax = m.TMax,
+                Source=m.Source,RunId=m.RunId,ServiceDate=m.ServiceDate,Seed=m.Seed,
+                OriginLat=m.Origin?.Lat,OriginLon=m.Origin?.Lon };
         }
 
         // brak kierunku: bierzemy poprzedni znany, a wiodace braki z pierwszego znanego (calosc pusta -> 0)
@@ -87,7 +108,9 @@ namespace BusReplay.Core
                 RowDto r;
                 try { r = JsonConvert.DeserializeObject<RowDto>(line); }
                 catch (JsonException) { data.SkippedLines++; continue; }
-                if (r == null || r.T == null || r.X == null || r.Z == null || string.IsNullOrEmpty(r.VehicleId))
+                if (r == null || r.T == null || r.X == null || r.Z == null || string.IsNullOrEmpty(r.VehicleId)||
+                    !double.IsFinite(r.T.Value)||!float.IsFinite(r.X.Value)||!float.IsFinite(r.Z.Value)||
+                    (r.SimTimeS!=null&&!double.IsFinite(r.SimTimeS.Value)))
                 {
                     data.SkippedLines++;
                     continue;
@@ -97,7 +120,12 @@ namespace BusReplay.Core
                 {
                     data.LocalOffsetS = r.SimTimeS.Value - r.T.Value;
                     haveOffset = true;
+                    data.HasLocalOffset=true;
                 }
+                if(r.SimTimeS!=null&&Math.Abs(r.SimTimeS.Value-r.T.Value-data.LocalOffsetS)>.01)
+                    data.ConsistentLocalOffset=false;
+                if(!string.IsNullOrEmpty(r.Source))data.Sources.Add(r.Source);
+                if(!string.IsNullOrEmpty(r.ServiceDate))data.ServiceDates.Add(r.ServiceDate);
                 if (r.T.Value < tMin) tMin = r.T.Value;
                 if (r.T.Value > tMax) tMax = r.T.Value;
 
@@ -119,17 +147,18 @@ namespace BusReplay.Core
 
                 int n = rows.Count;
                 var t = new double[n]; var x = new float[n]; var z = new float[n]; var br = new float[n];
-                var dl = new float[n]; var lay = new bool[n]; var rt = new string[n]; var tr = new string[n];
+                var dl = new float[n]; var lay = new bool[n]; var rt = new string[n]; var tr = new string[n]; var visible=new bool[n];
                 for (int k = 0; k < n; k++)
                 {
                     var r = rows[idx[k]];
                     t[k] = r.T.Value; x[k] = r.X.Value; z[k] = r.Z.Value; br[k] = r.Bearing ?? float.NaN;
                     dl[k] = r.DelayS ?? float.NaN; lay[k] = r.Layover ?? false;
+                    visible[k]=r.Visible??true;
                     rt[k] = r.RouteId == null ? null : string.Intern(r.RouteId);
                     tr[k] = r.TripId == null ? null : string.Intern(r.TripId);
                 }
                 FillBearings(br);
-                data.Tracks[kv.Key] = new VehicleTrack(kv.Key, t, x, z, br, dl, lay, rt, tr);
+                data.Tracks[kv.Key] = new VehicleTrack(kv.Key, t, x, z, br, dl, lay, rt, tr,visible);
             }
 
             if (groups.Count == 0)

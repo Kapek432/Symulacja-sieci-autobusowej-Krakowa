@@ -32,6 +32,210 @@ Zasady:
 ---
 
 
+## 2026-10-23 — kolor opóźnienia na kołach GPS i rombach DES (U, #8/#9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Koło GPS i romb DES pokazują teraz opóźnienie tym samym kolorem co dotychczasowy znacznik autobusu i legenda. Czarna obwódka, orientacja do kamery i minimalny rozmiar pozostają aktywne w porównaniu i samodzielnym DES.
+- Kolor jest własnością renderera konkretnego autobusu; współdzielony materiał nie jest zmieniany. Zaznaczenie, pauza i seek nie zastępują koloru opóźnienia bielą, a postój i brak danych pozostają szare.
+
+Decyzje:
+
+- Kształt rozróżnia źródło, a barwa opóźnienie. Dzięki temu sygnał opóźnienia jest czytelny także wtedy, gdy mały znacznik na modelu jest niewidoczny; malowanie autobusu pozostaje zachowane.
+
+Sprawdzone:
+
+- Unity EditMode: 133/133. Dwa testy najpierw wykazały brak koloru na oznaczeniach, następnie sprawdziły GPS/DES, zielony/czerwony/niebieski, seek wstecz, szary przy postoju i braku danych, niezależność kolorów autobusów i czarną obwódkę.
+- Unity Play: romb DES przy opóźnieniu 244,6 s ma kolor zgodny z legendą. Sprawdzono koło GPS oraz obie sceny, odczyt koloru z renderera i zrzuty. Konsola porównania bez błędów i ostrzeżeń.
+
+Otwarte / dalej:
+
+- Bliskie pozycje mogą nakładać symbole; przełączniki źródeł pozostają dostępne.
+
+## 2026-10-23 — poprawki widoczności także w samodzielnym DES (U, #8)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- `BusReplayDes179` korzysta z tej samej paczki `city_179` co porównanie i startuje z rozmiarem ×2. Samodzielny replay DES otrzymał kontrastowe romby, licznik/przełącznik źródła i przycisk rozmiaru ×1/×2/×4.
+- Startowa kamera kadruje pierwszy aktywny autobus. Dotychczasowy widok całej trasy zasłaniał pierwszy autobus dolnym panelem; po wczytaniu mapy model jest widoczny w środku kadru.
+
+Decyzje:
+
+- Samodzielna scena zachowuje wyłącznie DES i pełny zakres czasu przebiegu. Zmiana źródła widoku ani zakresu symulacji nie jest potrzebna do poprawy czytelności; scena porównania zachowuje widok ogólny na starcie.
+
+Sprawdzone:
+
+- Unity EditMode: 131/131. Dwa nowe testy najpierw wykazały brak sterowania DES i kadrowania; po poprawce weryfikują przełączniki bez comparisonFile, skalowanie floty i startową kamerę z zachowaniem widoku ogólnego porównania.
+- Unity Play `BusReplayDes179`: start około 04:58, po załadowaniu 21 kafli jeden aktywny i renderowany autobus, automatycznie w środku kadru. Przy 07:30:08 aktywnych 13 autobusów, jedna flota DES, bez GPS. Konsola bez błędów i ostrzeżeń; sprawdzono zrzut startu.
+
+Otwarte / dalej:
+
+- Luki i pominięte kursy roboczego DES pozostają ograniczeniem danych opisanym w instrukcji eksportu.
+
+## 2026-10-23 — czytelne koła GPS i romby DES (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Zastąpiono cienkie obrysy przy ziemi symbolami zwróconymi do kamery: biały kształt 3 px z ciemnym podkładem 7 px i minimalnym promieniem 14 px przed mnożnikiem rozmiaru autobusów. Koło i romb zachowują rozróżnienie źródeł, a kolor opóźnienia pozostaje na autobusie.
+- Dodano shader znacznika w Resources: bez oświetlenia i testu głębokości terenu. Materiały białej linii i czarnej obwódki są współdzielone w obrębie floty i zwalniane razem z nią.
+
+Decyzje:
+
+- Diagnostyka potwierdziła 11/32 punktów przykładowego koła GPS pod NMT oraz stałą szerokość linii 0,6 m. Symbol jest pomocą ekranową, dlatego pozostaje nad mapą i nie jest obrysem pojazdu na powierzchni ziemi.
+
+Sprawdzone:
+
+- Unity EditMode: 129/129. Test przed poprawką wykazał brak kontrastowej obwódki; po zmianie sprawdza dwa obrysy, kontrast, orientację do kamery i minimalny rozmiar przy odległościach 1000 i 15000 m. Zachowano testy źródeł i powiększania obu flot.
+- Unity Play: widok bliski i ogólny trasy 179 (wysokości kamery 650/900 i 5000 m), pełne koła i romby na mapie. Sprawdzono zrzuty; konsola bez błędów i ostrzeżeń.
+
+Otwarte / dalej:
+
+- Bliskie pozycje nadal mogą powodować nakładanie symboli; niezależne przełączniki GPS/DES pozwalają odczytać każdą warstwę osobno.
+
+## 2026-10-23 — regulacja widoczności autobusów w porównaniu (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Dodano przycisk „Autobusy ×1/×2/×4” w scenie porównania GPS/DES, z domyślnym ×2 w `BusReplayComparison179`. Powiększają się modele, oznaczenia źródła i opóźnienia oraz obszary kliknięcia.
+- Rozmiar dotyczy obu flot, również ukrytej warstwy; zmiana podczas pauzy zachowuje pozycje i czas. Domyślny rozmiar pozostałych scen pozostaje ×1, a skalowanie znaczników zależne od kamery działa nadal.
+
+Decyzje:
+
+- Wspólny mnożnik zachowuje porównywalną widoczność źródeł. ×2 i ×4 są pomocą do prezentacji; nie oznaczają rzeczywistych wymiarów pojazdów.
+
+Sprawdzone:
+
+- Unity EditMode: 128/128. Nowy test najpierw wykazał brak przycisku, następnie sprawdził cykl ×1→×2→×4→×1, obie floty, ukryte DES, obszar kliknięcia, romb źródła, pauzę i zachowanie pozycji/czasu.
+- Unity Play: start ×2, przyciskiem ×2→×4→×1→×2, zgodny rozmiar GPS/DES i niezmienne pozycje oraz czas. Sprawdzono zrzut z czytelnymi przyciskami. Konsola bez błędów i ostrzeżeń.
+
+Otwarte / dalej:
+
+- Powiększone modele mogą się nakładać przy bliskich pozycjach; ×1 przywraca zwykłe wymiary modeli.
+
+## 2026-10-23 — wycinek mapy dla porównania 179 (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Scena `BusReplayComparison179` korzysta z osobnej paczki `city_179`, zawierającej 21 kafli przecinających pełną trasę 179 z marginesem 300 m zamiast 397 kafli Krakowa.
+- Dodano `export-city-corridor`: wybór geometrii wskazanej linii, kontrola origin, SHA i pokrycia NMT, samodzielna paczka ze wszystkimi LOD i atomowa publikacja. Instrukcja zawiera polecenie odtworzenia; dane pozostają poza Gitem.
+
+Decyzje:
+
+- Wykorzystano gotową paczkę miasta bez ponownego pobierania danych. Margines jest w `unity_city.corridor_margin_m`. Całe miasto i dotychczasowy mały fragment zachowują własne sceny oraz dane.
+- Kopiowanie wybranych plików pozwala odtwarzać porównanie bez pełnego miasta. Nie zmieniano kodu odtwarzania Unity.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 516/516; po rozszerzeniu testów eksportera jego osobna kontrola: 8/8. Regresje obejmują brak pokrycia, NoData, niezgodny origin, uszkodzenie pliku, samodzielność paczki i zachowanie poprzedniego indeksu przy błędzie.
+- Linia 179: kompletne pokrycie korytarza; 2775 pozycji GPS i 166340 widocznych pozycji DES wewnątrz wybranych kafli. Polecenie eksportu i ścieżki w `docs/UNITY_COMPARISON.md`.
+- Unity Play: 21 kafli, inicjalizacja widoku ogólnego około 362 ms w pojedynczej próbie; przy t=1791955808 GPS 13 / DES 13. Działają OSM/ortofotomapa oraz niezależne ukrywanie źródeł, konsola bez błędów i ostrzeżeń. Sprawdzono zrzut panelu i mapy.
+
+Otwarte / dalej:
+
+- Czas inicjalizacji nie jest pomiarem FPS ani zimnego startu. Paczkę trzeba ponownie wyeksportować po zmianie geometrii trasy.
+
+## 2026-10-23 — mapa Krakowa w porównaniu GPS/DES (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Włączono `loadCity` w `BusReplayComparison179`: mapa całego Krakowa, wspólny NMT i profile mostów dla obu flot. Uzupełniono instrukcję, znaczenie liczników i zrzut widoku.
+
+Decyzje:
+
+- Wykorzystano istniejący zestaw `city_krakow`, obejmujący trasę 179; zachowano osobne sceny pilota i małego fragmentu.
+
+Sprawdzone:
+
+- Unity Play: mapa gotowa, 397 kafli, GPS 13 i DES 13 przy t=1791955808; przykładowy DES ma y=31,34 m zamiast płaskiego y=0. Działa przełączanie OSM/ortofotomapy i niezależne ukrycie DES bez zmiany zegara. Sprawdzono zrzut z panelem źródła.
+- Konsola: 0 błędów, 1 ostrzeżenie Graphics Ring Buffer.
+
+Otwarte / dalej:
+
+- Akceptacja płynności mapy miasta pozostaje osobnym pomiarem; nie wynika z tej kontroli funkcjonalnej.
+
+## 2026-10-23 — porównanie GPS i DES na wspólnym zegarze (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** eccba970 — warstwy, walidacja, sterowanie, scena i regresje; dokumentacja w commicie z tym wpisem.
+
+Zrobione:
+
+- Dodano opcjonalny drugi plik pozycji i dwie niezależne floty sterowane jednym zegarem, pauzą, suwakiem, restartem i prędkością. Osobna scena `BusReplayComparison179` pokazuje GPS i DES 179; pozostałe sceny pozostają bez zmian.
+- Przyciski GPS/DES ukrywają tylko wybrane źródło, zachowując aktualność jego danych. Zaznaczenie ukrytej warstwy jest czyszczone. Koło GPS i romb DES są niezależne od koloru opóźnienia; panel pokazuje source, run i dzień obsługi.
+- Przed porównaniem kontrolowane są źródła, origin, GTFS, dzień i przesunięcie czasu. Błędna lub brakująca warstwa nie zatrzymuje poprawnej. Dodano odrzucanie niefinitywnych wierszy i zakresów, aby nie psuły wspólnego zegara.
+
+Decyzje:
+
+- Oś pokazu ma zakres GPS; przy braku GPS wyznacza ją DES. Nie przesuwamy czasów na siłę. Surowe identyfikatory pojazdów są rozdzielone między floty: vehicle_id GPS nie jest utożsamiane z blokiem DES. Kurs GTFS może być punktem odniesienia, ale automatycznego parowania nie dodano.
+- Scena porównania zachowuje płaskie podłoże pilota #8. Budynki i dalsze rozszerzenie obszaru nie należą do tego zadania. Szczegóły i komendy: [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
+
+Sprawdzone:
+
+- Unity EditMode: 127/127 (1,89 s), w tym północ, niezgodny dzień/origin/GTFS/source, przesunięcie czasu, niefinitywne wiersze i zakresy, identyczne ID obu źródeł, niezależne kształty, przyciski, czyszczenie zaznaczenia i seek ukrytej warstwy. Ruff src/tests bez uwag. Kod Python nie był zmieniany w #9.
+- Eksport GPS 179 dla 14.10.2026, 07:30–08:00: 2775 próbek, 15 pojazdów, GTFS `GTFS_KRK_A_20261012_123022.zip`, zakres t=1791955802…1791957599. DES to run z #8, z jawnym pominięciem 46 kursów o niespójnych czasach.
+- W rzeczywistym runtime przy t=1791955808 obie warstwy miały po 13 widocznych w danych pojazdów. Przycisk DES ukrywał tylko jego modele i czyścił zaznaczenie; powrót po seek przywrócił pozycję GPS 59 i DES `20261013_1|179-07` z błędem 0 m. Przy brakującym GPS działał sam DES, przy brakującym DES działało GPS. Tymczasowe ścieżki przywrócono bez zapisu.
+- Sprawdzono obraz gry z panelem i kontrolkami: 8 wierszy panelu mieści się w 306 px wysokości, bez overflow; poprawny przebieg bez ostrzeżeń i błędów konsoli. Zrzut w instrukcji. Niezależny przegląd zakończony bez uwag Important/Critical po poprawce walidacji czasu i regresjach.
+
+Otwarte / dalej:
+
+- Przebieg DES pozostaje roboczy, a porównanie jest wizualne, bez wnioskowania o jakości końcowej kalibracji. Ograniczenia geometrii i pominiętych kursów z #8 nadal obowiązują. Przełączniki nie przeładowują plików z dysku.
+- PR odłożony zgodnie z decyzją użytkownika; zmiany #8 i #9 są lokalnie na `feature/8-des-replay`. Rozszerzenie poza 179 pozostaje w #41.
+
+
+## 2026-10-23 — replay DES po trasach pilota 179 (U, #8)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** 461ea2f6 — eksport, loader, scena i regresje; dokumentacja w commicie z tym wpisem.
+
+Zrobione:
+
+- Dodano `export-unity --replay --sim RUN --network FILE`, generujący pozycje DES po łamanych sieci z postojami arr/dep, dokładnymi czasami zakrętów, metadanymi źródła i SHA wejść. Domyślny krok i tolerancja łączników są w `configs/config.yaml`.
+- Loader obsługuje opcjonalne `visible=false`, dzięki czemu brak geometrii i niepołączone kursy nie powodują przejazdu prostą. Zachowuje run_id, seed, datę i source; stare GPS bez pola widoczności zachowują dotychczasowe zachowanie.
+- Dodano osobną scenę `BusReplayDes179` na płaskim podłożu, pozostawiając pozostałe sceny bez zmian. [Komendy odtworzenia i ograniczenia](EXPORT_UNITY.md).
+
+Decyzje:
+
+- Prędkość pomiędzy słupkami jest stała względem długości łamanej, a postoje i czasy zdarzeń pochodzą z DES. To animacja wyniku modelu, bez przenoszenia symulacji do C# i bez deklarowania rzeczywistej prędkości chwilowej.
+- Kursy z odwróconą kolejnością czasów są pomijane i identyfikowane w diagnostyce; nie zmieniamy czasów wejściowych. Stan ostatniego przyjętego kursu jest zachowywany również po odrzuceniu kolejnego, aby następny kurs nie nadpisywał poprawnych próbek. Regresję dodano po niezależnym przeglądzie.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 510/510 (110,12 s), w tym 11 nowych testów replayu. Ruff bez uwag. Unity EditMode: 113/113 (5,1 s), w tym ukryty krótki przedział i zachowanie metadanych. Niezależny ponowny przegląd bez uwag Important/Critical.
+- Istniejący run `2026-10-14_pilot_simpy_s0`, seed 0, dzień 2026-10-14: z 246 kursów odrzucono 46 zawierających 48 odwróconych odcinków czasu. Dla pozostałych 200 kursów wyeksportowano 166371 próbek 15 bloków, bez brakujących odcinków geometrii. Sieć GTFS `GTFS_KRK_A_20261012_123022.zip`: 47 słupków, 47 odcinków, bez prostych zastępczych. Źródła i duże eksporty poza Gitem.
+- Uruchomiono zapisaną scenę, potwierdzono postęp klatek, zegara i pozycji, pauzę, wznowienie, wybór i seek w obie strony. Przy t=1791955808 widocznych było 13 pojazdów. Trzy przyjazdy z surowych zdarzeń zgadzają się z pozycją słupka i modelu (0 m błędu przy precyzji float). Powrót do czasu odtworzył pozycję zaznaczonego bloku. Konsola bez ostrzeżeń i błędów. Testy obejmują również północ, postój, brak geometrii i nakładanie kursów.
+
+Otwarte / dalej:
+
+- #9: wspólny zegar obs/sim, przełączniki i oznaczenia źródeł. Rozszerzenie poza pilota pozostaje w #41. Zapisane SHA są informacją o pochodzeniu; Unity nie wymusza jeszcze ich kontroli.
+- Roboczy przebieg ma parametry M2 i niespójne czasy części kursów; eksport ich nie naprawia. Nie traktować demonstracji jako końcowego wyniku kalibracji ani walidacji statystycznej. Przyczyna 48 odwróconych odcinków wymaga oddzielnej analizy modelu. Replay pozostaje przybliżeniem geometrii grafu i stałej prędkości między przystankami.
+
+
 ## 2026-10-22 — S3: częstotliwość 179 i przebudowa obiegów (M5, #31)
 
 **Kto:** Kacper Lipiec

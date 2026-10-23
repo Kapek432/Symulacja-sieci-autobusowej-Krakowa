@@ -5,6 +5,25 @@ namespace BusReplay.Tests
 {
     public class PositionsLoaderTests
     {
+        [Test] public void Explicit_hidden_interval_does_not_interpolate_a_missing_segment()
+        {
+            var data = PositionsLoader.Parse(new[] {
+                "{\"t\":0,\"vehicle_id\":\"v\",\"x\":0,\"z\":0}",
+                "{\"t\":10,\"vehicle_id\":\"v\",\"x\":10,\"z\":0,\"visible\":false}",
+                "{\"t\":20,\"vehicle_id\":\"v\",\"x\":100,\"z\":0,\"visible\":true}" });
+            Assert.IsTrue(data.Tracks["v"].Sample(5).Visible);
+            Assert.IsFalse(data.Tracks["v"].Sample(15).Visible);
+            Assert.IsTrue(data.Tracks["v"].Sample(20).Visible);
+        }
+
+        [Test] public void Simulation_metadata_retains_provenance()
+        {
+            var meta = PositionsLoader.ParseMeta("{\"schema_version\":1,\"source\":\"sim\",\"run_id\":\"run\",\"seed\":7,\"service_date\":\"2026-10-14\"}");
+            Assert.AreEqual("sim", meta.Source);
+            Assert.AreEqual("run", meta.RunId);
+            Assert.AreEqual(7, meta.Seed);
+            Assert.AreEqual("2026-10-14", meta.ServiceDate);
+        }
         const string Row1 = "{\"t\":100,\"sim_time_s\":27000,\"vehicle_id\":\"v1\",\"trip_id\":\"a\",\"route_id\":\"179\",\"x\":1,\"z\":2,\"bearing\":90,\"delay_s\":null,\"layover\":true,\"extra\":1}";
         const string Row2 = "{\"t\":110,\"sim_time_s\":27010,\"vehicle_id\":\"v1\",\"trip_id\":\"a\",\"route_id\":\"179\",\"x\":11,\"z\":2,\"bearing\":90,\"delay_s\":30,\"layover\":false}";
 

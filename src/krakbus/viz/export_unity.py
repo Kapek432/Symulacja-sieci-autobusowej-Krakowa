@@ -44,11 +44,17 @@ logger = logging.getLogger("export_unity")
 def stop_coords(stops: pd.DataFrame) -> pd.DataFrame:
     """Wspolrzedne przystankow: indeks `stop_id`, kolumny `lat`, `lon` (float)."""
     s = stops.drop_duplicates("stop_id").set_index("stop_id")
-    return pd.DataFrame({"lat": s["stop_lat"].astype(float), "lon": s["stop_lon"].astype(float)})
+    return pd.DataFrame(
+        {"lat": s["stop_lat"].astype(float), "lon": s["stop_lon"].astype(float)}
+    )
 
 
 def export_rows(
-    layer: pd.DataFrame, coords: pd.DataFrame, source: str, run_id: str, seed: int | None
+    layer: pd.DataFrame,
+    coords: pd.DataFrame,
+    source: str,
+    run_id: str,
+    seed: int | None,
 ) -> pd.DataFrame:
     """Wiersz na przyjazd i na odjazd ze wspolrzednymi przystanku, posortowane wg pojazdu i czasu.
 
@@ -107,7 +113,9 @@ def export_meta(
     }
 
 
-def write_export(rows: pd.DataFrame, meta: dict, out_dir: Path, name: str, fmt: str) -> Path:
+def write_export(
+    rows: pd.DataFrame, meta: dict, out_dir: Path, name: str, fmt: str
+) -> Path:
     """Zapisuje `<name>.parquet|jsonl` i `<name>.meta.json`.
 
     Raises:
@@ -122,7 +130,9 @@ def write_export(rows: pd.DataFrame, meta: dict, out_dir: Path, name: str, fmt: 
         out_dir.mkdir(parents=True, exist_ok=True)
         atomic_write_bytes(path, rows.to_json(orient="records", lines=True).encode())
     side = meta | {"data_file": path.name}
-    atomic_write_bytes(out_dir / f"{name}.meta.json", json.dumps(side, indent=1).encode())
+    atomic_write_bytes(
+        out_dir / f"{name}.meta.json", json.dumps(side, indent=1).encode()
+    )
     return path
 
 
@@ -132,11 +142,28 @@ def main() -> None:
         description="Eksport przyjazdow i odjazdow dla Unity (kontrakt v1)"
     )
     parser.add_argument("--sim", help="run_id z data/processed/sim/")
-    parser.add_argument("--obs", action="store_true", help="eksport obserwacji dnia --date")
-    parser.add_argument("--date", help="YYYY-MM-DD (wymagane z --obs; przy --sim z run.json)")
+    parser.add_argument(
+        "--obs", action="store_true", help="eksport obserwacji dnia --date"
+    )
+    parser.add_argument(
+        "--date", help="YYYY-MM-DD (wymagane z --obs; przy --sim z run.json)"
+    )
     parser.add_argument("--routes", nargs="*", help="linie; domyslnie wszystkie")
     parser.add_argument("--format", default="parquet", choices=FORMATS)
-    parser.add_argument("--out", type=Path, help="katalog; domyslnie data/processed/unity_samples")
+    parser.add_argument(
+        "--replay",
+        action="store_true",
+        help="pozycje DES po network.json zamiast zdarzen arr/dep",
+    )
+    parser.add_argument("--network", type=Path, help="network.json dla --replay")
+    parser.add_argument(
+        "--step-s",
+        type=float,
+        help="maksymalny krok pozycji replayu (sekundy; domyslnie z configu)",
+    )
+    parser.add_argument(
+        "--out", type=Path, help="katalog; domyslnie data/processed/unity_samples"
+    )
     args = parser.parse_args()
     if not args.sim and not args.obs:
         parser.error("podaj --sim RUN_ID i/lub --obs --date D")
@@ -144,6 +171,13 @@ def main() -> None:
         parser.error("--obs wymaga --date")
     setup_logging()
     cfg = load_config()
+    if args.replay:
+        if not args.sim or args.obs or args.network is None:
+            parser.error("--replay wymaga --sim RUN i --network FILE, bez --obs")
+        from krakbus.viz.des_replay import export_replay
+
+        export_replay(args, cfg)
+        return
     processed = cfg.data.processed_dir
     out_dir = args.out or processed / "unity_samples"
     routes = [str(r) for r in args.routes] if args.routes else None
@@ -154,7 +188,16 @@ def main() -> None:
     if args.sim:
         layer, meta = sim_layer(processed / "sim" / args.sim, routes)
         name = args.sim if routes is None else f"{args.sim}_{label}"
-        jobs.append((layer, "sim", meta["run_id"], int(meta["seed"]), meta["service_date"], name))
+        jobs.append(
+            (
+                layer,
+                "sim",
+                meta["run_id"],
+                int(meta["seed"]),
+                meta["service_date"],
+                name,
+            )
+        )
     if args.obs:
         net = build_network(index_schedule(sched), args.date, cfg.data.timezone)
         ev = load_events([args.date], statuses=None, processed_dir=processed)
@@ -166,5 +209,9 @@ def main() -> None:
         meta = export_meta(rows, source, run_id, seed, day, routes)
         path = write_export(rows, meta, out_dir, name, args.format)
         logger.info(
-            "%s: %d wierszy, %d pojazdow -> %s", source, meta["n_rows"], meta["n_vehicles"], path
+            "%s: %d wierszy, %d pojazdow -> %s",
+            source,
+            meta["n_rows"],
+            meta["n_vehicles"],
+            path,
         )

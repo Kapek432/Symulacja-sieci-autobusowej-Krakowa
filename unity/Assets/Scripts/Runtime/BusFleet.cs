@@ -18,18 +18,28 @@ namespace BusReplay
         int cursor;bool initialized;
         IReplaySurface currentSurface;
         readonly HashSet<BusView> heightDirty=new HashSet<BusView>();
+        Material sourceMaterial,sourceOutlineMaterial;
 
-        public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null)
+        public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null,
+                         PositionsMeta metadata=null,bool showSource=false)
         {
             currentSurface=surface;if(surface!=null)surface.Changed+=SurfaceChanged;
             var prefab = Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
             if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
+            if(showSource)
+            {
+                var shader=Resources.Load<Shader>("SourceMarker");
+                sourceMaterial=new Material(shader){color=Color.white,renderQueue=4001};
+                sourceOutlineMaterial=new Material(shader){color=Color.black,renderQueue=4000};
+            }
             foreach (var kv in data.Tracks)
             {
                 var go = Instantiate(prefab, transform, false);
                 go.name = "Bus " + kv.Key;
                 var view = go.GetComponent<BusView>();
                 view.VehicleId = kv.Key;
+                view.Source=metadata?.Source;view.RunId=metadata?.RunId;view.ServiceDate=metadata?.ServiceDate;view.Seed=metadata?.Seed;
+                if(showSource)go.AddComponent<SourceMarker>().Init(metadata.Source,sourceMaterial,sourceOutlineMaterial);
                 view.Surface = surface;
                 view.Bridges = bridges;
                 go.SetActive(false);
@@ -42,7 +52,12 @@ namespace BusReplay
         {
             foreach(var pair in items)if(rect.Contains(pair.view.Current.Pos))heightDirty.Add(pair.view);
         }
-        void OnDestroy(){if(currentSurface!=null)currentSurface.Changed-=SurfaceChanged;}
+        void OnDestroy()
+        {
+            if(currentSurface!=null)currentSurface.Changed-=SurfaceChanged;
+            if(sourceMaterial!=null){if(Application.isPlaying)Destroy(sourceMaterial);else DestroyImmediate(sourceMaterial);}
+            if(sourceOutlineMaterial!=null){if(Application.isPlaying)Destroy(sourceOutlineMaterial);else DestroyImmediate(sourceOutlineMaterial);}
+        }
         public void Tick(double T,bool force=false)
         {
             int n=0,rendered=0;
@@ -57,7 +72,7 @@ namespace BusReplay
                 var (track,view)=items[i];
                 bool update=full||view.IsHighlighted||heightDirty.Remove(view)||((i-cursor+count)%count)<budget;
                 if(update)view.SetZoomScale(zs);view.Apply(track.Sample(T),planes,update);
-                if(view.Current.Visible)n++;if(view.gameObject.activeSelf)rendered++;
+                if(view.Current.Visible)n++;if(view.gameObject.activeInHierarchy)rendered++;
             }
             initialized=true;if(count>0)cursor=(cursor+budget)%count;
             VisibleCount=n;RenderedCount=rendered;

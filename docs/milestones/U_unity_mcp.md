@@ -38,7 +38,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Projekt Unity w repo (albo podkatalog uzgodniony; duże Library/ w gitignore)
 - [x] Przez Unity MCP: pusta scena + obiekt „Bus” + kamera
 - [x] Loader pliku eksportu (Editor play mode / runtime)
-- [x] Pojazd jedzie po polyline trasy 179 (z shapes lub uproszczonych punktów) — v1 jedzie po pozycjach GPS na grafie sieci (`network.json`); jazda po łamanych to kolejny krok
+- [x] Pojazd jedzie po polyline trasy 179 (z shapes lub uproszczonych punktów) — v1 odtwarza GPS; #8 dodaje trajektorie DES po łamanych `network.json` w osobnej scenie pilota (23.10)
 - [x] Kolor / materiał zależny od `delay_s`
 - [x] Smoke-test: załadowanie sample → 1 autobus się rusza
 
@@ -47,13 +47,13 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Wiele pojazdów naraz — 537 pojazdów, ok. 508 widocznych (replay v1, 16.10)
 - [x] Suwak czasu, pauza/wznowienie, powrót na początek oraz prędkości ×1, ×10 i ×60 — issue #2 (18.10); przewijanie odświeża flotę i zaznaczenie także podczas pauzy.
 - [x] Etykieta czasu symulacji
-- [ ] Podmiana sample → pełny eksport z DES
+- [x] Replay eksportu DES dla pilota 179 — #8, osobna scena `BusReplayDes179`, trajektorie po sieci, postoje i jawne luki, mapa wycinka 179, kontrastowe romby i rozmiar ×1/×2/×4; [odtworzenie i ograniczenia przebiegu](../EXPORT_UNITY.md) (23.10).
 
 ### Faza 3 — rzeczywistość ‖ symulacja (‖ M4–M5)
 
-- [ ] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem
-- [ ] Rozróżnialne wizualnie (np. dwa odcienie / outline)
-- [ ] Co najmniej jedna linia / jeden korytarz do pokazu
+- [x] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem — #9, osobna scena `BusReplayComparison179` na wycinku pełnej trasy 179 z marginesem 300 m, kontrola dat/origin/GTFS i niezależność braków; [instrukcja](../UNITY_COMPARISON.md) (23.10).
+- [x] Rozróżnienie źródeł niezależne od opóźnienia: kontrastowe koło GPS i romb DES nad mapą, oba w kolorze opóźnienia, przełączniki, wspólne powiększenie autobusów ×1/×2/×4 i panel z run_id — #9 (23.10).
+- [x] Linia 179 do pokazu GPS/DES w oknie 07:30–08:00 z 14.10.2026 — #9; roboczy model i jawne pominięcia kursów (23.10).
 
 ### Faza 4 — kontekst miasta (przygotowanie równolegle z replayem)
 
@@ -72,7 +72,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Jeden rozpoznawalny model autobusu 3D: koła, szyby i malowanie; prefab podłączony do pozycji i kierunku z replayu
 - [x] Zachować zaznaczanie autobusu i panel danych po zamianie bryły na model
 - [x] Opóźnienia jako osobny znacznik, bez utraty malowania; przegubowy autobus i sześć modeli przystanków na NMT — [modele i weryfikacja](../UNITY_MODELS.md), issues #6/#7.
-- [ ] Rozróżnienie źródeł obs/sim niezależne od koloru opóźnienia — issue #9.
+- [x] Rozróżnienie źródeł obs/sim niezależne od koloru opóźnienia — issue #9, koło/romb i oznaczenie źródła w panelu (23.10).
 - [x] Dwa warianty przystanku: słupek z nazwą oraz słupek + wiata + ławka + fragment peronu
 - [x] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
 - [x] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów

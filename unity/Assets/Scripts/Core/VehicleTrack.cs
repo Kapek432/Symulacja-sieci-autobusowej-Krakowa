@@ -23,13 +23,15 @@ namespace BusReplay.Core
         readonly double[] _t;
         readonly float[] _x, _z, _bearing, _delay;
         readonly bool[] _layover;
+        readonly bool[] _visible;
         readonly string[] _route, _trip;
 
         public VehicleTrack(string vehicleId, double[] t, float[] x, float[] z, float[] bearing,
-                            float[] delay, bool[] layover, string[] routeId, string[] tripId)
+                            float[] delay, bool[] layover, string[] routeId, string[] tripId, bool[] visible=null)
         {
             VehicleId = vehicleId; _t = t; _x = x; _z = z; _bearing = bearing;
             _delay = delay; _layover = layover; _route = routeId; _trip = tripId;
+            _visible=visible;
         }
 
         /// <summary>Probkuje trajektorie w chwili T (interpolacja liniowa, luka powyzej MaxGapS ukrywa).</summary>
@@ -46,6 +48,7 @@ namespace BusReplay.Core
                 if (_t[mid] <= T) lo = mid; else hi = mid - 1;
             }
             int i = lo;
+            if(_visible!=null&&!_visible[i])return default;
 
             if (i == n - 1) return Make(i, i, 0f);
             double gap = _t[i + 1] - _t[i];
