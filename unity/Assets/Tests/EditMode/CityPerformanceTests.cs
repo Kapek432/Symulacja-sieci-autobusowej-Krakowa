@@ -8,6 +8,12 @@ namespace BusReplay.Tests
 {
     public class CityPerformanceTests
     {
+        [Test] public void InitialCameraSampleStaysSettledWithinTheSameFrame()
+        {
+            var gate=new CityCameraMotion(.2f);
+            Assert.IsTrue(gate.Ready(Vector3.zero,Quaternion.identity,60,480,1f));
+            Assert.IsTrue(gate.Ready(Vector3.zero,Quaternion.identity,60,480,1f));
+        }
         [Test] public void MotionWaitsForSettlingButNotTinyJitter()
         {
             var gate=new CityCameraMotion(.2f);

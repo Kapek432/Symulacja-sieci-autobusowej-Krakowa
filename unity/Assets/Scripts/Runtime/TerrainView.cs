@@ -72,6 +72,11 @@ namespace BusReplay
 
         public static Mesh BuildMesh(TerrainSurface s)
         {
+            return PrepareMesh(s).Upload("NMT179",true);
+        }
+
+        public static CityMeshData PrepareMesh(TerrainSurface s)
+        {
             int n=s.Size;
             var vertices=new Vector3[n*n];
             var uv=new Vector2[n*n];
@@ -85,11 +90,7 @@ namespace BusReplay
                 indices.Add(i); indices.Add(i+n); indices.Add(i+n+1);
                 indices.Add(i); indices.Add(i+n+1); indices.Add(i+1);
             }
-            var mesh=new Mesh {name="NMT179",indexFormat=IndexFormat.UInt32,vertices=vertices,uv=uv};
-            mesh.SetTriangles(indices,0);
-            mesh.RecalculateNormals();
-            mesh.RecalculateBounds();
-            return mesh;
+            return new CityMeshData {Vertices=vertices,UV=uv,Indices=indices.ToArray()};
         }
 
         /// <summary>Styl mapy OSM: przygaszona i odbarwiona ortofotomapa; false przywraca oryginal.</summary>

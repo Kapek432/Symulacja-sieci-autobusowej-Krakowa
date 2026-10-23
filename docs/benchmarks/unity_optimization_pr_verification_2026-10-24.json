@@ -1,0 +1,66 @@
+{
+  "date_local": "2026-10-24",
+  "timezone": "Europe/Warsaw",
+  "branch": "feature/10-demo-benchmark",
+  "base_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e",
+  "unity_editmode": {
+    "job_id": "cbd4be3f3c2c4ffeab86c4a2d7d68335",
+    "passed": 176,
+    "failed": 0,
+    "total": 176
+  },
+  "pytest": {
+    "command": "UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync pytest",
+    "passed": 560,
+    "total": 560,
+    "seconds": 91.87
+  },
+  "ruff": {
+    "command": "UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync ruff check src tests",
+    "exit_code": 0
+  },
+  "resource_disposal_red": {
+    "camera_cancellation_cases": 2,
+    "message": "Cancelled inactive tile must release its mesh",
+    "fully_uploaded_candidate": "Inactive candidate must release its photo texture"
+  },
+  "review": "Final ownership blocker fixed and re-reviewed; no remaining actionable findings.",
+  "performance_provenance": "FPS reports precede final explicit inactive-tile resource cleanup; full tests repeated afterward, no fresh FPS series. Historical source hashes preserved.",
+  "excluded_user_file": {
+    "path": "unity/Assets/Resources/CityModels/ShelterGlass.mat",
+    "sha256": "a13b1111d8bacbee29c293e5289210da52dec7bc73f6759bfd910da46ad9f7f8"
+  },
+  "unity_source_and_assets_sha256": {
+    "unity/Assets/Resources/CityModels/KrakowArticulatedBus.prefab": "8613438c576b241c4513b9e4bc3414db286c1e3ae39e01287821f969c55ee64e",
+    "unity/Assets/Resources/CityModels/KrakowArticulatedBus_Body.asset": "1b466d649982ffa29816d81a76c26e733d07088fc9ed22ad4f6bb5d78c74240a",
+    "unity/Assets/Resources/CityModels/KrakowArticulatedBus_DelayIndicator.asset": "06ac25ed909ec496acd182f719e6afc3c8b888b76f17f440596ba9edb319a65a",
+    "unity/Assets/Resources/CityModels/KrakowArticulatedBus_Overview.asset": "f6a2bb85d37b92a1d04a857092f6dc8b22cecc084c8381f68d8399a072d4a6d6",
+    "unity/Assets/Resources/CityModels/KrakowArticulatedBus_Selection.asset": "049bbeb94c17283f60b136499c9ca1ffb9b227487c4179c628cfb37f00ef9fef",
+    "unity/Assets/Resources/CityModels/StopPole.prefab": "d05cb639b925b3dbfcf251671d811b642a5fe5cc96226507a8c0604550630b6c",
+    "unity/Assets/Resources/CityModels/StopPole_Overview.asset": "3e6307b6e8dcc67c99cd65697096a7c30502d03523409f3fca53bf74567aa4d7",
+    "unity/Assets/Resources/CityModels/StopPole_Structure.asset": "de9c1c2c3cb15f704b4738403b03b776de41e8bfab1e6727380d20ac5968d30c",
+    "unity/Assets/Resources/CityModels/StopShelter.prefab": "f6a6ea71777786899ffeb580af88300eee49035e36fdde4861ca5ce2d0f7899a",
+    "unity/Assets/Resources/CityModels/StopShelter_Overview.asset": "3e6307b6e8dcc67c99cd65697096a7c30502d03523409f3fca53bf74567aa4d7",
+    "unity/Assets/Resources/CityModels/StopShelter_Structure.asset": "954122445856d0cf62fa4fb55f292e4dd4945fdd7a25e5c7290296d4a377af29",
+    "unity/Assets/Scripts/Core/BridgeProfiles.cs": "40c722cf8a1426c12890333e9fcba84233418e02ca4cfff48fc23926ab591f15",
+    "unity/Assets/Scripts/Core/CityCameraMotion.cs": "c9ccd710fca13c9cf67c04de06400574389963d3b24c4c071bb6dd4f2098e3d4",
+    "unity/Assets/Scripts/Core/CitySurface.cs": "c8d231409f0df64f841ffc015e6d820a9b4cdf3a7728478935c52ac7b86f4475",
+    "unity/Assets/Scripts/Editor/CityModelBuilder.cs": "ea5e7e46fb757201b19d53dd4a68f01815c957354f5cad7f15c973a02a2e54a6",
+    "unity/Assets/Scripts/Runtime/BusView.cs": "bff7edba22de07cf0c1b39ada934fd758d0762440c7b0f87a563d841e524d64f",
+    "unity/Assets/Scripts/Runtime/CityMeshData.cs": "fa2cd9ea3886b5220bb8051d6d1e4041a42b3a1ee8266248ab7aa75d2ba79c89",
+    "unity/Assets/Scripts/Runtime/CityNetworkView.cs": "b4a9466078ee1b8f0ffa5fe47c8aa201e2694d7622af029dacc5f4026fefe5f5",
+    "unity/Assets/Scripts/Runtime/CityTilePreparation.cs": "279d0db9df4e9ffc287afbfa6cce5233349238735f3d02dd2488e464e340ce38",
+    "unity/Assets/Scripts/Runtime/CityTileTransition.cs": "d9737e9897863f42d6e4ca54f5386783caababd9731244e9f5d0cc203d41e410",
+    "unity/Assets/Scripts/Runtime/CityTileView.cs": "b6357ed0b1c3f60d729132279e88382e8cef5583725013ac052031356d96ddea",
+    "unity/Assets/Scripts/Runtime/CityView.cs": "4cd29da61857709f46c4c03a9223df352309d06f231c2d957012ab42141574b7",
+    "unity/Assets/Scripts/Runtime/NetworkRenderer.cs": "3850c50658e6a84e87bb52b3d22e8926878957de4bcb9095ea0e2e30748e79cb",
+    "unity/Assets/Scripts/Runtime/OsmView.cs": "a0b1da4d91e5572be774adae8182f7309be0522d5cb4b2c61d23c0ade8d13be7",
+    "unity/Assets/Scripts/Runtime/TerrainView.cs": "aaa9ebab1c0c9b28d536bb96e85e8bb31cd81c187d72d39eb5794cedc7ee7a73",
+    "unity/Assets/Tests/EditMode/BridgeProfilesTests.cs": "3914766e14cb785391b564ff779e8ace0710683e740ebf87c3def967ea8d2892",
+    "unity/Assets/Tests/EditMode/CityModelsTests.cs": "767ab7e44f77dae89d610f789315980ef4b5e95d5897cadcb36b89a54fbc8713",
+    "unity/Assets/Tests/EditMode/CityNetworkViewTests.cs": "11bea890ec6dd213fc4d90afc56be32003e23c3dc199ec2d92a1581da9ac4b32",
+    "unity/Assets/Tests/EditMode/CityPerformanceTests.cs": "5df80f9bf1cda262f9db0296660bcdad5733a1d4c223894169e168a1de1d7be8",
+    "unity/Assets/Tests/EditMode/CitySurfaceTests.cs": "1735b23517b77a3c5b7aa5ffe8f72d5f334259047f47b953e17770a8dc0a15d4",
+    "unity/Assets/Tests/EditMode/CityTileFilesTests.cs": "d76022aa4f7045ea27daa0d67565ae0f5e8a8e33274966d9197a7b113021884d"
+  }
+}

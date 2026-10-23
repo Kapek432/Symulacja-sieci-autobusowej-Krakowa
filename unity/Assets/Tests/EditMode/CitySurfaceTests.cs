@@ -18,6 +18,23 @@ namespace BusReplay.Tests
             byte[] values=new byte[36]; for(int i=0;i<9;i++) Array.Copy(BitConverter.GetBytes(height),0,values,i*4,4);
             return TerrainSurface.Parse(json,values,mask??new byte[]{1,1,1,1,1,1,1,1,1});
         }
+        [Test] public void WarmHeightAndSpacingQueriesDoNotAllocateIncludingNegativeTileAndNoDataCorner()
+        {
+            var city=new CitySurface(new Rect(-1000,-1000,2000,2000),1000);
+            city.SetTile("-1_-1",3,Patch(-1,-1,220),null);
+            city.SetTile("0_0",3,Patch(0,0,260,new byte[9]),null);
+            for(int i=0;i<10;i++) {city.TryHeight(-500,-500,out _);city.TryHeight(0,0,out _);city.SpacingAt(-500,-500);}
+            GC.Collect();
+            long before=UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
+            bool valid=true;float last=0,spacing=0;
+            for(int i=0;i<1000;i++)
+            {valid&=city.TryHeight(-500,-500,out last)&&city.TryHeight(0,0,out last);spacing=city.SpacingAt(-500,-500);}
+            long allocated=UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong()-before;
+            Assert.IsTrue(valid);Assert.AreEqual(20,last);Assert.AreEqual(500,spacing);
+            Assert.IsFalse(city.TryHeight(500,500,out _));
+            Assert.AreEqual(0,allocated,"Height lookup must not allocate textual tile identifiers");
+        }
+
         [Test] public void FourTileCornerUsesValidNeighbour()
         {
             var city=new CitySurface(new Rect(0,0,2000,2000),1000);
