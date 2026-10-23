@@ -70,7 +70,7 @@ Projekt ma także pakiet `com.unity.pipeline`, używany przez **Unity CLI**. To 
 
 Teren NMT i ortofotomapa na próbnym fragmencie 179 mają osobną scenę `BusReplayTerrain` oraz [instrukcję pobrania danych i eksportu](UNITY_TERRAIN.md). Podstawowa scena `BusReplay` nadal korzysta wyłącznie z trzech plików demo.
 
-W tej samej scenie warstwy OSM (ulice, chodniki, zieleń, woda) w stylu mapy, z przyciskiem „Mapa OSM” i klawiszem M: [UNITY_OSM.md](UNITY_OSM.md), komenda `uv run --group geodata export-osm`.
+W tej samej scenie warstwy OSM (ulice, chodniki, zieleń, woda) w stylu mapy, z przyciskiem „Mapa OSM” i klawiszem M: [UNITY_OSM.md](UNITY_OSM.md), komenda `uv run --group geodata export-osm`. Budynki LoD1 z przyciskiem „Budynki” i klawiszem B: [UNITY_BUILDINGS.md](UNITY_BUILDINGS.md), komenda `uv run --group geodata export-buildings`.
 
 Odtwarzanie pozycji GPS autobusow (obs) na grafie sieci. **Gotowe demo jest w repo:** `network.json`, `obs_peak30.jsonl` i `obs_peak30.meta.json` w `unity/Assets/StreamingAssets/data/`. Do jego uruchomienia wystarczy otworzyc scene `BusReplay` i kliknac Play; MCP nie jest wymagane do recznego ogladania demo.
 

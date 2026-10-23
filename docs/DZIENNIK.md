@@ -32,6 +32,36 @@ Zasady:
 ---
 
 
+## 2026-10-23 — budynki LoD1 z Geoportalu na wycinku 179 (U, #4)
+
+**Kto:** trojancoding
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- `uv run --group geodata export-buildings`: pobiera archiwum LoD1 2024 powiatu Kraków (`opendata.geoportal.gov.pl/.../LOD1/2024/12/1261.zip`, ok. 29 MB) z sidecarem URL/SHA-256/czas, czyta CityGML prosto z zipa (tylko arkusze przecinające `unity_terrain.bbox`), wyciąga obrysy z dziedzińcami i wysokości podstawy/dachu, a potem zapisuje bryły w kafelkach 250 m z manifestem `buildings.json` i SHA-256 plików. Ustawienia w `unity_buildings` w `configs/config.yaml`.
+- Unity: `BuildingsView` sprawdza paczkę i teren, buduje jedną siatkę na kafelek (ściany i dachy jako dwie podsiatki, matowe kopie `Bus.mat`). Przycisk „Budynki” i klawisz B przełączają bryły i atrybucję GUGiK niezależnie od „Mapa OSM” / M. `BusReplayTerrain` ma `loadBuildings=true`; brak lub zła paczka daje komunikat, a replay działa dalej.
+- Instrukcja, źródło, format i ograniczenia: [UNITY_BUILDINGS.md](UNITY_BUILDINGS.md).
+
+Decyzje:
+
+- LoD1 2024 z GUGiK zamiast budynków OSM — w obszarze każdy budynek ma zmierzoną wysokość i dokładnie dwie wysokości (podstawa, dach), więc ekstruzja obrysu odtwarza bryłę wiernie; OSM rzadko ma `height`/`building:levels`. LoD2 2017 zostaje opcją.
+- Wysokości LoD1 i NMT są w EVRF2007-NH, więc Y = H − `height_origin_m` jak w terenie, bez dodawania gruntu. Podstawa LoD1 leży na najniższym punkcie NMT pod obrysem (mediana −0,02 m), więc obniżamy ją do najniższego węzła NMT pod obrysem minus 0,2 m, żeby na zboczu nie było szpary; nigdy nie podnosimy budynku.
+- Budynki przecinające krawędź bbox i stojące nad dziurą NMT są pomijane z licznikiem, zamiast przycinać bryły (otwarta bryła) albo stawiać je nad brakiem terenu.
+- Gotowe trójkąty 3D liczy Python, a Unity tylko je wczytuje — orientacja ścian, otwory i podstawa mają testy w pytest, bez triangulacji w C#.
+- Osobny przełącznik B zamiast łączenia z M: zachowuje dotychczasowe działanie M i pozwala pokazać ortofotomapę lub mapę z budynkami i bez nich.
+
+Sprawdzone:
+
+- pytest: 529/529 (`--group geodata --group visualization`; `tests/validation/test_cli.py` wymaga pydeck z grupy `visualization`), w tym 11 nowych testów LoD1 i eksportu: ściany na zewnątrz także w dziedzińcu, pole dachu, podstawa względem NMT, NoData/krawędź, kafelki, SHA i generacje. `ruff check src tests` czysty.
+- Unity EditMode: 140/140, w tym 7 nowych (`BuildingsTests`). Play Mode przez MCP: wczytano 703 budynki z 710 w bbox (64 na krawędzi i 7 nad NoData pominięte), 16 kafelków, 106 530 wierzchołków, 35 510 trójkątów, 1,7 MB. Na zrzutach z góry obrysy zgadzają się z ortofotomapą przy AGH i Muzeum Narodowym; z ukosa i z poziomu ulicy bez szpar i zapadania. Eksport trwa ok. 1,5 s.
+
+Otwarte / dalej:
+
+- Budynki w scenie całego miasta, wspólna scena i pomiar wydajności: #10.
+- Część dziedzińców z ortofotomapy nie ma otworu w LoD1 (dane źródłowe).
+
 ## 2026-10-23 — kolor opóźnienia na kołach GPS i rombach DES (U, #8/#9)
 
 **Kto:** Kacper Lipiec
