@@ -47,7 +47,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Wiele pojazdów naraz — 537 pojazdów, ok. 508 widocznych (replay v1, 16.10)
 - [x] Suwak czasu, pauza/wznowienie, powrót na początek oraz prędkości ×1, ×10 i ×60 — issue #2 (18.10); przewijanie odświeża flotę i zaznaczenie także podczas pauzy.
 - [x] Etykieta czasu symulacji
-- [x] Replay eksportu DES dla pilota 179 — #8, osobna scena `BusReplayDes179`, trajektorie po sieci, postoje i jawne luki; [odtworzenie i ograniczenia przebiegu](../EXPORT_UNITY.md) (23.10).
+- [x] Replay eksportu DES dla pilota 179 — #8, osobna scena `BusReplayDes179`, trajektorie po sieci, postoje i jawne luki, mapa wycinka 179, kontrastowe romby i rozmiar ×1/×2/×4; [odtworzenie i ograniczenia przebiegu](../EXPORT_UNITY.md) (23.10).
 
 ### Faza 3 — rzeczywistość ‖ symulacja (‖ M4–M5)
 

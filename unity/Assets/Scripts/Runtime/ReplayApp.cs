@@ -38,6 +38,7 @@ namespace BusReplay
         readonly List<ReplayLayer> layers=new List<ReplayLayer>();
         public IReadOnlyList<ReplayLayer> Layers=>layers;
         public bool Comparing=>!string.IsNullOrEmpty(comparisonFile);
+        public bool ShowSourceMarkers=>Comparing||ReplayMetadata?.Source=="sim";
         public BusFleet ComparisonFleet=>layers.Count>1?layers[1].Fleet:null;
         public PlaybackClock Clock { get; private set; }
         public BusFleet Fleet { get; private set; }
@@ -121,12 +122,13 @@ namespace BusReplay
                 foreach(var layer in layers)
                 {
                     layer.Fleet=new GameObject("Fleet "+layer.Source).AddComponent<BusFleet>();
-                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,Comparing);
+                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,ShowSourceMarkers);
                 }
                 SetBusDisplayScale(busDisplayScale);
                 Fleet=layers[0].Fleet;
                 // GPS window anchors the comparison. If GPS is unavailable, DES defines the window.
                 Clock = new PlaybackClock(Positions.TMin, Positions.TMax, speed);
+                FocusStandaloneDes(Camera.main!=null?Camera.main.GetComponent<CameraRig>():null);
                 TickLayers(true);
                 sw.Stop();
                 Debug.Log($"BusReplay: wczytano {Positions.Tracks.Count} pojazdow w {sw.ElapsedMilliseconds} ms");
@@ -178,6 +180,18 @@ namespace BusReplay
         }
 
         public ReplayLayer GetLayer(string source)=>layers.Find(layer=>layer.Source==source);
+        void FocusStandaloneDes(CameraRig rig)
+        {
+            if(rig==null||Comparing||ReplayMetadata?.Source!="sim")return;
+            foreach(var track in Positions.Tracks.Values)
+            {
+                var sample=track.Sample(Clock.T);
+                if(!sample.Visible)continue;
+                rig.focus=sample.Pos;rig.height=900;
+                break;
+            }
+        }
+
         public void SetBusDisplayScale(float scale)
         {
             if(scale!=1f&&scale!=2f&&scale!=4f)throw new ArgumentOutOfRangeException(nameof(scale));

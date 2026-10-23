@@ -32,6 +32,30 @@ Zasady:
 ---
 
 
+## 2026-10-23 — poprawki widoczności także w samodzielnym DES (U, #8)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- `BusReplayDes179` korzysta z tej samej paczki `city_179` co porównanie i startuje z rozmiarem ×2. Samodzielny replay DES otrzymał kontrastowe romby, licznik/przełącznik źródła i przycisk rozmiaru ×1/×2/×4.
+- Startowa kamera kadruje pierwszy aktywny autobus. Dotychczasowy widok całej trasy zasłaniał pierwszy autobus dolnym panelem; po wczytaniu mapy model jest widoczny w środku kadru.
+
+Decyzje:
+
+- Samodzielna scena zachowuje wyłącznie DES i pełny zakres czasu przebiegu. Zmiana źródła widoku ani zakresu symulacji nie jest potrzebna do poprawy czytelności; scena porównania zachowuje widok ogólny na starcie.
+
+Sprawdzone:
+
+- Unity EditMode: 131/131. Dwa nowe testy najpierw wykazały brak sterowania DES i kadrowania; po poprawce weryfikują przełączniki bez comparisonFile, skalowanie floty i startową kamerę z zachowaniem widoku ogólnego porównania.
+- Unity Play `BusReplayDes179`: start około 04:58, po załadowaniu 21 kafli jeden aktywny i renderowany autobus, automatycznie w środku kadru. Przy 07:30:08 aktywnych 13 autobusów, jedna flota DES, bez GPS. Konsola bez błędów i ostrzeżeń; sprawdzono zrzut startu.
+
+Otwarte / dalej:
+
+- Luki i pominięte kursy roboczego DES pozostają ograniczeniem danych opisanym w instrukcji eksportu.
+
 ## 2026-10-23 — czytelne koła GPS i romby DES (U, #9)
 
 **Kto:** Kacper Lipiec

@@ -65,15 +65,19 @@ namespace BusReplay
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0);
             panel.anchoredPosition = new Vector2(0, 20);
             panel.sizeDelta = new Vector2(980, 156);
-            if(app.Comparing)
+            if(app.ShowSourceMarkers)
             {
                 panel.sizeDelta=new Vector2(980,220);
-                gpsButton=MakeButton("GpsToggle","GPS — koło",24,310,158);
-                desButton=MakeButton("DesToggle","DES — romb",346,310,158);
+                if(app.Comparing)
+                {
+                    gpsButton=MakeButton("GpsToggle","GPS — koło",24,310,158);
+                    desButton=MakeButton("DesToggle","DES — romb",346,310,158);
+                    gpsButton.onClick.AddListener(()=>{var layer=app.GetLayer("obs");if(layer!=null)app.SetSourceVisible("obs",!layer.Shown);});
+                }
+                else desButton=MakeButton("DesToggle","DES — romb",24,632,158);
                 var sizeButton=MakeButton("BusSize","Autobusy ×1",668,288,158);
                 busSizeLabel=sizeButton.GetComponentInChildren<TMP_Text>();
                 sizeButton.onClick.AddListener(()=>app.SetBusDisplayScale(app.busDisplayScale==4?1:app.busDisplayScale*2));
-                gpsButton.onClick.AddListener(()=>{var layer=app.GetLayer("obs");if(layer!=null)app.SetSourceVisible("obs",!layer.Shown);});
                 desButton.onClick.AddListener(()=>{var layer=app.GetLayer("sim");if(layer!=null)app.SetSourceVisible("sim",!layer.Shown);});
             }
 

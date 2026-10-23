@@ -96,7 +96,7 @@ Metadane (`obs_peak30.meta.json`): `schema_version`, `run_id`, `gtfs` (nazwa ZIP
 
 ## Replay DES linii 179 — issue #8
 
-Osobna scena `Assets/Scenes/BusReplayDes179.unity` odtwarza wyłącznie symulację, po geometrii sieci na płaskim podłożu. Nie zmienia `BusReplay`, małego wycinka `BusReplayTerrain` ani mapy `BusReplayCity`. Wspólny replay obs/sim jest osobnym zakresem #9. C# nadal odpowiada tylko za odtwarzanie; model i budowanie trajektorii działają w Pythonie.
+Osobna scena `Assets/Scenes/BusReplayDes179.unity` odtwarza wyłącznie symulację po geometrii sieci na wycinku mapy pełnej trasy 179 (`city_179/city.json`). Przygotowanie paczki mapy opisano w [UNITY_COMPARISON.md](UNITY_COMPARISON.md); po eksporcie nie wymaga ona danych całego Krakowa. Scena ma te same kontrastowe romby DES i przycisk „Autobusy ×1/×2/×4” co porównanie, domyślnie ×2, oraz przełącznik DES z liczbą aktywnych bloków. Kamera przy starcie kadruje pierwszy aktywny autobus zamiast widoku całej trasy, w którym pojedynczy model mógł wypadać pod panelem. Nie zmienia `BusReplay`, małego wycinka `BusReplayTerrain` ani mapy `BusReplayCity`. Wspólny replay obs/sim jest dostępny w `BusReplayComparison179` (#9). Samodzielny DES zachowuje pełny zakres czasu przebiegu, więc na jego początku może być aktywny tylko pierwszy blok; okno 07:30–08:00 odpowiada pokazowi porównawczemu. C# nadal odpowiada tylko za odtwarzanie; model i budowanie trajektorii działają w Pythonie.
 
 Z korzenia repozytorium, przy wyłączonym Play:
 
@@ -124,3 +124,5 @@ Sprawdzony istniejący run `2026-10-14_pilot_simpy_s0` ma robocze parametry M2 z
 W Unity sprawdzono postęp klatek i zegara, 13 widocznych pojazdów przy t=1791955808, pauzę, wznowienie, wybór autobusu oraz seek w obie strony. Dla bloku `20261013_1|179-07` powrót do tej chwili przywrócił X/Z=1425,45/−3647,75. Trzy czasy przyjazdów z surowego `events.parquet` (1791955804,6046014; 1791956013,9411213; 1791956236,7920976) dały po seek pozycję słupka i pozycję modelu z błędem 0 m przy precyzji float Unity. Testy syntetyczne obejmują również postój, zakręt, zmianę kursu, brak geometrii, nakładające się kursy i przejazd po północy. Kontrola eksportu i animacji nie jest walidacją statystyczną modelu.
 
 Porównanie GPS i DES na wspólnym zegarze oraz instrukcję sceny `BusReplayComparison179` opisuje [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
+
+![Start samodzielnego DES 179 z kamerą na pierwszym aktywnym autobusie](images/unity_des179.png)

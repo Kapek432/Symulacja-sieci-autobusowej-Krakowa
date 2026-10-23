@@ -139,6 +139,42 @@ namespace BusReplay.Tests
             Assert.IsTrue(fleet.Views["bus"].gameObject.activeInHierarchy);
         }
 
+        [Test] public void Standalone_des_has_source_count_toggle_and_bus_size_without_comparison_file()
+        {
+            Setup();
+            var metadata=new PositionsMeta{Source="sim"};
+            typeof(ReplayApp).GetProperty("ReplayMetadata").SetValue(app,metadata);
+            ((List<ReplayApp.ReplayLayer>)app.Layers)[0].Metadata=metadata;
+            var controls=Controls();
+            var buttons=controls.GetComponentsInChildren<Button>();
+            Assert.IsFalse(app.Comparing);
+            Assert.IsFalse(buttons.Any(b=>b.name=="GpsToggle"));
+            var des=buttons.Single(b=>b.name=="DesToggle");
+            StringAssert.Contains("DES — romb (1)",des.GetComponentInChildren<TMP_Text>().text);
+            var size=buttons.Single(b=>b.name=="BusSize");
+            size.onClick.Invoke();
+            Assert.AreEqual(Vector3.one*2,app.Fleet.Views["bus"].transform.localScale);
+            des.onClick.Invoke();Assert.IsFalse(app.Fleet.gameObject.activeInHierarchy);
+            des.onClick.Invoke();Assert.IsTrue(app.Fleet.gameObject.activeInHierarchy);
+        }
+
+        [Test] public void Standalone_des_initial_camera_centers_first_available_bus_but_comparison_keeps_overview()
+        {
+            Setup();
+            typeof(ReplayApp).GetProperty("ReplayMetadata").SetValue(app,new PositionsMeta{Source="sim"});
+            app.Clock.Seek(110);
+            var go=new GameObject("Initial camera");go.transform.SetParent(root.transform);
+            var rig=go.AddComponent<CameraRig>();rig.focus=new Vector2(999,999);rig.height=12000;
+            var method=typeof(ReplayApp).GetMethod("FocusStandaloneDes",BindingFlags.Instance|BindingFlags.NonPublic);
+            Assert.IsNotNull(method);
+            method.Invoke(app,new object[]{rig});
+            Assert.AreEqual(new Vector2(10,0),rig.focus);
+            Assert.LessOrEqual(rig.height,1000);
+            app.comparisonFile="sim.jsonl";rig.focus=new Vector2(999,999);
+            method.Invoke(app,new object[]{rig});
+            Assert.AreEqual(new Vector2(999,999),rig.focus);
+        }
+
         [Test] public void Seeking_to_same_time_restores_identical_bus_state_from_either_direction()
         {
             Setup();
