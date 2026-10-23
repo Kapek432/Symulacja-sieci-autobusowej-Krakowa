@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-23",
+  "commit": "2ba27cda",
+  "service_date": "2026-10-14",
+  "chronology": [
+    {
+      "run": "2026-10-14_pilot_simpy_s0",
+      "trips": 246,
+      "negative_segments": 48,
+      "trips_with_negative_segments": 46,
+      "minimum_travel_s": -408.36824679374695,
+      "nominal_negative_segments": 0,
+      "nominal_zero_segments": 0,
+      "negative_on_zero_nominal": 0,
+      "block_overlaps": 0
+    },
+    {
+      "run": "2026-10-14_pilot_m3_replay_v1_simpy_s0",
+      "trips": 246,
+      "negative_segments": 15,
+      "trips_with_negative_segments": 15,
+      "minimum_travel_s": -31.85912251472473,
+      "nominal_negative_segments": 0,
+      "nominal_zero_segments": 0,
+      "negative_on_zero_nominal": 0,
+      "block_overlaps": 0
+    }
+  ],
+  "models": {
+    "route_origins": {
+      "179": "route"
+    },
+    "model_files": {
+      "configs/calib/global.yaml": "47daa86e870777da8bb64ae5a02be84334127d1cc57995eaf4b13384e2d37cf9",
+      "configs/calib/groups.yaml": "7f5f820d1ed0d637b34a6e312c0e683e959b10e9b62c9bec3e5754a9af1396ec",
+      "configs/calib/routes/179.yaml": "726c5371c623362b9f7a2a64440f1da056991a71076a172297d510c9fcae59cd"
+    },
+    "config_sha256": "1ebbf533ce82ed2f86c148ea2af513646df691231fc80260fd83b521500a04cd"
+  },
+  "seeds": {
+    "max_fast_simpy_timestamp_difference_s": 2.384185791015625e-07,
+    "results": [
+      {
+        "seed": 0,
+        "negative_segments": 15,
+        "invalid_trips": 15,
+        "minimum_travel_s": -31.85912251472473
+      },
+      {
+        "seed": 1,
+        "negative_segments": 23,
+        "invalid_trips": 21,
+        "minimum_travel_s": -28.45362377166748
+      },
+      {
+        "seed": 2,
+        "negative_segments": 17,
+        "invalid_trips": 17,
+        "minimum_travel_s": -16.482680559158325
+      },
+      {
+        "seed": 3,
+        "negative_segments": 13,
+        "invalid_trips": 13,
+        "minimum_travel_s": -15.615716457366943
+      },
+      {
+        "seed": 4,
+        "negative_segments": 19,
+        "invalid_trips": 19,
+        "minimum_travel_s": -18.49013662338257
+      }
+    ]
+  },
+  "run_files_sha256": {
+    "data/processed/sim/2026-10-14_pilot_simpy_s0/run.json": "97e22ba1200985b27858487f38237ad95dab09e52f40641e15dadf283268623d",
+    "data/processed/sim/2026-10-14_pilot_simpy_s0/events.parquet": "ad74b69748d4442b9a9b6036c56286599ef1580afa64c04a245e49e79801102d",
+    "data/processed/sim/2026-10-14_pilot_m3_replay_v1_simpy_s0/run.json": "2bf9f4603c77a3bc3bc3a837b04308b9c91003767a26290c5413f51504d114e1",
+    "data/processed/sim/2026-10-14_pilot_m3_replay_v1_simpy_s0/events.parquet": "71152a2171df03de23e5cd7aec25efd4f9e490dc10532112cbf341ea45ded1c1"
+  },
+  "m3_export": {
+    "run_id": "2026-10-14_pilot_m3_replay_v1_simpy_s0",
+    "input_trips": 246,
+    "accepted_trips": 231,
+    "rows": 199273,
+    "vehicles": 15,
+    "diagnostics": {
+      "missing_segments": 0,
+      "disconnected_transfers": 0,
+      "missing_stops": 0,
+      "endpoint_connectors": 10852,
+      "invalid_trips": 15,
+      "invalid_trip_ids": [
+        "20261013_1_129274439_2",
+        "20261013_1_129274447_10",
+        "20261013_1_129274457_20",
+        "20261013_1_129274487_13",
+        "20261013_1_129274494_20",
+        "20261013_1_129274507_11",
+        "20261013_1_129274517_9",
+        "20261013_1_129274526_6",
+        "20261013_1_129274548_8",
+        "20261013_1_129274553_13",
+        "20261013_1_129274571_9",
+        "20261013_1_129274587_2",
+        "20261013_1_129274604_3",
+        "20261013_1_129274630_8",
+        "20261013_1_129274695_16"
+      ]
+    }
+  }
+}

@@ -32,6 +32,32 @@ Zasady:
 ---
 
 
+## 2026-10-23 — diagnoza luk DES 179 na aktualnych parametrach M3 (M2/U)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Wygenerowano osobny przebieg `2026-10-14_pilot_m3_replay_v1_simpy_s0` z rozwiązanych warstw rejestru M3 dla 179, bez ponownego dopasowania i bez nadpisywania runu M2.
+- Kontrola chronologii wykazała zmianę 46 → 15 niepoprawnych kursów; próbny eksport M3 przyjął 231/246 kursów. Opis przyczyny, pochodzenie modeli i odtworzenie w [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md), mały raport JSON w `docs/benchmarks/`.
+
+Decyzje:
+
+- Nie podłączono niepoprawnego przebiegu M3 do Unity. Zegar procesu SimPy nie cofa się, lecz zapisane opóźnienia nie są dostosowane do ograniczenia zegara; szybka ścieżka odtwarza tę samą nieograniczoną rekurencję.
+- Wdrożenie jawnego wariantu chronologicznego z konfigurowalnym minimum czasu przejazdu wymaga osobnej decyzji metodologicznej. Zamrożone modele i wyniki M3–M5 pozostają zachowane; nie uznajemy parametrów M3 za ponownie skalibrowane po zmianie równania.
+
+Sprawdzone:
+
+- M2, seed 0: 48 ujemnych odcinków / 46 kursów, minimum −408,368 s. M3, seed 0: 15 ujemnych odcinków / 15 kursów, minimum −31,859 s; wszystkie odpowiadają dodatniemu rozkładowemu czasowi 60 s, bez nakładania kursów bloku.
+- M3, seedy 0–4: odpowiednio 15/21/17/13/19 niepoprawnych kursów. SimPy i fast dla seed 0: maksymalna różnica zapisanych czasów 2,3842 × 10⁻⁷ s.
+- `uv run pytest -q`: bazowo 518/518 zaliczonych; ta kontrola nie obejmowała dotychczas chronologii wynikowych czasów przejazdu.
+
+Otwarte / dalej:
+
+- Wybór wariantu naprawy modelu, regresje chronologii i ponowna ocena wyników; do tego czasu aktualizacja plików scen i realizacja przełączania scenariuszy pozostają odłożone.
+
 ## 2026-10-23 — kolor opóźnienia na kołach GPS i rombach DES (U, #8/#9)
 
 **Kto:** Kacper Lipiec

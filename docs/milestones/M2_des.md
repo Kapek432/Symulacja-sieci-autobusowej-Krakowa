@@ -100,3 +100,7 @@ Przy γ=0 pojazdy są niezależne poza łańcuchem i polem `u`, więc dobę da s
 - Nie hardcodować 179 w środku silnika (tylko w configu scope).
 - Nie blokować M2 na perfekcyjnym M1: szkielet i testy zerowego szumu idą na samym GTFS.
 - Dwie ścieżki obliczeń bez testu równoważności = dwa różne modele; test jest warunkiem użycia fast w kalibracji.
+
+## Kontrola chronologii po integracji z Unity (23.10.2026)
+
+[Audyt 179](../DES_179_CHRONOLOGY.md) wykazał ujemne czasy odcinków w zapisanych wynikach M2 i w nowym przebiegu na parametrach M3, mimo zgodności obu silników. Domknięcie dotychczasowej implementacji nie jest potwierdzeniem fizycznej chronologii wszystkich zdarzeń. Nowy wariant z minimalnym czasem odcinka wymaga jawnej decyzji i ponownej oceny; zamrożonych wyników M3–M5 nie zmieniano.
