@@ -32,6 +32,55 @@ Zasady:
 ---
 
 
+
+## 2026-10-23 — trwałe polskie znaki w interfejsie Unity (U)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+- Dodano statyczny atlas `Replay UI SDF` na bazie istniejącego Liberation Sans i ustawiono go jako domyślny font TMP. Atlas zawiera 218 znaków, w tym pełny polski alfabet w obu wielkościach oraz symbole przycisków i opisów scenariuszy.
+- Dodano test regresji sprawdzający obecność zapisanych glifów, ich niepuste prostokąty i rzeczywiste piksele atlasu dla polskich liter i symboli sterowania.
+
+Decyzje:
+- Polskie litery są zapisane w głównym atlasie, ponieważ dynamiczny atlas zastępczy był pusty, a komponenty nadal pamiętały odwołania do jego glifów. Statyczny atlas usuwa zależność tych napisów od dynamicznego fontu zastępczego. Zachowano istniejącą czcionkę źródłową i jej licencję.
+
+Sprawdzone:
+- Przed poprawką: 148/149 testów EditMode, nowy test wykazał brak zapisanego glifu „ą”. Po poprawce: 149/149 testów przez Unity MCP, bez pominięć.
+- Ponownie uruchomiono `BusReplayComparison179` i wizualnie sprawdzono „Zakłócenie”, „Opóźnienie może”, „dalszą trasę”, „GPS — koło” oraz „Od początku”; zrzut lokalny `unity/Logs/polish-font-fixed.png`. Kontrolki używają `Replay UI SDF`.
+
+Otwarte / dalej:
+- Cache Unity pozostał nietknięty; podgląd sceny został ponownie uruchomiony.
+
+
+## 2026-10-23 — porządkowanie lokalnych duplikatów i nieużywanych eksportów (U/N)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** dokumentacja w commicie z tym wpisem; lokalne dane są ignorowane przez Git.
+
+Zrobione:
+
+- Po zgodzie użytkownika zdeduplikowano 6353 dodatkowe kopie identycznych plików w przetworzonych danych kalibracji, walidacji, scenariuszy i eksportów: 1851608502 bajty. Użyto kopii APFS copy-on-write, które współdzielą bloki danych, lecz zachowują niezależność późniejszych zapisów i wszystkie dotychczasowe ścieżki.
+- Usunięto nieużywaną generację mapy `city_krakow/generations/6551d1a0402474440296` oraz stare JSONL/meta replayów `2026-10-14_pilot_simpy_s0` i `2026-10-14_179_m3_c1_simpy_s0`. Źródłowe zdarzenia symulacji zachowano; nagłówki usuniętych eksportów zarchiwizowano w lokalnym audycie. Aktywne sceny i katalog scenariuszy nie wskazywały tych plików.
+- Pomiar wolnego miejsca przed i po operacji: wzrost o 2088960000 bajtów (około 2,1 GB); wynik obejmuje też bieżącą aktywność systemu. Podsumowanie: `docs/benchmarks/storage_cleanup_2026-10-23.json`; pełny plan, hashe i dziennik operacji: `data/processed/cleanup_audit/2026-10-23/`.
+
+Decyzje:
+
+- Zgodnie z doprecyzowaniem użytkownika Unity pozostało otwarte; nie usuwano `unity/Library`, `unity/Temp` ani `unity/Logs`. Zachowano także surowe dane, środowisko `.venv`, historię `.git`, aktywne generacje obu map i bieżącą parę scenariuszy.
+- Współdzielenie bloków APFS zamiast twardych dowiązań zachowuje niezależne pliki raportów również przy późniejszym zapisie. Przed operacją potwierdzono działanie copy-on-write na plikach próbnych, a każdą podmianę wykonano atomowo po sprawdzeniu SHA256.
+
+Sprawdzone:
+
+- 6353 podmienione pliki mają tę samą zawartość SHA256 co przed operacją; żadnego nie pominięto z powodu zmiany w trakcie audytu. Hash obu aktywnych replayów i manifestów map pozostał zgodny.
+- Pełne `check_coverage` obu aktywnych paczek: `city_krakow` 397 kafelków i `city_179` 21 kafelków, kompletne pliki i zgodne sumy kontrolne. Unity nadal działało w Play Mode na `BusReplayComparison179`, z gotową mapą i obiema warstwami.
+- Sprawdzono 738 migawek: 734 zgodne. W czterech archiwalnych raportach M4 występował już brak `compare/pairs.csv` (corridor/weekend, final/reviewed); plików tych nie podmieniano ani nie usuwano w porządkowaniu. Nie wykryto niezgodności wprowadzonych przez tę operację.
+
+Otwarte / dalej:
+
+- Osobno można odtworzyć cztery brakujące CSV archiwalnych raportów M4, z kontrolą oczekiwanych SHA. Nie zmieniano manifestów ani wyników eksperymentów, aby ukryć te istniejące wcześniej braki.
+
+
 ## 2026-10-23 — lista wyboru i opisy scenariuszy w Unity (#44, PR #61)
 
 **Kto:** Kacper Lipiec

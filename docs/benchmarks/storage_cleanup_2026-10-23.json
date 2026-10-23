@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-23",
+  "deduplication_method": "APFS clonefile copy-on-write; independent files, shared data blocks",
+  "deduplicated_files": 6353,
+  "deduplicated_bytes": 1851608502,
+  "verified_replaced_files": 6353,
+  "observed_free_space_delta_bytes": 2088960000,
+  "deleted": [
+    {
+      "path": "unity/Assets/StreamingAssets/data/city_krakow/generations/6551d1a0402474440296",
+      "files": 30190,
+      "estimated_exclusive_allocated": 66400256
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl",
+      "bytes": 64125600
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_pilot_simpy_s0_replay_179.meta.json",
+      "bytes": 2645
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl.meta",
+      "bytes": 155
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_pilot_simpy_s0_replay_179.meta.json.meta",
+      "bytes": 155
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_m3_c1_simpy_s0_replay_179.jsonl",
+      "bytes": 82930017
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_m3_c1_simpy_s0_replay_179.meta.json",
+      "bytes": 1215
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_m3_c1_simpy_s0_replay_179.jsonl.meta",
+      "bytes": 155
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_m3_c1_simpy_s0_replay_179.meta.json.meta",
+      "bytes": 155
+    }
+  ],
+  "excluded": [
+    "unity/Library",
+    "unity/Temp",
+    "unity/Logs",
+    "data/raw_A",
+    ".git",
+    ".venv"
+  ],
+  "city_verification": {
+    "city_krakow": {
+      "city_area_m2": 325680854.0608048,
+      "planned_city_coverage": 1.0,
+      "valid_city_coverage": 1.0000000000000069,
+      "missing": [],
+      "tile_count": 397,
+      "complete": true
+    },
+    "city_179": {
+      "city_area_m2": 7580381.665222698,
+      "planned_city_coverage": 1.0,
+      "valid_city_coverage": 1.0000000000000007,
+      "missing": [],
+      "tile_count": 21,
+      "complete": true
+    }
+  },
+  "snapshots_checked": 738,
+  "valid_snapshots": 734,
+  "preexisting_missing_files": [
+    {
+      "snapshot": "data/processed/validation/m4-corridor-final-v1/reports/final",
+      "file": "compare/pairs.csv",
+      "expected": "4aeb22389447d4a286cb4b2bb3436ec87f39eabd1fd3b5a877871ef3c5e9a454",
+      "actual": null,
+      "before_cleanup": null,
+      "replaced_by_cleanup": false
+    },
+    {
+      "snapshot": "data/processed/validation/m4-corridor-reviewed-v1/reports/final",
+      "file": "compare/pairs.csv",
+      "expected": "4aeb22389447d4a286cb4b2bb3436ec87f39eabd1fd3b5a877871ef3c5e9a454",
+      "actual": null,
+      "before_cleanup": null,
+      "replaced_by_cleanup": false
+    },
+    {
+      "snapshot": "data/processed/validation/m4-weekend-final-v1/reports/final",
+      "file": "compare/pairs.csv",
+      "expected": "0ccbde0dd0d1bfe68105d743fc5d1fb1ff6c06e7cd6f218f3f42306bc3931278",
+      "actual": null,
+      "before_cleanup": null,
+      "replaced_by_cleanup": false
+    },
+    {
+      "snapshot": "data/processed/validation/m4-weekend-reviewed-v1/reports/final",
+      "file": "compare/pairs.csv",
+      "expected": "0ccbde0dd0d1bfe68105d743fc5d1fb1ff6c06e7cd6f218f3f42306bc3931278",
+      "actual": null,
+      "before_cleanup": null,
+      "replaced_by_cleanup": false
+    }
+  ],
+  "cleanup_induced_mismatches": [],
+  "details": "data/processed/cleanup_audit/2026-10-23/",
+  "unity_kept_open": true
+}

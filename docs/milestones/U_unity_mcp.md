@@ -98,3 +98,11 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 - Nie trzymać logiki modelu w C# — tylko wizualizacja.
 - Nie czekać z kontraktem eksportu na „idealną kalibrację”.
 - Duże assety / Library Unity: gitignore; w repo tylko projekt + skrypty + małe sample.
+
+## Lokalne porządki danych (23.10.2026)
+
+- [x] Usunięto nieużywaną generację miasta i stare pochodne replaye; aktywne paczki miasta (397/21 kafelków), źródłowe zdarzenia oraz para scenariuszy zachowane. Zdeduplikowano 6353 kopie przez APFS copy-on-write, bez zmiany treści; cache i logi Unity pozostały nietknięte. Audyt: [storage_cleanup_2026-10-23.json](../benchmarks/storage_cleanup_2026-10-23.json).
+
+## Polskie znaki interfejsu (23.10.2026)
+
+- [x] Stały atlas domyślnego fontu TMP zawiera pełny polski alfabet i symbole kontrolek; test sprawdza także niepuste piksele glifów. EditMode: 149/149, kontrola wizualna panelu porównania 179.
