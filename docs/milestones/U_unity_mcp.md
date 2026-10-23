@@ -107,3 +107,8 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 ## Polskie znaki interfejsu (23.10.2026)
 
 - [x] Stały atlas domyślnego fontu TMP zawiera pełny polski alfabet i symbole kontrolek; test sprawdza także niepuste piksele glifów. EditMode: 149/149, kontrola wizualna panelu porównania 179.
+
+## Budynki w pokazie DES/GPS na city_179 (23.10.2026)
+
+- [x] Osobny eksport LoD1 z istniejących 90 arkuszy na obecne 21 kafelków mapy; zgodność SHA i odniesienia wysokości, podstawa uwzględniająca wszystkie LOD oraz granice kafelków.
+- [x] Budynki w obu scenach DES/porównania, niezależny przełącznik B i zachowanie warstwy przy zmianie scenariusza; kontrola Play Mode oraz 560 testów Python / 158 EditMode.

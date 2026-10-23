@@ -23,7 +23,7 @@ import yaml
 
 from krakbus.config import DEFAULT_CONFIG
 from krakbus.logger import setup_logging
-from krakbus.viz.export_osm import _load_terrain
+from krakbus.viz.buildings_ground import city_bbox, load_ground
 from krakbus.viz.export_terrain import LOCAL_CRS, sha256
 from krakbus.viz.geo import ORIGIN_LAT, ORIGIN_LON
 
@@ -109,30 +109,22 @@ def export_buildings(
     buildings,
     out: Path,
     *,
-    terrain_manifest: Path,
+    terrain_manifest: Path | None,
     bbox_2180,
     source: dict,
     sheets: list[str],
     crossing_bbox_edge: int,
     tile_size_m: float,
     base_margin_m: float,
+    city_manifest: Path | None = None,
 ) -> dict:
     """Zapisuje buildings.json i siatki kafelkow; zwraca manifest."""
     import shapely
 
-    terrain = _load_terrain(terrain_manifest, bbox_2180)
-    terrain_dir = Path(terrain_manifest).parent
-    grid, origin_h = terrain["grid_size"], float(terrain["height_origin_m"])
-    heights = np.fromfile(terrain_dir / terrain["heights_file"], dtype="<f4").reshape(
-        grid, grid
-    )
-    valid = np.fromfile(terrain_dir / terrain["valid_file"], dtype="uint8").reshape(
-        grid, grid
-    )
-    rect = (terrain["x_min"], terrain["z_min"], terrain["x_max"], terrain["z_max"])
-    dx, dz = (rect[2] - rect[0]) / (grid - 1), (rect[3] - rect[1]) / (grid - 1)
-    terrain_sha = sha256(Path(terrain_manifest))
-    area = shapely.box(*rect)
+    ground_source = load_ground(terrain_manifest, bbox_2180, city_manifest)
+    rect, origin_h = ground_source.rect, ground_source.height_origin
+    terrain_sha = ground_source.digest
+    area = ground_source.area
 
     counts = {
         "in_bbox": len(buildings),
@@ -149,29 +141,10 @@ def export_buildings(
         if not area.covers(poly):
             counts["skipped_outside_terrain"] += 1
             continue
-        bx0, bz0, bx1, bz1 = poly.bounds
-        # Minimum wezlow komorek przecinanych przez obrys jest dolnym
-        # ograniczeniem liniowej powierzchni terenu pod bryla.
-        c0, c1 = math.floor((bx0 - rect[0]) / dx), math.ceil((bx1 - rect[0]) / dx)
-        r0, r1 = math.floor((bz0 - rect[1]) / dz), math.ceil((bz1 - rect[1]) / dz)
-        c0, r0, c1, r1 = max(c0, 0), max(r0, 0), min(c1, grid - 1), min(r1, grid - 1)
-        # Prostokat ograniczajacy obejmuje tez dziedzince i wklesle luki.
-        # Bierzemy cztery wezly tylko komorek przecinajacych rzeczywista bryle.
-        rows, cols = np.mgrid[r0:r1, c0:c1]
-        cells = shapely.box(
-            rect[0] + cols * dx,
-            rect[1] + rows * dz,
-            rect[0] + (cols + 1) * dx,
-            rect[1] + (rows + 1) * dz,
-        )
-        touched = shapely.intersects(poly, cells)
-        rows, cols = rows[touched], cols[touched]
-        node_rows = rows[:, None] + np.array([0, 0, 1, 1])
-        node_cols = cols[:, None] + np.array([0, 1, 0, 1])
-        if not valid[node_rows, node_cols].all():
+        ground = ground_source.minimum(poly)
+        if ground is None:
             counts["skipped_nodata"] += 1
             continue
-        ground = float(heights[node_rows, node_cols].min())
         base_y = min(b.base_m, ground) - base_margin_m - origin_h
         walls, roof = prism(poly, base_y=base_y, top_y=b.top_m - origin_h)
         centre = poly.centroid
@@ -221,7 +194,10 @@ def export_buildings(
         "origin": {"lat": ORIGIN_LAT, "lon": ORIGIN_LON},
         "local_rect": dict(zip(("x_min", "z_min", "x_max", "z_max"), map(float, rect))),
         "source_bbox": list(bbox_2180),
-        "terrain_manifest_sha256": terrain_sha,
+        "surface_kind": ground_source.kind,
+        (
+            "city_manifest_sha256" if city_manifest else "terrain_manifest_sha256"
+        ): terrain_sha,
         "vertical_datum": "PL-EVRF2007-NH",
         "height_origin_m": origin_h,
         "tile_size_m": tile_size_m,
@@ -278,6 +254,16 @@ def main():
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--out", type=Path)
     parser.add_argument(
+        "--gml-dir",
+        type=Path,
+        help="istniejace rozpakowane arkusze LoD1; bez pobierania ZIP",
+    )
+    parser.add_argument(
+        "--city-manifest",
+        type=Path,
+        help="city.json zamiast pojedynczego terrain.json; wymaga --out",
+    )
+    parser.add_argument(
         "--refresh", action="store_true", help="pobierz archiwum ponownie"
     )
     args = parser.parse_args()
@@ -285,18 +271,44 @@ def main():
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     settings, bbox = config["unity_buildings"], config["unity_terrain"]["bbox"]
     try:
-        archive = Path(settings["zip_path"])
-        source = ensure_zip(
-            settings["url"],
-            archive,
-            expected_sha256=settings.get("zip_sha256"),
-            refresh=args.refresh,
-        )
+        if args.city_manifest:
+            if args.out is None:
+                raise ValueError("--city-manifest wymaga osobnego --out")
+            bbox = city_bbox(args.city_manifest)
+        if args.gml_dir:
+            archive = args.gml_dir
+            files = sorted(archive.glob("*.gml"))
+            if not files:
+                raise ValueError("Brak arkuszy GML w --gml-dir")
+            entries = [
+                {"file": p.name, "sha256": sha256(p), "bytes": p.stat().st_size}
+                for p in files
+            ]
+            source = {
+                "kind": "directory",
+                "directory": str(archive),
+                "files": entries,
+                "sha256": hashlib.sha256(
+                    json.dumps(entries, sort_keys=True).encode()
+                ).hexdigest(),
+                "bytes": sum(e["bytes"] for e in entries),
+            }
+        else:
+            archive = Path(settings["zip_path"])
+            source = ensure_zip(
+                settings["url"],
+                archive,
+                expected_sha256=settings.get("zip_sha256"),
+                refresh=args.refresh,
+            )
         buildings, stats = read_buildings(archive, bbox)
         export_buildings(
             buildings,
             args.out or Path(settings["output_dir"]),
-            terrain_manifest=Path(settings["terrain_manifest"]),
+            terrain_manifest=None
+            if args.city_manifest
+            else Path(settings["terrain_manifest"]),
+            city_manifest=args.city_manifest,
             bbox_2180=bbox,
             source=source | {"dataset": settings["dataset"]},
             sheets=stats["sheets"],

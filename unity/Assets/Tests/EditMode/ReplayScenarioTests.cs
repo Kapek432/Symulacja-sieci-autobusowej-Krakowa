@@ -98,6 +98,23 @@ namespace BusReplay.Tests
             Assert.AreEqual("shock",app.GetLayer("sim").Metadata.RunId,"Preview must not change the active run");
         }
 
+        [Test] public void Building_toggle_and_scenario_switch_keep_the_same_layer()
+        {
+            Setup(true);
+            var buildings=new GameObject("Buildings fixture").AddComponent<BuildingsView>();
+            buildings.transform.SetParent(root.transform);
+            Set(app,"Buildings",buildings);buildings.Visible=false;
+            var controls=ScenarioControls();
+            var button=controls.GetComponentsInChildren<UnityEngine.UI.Button>().Single(b=>b.name=="BuildingsToggle");
+            Assert.IsTrue(button.interactable);button.onClick.Invoke();
+            Assert.IsTrue(app.BuildingsVisible);
+            var gps=app.Fleet;double time=app.Clock.T;
+            Assert.IsTrue(Switch(1));
+            Assert.AreSame(buildings,app.Buildings);Assert.IsTrue(buildings.Visible);
+            Assert.AreSame(gps,app.Fleet);Assert.AreEqual(time,app.Clock.T);
+            button.onClick.Invoke();Assert.IsFalse(buildings.Visible);
+        }
+
         [Test] public void Failed_dropdown_choice_keeps_active_label_and_allows_retry()
         {
             Setup();var controls=ScenarioControls();

@@ -34,3 +34,7 @@ Obie trajektorie obejmują po 246/246 kursów, 6027 zdarzeń i 15 bloków; ekspo
 W kontroli Play Mode potwierdzono rzeczywisty postęp klatek, powrót `Bazowy → Zakłócenie +120 s → Bazowy` i zachowanie GPS, mapy, kamery, pauzy i godziny 07:35. Nazwa scenariusza i run_id mieszczą się w panelu. Pierwsza zmiana scenariusza zajęła około 5 s na komputerze użytym do kontroli; plik jest wczytywany synchronicznie, więc na ten czas odtwarzanie może się zatrzymać. To pomiar pojedynczego przełączenia, nie benchmark FPS.
 
 Rozwinięta lista przechwytuje kliknięcia, więc wybór opcji i kliknięcie poza listą w celu jej zamknięcia nie sterują kamerą ani nie zaznaczają autobusu w tle. Opis `Bazowy` oznacza brak dodatkowego zakłócenia, a nie brak zwykłych opóźnień modelu.
+
+## Budynki na mapie 179
+
+Obie sceny pokazu wczytują również LoD1 z `buildings_city_179/buildings.json`. Odtworzenie z już pobranych arkuszy, warunki zgodności mapy i rozmiar paczki opisano w [UNITY_BUILDINGS.md](UNITY_BUILDINGS.md#sceny-des-i-porównania-na-mapie-city_179). B / „Budynki” przełącza zabudowę niezależnie od OSM, GPS i DES; zmiana scenariusza zachowuje warstwę oraz jej widoczność.

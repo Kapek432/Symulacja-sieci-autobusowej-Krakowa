@@ -61,6 +61,23 @@ Próba w Play Mode (Linux, Unity 6000.6.6f1, MCP), 23.10.2026: konsola „wczyta
 - 64 budynki na krawędzi wycinka i 7 nad dziurą NMT są pominięte; przy krawędziach widać więc przerwy w zabudowie.
 - Lokalny LoD2 z 2017 r. zostaje późniejszą opcją po sprawdzeniu aktualności. Całe miasto (`BusReplayCity`) to osobne zadanie (#10).
 
+
+## Sceny DES i porównania na mapie city_179
+
+`BusReplayDes179` i `BusReplayComparison179` korzystają z osobnego eksportu `buildings_city_179/buildings.json`, dopasowanego do obecnej mapy `city_179/city.json`. Dane LoD1 2024 są już rozpakowane lokalnie w `data/geoportal/LoD1_Krakow_2024/` (90 arkuszy, 571727933 B); nie trzeba ich pobierać ani tworzyć dodatkowej kopii ZIP. Odtworzenie:
+
+```bash
+uv run --group geodata export-buildings --gml-dir data/geoportal/LoD1_Krakow_2024 --city-manifest unity/Assets/StreamingAssets/data/city_179/city.json --out unity/Assets/StreamingAssets/data/buildings_city_179
+```
+
+`--gml-dir` odczytuje istniejące arkusze bez pobierania, a pochodzenie eksportu zawiera listę plików z SHA-256 i wspólny hash tej listy. Bez tej opcji pozostaje wcześniejsze pobieranie ZIP-a. Dla mapy miasta wymagany jest osobny `--out`, aby nie zastąpić paczki starego fragmentu terenu.
+
+Eksport wybiera budynki w obrębie załadowanych kafelków miasta, obsługuje bryły przecinające ich granice i sprawdza sumy plików NMT. Podstawę obniża do minimum węzłów komórek przecinających obrys we wszystkich poziomach LOD, żeby przy zmianie szczegółowości terenu nie pojawiały się szczeliny. Dach pozostaje na zmierzonej wysokości LoD1. `surface_kind: city`, `city_manifest_sha256`, datum i `height_origin_m` wiążą paczkę z konkretną mapą; Unity odrzuca paczkę innej mapy lub o innym odniesieniu wysokości. Po zmianie manifestu miasta należy powtórzyć eksport budynków.
+
+Próba lokalna 23.10.2026: 10792 budynki (109 z dziedzińcami), 310 siatek, 1150833 wierzchołki i 18417048 B plików binarnych. Z prostokąta źródłowego odrzucono 8995 budynków poza rzeczywiście wybranymi kafelkami oraz 223 przecinające krawędź prostokąta źródłowego; w tym eksporcie nie było odrzuceń NoData. To zabudowa obecnej mapy linii 179, a nie całego Krakowa. Kontrola: [raport](benchmarks/city179_buildings_2026-10-23.json).
+
+Przycisk „Budynki” i klawisz B działają niezależnie od mapy OSM, GPS i DES. Zmiana scenariusza nie przebudowuje zabudowy i zachowuje jej widoczność. Pierwotny `BusReplayTerrain` oraz jego mała paczka budynków pozostają osobno dostępne. Renderery siatek korzystają ze standardowego odrzucania poza kadrem; wszystkie siatki tej paczki są w pamięci, bez osobnego streamingu budynków. To lokalny pokaz wycinka 179; rozszerzenie na całe miasto i systematyczny benchmark pozostają w #10.
+
 ## Testy
 
 ```bash

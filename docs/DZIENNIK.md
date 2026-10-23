@@ -32,6 +32,36 @@ Zasady:
 ---
 
 
+## 2026-10-23 — budynki LoD1 w scenach DES i porównania city_179 (U, PR #61)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `45d686be` (integracja main z budynkami i fixami), commit z tym wpisem.
+
+Zrobione:
+
+- Rozszerzono eksport budynków o istniejącą paczkę miasta: sprawdzane są SHA danych NMT, zgodność układu i wysokości, faktyczny obszar wybranych kafelków oraz granice między kafelkami. Podstawy uwzględniają wszystkie LOD terenu; dachy zachowują bezwzględną wysokość LoD1.
+- Dodano odczyt rozpakowanych arkuszy przez `--gml-dir`, z listą SHA źródeł w metadanych. Wykorzystano istniejące 90 arkuszy LoD1 2024 (571727933 B), bez nowej kopii ZIP. Pierwsza próba pobrania ZIP została prawidłowo odrzucona przez walidację: serwer zwrócił HTML „Request Rejected”; następnie użyto istniejących plików GML.
+- Osobna paczka `buildings_city_179` zawiera 10792 budynki, w tym 109 z dziedzińcami, w 310 siatkach: 1150833 wierzchołki, 18417048 B. Obie sceny `BusReplayDes179` i `BusReplayComparison179` wskazują tę paczkę. Przycisk „Budynki” i B są niezależne od OSM, GPS/DES i scenariusza.
+- Zachowano dawny wariant terrain, mały fragment miasta i osobne stare sceny. Zaktualizowano instrukcje, checklistę i [raport kontroli](benchmarks/city179_buildings_2026-10-23.json).
+
+Decyzje:
+
+- Wspólny eksporter brył korzysta z adaptera terenu/miasta. Paczka miasta zapisuje `surface_kind: city` i SHA `city.json`; Unity odrzuca inny rodzaj podłoża, SHA, datum lub odniesienie wysokości. Brak budynków nadal nie zatrzymuje replayu.
+- Budynki w pamięci są grupowane po 250 m i korzystają z odrzucania rendererów poza kadrem; osobny streaming budynków i benchmark całego miasta pozostają poza zakresem pokazu linii 179. Przełączenie scenariusza nie przebudowuje zabudowy.
+
+Sprawdzone:
+
+- RED: trzy nowe testy eksportu miasta i test parsera Unity wykazały brak obsługi city; test katalogu odtworzył wcześniejsze wymaganie ZIP-a. GREEN: 27 testów ingest/eksportu budynków, pełne `uv run pytest -q` 560/560 (137,54 s), Ruff bez uwag oraz Unity EditMode 158/158.
+- Play Mode w obu scenach: miasto gotowe, 10792 budynki i odpowiednio dwie/jedna warstwa replayu, działający przełącznik budynków i niezależne OSM, zachowanie obiektu zabudowy po zmianie scenariusza; porównanie zachowało flotę GPS i godzinę. Z góry/z ukosa bryły pokrywają zabudowę przy AGH i Muzeum Narodowym; polskie litery czytelne. Zrzut lokalny: `unity/Logs/city179-buildings-near.png`.
+- Wszystkie 310 plików siatek mają zgodne SHA. Próbka edytora DES: 2382 postępujące klatki w 8,002 s, wysokość kamery 650 m; to kontrola działania, nie systematyczny benchmark ani gwarancja FPS na pierwszym planie. Podczas pierwszego ładowania odnotowano pojedyncze ostrzeżenie Graphics Ring Buffer; po ponownym uruchomieniu sceny konsola bez błędów i ostrzeżeń.
+- Niezależny przegląd integracji: bez otwartych usterek. Lokalny `ShelterGlass.mat` poza zakresem; cache Unity i surowe dane zachowane.
+
+Otwarte / dalej:
+
+- #10: powtarzalny pokaz i pomiar wydajności, opcjonalnie streaming budynków. Rozszerzenie zabudowy na całe miasto nie jest częścią tego eksportu.
+
+
 
 ## 2026-10-23 — trwałe polskie znaki w interfejsie Unity (U)
 

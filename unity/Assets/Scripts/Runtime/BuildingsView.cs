@@ -31,14 +31,14 @@ namespace BusReplay
             }
         }
 
-        public static BuildingsView Load(string manifestPath, string terrainManifestSha, Material template)
+        public static BuildingsView Load(string manifestPath, string terrainManifestSha, Material template,
+            string surfaceKind="terrain",float? heightOrigin=null)
         {
             if (!File.Exists(manifestPath))
                 throw new ReplayDataException("Brak budynkow LoD1: " + manifestPath +
                     "\nWygeneruj: " + ExportCmd + " (docs/UNITY_BUILDINGS.md)");
             var m = BuildingManifest.Parse(File.ReadAllText(manifestPath));
-            if (m.TerrainManifestSha256 != terrainManifestSha)
-                throw new ReplayDataException("Paczka budynkow zbudowana dla innego terenu; uruchom ponownie " + ExportCmd);
+            m.CheckSurface(surfaceKind,terrainManifestSha,heightOrigin);
             string dir = Path.GetDirectoryName(manifestPath);
             // Najpierw walidacja wszystkich plikow, potem obiekty sceny: zla paczka nie zostawia polowy miasta.
             var data = new List<(BuildingManifest.MeshEntry entry, BuildingMesh mesh)>();

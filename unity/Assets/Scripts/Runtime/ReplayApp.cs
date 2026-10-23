@@ -97,6 +97,7 @@ namespace BusReplay
                     routeMaterial=new Material(route){name="Route (mapa Krakowa)",color=OsmStyle.RouteColor};
                     City=CityView.Load(Path.Combine(dir,cityFile),ground,route);
                     Surface=City.Surface;
+                    if(loadBuildings)LoadBuildings(Path.Combine(dir,buildingsFile));
                     City.Bridges?.BindNetwork(Network);
                     var rig=Camera.main!=null?Camera.main.GetComponent<CameraRig>():null;
                     if(rig!=null)
@@ -320,7 +321,8 @@ namespace BusReplay
             try
             {
                 // Bus.mat to oswietlony URP/Lit; kopie materialow robi BuildingsView.
-                Buildings = BuildingsView.Load(path, Terrain.ManifestSha256, bus);
+                Buildings = City!=null ? BuildingsView.Load(path,City.ManifestSha256,bus,"city",City.Manifest.HeightOrigin) :
+                    BuildingsView.Load(path, Terrain.ManifestSha256, bus);
                 Debug.Log($"BusReplay: wczytano {Buildings.BuildingCount} budynkow LoD1");
             }
             catch (Exception ex)

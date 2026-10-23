@@ -56,6 +56,21 @@ namespace BusReplay.Tests
         static Material Template() => new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
 
         [Test]
+        public void City_manifest_uses_its_own_surface_identity()
+        {
+            var json=Manifest.Replace("\"terrain_manifest_sha256\":\"terrain\"",
+                "\"surface_kind\":\"city\",\"city_manifest_sha256\":\"city\",\"vertical_datum\":\"PL-EVRF2007-NH\",\"height_origin_m\":200");
+            Assert.DoesNotThrow(()=>BuildingManifest.Parse(json));
+            var m=BuildingManifest.Parse(json);
+            Assert.DoesNotThrow(()=>m.CheckSurface("city","city",200));
+            Assert.Throws<ReplayDataException>(()=>m.CheckSurface("terrain","city",200));
+            Assert.Throws<ReplayDataException>(()=>m.CheckSurface("city","other",200));
+            Assert.Throws<ReplayDataException>(()=>m.CheckSurface("city","city",201));
+            Assert.Throws<ReplayDataException>(()=>BuildingManifest.Parse(json.Replace("PL-EVRF2007-NH","other")));
+            Assert.Throws<ReplayDataException>(()=>BuildingManifest.Parse(json.Replace("\"height_origin_m\":200","\"height_origin_m\":null")));
+        }
+
+        [Test]
         public void ParsesManifestFromPython()
         {
             var m = BuildingManifest.Parse(Manifest);
