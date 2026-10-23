@@ -1,0 +1,158 @@
+"""Budynki 3D LoD1 GUGiK (CityGML 2.0, EPSG:2180 + EVRF2007-NH) dla Unity.
+
+Archiwum powiatu (zip z arkuszami GML) czytamy bezposrednio, bez rozpakowania
+ok. 570 MB. Bryla LoD1 to plaski graniastoslup: obrys na wysokosci podstawy i dach
+na wysokosci zmierzonej, obie bezwzgledne w tym samym ukladzie co NMT.
+"""
+
+import json
+import logging
+import re
+import zipfile
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree as ET
+
+from krakbus.ingest.osm import _download
+from krakbus.viz.export_terrain import sha256
+
+log = logging.getLogger(__name__)
+GML = "{http://www.opengis.net/gml}"
+BLDG = "{http://www.opengis.net/citygml/building/2.0}"
+_CORNER = re.compile(r"<gml:(lower|upper)Corner>([^<]+)</gml:")
+
+
+@dataclass(frozen=True)
+class Building:
+    """Budynek LoD1; footprint w EPSG:2180 (wschod, polnoc), wysokosci w EVRF2007-NH."""
+
+    building_id: str
+    footprint: object
+    base_m: float
+    top_m: float
+    measured_height_m: float | None
+
+
+def ensure_zip(
+    url: str, path: Path, *, expected_sha256: str | None, refresh: bool = False
+) -> dict:
+    """Pobiera archiwum, jesli go brak, i zapisuje sidecar z URL, SHA-256 i czasem."""
+    path = Path(path)
+    sidecar = path.with_name(path.name + ".meta.json")
+    if refresh or not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=path.parent, prefix=".lod1-") as temp:
+            candidate = Path(temp) / path.name
+            _download(url, candidate)
+            _check_sha(candidate, expected_sha256)
+            candidate.replace(path)
+        downloaded = datetime.now(UTC).isoformat()
+    elif sidecar.exists():
+        downloaded = json.loads(sidecar.read_text(encoding="utf-8"))[
+            "downloaded_at_utc"
+        ]
+    else:
+        downloaded = datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat()
+    meta = {
+        "url": url,
+        "sha256": _check_sha(path, expected_sha256),
+        "bytes": path.stat().st_size,
+        "downloaded_at_utc": downloaded,
+    }
+    sidecar.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    return meta
+
+
+def _check_sha(path: Path, expected: str | None) -> str:
+    digest = sha256(path)
+    if expected and digest != expected:
+        raise ValueError(
+            f"SHA-256 {path} = {digest}, oczekiwano {expected} (unity_buildings.zip_sha256)"
+        )
+    return digest
+
+
+def _envelope(head: str):
+    corners = dict(_CORNER.findall(head))
+    if set(corners) != {"lower", "upper"}:
+        return None
+    lo, hi = (list(map(float, corners[k].split())) for k in ("lower", "upper"))
+    return lo[0], lo[1], hi[0], hi[1]
+
+
+def _parse_building(el) -> Building:
+    import shapely
+
+    bid = el.get(GML + "id", "?")
+    rings = []
+    for poly in el.iter(GML + "Polygon"):
+        parts = []
+        for pos in poly.iter(GML + "posList"):
+            values = list(map(float, pos.text.split()))
+            parts.append(list(zip(values[0::3], values[1::3], values[2::3])))
+        rings.append(parts)
+    heights = {round(z, 3) for parts in rings for ring in parts for *_, z in ring}
+    if len(heights) != 2:
+        raise ValueError(
+            f"{bid}: oczekiwano podstawy i dachu, wysokosci {sorted(heights)}"
+        )
+    base, top = min(heights), max(heights)
+    footprints = [
+        shapely.Polygon(
+            [(x, y) for x, y, _ in parts[0]],
+            [[(x, y) for x, y, _ in r] for r in parts[1:]],
+        )
+        for parts in rings
+        if all(round(z, 3) == base for ring in parts for *_, z in ring)
+    ]
+    footprint = shapely.make_valid(shapely.union_all(footprints))
+    measured = el.find(BLDG + "measuredHeight")
+    return Building(
+        building_id=bid.removeprefix("ID-"),
+        footprint=footprint,
+        base_m=base,
+        top_m=top,
+        measured_height_m=float(measured.text) if measured is not None else None,
+    )
+
+
+def read_buildings(zip_path: Path, bbox_2180) -> tuple[list[Building], dict]:
+    """Budynki, ktorych obrys lezy w calosci w bbox (xmin, ymin, xmax, ymax)."""
+    import shapely
+
+    clip = shapely.box(*bbox_2180)
+    buildings, sheets, crossing, seen = [], [], 0, set()
+    with zipfile.ZipFile(zip_path) as archive:
+        for name in sorted(n for n in archive.namelist() if n.lower().endswith(".gml")):
+            with archive.open(name) as f:
+                env = _envelope(f.read(8192).decode("utf-8", errors="replace"))
+            if env is not None and not shapely.box(*env).intersects(clip):
+                continue
+            sheets.append(name)
+            with archive.open(name) as f:
+                for _, el in ET.iterparse(f):
+                    if el.tag != BLDG + "Building":
+                        continue
+                    b = _parse_building(el)
+                    el.clear()
+                    if b.building_id in seen:
+                        continue
+                    seen.add(b.building_id)
+                    if clip.covers(b.footprint):
+                        buildings.append(b)
+                    elif clip.intersects(b.footprint):
+                        crossing += 1
+    log.info(
+        "LoD1 %s: %d budynkow w obszarze, %d na krawedzi pominietych (%s)",
+        zip_path,
+        len(buildings),
+        crossing,
+        ", ".join(sheets),
+    )
+    return buildings, {
+        "sheets": sheets,
+        "in_bbox": len(buildings),
+        "crossing_bbox_edge": crossing,
+    }
