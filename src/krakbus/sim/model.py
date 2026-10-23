@@ -7,6 +7,19 @@ from krakbus.sim.noise import Noise
 from krakbus.sim.params import OFF_PEAK, ModelParams, local_params
 
 
+def chronological_increment(
+    step: np.ndarray | float, travel_s: np.ndarray | float, model: ModelParams
+) -> np.ndarray | float:
+    """Ogranicza przyrost po gamma: następny przyjazd >= odjazd + minimum.
+
+    travel_s to rozkładowy czas od odjazdu do kolejnego przyjazdu (bez postoju).
+    None zachowuje równania legacy, również ujemne czasy przejazdu.
+    """
+    if model.min_travel_s is None:
+        return step
+    return np.maximum(step, model.min_travel_s - travel_s)
+
+
 def base_increments(net: Network, noise: Noise, model: ModelParams) -> np.ndarray:
     """Przyrost opoznienia na odcinku wychodzacym z kazdego wiersza `stop_times`, bez skladnika gamma.
 

@@ -101,13 +101,13 @@ Osobna scena `Assets/Scenes/BusReplayDes179.unity` odtwarza wyłącznie symulacj
 Z korzenia repozytorium, przy wyłączonym Play:
 
 ```bash
-# Jeśli nie ma jeszcze wskazanego przebiegu: roboczy pilot na parametrach configs/sim.yaml.
-uv run simulate --date 2026-10-14 --scope pilot --seed 0 --engine simpy
+# Jeśli nie ma jeszcze wskazanego przebiegu: osobny wariant chronologiczny.
+uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_m3_chronological.yaml
 uv run export-network --gtfs data/raw_A/static/GTFS_KRK_A_20261012_123022.zip --routes 179 --out unity/Assets/StreamingAssets/data/des_179
-uv run export-unity --replay --sim 2026-10-14_pilot_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
+uv run export-unity --replay --sim 2026-10-14_179_m3_c1_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
 ```
 
-Ostatnia komenda zapisuje `2026-10-14_pilot_simpy_s0_replay_179.jsonl` i pasujące `.meta.json`, czyli pliki wskazane przez scenę. Dla innego runu trzeba zmienić `ReplayApp.positionsFile`; nazwa zawiera run_id i filtr linii. Bez `--replay` dotychczasowy eksport zdarzeń pozostaje dostępny. Oba tryby nie nadpisują sobie wyników. Dane w `StreamingAssets/data/` i `data/` pozostają lokalne i ignorowane przez Git.
+Ostatnia komenda zapisuje `2026-10-14_179_m3_c1_simpy_s0_replay_179.jsonl` i pasujące `.meta.json`, czyli pliki wskazane przez scenę. Dla innego runu trzeba zmienić `ReplayApp.positionsFile`; nazwa zawiera run_id i filtr linii. Bez `--replay` dotychczasowy eksport zdarzeń pozostaje dostępny. Oba tryby nie nadpisują sobie wyników. Dane w `StreamingAssets/data/` i `data/` pozostają lokalne i ignorowane przez Git.
 
 Trajektoria jedzie ze stałą średnią prędkością na odcinku od odjazdu do kolejnego przyjazdu, proporcjonalnie do długości łamanej `network.json`. To przybliżenie animacji, nie model przyspieszeń ani obserwowana prędkość chwilowa. Oprócz kroku `unity_replay.step_s` (domyślnie 5 s, nadpisywane przez `--step-s`) zapisywane są dokładne czasy wierzchołków łamanej i granic postoju, więc liniowa interpolacja Unity nie ścina zakrętów. Krok nie może przekraczać 120 s, zgodnie z istniejącym limitem luk loadera.
 
@@ -119,11 +119,11 @@ Origin musi odpowiadać wspólnemu układowi, a wersja GTFS sieci musi występow
 
 ### Kontrola lokalnego pilota (23.10.2026)
 
-Aktualizacja kontroli: nowy run z parametrami M3 zmniejszył liczbę niepoprawnych kursów do 15, ale nadal nie spełnia chronologii. Nie zastępuje obecnego demo. Przyczyna, wyniki i decyzja wymagana przed naprawą modelu: [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md).
+Aktualne demo korzysta z osobnego `chronological-v1`: run `2026-10-14_179_m3_c1_simpy_s0`, minimum 1 s wewnątrz obu silników. Eksport przyjął 246/246 kursów i 212672 próbki, bez błędów chronologii ani brakujących odcinków. Parametry M3 stanowią punkt startowy i wymagają ponownej oceny po zmianie równania; zamrożonych wyników nie zastąpiono. Przyczyna i odtworzenie: [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md).
 
-Sprawdzony istniejący run `2026-10-14_pilot_simpy_s0` ma robocze parametry M2 zapisane w swoim `run.json`; nie przedstawia końcowego wyniku kalibracji. Zawiera 246 kursów. W 46 z nich występuje co najmniej jeden przyjazd przed poprzednim odjazdem (łącznie 48 takich odcinków). Eksporter pomija te kursy i zapisuje ich identyfikatory; nie przestawia czasów, nie naprawia modelu i nie łączy sąsiednich kursów przez pominięty fragment. Dla pozostałych 200 kursów powstało 166371 próbek, 15 bloków pojazdów i brak brakujących odcinków sieci. Sieć 179 obejmuje 47 słupków i 47 odcinków bez zastępczych prostych. Powtórna symulacja na zmienionych parametrach może dać inne liczby.
+Historyczny run `2026-10-14_pilot_simpy_s0` ma robocze parametry M2 zapisane w swoim `run.json`; nie przedstawia końcowego wyniku kalibracji. Zawiera 246 kursów. W 46 z nich występuje co najmniej jeden przyjazd przed poprzednim odjazdem (łącznie 48 takich odcinków). Eksporter pomija te kursy i zapisuje ich identyfikatory; nie przestawia czasów, nie naprawia modelu i nie łączy sąsiednich kursów przez pominięty fragment. Dla pozostałych 200 kursów powstało 166371 próbek, 15 bloków pojazdów i brak brakujących odcinków sieci. Sieć 179 obejmuje 47 słupków i 47 odcinków bez zastępczych prostych. Powtórna symulacja na zmienionych parametrach może dać inne liczby.
 
-W Unity sprawdzono postęp klatek i zegara, 13 widocznych pojazdów przy t=1791955808, pauzę, wznowienie, wybór autobusu oraz seek w obie strony. Dla bloku `20261013_1|179-07` powrót do tej chwili przywrócił X/Z=1425,45/−3647,75. Trzy czasy przyjazdów z surowego `events.parquet` (1791955804,6046014; 1791956013,9411213; 1791956236,7920976) dały po seek pozycję słupka i pozycję modelu z błędem 0 m przy precyzji float Unity. Testy syntetyczne obejmują również postój, zakręt, zmianę kursu, brak geometrii, nakładające się kursy i przejazd po północy. Kontrola eksportu i animacji nie jest walidacją statystyczną modelu.
+Dla historycznego M2 w Unity sprawdzono postęp klatek i zegara, 13 widocznych pojazdów przy t=1791955808, pauzę, wznowienie, wybór autobusu oraz seek w obie strony. Dla bloku `20261013_1|179-07` powrót do tej chwili przywrócił X/Z=1425,45/−3647,75. Trzy czasy przyjazdów z surowego `events.parquet` (1791955804,6046014; 1791956013,9411213; 1791956236,7920976) dały po seek pozycję słupka i pozycję modelu z błędem 0 m przy precyzji float Unity. Testy syntetyczne obejmują również postój, zakręt, zmianę kursu, brak geometrii, nakładające się kursy i przejazd po północy. Kontrola eksportu i animacji nie jest walidacją statystyczną modelu.
 
 Porównanie GPS i DES na wspólnym zegarze oraz instrukcję sceny `BusReplayComparison179` opisuje [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
 

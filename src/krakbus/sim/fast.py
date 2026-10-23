@@ -2,7 +2,12 @@
 
 import numpy as np
 
-from krakbus.sim.model import base_increments, loop_departure, trip_l_min
+from krakbus.sim.model import (
+    base_increments,
+    chronological_increment,
+    loop_departure,
+    trip_l_min,
+)
 from krakbus.sim.network import Network, chain_order
 from krakbus.sim.noise import Noise
 from krakbus.sim.params import ModelParams
@@ -51,7 +56,12 @@ def run_fast(
     row_start = trips["row_start"].to_numpy()
     n_rows = trips["n_rows"].to_numpy()
     trip_of_row = np.repeat(np.arange(len(trips)), n_rows)
-    off = _offsets(base_increments(net, noise, model), trip_of_row, row_start)
+    inc = base_increments(net, noise, model)
+    has = net.stop_times["seg_id"].to_numpy() >= 0
+    inc[has] = chronological_increment(
+        inc[has], net.stop_times["t_s"].to_numpy(float)[has], model
+    )
+    off = _offsets(inc, trip_of_row, row_start)
     last_row = row_start + n_rows - 1
     layover = trips["layover_in_s"].to_numpy(float)
     l_min = trip_l_min(net, model)

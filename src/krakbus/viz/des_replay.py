@@ -222,6 +222,8 @@ def build_positions(
         "schema_version": 1,
         "source": "sim",
         "run_id": run["run_id"],
+        "model_variant": run.get("model_variant", "legacy"),
+        "min_travel_s": run.get("model", {}).get("min_travel_s"),
         "seed": run["seed"],
         "service_date": run["service_date"],
         "gtfs": gtfs,

@@ -52,6 +52,19 @@ class ModelParams:
     loop: LoopParams
     gamma: float
     routes: dict[str, RouteParams] = field(default_factory=dict)
+    min_travel_s: float | None = None
+
+    def __post_init__(self) -> None:
+        if self.min_travel_s is not None and (
+            not math.isfinite(self.min_travel_s) or self.min_travel_s <= 0
+        ):
+            raise ValueError(
+                "min_travel_s musi być skończone i dodatnie albo null (legacy)"
+            )
+
+    @property
+    def variant(self) -> str:
+        return "legacy" if self.min_travel_s is None else "chronological-v1"
 
 
 @dataclass(frozen=True)
@@ -81,6 +94,9 @@ def _model(raw: dict, periods: dict[str, tuple[int, int]]) -> ModelParams:
             delta_sd_s=float(loop["delta_sd_s"]),
         ),
         gamma=float(raw["gamma"]),
+        min_travel_s=(
+            None if raw.get("min_travel_s") is None else float(raw["min_travel_s"])
+        ),
         routes={
             str(route): _route(local, periods)
             for route, local in raw.get("routes", {}).items()

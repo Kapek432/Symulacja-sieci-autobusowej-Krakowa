@@ -386,7 +386,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: BusReplay::BusReplay.ReplayApp
   networkFile: des_179/network.json
   positionsFile: des_179/obs_179.jsonl
-  comparisonFile: des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl
+  comparisonFile: des_179/2026-10-14_179_m3_c1_simpy_s0_replay_179.jsonl
   speed: 10
   busDisplayScale: 2
   loadTerrain: 0

@@ -1,6 +1,6 @@
 # Chronologia DES 179 — kontrola przed aktualizacją replayu
 
-Stan: 23.10.2026, po scaleniu #60 (`2ba27cda`). Celem kontroli jest zastąpienie roboczego przebiegu M2 aktualnym przebiegiem M3 bez ukrywania problemów modelu w eksporcie lub Unity. Oba dotychczasowe pliki replayu i ustawienia scen pozostawiono bez zmian.
+Stan: 23.10.2026, po scaleniu #60 (`2ba27cda`). Celem kontroli jest zastąpienie roboczego przebiegu M2 aktualnym przebiegiem M3 bez ukrywania problemów modelu w eksporcie lub Unity. Historyczne pliki replayu zachowano. Po zatwierdzeniu wariantu chronologicznego obie sceny wskazują nowy, osobny przebieg opisany poniżej.
 
 ## Wykonany przebieg
 
@@ -62,10 +62,24 @@ print(bad[['trip_id', 'stop_id', 'travel_s']].to_string(index=False))
 PY
 ```
 
-## Decyzja wymagana przed zmianą modelu
+## Wdrożony wariant chronologiczny (23.10.2026)
 
-Proponowany wariant chronologiczny ogranicza czas każdego odcinka do co najmniej 1 s, wewnątrz silnika, przed propagacją do dalszych przystanków i pętli. Minimum jest techniczne i konfigurowalne; nie jest empirycznym pomiarem najszybszego przejazdu. Musi działać spójnie w SimPy i szybkiej ścieżce oraz mieć regresję z silnym ujemnym przyrostem, kontrolę pętli i równoważności silników.
+Użytkownik zatwierdził osobny `chronological-v1`. `model.min_travel_s: null` (lub brak pola) zachowuje historyczne równania; skończona dodatnia wartość włącza minimum. Konfiguracja [179_m3_chronological.yaml](../configs/replay/179_m3_chronological.yaml) ustawia 1 s. To techniczne minimum, bez interpretacji jako realistyczny czas przejazdu całego odcinka. Odcinki o czasie 1 s mogą w animacji wyglądać jak gwałtowny skok; kolejnym etapem jest ponowna ocena i ewentualna kalibracja tego wariantu.
 
-Taka zmiana definiuje inny wariant modelu. Propozycja zakłada zachowanie domyślnego wariantu historycznego, jawne oznaczenie nowego wariantu w konfiguracji i metadanych, osobne przebiegi i brak nadpisywania zamrożonych wyników M3–M5. Parametry M3 byłyby punktem startowym nowego wariantu; wcześniejsza ocena kalibracji i walidacji nie przechodzi na niego automatycznie. Obecnie wariantu nie wdrożono i nie podłączono niepoprawnego przebiegu M3 do scen Unity.
+Dla rozkładowego czasu od odjazdu do następnego przyjazdu `t_s` i przyrostu opóźnienia `step` silnik stosuje `step = max(step, min_travel_s - t_s)`. Ograniczenie następuje po sprzężeniu gamma, przed aktualizacją opóźnienia; uwzględnia postój rozkładowy, wpływa na następne przystanki i regułę pętli. Działa w SimPy, fast (nadal tylko gamma=0) oraz oddzielnym silniku interakcji. Eksporter i `to_events` nie przesuwają zdarzeń po symulacji. Metadane przebiegu zapisują `model_variant` i pełny model, a metadane replayu również `min_travel_s`.
 
-Kontrola bazowa repozytorium przed ewentualną zmianą modelu: `uv run pytest -q`, 518/518 zaliczonych.
+Konfiguracja jest osobną, zamrożoną kopią rozwiązania global → grupa → linia dla 179. Hashe jej pliku i źródeł M3 są w [raporcie nowego wariantu](benchmarks/des179_chronological_v1_2026-10-23.json). Nie zmieniano rejestru `configs/calib` ani zamrożonych wyników M3–M5. Parametry M3 są tu punktem startowym; ich wcześniejsza ocena kalibracji i walidacji nie przechodzi automatycznie na zmienione równanie.
+
+Odtworzenie z korzenia repozytorium, przy wyłączonym Play (symulację uruchomić tylko przy braku tego runu; dla nowego eksperymentu użyć nowej nazwy zakresu):
+
+```bash
+uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_m3_chronological.yaml
+uv run export-unity --replay --sim 2026-10-14_179_m3_c1_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
+```
+
+- Każdy z seedów 0–4: 246 kursów, 6027 zdarzeń, 15 bloków; zero odcinków poniżej minimum i zero nakładających się kursów bloku. Dokładnie 1 s osiągnęło odpowiednio 16/27/20/13/19 odcinków. Równoważność obu silników: maksymalny błąd zapisanych czasów 2,3842 × 10⁻⁷ s.
+- Seed 0: eksport przyjął 246/246 kursów (zamiast 231/246 dla M3 legacy i 200/246 dla M2), 212672 próbki, zero brakujących odcinków i rozłączonych transferów. Wszystkie 15 bloków ma trajektorie.
+- `BusReplayDes179` i `BusReplayComparison179` wskazują `2026-10-14_179_m3_c1_simpy_s0_replay_179.jsonl`; pierwotne pliki danych pozostają lokalnie dostępne. Wskazanie runu jest osobne od sceny małego fragmentu miasta, której nie zmieniano.
+- Regresje obejmują ujemny przyrost, wpływ na pętlę, postój, gamma, silnik interakcji, zachowanie legacy, konfigurację i pochodzenie replayu. Pełny zestaw: `uv run pytest -q` — 532/532 zaliczonych; `uv run ruff check src tests` — bez uwag.
+
+Kontrola Unity: w obu scenach załadowano 15 trajektorii DES, miasto było gotowe, klatki i zegar postępowały. Przy 07:30:08 widocznych było 14 DES; porównanie pokazało również 13 GPS. Panel mieści nowy run_id. W samodzielnym DES trzy przyjazdy bloku `20261013_1|179-07` (słupki 8144/8411/8412, czasy 1791955819,1720331 / 1791955899,8465276 / 1791955941,2077036) zgodziły się po seek z pozycją słupków z błędem 0 m w precyzji float Unity. To kontrola animacji i eksportu, nie walidacja statystyczna wariantu.

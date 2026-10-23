@@ -32,6 +32,33 @@ Zasady:
 ---
 
 
+## 2026-10-23 — osobny wariant chronologiczny DES i pełny replay 179 (M2/U)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Dodano opcjonalne `model.min_travel_s`, walidację dodatniego minimum i jawne `model_variant` w metadanych przebiegu/eksportu. Minimum działa wewnątrz SimPy, fast oraz silnika interakcji, po gamma i przed propagacją na dalsze przystanki oraz pętle.
+- Utworzono `configs/replay/179_m3_chronological.yaml` z minimum 1 s i osobny run `2026-10-14_179_m3_c1_simpy_s0`. Obie sceny DES/porównania wskazują nowy plik; małego fragmentu miasta nie zmieniano. Instrukcja i pochodzenie w [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md), hashe i liczby w `docs/benchmarks/des179_chronological_v1_2026-10-23.json`.
+
+Decyzje:
+
+- Wdrożono zatwierdzony przez użytkownika `chronological-v1`; 1 s jest technicznym minimum, a nie empirycznym czasem przejazdu. Dla `null` lub braku pola pozostaje legacy. Parametry M3 są punktem startowym wymagającym ponownej oceny; rejestru i zamrożonych wyników M3–M5 nie zmieniano.
+- Nie poprawiamy timestampów po symulacji. Korekta zmienia dynamikę opóźnień; stare runy i pliki replayu zachowano, dane pozostają poza Gitem.
+
+Sprawdzone:
+
+- Dzień 14.10.2026, 179, seedy 0–4: po 246 kursów / 6027 zdarzeń / 15 bloków; zero odcinków poniżej 1 s i zero nakładających się kursów bloku. SimPy/fast: maksymalna różnica 2,3842 × 10⁻⁷ s. Odtworzenie: `uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_m3_chronological.yaml` (warianty `--seed` i `--engine` zgodnie z raportem).
+- Seed 0: eksport 246/246 kursów, 212672 próbki, zero niepoprawnych kursów, brakujących odcinków i rozłączonych transferów. Unity: obie sceny ładują run, postęp klatek/zegara, 14 widocznych DES o 07:30:08, 13 GPS w porównaniu; trzy przyjazdy zgadzają się z pozycjami słupków (0 m błędu float).
+- `uv run pytest -q`: 532/532 zaliczonych; `uv run ruff check src tests`: bez uwag. Niezależny przegląd nie zgłosił usterek.
+
+Otwarte / dalej:
+
+- Ponowna ocena kalibracji/walidacji nowego wariantu i skoków animacji na odcinkach ograniczonych do 1 s. Następne zaplanowane zadanie: #44 (przełączanie scenariuszy), później #10 (powtarzalne demo/pomiar).
+
+
 ## 2026-10-23 — diagnoza luk DES 179 na aktualnych parametrach M3 (M2/U)
 
 **Kto:** Kacper Lipiec

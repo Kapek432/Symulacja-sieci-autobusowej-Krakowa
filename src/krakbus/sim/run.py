@@ -140,6 +140,7 @@ def simulate(
         "elapsed_s": round(time.perf_counter() - t0, 3),
         "engine_s": round(engine_s, 4),
         "model": asdict(sim_cfg.model),
+        "model_variant": sim_cfg.model.variant,
     }
     return ev, meta
 
