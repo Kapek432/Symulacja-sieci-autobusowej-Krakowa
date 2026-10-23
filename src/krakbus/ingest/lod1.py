@@ -9,6 +9,7 @@ import json
 import logging
 import re
 import zipfile
+import zlib
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -47,6 +48,7 @@ def ensure_zip(
             candidate = Path(temp) / path.name
             _download(url, candidate)
             _check_sha(candidate, expected_sha256)
+            _validate_zip(candidate)
             candidate.replace(path)
         downloaded = datetime.now(UTC).isoformat()
     elif sidecar.exists():
@@ -63,6 +65,40 @@ def ensure_zip(
     }
     sidecar.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta
+
+
+def _validate_zip(path: Path) -> None:
+    """Sprawdza CRC i XML arkuszy CityGML przed podmiana dzialajacego cache."""
+    try:
+        with zipfile.ZipFile(path) as archive:
+            broken = archive.testzip()
+            if broken is not None:
+                raise ValueError(f"LoD1: niezgodne CRC pliku {broken}")
+            sheets = [
+                i
+                for i in archive.infolist()
+                if not i.is_dir() and i.filename.lower().endswith(".gml")
+            ]
+            if not sheets:
+                raise ValueError("LoD1: archiwum nie zawiera arkuszy GML")
+            for sheet in sheets:
+                with archive.open(sheet) as stream:
+                    events = ET.iterparse(stream, events=("start", "end"))
+                    _, root = next(events)
+                    if root.tag != "{http://www.opengis.net/citygml/2.0}CityModel":
+                        raise ValueError(f"LoD1: {sheet.filename} nie jest CityGML 2.0")
+                    for event, element in events:
+                        if event == "end":
+                            element.clear()
+    except (
+        zipfile.BadZipFile,
+        ET.ParseError,
+        RuntimeError,
+        NotImplementedError,
+        EOFError,
+        zlib.error,
+    ) as exc:
+        raise ValueError(f"LoD1: nieprawidlowe archiwum lub arkusz GML: {exc}") from exc
 
 
 def _check_sha(path: Path, expected: str | None) -> str:

@@ -126,14 +126,14 @@ def test_building_without_two_heights_is_rejected(tmp_path):
         lod1.read_buildings(path, (-1, -1, 11, 11))
 
 
-def test_ensure_zip_checks_sha_and_writes_sidecar(tmp_path, monkeypatch):
+def test_ensure_zip_checks_sha_and_writes_sidecar(tmp_path, monkeypatch, archive):
     def fake_download(url, path):
-        path.write_bytes(b"zip-bytes")
+        path.write_bytes(archive.read_bytes())
 
     monkeypatch.setattr(lod1, "_download", fake_download)
     path = tmp_path / "lod1" / "1261.zip"
     meta = lod1.ensure_zip("https://example/1261.zip", path, expected_sha256=None)
-    assert path.read_bytes() == b"zip-bytes"
+    assert path.read_bytes() == archive.read_bytes()
     assert meta["url"] == "https://example/1261.zip" and len(meta["sha256"]) == 64
     sidecar = json.loads(
         (path.parent / "1261.zip.meta.json").read_text(encoding="utf-8")
@@ -151,3 +151,72 @@ def test_ensure_zip_checks_sha_and_writes_sidecar(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError, match="SHA-256"):
         lod1.ensure_zip("https://example/1261.zip", path, expected_sha256="0" * 64)
+
+
+@pytest.mark.parametrize("kind", ["html", "crc", "no_gml", "xml", "wrong_root", "sha"])
+def test_refresh_rejects_bad_candidate_without_replacing_cache(
+    tmp_path, monkeypatch, archive, kind
+):
+    path = tmp_path / "cached.zip"
+    path.write_bytes(archive.read_bytes())
+    lod1.ensure_zip("https://example/1261.zip", path, expected_sha256=None)
+    sidecar = path.with_name(path.name + ".meta.json")
+    original, original_meta = path.read_bytes(), sidecar.read_bytes()
+    candidate = tmp_path / "candidate.zip"
+    if kind == "html":
+        candidate.write_bytes(b"<html>server maintenance</html>")
+    elif kind == "sha":
+        candidate.write_bytes(archive.read_bytes())
+    else:
+        with zipfile.ZipFile(candidate, "w", compression=zipfile.ZIP_STORED) as z:
+            if kind == "no_gml":
+                z.writestr("readme.txt", "no CityGML here")
+            else:
+                text = sheet([], "0 0 0", "1 1 1")
+                if kind == "xml":
+                    text = text[:-12]
+                elif kind == "wrong_root":
+                    text = "<html>server maintenance</html>"
+                z.writestr("1261_C.gml", text)
+        if kind == "crc":
+            data = candidate.read_bytes().replace(b"CityModel", b"CityNodel", 1)
+            candidate.write_bytes(data)
+    monkeypatch.setattr(
+        lod1, "_download", lambda url, dst: dst.write_bytes(candidate.read_bytes())
+    )
+    with pytest.raises(ValueError):
+        lod1.ensure_zip(
+            "https://example/1261.zip",
+            path,
+            expected_sha256="0" * 64 if kind == "sha" else None,
+            refresh=True,
+        )
+    assert path.read_bytes() == original
+    assert sidecar.read_bytes() == original_meta
+
+
+def test_valid_refresh_replaces_cache_and_metadata(tmp_path, monkeypatch, archive):
+    path = tmp_path / "cached.zip"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("old.gml", sheet([], "0 0 0", "1 1 1"))
+    old = lod1.ensure_zip("https://example/1261.zip", path, expected_sha256=None)
+    monkeypatch.setattr(
+        lod1, "_download", lambda url, dst: dst.write_bytes(archive.read_bytes())
+    )
+    new = lod1.ensure_zip(
+        "https://example/1261.zip", path, expected_sha256=None, refresh=True
+    )
+    assert path.read_bytes() == archive.read_bytes()
+    assert new["sha256"] != old["sha256"]
+    assert json.loads(path.with_name(path.name + ".meta.json").read_text()) == new
+
+
+def test_invalid_first_download_leaves_no_cache(tmp_path, monkeypatch):
+    path = tmp_path / "cached.zip"
+    monkeypatch.setattr(
+        lod1, "_download", lambda url, dst: dst.write_bytes(b"<html>unavailable</html>")
+    )
+    with pytest.raises(ValueError):
+        lod1.ensure_zip("https://example/1261.zip", path, expected_sha256=None)
+    assert not path.exists()
+    assert not path.with_name(path.name + ".meta.json").exists()
