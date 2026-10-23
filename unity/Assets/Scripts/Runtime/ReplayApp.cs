@@ -15,6 +15,7 @@ namespace BusReplay
         public string positionsFile = "obs_peak30.jsonl";
         public string comparisonFile = "";
         public float speed = 10f;
+        public float busDisplayScale = 1f;
         public bool loadTerrain;
         public bool loadCity;
         public string cityFile = "city_krakow/city.json";
@@ -122,6 +123,7 @@ namespace BusReplay
                     layer.Fleet=new GameObject("Fleet "+layer.Source).AddComponent<BusFleet>();
                     layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,Comparing);
                 }
+                SetBusDisplayScale(busDisplayScale);
                 Fleet=layers[0].Fleet;
                 // GPS window anchors the comparison. If GPS is unavailable, DES defines the window.
                 Clock = new PlaybackClock(Positions.TMin, Positions.TMax, speed);
@@ -176,6 +178,15 @@ namespace BusReplay
         }
 
         public ReplayLayer GetLayer(string source)=>layers.Find(layer=>layer.Source==source);
+        public void SetBusDisplayScale(float scale)
+        {
+            if(scale!=1f&&scale!=2f&&scale!=4f)throw new ArgumentOutOfRangeException(nameof(scale));
+            busDisplayScale=scale;
+            foreach(var layer in layers)
+                foreach(var view in layer.Fleet.Views.Values)view.SetDisplayScale(scale);
+            TimeChanged?.Invoke();
+        }
+
         public void SetSourceVisible(string source,bool shown)
         {
             var layer=GetLayer(source);if(layer==null)return;

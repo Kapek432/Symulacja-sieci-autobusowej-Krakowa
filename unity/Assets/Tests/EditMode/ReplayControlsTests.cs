@@ -103,6 +103,42 @@ namespace BusReplay.Tests
             Assert.AreEqual(10,app.Fleet.Views["bus"].Current.Pos.x);
         }
 
+        [Test] public void Bus_size_button_scales_both_fleets_and_hidden_source_without_advancing_paused_time()
+        {
+            Setup();app.comparisonFile="sim.jsonl";
+            ((List<ReplayApp.ReplayLayer>)app.Layers)[0].Metadata.Source="obs";
+            var go=new GameObject("Second fleet");go.transform.SetParent(root.transform);
+            var fleet=go.AddComponent<BusFleet>();
+            fleet.Init(app.Positions,null,metadata:new PositionsMeta{Source="sim"},showSource:true);
+            ((List<ReplayApp.ReplayLayer>)app.Layers).Add(new ReplayApp.ReplayLayer{
+                Positions=app.Positions,Metadata=new PositionsMeta{Source="sim"},Fleet=fleet});
+            fleet.Tick(100,true);app.Clock.Paused=true;
+            app.SetSourceVisible("sim",false);
+            var controls=Controls();
+            var button=controls.GetComponentsInChildren<Button>().Single(b=>b.name=="BusSize");
+            foreach(float size in new[]{2f,4f,1f})
+            {
+                button.onClick.Invoke();
+                foreach(var layer in app.Layers)
+                {
+                    var view=layer.Fleet.Views["bus"];
+                    Assert.AreEqual(Vector3.one*size,view.transform.localScale);
+                    Assert.AreEqual(new Vector3(0,0,0),view.transform.position);
+                    var collider=view.GetComponent<BoxCollider>();
+                    Assert.GreaterOrEqual(collider.size.x*collider.transform.lossyScale.x,5*size-.001f);
+                }
+                var line=fleet.Views["bus"].GetComponentInChildren<LineRenderer>(true);
+                Assert.AreEqual(4,line.positionCount);
+                Assert.AreEqual(12*size,line.transform.TransformVector(line.GetPosition(0)).z,.001f);
+                Assert.AreEqual(100,app.Clock.T);
+                Assert.IsTrue(app.Clock.Paused);
+                Assert.IsFalse(fleet.gameObject.activeInHierarchy);
+                StringAssert.Contains("×"+size,button.GetComponentInChildren<TMP_Text>().text);
+            }
+            app.SetSourceVisible("sim",true);
+            Assert.IsTrue(fleet.Views["bus"].gameObject.activeInHierarchy);
+        }
+
         [Test] public void Seeking_to_same_time_restores_identical_bus_state_from_either_direction()
         {
             Setup();

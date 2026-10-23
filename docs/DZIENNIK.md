@@ -32,6 +32,30 @@ Zasady:
 ---
 
 
+## 2026-10-23 — regulacja widoczności autobusów w porównaniu (U, #9)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Dodano przycisk „Autobusy ×1/×2/×4” w scenie porównania GPS/DES, z domyślnym ×2 w `BusReplayComparison179`. Powiększają się modele, oznaczenia źródła i opóźnienia oraz obszary kliknięcia.
+- Rozmiar dotyczy obu flot, również ukrytej warstwy; zmiana podczas pauzy zachowuje pozycje i czas. Domyślny rozmiar pozostałych scen pozostaje ×1, a skalowanie znaczników zależne od kamery działa nadal.
+
+Decyzje:
+
+- Wspólny mnożnik zachowuje porównywalną widoczność źródeł. ×2 i ×4 są pomocą do prezentacji; nie oznaczają rzeczywistych wymiarów pojazdów.
+
+Sprawdzone:
+
+- Unity EditMode: 128/128. Nowy test najpierw wykazał brak przycisku, następnie sprawdził cykl ×1→×2→×4→×1, obie floty, ukryte DES, obszar kliknięcia, romb źródła, pauzę i zachowanie pozycji/czasu.
+- Unity Play: start ×2, przyciskiem ×2→×4→×1→×2, zgodny rozmiar GPS/DES i niezmienne pozycje oraz czas. Sprawdzono zrzut z czytelnymi przyciskami. Konsola bez błędów i ostrzeżeń.
+
+Otwarte / dalej:
+
+- Powiększone modele mogą się nakładać przy bliskich pozycjach; ×1 przywraca zwykłe wymiary modeli.
+
 ## 2026-10-23 — wycinek mapy dla porównania 179 (U, #9)
 
 **Kto:** Kacper Lipiec

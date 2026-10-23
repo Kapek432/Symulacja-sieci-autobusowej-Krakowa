@@ -388,6 +388,7 @@ MonoBehaviour:
   positionsFile: des_179/obs_179.jsonl
   comparisonFile: des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl
   speed: 10
+  busDisplayScale: 2
   loadTerrain: 0
   loadCity: 1
   cityFile: city_179/city.json

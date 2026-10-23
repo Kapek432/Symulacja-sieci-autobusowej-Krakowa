@@ -42,6 +42,7 @@ namespace BusReplay
         TMP_Text pauseLabel;
         Image osmImage;
         Button gpsButton,desButton;
+        TMP_Text busSizeLabel;
         bool lastPaused;
         float lastSpeed = -1;
 
@@ -67,8 +68,11 @@ namespace BusReplay
             if(app.Comparing)
             {
                 panel.sizeDelta=new Vector2(980,220);
-                gpsButton=MakeButton("GpsToggle","GPS — koło",24,440,158);
-                desButton=MakeButton("DesToggle","DES — romb",480,470,158);
+                gpsButton=MakeButton("GpsToggle","GPS — koło",24,310,158);
+                desButton=MakeButton("DesToggle","DES — romb",346,310,158);
+                var sizeButton=MakeButton("BusSize","Autobusy ×1",668,288,158);
+                busSizeLabel=sizeButton.GetComponentInChildren<TMP_Text>();
+                sizeButton.onClick.AddListener(()=>app.SetBusDisplayScale(app.busDisplayScale==4?1:app.busDisplayScale*2));
                 gpsButton.onClick.AddListener(()=>{var layer=app.GetLayer("obs");if(layer!=null)app.SetSourceVisible("obs",!layer.Shown);});
                 desButton.onClick.AddListener(()=>{var layer=app.GetLayer("sim");if(layer!=null)app.SetSourceVisible("sim",!layer.Shown);});
             }
@@ -192,6 +196,7 @@ namespace BusReplay
             if (app == null || app.Clock == null || timeline == null) return;
             timeline.SetValueWithoutNotify((float)app.Clock.NormalizedTime);
             RefreshSource(gpsButton,"obs","GPS — koło");RefreshSource(desButton,"sim","DES — romb");
+            if(busSizeLabel!=null)busSizeLabel.text="Autobusy ×"+app.busDisplayScale;
             if (osmImage != null) osmImage.color = app.OsmVisible ? activeColor : idleColor;
             if (lastSpeed != app.Clock.Speed || lastPaused != app.Clock.Paused)
             {
