@@ -6,7 +6,12 @@ import numpy as np
 import simpy
 
 from krakbus.sim.boundary import boundary_starts
-from krakbus.sim.model import base_increments, loop_departure, trip_l_min
+from krakbus.sim.model import (
+    base_increments,
+    chronological_increment,
+    loop_departure,
+    trip_l_min,
+)
 from krakbus.sim.network import chain_order, select_trips
 from krakbus.sim.noise import draw_noise
 from krakbus.sim.run import simulate, to_events
@@ -113,6 +118,7 @@ def run_interactions(net, sel, noise, model, starts, policy):
                     "direction": direction[p],
                 }
                 yield env.timeout(max(0.0, departure_clock - env.now))
+                step = chronological_increment(step, st.t_s.iloc[j], model)
                 d += block + step
             end_delay = result.arrival_delay[first[p] + count[p] - 1]
 
@@ -176,4 +182,5 @@ def simulate_with_interactions(
         "clock_clamps": result.clock_clamps,
         "max_clock_clamp_s": result.max_clock_clamp_s,
         "model": asdict(config.model),
+        "model_variant": config.model.variant,
     }

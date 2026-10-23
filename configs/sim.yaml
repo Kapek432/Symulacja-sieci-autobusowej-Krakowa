@@ -11,6 +11,8 @@ periods:
   szczyt_pop: [15, 18]
 
 model:
+  # null = historyczne równania; dodatnie sekundy = osobny chronological-v1
+  min_travel_s: null
   # dryf a_p [s na minute rozkladowego czasu odcinka]; ok. 3,6 s/min to dryf mediany z M1
   drift_s_per_min: {szczyt_rano: 3.5, szczyt_pop: 4.5, poza: 3.0}
   # efekt dnia e_d ~ N(0, sd), jedna wartosc na przebieg

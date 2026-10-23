@@ -29,6 +29,10 @@ namespace BusReplay.Core
         [JsonProperty("schema_version")] public int SchemaVersion;
         [JsonProperty("origin")] public OriginData Origin;
         [JsonProperty("terrain_manifest_sha256")] public string TerrainManifestSha256;
+        [JsonProperty("surface_kind")] public string SurfaceKind="terrain";
+        [JsonProperty("city_manifest_sha256")] public string CityManifestSha256;
+        [JsonProperty("vertical_datum")] public string VerticalDatum;
+        [JsonProperty("height_origin_m")] public float? HeightOrigin;
         [JsonProperty("attribution")] public string Attribution;
         [JsonProperty("license")] public string License;
         [JsonProperty("counts")] public CountsData Counts;
@@ -43,8 +47,12 @@ namespace BusReplay.Core
                 throw new ReplayDataException("buildings.json: nieprawidlowy schema_version");
             if (m.Origin == null || Math.Abs(m.Origin.lat - 50.0617) > 1e-7 || Math.Abs(m.Origin.lon - 19.9373) > 1e-7)
                 throw new ReplayDataException("buildings.json: origin niezgodny z ukladem replayu");
-            if (string.IsNullOrEmpty(m.TerrainManifestSha256) || m.Meshes == null)
-                throw new ReplayDataException("buildings.json: brak terrain_manifest_sha256 lub meshes");
+            if (m.Meshes == null || (m.SurfaceKind!="terrain" && m.SurfaceKind!="city") ||
+                string.IsNullOrEmpty(m.SurfaceKind=="city"?m.CityManifestSha256:m.TerrainManifestSha256))
+                throw new ReplayDataException("buildings.json: brak lub nieprawidlowe odniesienie terenu albo meshes");
+            if(m.SurfaceKind=="city" && (m.VerticalDatum!="PL-EVRF2007-NH" ||
+                !m.HeightOrigin.HasValue || !float.IsFinite(m.HeightOrigin.Value)))
+                throw new ReplayDataException("buildings.json: niezgodne odniesienie wysokosci miasta");
             foreach (var e in m.Meshes)
             {
                 if (e == null || e.Vertices < 0 || e.WallIndices < 0 || e.RoofIndices < 0 ||
@@ -55,6 +63,14 @@ namespace BusReplay.Core
                     throw new ReplayDataException("buildings.json: pliki musza lezec w katalogu manifestu");
             }
             return m;
+        }
+
+        public void CheckSurface(string kind,string digest,float? heightOrigin=null)
+        {
+            if(SurfaceKind!=kind || (kind=="city"?CityManifestSha256:TerrainManifestSha256)!=digest)
+                throw new ReplayDataException("Paczka budynkow zbudowana dla innego terenu; uruchom ponownie uv run --group geodata export-buildings");
+            if(kind=="city" && (!heightOrigin.HasValue || Math.Abs(HeightOrigin.Value-heightOrigin.Value)>.0001f))
+                throw new ReplayDataException("Budynki maja inne odniesienie wysokosci niz miasto");
         }
     }
 

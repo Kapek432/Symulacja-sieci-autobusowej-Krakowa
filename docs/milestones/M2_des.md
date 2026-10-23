@@ -100,3 +100,11 @@ Przy γ=0 pojazdy są niezależne poza łańcuchem i polem `u`, więc dobę da s
 - Nie hardcodować 179 w środku silnika (tylko w configu scope).
 - Nie blokować M2 na perfekcyjnym M1: szkielet i testy zerowego szumu idą na samym GTFS.
 - Dwie ścieżki obliczeń bez testu równoważności = dwa różne modele; test jest warunkiem użycia fast w kalibracji.
+
+## Kontrola chronologii po integracji z Unity (23.10.2026)
+
+[Audyt 179](../DES_179_CHRONOLOGY.md) wykazał ujemne czasy odcinków w zapisanych wynikach M2 i w nowym przebiegu na parametrach M3, mimo zgodności obu silników. Domknięcie dotychczasowej implementacji nie jest potwierdzeniem fizycznej chronologii wszystkich zdarzeń. Po zatwierdzeniu wdrożono osobny, opcjonalny `chronological-v1` z minimum 1 s; zamrożonych wyników M3–M5 nie zmieniano. Parametry M3 wymagają ponownej oceny w nowym równaniu.
+
+- [x] Minimum odcinka wewnątrz SimPy, fast i wariantu interakcji, z propagacją przez pętle i zachowanym domyślnym legacy (23.10).
+- [x] Pilot 179, seedy 0–4: brak odcinków poniżej 1 s i nakładania bloków, równoważność silników do 1e-6 s; seed 0 eksport 246/246 kursów i aktualizacja obu scen replayu.
+- [ ] Ponowna ocena kalibracji i walidacji wariantu chronologicznego; dotychczasowe wyniki dotyczą legacy.

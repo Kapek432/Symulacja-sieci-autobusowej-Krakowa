@@ -1,0 +1,47 @@
+# chronological-v1: minimum techniczne 1 s; parametry M3 wymagają ponownej oceny.
+# Źródła i hashe: docs/DES_179_CHRONOLOGY.md. Rejestru M3 nie modyfikujemy.
+scopes:
+  179_m3_c1:
+  - '179'
+model:
+  drift_s_per_min:
+    szczyt_rano: 3.5
+    szczyt_pop: 4.5
+    poza: 3.0
+  day_effect_sd_s: 1.5219844308832202
+  u:
+    spatial: independent
+    window_s: 900
+    sigma_s: 26.944233466059703
+    rho: 0.7329296895039855
+  eta:
+    df: 3.0
+    scale_s: 15.0
+  loop:
+    l_min_s: 60.0
+    delta_mean_s: 20.0
+    delta_sd_s: 20.0
+  gamma: 0.0
+  routes:
+    '179':
+      drift_s_per_min:
+        szczyt_rano: 8.357888920915759
+        szczyt_pop: 6.226051020129748
+        poza: 11.181509504964874
+      eta:
+        df: 6.245660312020325
+        scale_s: 4.329936436126144
+      loop:
+        l_min_s: 47.752033656813445
+        delta_mean_s: 27.747165035566415
+        delta_sd_s: 45.76277836396174
+  min_travel_s: 1.0
+boundary: observed
+seed: 0
+periods:
+  szczyt_rano:
+  - 7
+  - 9
+  szczyt_pop:
+  - 15
+  - 18

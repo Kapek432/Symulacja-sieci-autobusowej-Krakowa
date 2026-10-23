@@ -32,6 +32,192 @@ Zasady:
 ---
 
 
+## 2026-10-23 — budynki LoD1 w scenach DES i porównania city_179 (U, PR #61)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `45d686be` (integracja main z budynkami i fixami), commit z tym wpisem.
+
+Zrobione:
+
+- Rozszerzono eksport budynków o istniejącą paczkę miasta: sprawdzane są SHA danych NMT, zgodność układu i wysokości, faktyczny obszar wybranych kafelków oraz granice między kafelkami. Podstawy uwzględniają wszystkie LOD terenu; dachy zachowują bezwzględną wysokość LoD1.
+- Dodano odczyt rozpakowanych arkuszy przez `--gml-dir`, z listą SHA źródeł w metadanych. Wykorzystano istniejące 90 arkuszy LoD1 2024 (571727933 B), bez nowej kopii ZIP. Pierwsza próba pobrania ZIP została prawidłowo odrzucona przez walidację: serwer zwrócił HTML „Request Rejected”; następnie użyto istniejących plików GML.
+- Osobna paczka `buildings_city_179` zawiera 10792 budynki, w tym 109 z dziedzińcami, w 310 siatkach: 1150833 wierzchołki, 18417048 B. Obie sceny `BusReplayDes179` i `BusReplayComparison179` wskazują tę paczkę. Przycisk „Budynki” i B są niezależne od OSM, GPS/DES i scenariusza.
+- Zachowano dawny wariant terrain, mały fragment miasta i osobne stare sceny. Zaktualizowano instrukcje, checklistę i [raport kontroli](benchmarks/city179_buildings_2026-10-23.json).
+
+Decyzje:
+
+- Wspólny eksporter brył korzysta z adaptera terenu/miasta. Paczka miasta zapisuje `surface_kind: city` i SHA `city.json`; Unity odrzuca inny rodzaj podłoża, SHA, datum lub odniesienie wysokości. Brak budynków nadal nie zatrzymuje replayu.
+- Budynki w pamięci są grupowane po 250 m i korzystają z odrzucania rendererów poza kadrem; osobny streaming budynków i benchmark całego miasta pozostają poza zakresem pokazu linii 179. Przełączenie scenariusza nie przebudowuje zabudowy.
+
+Sprawdzone:
+
+- RED: trzy nowe testy eksportu miasta i test parsera Unity wykazały brak obsługi city; test katalogu odtworzył wcześniejsze wymaganie ZIP-a. GREEN: 27 testów ingest/eksportu budynków, pełne `uv run pytest -q` 560/560 (137,54 s), Ruff bez uwag oraz Unity EditMode 158/158.
+- Play Mode w obu scenach: miasto gotowe, 10792 budynki i odpowiednio dwie/jedna warstwa replayu, działający przełącznik budynków i niezależne OSM, zachowanie obiektu zabudowy po zmianie scenariusza; porównanie zachowało flotę GPS i godzinę. Z góry/z ukosa bryły pokrywają zabudowę przy AGH i Muzeum Narodowym; polskie litery czytelne. Zrzut lokalny: `unity/Logs/city179-buildings-near.png`.
+- Wszystkie 310 plików siatek mają zgodne SHA. Próbka edytora DES: 2382 postępujące klatki w 8,002 s, wysokość kamery 650 m; to kontrola działania, nie systematyczny benchmark ani gwarancja FPS na pierwszym planie. Podczas pierwszego ładowania odnotowano pojedyncze ostrzeżenie Graphics Ring Buffer; po ponownym uruchomieniu sceny konsola bez błędów i ostrzeżeń.
+- Niezależny przegląd integracji: bez otwartych usterek. Lokalny `ShelterGlass.mat` poza zakresem; cache Unity i surowe dane zachowane.
+
+Otwarte / dalej:
+
+- #10: powtarzalny pokaz i pomiar wydajności, opcjonalnie streaming budynków. Rozszerzenie zabudowy na całe miasto nie jest częścią tego eksportu.
+
+
+
+## 2026-10-23 — trwałe polskie znaki w interfejsie Unity (U)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+- Dodano statyczny atlas `Replay UI SDF` na bazie istniejącego Liberation Sans i ustawiono go jako domyślny font TMP. Atlas zawiera 218 znaków, w tym pełny polski alfabet w obu wielkościach oraz symbole przycisków i opisów scenariuszy.
+- Dodano test regresji sprawdzający obecność zapisanych glifów, ich niepuste prostokąty i rzeczywiste piksele atlasu dla polskich liter i symboli sterowania.
+
+Decyzje:
+- Polskie litery są zapisane w głównym atlasie, ponieważ dynamiczny atlas zastępczy był pusty, a komponenty nadal pamiętały odwołania do jego glifów. Statyczny atlas usuwa zależność tych napisów od dynamicznego fontu zastępczego. Zachowano istniejącą czcionkę źródłową i jej licencję.
+
+Sprawdzone:
+- Przed poprawką: 148/149 testów EditMode, nowy test wykazał brak zapisanego glifu „ą”. Po poprawce: 149/149 testów przez Unity MCP, bez pominięć.
+- Ponownie uruchomiono `BusReplayComparison179` i wizualnie sprawdzono „Zakłócenie”, „Opóźnienie może”, „dalszą trasę”, „GPS — koło” oraz „Od początku”; zrzut lokalny `unity/Logs/polish-font-fixed.png`. Kontrolki używają `Replay UI SDF`.
+
+Otwarte / dalej:
+- Cache Unity pozostał nietknięty; podgląd sceny został ponownie uruchomiony.
+
+
+## 2026-10-23 — porządkowanie lokalnych duplikatów i nieużywanych eksportów (U/N)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** dokumentacja w commicie z tym wpisem; lokalne dane są ignorowane przez Git.
+
+Zrobione:
+
+- Po zgodzie użytkownika zdeduplikowano 6353 dodatkowe kopie identycznych plików w przetworzonych danych kalibracji, walidacji, scenariuszy i eksportów: 1851608502 bajty. Użyto kopii APFS copy-on-write, które współdzielą bloki danych, lecz zachowują niezależność późniejszych zapisów i wszystkie dotychczasowe ścieżki.
+- Usunięto nieużywaną generację mapy `city_krakow/generations/6551d1a0402474440296` oraz stare JSONL/meta replayów `2026-10-14_pilot_simpy_s0` i `2026-10-14_179_m3_c1_simpy_s0`. Źródłowe zdarzenia symulacji zachowano; nagłówki usuniętych eksportów zarchiwizowano w lokalnym audycie. Aktywne sceny i katalog scenariuszy nie wskazywały tych plików.
+- Pomiar wolnego miejsca przed i po operacji: wzrost o 2088960000 bajtów (około 2,1 GB); wynik obejmuje też bieżącą aktywność systemu. Podsumowanie: `docs/benchmarks/storage_cleanup_2026-10-23.json`; pełny plan, hashe i dziennik operacji: `data/processed/cleanup_audit/2026-10-23/`.
+
+Decyzje:
+
+- Zgodnie z doprecyzowaniem użytkownika Unity pozostało otwarte; nie usuwano `unity/Library`, `unity/Temp` ani `unity/Logs`. Zachowano także surowe dane, środowisko `.venv`, historię `.git`, aktywne generacje obu map i bieżącą parę scenariuszy.
+- Współdzielenie bloków APFS zamiast twardych dowiązań zachowuje niezależne pliki raportów również przy późniejszym zapisie. Przed operacją potwierdzono działanie copy-on-write na plikach próbnych, a każdą podmianę wykonano atomowo po sprawdzeniu SHA256.
+
+Sprawdzone:
+
+- 6353 podmienione pliki mają tę samą zawartość SHA256 co przed operacją; żadnego nie pominięto z powodu zmiany w trakcie audytu. Hash obu aktywnych replayów i manifestów map pozostał zgodny.
+- Pełne `check_coverage` obu aktywnych paczek: `city_krakow` 397 kafelków i `city_179` 21 kafelków, kompletne pliki i zgodne sumy kontrolne. Unity nadal działało w Play Mode na `BusReplayComparison179`, z gotową mapą i obiema warstwami.
+- Sprawdzono 738 migawek: 734 zgodne. W czterech archiwalnych raportach M4 występował już brak `compare/pairs.csv` (corridor/weekend, final/reviewed); plików tych nie podmieniano ani nie usuwano w porządkowaniu. Nie wykryto niezgodności wprowadzonych przez tę operację.
+
+Otwarte / dalej:
+
+- Osobno można odtworzyć cztery brakujące CSV archiwalnych raportów M4, z kontrolą oczekiwanych SHA. Nie zmieniano manifestów ani wyników eksperymentów, aby ukryć te istniejące wcześniej braki.
+
+
+## 2026-10-23 — lista wyboru i opisy scenariuszy w Unity (#44, PR #61)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Cykliczny przycisk zastąpiono listą rozwijaną `Scenariusz do wczytania`, opisem wybranego wariantu i przyciskiem `Wczytaj`. W obu scenach 179 dodano opisy: bazowy pozostawia zwykłe opóźnienia modelu, a zakłócenie oznacza dodatkowe 120 s na odcinku Konopnickiej → Jubilat w godzinach 07:00–07:30.
+- Podpis `Aktywny` i run_id odnoszą się do rzeczywiście wczytanego przebiegu, niezależnie od podglądu na liście. Wybranie aktywnego wariantu wyłącza zbędne ponowne wczytanie; błędne wczytanie zachowuje podgląd do ponowienia próby. Instrukcję zaktualizowano w [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md).
+
+Decyzje:
+
+- Sam wybór opcji pokazuje opis; dopiero jawne `Wczytaj` zmienia flotę. Pozwala to zrozumieć wariant przed kilkusekundowym wczytywaniem i odróżnić wybór od aktywnego stanu. Rozwinięta lista blokuje sterowanie światem, także przy kliknięciu poza nią w celu zamknięcia.
+
+Sprawdzone:
+
+- Unity EditMode: 148/148 zaliczonych, w tym nowe regresje podglądu bez zmiany floty, jawnego zastosowania, aktywnej etykiety i ponowienia po błędzie. Niezależny przegląd bez otwartych usterek.
+- Play Mode `BusReplayComparison179`: widoczne obie opcje i pełny opis, wybór zakłócenia pozostawia bazowy run, a `Wczytaj` przełącza DES przy zachowaniu GPS, pauzy i godziny 07:35. Etykieta aktywnego wariantu aktualizuje się, przycisk wyłącza się po zastosowaniu; rozwinięta lista blokuje wejście mapy. Postęp klatek potwierdzony, konsola bez błędów i ostrzeżeń.
+- Obie sceny mają te same opisane warianty; zmiana dotyczy UI i konfiguracji scen, bez ponownej generacji danych ani zmiany modelu. Cache fontu wygenerowany przez edytor pominięto.
+
+Otwarte / dalej:
+
+- #10: powtarzalny pokaz i pomiar płynności; synchroniczne wczytywanie eksportu pozostaje jak w poprzednim etapie.
+
+
+## 2026-10-23 — przełączanie scenariuszy 179 bez restartu Unity (#44)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Dodano przycisk `Scenariusz` w `BusReplayDes179` i `BusReplayComparison179`: `Bazowy` / `Zakłócenie +120 s`, podpis aktywnego runu i wymiana floty DES bez przebudowy mapy ani GPS. Kamera, pauza, prędkość, aktualna godzina, skala i widoczność DES są zachowane; zaznaczenie starego DES jest zamykane.
+- Dodano odtwarzalny generator `uv run python -m krakbus.viz.scenario_demo`, dwie sparowane trajektorie chronological-v1 dla 179, dnia 14.10.2026 i seeda 0. Użyto istniejącej mechaniki S2: +120 s do u na odcinku 10560 → 11248 w oknach 07:00–07:30. Instrukcja w [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md), pochodzenie i wyniki w `docs/benchmarks/unity_scenarios_2026-10-23.json`.
+- Dodano SHA256 JSONL przed wymianą, zgodność pary/seeda/modelu/minimum/GTFS/origin/daty/czasu oraz komunikat pozostawiający działającą flotę przy błędzie. Zakres zegara i podpisy aktualizują się; zakres wykluczający bieżącą godzinę jest odrzucany bez automatycznego przesunięcia czasu.
+
+Decyzje:
+
+- Scenariusz jest przygotowywany w Pythonie; C# przełącza eksporty. Historycznych wyników i rejestrów M3–M5 nie modyfikowano. Parametry M3 w wariancie chronologicznym nadal wymagają ponownej oceny; pojedyncza para służy demonstracji, nie wnioskowaniu statystycznemu.
+- Dane pozostają lokalne i ignorowane przez Git; generator nie nadpisuje istniejącej pary. Nie zmieniano sceny małego fragmentu miasta.
+
+Sprawdzone:
+
+- Oba warianty: po 246/246 kursów, 6027 zdarzeń, 15 bloków i 212672 próbek; brak odcinków poniżej 1 s i błędów chronologii. Cztery przejazdy odcinka zostały eksponowane, zmieniły się 32 zdarzenia w czterech kursach, maksymalna różnica opóźnienia 120 s.
+- `uv run pytest -q`: 533/533 zaliczonych; `uv run ruff check src tests`: bez uwag. Unity EditMode: 146/146 zaliczonych. Regresje obejmują powrót do bazowego przebiegu, zachowanie zegara/GPS, niezgodność metadanych, brak pliku, uszkodzone wiersze, ucięcie na granicy JSONL i zakres wykluczający bieżącą godzinę.
+- Play Mode w obu scenach: postęp klatek, działający przycisk, zachowana godzina 07:35 i kamera, prawidłowa nazwa/run_id. W porównaniu zachowano tę samą flotę GPS i mapę, a powrót przywrócił bazową pozycję/opóźnienie. Samodzielny DES zachował flotę przy celowym braku pliku i poprawnie przełączył się po przywróceniu konfiguracji. Konsola bez błędów; oczekiwane ostrzeżenie z celowego testu braku pliku. Niezależny przegląd bez otwartych usterek po poprawce SHA.
+
+Otwarte / dalej:
+
+- #10: powtarzalny pokaz i pomiar płynności. Wczytanie pełnego eksportu jest synchroniczne; jedno przełączenie trwało 4952 ms na tym komputerze i chwilowo zatrzymuje odtwarzanie. To pojedynczy pomiar, bez wniosku o FPS. Przy przyszłym rozszerzeniu katalogu warto rozważyć cache lub wczytywanie w tle.
+
+
+## 2026-10-23 — osobny wariant chronologiczny DES i pełny replay 179 (M2/U)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Dodano opcjonalne `model.min_travel_s`, walidację dodatniego minimum i jawne `model_variant` w metadanych przebiegu/eksportu. Minimum działa wewnątrz SimPy, fast oraz silnika interakcji, po gamma i przed propagacją na dalsze przystanki oraz pętle.
+- Utworzono `configs/replay/179_m3_chronological.yaml` z minimum 1 s i osobny run `2026-10-14_179_m3_c1_simpy_s0`. Obie sceny DES/porównania wskazują nowy plik; małego fragmentu miasta nie zmieniano. Instrukcja i pochodzenie w [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md), hashe i liczby w `docs/benchmarks/des179_chronological_v1_2026-10-23.json`.
+
+Decyzje:
+
+- Wdrożono zatwierdzony przez użytkownika `chronological-v1`; 1 s jest technicznym minimum, a nie empirycznym czasem przejazdu. Dla `null` lub braku pola pozostaje legacy. Parametry M3 są punktem startowym wymagającym ponownej oceny; rejestru i zamrożonych wyników M3–M5 nie zmieniano.
+- Nie poprawiamy timestampów po symulacji. Korekta zmienia dynamikę opóźnień; stare runy i pliki replayu zachowano, dane pozostają poza Gitem.
+
+Sprawdzone:
+
+- Dzień 14.10.2026, 179, seedy 0–4: po 246 kursów / 6027 zdarzeń / 15 bloków; zero odcinków poniżej 1 s i zero nakładających się kursów bloku. SimPy/fast: maksymalna różnica 2,3842 × 10⁻⁷ s. Odtworzenie: `uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_m3_chronological.yaml` (warianty `--seed` i `--engine` zgodnie z raportem).
+- Seed 0: eksport 246/246 kursów, 212672 próbki, zero niepoprawnych kursów, brakujących odcinków i rozłączonych transferów. Unity: obie sceny ładują run, postęp klatek/zegara, 14 widocznych DES o 07:30:08, 13 GPS w porównaniu; trzy przyjazdy zgadzają się z pozycjami słupków (0 m błędu float).
+- `uv run pytest -q`: 532/532 zaliczonych; `uv run ruff check src tests`: bez uwag. Niezależny przegląd nie zgłosił usterek.
+
+Otwarte / dalej:
+
+- Ponowna ocena kalibracji/walidacji nowego wariantu i skoków animacji na odcinkach ograniczonych do 1 s. Następne zaplanowane zadanie: #44 (przełączanie scenariuszy), później #10 (powtarzalne demo/pomiar).
+
+
+## 2026-10-23 — diagnoza luk DES 179 na aktualnych parametrach M3 (M2/U)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem.
+
+Zrobione:
+
+- Wygenerowano osobny przebieg `2026-10-14_pilot_m3_replay_v1_simpy_s0` z rozwiązanych warstw rejestru M3 dla 179, bez ponownego dopasowania i bez nadpisywania runu M2.
+- Kontrola chronologii wykazała zmianę 46 → 15 niepoprawnych kursów; próbny eksport M3 przyjął 231/246 kursów. Opis przyczyny, pochodzenie modeli i odtworzenie w [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md), mały raport JSON w `docs/benchmarks/`.
+
+Decyzje:
+
+- Nie podłączono niepoprawnego przebiegu M3 do Unity. Zegar procesu SimPy nie cofa się, lecz zapisane opóźnienia nie są dostosowane do ograniczenia zegara; szybka ścieżka odtwarza tę samą nieograniczoną rekurencję.
+- Wdrożenie jawnego wariantu chronologicznego z konfigurowalnym minimum czasu przejazdu wymaga osobnej decyzji metodologicznej. Zamrożone modele i wyniki M3–M5 pozostają zachowane; nie uznajemy parametrów M3 za ponownie skalibrowane po zmianie równania.
+
+Sprawdzone:
+
+- M2, seed 0: 48 ujemnych odcinków / 46 kursów, minimum −408,368 s. M3, seed 0: 15 ujemnych odcinków / 15 kursów, minimum −31,859 s; wszystkie odpowiadają dodatniemu rozkładowemu czasowi 60 s, bez nakładania kursów bloku.
+- M3, seedy 0–4: odpowiednio 15/21/17/13/19 niepoprawnych kursów. SimPy i fast dla seed 0: maksymalna różnica zapisanych czasów 2,3842 × 10⁻⁷ s.
+- `uv run pytest -q`: bazowo 518/518 zaliczonych; ta kontrola nie obejmowała dotychczas chronologii wynikowych czasów przejazdu.
+
+Otwarte / dalej:
+
+- Wybór wariantu naprawy modelu, regresje chronologii i ponowna ocena wyników; do tego czasu aktualizacja plików scen i realizacja przełączania scenariuszy pozostają odłożone.
+
 ## 2026-10-23 — poprawki review budynków LoD1 (U, PR #62)
 
 **Kto:** Kacper Lipiec

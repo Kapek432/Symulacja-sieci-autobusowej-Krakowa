@@ -6,10 +6,16 @@ namespace BusReplay
     /// <summary>Maly, nieblokujacy komunikat u gory ekranu; replay dziala dalej (w odroznieniu od ErrorOverlay).</summary>
     public static class NoticeOverlay
     {
+        public static void Clear()
+        {
+            var existing=GameObject.Find("NoticeOverlay");
+            if(existing==null)return;
+            if(Application.isPlaying)Object.Destroy(existing);else Object.DestroyImmediate(existing);
+        }
+
         public static void Show(string msg)
         {
-            var existing = GameObject.Find("NoticeOverlay");
-            if (existing != null) Object.Destroy(existing);
+            Clear();
             var canvas = HudView.CreateCanvas(null, "NoticeOverlay", 900);
             var text = HudView.MakeText(canvas.transform, "Text", 20, TextAlignmentOptions.Top);
             text.text = msg;

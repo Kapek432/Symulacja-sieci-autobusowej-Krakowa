@@ -12,6 +12,7 @@ namespace BusReplay
     public class CityView : MonoBehaviour
     {
         public CityManifest Manifest {get;private set;}
+        public string ManifestSha256 {get;private set;}
         public CitySurface Surface {get;private set;}
         public bool Ready {get;private set;}
         public int OverviewCount=>overview.Count;
@@ -46,6 +47,8 @@ namespace BusReplay
             var manifest=CityManifest.Parse(File.ReadAllText(manifestPath));
             var go=new GameObject("KrakowCity");var view=go.AddComponent<CityView>();
             view.Manifest=manifest;view.root=Path.GetDirectoryName(manifestPath);
+            using(var sha=System.Security.Cryptography.SHA256.Create())
+                view.ManifestSha256=BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(manifestPath))).Replace("-","").ToLowerInvariant();
             if(manifest.Generation!=null) view.root=Path.Combine(view.root,CityManifest.SafePath(manifest.Generation));
             view.Surface=new CitySurface(manifest.Bounds,manifest.TileSize);
             view.groundMaterial=ground;view.osmMaterial=osm;

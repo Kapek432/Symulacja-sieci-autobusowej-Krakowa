@@ -1,0 +1,41 @@
+{
+  "surface_kind": "city",
+  "city_manifest_sha256": "07602dc15bc87e2d10cb3f278ae1f5a7970b1ffb8964d955c516f77c0d639ed1",
+  "height_origin_m": 200.0,
+  "vertical_datum": "PL-EVRF2007-NH",
+  "counts": {
+    "in_bbox": 19787,
+    "crossing_bbox_edge": 223,
+    "skipped_nodata": 0,
+    "skipped_outside_terrain": 8995,
+    "exported": 10792,
+    "with_courtyards": 109
+  },
+  "date": "2026-10-23",
+  "scene_names": [
+    "BusReplayDes179",
+    "BusReplayComparison179"
+  ],
+  "mesh_count": 310,
+  "vertices": 1150833,
+  "binary_bytes": 18417048,
+  "verified_meshes": 310,
+  "source_directory": "data/geoportal/LoD1_Krakow_2024",
+  "source_files": 90,
+  "source_sha256": "4b8d3414bb8a9d6473b2567679d19a799b9ba7e7fecd673e6fbd677b2ada9325",
+  "source_bytes": 571727933,
+  "python_tests_passed": 560,
+  "unity_tests_passed": 158,
+  "city_tile_count": 21,
+  "visual_verification": "Both scenes ready, building toggle independent from OSM, scenarios preserve building identity and visibility; comparison preserves GPS and time.",
+  "notes": "A single Graphics Ring Buffer allocation warning was observed during initial Play loading; steady FPS sample is a local sanity check, not a full benchmark.",
+  "frame_progress_sample": {
+    "scene": "BusReplayDes179",
+    "seconds": 8.001575583002705,
+    "frames": 2382,
+    "averageFps": 297.69137031710954,
+    "height": 650.0,
+    "buildings": 10792,
+    "interpretation": "8-second local editor sample verifying advancing Play frames; not a foreground or systematic performance benchmark."
+  }
+}

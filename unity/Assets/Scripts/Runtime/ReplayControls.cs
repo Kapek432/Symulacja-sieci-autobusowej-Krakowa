@@ -42,7 +42,10 @@ namespace BusReplay
         TMP_Text pauseLabel;
         Image osmImage, buildingsImage;
         Button gpsButton,desButton;
-        TMP_Text busSizeLabel;
+        TMP_Text busSizeLabel,scenarioDescription,scenarioActive,scenarioRunLabel,rangeStart,rangeEnd;
+        TMP_Dropdown scenarioDropdown;
+        Button scenarioLoad;
+        int lastActiveScenarioIndex=-2;
         bool lastPaused;
         float lastSpeed = -1;
 
@@ -81,6 +84,27 @@ namespace BusReplay
                 desButton.onClick.AddListener(()=>{var layer=app.GetLayer("sim");if(layer!=null)app.SetSourceVisible("sim",!layer.Shown);});
             }
 
+            if(app.scenarios.Length>0)
+            {
+                panel.sizeDelta=new Vector2(980,420);
+                var heading=HudView.MakeText(panel,"ScenarioHeading",18,TextAlignmentOptions.MidlineLeft);
+                Place(heading.rectTransform,24,388,932,24);heading.text="Scenariusz do wczytania";
+                scenarioDropdown=MakeScenarioDropdown();
+                scenarioLoad=MakeButton("ScenarioLoad","Wczytaj",756,200,340);
+                scenarioLoad.onClick.AddListener(()=>
+                {
+                    scenarioDropdown.Hide();
+                    app.SwitchScenario(scenarioDropdown.value);
+                    Refresh();
+                });
+                scenarioDescription=HudView.MakeText(panel,"ScenarioDescription",21,TextAlignmentOptions.TopLeft);
+                Place(scenarioDescription.rectTransform,24,264,932,66);
+                scenarioActive=HudView.MakeText(panel,"ScenarioActive",20,TextAlignmentOptions.MidlineLeft);
+                Place(scenarioActive.rectTransform,24,236,932,24);
+                scenarioRunLabel=HudView.MakeText(panel,"ScenarioRun",17,TextAlignmentOptions.MidlineLeft);
+                Place(scenarioRunLabel.rectTransform,24,208,932,24);
+            }
+
             var pause = MakeButton("Pause", "Pauza", 24, 130);
             pause.onClick.AddListener(() => { app.Clock.Paused = !app.Clock.Paused; Refresh(); });
             pauseLabel = pause.GetComponentInChildren<TMP_Text>();
@@ -105,10 +129,36 @@ namespace BusReplay
 
             timeline = MakeTimeline();
             timeline.onValueChanged.AddListener(value => app.SeekNormalized(value));
-            MakeTimeLabel("RangeStart", app.Clock.TMin, TextAlignmentOptions.MidlineLeft, 24);
-            MakeTimeLabel("RangeEnd", app.Clock.TMax, TextAlignmentOptions.MidlineRight, 656);
+            rangeStart=MakeTimeLabel("RangeStart", app.Clock.TMin, TextAlignmentOptions.MidlineLeft, 24);
+            rangeEnd=MakeTimeLabel("RangeEnd", app.Clock.TMax, TextAlignmentOptions.MidlineRight, 656);
             app.TimeChanged += Refresh;
             Refresh();
+        }
+
+        TMP_Dropdown MakeScenarioDropdown()
+        {
+            var go=TMP_DefaultControls.CreateDropdown(new TMP_DefaultControls.Resources());
+            go.name="ScenarioDropdown";go.transform.SetParent(panel,false);
+            Place((RectTransform)go.transform,24,340,716,44);
+            go.GetComponent<Image>().color=idleColor;
+            var dropdown=go.GetComponent<TMP_Dropdown>();
+            dropdown.navigation=new Navigation{mode=Navigation.Mode.None};
+            dropdown.captionText.fontSize=25;dropdown.captionText.color=Color.white;
+            dropdown.itemText.fontSize=25;dropdown.itemText.color=Color.white;
+            dropdown.template.GetComponent<Image>().color=new Color(.08f,.10f,.14f,1);
+            var item=dropdown.itemText.transform.parent.GetComponent<Toggle>();
+            ((RectTransform)item.transform).sizeDelta=new Vector2(0,44);
+            ((RectTransform)item.transform.parent).sizeDelta=new Vector2(0,48);
+            item.targetGraphic.color=idleColor;item.graphic.color=activeColor;
+            var colors=item.colors;colors.highlightedColor=new Color(.60f,.85f,1);colors.selectedColor=colors.highlightedColor;item.colors=colors;
+            dropdown.template.sizeDelta=new Vector2(0,Mathf.Min(220,app.scenarios.Length*44+8));
+            var arrow=go.transform.Find("Arrow");arrow.GetComponent<Image>().enabled=false;
+            var arrowText=HudView.MakeText(arrow,"ArrowText",24,TextAlignmentOptions.Center);Stretch(arrowText.rectTransform);arrowText.text="v";
+            dropdown.ClearOptions();
+            foreach(var choice in app.scenarios)dropdown.options.Add(new TMP_Dropdown.OptionData(choice.name));
+            dropdown.SetValueWithoutNotify(Mathf.Max(0,app.ScenarioIndex));dropdown.RefreshShownValue();
+            dropdown.onValueChanged.AddListener(_=>Refresh());
+            return dropdown;
         }
 
         Button MakeButton(string name, string label, float x, float width,float y=94)
@@ -151,11 +201,12 @@ namespace BusReplay
             return slider;
         }
 
-        void MakeTimeLabel(string name, double time, TextAlignmentOptions alignment, float x)
+        TMP_Text MakeTimeLabel(string name, double time, TextAlignmentOptions alignment, float x)
         {
             var label = HudView.MakeText(panel, name, 22, alignment);
             Place(label.rectTransform, x, 4, 300, 30);
             label.text = PlaybackClock.LocalHms(time, app.Positions.LocalOffsetS);
+            return label;
         }
 
         static RectTransform ImageRect(Transform parent, string name, Color color)
@@ -193,7 +244,7 @@ namespace BusReplay
             GetScreenRects(screenRects);
             if (selection != null) selection.GetScreenRects(screenRects);
             Vector2 position = mouse.position.ReadValue();
-            bool over = screenRects.Exists(rect => rect.Contains(position));
+            bool over = (scenarioDropdown!=null&&scenarioDropdown.IsExpanded)||screenRects.Exists(rect => rect.Contains(position));
             bool pressed = mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame;
             bool held = mouse.leftButton.isPressed || mouse.rightButton.isPressed || mouse.middleButton.isPressed;
             pointerGate.Update(over, pressed, held);
@@ -206,6 +257,23 @@ namespace BusReplay
             if (app == null || app.Clock == null || timeline == null) return;
             timeline.SetValueWithoutNotify((float)app.Clock.NormalizedTime);
             RefreshSource(gpsButton,"obs","GPS — koło");RefreshSource(desButton,"sim","DES — romb");
+            if(rangeStart!=null)rangeStart.text=PlaybackClock.LocalHms(app.Clock.TMin,app.Positions.LocalOffsetS);
+            if(rangeEnd!=null)rangeEnd.text=PlaybackClock.LocalHms(app.Clock.TMax,app.Positions.LocalOffsetS);
+            if(scenarioDropdown!=null)
+            {
+                int active=app.ScenarioIndex;
+                if(active!=lastActiveScenarioIndex)
+                {
+                    lastActiveScenarioIndex=active;
+                    scenarioDropdown.SetValueWithoutNotify(Mathf.Max(0,active));
+                }
+                int selected=scenarioDropdown.value;
+                bool valid=selected>=0&&selected<app.scenarios.Length;
+                scenarioLoad.interactable=valid&&selected!=active;
+                scenarioDescription.text=valid?app.scenarios[selected].description??"Brak opisu scenariusza.":"Wybierz scenariusz z listy.";
+                scenarioActive.text="Aktywny: "+(active>=0?app.scenarios[active].name:string.IsNullOrEmpty(app.ActiveScenario)?"bieżący eksport":app.ActiveScenario);
+            }
+            if(scenarioRunLabel!=null)scenarioRunLabel.text="DES · "+(app.GetLayer("sim")?.Metadata.RunId??"brak danych");
             if(busSizeLabel!=null)busSizeLabel.text="Autobusy ×"+app.busDisplayScale;
             if (osmImage != null) osmImage.color = app.OsmVisible ? activeColor : idleColor;
             if (buildingsImage != null) buildingsImage.color = app.BuildingsVisible ? activeColor : idleColor;

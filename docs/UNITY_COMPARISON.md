@@ -9,11 +9,11 @@ Przy wyłączonym Play, z korzenia repozytorium:
 ```bash
 # Przygotowanie sieci i DES: komendy pilota z EXPORT_UNITY.md (#8).
 uv run export-network --gtfs data/raw_A/static/GTFS_KRK_A_20261012_123022.zip --routes 179 --out unity/Assets/StreamingAssets/data/des_179
-uv run export-unity --replay --sim 2026-10-14_pilot_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
+uv run export-unity --replay --sim 2026-10-14_179_m3_c1_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
 uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --routes 179 --out unity/Assets/StreamingAssets/data/des_179/obs_179
 ```
 
-Przebieg `2026-10-14_pilot_simpy_s0` musi już istnieć albo zostać wygenerowany zgodnie z [instrukcją eksportu](EXPORT_UNITY.md). Scena wskazuje `des_179/network.json`, `des_179/obs_179.jsonl` i `des_179/2026-10-14_pilot_simpy_s0_replay_179.jsonl`, wraz z metadanymi. Dane pozostają poza Gitem. Inny run wymaga zmiany `ReplayApp.comparisonFile`; plik GPS wskazuje `positionsFile`. Puste `comparisonFile` zachowuje tryb jednego źródła.
+Przebieg `2026-10-14_179_m3_c1_simpy_s0` używa osobnego wariantu `chronological-v1` (minimum odcinka 1 s), z parametrami M3 wymagającymi ponownej oceny; szczegóły w [kontroli chronologii](DES_179_CHRONOLOGY.md). Musi już istnieć albo zostać wygenerowany zgodnie z [instrukcją eksportu](EXPORT_UNITY.md). Scena wskazuje `des_179/network.json`, `des_179/obs_179.jsonl` i `des_179/2026-10-14_179_m3_c1_simpy_s0_replay_179.jsonl`, wraz z metadanymi. Dane pozostają poza Gitem. Inny run wymaga zmiany `ReplayApp.comparisonFile`; plik GPS wskazuje `positionsFile`. Puste `comparisonFile` zachowuje tryb jednego źródła.
 
 Scena korzysta z osobnej paczki `city_179/city.json`: tylko kafle przecinające pełną geometrię linii 179 z marginesem 300 m (`unity_city.corridor_margin_m` w konfiguracji; opcjonalnie `--margin-m`). Wycinek przygotuj raz z istniejącej mapy opisanej w [UNITY_CITY.md](UNITY_CITY.md), przy wyłączonym Play:
 
@@ -50,3 +50,5 @@ Końcowa kontrola Unity EditMode po dodaniu kolorów opóźnienia do oznaczeń: 
 Wycinek ma 21 kafli zamiast 397 (około 95% mniej), obejmuje pełną geometrię 179 z marginesem 300 m i ma 100% pokrycia NMT korytarza. Wszystkie 2775 pozycji GPS i 166340 widocznych pozycji DES z plików pilota mieszczą się na wybranych kaflach. Przy t=1791955808 obie warstwy mają po 13 pojazdów. Sprawdzono przełączenie OSM/ortofotomapa oraz niezależne ukrywanie DES. Inicjalizacja widoku ogólnego wycinka w jednej próbie Unity Editor trwała około 362 ms; to czas inicjalizacji, nie pomiar płynności ani porównanie zimnego startu. Konsola tej próby nie zgłosiła błędów ani ostrzeżeń.
 
 ![Porównanie 179 na mapie Krakowa i panel źródła DES](images/unity_comparison_179.png)
+
+Przełączanie przygotowanej pary `Bazowy` / `Zakłócenie +120 s` bez restartu edytora opisuje [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md). Początkowy DES obu scen wskazuje teraz `2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl`; polecenie `uv run python -m krakbus.viz.scenario_demo` przygotowuje oba pliki wraz z metadanymi pary. Wcześniejsze runy pozostają lokalnie dostępne.

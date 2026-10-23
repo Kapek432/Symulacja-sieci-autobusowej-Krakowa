@@ -31,6 +31,21 @@ namespace BusReplay.Core
             return new ReplayLayerData{Data=data,Metadata=meta,ServiceDate=day};
         }
 
+        /// <summary>Zmiana scenariusza wymaga tej samej jawnie sparowanej konfiguracji modelu.</summary>
+        public static void CheckScenario(ReplayLayerData next,ReplayLayerData previous=null)
+        {
+            var m=next.Metadata;
+            if(next.Source!="sim"||next.Data.SkippedLines>0||m.ModelVariant!="chronological-v1"||
+               m.MinTravelS==null||!double.IsFinite(m.MinTravelS.Value)||m.MinTravelS<=0||
+               string.IsNullOrWhiteSpace(m.RunId)||string.IsNullOrWhiteSpace(m.ScenarioPairId)||m.Seed==null)
+                throw new ReplayDataException("Scenariusz wymaga kompletnego eksportu chronological-v1 i identyfikatora pary");
+            if(previous==null)return;
+            var old=previous.Metadata;
+            if(next.ServiceDate!=previous.ServiceDate||Math.Abs(next.Data.LocalOffsetS-previous.Data.LocalOffsetS)>.01||
+               m.ScenarioPairId!=old.ScenarioPairId||m.Seed!=old.Seed||m.ModelVariant!=old.ModelVariant||m.MinTravelS!=old.MinTravelS)
+                throw new ReplayDataException("Scenariusze nie pochodzą z tej samej pary, dnia, seeda i modelu");
+        }
+
         public static void CheckPair(ReplayLayerData first,ReplayLayerData second)
         {
             if(first.Source==second.Source||first.ServiceDate!=second.ServiceDate||Math.Abs(first.Data.LocalOffsetS-second.Data.LocalOffsetS)>.01)

@@ -1,0 +1,117 @@
+{
+  "model_variant": "chronological-v1",
+  "min_travel_s": 1.0,
+  "config": "configs/replay/179_m3_chronological.yaml",
+  "config_sha256": "663152f3b07585a86bb2a30b1b83cb6b9d76201700f15640e57645ba7db5423d",
+  "seeds": [
+    {
+      "seed": 0,
+      "trips": 246,
+      "events": 6027,
+      "vehicles": 15,
+      "negative_travel": 0,
+      "below_minimum": 0,
+      "minimum_travel_s": 1.0,
+      "floor_segments": 16,
+      "block_overlaps": 0,
+      "max_engine_difference_s": 2.384185791015625e-07
+    },
+    {
+      "seed": 1,
+      "trips": 246,
+      "events": 6027,
+      "vehicles": 15,
+      "negative_travel": 0,
+      "below_minimum": 0,
+      "minimum_travel_s": 1.0,
+      "floor_segments": 27,
+      "block_overlaps": 0,
+      "max_engine_difference_s": 2.384185791015625e-07
+    },
+    {
+      "seed": 2,
+      "trips": 246,
+      "events": 6027,
+      "vehicles": 15,
+      "negative_travel": 0,
+      "below_minimum": 0,
+      "minimum_travel_s": 1.0,
+      "floor_segments": 20,
+      "block_overlaps": 0,
+      "max_engine_difference_s": 2.384185791015625e-07
+    },
+    {
+      "seed": 3,
+      "trips": 246,
+      "events": 6027,
+      "vehicles": 15,
+      "negative_travel": 0,
+      "below_minimum": 0,
+      "minimum_travel_s": 1.0,
+      "floor_segments": 13,
+      "block_overlaps": 0,
+      "max_engine_difference_s": 2.384185791015625e-07
+    },
+    {
+      "seed": 4,
+      "trips": 246,
+      "events": 6027,
+      "vehicles": 15,
+      "negative_travel": 0,
+      "below_minimum": 0,
+      "minimum_travel_s": 1.0,
+      "floor_segments": 19,
+      "block_overlaps": 0,
+      "max_engine_difference_s": 0.0
+    }
+  ],
+  "export": {
+    "run_id": "2026-10-14_179_m3_c1_simpy_s0",
+    "rows": 212672,
+    "vehicles": 15,
+    "input_trips": 246,
+    "accepted_trips": 246,
+    "diagnostics": {
+      "missing_segments": 0,
+      "disconnected_transfers": 0,
+      "missing_stops": 0,
+      "endpoint_connectors": 11562,
+      "invalid_trips": 0,
+      "invalid_trip_ids": []
+    },
+    "network_sha256": "ea1dafde46aa3273eb6babe700e0abdf82b5f68b2e40aedebf1a2491e6fe7170",
+    "events_sha256": "de997117597fcf4695e72346eb24a3bae50e330056581e797f887867c2839aa3",
+    "run_sha256": "4e05aecfe9dcfa631416d94a45e611dfd0048aa2c0b60cd71cfbc866ecf244e6",
+    "sha256": "80343ec776ff0200469a8a598b8e72814be6c8baa1145532b878d9ade74209fe"
+  },
+  "parameter_sources": {
+    "configs/calib/global.yaml": "47daa86e870777da8bb64ae5a02be84334127d1cc57995eaf4b13384e2d37cf9",
+    "configs/calib/groups.yaml": "7f5f820d1ed0d637b34a6e312c0e683e959b10e9b62c9bec3e5754a9af1396ec",
+    "configs/calib/routes/179.yaml": "726c5371c623362b9f7a2a64440f1da056991a71076a172297d510c9fcae59cd"
+  },
+  "unity": {
+    "scenes": [
+      "BusReplayDes179",
+      "BusReplayComparison179"
+    ],
+    "checked_time": 1791955808,
+    "des_tracks": 15,
+    "visible_des": 14,
+    "visible_gps_comparison": 13,
+    "arrival_stop_ids": [
+      "8144",
+      "8411",
+      "8412"
+    ],
+    "arrival_times": [
+      1791955819.172033,
+      1791955899.8465276,
+      1791955941.2077036
+    ],
+    "arrival_position_errors_m": [
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -10,6 +10,7 @@ import logging
 import re
 import zipfile
 import zlib
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -160,14 +161,23 @@ def read_buildings(zip_path: Path, bbox_2180) -> tuple[list[Building], dict]:
 
     clip = shapely.box(*bbox_2180)
     buildings, sheets, crossing, seen = [], [], 0, set()
-    with zipfile.ZipFile(zip_path) as archive:
-        for name in sorted(n for n in archive.namelist() if n.lower().endswith(".gml")):
-            with archive.open(name) as f:
+    source = Path(zip_path)
+    unpacked = source.is_dir()
+    with nullcontext(None) if unpacked else zipfile.ZipFile(source) as archive:
+        names = (
+            [p.name for p in source.glob("*.gml")] if unpacked else archive.namelist()
+        )
+
+        def open_sheet(name):
+            return (source / name).open("rb") if unpacked else archive.open(name)
+
+        for name in sorted(n for n in names if n.lower().endswith(".gml")):
+            with open_sheet(name) as f:
                 env = _envelope(f.read(8192).decode("utf-8", errors="replace"))
             if env is not None and not shapely.box(*env).intersects(clip):
                 continue
             sheets.append(name)
-            with archive.open(name) as f:
+            with open_sheet(name) as f:
                 for _, el in ET.iterparse(f):
                     if el.tag != BLDG + "Building":
                         continue

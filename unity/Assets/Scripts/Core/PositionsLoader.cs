@@ -11,6 +11,8 @@ namespace BusReplay.Core
         public string Gtfs;
         public string Source, RunId, ServiceDate;
         public int? Seed;
+        public string ModelVariant, ScenarioPairId, ScenarioName, Sha256;
+        public double? MinTravelS;
         public double? OriginLat,OriginLon;
         public double TMin;
         public double TMax;
@@ -41,6 +43,11 @@ namespace BusReplay.Core
             [JsonProperty("run_id")] public string RunId;
             [JsonProperty("service_date")] public string ServiceDate;
             [JsonProperty("seed")] public int? Seed;
+            [JsonProperty("model_variant")] public string ModelVariant;
+            [JsonProperty("min_travel_s")] public double? MinTravelS;
+            [JsonProperty("scenario_pair_id")] public string ScenarioPairId;
+            [JsonProperty("scenario_name")] public string ScenarioName;
+            [JsonProperty("sha256")] public string Sha256;
             [JsonProperty("origin")] public OriginDto Origin;
             [JsonProperty("t_min")] public double TMin;
             [JsonProperty("t_max")] public double TMax;
@@ -78,6 +85,7 @@ namespace BusReplay.Core
                 throw new ReplayDataException("positions meta: nieobslugiwany schema_version (oczekiwano 1)");
             return new PositionsMeta { SchemaVersion = m.SchemaVersion, Gtfs = m.Gtfs, TMin = m.TMin, TMax = m.TMax,
                 Source=m.Source,RunId=m.RunId,ServiceDate=m.ServiceDate,Seed=m.Seed,
+                ModelVariant=m.ModelVariant,MinTravelS=m.MinTravelS,ScenarioPairId=m.ScenarioPairId,ScenarioName=m.ScenarioName,Sha256=m.Sha256,
                 OriginLat=m.Origin?.Lat,OriginLon=m.Origin?.Lon };
         }
 

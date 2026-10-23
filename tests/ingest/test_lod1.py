@@ -117,6 +117,17 @@ def test_bbox_without_sheets_gives_nothing(archive):
     assert buildings == [] and stats["sheets"] == []
 
 
+def test_reads_existing_unpacked_sheets_without_zip(archive, tmp_path):
+    folder = tmp_path / "gml"
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(folder)
+    expected, stats = lod1.read_buildings(archive, (90, 90, 200, 200))
+    actual, directory_stats = lod1.read_buildings(folder, (90, 90, 200, 200))
+    assert directory_stats == stats
+    assert [b.building_id for b in actual] == [b.building_id for b in expected]
+    assert actual[0].footprint.equals_exact(expected[0].footprint, 0)
+
+
 def test_building_without_two_heights_is_rejected(tmp_path):
     bad = building("bad", square(0, 0, 10), 200.0, 200.0)
     path = tmp_path / "bad.zip"

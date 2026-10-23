@@ -5,7 +5,12 @@ from collections.abc import Generator
 import numpy as np
 import simpy
 
-from krakbus.sim.model import base_increments, loop_departure, trip_l_min
+from krakbus.sim.model import (
+    base_increments,
+    chronological_increment,
+    loop_departure,
+    trip_l_min,
+)
 from krakbus.sim.network import Network, chain_order
 from krakbus.sim.noise import Noise
 from krakbus.sim.params import ModelParams
@@ -34,6 +39,7 @@ def run_simpy(
     inc = base_increments(net, noise, model)
     st, trips = net.stop_times, net.trips
     arr_s = st["arr_s"].to_numpy(float)
+    travel_s = st["t_s"].to_numpy(float)
     stop = st["stop_id"].to_numpy()
     row_start = trips["row_start"].to_numpy()
     n_rows = trips["n_rows"].to_numpy()
@@ -65,6 +71,7 @@ def run_simpy(
                         t_prev, s_prev = last[key]
                         step += gamma * ((t - t_prev) - (arr_s[j] - s_prev))
                     last[key] = (t, arr_s[j])
+                step = chronological_increment(step, travel_s[j], model)
                 d = d + step
             end_delay = delay[row_start[p] + n_rows[p] - 1]
 

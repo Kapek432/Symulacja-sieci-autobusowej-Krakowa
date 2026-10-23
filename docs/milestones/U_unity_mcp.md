@@ -84,7 +84,7 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 
 ### Faza 5 — interakcja (tylko jeśli Fazy 1–3 Done i raport nie płonie)
 
-- [ ] Proste przełączanie scenariusza / run_id z wyeksportowanych plików
+- [x] Proste przełączanie scenariusza / run_id z wyeksportowanych plików — #44, `Bazowy` / `Zakłócenie +120 s` w obu scenach 179; lista rozwijana, opis wariantu i jawne `Wczytaj`; wymiana DES bez restartu, zachowanie GPS/kamery/godziny/pauzy, kontrola SHA i zgodności pary. Odtworzenie: [UNITY_SCENARIOS.md](../UNITY_SCENARIOS.md) (23.10.2026).
 - [ ] Nie budować pełnego UI „co by było gdyby” w Unity, jeśli pydeck + wykresy wystarczą do ocen
 
 ## Definition of Done (tor U na poziomie M6)
@@ -99,3 +99,16 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 - Nie trzymać logiki modelu w C# — tylko wizualizacja.
 - Nie czekać z kontraktem eksportu na „idealną kalibrację”.
 - Duże assety / Library Unity: gitignore; w repo tylko projekt + skrypty + małe sample.
+
+## Lokalne porządki danych (23.10.2026)
+
+- [x] Usunięto nieużywaną generację miasta i stare pochodne replaye; aktywne paczki miasta (397/21 kafelków), źródłowe zdarzenia oraz para scenariuszy zachowane. Zdeduplikowano 6353 kopie przez APFS copy-on-write, bez zmiany treści; cache i logi Unity pozostały nietknięte. Audyt: [storage_cleanup_2026-10-23.json](../benchmarks/storage_cleanup_2026-10-23.json).
+
+## Polskie znaki interfejsu (23.10.2026)
+
+- [x] Stały atlas domyślnego fontu TMP zawiera pełny polski alfabet i symbole kontrolek; test sprawdza także niepuste piksele glifów. EditMode: 149/149, kontrola wizualna panelu porównania 179.
+
+## Budynki w pokazie DES/GPS na city_179 (23.10.2026)
+
+- [x] Osobny eksport LoD1 z istniejących 90 arkuszy na obecne 21 kafelków mapy; zgodność SHA i odniesienia wysokości, podstawa uwzględniająca wszystkie LOD oraz granice kafelków.
+- [x] Budynki w obu scenach DES/porównania, niezależny przełącznik B i zachowanie warstwy przy zmianie scenariusza; kontrola Play Mode oraz 560 testów Python / 158 EditMode.
