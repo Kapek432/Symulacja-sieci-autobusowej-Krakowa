@@ -201,3 +201,65 @@ def test_new_generation_removes_stale_files(tmp_path, terrain):
 def test_rejects_terrain_for_other_bbox(tmp_path, terrain):
     with pytest.raises(ValueError, match="bbox"):
         export(tmp_path, terrain, [], bbox_2180=[0, 0, 1, 1])
+
+
+@pytest.mark.parametrize("shape", ["courtyard", "concave"])
+def test_nodata_outside_actual_footprint_does_not_remove_building(
+    tmp_path, terrain, monkeypatch, shape
+):
+    # Local coordinates avoid projection roundoff at cell boundaries.
+    monkeypatch.setattr(eb, "_to_local", lambda geoms: geoms)
+    mask = np.ones((GRID, GRID), dtype="uint8")
+    mask[5, 5] = 0  # Invalid cells [16,24]^2 relative to X0/Z0.
+    mask.tofile(terrain.parent / "h.mask")
+    if shape == "courtyard":
+        poly = shapely.Polygon(
+            [(2, 2), (38, 2), (38, 38), (2, 38)],
+            [[(12, 12), (28, 12), (28, 28), (12, 28)]],
+        )
+    else:
+        poly = shapely.Polygon([(2, 2), (38, 2), (38, 10), (10, 10), (10, 38), (2, 38)])
+    from shapely.affinity import translate
+
+    poly = translate(poly, xoff=X0, yoff=Z0)
+    invalid_cells = shapely.box(X0 + 16, Z0 + 16, X0 + 24, Z0 + 24)
+    assert not poly.intersects(invalid_cells)
+    b = Building(shape, poly, 200, 215, 15)
+    m = export(tmp_path, terrain, [b])
+    assert m["counts"]["exported"] == 1
+    assert m["counts"]["skipped_nodata"] == 0
+    assert m["counts"]["with_courtyards"] == (shape == "courtyard")
+
+
+def test_base_ignores_low_node_inside_courtyard(tmp_path, terrain, monkeypatch):
+    monkeypatch.setattr(eb, "_to_local", lambda geoms: geoms)
+    np.ones((GRID, GRID), dtype="uint8").tofile(terrain.parent / "h.mask")
+    heights = np.full((GRID, GRID), 201.0, dtype="<f4")
+    heights[5, 5] = 100.0  # In courtyard, no intersecting building cell uses it.
+    heights.tofile(terrain.parent / "h.f32")
+    from shapely.affinity import translate
+
+    poly = translate(
+        shapely.Polygon(
+            [(2, 2), (38, 2), (38, 38), (2, 38)],
+            [[(12, 12), (28, 12), (28, 28), (12, 28)]],
+        ),
+        xoff=X0,
+        yoff=Z0,
+    )
+    m = export(tmp_path, terrain, [Building("hole", poly, 202, 215, 13)])
+    vertices, walls, _ = eb.read_mesh(tmp_path / "out" / m["meshes"][0]["file"])
+    assert vertices[walls, 1].min() == pytest.approx(0.8, abs=1e-4)
+
+
+def test_nodata_in_cell_touching_building_wall_still_skips(
+    tmp_path, terrain, monkeypatch
+):
+    monkeypatch.setattr(eb, "_to_local", lambda geoms: geoms)
+    mask = np.ones((GRID, GRID), dtype="uint8")
+    mask[2, 2] = 0
+    mask.tofile(terrain.parent / "h.mask")
+    poly = shapely.box(X0 + 2, Z0 + 2, X0 + 38, Z0 + 38)
+    m = export(tmp_path, terrain, [Building("invalid", poly, 200, 215, 15)])
+    assert m["counts"]["exported"] == 0
+    assert m["counts"]["skipped_nodata"] == 1

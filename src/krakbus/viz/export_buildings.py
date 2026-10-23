@@ -150,15 +150,28 @@ def export_buildings(
             counts["skipped_outside_terrain"] += 1
             continue
         bx0, bz0, bx1, bz1 = poly.bounds
-        # Teren jest liniowy w trojkatach siatki, wiec jego minimum pod obrysem
-        # lezy w ktoryms wezle komorek przecinanych przez obrys.
+        # Minimum wezlow komorek przecinanych przez obrys jest dolnym
+        # ograniczeniem liniowej powierzchni terenu pod bryla.
         c0, c1 = math.floor((bx0 - rect[0]) / dx), math.ceil((bx1 - rect[0]) / dx)
         r0, r1 = math.floor((bz0 - rect[1]) / dz), math.ceil((bz1 - rect[1]) / dz)
         c0, r0, c1, r1 = max(c0, 0), max(r0, 0), min(c1, grid - 1), min(r1, grid - 1)
-        if not valid[r0 : r1 + 1, c0 : c1 + 1].all():
+        # Prostokat ograniczajacy obejmuje tez dziedzince i wklesle luki.
+        # Bierzemy cztery wezly tylko komorek przecinajacych rzeczywista bryle.
+        rows, cols = np.mgrid[r0:r1, c0:c1]
+        cells = shapely.box(
+            rect[0] + cols * dx,
+            rect[1] + rows * dz,
+            rect[0] + (cols + 1) * dx,
+            rect[1] + (rows + 1) * dz,
+        )
+        touched = shapely.intersects(poly, cells)
+        rows, cols = rows[touched], cols[touched]
+        node_rows = rows[:, None] + np.array([0, 0, 1, 1])
+        node_cols = cols[:, None] + np.array([0, 1, 0, 1])
+        if not valid[node_rows, node_cols].all():
             counts["skipped_nodata"] += 1
             continue
-        ground = float(heights[r0 : r1 + 1, c0 : c1 + 1].min())
+        ground = float(heights[node_rows, node_cols].min())
         base_y = min(b.base_m, ground) - base_margin_m - origin_h
         walls, roof = prism(poly, base_y=base_y, top_y=b.top_m - origin_h)
         centre = poly.centroid

@@ -32,6 +32,34 @@ Zasady:
 ---
 
 
+## 2026-10-23 — poprawki review budynków LoD1 (U, PR #62)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** commit z tym wpisem; osobna gałąź `feature/4-lod1-review-fixes`, PR do `feature/4-unity-lod1`.
+
+Zrobione:
+
+- Nowe archiwum LoD1 przechodzi opcjonalną kontrolę SHA-256, CRC wszystkich plików, obecność GML oraz strumieniową kontrolę XML i elementu głównego CityGML 2.0 przed zastąpieniem działającego cache. Niepoprawny kandydat nie zmienia poprzedniego ZIP-a ani sidecara; pierwsze błędne pobranie nie pozostawia uszkodzonego źródła.
+- NoData i minimum wysokości NMT są sprawdzane na czterech węzłach komórek przecinających faktyczny wielokąt budynku. NoData w dziedzińcu lub luce wklęsłego obrysu nie usuwa już poprawnego budynku; niski punkt poza bryłą nie obniża niepotrzebnie podstawy.
+- Dodano 12 przypadków regresji i poprawiono wcześniejszy test pobierania, żeby używał prawidłowego ZIP-a zamiast dowolnych bajtów. Uaktualniono instrukcję i checklistę Unity.
+
+Decyzje:
+
+- Walidacja kandydata odbywa się przed atomową podmianą pliku, również przy domyślnym `zip_sha256: null`; samo obliczenie SHA nie wykrywało odpowiedzi HTML ani uszkodzenia archiwum. GML jest czytany bez wypakowywania na dysk, ze zwalnianiem treści zakończonych elementów XML.
+- Do kontroli terenu wystarcza konserwatywne minimum węzłów dotkniętych komórek; zachowano odrzucanie budynków rzeczywiście przecinających komórki NoData. Nie zmieniano formatu paczki, scen ani kodu Unity.
+
+Sprawdzone:
+
+- RED przed zmianą kodu: 9 błędów i 14 zaliczonych przypadków. Po poprawkach: 23/23 testy `tests/ingest/test_lod1.py` i `tests/viz/test_export_buildings.py`.
+- Pełne `uv run pytest -q`: 541 zaliczonych, bez pominięć (111,76 s), z istniejącym środowiskiem projektu i lokalnym statycznym GTFS podłączonym do izolowanego worktree; importy wskazywały `src` tego worktree. `uv run ruff check src tests`: bez uwag.
+- Niezależny końcowy przegląd diffu i regresji: bez otwartych usterek. Główna gałąź pokazu i otwarte Unity pozostały nietknięte; nie usuwano cache ani nie generowano ponownie danych pokazu.
+
+Otwarte / dalej:
+
+- Scalenie poprawek do gałęzi autora, ponowna ocena PR #62 i późniejsze podłączenie budynków do scen DES/porównania opartych na `CityView`. Ten PR z poprawkami nie wykonuje tej integracji.
+
+
 ## 2026-10-23 — budynki LoD1 z Geoportalu na wycinku 179 (U, #4)
 
 **Kto:** trojancoding
