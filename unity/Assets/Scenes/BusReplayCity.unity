@@ -386,13 +386,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: BusReplay::BusReplay.ReplayApp
   networkFile: network.json
   positionsFile: obs_peak30.jsonl
+  comparisonFile:
+  scenarios: []
   speed: 10
+  busDisplayScale: 1
   loadTerrain: 1
   loadCity: 1
   cityFile: city_krakow/city.json
   terrainFile: terrain_179/terrain.json
   loadOsm: 1
   osmFile: osm_179/osm.json
+  loadBuildings: 1
+  buildingsFile: buildings_krakow/buildings.json
   ground: {fileID: 2100000, guid: 0922e22e0e7186f49bf0d4f8d603c820, type: 2}
   route: {fileID: 2100000, guid: ef73a44a6178d754787b6bb388fbe210, type: 2}
   stop: {fileID: 2100000, guid: cd73df737e7f03541a9b5eedba36acdb, type: 2}

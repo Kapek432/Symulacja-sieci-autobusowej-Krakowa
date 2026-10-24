@@ -55,6 +55,103 @@ namespace BusReplay.Tests
 
         static Material Template() => new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
 
+        const string Rendering = "\"rendering\":{\"visibility_screen_height\":0.025,\"shadow_screen_height\":0.18,\"hysteresis_ratio\":0.8,\"update_interval_s\":0.1},";
+
+        static void UpdateCamera(BuildingsView view, Camera camera)
+        {
+            view.ApplyCamera(camera);
+        }
+
+        static void AtScreenHeight(Camera camera, MeshRenderer renderer, float height)
+        {
+            var bounds=renderer.bounds;
+            camera.orthographic=false;camera.fieldOfView=60;
+            camera.transform.position=bounds.center-Vector3.forward*(bounds.extents.magnitude/(height*Mathf.Tan(30*Mathf.Deg2Rad)));
+        }
+
+        void WithPolicy(Action<BuildingsView,MeshRenderer,Camera> check,bool policy=true)
+        {
+            string path=Package(Mesh(Vertices,6,3));var template=Template();BuildingsView view=null;
+            var camera=new GameObject("Buildings test camera").AddComponent<Camera>();
+            try
+            {
+                if(policy)File.WriteAllText(path,File.ReadAllText(path).Replace("\"meshes\":",Rendering+"\"meshes\":"));
+                view=BuildingsView.Load(path,"terrain",template);
+                check(view,view.GetComponentInChildren<MeshRenderer>(),camera);
+            }
+            finally
+            {
+                if(view!=null)Object.DestroyImmediate(view.gameObject);
+                Object.DestroyImmediate(camera.gameObject);Object.DestroyImmediate(template);
+                Directory.Delete(Path.GetDirectoryName(path),true);
+            }
+        }
+
+        [Test] public void Camera_distance_culls_tiles_and_near_view_restores_geometry()
+        {
+            WithPolicy((view,renderer,camera)=>
+            {
+                var mesh=renderer.GetComponent<MeshFilter>().sharedMesh;var vertices=mesh.vertices;
+                AtScreenHeight(camera,renderer,.2f);UpdateCamera(view,camera);
+                Assert.IsTrue(renderer.enabled);Assert.AreEqual(UnityEngine.Rendering.ShadowCastingMode.On,renderer.shadowCastingMode);
+                AtScreenHeight(camera,renderer,.01f);UpdateCamera(view,camera);
+                Assert.IsFalse(renderer.enabled);Assert.AreEqual(UnityEngine.Rendering.ShadowCastingMode.Off,renderer.shadowCastingMode);
+                view.SetDistanceOptimization(false);Assert.IsTrue(renderer.enabled);Assert.AreEqual(1,view.EnabledTileCount);
+                view.SetDistanceOptimization(true);Assert.IsFalse(renderer.enabled);Assert.AreEqual(0,view.EnabledTileCount);
+                AtScreenHeight(camera,renderer,.2f);UpdateCamera(view,camera);
+                Assert.IsTrue(renderer.enabled);Assert.AreSame(mesh,renderer.GetComponent<MeshFilter>().sharedMesh);
+                CollectionAssert.AreEqual(vertices,mesh.vertices);
+            });
+        }
+
+        [Test] public void Visibility_and_shadows_have_independent_hysteresis()
+        {
+            WithPolicy((view,r,c)=>
+            {
+                foreach(float height in new[]{.03f,.023f}){AtScreenHeight(c,r,height);UpdateCamera(view,c);Assert.IsTrue(r.enabled);}
+                foreach(float height in new[]{.019f,.023f}){AtScreenHeight(c,r,height);UpdateCamera(view,c);Assert.IsFalse(r.enabled);}
+                AtScreenHeight(c,r,.026f);UpdateCamera(view,c);Assert.IsTrue(r.enabled);
+                foreach(float height in new[]{.19f,.16f}){AtScreenHeight(c,r,height);UpdateCamera(view,c);Assert.AreEqual(UnityEngine.Rendering.ShadowCastingMode.On,r.shadowCastingMode);}
+                foreach(float height in new[]{.14f,.16f}){AtScreenHeight(c,r,height);UpdateCamera(view,c);Assert.AreEqual(UnityEngine.Rendering.ShadowCastingMode.Off,r.shadowCastingMode);Assert.IsTrue(r.enabled);}
+            });
+        }
+
+        [Test] public void Hidden_layer_stays_hidden_during_camera_updates_and_show_respects_distance()
+        {
+            WithPolicy((view,r,c)=>
+            {
+                view.Visible=false;AtScreenHeight(c,r,.2f);UpdateCamera(view,c);Assert.IsFalse(r.enabled);
+                view.Visible=true;Assert.IsTrue(r.enabled);
+                AtScreenHeight(c,r,.01f);UpdateCamera(view,c);view.Visible=false;view.Visible=true;Assert.IsFalse(r.enabled);
+                AtScreenHeight(c,r,.2f);UpdateCamera(view,c);Assert.IsTrue(r.enabled);
+            });
+        }
+
+        [Test] public void Orthographic_zoom_and_missing_camera_have_safe_visibility()
+        {
+            WithPolicy((view,r,c)=>
+            {
+                c.orthographic=true;c.orthographicSize=r.bounds.extents.magnitude/.03f;UpdateCamera(view,c);Assert.IsTrue(r.enabled);
+                c.orthographicSize=r.bounds.extents.magnitude/.01f;UpdateCamera(view,c);Assert.IsFalse(r.enabled);
+                UpdateCamera(view,null);Assert.IsTrue(r.enabled);Assert.AreEqual(UnityEngine.Rendering.ShadowCastingMode.On,r.shadowCastingMode);
+            });
+        }
+
+        [Test] public void Old_package_keeps_full_visibility_without_rendering_policy()
+        {
+            WithPolicy((view,r,c)=>
+            {
+                AtScreenHeight(c,r,.001f);UpdateCamera(view,c);Assert.IsTrue(r.enabled);
+                Assert.AreEqual(UnityEngine.Rendering.ShadowCastingMode.On,r.shadowCastingMode);
+            },false);
+        }
+
+        [Test] public void Bad_or_incomplete_rendering_policy_is_rejected()
+        {
+            foreach(string invalid in new[]{Rendering.Replace("0.025","0"),Rendering.Replace("0.18","0.01"),Rendering.Replace("0.8","1"),Rendering.Replace(",\"update_interval_s\":0.1","")})
+                Assert.Throws<ReplayDataException>(()=>BuildingManifest.Parse(Manifest.Replace("\"meshes\":",invalid+"\"meshes\":")));
+        }
+
         [Test]
         public void City_manifest_uses_its_own_surface_identity()
         {

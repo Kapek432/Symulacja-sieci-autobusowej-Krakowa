@@ -15,10 +15,25 @@ namespace BusReplay
         public const string ExportCmd = "uv run --group geodata export-buildings";
         readonly List<Mesh> meshes = new List<Mesh>();
         readonly List<Material> materials = new List<Material>();
+        sealed class Tile
+        {
+            public MeshRenderer Renderer;
+            public bool InRange,Shadow,Known;
+        }
+        readonly List<Tile> tiles=new List<Tile>();
+        BuildingManifest.RenderingData rendering;
+        Camera lastCamera;
+        Vector3 lastPosition;
+        float lastFov,lastOrthoSize,nextUpdate;
+        bool lastOrthographic,cameraKnown;
         GameObject attribution;
         bool visible = true;
 
         public int BuildingCount { get; private set; }
+        public int TileCount=>tiles.Count;
+        public int EnabledTileCount {get;private set;}
+        public int ShadowTileCount {get;private set;}
+        public bool DistanceOptimization {get;private set;}
 
         public bool Visible
         {
@@ -26,7 +41,7 @@ namespace BusReplay
             set
             {
                 visible = value;
-                foreach (var r in GetComponentsInChildren<MeshRenderer>(true)) r.enabled = value;
+                ApplyCamera(lastCamera!=null?lastCamera:Camera.main);
                 if (attribution != null) attribution.SetActive(value);
             }
         }
@@ -47,6 +62,8 @@ namespace BusReplay
 
             var go = new GameObject("Buildings");
             var view = go.AddComponent<BuildingsView>();
+            view.rendering=m.Rendering;
+            view.DistanceOptimization=m.Rendering!=null;
             try
             {
                 var shared = new[] { MakeMaterial(template, "Budynki sciany", BuildingStyle.Wall),
@@ -63,12 +80,69 @@ namespace BusReplay
                     var renderer = child.AddComponent<MeshRenderer>();
                     renderer.sharedMaterials = shared;
                     renderer.shadowCastingMode = ShadowCastingMode.On;
+                    view.tiles.Add(new Tile{Renderer=renderer});
                     view.BuildingCount += e.Buildings;
                 }
                 view.attribution = MakeAttribution(go.transform, m.Attribution + " (" + m.License + ")");
+                view.ApplyCamera(Camera.main);
                 return view;
             }
             catch { Destroy(go); throw; }
+        }
+
+        /// <summary>Diagnostic switch: keep geometry resident and compare full rendering with the package policy.</summary>
+        public void SetDistanceOptimization(bool enabled)
+        {
+            DistanceOptimization=enabled&&rendering!=null;
+            foreach(var tile in tiles)tile.Known=false;
+            ApplyCamera(lastCamera!=null?lastCamera:Camera.main);
+        }
+
+        /// <summary>Apply visibility immediately, including while the replay clock is paused.</summary>
+        public void ApplyCamera(Camera camera)
+        {
+            lastCamera=camera;cameraKnown=true;
+            if(camera!=null)
+            {
+                lastPosition=camera.transform.position;lastFov=camera.fieldOfView;
+                lastOrthographic=camera.orthographic;lastOrthoSize=camera.orthographicSize;
+            }
+            bool usePolicy=DistanceOptimization&&camera!=null;
+            float tangent=usePolicy?Mathf.Tan(lastFov*Mathf.Deg2Rad*.5f):1;
+            EnabledTileCount=ShadowTileCount=0;
+            foreach(var tile in tiles)
+            {
+                if(tile.Renderer==null)continue;
+                if(usePolicy)
+                {
+                    var bounds=tile.Renderer.bounds;
+                    float radius=bounds.extents.magnitude;
+                    float denominator=lastOrthographic?lastOrthoSize:Vector3.Distance(lastPosition,bounds.center)*tangent;
+                    float height=denominator>0?radius/denominator:float.PositiveInfinity;
+                    float visibility=rendering.VisibilityScreenHeight*(tile.Known&&tile.InRange?rendering.HysteresisRatio:1);
+                    float shadow=rendering.ShadowScreenHeight*(tile.Known&&tile.Shadow?rendering.HysteresisRatio:1);
+                    tile.InRange=height>=visibility;tile.Shadow=height>=shadow;tile.Known=true;
+                }
+                bool enabled=visible&&(!usePolicy||tile.InRange);
+                bool shadows=enabled&&(!usePolicy||tile.Shadow);
+                if(tile.Renderer.enabled!=enabled)tile.Renderer.enabled=enabled;
+                var mode=shadows?ShadowCastingMode.On:ShadowCastingMode.Off;
+                if(tile.Renderer.shadowCastingMode!=mode)tile.Renderer.shadowCastingMode=mode;
+                if(enabled)EnabledTileCount++;if(shadows)ShadowTileCount++;
+            }
+            transform.hasChanged=false;
+        }
+
+        void LateUpdate()
+        {
+            if(!DistanceOptimization||Time.unscaledTime<nextUpdate)return;
+            var camera=Camera.main;
+            bool changed=!cameraKnown||camera!=lastCamera||transform.hasChanged;
+            if(camera!=null)
+                changed|=camera.transform.position!=lastPosition||camera.fieldOfView!=lastFov||
+                    camera.orthographic!=lastOrthographic||camera.orthographicSize!=lastOrthoSize;
+            if(!changed)return;
+            ApplyCamera(camera);nextUpdate=Time.unscaledTime+rendering.UpdateInterval;
         }
 
         static Material MakeMaterial(Material template, string name, Color color)

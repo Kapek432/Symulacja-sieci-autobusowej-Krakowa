@@ -65,7 +65,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Ulice, woda i zieleń z OSM; próbny fragment przy linii 179 — issue #5, styl mapy z przełącznikiem w `BusReplayTerrain`, [instrukcja i ograniczenia](../UNITY_OSM.md) (20.10); rozszerzenie obszaru do całego miasta: #57, [UNITY_CITY.md](../UNITY_CITY.md)
 - [x] Regresje OSM po review #52: zachowanie warstw przy NoData i bezpieczne odświeżanie PBF; scalenie main bez utraty wpisów dziennika (20.10).
 - [x] Ograniczenie kosztu miasta: wypalone dalekie poziomy OSM, szczegóły po zatrzymaniu kamery, ukrywanie modeli poza kadrem i ograniczenie aktualizacji floty; 111/111 EditMode, [pomiary i ograniczenia](../UNITY_CITY.md) (21.10).
-- [ ] Performance wizualizacji: bbox / LOD; **dane city-wide** mogą być downsamplowane (nie mylić z modelem — model ma jechać całą sieć w Pythonie)
+- [x] Performance wizualizacji: LOD terenu, odrzucanie modeli poza kadrem oraz ekranowa widoczność kafelków budynków i cieni; lokalny profil 537 trajektorii i budżet w [odbiorze #10](../UNITY_DEMO_ACCEPTANCE.md). Model Python zachowuje pełną sieć.
 - [ ] Opcja: warstwa „cała sieć” jako uproszczone trajektorie + szczegół na korytarzu
 
 #### Modele autobusów i przystanków (decyzja 11)
@@ -77,7 +77,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Dwa warianty przystanku: słupek z nazwą oraz słupek + wiata + ławka + fragment peronu
 - [x] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
 - [x] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów
-- [ ] Próbny fragment linii 179: autobusy i oba warianty przystanku na wspólnym podłożu NMT/ortofotomapy, z budynkami oraz ulicami/wodą/zielenią
+- [x] Próbny fragment linii 179: autobusy GPS/DES, trzy słupki i trzy wiaty na NMT/ortofotomapie/OSM z 10792 budynkami; wysokości, LOD i przełączniki sprawdzone 24.10, [odbiór](../UNITY_DEMO_ACCEPTANCE.md).
 - [ ] Po sprawdzeniu podstawy: kolejne typy autobusów i dokładniejsze modele wybranych przystanków
 
 Kolejność: przygotowanie danych miasta → próbny teren i budynki → integracja jednego autobusu i dwóch wariantów przystanku → kontrola wyglądu z bliska/z daleka i wydajności → rozszerzenie obszaru. Modele i dane miasta można przygotowywać równolegle ze sterowaniem czasem i integracją DES.
@@ -119,9 +119,12 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 
 ## Wydajność pokazu — pomiar bazowy #10 (23.10.2026)
 
+- [x] Próba LoD1 całego miasta (24.10): 91257 budynków w 3976 siatkach, poprawne SHA i bufory, kontrola Play i ruchu. Szeroki kadr 14,59→35,98 ms mediany po włączeniu warstwy; zbliżenie 4,85→4,94 ms. Dane przygotowano lokalnie, bez zmiany domyślnej konfiguracji sceny; [opis i ograniczenia](../UNITY_BUILDINGS.md), [raport](../benchmarks/city_krakow_buildings_probe_2026-10-24.json). Ograniczenie kosztu dalekiej zabudowy i pełny czas startu pozostają otwarte.
+
 - [x] Pierwsza seria 10 prób na aktywnym Game View: 179 blisko/daleko z budynkami i bez oraz nagranie 537 pojazdów w pełnym mieście; [warunki, wyniki i odtworzenie](../UNITY_DEMO_PERFORMANCE.md).
-- [ ] Wyizolować koszt geometrii sieci i usunąć przycięcia; szeroki widok miasta ma p95 67,94 ms.
-- [ ] Domknąć #10: pełny czas startu, porównanie po optymalizacji, komplet zrzutów i nagranie ruchu.
+- [x] Wyizolowano koszt geometrii sieci i ograniczono blokowanie przez przygotowanie w tle oraz etapowy upload. Aktualny profil i budżet zapisano w [odbiorze](../UNITY_DEMO_ACCEPTANCE.md); pozostają pojedyncze klatki około 83 ms, bez deklaracji usunięcia wszystkich przycięć.
+- [x] Pełny czas startu BusReplayCity, porównanie renderowania budynków po optymalizacji, zrzuty blisko/daleko i nagranie ruchu: 21,70 s do mapy z gotową siecią, 6 prób z pełnym fokusem; [raport i ograniczenia](../UNITY_DEMO_PERFORMANCE.md) (24.10).
+- [x] Pełny odbiór #10 przed PR na bazie aktualnego main a8023009: integracja 179, UI, pokrycie i właściwy zoom z kontrolą fokusu; [sześć kryteriów i odtworzenie](../UNITY_DEMO_ACCEPTANCE.md). Po merge krótki smoke integracyjny.
 
 - [x] Diagnoza kosztu warstw i poprawka pustych slotów materiałów autobusów/przystanków: daleki kadr 537 pojazdów 15,24 ms mediana / 19,92 ms p95 zamiast 50,73 / 67,94 ms; 161/161 EditMode, [raport](../UNITY_DEMO_PERFORMANCE.md). Przycięcia ładowania szczegółów pozostają otwarte.
 
@@ -134,3 +137,5 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 - [x] Usunięto tworzenie tekstowych kluczy podczas próbkowania wysokości i mostów: 175/175 EditMode, brak wzrostu sterty w regresjach, próbka aktualizacji floty 128 bajtów / 1 zdarzenie. Ważna para: p95 blisko 6,38 ms, daleko 16,39 ms; brak deklaracji poprawy dalekiego kadru. Pozostają około 99 ms pojedynczej klatki oraz dalsze wymagania #10; [raport](../UNITY_DEMO_PERFORMANCE.md) (24.10).
 
 - [x] Końcowy przegląd i poprawka zwalniania nigdy nieaktywnych kafelków: jawne idempotentne zwalnianie obu tekstur, siatek i materiałów; regresje odtworzone przed poprawką, 176/176 EditMode, 560/560 pytest i Ruff bez uwag. Opis PR rozdziela historyczne pomiary FPS od końcowej weryfikacji; #10 pozostaje otwarte (24.10).
+
+- [x] Polityka widoczności i cieni całego miasta, histereza oraz zachowanie ręcznego przełącznika; nowa paczka domyślnie w BusReplayCity, starsze paczki zgodne. 183/183 EditMode, 567/567 pytest, Ruff i świeży przegląd bez uwag. Szeroki kadr mediana 33,14→12,55 ms przez ukrycie dalekich siatek; zbliżenie bez istotnej zmiany. Panning bez potwierdzonej poprawy, pamięć siatek nadal zajęta; [raport](../benchmarks/city_building_visibility_2026-10-24.json) (24.10).

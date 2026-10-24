@@ -117,9 +117,36 @@ def export_buildings(
     tile_size_m: float,
     base_margin_m: float,
     city_manifest: Path | None = None,
+    rendering: dict | None = None,
 ) -> dict:
     """Zapisuje buildings.json i siatki kafelkow; zwraca manifest."""
     import shapely
+
+    if rendering is not None:
+        keys = {
+            "visibility_screen_height",
+            "shadow_screen_height",
+            "hysteresis_ratio",
+            "update_interval_s",
+        }
+        if not isinstance(rendering, dict) or set(rendering) != keys:
+            raise ValueError("rendering: wymagane cztery ustawienia widocznosci")
+        if any(
+            isinstance(v, bool)
+            or not isinstance(v, (int, float))
+            or not math.isfinite(v)
+            for v in rendering.values()
+        ):
+            raise ValueError("rendering: ustawienia musza byc skonczonymi liczbami")
+        if not (
+            0
+            < rendering["visibility_screen_height"]
+            < rendering["shadow_screen_height"]
+            <= 1
+            and 0 < rendering["hysteresis_ratio"] < 1
+            and 0 < rendering["update_interval_s"] <= 1
+        ):
+            raise ValueError("rendering: nieprawidlowe progi, histereza lub interwal")
 
     ground_source = load_ground(terrain_manifest, bbox_2180, city_manifest)
     rect, origin_h = ground_source.rect, ground_source.height_origin
@@ -210,6 +237,8 @@ def export_buildings(
         "meshes": [],
         "created_at_utc": datetime.now(UTC).isoformat(),
     }
+    if rendering is not None:
+        manifest["rendering"] = dict(rendering)
     with TemporaryDirectory(dir=out, prefix=".staging-") as temp:
         stage = Path(temp)
         for tile, count, vertices, wall_idx, roof_idx in meshes:
@@ -315,6 +344,7 @@ def main():
             crossing_bbox_edge=stats["crossing_bbox_edge"],
             tile_size_m=settings["tile_size_m"],
             base_margin_m=settings["base_margin_m"],
+            rendering=settings.get("rendering"),
         )
     except (ValueError, OSError, ImportError) as exc:
         parser.exit(1, f"export-buildings: {exc}\n")

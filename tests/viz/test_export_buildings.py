@@ -23,6 +23,44 @@ def normals(tris):
     return np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
 
 
+RENDERING = {
+    "visibility_screen_height": 0.025,
+    "shadow_screen_height": 0.18,
+    "hysteresis_ratio": 0.8,
+    "update_interval_s": 0.1,
+}
+
+
+def test_rendering_policy_is_optional_and_preserves_meshes(terrain, tmp_path):
+    buildings = [local_building("policy", X0 + 1, Z0 + 1, 4)]
+    legacy = export(tmp_path, terrain, buildings)
+    configured = export(tmp_path, terrain, buildings, rendering=RENDERING)
+    assert "rendering" not in legacy
+    assert configured["rendering"] == RENDERING
+    assert configured["meshes"] == legacy["meshes"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"visibility_screen_height": 0},
+        {"visibility_screen_height": float("nan")},
+        {"shadow_screen_height": 0.01},
+        {"hysteresis_ratio": 1},
+        {"update_interval_s": -1},
+        {"unexpected": 1},
+    ],
+)
+def test_bad_rendering_policy_keeps_published_manifest(terrain, tmp_path, change):
+    buildings = [local_building("policy", X0 + 1, Z0 + 1, 4)]
+    export(tmp_path, terrain, buildings)
+    path = tmp_path / "out" / "buildings.json"
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match="rendering"):
+        export(tmp_path, terrain, buildings, rendering=RENDERING | change)
+    assert path.read_bytes() == before
+
+
 def to_2180(coords):
     from rasterio.warp import transform
 
