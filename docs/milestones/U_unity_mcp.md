@@ -108,6 +108,10 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 
 - [x] Stały atlas domyślnego fontu TMP zawiera pełny polski alfabet i symbole kontrolek; test sprawdza także niepuste piksele glifów. EditMode: 149/149, kontrola wizualna panelu porównania 179.
 
+## Rozmiar autobusów w pełnym mieście (24.10.2026)
+
+- [x] BusReplayCity otrzymał przycisk „Autobusy ×1/×2/×4” w osobnym wierszu; zachowano kontrolki DES/porównania. Regresja skali, pozycji i zatrzymanego czasu, 177/177 EditMode oraz kontrola Play Mode z flotą 537 pojazdów.
+
 ## Budynki w pokazie DES/GPS na city_179 (23.10.2026)
 
 - [x] Osobny eksport LoD1 z istniejących 90 arkuszy na obecne 21 kafelków mapy; zgodność SHA i odniesienia wysokości, podstawa uwzględniająca wszystkie LOD oraz granice kafelków.

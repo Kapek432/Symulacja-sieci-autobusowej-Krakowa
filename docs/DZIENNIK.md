@@ -32,6 +32,29 @@ Zasady:
 ---
 
 
+## 2026-10-24 — powiększanie autobusów w BusReplayCity (U)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** niniejszy commit na `feature/10-demo-benchmark`.
+
+Zrobione:
+
+- Dodano do miejskiego replayu GPS przycisk „Autobusy ×1/×2/×4”, korzystający z istniejącego mechanizmu skalowania modeli. Przycisk zajmuje osobny wiersz nad sterowaniem odtwarzaniem.
+
+Decyzje:
+
+- Zachowano układ przełączników źródeł w DES i porównaniu; miejski replay obserwowany otrzymuje sam przycisk rozmiaru. Zmiana dotyczy wyłącznie wizualizacji pojazdów.
+
+Sprawdzone:
+
+- Test regresyjny najpierw odtworzył brak przycisku, następnie pełny zestaw EditMode przeszedł 177/177. Test sprawdza cykl ×1→×2→×4→×1, skalę modelu, etykietę, zachowanie zatrzymanego czasu i pozycji oraz granice panelu.
+- Play Mode w BusReplayCity z flotą 537 pojazdów: poprawne etykiety i niezmienny zatrzymany czas w każdym kroku cyklu; kontrola zrzutu potwierdziła widoczność osobnego wiersza. Przegląd kodu bez uwag. Scenę pozostawiono uruchomioną ze skalą ×2.
+
+Otwarte / dalej:
+
+- Zmiana uzupełnia PR #64; dalsze wymagania pomiarowe #10 pozostają otwarte.
+
 ## 2026-10-24 — końcowa weryfikacja i publikacja optymalizacji Unity (U, #10)
 
 **Kto:** Kacper Lipiec
