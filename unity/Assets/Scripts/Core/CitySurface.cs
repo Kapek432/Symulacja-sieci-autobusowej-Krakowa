@@ -7,13 +7,13 @@ namespace BusReplay.Core
     /// <summary>CPU height data survives texture eviction. Sampling follows displayed edge triangles.</summary>
     public class CitySurface : IReplaySurface
     {
-        class Patch
+        public sealed class Patch
         {
             public TerrainSurface Surface;
             public int Lod;
             public Dictionary<int,List<(Vector3 a,Vector3 b,Vector3 c)>> EdgeCells;
         }
-        readonly Dictionary<string,Patch> patches=new Dictionary<string,Patch>();
+        readonly Dictionary<(int x,int z),Patch> patches=new Dictionary<(int,int),Patch>();
         readonly float tileSize;
         public Rect Bounds {get; private set;}
         public event Action<Rect> Changed;
@@ -23,6 +23,11 @@ namespace BusReplay.Core
             x>=Bounds.xMin&&x<=Bounds.xMax&&z>=Bounds.yMin&&z<=Bounds.yMax;
 
         public void SetTile(string id,int lod,TerrainSurface tile,int[] indices)
+        {
+            SetTile(id,PrepareTile(lod,tile,indices));
+        }
+
+        public static Patch PrepareTile(int lod,TerrainSurface tile,int[] indices)
         {
             var patch=new Patch{Surface=tile,Lod=lod};
             if(indices!=null)
@@ -48,13 +53,30 @@ namespace BusReplay.Core
                     }
                 }
             }
-            patches[id]=patch;
-            Changed?.Invoke(tile.Bounds);
+            return patch;
+        }
+
+        public void SetTile(string id,Patch patch)
+        {
+            // IDs are parsed only when a patch is published, never for each height query.
+            int separator=id.IndexOf('_');
+            var key=(int.Parse(id.Substring(0,separator),System.Globalization.CultureInfo.InvariantCulture),
+                int.Parse(id.Substring(separator+1),System.Globalization.CultureInfo.InvariantCulture));
+            patches[key]=patch;
+            Changed?.Invoke(patch.Surface.Bounds);
+        }
+
+        /// <summary>Capture dictionary membership; prepared patches are immutable after publication.</summary>
+        public CitySurface Snapshot()
+        {
+            var copy=new CitySurface(Bounds,tileSize);
+            foreach(var p in patches) copy.patches.Add(p.Key,p.Value);
+            return copy;
         }
 
         public float SpacingAt(float x,float z)
         {
-            string id=$"{Mathf.FloorToInt(x/tileSize)}_{Mathf.FloorToInt(z/tileSize)}";
+            var id=(Mathf.FloorToInt(x/tileSize),Mathf.FloorToInt(z/tileSize));
             return patches.TryGetValue(id,out var p) ? p.Surface.SpacingAt(x,z) : tileSize/32;
         }
 
@@ -66,7 +88,7 @@ namespace BusReplay.Core
             // At shared edges an adjacent valid tile is allowed to own the point.
             for(int dz=0;dz>=-1;dz--) for(int dx=0;dx>=-1;dx--)
             {
-                if(!patches.TryGetValue($"{ix+dx}_{iz+dz}",out var p)||!p.Surface.Contains(x,z)) continue;
+                if(!patches.TryGetValue((ix+dx,iz+dz),out var p)||!p.Surface.Contains(x,z)) continue;
                 var b=p.Surface.Bounds; float step=p.Surface.SpacingAt(x,z);
                 bool edge=x-b.xMin<=step*1.01f||b.xMax-x<=step*1.01f||z-b.yMin<=step*1.01f||b.yMax-z<=step*1.01f;
                 if(p.EdgeCells!=null&&edge)

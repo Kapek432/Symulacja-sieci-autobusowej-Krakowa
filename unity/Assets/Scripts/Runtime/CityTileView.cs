@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Text;
 using BusReplay.Core;
 using Newtonsoft.Json.Linq;
@@ -24,6 +26,8 @@ namespace BusReplay
         Material groundMaterial;
         Texture2D photo,map;
         int lastMask=-1;
+        Task<Color32[]> preparedColours;
+        public bool ColourPreparationDone=>preparedColours==null||preparedColours.IsCompleted;
 
         public static CityTileView Load(string root,CityManifest manifest,CityManifest.Tile tile,int lod,Material ground,Material osm)
         {
@@ -60,7 +64,7 @@ namespace BusReplay
                 view.UpdateMemory();
                 return view;
             }
-            catch {Release(go);throw;}
+            catch {view.ReleaseResources();Release(go);throw;}
         }
 
         void LoadOsm(string root,CityManifest.TileLevel level,Material template)
@@ -83,6 +87,99 @@ namespace BusReplay
                 renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
                 osmObjects.Add(child);
             }
+        }
+
+        public CityTilePreparation.StitchInput CaptureStitch(int mask)
+        {
+            return new CityTilePreparation.StitchInput {Surface=Surface,Lod=Lod,Mask=mask,PreviousMask=lastMask,
+                Layers=osmMeshes.ConvertAll(item=>new CityTilePreparation.Layer {Name=item.layer,Source=item.data}).ToArray()};
+        }
+
+        public sealed class StitchUpload : IDisposable
+        {
+            public CityTilePreparation.StitchData Data;
+            public Mesh Terrain;
+            public readonly List<Mesh> Layers=new List<Mesh>();
+            bool committed;
+            public IEnumerator Steps()
+            {
+                if(Data.Terrain!=null) {Terrain=Data.Terrain.Upload("NMT179",true);yield return null;}
+                if(Data.Layers!=null)foreach(var layer in Data.Layers) {Layers.Add(layer.Upload());yield return null;}
+            }
+            public void Commit(CityTileView view)
+            {
+                view.Indices=Data.Indices;view.lastMask=Data.Mask;
+                if(Terrain!=null)
+                {
+                    view.meshes.Remove(view.terrainMesh);Release(view.terrainMesh);view.terrainMesh=Terrain;
+                    view.meshes.Add(Terrain);view.GetComponent<MeshFilter>().sharedMesh=Terrain;
+                }
+                for(int i=0;i<Layers.Count;i++)
+                {
+                    var old=view.osmMeshes[i];
+                    view.meshes.Remove(old.mesh);Release(old.mesh);view.meshes.Add(Layers[i]);
+                    view.osmMeshes[i]=(old.data,Layers[i],old.layer);
+                    view.osmObjects[i].GetComponent<MeshFilter>().sharedMesh=Layers[i];
+                }
+                committed=true;view.UpdateMemory();
+            }
+            public void Dispose()
+            {
+                if(committed)return;
+                Release(Terrain);foreach(var mesh in Layers)Release(mesh);
+            }
+        }
+
+        public static CityTileView CreatePrepared(CityTilePreparation data,Transform parent)
+        {
+            var go=new GameObject("City "+data.Tile.Id+" L"+data.Lod);go.SetActive(false);go.transform.SetParent(parent,false);
+            var view=go.AddComponent<CityTileView>();view.Tile=data.Tile;view.Lod=data.Lod;view.Surface=data.Surface;
+            view.Indices=data.Terrain.Indices;view.lastMask=data.Mask;return view;
+        }
+
+        /// <summary>One main-thread resource upload per step; CPU colour conversion runs on a worker.</summary>
+        public IEnumerator UploadPrepared(CityTilePreparation data,Material ground,Material osm)
+        {
+            photo=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            if(!photo.LoadImage(data.Photo)||photo.width!=data.TextureSize||photo.height!=data.TextureSize)
+                throw new ReplayDataException("Nieprawidlowa tekstura miasta");
+            photo.wrapMode=TextureWrapMode.Clamp;photo.filterMode=FilterMode.Bilinear;
+            if(data.Map==null)
+            {
+                var pixels=photo.GetPixels32();
+                preparedColours=Task.Run(()=>TerrainView.MapStyle(pixels,OsmStyle.MapSaturation,OsmStyle.MapBrightness));
+            }
+            yield return null;
+            groundMaterial=new Material(ground){mainTexture=photo,color=Color.white};materials.Add(groundMaterial);
+            terrainMesh=data.Terrain.Upload("NMT179",true);meshes.Add(terrainMesh);
+            gameObject.AddComponent<MeshFilter>().sharedMesh=terrainMesh;
+            var groundRenderer=gameObject.AddComponent<MeshRenderer>();groundRenderer.sharedMaterial=groundMaterial;
+            groundRenderer.shadowCastingMode=ShadowCastingMode.Off;groundRenderer.receiveShadows=false;
+            yield return null;
+            foreach(var layer in data.Layers)
+            {
+                var mesh=layer.Mesh.Upload();meshes.Add(mesh);osmMeshes.Add((layer.Source,mesh,layer.Name));
+                var material=new Material(osm){color=OsmStyle.Color(layer.Name),renderQueue=(int)RenderQueue.Geometry+OsmStyle.RenderOrder(layer.Name)};
+                materials.Add(material);
+                var child=new GameObject(layer.Name);child.transform.SetParent(transform,false);
+                child.AddComponent<MeshFilter>().sharedMesh=mesh;
+                var renderer=child.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;
+                renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;osmObjects.Add(child);
+                yield return null;
+            }
+            if(data.Map!=null)
+            {
+                map=new Texture2D(2,2,TextureFormat.RGBA32,false);
+                if(!map.LoadImage(data.Map)||map.width!=data.MapTextureSize||map.height!=data.MapTextureSize)
+                    throw new ReplayDataException("Nieprawidlowa wypalona tekstura mapy");
+            }
+            else
+            {
+                while(!preparedColours.IsCompleted)yield return null;
+                map=new Texture2D(photo.width,photo.height,TextureFormat.RGBA32,false);
+                map.SetPixels32(preparedColours.GetAwaiter().GetResult());map.Apply();
+            }
+            map.wrapMode=TextureWrapMode.Clamp;map.filterMode=FilterMode.Bilinear;UpdateMemory();
         }
 
         public static int[] BuildIndices(TerrainSurface s,int neighbourMask)
@@ -147,6 +244,11 @@ namespace BusReplay
         /// <summary>Clip OSM faces to the stitched ground; vertex-only draping can cut through a saddle.</summary>
         public static Mesh ProjectOsm(OsmMesh data,TerrainSurface surface,int[] groundIndices,float offset)
         {
+            return PrepareProjection(data,surface,groundIndices,offset).Upload();
+        }
+
+        public static CityMeshData PrepareProjection(OsmMesh data,TerrainSurface surface,int[] groundIndices,float offset)
+        {
             int n=surface.Size;var bounds=surface.Bounds;
             float sx=bounds.width/(n-1),sz=bounds.height/(n-1);
             var bins=new Dictionary<int,List<int>>();
@@ -165,8 +267,8 @@ namespace BusReplay
                 for(int z=z0;z<=z1;z++)for(int x=x0;x<=x1;x++)
                 {int key=z*n+x;if(!bins.TryGetValue(key,out var list))bins[key]=list=new List<int>();list.Add(index);}
             }
-            var original=OsmView.BuildMesh(data,surface,offset);
-            var v=original.vertices;var indices=original.triangles;
+            var original=OsmView.PrepareMesh(data,surface,offset);
+            var v=original.Vertices;var indices=original.Indices;
             var vertices=new List<Vector3>();var triangles=new List<int>();var copied=new Dictionary<int,int>();
             int Copy(int index)
             {if(!copied.TryGetValue(index,out int result)){result=vertices.Count;vertices.Add(v[index]);copied[index]=result;}return result;}
@@ -213,8 +315,7 @@ namespace BusReplay
                     }
                 }
             }
-            if(Application.isPlaying) Destroy(original);else DestroyImmediate(original);
-            var result=new Mesh{indexFormat=IndexFormat.UInt32};result.SetVertices(vertices);result.SetTriangles(triangles,0);result.RecalculateBounds();return result;
+            return new CityMeshData {Vertices=vertices.ToArray(),Indices=triangles.ToArray()};
         }
 
         void UpdateMemory()
@@ -222,12 +323,19 @@ namespace BusReplay
             TextureBytes=(photo!=null?(long)photo.width*photo.height*4:0)+(map!=null?(long)map.width*map.height*4:0);
             GeometryBytes=0;foreach(var mesh in meshes) GeometryBytes+=(long)mesh.vertexCount*32+(long)mesh.GetIndexCount(0)*4;
         }
-        void OnDestroy()
+        /// <summary>Inactive upload candidates may never receive OnDestroy; their owner must call this explicitly.</summary>
+        public void ReleaseResources()
         {
             foreach(var mesh in meshes) Release(mesh);
             foreach(var material in materials) Release(material);
-            Release(photo);Release(map);
+            meshes.Clear();materials.Clear();
+            Release(photo);Release(map);photo=null;map=null;
+            terrainMesh=null;groundMaterial=null;TextureBytes=0;GeometryBytes=0;
+            if(preparedColours!=null)
+                _=preparedColours.ContinueWith(t=>{var ignored=t.Exception;},TaskContinuationOptions.OnlyOnFaulted);
+            preparedColours=null;
         }
+        void OnDestroy() {ReleaseResources();}
         static void Release(UnityEngine.Object value)
         {if(value==null)return;if(Application.isPlaying)Destroy(value);else DestroyImmediate(value);}
     }

@@ -94,6 +94,11 @@ namespace BusReplay
         /// <summary>Y = teren + offset; trojkaty z wierzcholkiem bez danych NMT sa pomijane.</summary>
         public static Mesh BuildMesh(OsmMesh data, TerrainSurface surface, float offset)
         {
+            return PrepareMesh(data,surface,offset).Upload();
+        }
+
+        public static CityMeshData PrepareMesh(OsmMesh data,TerrainSurface surface,float offset)
+        {
             var bounds = surface.Bounds;
             var vertices = new Vector3[data.XZ.Length];
             var nearEdge = new bool[vertices.Length];
@@ -125,10 +130,7 @@ namespace BusReplay
                 vertices[c].y = yc + offset;
                 indices.Add(a); indices.Add(b); indices.Add(c);
             }
-            var mesh = new Mesh {indexFormat = IndexFormat.UInt32, vertices = vertices};
-            mesh.SetTriangles(indices, 0);
-            mesh.RecalculateBounds();
-            return mesh;
+            return new CityMeshData {Vertices=vertices,Indices=indices.ToArray()};
         }
 
         static GameObject MakeAttribution(Transform parent, string text)

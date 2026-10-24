@@ -108,7 +108,29 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 
 - [x] Stały atlas domyślnego fontu TMP zawiera pełny polski alfabet i symbole kontrolek; test sprawdza także niepuste piksele glifów. EditMode: 149/149, kontrola wizualna panelu porównania 179.
 
+## Rozmiar autobusów w pełnym mieście (24.10.2026)
+
+- [x] BusReplayCity otrzymał przycisk „Autobusy ×1/×2/×4” w osobnym wierszu; zachowano kontrolki DES/porównania. Regresja skali, pozycji i zatrzymanego czasu, 177/177 EditMode oraz kontrola Play Mode z flotą 537 pojazdów.
+
 ## Budynki w pokazie DES/GPS na city_179 (23.10.2026)
 
 - [x] Osobny eksport LoD1 z istniejących 90 arkuszy na obecne 21 kafelków mapy; zgodność SHA i odniesienia wysokości, podstawa uwzględniająca wszystkie LOD oraz granice kafelków.
 - [x] Budynki w obu scenach DES/porównania, niezależny przełącznik B i zachowanie warstwy przy zmianie scenariusza; kontrola Play Mode oraz 560 testów Python / 158 EditMode.
+
+## Wydajność pokazu — pomiar bazowy #10 (23.10.2026)
+
+- [x] Pierwsza seria 10 prób na aktywnym Game View: 179 blisko/daleko z budynkami i bez oraz nagranie 537 pojazdów w pełnym mieście; [warunki, wyniki i odtworzenie](../UNITY_DEMO_PERFORMANCE.md).
+- [ ] Wyizolować koszt geometrii sieci i usunąć przycięcia; szeroki widok miasta ma p95 67,94 ms.
+- [ ] Domknąć #10: pełny czas startu, porównanie po optymalizacji, komplet zrzutów i nagranie ruchu.
+
+- [x] Diagnoza kosztu warstw i poprawka pustych slotów materiałów autobusów/przystanków: daleki kadr 537 pojazdów 15,24 ms mediana / 19,92 ms p95 zamiast 50,73 / 67,94 ms; 161/161 EditMode, [raport](../UNITY_DEMO_PERFORMANCE.md). Przycięcia ładowania szczegółów pozostają otwarte.
+
+- [x] Przygotowanie szczegółów w tle, etapowy upload i wspólna podmiana krawędzi: 166/166 EditMode; w dwóch seriach max zbliżenia 83,92/93,96 ms zamiast 1788,15 ms przy zachowaniu 32 szczegółów. Pełna powtórka przejścia bez sekundowej blokady, [raport](../UNITY_DEMO_PERFORMANCE.md). Pozostają klatki około 90 ms oraz brak stałych 60 FPS.
+
+- [x] Przygotowanie geometrii sieci poza głównym wątkiem, podmiana według rewizji terenu i zwalnianie ukrytych siatek; 169/169 EditMode. Pomiar etapów potwierdza usunięcie synchronicznego liczenia fragmentu (~34–36 ms), lecz cztery próby nie potwierdzają poprawy maksimum całego przejścia; [raport z ograniczeniami](../UNITY_DEMO_PERFORMANCE.md). Przycięcia i #10 nadal otwarte.
+
+- [x] Usunięto alokacje opcjonalnego Renderer w aktualizacji autobusów w edytorze: izolowana regresja 598016→0 bajtów / 1000 wywołań, 171/171 EditMode. Dwie serie: p95 zbliżenia 7,89/7,86 ms i oddalenia 16,12/17,01 ms; [raport i ograniczenia](../UNITY_DEMO_PERFORMANCE.md). Klatka 118,42 ms i pozostałe wymagania #10 pozostają otwarte (24.10).
+
+- [x] Usunięto tworzenie tekstowych kluczy podczas próbkowania wysokości i mostów: 175/175 EditMode, brak wzrostu sterty w regresjach, próbka aktualizacji floty 128 bajtów / 1 zdarzenie. Ważna para: p95 blisko 6,38 ms, daleko 16,39 ms; brak deklaracji poprawy dalekiego kadru. Pozostają około 99 ms pojedynczej klatki oraz dalsze wymagania #10; [raport](../UNITY_DEMO_PERFORMANCE.md) (24.10).
+
+- [x] Końcowy przegląd i poprawka zwalniania nigdy nieaktywnych kafelków: jawne idempotentne zwalnianie obu tekstur, siatek i materiałów; regresje odtworzone przed poprawką, 176/176 EditMode, 560/560 pytest i Ruff bez uwag. Opis PR rozdziela historyczne pomiary FPS od końcowej weryfikacji; #10 pozostaje otwarte (24.10).

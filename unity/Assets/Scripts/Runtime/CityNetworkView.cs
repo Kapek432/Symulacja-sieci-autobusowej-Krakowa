@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using BusReplay.Core;
 using UnityEngine;
 
@@ -18,10 +19,21 @@ namespace BusReplay
         readonly Dictionary<string,List<NetworkSegment>> segments=new Dictionary<string,List<NetworkSegment>>();
         readonly Dictionary<string,List<NetworkStop>> stops=new Dictionary<string,List<NetworkStop>>();
         public BridgeProfiles Bridges;
+        readonly Dictionary<string,int> revisions=new Dictionary<string,int>();
+        sealed class BuildJob
+        {
+            public string Id;
+            public int Revision,Part;
+            public Task<CityMeshData[]> Task;
+            public GameObject Root;
+        }
+        BuildJob pending;
+        Task retired;
+        public bool HasPendingBuild => pending!=null||dirty.Count>0||(retired!=null&&!retired.IsCompleted);
 
         public void Bind(NetworkData net,IReplaySurface source,float size,Material groundMaterial,Material routeMaterial,Material stopMaterial,ISet<string> modeledStops)
         {
-            surface=source;tileSize=size;ground=groundMaterial;route=routeMaterial;stop=stopMaterial;modeled=modeledStops;
+            surface=source;tileSize=size;ground=groundMaterial;route=routeMaterial;stop=stopMaterial;modeled=modeledStops==null?null:new HashSet<string>(modeledStops);
             foreach(var seg in net.Segments) for(int i=0;i+1<seg.Points.Length;i++)
             {
                 Vector2 a=seg.Points[i],b=seg.Points[i+1];
@@ -50,7 +62,7 @@ namespace BusReplay
                     OriginLat=net.OriginLat,OriginLon=net.OriginLon,Gtfs=net.Gtfs,
                     Segments=segments.TryGetValue(key,out var lines)?lines.ToArray():new NetworkSegment[0],
                     Stops=stops.TryGetValue(key,out var points)?points.ToArray():new NetworkStop[0]};
-                dirty.Add(key);
+                dirty.Add(key);revisions[key]=0;
             }
             surface.Changed+=Changed;
         }
@@ -68,10 +80,12 @@ namespace BusReplay
         }
         void Changed(Rect rect)
         {
-            foreach(var p in chunks) if(p.Value.Bbox.Overlaps(rect)) dirty.Add(p.Key);
+            foreach(var p in chunks) if(p.Value.Bbox.Overlaps(rect))
+            {dirty.Add(p.Key);revisions[p.Key]++;}
         }
         public void Refresh(float budgetMs=4)
         {
+            DiscardPending();
             var timer=System.Diagnostics.Stopwatch.StartNew();
             foreach(string id in dirty.ToArray())
             {
@@ -86,15 +100,73 @@ namespace BusReplay
                 if(timer.Elapsed.TotalMilliseconds>=budgetMs) break;
             }
         }
-        void LateUpdate() {Refresh();}
-        void OnDestroy() {if(surface!=null) surface.Changed-=Changed;}
+        /// <summary>One CPU job at a time; only ready buffers are uploaded within the main-thread budget.</summary>
+        public void RefreshIncremental(float budgetMs=4)
+        {
+            if(retired!=null) {if(!retired.IsCompleted)return;retired=null;}
+            if(pending==null)
+            {
+                if(dirty.Count==0) return;
+                string id=dirty.First();
+                var snapshot=surface is CitySurface city?city.Snapshot():surface;
+                var bridges=Bridges?.SnapshotForSampling();
+                var chunk=chunks[id];var modeledStops=modeled;
+                pending=new BuildJob{Id=id,Revision=revisions[id],Task=Task.Run(()=>NetworkRenderer.Prepare(chunk,snapshot,modeledStops,bridges))};
+                return;
+            }
+            if(!pending.Task.IsCompleted) return;
+            if(pending.Task.IsFaulted)
+            {
+                Debug.LogException(pending.Task.Exception);DiscardPending();enabled=false;return;
+            }
+            if(pending.Revision!=revisions[pending.Id]) {DiscardPending();return;}
+            var data=pending.Task.Result;
+            if(pending.Root==null)
+            {
+                pending.Root=new GameObject("Network "+pending.Id);
+                pending.Root.SetActive(false);pending.Root.transform.SetParent(transform,false);
+                pending.Root.AddComponent<CityMeshOwner>();
+            }
+            var timer=System.Diagnostics.Stopwatch.StartNew();
+            do
+            {
+                NetworkRenderer.UploadPart(pending.Root,pending.Part,data[pending.Part],ground,route,stop);
+                pending.Part++;
+            } while(pending.Part<data.Length&&timer.Elapsed.TotalMilliseconds<budgetMs);
+            if(pending.Part<data.Length) return;
+            if(roots.TryGetValue(pending.Id,out var old)) RemoveRoot(old);
+            pending.Root.SetActive(true);roots[pending.Id]=pending.Root;
+            dirty.Remove(pending.Id);pending=null;
+        }
+        void DiscardPending()
+        {
+            if(pending==null)return;
+            if(pending.Root!=null)RemoveRoot(pending.Root);
+            // Observe worker faults even if the scene is destroyed before preparation finishes.
+            pending.Task.ContinueWith(t=>{var observed=t.Exception;},TaskContinuationOptions.OnlyOnFaulted);
+            if(!pending.Task.IsCompleted)retired=pending.Task;
+            pending=null;
+        }
+        static void RemoveRoot(GameObject root)
+        {
+            root.SetActive(false);
+            root.GetComponent<CityMeshOwner>()?.ReleaseMeshes();
+            if(Application.isPlaying) Destroy(root);else DestroyImmediate(root);
+        }
+        void LateUpdate() {RefreshIncremental();}
+        void OnDestroy() {if(surface!=null) surface.Changed-=Changed;DiscardPending();}
     }
     public class CityMeshOwner : MonoBehaviour
     {
-        void OnDestroy()
+        public void ReleaseMeshes()
         {
             foreach(var f in GetComponentsInChildren<MeshFilter>(true))
-                if(f.sharedMesh!=null) {if(Application.isPlaying) Destroy(f.sharedMesh);else DestroyImmediate(f.sharedMesh);}
+                if(f.sharedMesh!=null)
+                {
+                    var mesh=f.sharedMesh;f.sharedMesh=null;
+                    if(Application.isPlaying) Destroy(mesh);else DestroyImmediate(mesh);
+                }
         }
+        void OnDestroy() {ReleaseMeshes();}
     }
 }

@@ -1,0 +1,1016 @@
+{
+  "date_local": "2026-10-24",
+  "timezone": "Europe/Warsaw",
+  "code_state": "uncommitted compact models, async city/network geometry and allocation-free optional component lookup",
+  "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e",
+  "editmode": {
+    "passed": 171,
+    "total": 171,
+    "allocation_regression_before_bytes": 598016,
+    "allocation_regression_after_bytes": 0,
+    "iterations": 1000
+  },
+  "sources_sha256": {
+    "unity/Assets/Scripts/Runtime/BusView.cs": "bff7edba22de07cf0c1b39ada934fd758d0762440c7b0f87a563d841e524d64f",
+    "unity/Assets/Tests/EditMode/CityModelsTests.cs": "767ab7e44f77dae89d610f789315980ef4b5e95d5897cadcb36b89a54fbc8713",
+    "tools/unity/benchmark_optional_lookup.csx": "0c62c973e88b394c51503af949d767571a441c53a26d05d960156c88bc58524b",
+    "tools/unity/capture_replay_allocations.csx": "fd10d879b792e3db178257a18af18587af08ff5322513272982f8a1f7aa79410"
+  },
+  "allocation_census": {
+    "before": {
+      "raw_file": "unity/Logs/demo_allocations_2026-10-24/before.json",
+      "report": {
+        "kind": "diagnostic allocation census of one ReplayApp.Update frame; profiler stack recording enabled; not FPS benchmark",
+        "frame": 3647,
+        "frame_ms": 45.7323761,
+        "total_bytes": 375008,
+        "allocations": 3118,
+        "groups": [
+          {
+            "site": "BusReplay.dll!BusReplay::BusView.EnsureInit():33",
+            "bytes": 319510,
+            "count": 1074,
+            "stack": [
+              {
+                "methodName": "UnityEngine.CoreModule.dll!UnityEngine::Component.GetComponentFastPath()",
+                "sourceFileName": null,
+                "sourceFileLine": 0
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.EnsureInit()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 33
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.Apply()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 41
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+                "sourceFileLine": 63
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 288
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 391
+              }
+            ]
+          },
+          {
+            "site": "BusReplay.Core.dll!BusReplay.Core::CitySurface.TryHeight():81",
+            "bytes": 38698,
+            "count": 1653,
+            "stack": [
+              {
+                "methodName": "BusReplay.Core.dll!BusReplay.Core::CitySurface.TryHeight()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/CitySurface.cs",
+                "sourceFileLine": 81
+              },
+              {
+                "methodName": "BusReplay.Core.dll!BusReplay.Core::TerrainSurface.TryGround()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/TerrainSurface.cs",
+                "sourceFileLine": 121
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.SampleGround()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 106
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.Apply()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 41
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+                "sourceFileLine": 63
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 288
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 391
+              }
+            ]
+          },
+          {
+            "site": "BusReplay.Core.dll!BusReplay.Core::BridgeProfiles.TryRouteHeight():100",
+            "bytes": 16672,
+            "count": 390,
+            "stack": [
+              {
+                "methodName": "mscorlib.dll!System::String.Concat()",
+                "sourceFileName": null,
+                "sourceFileLine": 0
+              },
+              {
+                "methodName": "BusReplay.Core.dll!BusReplay.Core::BridgeProfiles.TryRouteHeight()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/BridgeProfiles.cs",
+                "sourceFileLine": 100
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.SampleGround()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 106
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.Apply()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 41
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+                "sourceFileLine": 63
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 288
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 391
+              }
+            ]
+          },
+          {
+            "site": "BusReplay.dll!BusReplay::BusFleet.Tick():63",
+            "bytes": 128,
+            "count": 1,
+            "stack": [
+              {
+                "methodName": "UnityEngine.CoreModule.dll!UnityEngine::GeometryUtility.CalculateFrustumPlanes()",
+                "sourceFileName": "/Users/bokken/build/output/unity/unity/Runtime/Export/Geometry/GeometryUtility.cs",
+                "sourceFileLine": 10
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+                "sourceFileLine": 63
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 288
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 391
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "after": {
+      "raw_file": "unity/Logs/demo_allocations_2026-10-24/after.json",
+      "report": {
+        "kind": "diagnostic allocation census of one ReplayApp.Update frame; profiler stack recording enabled; not FPS benchmark",
+        "frame": 3779,
+        "frame_ms": 41.61617,
+        "total_bytes": 52058,
+        "allocations": 1992,
+        "groups": [
+          {
+            "site": "BusReplay.Core.dll!BusReplay.Core::CitySurface.TryHeight():81",
+            "bytes": 40298,
+            "count": 1719,
+            "stack": [
+              {
+                "methodName": "BusReplay.Core.dll!BusReplay.Core::CitySurface.TryHeight()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/CitySurface.cs",
+                "sourceFileLine": 81
+              },
+              {
+                "methodName": "BusReplay.Core.dll!BusReplay.Core::TerrainSurface.TryGround()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/TerrainSurface.cs",
+                "sourceFileLine": 121
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.SampleGround()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 106
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.Apply()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 41
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+                "sourceFileLine": 63
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 288
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 391
+              }
+            ]
+          },
+          {
+            "site": "BusReplay.Core.dll!BusReplay.Core::BridgeProfiles.TryRouteHeight():100",
+            "bytes": 11632,
+            "count": 272,
+            "stack": [
+              {
+                "methodName": "mscorlib.dll!System::String.Concat()",
+                "sourceFileName": null,
+                "sourceFileLine": 0
+              },
+              {
+                "methodName": "BusReplay.Core.dll!BusReplay.Core::BridgeProfiles.TryRouteHeight()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/BridgeProfiles.cs",
+                "sourceFileLine": 100
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.SampleGround()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 106
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusView.Apply()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+                "sourceFileLine": 41
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+                "sourceFileLine": 63
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 288
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 391
+              }
+            ]
+          },
+          {
+            "site": "BusReplay.dll!BusReplay::BusFleet.Tick():63",
+            "bytes": 128,
+            "count": 1,
+            "stack": [
+              {
+                "methodName": "UnityEngine.CoreModule.dll!UnityEngine::GeometryUtility.CalculateFrustumPlanes()",
+                "sourceFileName": "/Users/bokken/build/output/unity/unity/Runtime/Export/Geometry/GeometryUtility.cs",
+                "sourceFileLine": 10
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+                "sourceFileLine": 63
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 288
+              },
+              {
+                "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+                "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+                "sourceFileLine": 391
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "previous_trials": [
+    {
+      "raw_file": "unity/Logs/demo_async_network_2026-10-23/city537_far_async_network_attempt2.json",
+      "report": {
+        "label": "city537_far_async_network",
+        "utc": "2026-10-23T19:32:02.7571100Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 1836,
+        "median_ms": 15.32508134841919,
+        "p95_ms": 22.324334621429443,
+        "max_ms": 86.50016784667969,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3174.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 797769728,
+        "unity_allocated_bytes": 620426918,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 9175.5933,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.0631723,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_far_async_network",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2092,
+        "transition_max_ms": 95.68167,
+        "transition_p95_ms": 25.279885959625222,
+        "buildings_visible": false,
+        "focus_frames": 2092,
+        "observed_frames": 2092,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_async_network_2026-10-23/city537_near_async_network_attempt1.json",
+      "report": {
+        "label": "city537_near_async_network",
+        "utc": "2026-10-23T19:31:27.6943990Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 3877,
+        "median_ms": 6.2251200675964355,
+        "p95_ms": 14.732070922851529,
+        "max_ms": 105.61125183105469,
+        "draw_calls_valid": true,
+        "draw_calls_median": 344.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 789954560,
+        "unity_allocated_bytes": 814895069,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 9175.5933,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.0532947,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_near_async_network",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 4351,
+        "transition_max_ms": 232.1653,
+        "transition_p95_ms": 17.54500102996826,
+        "buildings_visible": false,
+        "focus_frames": 4351,
+        "observed_frames": 4351,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_async_network_repeat_2026-10-23/city537_far_async_network_attempt2.json",
+      "report": {
+        "label": "city537_far_async_network",
+        "utc": "2026-10-23T19:34:52.2269300Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 1832,
+        "median_ms": 15.31814432144165,
+        "p95_ms": 21.56683769226073,
+        "max_ms": 93.62904357910156,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3178.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 582352896,
+        "unity_allocated_bytes": 620732125,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 9175.5933,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.0479422,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_far_async_network",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2092,
+        "transition_max_ms": 106.962082,
+        "transition_p95_ms": 24.580773448944083,
+        "buildings_visible": false,
+        "focus_frames": 2092,
+        "observed_frames": 2092,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_async_network_repeat_2026-10-23/city537_near_async_network_attempt1.json",
+      "report": {
+        "label": "city537_near_async_network",
+        "utc": "2026-10-23T19:34:17.1780880Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 3928,
+        "median_ms": 6.208542108535767,
+        "p95_ms": 14.20520415306079,
+        "max_ms": 153.82579040527344,
+        "draw_calls_valid": true,
+        "draw_calls_median": 344.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 580354048,
+        "unity_allocated_bytes": 770443928,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 9175.5933,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.0271268,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_near_async_network",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 4510,
+        "transition_max_ms": 153.82579,
+        "transition_p95_ms": 16.348990154266367,
+        "buildings_visible": false,
+        "focus_frames": 4510,
+        "observed_frames": 4510,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    }
+  ],
+  "trials": [
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_2026-10-24/city537_far_optional_lookup_attempt2.json",
+      "report": {
+        "label": "city537_far_optional_lookup",
+        "utc": "2026-10-23T22:52:12.9045960Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 2129,
+        "median_ms": 13.497285842895508,
+        "p95_ms": 16.117393493652326,
+        "max_ms": 69.78388214111328,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3182.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 848789504,
+        "unity_allocated_bytes": 4091952722,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.0546894,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 90,
+        "name": "city537_far_optional_lookup",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2478,
+        "transition_max_ms": 76.84817,
+        "transition_p95_ms": 17.520611763000492,
+        "buildings_visible": false,
+        "focus_frames": 2478,
+        "observed_frames": 2478,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_2026-10-24/city537_near_optional_lookup_attempt1.json",
+      "report": {
+        "label": "city537_near_optional_lookup",
+        "utc": "2026-10-23T22:51:37.8498140Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 5263,
+        "median_ms": 4.963747024536133,
+        "p95_ms": 7.885428285598754,
+        "max_ms": 76.0788803100586,
+        "draw_calls_valid": true,
+        "draw_calls_median": 344.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 1032847360,
+        "unity_allocated_bytes": 4241194208,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.024172,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 172,
+        "name": "city537_near_optional_lookup",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 6021,
+        "transition_max_ms": 82.2336655,
+        "transition_p95_ms": 8.461288452148438,
+        "buildings_visible": false,
+        "focus_frames": 6021,
+        "observed_frames": 6021,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_repeat_2026-10-24/city537_far_optional_lookup_attempt2.json",
+      "report": {
+        "label": "city537_far_optional_lookup",
+        "utc": "2026-10-23T22:53:58.8221010Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 2144,
+        "median_ms": 13.38354206085205,
+        "p95_ms": 17.00781555175779,
+        "max_ms": 69.77178955078125,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3186.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 823787520,
+        "unity_allocated_bytes": 740219439,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.046888,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 90,
+        "name": "city537_far_optional_lookup",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2494,
+        "transition_max_ms": 97.44142,
+        "transition_p95_ms": 19.807418823242163,
+        "buildings_visible": false,
+        "focus_frames": 2494,
+        "observed_frames": 2494,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_repeat_2026-10-24/city537_near_optional_lookup_attempt1.json",
+      "report": {
+        "label": "city537_near_optional_lookup",
+        "utc": "2026-10-23T22:53:23.7761170Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 5256,
+        "median_ms": 4.957355260848999,
+        "p95_ms": 7.855670809745789,
+        "max_ms": 118.41832733154297,
+        "draw_calls_valid": true,
+        "draw_calls_median": 344.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 1011449856,
+        "unity_allocated_bytes": 889876646,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.0245667,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 169,
+        "name": "city537_near_optional_lookup",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 6038,
+        "transition_max_ms": 118.418327,
+        "transition_p95_ms": 9.216821193695056,
+        "buildings_visible": false,
+        "focus_frames": 6038,
+        "observed_frames": 6038,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    }
+  ],
+  "caveats": [
+    "Allocation census is a single instrumented ReplayApp.Update sample before/after at different replay times; does not establish a paired ratio for other allocation sources.",
+    "GetComponent missing-component garbage observed in Unity Editor; do not infer identical allocation cost in a built Player.",
+    "Normal FPS trials run with Profiler and allocation stack recording disabled.",
+    "Profiler history cleared between normal series, but Unity allocated memory counter remains high in this long-lived Editor session; do not infer improved process memory use.",
+    "Graphics Ring Buffer warning still recorded; no application exception observed.",
+    "Context7 lookup failed with DNS ENOTFOUND; API signature checked by live Unity reflection."
+  ]
+}

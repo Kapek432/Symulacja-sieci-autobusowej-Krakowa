@@ -139,6 +139,34 @@ namespace BusReplay.Tests
             Assert.IsTrue(fleet.Views["bus"].gameObject.activeInHierarchy);
         }
 
+        [Test] public void City_observed_replay_cycles_bus_size_without_changing_paused_time_or_position()
+        {
+            Setup();app.loadCity=true;
+            var metadata=new PositionsMeta{Source="obs"};
+            typeof(ReplayApp).GetProperty("ReplayMetadata").SetValue(app,metadata);
+            ((List<ReplayApp.ReplayLayer>)app.Layers)[0].Metadata=metadata;
+            app.Clock.Paused=true;app.SeekNormalized(.5);
+            var controls=Controls();var buttons=controls.GetComponentsInChildren<Button>();
+            Assert.IsFalse(app.ShowSourceMarkers);
+            Assert.IsFalse(buttons.Any(b=>b.name=="GpsToggle"||b.name=="DesToggle"));
+            var size=buttons.SingleOrDefault(b=>b.name=="BusSize");
+            Assert.IsNotNull(size,"Observed city replay must offer the same bus-size control");
+            var label=size.GetComponentInChildren<TMP_Text>();Assert.AreEqual("Autobusy ×1",label.text);
+            var bus=app.Fleet.Views["bus"];var position=bus.transform.position;double time=app.Clock.T;
+            foreach(float scale in new[]{2f,4f,1f})
+            {
+                size.onClick.Invoke();
+                Assert.AreEqual(scale,app.busDisplayScale);
+                Assert.AreEqual(Vector3.one*scale,bus.transform.localScale);
+                Assert.AreEqual(position,bus.transform.position);
+                Assert.AreEqual(time,app.Clock.T);Assert.IsTrue(app.Clock.Paused);
+                Assert.AreEqual("Autobusy ×"+scale,label.text);
+            }
+            var rect=(RectTransform)size.transform;var container=(RectTransform)size.transform.parent;
+            Assert.GreaterOrEqual(rect.anchoredPosition.y,138,"Bus size must be above playback controls");
+            Assert.LessOrEqual(rect.anchoredPosition.y+rect.rect.height,container.rect.height);
+        }
+
         [Test] public void Standalone_des_has_source_count_toggle_and_bus_size_without_comparison_file()
         {
             Setup();

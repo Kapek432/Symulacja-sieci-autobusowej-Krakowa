@@ -1,0 +1,2724 @@
+{
+  "date_local": "2026-10-24",
+  "timezone": "Europe/Warsaw",
+  "code_state": "uncommitted prior optimizations plus allocation-free city tile lookup and prebound bridge segment IDs",
+  "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e",
+  "editmode": {
+    "passed": 175,
+    "total": 175,
+    "height_loop_before_bytes": 217088,
+    "height_loop_after_bytes": 0,
+    "height_iterations": 1000,
+    "bridge_loop_before_bytes": 368640,
+    "bridge_loop_after_bytes": 0,
+    "bridge_iterations": 10000
+  },
+  "sources_sha256": {
+    "unity/Assets/Scripts/Core/CitySurface.cs": "c8d231409f0df64f841ffc015e6d820a9b4cdf3a7728478935c52ac7b86f4475",
+    "unity/Assets/Scripts/Core/BridgeProfiles.cs": "40c722cf8a1426c12890333e9fcba84233418e02ca4cfff48fc23926ab591f15",
+    "unity/Assets/Tests/EditMode/CitySurfaceTests.cs": "1735b23517b77a3c5b7aa5ffe8f72d5f334259047f47b953e17770a8dc0a15d4",
+    "unity/Assets/Tests/EditMode/BridgeProfilesTests.cs": "3914766e14cb785391b564ff779e8ace0710683e740ebf87c3def967ea8d2892",
+    "tools/unity/benchmark_sampling_keys.csx": "8facc47368e074bac4117790680d9623009faaec6ff978eac9d9c5ec7c95d828"
+  },
+  "previous_trials": [
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_2026-10-24/city537_far_optional_lookup_attempt2.json",
+      "report": {
+        "label": "city537_far_optional_lookup",
+        "utc": "2026-10-23T22:52:12.9045960Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 2129,
+        "median_ms": 13.497285842895508,
+        "p95_ms": 16.117393493652326,
+        "max_ms": 69.78388214111328,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3182.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 848789504,
+        "unity_allocated_bytes": 4091952722,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.0546894,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 90,
+        "name": "city537_far_optional_lookup",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2478,
+        "transition_max_ms": 76.84817,
+        "transition_p95_ms": 17.520611763000492,
+        "buildings_visible": false,
+        "focus_frames": 2478,
+        "observed_frames": 2478,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_2026-10-24/city537_near_optional_lookup_attempt1.json",
+      "report": {
+        "label": "city537_near_optional_lookup",
+        "utc": "2026-10-23T22:51:37.8498140Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 5263,
+        "median_ms": 4.963747024536133,
+        "p95_ms": 7.885428285598754,
+        "max_ms": 76.0788803100586,
+        "draw_calls_valid": true,
+        "draw_calls_median": 344.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 1032847360,
+        "unity_allocated_bytes": 4241194208,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.024172,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 172,
+        "name": "city537_near_optional_lookup",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 6021,
+        "transition_max_ms": 82.2336655,
+        "transition_p95_ms": 8.461288452148438,
+        "buildings_visible": false,
+        "focus_frames": 6021,
+        "observed_frames": 6021,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_repeat_2026-10-24/city537_far_optional_lookup_attempt2.json",
+      "report": {
+        "label": "city537_far_optional_lookup",
+        "utc": "2026-10-23T22:53:58.8221010Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 2144,
+        "median_ms": 13.38354206085205,
+        "p95_ms": 17.00781555175779,
+        "max_ms": 69.77178955078125,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3186.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 823787520,
+        "unity_allocated_bytes": 740219439,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.046888,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 90,
+        "name": "city537_far_optional_lookup",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2494,
+        "transition_max_ms": 97.44142,
+        "transition_p95_ms": 19.807418823242163,
+        "buildings_visible": false,
+        "focus_frames": 2494,
+        "observed_frames": 2494,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_optional_lookup_repeat_2026-10-24/city537_near_optional_lookup_attempt1.json",
+      "report": {
+        "label": "city537_near_optional_lookup",
+        "utc": "2026-10-23T22:53:23.7761170Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 5256,
+        "median_ms": 4.957355260848999,
+        "p95_ms": 7.855670809745789,
+        "max_ms": 118.41832733154297,
+        "draw_calls_valid": true,
+        "draw_calls_median": 344.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 1011449856,
+        "unity_allocated_bytes": 889876646,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 5958.0809,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.0245667,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 169,
+        "name": "city537_near_optional_lookup",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 6038,
+        "transition_max_ms": 118.418327,
+        "transition_p95_ms": 9.216821193695056,
+        "buildings_visible": false,
+        "focus_frames": 6038,
+        "observed_frames": 6038,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    }
+  ],
+  "allocation_census_before": {
+    "raw_file": "unity/Logs/demo_allocations_2026-10-24/after.json",
+    "report": {
+      "kind": "diagnostic allocation census of one ReplayApp.Update frame; profiler stack recording enabled; not FPS benchmark",
+      "frame": 3779,
+      "frame_ms": 41.61617,
+      "total_bytes": 52058,
+      "allocations": 1992,
+      "groups": [
+        {
+          "site": "BusReplay.Core.dll!BusReplay.Core::CitySurface.TryHeight():81",
+          "bytes": 40298,
+          "count": 1719,
+          "stack": [
+            {
+              "methodName": "BusReplay.Core.dll!BusReplay.Core::CitySurface.TryHeight()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/CitySurface.cs",
+              "sourceFileLine": 81
+            },
+            {
+              "methodName": "BusReplay.Core.dll!BusReplay.Core::TerrainSurface.TryGround()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/TerrainSurface.cs",
+              "sourceFileLine": 121
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusView.SampleGround()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+              "sourceFileLine": 106
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusView.Apply()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+              "sourceFileLine": 41
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+              "sourceFileLine": 63
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 288
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 391
+            }
+          ]
+        },
+        {
+          "site": "BusReplay.Core.dll!BusReplay.Core::BridgeProfiles.TryRouteHeight():100",
+          "bytes": 11632,
+          "count": 272,
+          "stack": [
+            {
+              "methodName": "mscorlib.dll!System::String.Concat()",
+              "sourceFileName": null,
+              "sourceFileLine": 0
+            },
+            {
+              "methodName": "BusReplay.Core.dll!BusReplay.Core::BridgeProfiles.TryRouteHeight()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Core/BridgeProfiles.cs",
+              "sourceFileLine": 100
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusView.SampleGround()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+              "sourceFileLine": 106
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusView.Apply()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusView.cs",
+              "sourceFileLine": 41
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+              "sourceFileLine": 63
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 288
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 391
+            }
+          ]
+        },
+        {
+          "site": "BusReplay.dll!BusReplay::BusFleet.Tick():63",
+          "bytes": 128,
+          "count": 1,
+          "stack": [
+            {
+              "methodName": "UnityEngine.CoreModule.dll!UnityEngine::GeometryUtility.CalculateFrustumPlanes()",
+              "sourceFileName": "/Users/bokken/build/output/unity/unity/Runtime/Export/Geometry/GeometryUtility.cs",
+              "sourceFileLine": 10
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+              "sourceFileLine": 63
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 288
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 391
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "trials": [
+    {
+      "raw_file": "unity/Logs/demo_sampling_keys_2026-10-24/city537_far_sampling_keys_attempt3.json",
+      "report": {
+        "label": "city537_far_sampling_keys",
+        "utc": "2026-10-23T23:11:27.8701380Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 2016,
+        "median_ms": 14.310540676116943,
+        "p95_ms": 16.388606071472168,
+        "max_ms": 83.48845672607422,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3178.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 657571840,
+        "unity_allocated_bytes": 3156487262,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 5786.629400000001,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.0290687,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 78,
+        "name": "city537_far_sampling_keys",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2340,
+        "transition_max_ms": 85.29183,
+        "transition_p95_ms": 17.673731422424307,
+        "buildings_visible": false,
+        "focus_frames": 2340,
+        "observed_frames": 2340,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_sampling_keys_2026-10-24/city537_near_sampling_keys_attempt1.json",
+      "report": {
+        "label": "city537_near_sampling_keys",
+        "utc": "2026-10-23T23:08:38.7168890Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 5264,
+        "median_ms": 4.8523101806640625,
+        "p95_ms": 6.598843646049497,
+        "max_ms": 914.9647216796875,
+        "draw_calls_valid": true,
+        "draw_calls_median": 343.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 798015488,
+        "unity_allocated_bytes": 3306209716,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 5786.629400000001,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.0298967,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 144,
+        "name": "city537_near_sampling_keys",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 5938,
+        "transition_max_ms": 914.9647,
+        "transition_p95_ms": 8.00957369804382,
+        "buildings_visible": false,
+        "focus_frames": 4994,
+        "observed_frames": 5938,
+        "focus_fraction": 0.8410239137756821,
+        "valid": false,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_sampling_keys_2026-10-24/city537_near_sampling_keys_attempt2.json",
+      "report": {
+        "label": "city537_near_sampling_keys",
+        "utc": "2026-10-23T23:10:52.8400600Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 5478,
+        "median_ms": 4.8639562129974365,
+        "p95_ms": 6.381873607635498,
+        "max_ms": 99.24617004394531,
+        "draw_calls_valid": true,
+        "draw_calls_median": 343.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 639909888,
+        "unity_allocated_bytes": 3306211408,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 5786.629400000001,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.0190728,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "gc0_delta": 144,
+        "name": "city537_near_sampling_keys",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "end_network_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 6307,
+        "transition_max_ms": 99.24617,
+        "transition_p95_ms": 6.63878264427185,
+        "buildings_visible": false,
+        "focus_frames": 6307,
+        "observed_frames": 6307,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      }
+    }
+  ],
+  "caveats": [
+    "Allocation census is one instrumented frame at a different replay time; disappearance of both targeted stacks is supported by separate allocation regression tests.",
+    "Slow-frame Profiler sampling lost focus; not normal FPS benchmark and not valid for foreground frame-time comparison.",
+    "player_ms in first slow-frame diagnostic retained the last root sample, rather than its sum; this field is excluded from conclusions and the diagnostic source is corrected for future captures.",
+    "Texture2D.GetPixels32 event took 37.3ms in an unfocused diagnostic frame; verify on foreground before attributing all stalls to this stage.",
+    "Profiler observer scans slow-frame samples and includes EditorLoop overhead; do not equate its frame_max_ms with runtime performance.",
+    "First invalid near attempt left the old driver waiting for a far baseline; camera reset to far between attempts only. Retry reset corrected in benchmark source; valid trials had no manual actions."
+  ],
+  "allocation_census_after": {
+    "raw_file": "unity/Logs/demo_allocations_2026-10-24/sampling_keys.json",
+    "report": {
+      "kind": "diagnostic allocation census of one ReplayApp.Update frame; profiler stack recording enabled; not FPS benchmark",
+      "frame": 1073,
+      "frame_ms": 15.4209156,
+      "total_bytes": 128,
+      "allocations": 1,
+      "groups": [
+        {
+          "site": "BusReplay.dll!BusReplay::BusFleet.Tick():63",
+          "bytes": 128,
+          "count": 1,
+          "stack": [
+            {
+              "methodName": "UnityEngine.CoreModule.dll!UnityEngine::GeometryUtility.CalculateFrustumPlanes()",
+              "sourceFileName": "/Users/bokken/build/output/unity/unity/Runtime/Export/Geometry/GeometryUtility.cs",
+              "sourceFileLine": 10
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::BusFleet.Tick()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/BusFleet.cs",
+              "sourceFileLine": 63
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.TickLayers()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 288
+            },
+            {
+              "methodName": "BusReplay.dll!BusReplay::ReplayApp.Update()",
+              "sourceFileName": "/Users/klipiec/Desktop/Symulacja-sieci-autobusowej-Krakowa/unity/Assets/Scripts/Runtime/ReplayApp.cs",
+              "sourceFileLine": 391
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "diagnostic": {
+    "raw_file": "unity/Logs/demo_slow_frames_2026-10-24/slow_frames.json",
+    "report": {
+      "kind": "diagnostic CPU Profiler view sampling; includes EditorLoop and observer overhead; not normal FPS benchmark",
+      "frames": 4769,
+      "focused": 493,
+      "valid": false,
+      "frame_max_ms": 249.211121,
+      "details": 32,
+      "map_pending": false,
+      "network_pending": false,
+      "slow_frames": [
+        {
+          "frame": 1277,
+          "elapsed_s": 1.4457672089993139,
+          "focused": true,
+          "frame_ms": 40.9215431,
+          "player_ms": 0.000291,
+          "observer_ms": 0.8489,
+          "details": 13,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 31.6290836,
+              "self_ms": 31.6290836
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.096625,
+              "self_ms": 3.096625
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.56912494,
+              "self_ms": 1.56854093
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 1.276334,
+              "self_ms": 1.25825214
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 40.9215431,
+              "self_ms": 0.0149190426
+            }
+          ]
+        },
+        {
+          "frame": 1428,
+          "elapsed_s": 2.578818667003361,
+          "focused": true,
+          "frame_ms": 85.193,
+          "player_ms": 0.000208,
+          "observer_ms": 0.1951,
+          "details": 15,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 59.3507919,
+              "self_ms": 59.3507919
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 17.52875,
+              "self_ms": 17.52875
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.006583,
+              "self_ms": 3.006583
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.508916,
+              "self_ms": 1.508083
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 85.193,
+              "self_ms": 0.0180848241
+            }
+          ]
+        },
+        {
+          "frame": 1577,
+          "elapsed_s": 3.806509542002459,
+          "focused": false,
+          "frame_ms": 249.211121,
+          "player_ms": 0.00025,
+          "observer_ms": 0.1943,
+          "details": 19,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 155.0489,
+              "self_ms": 155.0489
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 72.07542,
+              "self_ms": 72.07542
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 9.135958,
+              "self_ms": 9.135958
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 5.088417,
+              "self_ms": 5.088417
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 3.11349988,
+              "self_ms": 3.112166
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 13.9296656,
+              "self_ms": 0.0517913736
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 249.211121,
+              "self_ms": 0.0160102248
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 13.9298754,
+              "self_ms": 0.00020980835
+            }
+          ]
+        },
+        {
+          "frame": 1776,
+          "elapsed_s": 5.223687834004522,
+          "focused": false,
+          "frame_ms": 65.939415,
+          "player_ms": 0.000208,
+          "observer_ms": 0.21450000000000002,
+          "details": 21,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 49.615,
+              "self_ms": 49.615
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 9.1935,
+              "self_ms": 9.1935
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.536833,
+              "self_ms": 1.5360831
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.221459,
+              "self_ms": 1.221001
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 13.2698326,
+              "self_ms": 0.03645498
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 65.939415,
+              "self_ms": 0.0156636238
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 13.2698746,
+              "self_ms": 4.196167e-05
+            }
+          ]
+        },
+        {
+          "frame": 1975,
+          "elapsed_s": 6.593030208998243,
+          "focused": false,
+          "frame_ms": 65.6386261,
+          "player_ms": 0.000292,
+          "observer_ms": 0.1511,
+          "details": 22,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 56.7497063,
+              "self_ms": 56.7497063
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 4.239,
+              "self_ms": 4.239
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.525125,
+              "self_ms": 1.524083
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 65.6386261,
+              "self_ms": 0.0143375993
+            }
+          ]
+        },
+        {
+          "frame": 2082,
+          "elapsed_s": 7.368944334004482,
+          "focused": false,
+          "frame_ms": 41.3284149,
+          "player_ms": 0.000167,
+          "observer_ms": 0.1779,
+          "details": 23,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 33.00125,
+              "self_ms": 33.00125
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.008708,
+              "self_ms": 3.008708
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.572417,
+              "self_ms": 1.571584
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.053916,
+              "self_ms": 1.053916
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 41.3284149,
+              "self_ms": 0.05858183
+            }
+          ]
+        },
+        {
+          "frame": 2189,
+          "elapsed_s": 8.167234375003318,
+          "focused": false,
+          "frame_ms": 61.0132065,
+          "player_ms": 0.000291,
+          "observer_ms": 0.184,
+          "details": 25,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 52.069622,
+              "self_ms": 52.069622
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.034042,
+              "self_ms": 3.034042
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.558542,
+              "self_ms": 1.55775011
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::CityNetworkView.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 1.009625,
+              "self_ms": 1.00837743
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 61.0132065,
+              "self_ms": 0.0166695118
+            }
+          ]
+        },
+        {
+          "frame": 2511,
+          "elapsed_s": 10.391272125001706,
+          "focused": false,
+          "frame_ms": 31.59146,
+          "player_ms": 0.000167,
+          "observer_ms": 0.17350000000000002,
+          "details": 26,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 13.4524584,
+              "self_ms": 13.4524584
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 10.250042,
+              "self_ms": 10.250042
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 4.526875,
+              "self_ms": 4.526084
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 31.59146,
+              "self_ms": 0.0175001025
+            }
+          ]
+        },
+        {
+          "frame": 2575,
+          "elapsed_s": 10.975412042003882,
+          "focused": false,
+          "frame_ms": 91.90655,
+          "player_ms": 0.000208,
+          "observer_ms": 0.19110000000000002,
+          "details": 26,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "Texture2D.GetPixels32",
+              "parent": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "total_ms": 37.2975426,
+              "self_ms": 37.296833
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 60.2553749,
+              "self_ms": 22.63683
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 18.8876247,
+              "self_ms": 18.8685
+            },
+            {
+              "name": "GC.Collect",
+              "parent": "GarbageCollector.CollectIncremental",
+              "total_ms": 2.884791,
+              "self_ms": 2.884791
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 4.910833,
+              "self_ms": 2.026042
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 1.531834,
+              "self_ms": 1.531834
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.497166,
+              "self_ms": 1.496041
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 1.262417,
+              "self_ms": 1.262417
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.029541,
+              "self_ms": 1.029541
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 86.36779,
+              "self_ms": 0.04720765
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 91.90655,
+              "self_ms": 0.0214227438
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 61.8178749,
+              "self_ms": 0.012962075
+            },
+            {
+              "name": "LateBehaviourUpdate",
+              "parent": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "total_ms": 18.9384155,
+              "self_ms": 0.0117067881
+            },
+            {
+              "name": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 18.9395,
+              "self_ms": 0.00108528137
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 61.81896,
+              "self_ms": 0.001083374
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 86.36796,
+              "self_ms": 0.00016784668
+            }
+          ]
+        },
+        {
+          "frame": 2635,
+          "elapsed_s": 11.491063000001304,
+          "focused": false,
+          "frame_ms": 74.32433,
+          "player_ms": 0.000333,
+          "observer_ms": 1.7141000000000002,
+          "details": 27,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 22.8682919,
+              "self_ms": 22.8682919
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 17.7803764,
+              "self_ms": 17.7799587
+            },
+            {
+              "name": "UI.RenderOverlays",
+              "parent": "DrawScreenSpaceUI",
+              "total_ms": 11.7016249,
+              "self_ms": 11.6293325
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 6.194375,
+              "self_ms": 6.194375
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 4.970333,
+              "self_ms": 4.970333
+            },
+            {
+              "name": "UGUI.Rendering.UpdateBatches",
+              "parent": "UIEvents.WillRenderCanvases",
+              "total_ms": 4.371708,
+              "self_ms": 4.213123
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 2.689417,
+              "self_ms": 2.689417
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.370667,
+              "self_ms": 1.370667
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 22.8757915,
+              "self_ms": 0.0458307527
+            },
+            {
+              "name": "Inl_ScriptableRenderContext.Submit",
+              "parent": "Inl_RenderCameraStack",
+              "total_ms": 12.4425421,
+              "self_ms": 0.044834502
+            },
+            {
+              "name": "Inl_RenderCameraStack",
+              "parent": "Inl_UniversalRenderTotal",
+              "total_ms": 13.0938749,
+              "self_ms": 0.036414925
+            },
+            {
+              "name": "RenderPlayModeViewCameras",
+              "parent": "PlayerLoop",
+              "total_ms": 13.2507906,
+              "self_ms": 0.03137495
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 74.32433,
+              "self_ms": 0.0283325911
+            },
+            {
+              "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+              "parent": "RenderPlayModeViewCameras",
+              "total_ms": 13.1716671,
+              "self_ms": 0.0252504349
+            },
+            {
+              "name": "Inl_UniversalRenderTotal",
+              "parent": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+              "total_ms": 13.1464167,
+              "self_ms": 0.01783425
+            },
+            {
+              "name": "ExecuteRenderGraph",
+              "parent": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+              "total_ms": 12.381959,
+              "self_ms": 0.0167520456
+            },
+            {
+              "name": "DrawScreenSpaceUI",
+              "parent": "ExecuteRenderGraph",
+              "total_ms": 11.71675,
+              "self_ms": 0.0151252747
+            },
+            {
+              "name": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+              "parent": "Inl_ScriptableRenderContext.Submit",
+              "total_ms": 12.3966656,
+              "self_ms": 0.014456749
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 17.86096,
+              "self_ms": 0.0106680682
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 17.8620834,
+              "self_ms": 0.00112342834
+            }
+          ]
+        },
+        {
+          "frame": 2641,
+          "elapsed_s": 11.56039637500362,
+          "focused": false,
+          "frame_ms": 37.26804,
+          "player_ms": 0.000292,
+          "observer_ms": 0.1776,
+          "details": 27,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 16.72021,
+              "self_ms": 16.72021
+            },
+            {
+              "name": "Semaphore.WaitForSignal",
+              "parent": "WaitForLastPresentation",
+              "total_ms": 10.7837906,
+              "self_ms": 10.7837906
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.943167,
+              "self_ms": 1.9425
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 1.822958,
+              "self_ms": 1.822958
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.144417,
+              "self_ms": 1.144417
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 14.12775,
+              "self_ms": 0.060271088
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 37.26804,
+              "self_ms": 0.0169956684
+            },
+            {
+              "name": "WaitForLastPresentation",
+              "parent": "UpdateScene",
+              "total_ms": 10.7865419,
+              "self_ms": 0.0027513504
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 14.1278334,
+              "self_ms": 8.29696655e-05
+            }
+          ]
+        },
+        {
+          "frame": 2666,
+          "elapsed_s": 11.799910084002477,
+          "focused": false,
+          "frame_ms": 46.2394142,
+          "player_ms": 0.000167,
+          "observer_ms": 0.1504,
+          "details": 27,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 38.35575,
+              "self_ms": 38.35575
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 4.26775,
+              "self_ms": 4.267584
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.062,
+              "self_ms": 1.062
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 46.2394142,
+              "self_ms": 0.02099371
+            }
+          ]
+        },
+        {
+          "frame": 2735,
+          "elapsed_s": 12.343893249999383,
+          "focused": false,
+          "frame_ms": 38.654583,
+          "player_ms": 0.000292,
+          "observer_ms": 0.189,
+          "details": 27,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 32.64175,
+              "self_ms": 32.64175
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.736084,
+              "self_ms": 1.735293
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.085416,
+              "self_ms": 1.085416
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 38.654583,
+              "self_ms": 0.0227489471
+            }
+          ]
+        },
+        {
+          "frame": 2928,
+          "elapsed_s": 13.908134666999104,
+          "focused": false,
+          "frame_ms": 33.27754,
+          "player_ms": 0.000167,
+          "observer_ms": 0.9458000000000001,
+          "details": 27,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 27.2555,
+              "self_ms": 27.2555
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.90049994,
+              "self_ms": 1.90025
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.049292,
+              "self_ms": 1.049292
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 33.27754,
+              "self_ms": 0.02440989
+            }
+          ]
+        },
+        {
+          "frame": 2978,
+          "elapsed_s": 14.339523125003325,
+          "focused": false,
+          "frame_ms": 64.0234146,
+          "player_ms": 0.000291,
+          "observer_ms": 0.1817,
+          "details": 27,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 38.93625,
+              "self_ms": 38.93625
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 19.0811672,
+              "self_ms": 19.0811672
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.588125,
+              "self_ms": 1.587374
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.015916,
+              "self_ms": 1.015916
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 22.22504,
+              "self_ms": 0.03683498
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 64.0234146,
+              "self_ms": 0.0179175138
+            },
+            {
+              "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "parent": "UpdateScene",
+              "total_ms": 19.0889587,
+              "self_ms": 0.006999519
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 22.2251244,
+              "self_ms": 8.392334e-05
+            }
+          ]
+        },
+        {
+          "frame": 2995,
+          "elapsed_s": 14.491073417004372,
+          "focused": false,
+          "frame_ms": 30.2805,
+          "player_ms": 0.00025,
+          "observer_ms": 0.1832,
+          "details": 27,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 23.8497086,
+              "self_ms": 22.7590084
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.652125,
+              "self_ms": 1.651834
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.05225,
+              "self_ms": 1.05225
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 26.4458313,
+              "self_ms": 0.038369298
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 30.2805,
+              "self_ms": 0.0297502279
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 25.5634155,
+              "self_ms": 0.012123947
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 25.56454,
+              "self_ms": 0.00112533569
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 26.446,
+              "self_ms": 0.00016784668
+            }
+          ]
+        },
+        {
+          "frame": 3043,
+          "elapsed_s": 14.850354959002289,
+          "focused": false,
+          "frame_ms": 35.07996,
+          "player_ms": 0.000208,
+          "observer_ms": 0.1874,
+          "details": 28,
+          "map_pending": true,
+          "network_pending": true,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 23.682,
+              "self_ms": 23.682
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::CityNetworkView.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 4.888292,
+              "self_ms": 4.548661
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.93025,
+              "self_ms": 1.92945814
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.287459,
+              "self_ms": 1.287459
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 35.07996,
+              "self_ms": 0.0245013237
+            }
+          ]
+        },
+        {
+          "frame": 3062,
+          "elapsed_s": 15.072057083998516,
+          "focused": false,
+          "frame_ms": 48.6086655,
+          "player_ms": 0.000292,
+          "observer_ms": 0.1845,
+          "details": 28,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 27.8416672,
+              "self_ms": 27.8416672
+            },
+            {
+              "name": "Semaphore.WaitForSignal",
+              "parent": "WaitForLastPresentation",
+              "total_ms": 14.4720421,
+              "self_ms": 14.4720421
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 2.176458,
+              "self_ms": 2.174291
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 17.6412086,
+              "self_ms": 0.0768767744
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 48.6086655,
+              "self_ms": 0.0208727717
+            },
+            {
+              "name": "WaitForLastPresentation",
+              "parent": "UpdateScene",
+              "total_ms": 14.4745827,
+              "self_ms": 0.00254058838
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 17.6412086,
+              "self_ms": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 3143,
+          "elapsed_s": 15.707400917002815,
+          "focused": false,
+          "frame_ms": 65.44,
+          "player_ms": 0.000167,
+          "observer_ms": 0.2388,
+          "details": 28,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::CityNetworkView.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 36.7159157,
+              "self_ms": 36.715374
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 11.2805,
+              "self_ms": 11.2789583
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 9.70425,
+              "self_ms": 9.687503
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.023875,
+              "self_ms": 3.023875
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.050709,
+              "self_ms": 1.050709
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 61.5464172,
+              "self_ms": 0.04194834
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 65.44,
+              "self_ms": 0.01579225
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 11.3723745,
+              "self_ms": 0.0110816509
+            },
+            {
+              "name": "LateBehaviourUpdate",
+              "parent": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "total_ms": 46.458,
+              "self_ms": 0.006542206
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 11.3736248,
+              "self_ms": 0.001250267
+            },
+            {
+              "name": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 46.45883,
+              "self_ms": 0.000831604
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 61.5465431,
+              "self_ms": 0.00012588501
+            }
+          ]
+        },
+        {
+          "frame": 3183,
+          "elapsed_s": 15.994126750003488,
+          "focused": false,
+          "frame_ms": 32.786,
+          "player_ms": 0.000292,
+          "observer_ms": 0.1792,
+          "details": 28,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 23.0277081,
+              "self_ms": 23.0077057
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 4.699209,
+              "self_ms": 4.698376
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 1.344959,
+              "self_ms": 1.344959
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.037541,
+              "self_ms": 1.037541
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 28.6122074,
+              "self_ms": 0.0451888852
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 32.786,
+              "self_ms": 0.0222474337
+            },
+            {
+              "name": "LateBehaviourUpdate",
+              "parent": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "total_ms": 23.0759583,
+              "self_ms": 0.007250198
+            },
+            {
+              "name": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 23.07675,
+              "self_ms": 0.0007915497
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 28.6126671,
+              "self_ms": 0.000459671021
+            }
+          ]
+        },
+        {
+          "frame": 3308,
+          "elapsed_s": 16.95379474999936,
+          "focused": false,
+          "frame_ms": 31.9550838,
+          "player_ms": 0.000209,
+          "observer_ms": 0.42310000000000003,
+          "details": 28,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 26.8447914,
+              "self_ms": 26.8447914
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.651459,
+              "self_ms": 1.65133393
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 31.9550838,
+              "self_ms": 0.0221655369
+            }
+          ]
+        },
+        {
+          "frame": 3338,
+          "elapsed_s": 17.239969041998847,
+          "focused": false,
+          "frame_ms": 42.5215836,
+          "player_ms": 0.000125,
+          "observer_ms": 0.1889,
+          "details": 28,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 20.9279156,
+              "self_ms": 20.9279156
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 11.8081245,
+              "self_ms": 11.8081245
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.038,
+              "self_ms": 3.038
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.869166,
+              "self_ms": 1.867874
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::CityNetworkView.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 1.250834,
+              "self_ms": 1.25066793
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 42.5215836,
+              "self_ms": 0.0291683674
+            }
+          ]
+        },
+        {
+          "frame": 3415,
+          "elapsed_s": 17.808358000002045,
+          "focused": false,
+          "frame_ms": 30.8261242,
+          "player_ms": 0.000166,
+          "observer_ms": 0.1661,
+          "details": 28,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 24.2296238,
+              "self_ms": 23.3829613
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.739084,
+              "self_ms": 1.738793
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 27.4082928,
+              "self_ms": 0.0451182537
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 30.8261242,
+              "self_ms": 0.02003938
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 26.0518761,
+              "self_ms": 0.0151261594
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 26.0531235,
+              "self_ms": 0.001247406
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 27.4084587,
+              "self_ms": 0.000165939331
+            }
+          ]
+        },
+        {
+          "frame": 3488,
+          "elapsed_s": 18.33626808400004,
+          "focused": false,
+          "frame_ms": 31.5455,
+          "player_ms": 0.000291,
+          "observer_ms": 0.1521,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 22.8952084,
+              "self_ms": 22.8952084
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 4.357125,
+              "self_ms": 4.356332
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.276792,
+              "self_ms": 1.276792
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 31.5455,
+              "self_ms": 0.0242067575
+            }
+          ]
+        },
+        {
+          "frame": 3513,
+          "elapsed_s": 18.5363901669989,
+          "focused": false,
+          "frame_ms": 32.5519562,
+          "player_ms": 0.000167,
+          "observer_ms": 0.1517,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 23.2694168,
+              "self_ms": 23.2694168
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 3.843167,
+              "self_ms": 3.843167
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.854667,
+              "self_ms": 1.854376
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.182208,
+              "self_ms": 1.182208
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 32.5519562,
+              "self_ms": 0.0167479515
+            }
+          ]
+        },
+        {
+          "frame": 3534,
+          "elapsed_s": 18.75022524999804,
+          "focused": false,
+          "frame_ms": 69.60604,
+          "player_ms": 0.000291,
+          "observer_ms": 0.1637,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 52.21004,
+              "self_ms": 52.21004
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 12.2266674,
+              "self_ms": 12.2020426
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.878875,
+              "self_ms": 1.87858307
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 14.7338333,
+              "self_ms": 0.04054735
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 69.60604,
+              "self_ms": 0.01845771
+            },
+            {
+              "name": "LateBehaviourUpdate",
+              "parent": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "total_ms": 12.2676249,
+              "self_ms": 0.00604144949
+            },
+            {
+              "name": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 12.2685,
+              "self_ms": 0.000875473
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 14.734,
+              "self_ms": 0.000166893
+            }
+          ]
+        },
+        {
+          "frame": 3661,
+          "elapsed_s": 19.762491667002905,
+          "focused": false,
+          "frame_ms": 51.013958,
+          "player_ms": 0.000292,
+          "observer_ms": 0.153,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 42.97146,
+              "self_ms": 42.97146
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.004917,
+              "self_ms": 3.004917
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.567292,
+              "self_ms": 1.5665
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.034791,
+              "self_ms": 1.034791
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 51.013958,
+              "self_ms": 0.0235829353
+            }
+          ]
+        },
+        {
+          "frame": 3818,
+          "elapsed_s": 20.95345400000224,
+          "focused": false,
+          "frame_ms": 30.4498348,
+          "player_ms": 0.000292,
+          "observer_ms": 0.1811,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 15.7948751,
+              "self_ms": 15.7948751
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 6.06225,
+              "self_ms": 6.06225
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.030709,
+              "self_ms": 3.030709
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.820458,
+              "self_ms": 1.819583
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.125209,
+              "self_ms": 1.125209
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 30.4498348,
+              "self_ms": 0.0188755989
+            }
+          ]
+        },
+        {
+          "frame": 3819,
+          "elapsed_s": 20.959660874999827,
+          "focused": false,
+          "frame_ms": 34.55575,
+          "player_ms": 0.000209,
+          "observer_ms": 0.1683,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 24.7443752,
+              "self_ms": 24.7443752
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.017208,
+              "self_ms": 3.017208
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.6575,
+              "self_ms": 1.65675008
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::StopLabels.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 1.21299994,
+              "self_ms": 1.21295893
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 34.55575,
+              "self_ms": 0.02087605
+            }
+          ]
+        },
+        {
+          "frame": 3824,
+          "elapsed_s": 21.019568959003664,
+          "focused": false,
+          "frame_ms": 30.6257915,
+          "player_ms": 0.000209,
+          "observer_ms": 0.16840000000000002,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 24.652832,
+              "self_ms": 23.87217
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.710625,
+              "self_ms": 1.7101661
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 27.0686684,
+              "self_ms": 0.0366755
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 30.6257915,
+              "self_ms": 0.019583106
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 26.4315834,
+              "self_ms": 0.0123328166
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 26.43275,
+              "self_ms": 0.00116729736
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 27.06875,
+              "self_ms": 8.201599e-05
+            }
+          ]
+        },
+        {
+          "frame": 3851,
+          "elapsed_s": 21.22690000000148,
+          "focused": false,
+          "frame_ms": 30.1878757,
+          "player_ms": 0.00025,
+          "observer_ms": 0.1598,
+          "details": 30,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 21.8352928,
+              "self_ms": 10.4388771
+            },
+            {
+              "name": "CopyChannels",
+              "parent": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "total_ms": 10.1161251,
+              "self_ms": 10.1161251
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 2.279584,
+              "self_ms": 2.27929187
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.182,
+              "self_ms": 1.182
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 24.91696,
+              "self_ms": 0.0435839221
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 30.1878757,
+              "self_ms": 0.0194602013
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 24.2288322,
+              "self_ms": 0.0142487735
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 24.2301235,
+              "self_ms": 0.001291275
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 24.9171658,
+              "self_ms": 0.000205993652
+            }
+          ]
+        },
+        {
+          "frame": 3872,
+          "elapsed_s": 21.41316141700372,
+          "focused": false,
+          "frame_ms": 30.5155,
+          "player_ms": 0.000292,
+          "observer_ms": 0.1965,
+          "details": 31,
+          "map_pending": true,
+          "network_pending": true,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 22.5175419,
+              "self_ms": 22.5175419
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.707166,
+              "self_ms": 1.70616591
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 1.583375,
+              "self_ms": 1.583375
+            },
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 1.062208,
+              "self_ms": 1.062208
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 30.5155,
+              "self_ms": 0.0206237435
+            }
+          ]
+        },
+        {
+          "frame": 3977,
+          "elapsed_s": 22.239358042003005,
+          "focused": false,
+          "frame_ms": 63.8387527,
+          "player_ms": 0.000208,
+          "observer_ms": 0.1917,
+          "details": 31,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 54.2765,
+              "self_ms": 54.2597046
+            },
+            {
+              "name": "GarbageCollector.CollectIncremental",
+              "parent": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+              "total_ms": 3.039833,
+              "self_ms": 3.039833
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.7505,
+              "self_ms": 1.74875093
+            },
+            {
+              "name": "Profiler.FlushMemoryCounters",
+              "parent": "Profiler.FlushCounters",
+              "total_ms": 1.132625,
+              "self_ms": 1.132625
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 60.043,
+              "self_ms": 0.0410477072
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 63.8387527,
+              "self_ms": 0.0197956562
+            },
+            {
+              "name": "LateBehaviourUpdate",
+              "parent": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "total_ms": 54.3203773,
+              "self_ms": 0.00670964736
+            },
+            {
+              "name": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 54.3209152,
+              "self_ms": 0.0005378723
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 60.0431252,
+              "self_ms": 0.00012588501
+            }
+          ]
+        },
+        {
+          "frame": 4165,
+          "elapsed_s": 23.637560041999677,
+          "focused": false,
+          "frame_ms": 85.2373352,
+          "player_ms": 0.00025,
+          "observer_ms": 0.6148,
+          "details": 31,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "EditorLoop",
+              "parent": "Main Thread",
+              "total_ms": 74.0922852,
+              "self_ms": 74.0922852
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayControls.LateUpdate() [Invoke]",
+              "parent": "LateBehaviourUpdate",
+              "total_ms": 4.139958,
+              "self_ms": 4.12000036
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 3.238584,
+              "self_ms": 3.236959
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 85.2373352,
+              "self_ms": 0.017046988
+            }
+          ]
+        },
+        {
+          "frame": 4349,
+          "elapsed_s": 24.98256508399936,
+          "focused": false,
+          "frame_ms": 30.7503319,
+          "player_ms": 0.00025,
+          "observer_ms": 0.1686,
+          "details": 31,
+          "map_pending": true,
+          "network_pending": false,
+          "samples": [
+            {
+              "name": "BusReplay.dll!BusReplay::CityView.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 23.7888317,
+              "self_ms": 23.1201668
+            },
+            {
+              "name": "BusReplay.dll!BusReplay::ReplayApp.Update() [Invoke]",
+              "parent": "BehaviourUpdate",
+              "total_ms": 1.791166,
+              "self_ms": 1.791083
+            },
+            {
+              "name": "UpdateScene",
+              "parent": "PlayerLoop",
+              "total_ms": 26.3750839,
+              "self_ms": 0.0370307639
+            },
+            {
+              "name": "Main Thread",
+              "parent": null,
+              "total_ms": 30.7503319,
+              "self_ms": 0.0197068453
+            },
+            {
+              "name": "BehaviourUpdate",
+              "parent": "Update.ScriptRunBehaviourUpdate",
+              "total_ms": 25.6350842,
+              "self_ms": 0.0105464878
+            },
+            {
+              "name": "Update.ScriptRunBehaviourUpdate",
+              "parent": "UpdateScene",
+              "total_ms": 25.63625,
+              "self_ms": 0.00116539
+            },
+            {
+              "name": "PlayerLoop",
+              "parent": "Main Thread",
+              "total_ms": 26.3752079,
+              "self_ms": 0.000123977661
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "conclusion": "Targeted tile/bridge allocation stacks removed; representative replay update sample 128bytes/1event. One valid near/far pair: p95 6.382/16.389ms, full transition maximum 99.246/85.292ms. Near p95 lower than previous samples; far remains within prior range. No guarantee of 60FPS or complete stall removal."
+}

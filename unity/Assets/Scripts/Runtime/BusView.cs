@@ -30,9 +30,9 @@ namespace BusReplay
 
         void EnsureInit()
         {
-            if (appearance == null) appearance = GetComponent<BusAppearance>();
+            if (appearance == null) TryGetComponent(out appearance);
             if(!sourceChecked){sourceMarker=GetComponent<SourceMarker>();sourceChecked=true;}
-            if (rend == null) rend = GetComponent<Renderer>();
+            if (rend == null) TryGetComponent(out rend);
             if (block == null) block = new MaterialPropertyBlock();
         }
 

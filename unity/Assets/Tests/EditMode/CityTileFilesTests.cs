@@ -1,5 +1,8 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Security.Cryptography;
 using BusReplay.Core;
 using Newtonsoft.Json.Linq;
@@ -40,6 +43,100 @@ namespace BusReplay.Tests
             }
             tile["levels"]=levels;return CityManifest.Parse(json.ToString());
         }
+        static void Pump(CityView view,Camera camera,Func<bool> done)
+        {
+            var timer=System.Diagnostics.Stopwatch.StartNew();
+            while(!done()&&timer.Elapsed.TotalSeconds<10) {view.Tick(camera);Thread.Sleep(1);}
+            Assert.IsTrue(done(),"Tile preparation did not finish");
+        }
+
+        [Test] public void WorkerPreparationCreatesOnlyManagedBuffers()
+        {
+            string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());
+            try
+            {
+                var manifest=Bundle(root);
+                var data=Task.Run(()=>CityTilePreparation.Load(root,manifest,manifest.Tiles[0],2,1)).GetAwaiter().GetResult();
+                Assert.AreEqual(2,data.Lod);Assert.Greater(data.Terrain.Vertices.Length,0);
+                Assert.AreEqual(1,data.Mask);Assert.IsNotNull(data.Patch);
+                Assert.IsTrue(data.Surface.TryHeight(500,500,out float y));Assert.AreEqual(20,y);
+            }
+            finally {if(Directory.Exists(root))Directory.Delete(root,true);}
+        }
+
+        [Test] public void DisposingFullyUploadedInactiveCandidateReleasesBothTexturesAndGeometry()
+        {
+            string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());
+            var material=new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            var parent=new GameObject("city-test-parent");CityTileTransition job=null;
+            try
+            {
+                var manifest=Bundle(root);
+                job=new CityTileTransition(root,manifest,manifest.Tiles[0],2,0,1,"0_0:2",1,true,
+                    new CityTileView[0],new CityTilePreparation.StitchInput[0]);
+                var timer=System.Diagnostics.Stopwatch.StartNew();bool ready=false;
+                while(!ready&&timer.Elapsed.TotalSeconds<10)
+                {ready=job.Advance(parent.transform,material,material);Thread.Sleep(1);}
+                Assert.IsTrue(ready);Assert.IsFalse(job.Loaded.gameObject.activeInHierarchy);
+                var renderer=job.Loaded.GetComponent<MeshRenderer>();var ownedMaterial=renderer.sharedMaterial;
+                var photo=ownedMaterial.mainTexture;var mesh=job.Loaded.GetComponent<MeshFilter>().sharedMesh;
+                job.Loaded.SetMapStyle(true);var map=ownedMaterial.mainTexture;
+                Assert.AreNotSame(photo,map);
+                job.Dispose();job.Dispose();
+                Assert.IsTrue(photo==null,"Inactive candidate must release its photo texture");
+                Assert.IsTrue(map==null,"Inactive candidate must release its map texture");
+                Assert.IsTrue(mesh==null,"Inactive candidate must release its mesh");
+                Assert.IsTrue(ownedMaterial==null,"Inactive candidate must release its material");
+                Assert.IsTrue(material!=null,"Shared template remains owned by the caller");
+            }
+            finally
+            {
+                job?.Dispose();UnityEngine.Object.DestroyImmediate(parent);
+                UnityEngine.Object.DestroyImmediate(material);if(Directory.Exists(root))Directory.Delete(root,true);
+            }
+        }
+
+        [TestCase(0f)]
+        [TestCase(.2f)]
+        public void CameraMovementDiscardsHiddenUploadAndKeepsDisplayedOverview(float settleSeconds)
+        {
+            string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());
+            var material=new Material(Shader.Find("Universal Render Pipeline/Unlit"));CityView view=null;
+            var cameraGo=new GameObject("city-test-camera");var target=new RenderTexture(640,480,16);
+            try
+            {
+                var manifest=Bundle(root);manifest.Runtime.CameraSettleSeconds=settleSeconds;File.WriteAllText(Path.Combine(root,"city.json"),Newtonsoft.Json.JsonConvert.SerializeObject(manifest));
+                view=CityView.Load(Path.Combine(root,"city.json"),material,material);
+                var load=view.Initialize();while(load.MoveNext()) {}
+                var camera=cameraGo.AddComponent<Camera>();camera.targetTexture=target;
+                camera.transform.position=new Vector3(500,300,500);camera.transform.rotation=Quaternion.Euler(90,0,0);
+                view.Tick(camera);
+                Pump(view,camera,()=>view.GetComponentsInChildren<CityTileView>(true).Any(v=>v.Lod==2&&v.GetComponent<MeshFilter>()!=null));
+                var hidden=view.GetComponentsInChildren<CityTileView>(true).Single(v=>v.Lod==2);
+                Assert.IsFalse(hidden.gameObject.activeInHierarchy);
+                var hiddenMesh=hidden.GetComponent<MeshFilter>().sharedMesh;
+                var hiddenMaterial=hidden.GetComponent<MeshRenderer>().sharedMaterial;
+                var hiddenTexture=hiddenMaterial.mainTexture;
+                Assert.AreEqual(0,view.DetailCount);
+                camera.transform.position=new Vector3(10000,20000,10000);view.Tick(camera);
+                Pump(view,camera,()=>!view.HasPendingBuild);
+                view.Tick(camera);
+                Assert.IsFalse(view.HasPendingBuild,"Do not schedule from the previous camera's throttled selection");
+                Assert.AreEqual(0,view.DetailCount);
+                Assert.AreEqual(1,view.GetComponentsInChildren<CityTileView>(true).Length);
+                Assert.IsTrue(hiddenMesh==null,"Cancelled inactive tile must release its mesh");
+                Assert.IsTrue(hiddenMaterial==null,"Cancelled inactive tile must release its material");
+                Assert.IsTrue(hiddenTexture==null,"Cancelled inactive tile must release its texture");
+                Assert.IsTrue(view.Surface.TryHeight(500,500,out float y));Assert.AreEqual(20,y);
+            }
+            finally
+            {
+                if(view!=null)UnityEngine.Object.DestroyImmediate(view.gameObject);
+                UnityEngine.Object.DestroyImmediate(cameraGo);UnityEngine.Object.DestroyImmediate(target);
+                UnityEngine.Object.DestroyImmediate(material);if(Directory.Exists(root))Directory.Delete(root,true);
+            }
+        }
+
         [Test] public void BakedOverviewUsesMapTextureAndAccurateMemory()
         {
             string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());
@@ -108,6 +205,34 @@ namespace BusReplay.Tests
                 UnityEngine.Object.DestroyImmediate(material);if(Directory.Exists(root))Directory.Delete(root,true);
             }
         }
+        [Test] public void SchedulingFineTileDoesNotPublishItInTheSameTick()
+        {
+            string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());
+            var material=new Material(Shader.Find("Universal Render Pipeline/Unlit"));CityView view=null;
+            var cameraGo=new GameObject("city-test-camera");var target=new RenderTexture(640,480,16);
+            try
+            {
+                var manifest=Bundle(root);File.WriteAllText(Path.Combine(root,"city.json"),Newtonsoft.Json.JsonConvert.SerializeObject(manifest));
+                view=CityView.Load(Path.Combine(root,"city.json"),material,material);
+                var load=view.Initialize();while(load.MoveNext()) {}
+                var camera=cameraGo.AddComponent<Camera>();camera.targetTexture=target;
+                camera.transform.position=new Vector3(500,300,500);camera.transform.rotation=Quaternion.Euler(90,0,0);
+                view.Tick(camera);
+                Assert.AreEqual(0,view.DetailCount,"Scheduling must leave the displayed overview untouched");
+                Assert.IsTrue(view.Surface.TryHeight(500,500,out float y));Assert.AreEqual(20,y);
+                Assert.IsTrue(view.HasPendingBuild);
+                Pump(view,camera,()=>!view.HasPendingBuild);
+                Assert.IsNull(view.LastError);Assert.AreEqual(1,view.DetailCount);
+                Assert.IsTrue(view.GetComponentsInChildren<CityTileView>().Any(v=>v.Lod==2));
+            }
+            finally
+            {
+                if(view!=null)UnityEngine.Object.DestroyImmediate(view.gameObject);
+                UnityEngine.Object.DestroyImmediate(cameraGo);UnityEngine.Object.DestroyImmediate(target);
+                UnityEngine.Object.DestroyImmediate(material);if(Directory.Exists(root))Directory.Delete(root,true);
+            }
+        }
+
         [Test] public void MissingFineTileKeepsOverview()
         {
             string root=Path.Combine(Path.GetTempPath(),"city-test-"+Guid.NewGuid());
@@ -123,7 +248,9 @@ namespace BusReplay.Tests
                 camera.transform.position=new Vector3(500,300,500);camera.transform.rotation=Quaternion.Euler(90,0,0);
                 LogAssert.Expect(LogType.Warning,new Regex("Kafelek miasta:"));
                 view.Tick(camera);
-                Assert.IsNotNull(view.LastError);Assert.AreEqual(0,view.DetailCount);
+                Assert.IsNull(view.LastError,"Scheduling must not synchronously read the corrupt file");
+                Pump(view,camera,()=>view.LastError!=null);
+                Assert.AreEqual(0,view.DetailCount);
                 Assert.IsTrue(view.Surface.TryHeight(500,500,out float y));Assert.AreEqual(20,y);
             }
             finally

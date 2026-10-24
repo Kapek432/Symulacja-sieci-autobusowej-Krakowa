@@ -9,6 +9,59 @@ namespace BusReplay.Tests
 {
     public class CityModelsTests
     {
+        [Test] public void WarmingBusWithoutOptionalComponentsDoesNotAllocateDuringApply()
+        {
+            var go=Object.Instantiate(Resources.Load<GameObject>("CityModels/KrakowArticulatedBus"));
+            try
+            {
+                var view=go.GetComponent<BusView>();
+                for(int i=0;i<10;i++)view.Apply(default);
+                GC.Collect();
+                // Native GetComponent allocates managed wrappers not counted by the per-thread Mono counter.
+                long before=UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
+                for(int i=0;i<1000;i++)view.Apply(default);
+                long allocated=UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong()-before;
+                Assert.AreEqual(0,allocated,"Absent optional components must not create garbage every frame");
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
+
+        [Test] public void RendererAddedAfterFirstApplyStillReceivesDelayColour()
+        {
+            var go=new GameObject("bus-with-late-renderer");
+            try
+            {
+                var view=go.AddComponent<BusView>();view.Apply(default);
+                var renderer=go.AddComponent<MeshRenderer>();
+                view.Apply(new TrackSample{Visible=true,Pos=new Vector2(13,29),DelayS=0});
+                var block=new MaterialPropertyBlock();renderer.GetPropertyBlock(block);
+                var expected=DelayColors.For(0,false);var actual=block.GetColor(Shader.PropertyToID("_BaseColor"));
+                Assert.AreEqual(expected.r,actual.r,.00001f);
+                Assert.AreEqual(expected.g,actual.g,.00001f);
+                Assert.AreEqual(expected.b,actual.b,.00001f);
+                Assert.AreEqual(13,go.transform.position.x);
+                Assert.AreEqual(29,go.transform.position.z);
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
+
+        [TestCase("KrakowArticulatedBus")]
+        [TestCase("StopPole")]
+        [TestCase("StopShelter")]
+        public void Generated_geometry_has_no_empty_material_slots(string name)
+        {
+            var prefab=Resources.Load<GameObject>("CityModels/"+name);
+            foreach(var filter in prefab.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if(filter.GetComponent<TMPro.TMP_Text>()!=null)continue;
+                var mesh=filter.sharedMesh;
+                var renderer=filter.GetComponent<MeshRenderer>();
+                Assert.AreEqual(mesh.subMeshCount,renderer.sharedMaterials.Length,filter.name);
+                for(int i=0;i<mesh.subMeshCount;i++)
+                    Assert.Greater(mesh.GetIndexCount(i),0,$"{name}/{filter.name}: empty palette slot {i}");
+            }
+        }
+
         [TestCase("KrakowArticulatedBus")]
         [TestCase("StopPole")]
         [TestCase("StopShelter")]

@@ -27,7 +27,11 @@ namespace BusReplay
         readonly Dictionary<string,CityTileView> overview=new Dictionary<string,CityTileView>();
         readonly Dictionary<string,CityTileView> details=new Dictionary<string,CityTileView>();
         readonly Dictionary<string,long> tokens=new Dictionary<string,long>();
-        readonly Dictionary<string,int> masks=new Dictionary<string,int>();
+        CityTileTransition pending;
+        int selectionVersion;
+        Matrix4x4 pendingView,pendingProjection;
+        int pendingPixelHeight;
+        public bool HasPendingBuild=>pending!=null;
         readonly HashSet<string> failures=new HashSet<string>();
         readonly CityTileSelection selection=new CityTileSelection();
         CityTileCache cache;
@@ -72,7 +76,7 @@ namespace BusReplay
                 if(view==null) {NoticeOverlay.Show(LastError);yield break;}
                 view.transform.SetParent(transform,false);overview[tile.Id]=view;
                 view.SetMapStyle(MapStyle);
-                Surface.SetTile(tile.Id,lod,view.Surface,view.Indices);masks[tile.Id]=0;
+                Surface.SetTile(tile.Id,lod,view.Surface,view.Indices);
                 if(clock.Elapsed.TotalMilliseconds>=Manifest.Runtime.BuildBudgetMs) {yield return null;clock.Restart();}
             }
             UpdateMemory();
@@ -96,47 +100,93 @@ namespace BusReplay
             if(!Ready||camera==null) return;
             cache.CollectReleased();
             if(cameraMotion==null)cameraMotion=new CityCameraMotion(Manifest.Runtime.CameraSettleSeconds);
-            if(!cameraMotion.Ready(camera.transform.position,camera.transform.rotation,camera.fieldOfView,camera.pixelHeight,Time.unscaledTime))return;
-            if(Time.unscaledTime-lastSelection>=.25f&&(desired==null||lastView!=camera.worldToCameraMatrix||lastProjection!=camera.projectionMatrix||lastPixelHeight!=camera.pixelHeight))
+            bool settled=cameraMotion.Ready(camera.transform.position,camera.transform.rotation,camera.fieldOfView,camera.pixelHeight,Time.unscaledTime);
+            if(settled&&Time.unscaledTime-lastSelection>=.25f&&(desired==null||lastView!=camera.worldToCameraMatrix||lastProjection!=camera.projectionMatrix||lastPixelHeight!=camera.pixelHeight))
             {
                 desired=CityTileSelection.Limit(Manifest,selection.Select(Manifest,camera),camera.transform.position,overviewGeometry,OverviewTextureBytes);
+                selectionVersion++;
                 lastSelection=Time.unscaledTime;lastView=camera.worldToCameraMatrix;lastProjection=camera.projectionMatrix;lastPixelHeight=camera.pixelHeight;
             }
-            if(desired==null) return;
+            if(pending!=null)
+            {
+                pending.Cancelled|=!settled||pending.Version!=selectionVersion||pendingView!=camera.worldToCameraMatrix||
+                    pendingProjection!=camera.projectionMatrix||pendingPixelHeight!=camera.pixelHeight;
+                AdvancePending();return;
+            }
+            if(!settled||desired==null||lastView!=camera.worldToCameraMatrix||
+                lastProjection!=camera.projectionMatrix||lastPixelHeight!=camera.pixelHeight)return;
             int max=Manifest.Levels.Length-1;
-            var watch=System.Diagnostics.Stopwatch.StartNew();
-            // Coarsening first frees resources. Refine at most one level, retaining 2:1 transitions.
+            // Coarsening first frees resources; only one transition owns a reservation at a time.
             for(int pass=0;pass<2;pass++) foreach(var tile in Manifest.Tiles)
             {
                 int current=Current(tile.Id).Lod,wanted=desired[tile.Id];
-                if(current==wanted||(wanted>current)!=(pass==0)) continue;
+                if(current==wanted||(wanted>current)!=(pass==0))continue;
                 int next=current+(wanted>current?1:-1);
-                if(!NeighboursAllow(tile,next)) continue;
-                string failure=tile.Id+":"+next;
-                if(failures.Contains(failure)) continue;
-                if(next==max)
+                if(!NeighboursAllow(tile,next)||failures.Contains(tile.Id+":"+next))continue;
+                string key=null;long token=0;
+                if(next!=max)
                 {
-                    Retire(tile.Id);overview[tile.Id].gameObject.SetActive(true);
-                    Restitch(tile);UpdateMemory();
+                    key=tile.Id+":"+next;token=cache.Request(key);
+                    if(!cache.TryReserve(key,token,CityTileSelection.EstimateTextures(Manifest,tile,next),
+                        CityTileSelection.EstimateGeometry(Manifest,tile,next),details.TryGetValue(tile.Id,out var old)?tile.Id+":"+old.Lod:null))
+                    {cache.Release(key,token);continue;}
                 }
-                else if(wanted<current||wanted>current)
+                var targets=new List<CityTileView>();var inputs=new List<CityTilePreparation.StitchInput>();
+                if(next==max) {targets.Add(overview[tile.Id]);inputs.Add(overview[tile.Id].CaptureStitch(MaskFor(tile,next,tile.Id,next)));}
+                foreach(var d in Directions)
                 {
-                    string key=tile.Id+":"+next;
-                    long token=cache.Request(key);
-                    long textureBytes=CityTileSelection.EstimateTextures(Manifest,tile,next);
-                    long geometry=CityTileSelection.EstimateGeometry(Manifest,tile,next);
-                    if(!cache.TryReserve(key,token,textureBytes,geometry,details.TryGetValue(tile.Id,out var replacing)?tile.Id+":"+replacing.Lod:null)) {cache.Release(key,token);continue;}
-                    CityTileView loaded=null;
-                    try {loaded=CityTileView.Load(root,Manifest,tile,next,groundMaterial,osmMaterial);}
-                    catch(Exception ex) {LastError=ex.Message;failures.Add(failure);Debug.LogWarning("Kafelek miasta: "+ex.Message);NoticeOverlay.Show(ex.Message);}
-                    if(loaded==null) {cache.Release(key,token);continue;}
-                    loaded.transform.SetParent(transform,false);loaded.SetMapStyle(MapStyle);
-                    Retire(tile.Id);details[tile.Id]=loaded;tokens[tile.Id]=token;
-                    overview[tile.Id].gameObject.SetActive(false);
-                    Restitch(tile);UpdateMemory();
+                    string id=$"{tile.IX+d.x}_{tile.IZ+d.y}";
+                    if(!overview.ContainsKey(id))continue;
+                    var neighbour=Current(id);var input=neighbour.CaptureStitch(MaskFor(neighbour.Tile,neighbour.Lod,tile.Id,next));
+                    if(input.Mask!=input.PreviousMask) {targets.Add(neighbour);inputs.Add(input);}
                 }
-                if(watch.Elapsed.TotalMilliseconds>=Manifest.Runtime.BuildBudgetMs) return;
+                pending=new CityTileTransition(root,Manifest,tile,next,MaskFor(tile,next,tile.Id,next),selectionVersion,
+                    key,token,next!=max,targets.ToArray(),inputs.ToArray());
+                pendingView=camera.worldToCameraMatrix;pendingProjection=camera.projectionMatrix;pendingPixelHeight=camera.pixelHeight;
+                return;
             }
+        }
+
+        void AdvancePending()
+        {
+            var job=pending;
+            try
+            {
+                if(job.Key!=null&&!cache.IsCurrent(job.Key,job.Token))job.Cancelled=true;
+                if(!job.Advance(transform,groundMaterial,osmMaterial))return;
+                if(!job.Cancelled)
+                {
+                    var candidate=job.Loaded!=null?job.Loaded:overview[job.Tile.Id];
+                    candidate.SetMapStyle(MapStyle);
+                    job.Commit(Surface);
+                    Retire(job.Tile.Id);
+                    if(job.Loaded!=null)
+                    {
+                        details[job.Tile.Id]=candidate;tokens[job.Tile.Id]=job.Token;
+                        overview[job.Tile.Id].gameObject.SetActive(false);
+                    }
+                    candidate.gameObject.SetActive(true);UpdateMemory();
+                }
+                else if(job.Key!=null)cache.Release(job.Key,job.Token);
+            }
+            catch(Exception ex)
+            {
+                LastError=ex.GetBaseException().Message;failures.Add(job.Tile.Id+":"+job.Lod);
+                Debug.LogWarning("Kafelek miasta: "+LastError);NoticeOverlay.Show(LastError);
+                if(job.Key!=null)cache.Release(job.Key,job.Token);
+            }
+            job.Dispose();pending=null;
+        }
+
+        int MaskFor(CityManifest.Tile tile,int lod,string replaced,int next)
+        {
+            int mask=0;
+            for(int i=0;i<4;i++)
+            {
+                string id=$"{tile.IX+Directions[i].x}_{tile.IZ+Directions[i].y}";
+                if(overview.ContainsKey(id)&&(id==replaced?next:Current(id).Lod)>lod)mask|=1<<i;
+            }
+            return mask;
         }
 
         bool NeighboursAllow(CityManifest.Tile tile,int lod)
@@ -150,27 +200,12 @@ namespace BusReplay
         }
         static readonly Vector2Int[] Directions={new Vector2Int(0,1),new Vector2Int(1,0),new Vector2Int(0,-1),new Vector2Int(-1,0)};
         CityTileView Current(string id) => details.TryGetValue(id,out var view)?view:overview[id];
-        void Restitch(CityManifest.Tile tile)
-        {
-            Stitch(tile.Id,true);
-            foreach(var d in Directions) {string id=$"{tile.IX+d.x}_{tile.IZ+d.y}";if(overview.ContainsKey(id)) Stitch(id);}
-        }
-        void Stitch(string id,bool force=false)
-        {
-            var view=Current(id);var tile=view.Tile;int mask=0;
-            for(int i=0;i<4;i++)
-            {
-                string other=$"{tile.IX+Directions[i].x}_{tile.IZ+Directions[i].y}";
-                if(overview.ContainsKey(other)&&Current(other).Lod>view.Lod) mask|=1<<i;
-            }
-            // Always notify the replaced surface, even if the stitching mask stayed equal.
-            masks[id]=mask;view.Stitch(mask,Surface,force);
-        }
         void Retire(string id)
         {
             if(!details.TryGetValue(id,out var old)) return;
             cache.Release(id+":"+old.Lod,tokens[id]);details.Remove(id);tokens.Remove(id);
-            Destroy(old.gameObject);
+            old.gameObject.SetActive(false);
+            if(Application.isPlaying)Destroy(old.gameObject);else DestroyImmediate(old.gameObject);
         }
         public void SetMapStyle(bool on)
         {
@@ -185,5 +220,6 @@ namespace BusReplay
             foreach(var v in details.Values) {TextureBytes+=v.TextureBytes;GeometryBytes+=v.GeometryBytes;}
         }
         void Update() {Tick(Camera.main);}
+        void OnDestroy() {pending?.Dispose();}
     }
 }

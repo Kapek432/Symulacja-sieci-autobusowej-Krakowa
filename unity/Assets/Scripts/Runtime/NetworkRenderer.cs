@@ -18,12 +18,27 @@ namespace BusReplay
                                        IReplaySurface surface = null, ISet<string> modeledStops = null, BridgeProfiles bridges = null)
         {
             var root = new GameObject("Network");
-            var segments = surface == null ? net.Segments : Densify(net.Segments, surface);
-            AddMeshObject(root, "Ground", BuildGround(net.Bbox, surface), ground);
-            AddMeshObject(root, "Routes", OnSurface(BuildRoutes(segments,surface,bridges), surface), route);
-            AddMeshObject(root, "RouteLines", OnSurface(BuildRouteLines(segments,surface,bridges), surface), route);
-            AddMeshObject(root, "Stops", OnSurface(BuildStops(modeledStops == null ? net.Stops : net.Stops.Where(s => !modeledStops.Contains(s.StopId)).ToArray()), surface), stop);
+            var data=Prepare(net,surface,modeledStops,bridges);
+            for(int i=0;i<data.Length;i++) UploadPart(root,i,data[i],ground,route,stop);
             return root;
+        }
+
+        /// <summary>Pure managed geometry calculation; the supplied surface must be an immutable snapshot.</summary>
+        public static CityMeshData[] Prepare(NetworkData net,IReplaySurface surface=null,ISet<string> modeledStops=null,BridgeProfiles bridges=null)
+        {
+            var segments=surface==null?net.Segments:Densify(net.Segments,surface);
+            return new[] {
+                BuildGround(net.Bbox,surface),
+                OnSurface(BuildRoutes(segments,surface,bridges),surface),
+                OnSurface(BuildRouteLines(segments,surface,bridges),surface),
+                OnSurface(BuildStops(modeledStops==null?net.Stops:net.Stops.Where(s=>!modeledStops.Contains(s.StopId)).ToArray()),surface)
+            };
+        }
+
+        public static void UploadPart(GameObject root,int part,CityMeshData data,Material ground,Material route,Material stop)
+        {
+            string name=part==0?"Ground":part==1?"Routes":part==2?"RouteLines":"Stops";
+            AddMeshObject(root,name,data.Upload(name),part==0?ground:part==3?stop:route);
         }
 
         // Terrain has a few-metre grid: original long route segments would cut through hills.
@@ -51,20 +66,20 @@ namespace BusReplay
             return result;
         }
 
-        static Mesh OnSurface(Mesh mesh, IReplaySurface surface)
+        static CityMeshData OnSurface(CityMeshData mesh, IReplaySurface surface)
         {
             if(surface==null) return mesh;
-            var v=mesh.vertices;
+            var v=mesh.Vertices;
             var valid=new bool[v.Length];
             for(int i=0;i<v.Length;i++)
             {
                 valid[i]=TerrainSurface.TryGround(surface,v[i].x,v[i].z,out float y);
                 v[i].y=y+v[i].y+0.25f;
             }
-            mesh.vertices=v;
-            var topology=mesh.GetTopology(0);
+            mesh.Vertices=v;
+            var topology=mesh.Topology;
             int stride=topology==MeshTopology.Lines ? 2 : 3;
-            var original=mesh.GetIndices(0);
+            var original=mesh.Indices;
             var indices=new List<int>();
             for(int i=0;i<original.Length;i+=stride)
             {
@@ -72,13 +87,12 @@ namespace BusReplay
                 for(int j=0;j<stride;j++) ok &= valid[original[i+j]];
                 if(ok) for(int j=0;j<stride;j++) indices.Add(original[i+j]);
             }
-            mesh.SetIndices(indices.ToArray(),topology,0);
-            mesh.RecalculateBounds();
+            mesh.Indices=indices.ToArray();
             return mesh;
         }
 
         /// <summary>Cienkie linie 1 px, widoczne z duzej wysokosci.</summary>
-        static Mesh BuildRouteLines(NetworkSegment[] segments,IReplaySurface surface=null,BridgeProfiles bridges=null)
+        static CityMeshData BuildRouteLines(NetworkSegment[] segments,IReplaySurface surface=null,BridgeProfiles bridges=null)
         {
             var verts = new List<Vector3>();
             var idx = new List<int>();
@@ -93,11 +107,7 @@ namespace BusReplay
                     idx.Add(b); idx.Add(b + 1);
                 }
             }
-            var mesh = new Mesh { name = "RouteLines", indexFormat = IndexFormat.UInt32 };
-            mesh.SetVertices(verts);
-            mesh.SetIndices(idx, MeshTopology.Lines, 0);
-            mesh.RecalculateBounds();
-            return mesh;
+            return new CityMeshData{Vertices=verts.ToArray(),Indices=idx.ToArray(),Topology=MeshTopology.Lines};
         }
 
         static void AddMeshObject(GameObject parent, string name, Mesh mesh, Material mat)
@@ -111,7 +121,7 @@ namespace BusReplay
             mr.receiveShadows = false;
         }
 
-        static Mesh BuildGround(Rect bbox, IReplaySurface surface)
+        static CityMeshData BuildGround(Rect bbox, IReplaySurface surface)
         {
             float x0 = bbox.xMin - GroundMargin, x1 = bbox.xMax + GroundMargin;
             float z0 = bbox.yMin - GroundMargin, z1 = bbox.yMax + GroundMargin;
@@ -132,19 +142,15 @@ namespace BusReplay
                 float bottom=Mathf.Clamp(b.yMin,z0,z1), top=Mathf.Clamp(b.yMax,z0,z1);
                 Quad(x0,z0,left,z1); Quad(right,z0,x1,z1);
                 Quad(left,z0,right,bottom); Quad(left,top,right,z1);
-                var cut=new Mesh {name="GroundOutsideMeasuredTerrain"};
-                cut.SetVertices(vertices); cut.SetTriangles(triangles,0); cut.RecalculateBounds();
-                return cut;
+                return new CityMeshData{Vertices=vertices.ToArray(),Indices=triangles.ToArray()};
             }
-            var mesh = new Mesh { name = "Ground" };
-            mesh.vertices = new[]
-            {
-                new Vector3(x0, 0, z0), new Vector3(x0, 0, z1),
-                new Vector3(x1, 0, z1), new Vector3(x1, 0, z0),
+            return new CityMeshData {
+                Vertices=new[] {
+                    new Vector3(x0,0,z0),new Vector3(x0,0,z1),
+                    new Vector3(x1,0,z1),new Vector3(x1,0,z0)
+                },
+                Indices=new[]{0,1,2,0,2,3}
             };
-            mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
-            mesh.RecalculateBounds();
-            return mesh;
         }
 
         static Vector3 RouteVertex(Vector2 point,float offset,NetworkSegment segment,IReplaySurface surface,BridgeProfiles bridges)
@@ -155,7 +161,7 @@ namespace BusReplay
             return new Vector3(point.x,offset+extra,point.y);
         }
 
-        static Mesh BuildRoutes(NetworkSegment[] segments,IReplaySurface surface=null,BridgeProfiles bridges=null)
+        static CityMeshData BuildRoutes(NetworkSegment[] segments,IReplaySurface surface=null,BridgeProfiles bridges=null)
         {
             var verts = new List<Vector3>();
             var tris = new List<int>();
@@ -179,14 +185,10 @@ namespace BusReplay
                     tris.Add(b); tris.Add(b + 2); tris.Add(b + 3);
                 }
             }
-            var mesh = new Mesh { name = "Routes", indexFormat = IndexFormat.UInt32 };
-            mesh.SetVertices(verts);
-            mesh.SetTriangles(tris, 0);
-            mesh.RecalculateBounds();
-            return mesh;
+            return new CityMeshData{Vertices=verts.ToArray(),Indices=tris.ToArray()};
         }
 
-        static Mesh BuildStops(NetworkStop[] stops)
+        static CityMeshData BuildStops(NetworkStop[] stops)
         {
             var verts = new List<Vector3>(stops.Length * (StopSides + 1));
             var tris = new List<int>(stops.Length * StopSides * 3);
@@ -207,11 +209,7 @@ namespace BusReplay
                     tris.Add(b + 1 + i);
                 }
             }
-            var mesh = new Mesh { name = "Stops", indexFormat = IndexFormat.UInt32 };
-            mesh.SetVertices(verts);
-            mesh.SetTriangles(tris, 0);
-            mesh.RecalculateBounds();
-            return mesh;
+            return new CityMeshData{Vertices=verts.ToArray(),Indices=tris.ToArray()};
         }
     }
 }

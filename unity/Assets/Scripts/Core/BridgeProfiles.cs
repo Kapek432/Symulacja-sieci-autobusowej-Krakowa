@@ -25,15 +25,19 @@ namespace BusReplay.Core
         readonly Dictionary<string,Rect> segmentBounds=new Dictionary<string,Rect>(StringComparer.Ordinal);
         public int LastProfileSegmentTests {get;private set;}
         static bool Inside(Rect bounds,float x,float z)=>x>=bounds.xMin&&x<=bounds.xMax&&z>=bounds.yMin&&z<=bounds.yMax;
-        readonly Dictionary<string,List<NetworkSegment>> routeSegments=new Dictionary<string,List<NetworkSegment>>(StringComparer.Ordinal);
+        readonly Dictionary<string,List<(NetworkSegment Segment,string Id)>> routeSegments=new Dictionary<string,List<(NetworkSegment,string)>>(StringComparer.Ordinal);
         public void BindNetwork(NetworkData value)
         {
             network=value;routeSegments.Clear();
             if(value==null) return;
-            foreach(var segment in value.Segments) foreach(string route in segment.Routes)
+            foreach(var segment in value.Segments)
             {
-                if(!routeSegments.TryGetValue(route,out var list))routeSegments[route]=list=new List<NetworkSegment>();
-                list.Add(segment);
+                string id=segment.FromStop+">"+segment.ToStop;
+                foreach(string route in segment.Routes)
+                {
+                    if(!routeSegments.TryGetValue(route,out var list))routeSegments[route]=list=new List<(NetworkSegment,string)>();
+                    list.Add((segment,id));
+                }
             }
         }
         public static BridgeProfiles Parse(string json)
@@ -69,6 +73,15 @@ namespace BusReplay.Core
             }
             catch(JsonException ex) {throw new ReplayDataException(ex.Message);}
         }
+        /// <summary>Independent sampling counters and lookup maps over immutable parsed profiles.</summary>
+        public BridgeProfiles SnapshotForSampling()
+        {
+            var copy=new BridgeProfiles{SchemaVersion=SchemaVersion,HeightOrigin=HeightOrigin,Profiles=Profiles};
+            foreach(var p in bySegment) copy.bySegment.Add(p.Key,p.Value);
+            foreach(var p in segmentBounds) copy.segmentBounds.Add(p.Key,p.Value);
+            return copy;
+        }
+
         public bool TryHeight(string segmentId,float x,float z,out float y)
         {
             y=0;LastProfileSegmentTests=0;float best=float.PositiveInfinity;bool found=false;
@@ -94,9 +107,9 @@ namespace BusReplay.Core
             if(!near) return false;
             string bestId=null;float best=float.PositiveInfinity;bool ambiguous=false;
             if(!routeSegments.TryGetValue(routeId,out var segments))return false;
-            foreach(var seg in segments)
+            foreach(var entry in segments)
             {
-                string id=seg.FromStop+">"+seg.ToStop;
+                var seg=entry.Segment;string id=entry.Id;
                 for(int i=0;i+1<seg.Points.Length;i++)
                 {
                     float d=Distance(new Vector2(x,z),seg.Points[i],seg.Points[i+1],out _);

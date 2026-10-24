@@ -32,6 +32,201 @@ Zasady:
 ---
 
 
+## 2026-10-24 — powiększanie autobusów w BusReplayCity (U)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** niniejszy commit na `feature/10-demo-benchmark`.
+
+Zrobione:
+
+- Dodano do miejskiego replayu GPS przycisk „Autobusy ×1/×2/×4”, korzystający z istniejącego mechanizmu skalowania modeli. Przycisk zajmuje osobny wiersz nad sterowaniem odtwarzaniem.
+
+Decyzje:
+
+- Zachowano układ przełączników źródeł w DES i porównaniu; miejski replay obserwowany otrzymuje sam przycisk rozmiaru. Zmiana dotyczy wyłącznie wizualizacji pojazdów.
+
+Sprawdzone:
+
+- Test regresyjny najpierw odtworzył brak przycisku, następnie pełny zestaw EditMode przeszedł 177/177. Test sprawdza cykl ×1→×2→×4→×1, skalę modelu, etykietę, zachowanie zatrzymanego czasu i pozycji oraz granice panelu.
+- Play Mode w BusReplayCity z flotą 537 pojazdów: poprawne etykiety i niezmienny zatrzymany czas w każdym kroku cyklu; kontrola zrzutu potwierdziła widoczność osobnego wiersza. Przegląd kodu bez uwag. Scenę pozostawiono uruchomioną ze skalą ×2.
+
+Otwarte / dalej:
+
+- Zmiana uzupełnia PR #64; dalsze wymagania pomiarowe #10 pozostają otwarte.
+
+## 2026-10-24 — końcowa weryfikacja i publikacja optymalizacji Unity (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** niniejszy commit na `feature/10-demo-benchmark`; baza `aa8a1a3d`.
+
+Zrobione:
+
+- Domknięto zakres PR: usunięcie pustych slotów materiałów modeli, przygotowanie mapy i sieci tras w tle, etapowy upload, ochrona publikacji po zmianie kamery/terenu oraz usunięcie alokacji opcjonalnych komponentów i kluczy próbkowania.
+- Końcowy przegląd wykrył wyciek nigdy nieaktywnych kandydatów kafelka. Dodano jawne, idempotentne zwalnianie własnych tekstur, siatek i materiałów przy anulowaniu i błędzie ładowania; wzmocniono dwa przypadki anulowania i dodano test całkowicie przygotowanego kandydata, obu tekstur, podwójnego Dispose oraz zachowania zewnętrznego szablonu materiału.
+- Przygotowano szczegółowy opis PR z mechanizmami każdej optymalizacji, pomiarami etapów i ograniczeniami. Raporty, plan, skrypty odtworzenia i checklistę zachowano w repo; surowe logi, duże dane i cache pozostają lokalne. Lokalny ShelterGlass.mat wykluczono z commitu.
+
+Decyzje:
+
+- Wyników FPS z etapów sprzed końcowej poprawki zwalniania nie przepisujemy jako pomiaru nowego stanu. PR jest postępem w #10, bez zamykania issue i bez deklaracji stałych 60 FPS.
+
+Sprawdzone:
+
+- Testy regresyjne najpierw odtworzyły pozostawioną siatkę w obu wariantach stabilizacji kamery i pozostawioną teksturę całkowicie przygotowanego kandydata. Po poprawce pełne Unity EditMode 176/176; pytest 560/560 w 91,87 s, Ruff bez uwag; ponowny przegląd bez otwartych uwag. [Weryfikacja i SHA](benchmarks/unity_optimization_pr_verification_2026-10-24.json), [raport pomiarów](UNITY_DEMO_PERFORMANCE.md).
+- `origin/main` odświeżone i nadal wskazuje bazę `aa8a1a3d`; brak zmian w scenach i danych. ShelterGlass ma niezmienione SHA-256 `a13b1111d8bacbee29c293e5289210da52dec7bc73f6759bfd910da46ad9f7f8`.
+
+Otwarte / dalej:
+
+- Pojedyncze przycięcia około 99 ms, dalsza diagnoza uploadów/EditorLoop, pomiar pełnego startu i materiał demonstracyjny. #10 pozostaje otwarte; merge nie jest częścią tej publikacji.
+
+## 2026-10-24 — próbkowanie wysokości i mostów bez sklejania kluczy (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** lokalne zmiany na `feature/10-demo-benchmark`, bez nowego commitu; baza `aa8a1a3d`.
+
+Zrobione:
+
+- Wewnętrzne klucze CitySurface zmieniono na pary IX/IZ; kanoniczne identyfikatory parsowane są przy publikacji, a zapytania i snapshoty nie tworzą tekstowych kluczy. Identyfikatory odcinków mostów powstają przy BindNetwork i są resetowane przy ponownym wiązaniu.
+- Zachowano ujemne współrzędne, wybór prawidłowego sąsiada przy NoData, wybór najbliższego odcinka i odrzucanie niejednoznacznych mostów. Dodano testy tych przypadków i alokacji; przegląd bez uwag.
+
+Decyzje:
+
+- Nie zmieniano reguł wysokości ani jakości mapy. Dwie nieważne obserwacje z utratą fokusu (próba benchmarku i ślad Profilera) zachowano i wyłączono z wniosków FPS. Poprawiono odtwarzanie dalekiego kadru po nieważnej próbie w sterowniku benchmarku.
+
+Sprawdzone:
+
+- EditMode 175/175. RED wysokości 217088 bajtów / 1000 iteracji i mostów 368640 bajtów / 10000 zapytań; po poprawce pętle bez wzrostu sterty. W próbce aktualizacji floty pozostało 128 bajtów / 1 zdarzenie frustum, bez obu poprzednich stosów.
+- Ważna para aktywnego Game View: blisko 4,86/6,38/99,25 ms, daleko 14,31/16,39/83,49 ms (mediana/p95/max). Daleki kadr nie wykazuje poprawy względem poprzedniego zakresu. Identyczne bajty CityView, 32 szczegóły blisko i 397 L3 daleko, brak oczekującej pracy mapy/sieci. [Warunki i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [JSON](benchmarks/demo_sampling_keys_2026-10-24.json).
+
+Otwarte / dalej:
+
+- Pozostaje około 99 ms pojedynczej klatki. Odczyt pikseli tekstury i EditorLoop wymagają dalszej diagnozy na aktywnym oknie; nieważny ślad nie rozstrzyga przyczyny całości. #10 nadal wymaga pełnego startu i materiału demonstracyjnego. Bez zmian w scenach, danych i cache Unity; ShelterGlass zachowany bajt w bajt; bez commitu/PR.
+
+## 2026-10-24 — usunięcie alokacji brakującego Renderer autobusu (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** lokalne zmiany na `feature/10-demo-benchmark`, bez nowego commitu; baza `aa8a1a3d`.
+
+Zrobione:
+
+- Profiler ze stosami GC.Alloc wskazał 319510 bajtów/1074 zdarzenia na klatkę w BusView.EnsureInit przy 537 autobusach; korzeń prefabu nie ma Renderer. Zastąpiono wyszukiwanie obu opcjonalnych komponentów przez TryGetComponent, zachowując wykrywanie później dodanego komponentu i kolory.
+- Dodano test alokacji rzeczywistego prefabu i test później dodanego Renderer. Izolowana pętla 1000 wywołań: RED 598016 bajtów, po poprawce bez wzrostu sterty; 171/171 EditMode, przegląd bez uwag.
+
+Decyzje:
+
+- Nie utrwalano informacji o braku komponentu: zachowano zachowanie przy jego późniejszym dodaniu. Koszt potwierdzono w edytorze; nie ekstrapolujemy go na Playera. Pełne stosy, warunki i ograniczenia zachowano w [raporcie](benchmarks/demo_optional_lookup_2026-10-24.json).
+
+Sprawdzone:
+
+- Po poprawce stos EnsureInit znika z próbki aktualizacji floty; łączna próbka 52058 zamiast 375008 bajtów, przy różnych chwilach replayu. Dwie serie aktywnego Game View: p95 blisko 7,89/7,86 ms, daleko 16,12/17,01 ms; poprzednio 14,73/14,21 oraz 22,32/21,57 ms. [Warunki i odtworzenie](UNITY_DEMO_PERFORMANCE.md).
+- Cztery próby kończą bez zadań mapy/sieci; identyczne bajty tekstur/geometrii CityView i liczby szczegółów. ShelterGlass zachowany bajt w bajt; sceny, dane i cache Unity nietknięte.
+
+Otwarte / dalej:
+
+- Pozostaje klatka 118,42 ms i ostrzeżenie Graphics Ring Buffer. Globalny licznik alokacji Unity jest wysoki po długiej sesji z Profilerem, więc nie wnioskujemy o poprawie pamięci procesu. Do sprawdzenia w świeżej sesji: pozostałe alokacje tekstowych kluczy wysokości/mostów oraz upload/grafika. #10 nadal wymaga pełnego startu i materiału demonstracyjnego. Bez commitu/PR.
+
+## 2026-10-23 — przygotowanie sieci tras w tle (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** lokalne zmiany na `feature/10-demo-benchmark`, bez nowego commitu; baza `aa8a1a3d`.
+
+Zrobione:
+
+- Wydzielono bufory geometrii sieci i przeniesiono obliczenia do jednego zadania CPU. Upload pozostaje etapowy na głównym wątku; stary widok jest zachowany do podmiany, a rewizja terenu unieważnia stare wyniki. Zachowano synchroniczne API oraz topologię i NoData.
+- Poprawiono zwalnianie siatek nieaktywnego kandydata oraz utrzymanie zajętego slotu zadania po przerwaniu przez synchroniczne odświeżenie. Dodano testy regresyjne i ponowiono przegląd bez uwag.
+
+Decyzje:
+
+- Nie uznano zmiany za rozwiązanie wszystkich przycięć: cztery próby wykazały podobne typowe czasy, lecz gorsze maksimum zbliżenia. Raport zachowuje wszystkie ważne próby i oddziela ręczny pomiar etapów od zwykłego FPS.
+
+Sprawdzone:
+
+- EditMode 169/169; test oczyszczania siatki wcześniej odtworzył wyciek. Kontrola obrazu BusReplayCity: 32 szczegóły, sieć 1724 siatki, oba sterowniki aktywne i bez oczekującej pracy. ShelterGlass zachowany bajt w bajt.
+- Powtórny sterownik diagnostyczny: 216 wywołań przy oczekującej pracy sieci, max 10,39 ms z GC0 +1; przed poprawką synchroniczna przebudowa około 34–36 ms. Zwykłe przejścia blisko: max pełnego okna 232,17/153,83 ms, bez potwierdzenia poprawy maksimum całej sceny. [Warunki, ograniczenia i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [raporty](benchmarks/demo_async_network_2026-10-23.json).
+
+Otwarte / dalej:
+
+- Dalsze przycięcia, koszt GC i uploadów/grafiki wymagają śladu Profilera. #10 pozostaje otwarte: pełny start i materiał demonstracyjny. Bez zmian w scenach, danych i cache Unity; bez commitu/PR.
+
+## 2026-10-23 — przygotowanie szczegółów miasta poza głównym wątkiem (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** lokalne zmiany na `feature/10-demo-benchmark`, bez nowego commitu; baza `aa8a1a3d`.
+
+Zrobione:
+
+- Oddzielono bufory CPU geometrii od obiektów Unity i zachowano synchroniczne API starych scen. Pliki, SHA, projekcja OSM, dane krawędzi i konwersja kolorów są przygotowywane w tle; zasoby Unity są przesyłane etapami na głównym wątku. Podmiana kafelka i krawędzi sąsiadów następuje po przygotowaniu całego zestawu.
+- Dodano pojedyncze zadanie w toku, ochronę rezerwacji pamięci, odrzucanie wyników po zmianie kamery i zachowanie poprzedniego widoku przy błędzie. Poprawiono początkową stabilizację kamery, aby zaokrąglenie float nie unieważniało nieruchomego widoku. [Zakres](superpowers/plans/2026-10-23-city-detail-stalls.md), [wyniki](UNITY_DEMO_PERFORMANCE.md), [JSON](benchmarks/demo_async_lod_2026-10-23.json).
+
+Decyzje:
+
+- Zachowano jakość i bezpieczeństwo granic LOD. Jedna operacja uploadu Unity może przekroczyć nominalne 4 ms; nie obiecujemy twardego limitu czasu każdej klatki ani całej pamięci procesu. Bufory przejściowe są ograniczone do jednego zestawu pracy.
+
+Sprawdzone:
+
+- RED odtworzył natychmiastową publikację szczegółu, dwie ścieżki nieaktualnego wyboru oraz zaokrąglenie czasu stabilizacji. GREEN: pełne EditMode 166/166; końcowy niezależny przegląd bez otwartych uwag.
+- Dwie serie przy 2560 × 1440, 537 śladów, ×1 i aktywnym Game View: zbliżenie max 83,92/93,96 ms zamiast 1788,15 ms; oddalenie max 87,71/91,45 ms zamiast 677,33 ms. P95 wzrosło do około 14 ms blisko i 23 ms daleko, bo praca jest rozłożona na kolejne klatki. Powtórka obejmująca pełne 35 s od zmiany kamery ma max 93,96/92,11 ms; niejednoznaczny dodatkowy licznik początku pierwszej serii wyłączono z oceny pełnego przejścia.
+- Końcowe 32 kafelki szczegółowe blisko i 397 L3 daleko, brak oczekującej pracy; ilość tekstur i geometrii odpowiada poprzedniemu pomiarowi. Wszystkie cztery standardowe próbki mają focus_fraction = 1. Cache i ShelterGlass.mat zachowane.
+
+Otwarte / dalej:
+
+- Pozostają klatki około 90 ms i brak gwarancji stałych 60 FPS. #10 wymaga jeszcze pełnego czasu startu i materiału demonstracyjnego; pamięć przejściową należy uwzględniać przy dalszym skalowaniu.
+
+
+## 2026-10-23 — usunięcie pustych slotów materiałów modeli (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** lokalne zmiany na `feature/10-demo-benchmark`, bez nowego commitu; baza `aa8a1a3d`.
+
+Zrobione:
+
+- Wyizolowano koszt warstw: ukrycie sieci lub mapy daje niewielką poprawę, a wyłączenie renderowania floty skraca klatkę z około 50 do 7 ms. Tymczasowe usunięcie ośmiu pustych slotów samego Overview daje 14,64/14,73 ms, przy kontroli 49,83 ms.
+- Generator zachowuje wyłącznie niepuste podsiatki i odpowiadające im materiały. Przebudowano osiem siatek oraz trzy prefaby; usunięto puste sloty autobusów i przystanków, zachowując geometrię i kolory. [Wyniki i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [raport JSON](benchmarks/demo_render_diagnosis_2026-10-23.json).
+
+Decyzje:
+
+- Poprawiamy koszt pustych slotów zamiast ukrywać całe warstwy w produkcie. Liczba draw calls sama nie wyjaśnia kosztu renderowania floty. Nie zmieniamy poziomów LOD ani oznaczeń źródeł/opóźnień.
+
+Sprawdzone:
+
+- RED: trzy przypadki nowego testu wskazały puste sloty prefabów. GREEN: pełne EditMode 161/161. Niezależny przegląd bez uwag. Osiem części modeli zachowuje identyczne wierzchołki, normalne i trójkąty według użytych materiałów; SHA porównania `5aea1e3224af82a52577b8b82f62eaf0319280225508adb9459b12af9ddd05a8`. ShelterGlass.mat zachowany bajt w bajt, cache nietknięty.
+- Zapisane prefaby, aktywne Game View, 2560 × 1440: blisko mediana/p95 6,06/8,93 ms; daleko 15,24/19,92 ms wobec bazowych 50,73/67,94 ms. Dziesięć poprawnych prób diagnostycznych i dwa pomiary końcowe mają focus_fraction = 1; jedną próbę w tle odrzucono i zachowano w raporcie.
+
+Otwarte / dalej:
+
+- Przycięcia przy ładowaniu szczegółów nadal osiągają 1,79 s. Synchroniczne wczytanie L0 i dopasowanie OSM przekraczają budżet pojedynczej klatki; wymagają osobnej poprawki. Brak gwarancji stałych 60 FPS i pełnego czasu startu. #10 pozostaje otwarte; PR i commit dopiero na żądanie użytkownika.
+
+
+## 2026-10-23 — pomiary wydajności pokazu Unity (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** pomiar bazy `aa8a1a3d`; dokumentacja i fragmenty diagnostyczne lokalnie, bez nowego commitu.
+
+Zrobione:
+
+- Zapisano 10 prób na pierwszym planie: 179 blisko/daleko z budynkami i bez, po dwa powtórzenia, oraz pełne miasto z nagraniem 537 pojazdów. Dodano [raport i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [liczby i kontekst](benchmarks/demo_performance_2026-10-23.json) oraz fragmenty diagnostyczne poza Assets.
+
+Decyzje:
+
+- Nie zmieniamy kodu wydajnościowego przed wyizolowaniem kosztu sieci i przycięć LOD. #10 pozostaje otwarte; p95 szerokiego miasta to 67,94 ms mimo braku budynków. Widoczność budynków nie jest pomiarem zwalniania pamięci.
+
+Sprawdzone:
+
+- Wszystkie 10 raportów ma dodatnią liczbę próbek, viewport 2560 × 1440, poprawne liczniki renderowania oraz context.valid i focus_fraction = 1. Zrzuty lokalne sprawdzono wizualnie. Typowy p95 sceny 179 wynosi 5,15–7,30 ms, lecz maksimum osiąga 1827,71 ms również bez budynków. Ostrzeżenie Graphics Ring Buffer wymaga dalszej diagnozy.
+- Przywrócono scenę BusReplayComparison179 poza Play Mode. Cache Unity i lokalny ShelterGlass.mat zachowane.
+
+Otwarte / dalej:
+
+- Pomiar geometrii sieci z osobnym wyłączeniem renderowania, profilowanie przycięć, pełny czas startu, zrzut bliskiego 179 i nagranie ruchu. Dodatkowa próba bez sieci nie wystartowała po utracie aktywności okna i nie weszła do wyników.
+
+
 ## 2026-10-23 — budynki LoD1 w scenach DES i porównania city_179 (U, PR #61)
 
 **Kto:** Kacper Lipiec

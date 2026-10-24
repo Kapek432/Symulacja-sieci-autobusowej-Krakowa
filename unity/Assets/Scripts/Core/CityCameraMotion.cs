@@ -12,7 +12,7 @@ namespace BusReplay.Core
         public bool Ready(Vector3 next,Quaternion orientation,float fieldOfView,int pixelHeight,float now)
         {
             if(!initialized)
-            {initialized=true;position=next;rotation=orientation;fov=fieldOfView;pixels=pixelHeight;changed=now-delay;return true;}
+            {initialized=true;position=next;rotation=orientation;fov=fieldOfView;pixels=pixelHeight;changed=float.NegativeInfinity;return true;}
             if((next-position).sqrMagnitude>.0625f||Quaternion.Angle(rotation,orientation)>.1f||Mathf.Abs(fov-fieldOfView)>.01f||pixels!=pixelHeight)
             {position=next;rotation=orientation;fov=fieldOfView;pixels=pixelHeight;changed=now;}
             return now-changed>=delay;

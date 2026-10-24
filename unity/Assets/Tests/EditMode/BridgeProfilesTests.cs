@@ -5,6 +5,42 @@ namespace BusReplay.Tests
 {
     public class BridgeProfilesTests
     {
+        static BridgeProfiles BoundProfiles()
+        {
+            var p=BridgeProfiles.Parse("{\"schema_version\":1,\"height_origin_m\":200,\"profiles\":["+
+                "{\"segment_id\":\"a>b\",\"routes\":[\"179\"],\"points\":[[0,0,220],[100,0,240]]}]}");
+            p.BindNetwork(new NetworkData{Segments=new[]{Segment("a","b",0),Segment("c","d",100)}});
+            return p;
+        }
+        static NetworkSegment Segment(string from,string to,float z)=>new NetworkSegment {
+            FromStop=from,ToStop=to,Routes=new[]{"179"},
+            Points=new[]{new UnityEngine.Vector2(0,z),new UnityEngine.Vector2(100,z)}};
+
+        [Test] public void WarmBridgeRouteQueriesDoNotAllocateSegmentIdentifiers()
+        {
+            var p=BoundProfiles();
+            for(int i=0;i<10;i++)p.TryRouteHeight("179",50,0,out _);
+            System.GC.Collect();
+            long before=UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();bool valid=true;float y=0;
+            for(int i=0;i<10000;i++)valid&=p.TryRouteHeight("179",50,0,out y);
+            long allocated=UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong()-before;
+            Assert.IsTrue(valid);Assert.AreEqual(30,y,.001f);
+            Assert.AreEqual(0,allocated,"Bridge sampling must not repeatedly concatenate segment identifiers");
+        }
+        [Test] public void RebindingRouteDiscardsPreviousBridgeSegmentIdentity()
+        {
+            var p=BoundProfiles();Assert.IsTrue(p.TryRouteHeight("179",50,0,out _));
+            p.BindNetwork(new NetworkData{Segments=new[]{Segment("c","d",0)}});
+            Assert.IsFalse(p.TryRouteHeight("179",50,0,out _));
+            p.BindNetwork(null);Assert.IsFalse(p.TryRouteHeight("179",50,0,out _));
+        }
+        [Test] public void CoincidentDifferentSegmentsStillRejectAmbiguousBridgeHeight()
+        {
+            var p=BoundProfiles();
+            p.BindNetwork(new NetworkData{Segments=new[]{Segment("a","b",0),Segment("c","d",0)}});
+            Assert.IsFalse(p.TryRouteHeight("179",50,0,out _));
+        }
+
         [Test] public void FarQueriesRejectProfilesBeforeWalkingTheirSegments()
         {
             var p=BridgeProfiles.Parse("{\"schema_version\":1,\"height_origin_m\":200,\"profiles\":["+

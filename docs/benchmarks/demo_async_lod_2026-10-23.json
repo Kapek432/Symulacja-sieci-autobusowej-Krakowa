@@ -1,0 +1,449 @@
+{
+  "date": "2026-10-23",
+  "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e",
+  "code_state": "uncommitted compact-model fix plus asynchronous detail preparation",
+  "baseline_after_compact_models": [
+    {
+      "raw_file": "unity/Logs/demo_compact_persistent_2026-10-23/city537_far_compact_persistent_attempt2.json",
+      "report": {
+        "label": "city537_far_compact_persistent",
+        "utc": "2026-10-23T18:25:38.9958390Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 1770,
+        "median_ms": 15.23537826538086,
+        "p95_ms": 19.92326488494873,
+        "max_ms": 677.3263549804688,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3184.0,
+        "triangles_valid": true,
+        "triangles_median": 1988818.0,
+        "process_bytes": 825737216,
+        "unity_allocated_bytes": 619287515,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 7030.4479,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.0732665,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      }
+    },
+    {
+      "raw_file": "unity/Logs/demo_compact_persistent_2026-10-23/city537_near_compact_persistent_attempt1.json",
+      "report": {
+        "label": "city537_near_compact_persistent",
+        "utc": "2026-10-23T18:25:03.9226840Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 3039,
+        "median_ms": 6.06187629699707,
+        "p95_ms": 8.930294227600095,
+        "max_ms": 1788.1490478515625,
+        "draw_calls_valid": true,
+        "draw_calls_median": 358.0,
+        "triangles_valid": true,
+        "triangles_median": 3354030.0,
+        "process_bytes": 1020444672,
+        "unity_allocated_bytes": 769010786,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 7030.4479,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956136.2933767,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      }
+    }
+  ],
+  "runs": [
+    {
+      "raw_file": "unity/Logs/demo_async_lod_2026-10-23/city537_far_async_lod_attempt2.json",
+      "report": {
+        "label": "city537_far_async_lod",
+        "utc": "2026-10-23T19:01:22.4920650Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 1994,
+        "median_ms": 13.902143955230713,
+        "p95_ms": 22.563759136199952,
+        "max_ms": 87.7075424194336,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3178.0,
+        "triangles_valid": true,
+        "triangles_median": 1990372.0,
+        "process_bytes": 789102592,
+        "unity_allocated_bytes": 623559830,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 6536.1306,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.040958,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_far_async_lod",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2291,
+        "transition_max_ms": 87.70754,
+        "transition_p95_ms": 23.2913761138916,
+        "buildings_visible": false,
+        "focus_frames": 2291,
+        "observed_frames": 2291,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      },
+      "transition_counter_usable": false
+    },
+    {
+      "raw_file": "unity/Logs/demo_async_lod_2026-10-23/city537_near_async_lod_attempt1.json",
+      "report": {
+        "label": "city537_near_async_lod",
+        "utc": "2026-10-23T19:00:47.4508610Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 4265,
+        "median_ms": 5.722668647766113,
+        "p95_ms": 14.188028717041007,
+        "max_ms": 83.92313385009766,
+        "draw_calls_valid": true,
+        "draw_calls_median": 343.0,
+        "triangles_valid": true,
+        "triangles_median": 3349246.0,
+        "process_bytes": 937656320,
+        "unity_allocated_bytes": 773226397,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 6536.1306,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956136.0254183,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_near_async_lod",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 4851,
+        "transition_max_ms": 1024.894,
+        "transition_p95_ms": 15.021042346954346,
+        "buildings_visible": false,
+        "focus_frames": 4851,
+        "observed_frames": 4851,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      },
+      "transition_counter_usable": false
+    },
+    {
+      "raw_file": "unity/Logs/demo_async_lod_repeat_2026-10-23/city537_far_async_lod_attempt2.json",
+      "report": {
+        "label": "city537_far_async_lod",
+        "utc": "2026-10-23T19:04:46.9685820Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 2003,
+        "median_ms": 13.9251708984375,
+        "p95_ms": 22.71784305572509,
+        "max_ms": 91.45179748535156,
+        "draw_calls_valid": true,
+        "draw_calls_median": 3181.0,
+        "triangles_valid": true,
+        "triangles_median": 1990412.0,
+        "process_bytes": 624525312,
+        "unity_allocated_bytes": 623848223,
+        "texture_bytes": 130088960,
+        "geometry_bytes": 23591328,
+        "map_load_ms": 6536.1306,
+        "overview_tiles": 397,
+        "detail_tiles": 0,
+        "vehicles": 434,
+        "rendered_vehicles": 434,
+        "replay_time": 1791956135.0390673,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          4500.0,
+          -1500.0
+        ],
+        "camera_height": 24800.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_far_async_lod",
+        "near": false,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 397
+          }
+        ],
+        "end_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 2307,
+        "transition_max_ms": 92.1085,
+        "transition_p95_ms": 24.29553108215329,
+        "buildings_visible": false,
+        "focus_frames": 2307,
+        "observed_frames": 2307,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 434,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      },
+      "transition_counter_usable": true
+    },
+    {
+      "raw_file": "unity/Logs/demo_async_lod_repeat_2026-10-23/city537_near_async_lod_attempt1.json",
+      "report": {
+        "label": "city537_near_async_lod",
+        "utc": "2026-10-23T19:04:11.9289980Z",
+        "warmup_s": 5.0,
+        "duration_s": 30.0,
+        "samples": 4244,
+        "median_ms": 5.753064870834351,
+        "p95_ms": 14.235215520858764,
+        "max_ms": 93.96458435058594,
+        "draw_calls_valid": true,
+        "draw_calls_median": 343.0,
+        "triangles_valid": true,
+        "triangles_median": 3349286.0,
+        "process_bytes": 924319744,
+        "unity_allocated_bytes": 773562218,
+        "texture_bytes": 200343552,
+        "geometry_bytes": 141011504,
+        "map_load_ms": 6536.1306,
+        "overview_tiles": 397,
+        "detail_tiles": 32,
+        "vehicles": 434,
+        "rendered_vehicles": 25,
+        "replay_time": 1791956135.026097,
+        "replay_paused": false,
+        "focused": true,
+        "camera_pitch": 55.0,
+        "camera_yaw": 0.0,
+        "width": 2560,
+        "height": 1440,
+        "cpu": "Apple M1 Pro",
+        "gpu": "Apple M1 Pro",
+        "system_memory_mib": 16384,
+        "unity": "6000.6.6f1",
+        "focus": [
+          -977.0,
+          -140.0
+        ],
+        "camera_height": 650.0,
+        "moving_camera": false
+      },
+      "context": {
+        "name": "city537_near_async_lod",
+        "near": true,
+        "peak_detail_tiles": 32,
+        "end_lods": [
+          {
+            "lod": 3,
+            "count": 365
+          },
+          {
+            "lod": 2,
+            "count": 18
+          },
+          {
+            "lod": 1,
+            "count": 9
+          },
+          {
+            "lod": 0,
+            "count": 5
+          }
+        ],
+        "end_pending": false,
+        "transition_window_s": 35,
+        "transition_samples": 4834,
+        "transition_max_ms": 93.9645844,
+        "transition_p95_ms": 15.458042097091674,
+        "buildings_visible": false,
+        "focus_frames": 4834,
+        "observed_frames": 4834,
+        "focus_fraction": 1.0,
+        "valid": true,
+        "buildings": 0,
+        "building_tiles": 0,
+        "layers": [
+          {
+            "Source": "obs",
+            "tracks": 537,
+            "visible": 434,
+            "rendered": 25,
+            "RunId": "obs_20261014_0730"
+          }
+        ],
+        "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+        "quality": "PC",
+        "vsync": 0,
+        "target_fps": -1,
+        "baseline_commit": "aa8a1a3d5bdb00076d473193a6cccc4c2e3b4c8e"
+      },
+      "transition_counter_usable": true
+    }
+  ],
+  "method": "Two static camera poses, 5 s warmup and 30 s sampling, repeated. Second series arms only after two game frames before changing the camera, and monitors the whole 35 s transition. First series whole-window extra counter may include the runner compilation frame and is not used for transition conclusions; its standard warmed samples remain valid.",
+  "verification": {
+    "editmode": {
+      "passed": 166,
+      "failed": 0,
+      "total": 166
+    },
+    "review": "stale camera and stale selection cases fixed and retested; no remaining findings",
+    "quality": "Near ends with 32 detail tiles and no pending job; far returns to 397 overview tiles, no detail and no pending job. Geometry/texture totals match baseline for each pose.",
+    "comparison_visual_check": {
+      "scene": "BusReplayComparison179",
+      "layers": 2,
+      "buildings": 10792,
+      "detail_tiles": 11,
+      "pending": false,
+      "console_errors_and_warnings": 0,
+      "screenshot": "unity/Logs/demo_async_lod_repeat_2026-10-23/comparison179_near.png"
+    }
+  },
+  "source_sha256": {
+    "unity/Assets/Scripts/Core/CitySurface.cs": "d41900a601a0cadd41c033b416940fcc2e3f0cef2e7909ec7f0a45548a306a5b",
+    "unity/Assets/Scripts/Core/CityCameraMotion.cs": "c9ccd710fca13c9cf67c04de06400574389963d3b24c4c071bb6dd4f2098e3d4",
+    "unity/Assets/Scripts/Runtime/CityTilePreparation.cs": "279d0db9df4e9ffc287afbfa6cce5233349238735f3d02dd2488e464e340ce38",
+    "unity/Assets/Scripts/Runtime/TerrainView.cs": "aaa9ebab1c0c9b28d536bb96e85e8bb31cd81c187d72d39eb5794cedc7ee7a73",
+    "unity/Assets/Scripts/Runtime/OsmView.cs": "a0b1da4d91e5572be774adae8182f7309be0522d5cb4b2c61d23c0ade8d13be7",
+    "unity/Assets/Scripts/Runtime/CityMeshData.cs": "5b8e0587a3ff01c063d3bbe42e4b237f5198b53c95f1722ae99e9bd33d912816",
+    "unity/Assets/Scripts/Runtime/CityTileTransition.cs": "64f34c1e14998a425cc4eb4477c003986cd4b7614eb27afda2e77d5162fbd5f0",
+    "unity/Assets/Scripts/Runtime/CityView.cs": "4cd29da61857709f46c4c03a9223df352309d06f231c2d957012ab42141574b7",
+    "unity/Assets/Scripts/Runtime/CityTileView.cs": "8f8cfc0b548f75a57c8dcce842a4e7b6d0939dd6b3c9b41e806500f7dfa58ada"
+  }
+}

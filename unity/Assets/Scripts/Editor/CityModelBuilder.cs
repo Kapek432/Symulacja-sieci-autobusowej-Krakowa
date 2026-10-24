@@ -77,12 +77,19 @@ namespace BusReplay.Editor
         static MeshRenderer Geometry(GameObject root,string name,Shape shape)
         {
             string path=Dir+"/"+root.name+"_"+name+".asset";
-            var generated=shape.Mesh(name);var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            var generated=shape.Mesh(name);
+            // Empty palette slots still cost render-thread work for every visible vehicle.
+            // Keep each triangle's material, but submit only submeshes that contain faces.
+            var used=Enumerable.Range(0,generated.subMeshCount).Where(i=>generated.GetIndexCount(i)>0).ToArray();
+            var triangles=used.Select(i=>generated.GetTriangles(i)).ToArray();
+            generated.subMeshCount=used.Length;
+            for(int i=0;i<used.Length;i++)generated.SetTriangles(triangles[i],i);
+            var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);
             if(mesh==null){mesh=generated;AssetDatabase.CreateAsset(mesh,path);}
             else {EditorUtility.CopySerialized(generated,mesh);Object.DestroyImmediate(generated);}
             var go=new GameObject(name);go.transform.SetParent(root.transform,false);
             go.AddComponent<MeshFilter>().sharedMesh=mesh;
-            var r=go.AddComponent<MeshRenderer>();r.sharedMaterials=palette;
+            var r=go.AddComponent<MeshRenderer>();r.sharedMaterials=used.Select(i=>palette[i]).ToArray();
             r.shadowCastingMode=ShadowCastingMode.Off;return r;
         }
         static TextMeshPro Text(GameObject root,string name,string value,Vector3 pos,Vector2 size,float fontSize,float yaw,Color color)
