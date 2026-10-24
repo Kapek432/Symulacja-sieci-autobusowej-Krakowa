@@ -32,6 +32,86 @@ Zasady:
 ---
 
 
+## 2026-10-24 — pełny odbiór zintegrowanego demo (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** niniejszy commit na `feature/10-city-buildings-check`, baza `a8023009`.
+
+Zrobione:
+
+- Domknięto sześć kryteriów #10 w [odbiorze](UNITY_DEMO_ACCEPTANCE.md): integracja miasta i 179, właściwy zoom, budżet, materiał demonstracyjny oraz odtworzenie lokalnych danych.
+- Scena 179: 10792 budynki, oba źródła i sześć umownych przystanków (trzy słupki/trzy wiaty), zgodność wysokości, LOD, niezależne warstwy i zmiana scenariusza bez utraty mapy/czasu.
+
+Decyzje:
+
+- Odbiór gałęzi wykonujemy przed PR na bazie aktualnego main; po scaleniu wystarczy smoke integracji. Lokalny budżet p95 wynosi 16,7 ms statycznie i 33,3 ms dla opisanego zoomu, bez gwarancji stałych FPS.
+- Pierwsza para zoomu została wykluczona z powodu nakładającego się IO walidacji; czystą parę zachowano osobno. Pojedyncze przycięcia pozostają jawnym ograniczeniem.
+
+Sprawdzone:
+
+- Zoom miasto → zbliżenie → miasto, pełne budynki vs polityka: p95 34,68→17,70 ms, max 80,68→82,80 ms; fokus 3992/3992 i 4658/4658. Mediana/panning nie potwierdzają poprawy; raport [JSON](benchmarks/issue10_acceptance_2026-10-24.json).
+- Końcowe EditMode 183/183 (`f7804d8c6a7e4268a6118fab3b02fdab`), końcowa powtórka 567/567 pytest w 111,29 s i Ruff bez uwag. Przegląd bez istotnych uwag.
+- `uv run --no-sync python -m krakbus.viz.city.cli --stage check`: SHA i kompletność paczki, 100% administracyjnego Krakowa. Zapis GPS `obs_20261014_0730`, 14.10.2026 07:30–07:59:59, 537 trajektorii; manifest i pochodzenie w raporcie.
+
+Otwarte / dalej:
+
+- PR zamknie #10 po scaleniu. Pozostają około 83 ms pojedynczej klatki, rezydentna pamięć budynków i zależność wyniku od sprzętu; pełnomiejski DES jest osobnym zakresem.
+
+## 2026-10-24 — widoczność dalekich budynków i pełny start demo (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/10-city-buildings-check`, baza `a8023009`.
+
+Zrobione:
+
+- Dodano opcjonalną politykę renderowania do eksportu i parsera buildings.json; progi znajdują się w configs/config.yaml. BuildingsView pamięta renderery kafelków, ogranicza bryły i cienie według wysokości ekranowej oraz stosuje niezależną histerezę. Aktualizuje stan przy zmianie kamery, niezależnie od pauzy replayu, z interwałem 0,1 s. Ręczne ukrycie pozostaje nadrzędne; stare manifesty bez polityki zachowują pełny widok.
+- Odtworzono lokalną paczkę 91257 budynków z niezmienioną generacją geometrii i poprawnymi SHA plików. W edytorze zapisano w BusReplayCity ładowanie buildings_krakow/buildings.json; istniejących scen fragmentu i porównania nie zmieniono.
+- Dodano odtwarzalne skrypty pomiaru startu i porównania renderowania, raport `city_building_visibility_2026-10-24.json`, instrukcję oraz lokalne zrzuty i 8-sekundowy MP4. Dane i cache pozostają poza Git; lokalny ShelterGlass.mat zachowano.
+
+Decyzje:
+
+- Selekcja dotyczy całych scalonych kafelków około 250 m, bez nowego podziału geometrii ani zwalniania siatek. W pełnym oddaleniu szczegół budynków znika, a kontekst pozostaje na mapie. Nie deklarujemy oszczędności szczytu pamięci ani poprawy każdego rodzaju ruchu kamery.
+- Do wnioskowania o starcie użyto drugiej próby z pełnym fokusem; pierwszą z utratą aktywności zachowano jako wykluczoną. Zrzuty i nagranie wykonano poza mierzonym okresem FPS. Start dotyczy otwartego edytora i rozgrzanego cache, z istniejącym DisableDomainReload.
+
+Sprawdzone:
+
+- RED: siedem przypadków Python nie miało obsługi rendering; sześć regresji Unity odtworzyło brak polityki i walidacji. Po wdrożeniu 183/183 EditMode, 567/567 pytest w 93,94 s, Ruff bez uwag. Jeden świeży przegląd kodu bez uwag.
+- Sześć prób 30 s po 5 s rozgrzewki, pełny fokus, M1 Pro / Metal / 2560×1440: szeroki kadr mediana/p95 33,14/35,63→12,55/13,25 ms, draw calls 19071→3167; zbliżenie 4,52/5,01→4,51/5,01 ms. Przesuwanie kamery nie poprawiło p95: 4,81→5,26 ms; ograniczenie opisano jawnie.
+- Pełny start przy 3456×1826: flota 5,83 s, teren ogólny 11,49 s, mapa i gotowa sieć 21,70 s, potwierdzone 30 klatkami; 1288/1288 obserwowanych klatek z fokusem. Nie jest to zimny start Unity ani bezpośrednie porównanie rozdzielczości.
+- Play Mode: wybór, seek, rozmiar i zachowanie pauzy poprawne; ręcznie ukryte budynki nie wracają po ruchu kamery, a pokazane odzyskują bryły i cienie po zbliżeniu. Zrzuty obejrzano, zapis pozycji w nagraniu potwierdził ruch 26 pojazdów ponad 1 m. Brak błędów loadera; Graphics Ring Buffer nadal odnotowano.
+
+Otwarte / dalej:
+
+- Odbiór po scaleniu oraz kontrola pojedynczych klatek właściwego przejścia zoomu/zmiany LOD pozostają w #10. Wynik panningu nie zastępuje pomiaru tego przejścia; źródłowe JSON i ograniczenia zachowano.
+
+## 2026-10-24 — próba LoD1 całego Krakowa w BusReplayCity (U, #10)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/10-city-buildings-check`, baza `a8023009`.
+
+Zrobione:
+
+- Przygotowano oddzielną lokalną paczkę 91257 budynków z istniejących 90 arkuszy LoD1; wczytano ją w bieżącym Play Mode, sprawdzono UI, widok z bliska/daleka oraz ruch. Zachowano ustawienia zapisanej sceny i lokalny ShelterGlass.mat.
+- Zapisano cztery pomiary renderowania z potwierdzonym fokusem, walidację SHA/buforów, kontrolę funkcjonalną oraz informacje o ruchu w `docs/benchmarks/city_krakow_buildings_probe_2026-10-24.json`. Zrzuty, krótki MP4 i duże dane pozostają poza Git.
+- Dodano lokalne narzędzia odtworzenia: filtr rozłącznych kafelków podczas diagnostycznego eksportu oraz próbę renderowania budynków. Pierwszy pełny eksport przerwano przed publikacją ze względu na koszt przeglądania wszystkich siatek; filtr nie zmienia produkcyjnych źródeł eksportera.
+
+Decyzje:
+
+- Nie włączono całej zabudowy domyślnie: mediana szerokiego kadru wzrasta 14,59→35,98 ms, a wywołania rysowania 3174→19081; zbliżenie ma porównywalną medianę 4,85→4,94 ms. Kolejnym kandydatem jest ograniczenie renderowania dalekich brył i cieni. LoD1 jako format danych nie zapewnia tego automatycznie.
+- Maksima z tej serii obejmują koszt dwóch zrzutów podczas każdej próby; nie służą do oceny przycięć samej warstwy. Porównanie on/off zachowuje siatki w pamięci.
+
+Sprawdzone:
+
+- 24/24 testy odczytu/eksportu przed próbą oraz 24/24 z filtrem diagnostycznym; Ruff `src tests` i skryptu bez uwag. Kontrolne zapytania filtra zgodne z oryginalnym minimum. SHA wszystkich plików, długości buforów i indeksy poprawne.
+- Runtime: 91257 budynków, 4031 ms ładowania samej warstwy, 215996280 B pamięci siatek. Cztery pomiary z pełnym fokusem, mapa i sieć bez oczekujących przebudów na końcu. Wybór, seek, rozmiar i przełącznik budynków poprawne; 40 klatek ruchu, 26 pojazdów przemieściło się ponad 1 m. Konsola bez błędów, wcześniejsze ostrzeżenie Graphics Ring Buffer nadal obecne.
+
+Otwarte / dalej:
+
+- Osobny pomiar pełnego startu, ograniczenie kosztu dalekiej zabudowy, zapis docelowej konfiguracji po decyzji o zachowaniu szerokiego widoku oraz końcowy odbiór #10.
+
 ## 2026-10-24 — powiększanie autobusów w BusReplayCity (U)
 
 **Kto:** Kacper Lipiec

@@ -1,5 +1,9 @@
 # Mapa całego Krakowa w Unity
 
+Pełny odbiór #10, budżet wydajności, dowody i kolejność przygotowania lokalnych danych: [UNITY_DEMO_ACCEPTANCE.md](UNITY_DEMO_ACCEPTANCE.md).
+
+Aktualizacja #10 (24.10.2026): BusReplayCity wczytuje również lokalną paczkę 91257 budynków LoD1. Przed Play przygotuj `buildings_krakow/buildings.json` według [instrukcji budynków](UNITY_BUILDINGS.md). Dalekie siatki i cienie są ograniczane według wielkości ekranowej, a w zbliżeniu wracają pełne bryły; przełącznik Budynki pozostaje nadrzędny. [Najnowszy pomiar](UNITY_DEMO_PERFORMANCE.md) obejmuje pełny start i porównanie renderowania. Poniższe opisy i serie z 21.10 dokumentują wcześniejsze etapy mapy.
+
 Issue #57 rozszerza dotychczasowy wycinek 1 × 1 km na całe miasto Kraków w granicach administracyjnych. Osobna scena `unity/Assets/Scenes/BusReplayCity.unity` uruchamia tryb `ReplayApp.loadCity`. Dotychczasowa `BusReplayTerrain` pozostaje sceną małego wycinka 179 z NMT i OSM. Obejmuje NMT, ortofotomapę i dotychczasowe warstwy ulic, chodników, zieleni oraz wody z OSM. Replay GPS, panel pojazdu i sterowanie czasem pozostają częścią tej samej sceny. Budynki oraz porównanie obserwacji z DES są osobnymi zadaniami.
 
 ## Uruchomienie

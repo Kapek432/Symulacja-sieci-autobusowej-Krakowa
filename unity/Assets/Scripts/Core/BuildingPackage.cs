@@ -25,6 +25,22 @@ namespace BusReplay.Core
             [JsonProperty("crossing_bbox_edge")] public int CrossingEdge;
             [JsonProperty("skipped_nodata")] public int SkippedNoData;
         }
+        public class RenderingData
+        {
+            [JsonProperty("visibility_screen_height",Required=Required.Always)] public float VisibilityScreenHeight;
+            [JsonProperty("shadow_screen_height",Required=Required.Always)] public float ShadowScreenHeight;
+            [JsonProperty("hysteresis_ratio",Required=Required.Always)] public float HysteresisRatio;
+            [JsonProperty("update_interval_s",Required=Required.Always)] public float UpdateInterval;
+
+            public void Check()
+            {
+                if(!float.IsFinite(VisibilityScreenHeight)||!float.IsFinite(ShadowScreenHeight)||
+                    !float.IsFinite(HysteresisRatio)||!float.IsFinite(UpdateInterval)||
+                    !(VisibilityScreenHeight>0&&VisibilityScreenHeight<ShadowScreenHeight&&ShadowScreenHeight<=1&&
+                      HysteresisRatio>0&&HysteresisRatio<1&&UpdateInterval>0&&UpdateInterval<=1))
+                    throw new ReplayDataException("buildings.json: nieprawidlowe rendering");
+            }
+        }
 
         [JsonProperty("schema_version")] public int SchemaVersion;
         [JsonProperty("origin")] public OriginData Origin;
@@ -37,6 +53,7 @@ namespace BusReplay.Core
         [JsonProperty("license")] public string License;
         [JsonProperty("counts")] public CountsData Counts;
         [JsonProperty("meshes")] public MeshEntry[] Meshes;
+        [JsonProperty("rendering")] public RenderingData Rendering;
 
         public static BuildingManifest Parse(string json)
         {
@@ -53,6 +70,7 @@ namespace BusReplay.Core
             if(m.SurfaceKind=="city" && (m.VerticalDatum!="PL-EVRF2007-NH" ||
                 !m.HeightOrigin.HasValue || !float.IsFinite(m.HeightOrigin.Value)))
                 throw new ReplayDataException("buildings.json: niezgodne odniesienie wysokosci miasta");
+            m.Rendering?.Check();
             foreach (var e in m.Meshes)
             {
                 if (e == null || e.Vertices < 0 || e.WallIndices < 0 || e.RoofIndices < 0 ||

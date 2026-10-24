@@ -123,6 +123,11 @@ unity_buildings:
   output_dir: unity/Assets/StreamingAssets/data/buildings_179
   tile_size_m: 250
   base_margin_m: 0.2          # podstawa ponizej najnizszego wezla NMT pod obrysem
+  rendering:
+    visibility_screen_height: 0.025  # przyblizona czesc wysokosci kadru zajeta przez kafelek
+    shadow_screen_height: 0.18
+    hysteresis_ratio: 0.8           # prog wylaczenia = prog wlaczenia * ratio
+    update_interval_s: 0.1
 
 geoportal:
   output_dir: data/geoportal/rasters
