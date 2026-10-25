@@ -50,7 +50,7 @@
 | `unity/Assets/Tests/EditMode/BusReplay.Tests.asmdef` + `*Tests.cs` | testy EditMode |
 | `unity/Assets/Materials/*.mat` | `Ground`, `Route`, `Stop` (URP/Unlit), `Bus` (URP/Lit) |
 | `unity/Assets/Scenes/BusReplay.unity` | scena |
-| `docs/EXPORT_UNITY.md`, `docs/UNITY_MCP.md`, `docs/milestones/U_unity_mcp.md`, `docs/DZIENNIK.md` | dokumentacja |
+| `docs/unity/EXPORT_UNITY.md`, `docs/unity/UNITY_MCP.md`, `docs/milestones/U_unity_mcp.md`, `docs/DZIENNIK.md` | dokumentacja |
 
 ---
 
@@ -159,7 +159,7 @@ def test_simplify_keeps_ends_and_tolerance():
 
 **Files:**
 - Create: `src/krakbus/viz/export_network.py`, `tests/viz/test_export_network.py`
-- Modify: `pyproject.toml` (`export-network = "krakbus.viz.export_network:main"`), `docs/EXPORT_UNITY.md` (sekcje „Graf sieci: `network.json`” i „Pozycje GPS: `obs_peak30.jsonl`”: pola z wiersza pliku pozycji `t, sim_time_s, service_date, vehicle_id, trip_id, route_id, lat, lon, x, z, bearing, status, delay_s, layover, source` oraz metadane `schema_version, run_id, gtfs, origin, t_min, t_max, rows, vehicles, routes`)
+- Modify: `pyproject.toml` (`export-network = "krakbus.viz.export_network:main"`), `docs/unity/EXPORT_UNITY.md` (sekcje „Graf sieci: `network.json`” i „Pozycje GPS: `obs_peak30.jsonl`”: pola z wiersza pliku pozycji `t, sim_time_s, service_date, vehicle_id, trip_id, route_id, lat, lon, x, z, bearing, status, delay_s, layover, source` oraz metadane `schema_version, run_id, gtfs, origin, t_min, t_max, rows, vehicles, routes`)
 
 **Interfaces:**
 - Consumes: `to_xz` (Task 1); `project_stops`, `cut_polyline`, `simplify` (Task 2); `load_config().data.raw_dir`, `.processed_dir`; `setup_logging`.
@@ -377,7 +377,7 @@ const string Row1 = "{\"t\":100,\"sim_time_s\":27000,\"vehicle_id\":\"v1\",\"tri
 ### Task 9: Dokumentacja i dziennik
 
 **Files:**
-- Modify: `docs/UNITY_MCP.md` (sekcja „Replay v1: uruchomienie”: 1) `uv run export-network --positions data/processed/unity_samples/obs_peak30.meta.json`, 2) skopiowanie trzech plików do `unity/Assets/StreamingAssets/data/`, 3) otwarcie sceny `BusReplay`, Play; sterowanie kamerą; skąd wziąć `obs_peak30.jsonl`), `docs/milestones/U_unity_mcp.md` (odhaczyć fazę 1: projekt w repo, scena + Bus + kamera, loader, pojazd po trasie, kolor wg `delay_s`, smoke; w fazie 2: wiele pojazdów naraz, etykieta czasu), `docs/DZIENNIK.md` (wpis na górze wg szablonu: autor z `git config user.name`, commity z Task 1–8, decyzje: GPS zamiast zdarzeń, graf jako tło, wspólne `geo`, rzut przystanków programowaniem dynamicznym (monotoniczny, minimalna suma odległości); sprawdzone: wyniki testów i smoke; otwarte: tło miasta, sterowanie czasem, symulacja po łamanych)
+- Modify: `docs/unity/UNITY_MCP.md` (sekcja „Replay v1: uruchomienie”: 1) `uv run export-network --positions data/processed/unity_samples/obs_peak30.meta.json`, 2) skopiowanie trzech plików do `unity/Assets/StreamingAssets/data/`, 3) otwarcie sceny `BusReplay`, Play; sterowanie kamerą; skąd wziąć `obs_peak30.jsonl`), `docs/milestones/U_unity_mcp.md` (odhaczyć fazę 1: projekt w repo, scena + Bus + kamera, loader, pojazd po trasie, kolor wg `delay_s`, smoke; w fazie 2: wiele pojazdów naraz, etykieta czasu), `docs/DZIENNIK.md` (wpis na górze wg szablonu: autor z `git config user.name`, commity z Task 1–8, decyzje: GPS zamiast zdarzeń, graf jako tło, wspólne `geo`, rzut przystanków programowaniem dynamicznym (monotoniczny, minimalna suma odległości); sprawdzone: wyniki testów i smoke; otwarte: tło miasta, sterowanie czasem, symulacja po łamanych)
 
 - [ ] **Step 1:** Edycja trzech plików.
 - [ ] **Step 2:** `uv run pytest` (cały zestaw) i `uv run ruff check src tests`: PASS. `run_tests` EditMode w Unity: PASS.

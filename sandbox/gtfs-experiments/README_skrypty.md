@@ -142,7 +142,7 @@ uv run simulate --date 2026-10-14 --scope city --engine fast
 
 ## export-unity (`krakbus.viz.export_unity`)
 
-Przyjazdy i odjazdy przebiegu symulacji (`--sim RUN_ID`) albo obserwacji dnia (`--obs --date D`) jako wiersze ze współrzędnymi przystanku dla Unity; kontrakt i zasady odtwarzania w `docs/EXPORT_UNITY.md` (`schema_version` 1). Opcje: `--routes ...`, `--format parquet|jsonl`, `--out DIR`. Wynik w `data/processed/unity_samples/`: `<nazwa>.parquet|jsonl` i `<nazwa>.meta.json`. Pilot 14.10: 12 054 wiersze symulacji (2 na zdarzenie), 10 950 wierszy obserwacji.
+Przyjazdy i odjazdy przebiegu symulacji (`--sim RUN_ID`) albo obserwacji dnia (`--obs --date D`) jako wiersze ze współrzędnymi przystanku dla Unity; kontrakt i zasady odtwarzania w `docs/unity/EXPORT_UNITY.md` (`schema_version` 1). Opcje: `--routes ...`, `--format parquet|jsonl`, `--out DIR`. Wynik w `data/processed/unity_samples/`: `<nazwa>.parquet|jsonl` i `<nazwa>.meta.json`. Pilot 14.10: 12 054 wiersze symulacji (2 na zdarzenie), 10 950 wierszy obserwacji.
 
 ## gtfs_versions (`krakbus.ingest.gtfs_versions`)
 

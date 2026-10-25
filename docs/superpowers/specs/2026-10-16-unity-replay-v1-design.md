@@ -25,7 +25,7 @@ Ortofotomapa lub podkład OSM, budynki 3D, drzewa, suwak czasu i sterowanie prę
 
 ## Decyzje
 
-- **Źródło ruchu: pozycje GPS, nie zdarzenia przystankowe.** Plik 30-minutowy zawiera próbki pozycji mniej więcej co 10 s na pojazd, więc autobusy jadą po prawdziwych ulicach. Kontrakt v1 z [EXPORT_UNITY.md](../../EXPORT_UNITY.md) (zdarzenia `arr`/`dep`) zostaje do symulacji. Jej autobusy pojadą między przystankami po łamanych odcinków z `network.json`.
+- **Źródło ruchu: pozycje GPS, nie zdarzenia przystankowe.** Plik 30-minutowy zawiera próbki pozycji mniej więcej co 10 s na pojazd, więc autobusy jadą po prawdziwych ulicach. Kontrakt v1 z [EXPORT_UNITY.md](../../unity/EXPORT_UNITY.md) (zdarzenia `arr`/`dep`) zostaje do symulacji. Jej autobusy pojadą między przystankami po łamanych odcinków z `network.json`.
 - **Pod autobusami jest graf sieci, a nie mapa.** Wierzchołki to słupki, krawędzie to skierowane odcinki między kolejnymi przystankami kursu, tak jak `segments` w `krakbus.sim.network`. Każda krawędź ma do rysowania łamaną wyciętą z `shapes.txt`. Widać tylko ulice, którymi jeżdżą autobusy. Tło miasta to osobna, późniejsza warstwa.
 - **Python przygotowuje pliki, Unity je czyta (wariant 1).** Odrzucone: parsowanie GTFS w Unity (łamie zasadę toru U, `stop_times.txt` ma 140 MB, geometria w C# bez testów); import do assetów w Edytorze (więcej kodu edytorowego, opłaca się dopiero przy pełnym dniu, do którego można przejść później bez zmiany formatu).
 - **Ten sam GTFS i ten sam układ współrzędnych co plik pozycji.** Eksporter bierze nazwę ZIP-a z `gtfs` w `obs_peak30.meta.json`. Współrzędne liczy tą samą funkcją `to_xz` z tym samym początkiem (Rynek, 50.0617 N, 19.9373 E; x na wschód, z na północ, metry). Stałe i `to_xz` przenosimy do wspólnego modułu, z którego korzysta też `src/viz/export_unity.py`.
@@ -158,6 +158,6 @@ Zasada: komunikat jest czytelny i widoczny, a aplikacja się nie wywraca.
 
 ## Dokumentacja
 
-- `docs/EXPORT_UNITY.md`: sekcja o `network.json` i o pliku pozycji GPS (obecny format `obs_peak30.jsonl`).
-- README projektu Unity albo sekcja w `docs/UNITY_MCP.md`: jak wygenerować pliki, skopiować je do `StreamingAssets/data/` i uruchomić scenę.
+- `docs/unity/EXPORT_UNITY.md`: sekcja o `network.json` i o pliku pozycji GPS (obecny format `obs_peak30.jsonl`).
+- README projektu Unity albo sekcja w `docs/unity/UNITY_MCP.md`: jak wygenerować pliki, skopiować je do `StreamingAssets/data/` i uruchomić scenę.
 - `docs/milestones/U_unity_mcp.md`: odhaczenie punktów fazy 1. Wpis w `docs/DZIENNIK.md` po implementacji.

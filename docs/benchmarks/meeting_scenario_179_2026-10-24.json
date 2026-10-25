@@ -1,0 +1,187 @@
+{
+  "base_commit": "0b7a1e98049368d3a91b8e95c29a24099cf6db42",
+  "scenario_pair_id": "4d4c0491306f3b56e14f67792efddb21523cc9efeae7d0aa150ea271cbdf7d81",
+  "input_sha256": {
+    "data/processed/sim/2026-10-14_179_demo_base_simpy_s0/events.parquet": "36aaecbbdd8973c1e56557746653f6c48fd9f8a7b31946685e9fa1892b437abd",
+    "data/processed/sim/2026-10-14_179_demo_base_simpy_s0/run.json": "b12ae2724794a489212f1e6ebf10d41320daf8ca5953a1d61ace208dd8022e8f",
+    "data/processed/sim/2026-10-14_179_demo_plus120_simpy_s0/events.parquet": "862c38b1f27cef750c0f5e496f82b9d4b5f3c41cc960b74d2cbd8277f93fe361",
+    "data/processed/sim/2026-10-14_179_demo_plus120_simpy_s0/run.json": "e1a4fa600ae4c29e90dae3cec54a423d93831b65b7dd074d1bfe6eb198e90f00",
+    "unity/Assets/StreamingAssets/data/des_179/network.json": "ea1dafde46aa3273eb6babe700e0abdf82b5f68b2e40aedebf1a2491e6fe7170"
+  },
+  "matched_arrivals": 6027,
+  "changed_arrivals": 32,
+  "changed_trips": 4,
+  "max_effect_s": 120.00000000000006,
+  "vehicle_id": "20261013_1|179-14",
+  "trip_id": "20261013_1_129274683_4",
+  "next_trip_id": "20261013_1_129274684_5",
+  "next_trip_max_abs_effect_s": 0.0,
+  "following_trips_by_vehicle": {
+    "20261013_1|179-11": {
+      "cutoff_s": 26400.0,
+      "events": 465,
+      "max_abs_effect_s": 0.0
+    },
+    "20261013_1|179-12": {
+      "cutoff_s": 26820.0,
+      "events": 441,
+      "max_abs_effect_s": 0.0
+    },
+    "20261013_1|179-13": {
+      "cutoff_s": 27300.0,
+      "events": 122,
+      "max_abs_effect_s": 0.0
+    },
+    "20261013_1|179-14": {
+      "cutoff_s": 27720.0,
+      "events": 416,
+      "max_abs_effect_s": 0.0
+    }
+  },
+  "shown_events": [
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 16,
+      "stop_id": "13178",
+      "arr_s_base": 26760.0,
+      "arr_delay_s_base": 286.0911822748504,
+      "arr_delay_s_shock": 286.0911822748504,
+      "effect_s": 0.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 17,
+      "stop_id": "10560",
+      "arr_s_base": 26820.0,
+      "arr_delay_s_base": 275.3696576714186,
+      "arr_delay_s_shock": 275.3696576714186,
+      "effect_s": 0.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 18,
+      "stop_id": "11248",
+      "arr_s_base": 26940.0,
+      "arr_delay_s_base": 280.02344210224925,
+      "arr_delay_s_shock": 400.02344210224925,
+      "effect_s": 120.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 19,
+      "stop_id": "12941",
+      "arr_s_base": 27000.0,
+      "arr_delay_s_base": 295.2799036058367,
+      "arr_delay_s_shock": 415.2799036058367,
+      "effect_s": 120.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 20,
+      "stop_id": "12306",
+      "arr_s_base": 27120.0,
+      "arr_delay_s_base": 361.7907338530665,
+      "arr_delay_s_shock": 481.7907338530665,
+      "effect_s": 120.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 21,
+      "stop_id": "7426",
+      "arr_s_base": 27240.0,
+      "arr_delay_s_base": 380.7365250699454,
+      "arr_delay_s_shock": 500.7365250699454,
+      "effect_s": 120.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 22,
+      "stop_id": "14165",
+      "arr_s_base": 27300.0,
+      "arr_delay_s_base": 385.8123039983335,
+      "arr_delay_s_shock": 505.8123039983335,
+      "effect_s": 120.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 23,
+      "stop_id": "7432",
+      "arr_s_base": 27420.0,
+      "arr_delay_s_base": 414.3342346008309,
+      "arr_delay_s_shock": 534.3342346008309,
+      "effect_s": 120.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 24,
+      "stop_id": "12966",
+      "arr_s_base": 27540.0,
+      "arr_delay_s_base": 435.4099116839153,
+      "arr_delay_s_shock": 555.4099116839153,
+      "effect_s": 120.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274683_4",
+      "stop_sequence": 25,
+      "stop_id": "13714",
+      "arr_s_base": 27720.0,
+      "arr_delay_s_base": 438.36543360012655,
+      "arr_delay_s_shock": 558.3654336001266,
+      "effect_s": 120.00000000000006
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274684_5",
+      "stop_sequence": 1,
+      "stop_id": "13714",
+      "arr_s_base": 28320.0,
+      "arr_delay_s_base": 17.06455313936864,
+      "arr_delay_s_shock": 17.06455313936864,
+      "effect_s": 0.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274684_5",
+      "stop_sequence": 2,
+      "stop_id": "9149",
+      "arr_s_base": 28440.0,
+      "arr_delay_s_base": 52.654100870144795,
+      "arr_delay_s_shock": 52.654100870144795,
+      "effect_s": 0.0
+    },
+    {
+      "service_date": "2026-10-14",
+      "vehicle_id": "20261013_1|179-14",
+      "trip_id": "20261013_1_129274684_5",
+      "stop_sequence": 3,
+      "stop_id": "7430",
+      "arr_s_base": 28620.0,
+      "arr_delay_s_base": 73.39384628042603,
+      "arr_delay_s_shock": 73.39384628042603,
+      "effect_s": 0.0
+    }
+  ],
+  "scope": "Illustrative paired seed 0; no statistical efficacy or recalibration claim; discrete arrival events, not continuous motion."
+}

@@ -47,7 +47,7 @@ namespace BusReplay
 
         public static CityView Load(string manifestPath,Material ground,Material osm)
         {
-            if(!File.Exists(manifestPath)) throw new ReplayDataException("Brak city.json; uruchom uv run --group geodata export-city --stage all --resume (docs/UNITY_CITY.md)");
+            if(!File.Exists(manifestPath)) throw new ReplayDataException("Brak city.json; uruchom uv run --group geodata export-city --stage all --resume (docs/unity/UNITY_CITY.md)");
             var manifest=CityManifest.Parse(File.ReadAllText(manifestPath));
             var go=new GameObject("KrakowCity");var view=go.AddComponent<CityView>();
             view.Manifest=manifest;view.root=Path.GetDirectoryName(manifestPath);

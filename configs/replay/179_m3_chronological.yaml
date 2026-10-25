@@ -1,5 +1,5 @@
 # chronological-v1: minimum techniczne 1 s; parametry M3 wymagają ponownej oceny.
-# Źródła i hashe: docs/DES_179_CHRONOLOGY.md. Rejestru M3 nie modyfikujemy.
+# Źródła i hashe: docs/model/DES_179_CHRONOLOGY.md. Rejestru M3 nie modyfikujemy.
 scopes:
   179_m3_c1:
   - '179'

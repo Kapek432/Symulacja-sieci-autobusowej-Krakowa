@@ -10,7 +10,7 @@ Oddawalny pakiet: raport końcowy, repo odtwarzalne, prezentacja / FAQ. Bez dopi
 
 ## Wyjście
 
-- Sprawozdanie PDF generowane z LaTeX według dostarczonego wzorca AGH SSD: [`../AGH __ SSD __ dokumentacja projektu/report.tex`](<../AGH __ SSD __ dokumentacja projektu/report.tex>) (issue #46).
+- Sprawozdanie PDF generowane z LaTeX według dostarczonego wzorca AGH SSD: [`../templates/agh-ssd/report.tex`](<../templates/agh-ssd/report.tex>) (issue #46).
 - `README.md` z instrukcją end-to-end
 - Zamrożona konfiguracja runów (YAML + seed + wersje)
 - Slajdy lub konspekt prezentacji
@@ -71,3 +71,13 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - Nie otwierać nowych epików feature po 20.12.
 - Nie wkładać surowego `raw_A` do publicznego archiwum oddania bez świadomej decyzji licencyjnej — processed + opis pozyskania zwykle wystarczy.
+
+## Przygotowanie spotkania — 24.10.2026
+
+- [x] Konspekt najbliższego spotkania 24.10, sześć odpowiedzi FAQ i lokalny film pomocniczy 16 s; częściowy zakres #39, [materiały](../meetings/2026-10-30/KONSPEKT.md). Próba zespołowa z timerem i finalna prezentacja pozostają otwarte.
+
+- [x] Uzgodniony z użytkownikiem główny materiał Markdown na 30.10: 10 minut pokazu, dokładniejsza metoda dopasowania, najpierw całe miasto, następnie GPS/DES 179, bez scenariusza zakłóceń; [konspekt](../meetings/2026-10-30/KONSPEKT.md). Wyniki nowej kalibracji pozostają do uzupełnienia.
+
+- [x] Osobny [materiał dla prowadzącego na 30.10](../meetings/2026-10-30/README.md), z zachowanym wewnętrznym konspektem; bez instrukcji prezentera, z jawnymi polami wyników do uzupełnienia.
+
+- [x] Uporządkowana dokumentacja: [główny indeks](../README.md), kategorie model/wyniki/dane/Unity, osobny folder spotkania i wzorce; odwołania sprawdzone po przenosinach (25.10.2026).

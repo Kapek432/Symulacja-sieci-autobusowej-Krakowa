@@ -57,7 +57,7 @@ Budynki LoD1/LoD2 sa juz lokalnie w `data/geoportal/`; ten skrypt ich nie pobier
 
 Dane i metadane w `data/` sa ignorowane przez Git. Do repo trafiaja kod, konfiguracja, testy i dokumentacja.
 
-Integracja NMT/ortofotomapy z Unity na wycinku 179: [UNITY_TERRAIN.md](UNITY_TERRAIN.md), komenda `uv run --group geodata export-terrain`, scena `BusReplayTerrain` (issue #3).
+Integracja NMT/ortofotomapy z Unity na wycinku 179: [UNITY_TERRAIN.md](../unity/UNITY_TERRAIN.md), komenda `uv run --group geodata export-terrain`, scena `BusReplayTerrain` (issue #3).
 
 Testy bez internetu:
 

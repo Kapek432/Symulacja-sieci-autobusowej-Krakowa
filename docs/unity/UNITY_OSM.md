@@ -4,9 +4,9 @@
 
 Issue #5. Scena **`unity/Assets/Scenes/BusReplayTerrain.unity`** nakłada na teren NMT z ortofotomapą ([UNITY_TERRAIN.md](UNITY_TERRAIN.md)) warstwy OpenStreetMap w stylu mapy: białe jezdnie z szarą obwódką, beżowe chodniki i ścieżki, zielone tereny zielone i niebieską wodę. Ortofotomapa jest wtedy przygaszona i odbarwiona, a trasy dostają kontrastowy pomarańczowy kolor. To wyłącznie wizualizacja: graf GTFS, `network.json` i DES się nie zmieniają.
 
-![Wycinek z warstwami OSM, widok z ok. 650 m](images/osm_179_overview.png)
+![Wycinek z warstwami OSM, widok z ok. 650 m](../images/osm_179_overview.png)
 
-![Zbliżenie przy Al. Mickiewicza i Muzeum Narodowym](images/osm_179_detail.png)
+![Zbliżenie przy Al. Mickiewicza i Muzeum Narodowym](../images/osm_179_detail.png)
 
 ## Odtworzenie
 

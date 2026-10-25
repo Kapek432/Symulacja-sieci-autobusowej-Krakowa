@@ -54,3 +54,7 @@ Szczegóły: [U_unity_mcp.md](U_unity_mcp.md).
 - Perf: downsampluj eksport do Unity, nie model.
 - Linie `low_n`: jawny pooling w coverage, nadal w sim.
 - Po 20.12 tylko poprawki pod M7 — nie nowe epiki sieci.
+
+## Przygotowanie spotkania — 24.10.2026
+
+- [x] Materiał na spotkanie 24.10: jeden wykres PNG/PDF Bazowy vs +120 s dla 179 z kontrolą SHA i pełnym dopasowaniem przyjazdów; częściowy zakres #36, [konspekt i ograniczenia](../meetings/2026-10-30/KONSPEKT.md). Nie zastępuje finalnych 5–8 figur ani walidacji sieciowej.

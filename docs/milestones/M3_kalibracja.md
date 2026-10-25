@@ -6,7 +6,7 @@
 
 **Status:** Done (18.10.2026), wersja operacyjna do M4. Ukończone A–F: profile 96, rozszerzony fit 2 × 128, dodatni Morris 416/416 i warunkowy Sobol 1280/1280, interakcje, cache/parallel/API, grupy 2 × 96 i batch 179 × 64. Global/grupy i route 179 są w `configs/calib/`; prognozy 6 linii na 5 calib+3 valid mają SHA w `loo_freeze.yaml` oraz commit modeli `dda08506`. Zamrożenie punktu operacyjnego nie oznacza unikalnej identyfikacji parametrów ani dobrej walidacji: RMSE valid 241–418 s, zaniżone ogony (zwłaszcza 704). Ograniczenia i rozrzut optymalizacji/MC zachowane w raporcie.
 
-[Wyniki i wnioski](../WYNIKI_M3.md) · [Instrukcja](../KALIBRACJA.md) · [Specyfikacja](../superpowers/specs/2026-10-18-m3-calibration-design.md).
+[Wyniki i wnioski](../results/WYNIKI_M3.md) · [Instrukcja](../model/KALIBRACJA.md) · [Specyfikacja](../superpowers/specs/2026-10-18-m3-calibration-design.md).
 
 ## Cel
 
@@ -55,11 +55,11 @@ Dopasować parametry na pilocie **i wspólne `u` na korytarzu** (i domknąć met
 - [x] Multistart / wystarczająco dużo trialów; seed runów zapisany
 - [x] Joby przy γ=0 liczone szybką ścieżką; γ>0 tylko SimPy
 
-Pierwszy budżet pilota obejmuje lokalne parametry (dryf, eta, pętla), stałe seedy i baseline; nie jest dowodem zbieżności ani dopasowaniem `u`/efektu dnia. Szczegóły i wznowienie: [instrukcja](../KALIBRACJA.md).
+Pierwszy budżet pilota obejmuje lokalne parametry (dryf, eta, pętla), stałe seedy i baseline; nie jest dowodem zbieżności ani dopasowaniem `u`/efektu dnia. Szczegóły i wznowienie: [instrukcja](../model/KALIBRACJA.md).
 
 ### Osobna ocena pilota
 
-- [x] `validate-calibration`: wybrany model i frozen objective przypięte do fitu; ocena na trzech dniach valid bez refitu, pełne raportowanie braków i niezmienna migawka. [Instrukcja](../KALIBRACJA.md).
+- [x] `validate-calibration`: wybrany model i frozen objective przypięte do fitu; ocena na trzech dniach valid bez refitu, pełne raportowanie braków i niezmienna migawka. [Instrukcja](../model/KALIBRACJA.md).
 - [x] Kontrola runtime i GTFS: brak kursu/przystanku lub zmiana metadanych nie skraca po cichu próby; kontekst valid nie może być użyty jako calib.
 
 ### B2. Wspólne `u` na korytarzu
@@ -67,7 +67,7 @@ Pierwszy budżet pilota obejmuje lokalne parametry (dryf, eta, pętla), stałe s
 Na samym 179 `u` zlewa się z `a` i `η` — wyróżnia je korelacja między liniami. Obecne calib daje 14 aktywnych par u (po 5 dni); para 124–174 bez wsparcia. Model ma już parametry lokalne per linia pod wspólnym u. `calibrate-corridor` liczy jeden przebieg sieci i zapisuje warstwy provisional; nie uznajemy pierwszego budżetu za zbieżny fit globalny.
 
 - [x] Wspólny job fitu u.sigma/rho i SD efektu dnia na 179/169/174/173/144/124 naraz, z wolnymi parametrami route-level i opcjonalnym warm-startem. Pierwszy budżet 30 prób; okno i struktura przestrzenna ustalone jak w M2, warstwy nadal provisional.
-- [x] Diagnostyka budżetu/stabilności: 3 niezależne restarty × 64 próby, krzywe 32/64, rozrzut parametrów i dodatkowe seedy DES na calib. Wynik pierwszego badania needs_further_work; później wykonano profile 96, fit 128 i MC 30. Wersję operacyjną zamrożono bez twierdzenia o globalnej zbieżności. [Wyniki i odtworzenie](../KALIBRACJA.md#b2--stabilność-i-budżet).
+- [x] Diagnostyka budżetu/stabilności: 3 niezależne restarty × 64 próby, krzywe 32/64, rozrzut parametrów i dodatkowe seedy DES na calib. Wynik pierwszego badania needs_further_work; później wykonano profile 96, fit 128 i MC 30. Wersję operacyjną zamrożono bez twierdzenia o globalnej zbieżności. [Wyniki i odtworzenie](../model/KALIBRACJA.md#b2--stabilność-i-budżet).
 - [x] Lokalne dopracowanie od treningowego best: nowe niezależne 617/618 × 96, wszystkie 51 parametrów zmienne w zakresie poprzedniego Morrisa; ten sam frozen objective. Poprawa d 12.41%/11.30%, na dodatkowych seedach 11.35%/10.90%. Diagnoza nadal needs_further_work (późna poprawa i rozstęp parametrów); warstwy provisional.
 - [x] Porównanie: `u` z samego 179 vs `u` z korytarza — jeśli się różnią, raportujemy to jako argument za decyzją
 - [x] Zamrozić warstwę globalną (`global.yaml`) do reuse w jobach per linia
@@ -75,11 +75,11 @@ Na samym 179 `u` zlewa się z `a` i `η` — wyróżnia je korelacja między lin
 ### C. Wrażliwość (SALib)
 
 - [x] CLI screen-calibration: SALib, frozen objective, mapowanie log, checkpoint/resume, równoległe oceny i niezmienny raport; pierwszy projekt 8 × 52 wykonany w całości.
-- [x] Morris na jawnie dodatniej dziedzinie delta_sd≥0.001 s: 416/416, 8/8 trajektorii, pełny ranking warunkowy. Wszystkie 95 nieważnych punktów pierwotnego projektu odtworzone: zerowa wariancja startu i nieokreślona korelacja. Pierwotna dziedzina zawierająca deterministyczny reset nadal nie ma pełnego rankingu; bez imputacji i wybierania trajektorii; [szczegóły](../KALIBRACJA.md#c--screening-wrażliwości-morrisa).
+- [x] Morris na jawnie dodatniej dziedzinie delta_sd≥0.001 s: 416/416, 8/8 trajektorii, pełny ranking warunkowy. Wszystkie 95 nieważnych punktów pierwotnego projektu odtworzone: zerowa wariancja startu i nieokreślona korelacja. Pierwotna dziedzina zawierająca deterministyczny reset nadal nie ma pełnego rankingu; bez imputacji i wybierania trajektorii; [szczegóły](../model/KALIBRACJA.md#c--screening-wrażliwości-morrisa).
 - [x] Lokalny Morris wokół treningowego best: promień 10% pierwotnych zakresów (log tam, gdzie fit), 416/416 poprawnych punktów, wstępny ranking wpływu na S i d. Nie dowodzi poprawności całej przestrzeni ani identyfikowalności; bez automatycznej redukcji parametrów.
 - [x] Odporność lokalnego rankingu na MC: dodatkowe 416 poprawnych punktów dla DES 404/505/606 przy tym samym projekcie. W porównaniu z 101/202/303: Spearman d=0.919, top 10 wspólne 10/10; ważone cechy=0.977 i 9/10. Dwie grupy dają opisowy wynik lokalny, bez automatycznej selekcji/zamrożenia.
-- [x] Pilot profilu u.sigma z reoptymalizacją pozostałych 50 parametrów: 3 wartości × 2 restarty × 48 prób, 288 COMPLETE. Niski punkt gorszy; dwie wyższe wartości nierozstrzygnięte przy rozrzucie optymalizacji. To nie CI/pełna identyfikowalność. [Zbiorcze wyniki](../WYNIKI_M3.md).
-- [x] Pilotaże profili u.rho i SD efektu dnia: po 288 COMPLETE, zero FAIL, ten sam source/objective/budżet. Rho lepsze na dolnej granicy lokalnego zakresu; efekt dnia z dużym rozrzutem restartów i późną poprawą 2.20%. Bez zamrożenia; dalszy budżet i granice otwarte. [Wyniki i decyzja](../WYNIKI_M3.md#łączna-decyzja-po-trzech-profilach).
+- [x] Pilot profilu u.sigma z reoptymalizacją pozostałych 50 parametrów: 3 wartości × 2 restarty × 48 prób, 288 COMPLETE. Niski punkt gorszy; dwie wyższe wartości nierozstrzygnięte przy rozrzucie optymalizacji. To nie CI/pełna identyfikowalność. [Zbiorcze wyniki](../results/WYNIKI_M3.md).
+- [x] Pilotaże profili u.rho i SD efektu dnia: po 288 COMPLETE, zero FAIL, ten sam source/objective/budżet. Rho lepsze na dolnej granicy lokalnego zakresu; efekt dnia z dużym rozrzutem restartów i późną poprawą 2.20%. Bez zamrożenia; dalszy budżet i granice otwarte. [Wyniki i decyzja](../results/WYNIKI_M3.md#łączna-decyzja-po-trzech-profilach).
 - [x] Sobol na istotnych (kosztowne — mniej parametrów, mniej N jeśli trzeba)
 - [x] Wynik: które parametry realnie ruszają S; które są płaskie / niezidentyfikowalne
 

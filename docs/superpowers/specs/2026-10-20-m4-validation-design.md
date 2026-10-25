@@ -67,7 +67,7 @@ Batch 2 weryfikuje pełny korytarz i uzupełnia brakujące poprawne modele. Batc
 
 Odświeżenie danych tworzy potomny snapshot istniejącym `prepare-calibration`. Nowe kompletne dni robocze trafiają do osobnej kohorty out-of-time, weekendy i dni specjalne mają osobne wyniki. Provisional nie jest oceniane jako pełna doba. Przy braku kohorty raport wskazuje brak danych, bez oznaczania jej jako ukończonej. Przeniesienie wcześniej chronionego valid do calib pozostaje zabronione.
 
-`docs/WYNIKI_M4.md` ma zawierać protokół, identyfikatory uruchomień, wyniki i ograniczenia. Dane liczbowe i wykresy powstają z artefaktów. Wizualizacje obejmują Marey obs/sim, krzywe błędu odstępu i podgląd korytarza w pydeck. Draft `docs/raport/` zachowuje osiem rozdziałów i styl wzorca AGH SSD; oryginalny folder wzorca pozostaje bez zmian. Duże dane pozostają poza Git.
+`docs/results/WYNIKI_M4.md` ma zawierać protokół, identyfikatory uruchomień, wyniki i ograniczenia. Dane liczbowe i wykresy powstają z artefaktów. Wizualizacje obejmują Marey obs/sim, krzywe błędu odstępu i podgląd korytarza w pydeck. Draft `docs/raport/` zachowuje osiem rozdziałów i styl wzorca AGH SSD; oryginalny folder wzorca pozostaje bez zmian. Duże dane pozostają poza Git.
 
 ## Weryfikacja i kryteria odbioru
 

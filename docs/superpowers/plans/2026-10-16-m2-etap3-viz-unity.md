@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Wykres Mareya linii z nakladka obserwacja ‖ symulacja (`uv run marey`) oraz eksport trajektorii przystankowych dla Unity w wersjonowanym kontrakcie (`uv run export-unity`, `docs/EXPORT_UNITY.md`).
+**Goal:** Wykres Mareya linii z nakladka obserwacja ‖ symulacja (`uv run marey`) oraz eksport trajektorii przystankowych dla Unity w wersjonowanym kontrakcie (`uv run export-unity`, `docs/unity/EXPORT_UNITY.md`).
 
 **Architecture:** Nowy pakiet `src/krakbus/viz/`. `layers.py` sprowadza zdarzenia obserwowane i przebieg symulacji do jednego schematu warstwy. `marey.py` rysuje rozklad z sieci dnia (`sim.network.Network`) i dowolne warstwy na wspolnej osi czasu; skrypt w sandboxie staje sie nakladka na modul. `export_unity.py` zamienia warstwe na wiersze przyjazdu i odjazdu ze wspolrzednymi przystanku i zapisuje parquet albo JSON Lines z plikiem metadanych.
 
@@ -29,7 +29,7 @@ Spec: `docs/superpowers/specs/2026-10-16-m2-des-design.md` (sekcja „Etap 3”)
 | `src/krakbus/viz/layers.py` | `LAYER_COLUMNS`, `observed_layer`, `sim_layer`, `last_complete_workday` |
 | `src/krakbus/viz/marey.py` | `pattern_km`, `marey_figure`, CLI `marey` |
 | `src/krakbus/viz/export_unity.py` | `SCHEMA_VERSION`, `EXPORT_COLUMNS`, `stop_coords`, `export_rows`, `export_meta`, `write_export`, CLI `export-unity` |
-| `docs/EXPORT_UNITY.md` | kontrakt eksportu v1 (1 strona) |
+| `docs/unity/EXPORT_UNITY.md` | kontrakt eksportu v1 (1 strona) |
 | `sandbox/gtfs-experiments/marey.py` | nakladka wolajaca `krakbus.viz.marey.main` |
 | `pyproject.toml` | skrypty `marey`, `export-unity` |
 
@@ -487,7 +487,7 @@ Obejrzec `data/processed/week_report/figures/marey_179_2026-10-14_2026-10-14_pil
 ### Task 3: Eksport dla Unity i kontrakt v1
 
 **Files:**
-- Create: `src/krakbus/viz/export_unity.py`, `tests/viz/test_export_unity.py`, `docs/EXPORT_UNITY.md`
+- Create: `src/krakbus/viz/export_unity.py`, `tests/viz/test_export_unity.py`, `docs/unity/EXPORT_UNITY.md`
 - Modify: `pyproject.toml` (`export-unity = "krakbus.viz.export_unity:main"`)
 
 **Interfaces:**
@@ -581,7 +581,7 @@ Wiersz z przystankiem `zz` (brak wspolrzednych) odpada; brak `dep_ts` w pierwszy
 ```python
 """Komenda `export-unity`: przyjazdy i odjazdy obserwacji albo symulacji jako trajektorie dla Unity.
 
-Kontrakt: `docs/EXPORT_UNITY.md` (`schema_version` 1).
+Kontrakt: `docs/unity/EXPORT_UNITY.md` (`schema_version` 1).
 """
 
 import argparse
@@ -746,7 +746,7 @@ def main() -> None:
         logger.info("%s: %d wierszy, %d pojazdow -> %s", source, meta["n_rows"], meta["n_vehicles"], path)
 ```
 
-`docs/EXPORT_UNITY.md`:
+`docs/unity/EXPORT_UNITY.md`:
 
 ````markdown
 # Eksport dla Unity, kontrakt v1
@@ -823,15 +823,15 @@ Sprawdzic w `data/processed/unity_samples/`: liczba wierszy symulacji = 2 × lic
 - Modify: `docs/milestones/M2_des.md`, `docs/milestones/U_unity_mcp.md`, `docs/milestones/M1_dane.md` (tylko odnosnik do nowego miejsca Mareya, bez zmiany odhaczen), `docs/PLAN_REALIZACJI.md`, `sandbox/gtfs-experiments/README_skrypty.md`, `docs/DZIENNIK.md`
 
 - [ ] `M2_des.md`: odhaczyc E (oba punkty) i F; jesli etap 2 jest juz zrobiony, zaktualizowac status M2 i Definition of Done.
-- [ ] `U_unity_mcp.md`, „Kontrakt eksportu”: odhaczyc opis kontraktu (`docs/EXPORT_UNITY.md`), exporter (`krakbus.viz.export_unity`), wersjonowanie; probka lokalnie w `data/processed/unity_samples/` (nie w gicie, zasada repo) — odhaczyc z ta adnotacja.
+- [ ] `U_unity_mcp.md`, „Kontrakt eksportu”: odhaczyc opis kontraktu (`docs/unity/EXPORT_UNITY.md`), exporter (`krakbus.viz.export_unity`), wersjonowanie; probka lokalnie w `data/processed/unity_samples/` (nie w gicie, zasada repo) — odhaczyc z ta adnotacja.
 - [ ] `M1_dane.md`, punkt o Mareyu: dopisac „(od M2: `uv run marey`, kod w `krakbus.viz.marey`)”.
 - [ ] `PLAN_REALIZACJI.md`, „Stan na 16.10”: linia o etapie 3.
-- [ ] `README_skrypty.md`: sekcja `marey` (zastapic opis `marey.py`: `uv run marey [linia] [dzien] [--sim RUN_ID] [--no-obs]`, nakladka obs ‖ sim, nazwy plikow), nowa sekcja `export-unity` z odnosnikiem do `docs/EXPORT_UNITY.md`; w „Kolejnosc uruchamiania” dopisac obie komendy.
+- [ ] `README_skrypty.md`: sekcja `marey` (zastapic opis `marey.py`: `uv run marey [linia] [dzien] [--sim RUN_ID] [--no-obs]`, nakladka obs ‖ sim, nazwy plikow), nowa sekcja `export-unity` z odnosnikiem do `docs/unity/EXPORT_UNITY.md`; w „Kolejnosc uruchamiania” dopisac obie komendy.
 - [ ] `DZIENNIK.md`: wpis na gorze (autor z `git config user.name`); decyzje: rozklad w Mareyu z `Network` zamiast osobnego parsowania `stop_times`; kolor wg pojazdu przy jednej warstwie, wg zrodla przy dwoch; eksport per przystanek ze wspolrzednymi przystanku (interpolacja w Unity) zamiast probkowania pozycji co N sekund (mniejsze pliki, bez decyzji o kroku); parquet i JSONL; probka nie w gicie. Sprawdzone: testy, liczby wierszy ze smoke, obejrzany Marey.
 - [ ] commit `(docs) M2 stage 3: Marey overlay and Unity export contract`.
 
 ## Self-review
 
-- Spec etapu 3: Marey przeniesiony do `src/krakbus/viz/marey.py`, sandbox woła moduł, nakładka obs i sim tej samej linii i dnia (Task 2); `export_unity.py` i `docs/EXPORT_UNITY.md` z `schema_version: 1`, wiersz na przyjazd i odjazd, `t` w sekundach epoki, `vehicle_id`, `trip_id`, `route_id`, `lat`, `lon` przystanku, `delay_s`, `source`, `run_id`, `seed`, parquet; próbka lokalnie (Task 3). Dodatkowo JSONL i `direction_id`, `stop_id`, `stop_sequence`, `event` (Unity potrzebuje kolejności i rozróżnienia przyjazd/odjazd).
+- Spec etapu 3: Marey przeniesiony do `src/krakbus/viz/marey.py`, sandbox woła moduł, nakładka obs i sim tej samej linii i dnia (Task 2); `export_unity.py` i `docs/unity/EXPORT_UNITY.md` z `schema_version: 1`, wiersz na przyjazd i odjazd, `t` w sekundach epoki, `vehicle_id`, `trip_id`, `route_id`, `lat`, `lon` przystanku, `delay_s`, `source`, `run_id`, `seed`, parquet; próbka lokalnie (Task 3). Dodatkowo JSONL i `direction_id`, `stop_id`, `stop_sequence`, `event` (Unity potrzebuje kolejności i rozróżnienia przyjazd/odjazd).
 - Typy: `LAYER_COLUMNS` z Task 1 konsumowane przez `marey_figure` (`trip_id`, `stop_id`, `stop_sequence`, `arr_ts`, `vehicle_id`) i `export_rows` (`KEYS`, `*_ts`, `*_delay_s`); `sim_layer` zwraca `(DataFrame, dict)` w obu CLI; `last_complete_workday` tylko w `marey.main`.
 - Liczby w testach: `small_stops` daje s1 (50,00), s2 (50,01), więc `lat` = [50,00, 50,00, 50,01]; 0,02° szerokości = 2,2239 km.

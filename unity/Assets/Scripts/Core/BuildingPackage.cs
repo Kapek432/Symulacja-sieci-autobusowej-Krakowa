@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BusReplay.Core
 {
-    /// <summary>Manifest buildings.json z uv run --group geodata export-buildings (docs/UNITY_BUILDINGS.md).</summary>
+    /// <summary>Manifest buildings.json z uv run --group geodata export-buildings (docs/unity/UNITY_BUILDINGS.md).</summary>
     public class BuildingManifest
     {
         public class OriginData { public double lat, lon; }

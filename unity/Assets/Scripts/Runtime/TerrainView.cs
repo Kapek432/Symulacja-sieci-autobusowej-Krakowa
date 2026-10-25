@@ -22,7 +22,7 @@ namespace BusReplay
         {
             if (!File.Exists(manifestPath))
                 throw new ReplayDataException("Brak terenu: " + manifestPath +
-                    "\nPrzygotuj dane poleceniami z docs/UNITY_TERRAIN.md albo otworz scene BusReplay.");
+                    "\nPrzygotuj dane poleceniami z docs/unity/UNITY_TERRAIN.md albo otworz scene BusReplay.");
             string json = File.ReadAllText(manifestPath);
             var m = TerrainManifest.Parse(json);
             string dir = Path.GetDirectoryName(manifestPath);

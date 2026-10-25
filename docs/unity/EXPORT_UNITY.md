@@ -119,7 +119,7 @@ Origin musi odpowiadać wspólnemu układowi, a wersja GTFS sieci musi występow
 
 ### Kontrola lokalnego pilota (23.10.2026)
 
-Aktualne demo korzysta z osobnego `chronological-v1`: run `2026-10-14_179_m3_c1_simpy_s0`, minimum 1 s wewnątrz obu silników. Eksport przyjął 246/246 kursów i 212672 próbki, bez błędów chronologii ani brakujących odcinków. Parametry M3 stanowią punkt startowy i wymagają ponownej oceny po zmianie równania; zamrożonych wyników nie zastąpiono. Przyczyna i odtworzenie: [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md).
+Aktualne demo korzysta z osobnego `chronological-v1`: run `2026-10-14_179_m3_c1_simpy_s0`, minimum 1 s wewnątrz obu silników. Eksport przyjął 246/246 kursów i 212672 próbki, bez błędów chronologii ani brakujących odcinków. Parametry M3 stanowią punkt startowy i wymagają ponownej oceny po zmianie równania; zamrożonych wyników nie zastąpiono. Przyczyna i odtworzenie: [DES_179_CHRONOLOGY.md](../model/DES_179_CHRONOLOGY.md).
 
 Historyczny run `2026-10-14_pilot_simpy_s0` ma robocze parametry M2 zapisane w swoim `run.json`; nie przedstawia końcowego wyniku kalibracji. Zawiera 246 kursów. W 46 z nich występuje co najmniej jeden przyjazd przed poprzednim odjazdem (łącznie 48 takich odcinków). Eksporter pomija te kursy i zapisuje ich identyfikatory; nie przestawia czasów, nie naprawia modelu i nie łączy sąsiednich kursów przez pominięty fragment. Dla pozostałych 200 kursów powstało 166371 próbek, 15 bloków pojazdów i brak brakujących odcinków sieci. Sieć 179 obejmuje 47 słupków i 47 odcinków bez zastępczych prostych. Powtórna symulacja na zmienionych parametrach może dać inne liczby.
 
@@ -127,6 +127,6 @@ Dla historycznego M2 w Unity sprawdzono postęp klatek i zegara, 13 widocznych p
 
 Porównanie GPS i DES na wspólnym zegarze oraz instrukcję sceny `BusReplayComparison179` opisuje [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
 
-![Samodzielny DES 179 z rombami w kolorach opóźnienia](images/unity_des179.png)
+![Samodzielny DES 179 z rombami w kolorach opóźnienia](../images/unity_des179.png)
 
 Przełączanie przygotowanej pary `Bazowy` / `Zakłócenie +120 s` bez restartu edytora opisuje [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md). Początkowy DES obu scen wskazuje teraz `2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl`; polecenie `uv run python -m krakbus.viz.scenario_demo` przygotowuje oba pliki wraz z metadanymi pary. Wcześniejsze runy pozostają lokalnie dostępne.

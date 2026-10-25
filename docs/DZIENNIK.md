@@ -32,6 +32,199 @@ Zasady:
 ---
 
 
+## 2026-10-25 - weryfikacja materiałów i porządków przed PR (M7 #36/#39)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** niniejszy commit na `feature/meeting-scenario-evidence`, baza `0b7a1e98`.
+
+Zrobione:
+
+- Przygotowano do PR uporządkowaną dokumentację z indeksami, materiał dla prowadzącego i osobny konspekt z odnośnikami do implementacji. Nowa kalibracja i jej wyniki nadal są oznaczone do uzupełnienia; #66 pozostaje osobnym zadaniem na 28.10.
+- Zachowano pomocniczy wykres historycznej pary scenariuszy i jego generator; główny pokaz spotkania pomija scenariusz zakłócenia. Lokalne nagrania, duże dane oraz zmiany materiału i fontu Unity pozostają poza commitem.
+
+Decyzje:
+
+- PR do main obejmuje dokumentację, pomiary/wykres pomocniczy i poprawione ścieżki w kodzie/komentarzach. Nie zamyka całych #36/#39 ani zadania kalibracji. Użytkownik zlecił publikację PR.
+
+Sprawdzone:
+
+- Pełny `uv run pytest -q`: 567/567 w 85,29 s; Ruff src/tests i generatora bez uwag. 365 lokalnych odwołań istnieje, w tym 39 odnośników do linii kodu.
+- 30 plików wzorca AGH zgodnych bajtowo z bazą. Historyczne raporty JSON i ilustracje, TEMAT.md oraz logika modułów Python i wartości YAML zachowane. SHA wejść wykresu zgodne; 6027 dopasowanych przyjazdów, 32 zmienione, kontrola kolejności/duplikatów/braków/rozkładu zaliczona.
+- Świeży niezależny przegląd całości nie znalazł usterek wymagających poprawy przed PR. Kontrola Play z 24.10 jest historycznym smoke po merge #65, nie nowym pomiarem FPS ani testem bieżącego PR w Unity.
+
+Otwarte / dalej:
+
+- Ponowna kalibracja 179, nowy eksport i uzupełnienie wyników na 30.10; próba prezentacji z timerem.
+
+
+## 2026-10-25 - odnośniki do implementacji w konspekcie spotkania (M7 #39)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/meeting-scenario-evidence`.
+
+Zrobione:
+
+- Dodano 39 odnośników do konkretnych funkcji i linii kodu w wewnętrznym konspekcie: równania, minimum czasu, warunki brzegowe, dane, kalibracja/walidacja, eksport, replay i wizualizacja Unity.
+
+Decyzje:
+
+- Odnośniki są względne wobec repozytorium i zawierają nazwę funkcji oraz fragment `#L`. Materiał dla prowadzącego pozostaje bez tych technicznych notatek. Rozróżniono istniejącą ścieżkę kalibracji fast przy gamma=0 i referencyjny pokaz SimPy; nowy eksperyment nadal wymaga sprawdzenia w #66.
+
+Sprawdzone:
+
+- Każdy plik, numer linii i symbol porównano z bieżącym kodem. Bloki matematyczne oraz zwykłe znaki - zachowane. Bez zmian implementacji.
+
+Otwarte / dalej:
+
+- Przy zmianach kodu aktualizować numery linii; nazwy funkcji pozwalają odnaleźć implementację po przesunięciach.
+
+
+## 2026-10-25 - objaśnienia minimum czasu i warunku brzegowego (M7 #39)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/meeting-scenario-evidence`.
+
+Zrobione:
+
+- W obu materiałach spotkania dodano znaczenie technicznego minimum odcinka, przykład 60 s i przyrostu -80 s oraz rozróżnienie czasu przejazdu i opóźnienia. Przy powstawaniu DES wyjaśniono warunek początkowy/brzegowy i przykład poprzedniego kursu poza zakresem.
+
+Decyzje:
+
+- Wersja dla prowadzącego zawiera definicje, a konspekt również krótkie objaśnienia ustne. Wybór źródła warunku brzegowego nowego przebiegu pozostaje polem do uzupełnienia.
+
+Sprawdzone:
+
+- Reguła minimum względem opisu chronological-v1; warianty wejścia względem `src/krakbus/sim/boundary.py`. Bloki matematyczne domknięte, przykład arytmetyczny zgodny, bez nowych półpauz i zmian kodu.
+
+Otwarte / dalej:
+
+- Faktyczne ustawienie oraz liczba kursów brzegowych nowego eksportu po kalibracji.
+
+
+## 2026-10-25 - uporządkowanie dokumentacji projektu (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/meeting-scenario-evidence`.
+
+Zrobione:
+
+- Przeniesiono 21 dokumentów do kategorii model, wyniki, dane, Unity i spotkania oraz 30 plików wzorca do `docs/templates/agh-ssd/`. Dodano główny indeks `docs/README.md` i indeksy kategorii.
+- Materiał dla prowadzącego znajduje się w `docs/meetings/2026-10-30/README.md`, a zachowany konspekt w `docs/meetings/2026-10-30/KONSPEKT.md`. Poprawiono linki względne, odwołania w README repozytorium oraz ścieżki dokumentacji w komunikatach i komentarzach kodu.
+
+Decyzje:
+
+- Plan i dziennik pozostają w głównym docs. Historyczne raporty JSON, wzorzec AGH, grafiki i lokalne assety Unity zachowano; w dawnych wpisach dziennika zaktualizowano wyłącznie cele odnośników. Nowy indeks objaśnia historyczne ścieżki zapisane w raportach i opisach wpisów.
+
+Sprawdzone:
+
+- 326 lokalnych celów Markdown istnieje; wszystkie 51 przenosin rozliczono. SHA potwierdzają zachowanie wzorca, JSON, grafik, TEMAT.md oraz lokalnych zmian materiału i fontu Unity. Logika Pythona, wartości YAML i kod C# poza podmianą ścieżek pozostają zgodne, a przeniesione akapity zachowują fizyczne linie.
+- Testy eksportu sieci i Unity: 17/17 (`uv run pytest -q tests/viz/test_export_network.py tests/viz/test_export_unity.py`); Ruff src/tests i generator wykresu bez uwag. Kontrola diff bez nowych problemów białych znaków; istniejące zmiany materiału/fontu wyłączone ze sprawdzenia.
+
+Otwarte / dalej:
+
+- Uzupełnienie wyników kalibracji i materiałów spotkania pozostaje osobną pracą. Bez commita, push i PR na tym etapie.
+
+
+## 2026-10-25 — ustalony zakres dalszych badań w materiale spotkania (M7 #39)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/meeting-scenario-evidence`.
+
+Zrobione:
+
+- W obu materiałach spotkania zastąpiono otwarte pytanie o następny krok ustalonym planem: scenariusze S1–S5, analizy zasięgu/kaskad/zbijania i rozszerzenie zakresu kalibracji oraz porównania DES/GPS.
+
+Decyzje:
+
+- Odróżniono wykonane eksperymenty S1–S3 dla wcześniejszego modelu od ich oceny po aktualizacji; S4–S5 opisano jako warunkowe. Brakujące wyniki nowej kalibracji pozostają do uzupełnienia.
+
+Sprawdzone:
+
+- Statusy i zakres względem `docs/milestones/M5_scenariusze.md` oraz `docs/milestones/N_siec_krakow.md`. Bez zmian w modelu, danych i dotychczasowych wynikach.
+
+Otwarte / dalej:
+
+- Wyniki po kalibracji 28.10 oraz wybór wykresu do porównania obserwacji i symulacji.
+
+
+## 2026-10-24 — osobny materiał dla prowadzącego na spotkanie 30.10 (M7 #39)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/meeting-scenario-evidence`.
+
+Zrobione:
+
+- Dodano `docs/SPOTKANIE_2026-10-30.md`: treść merytoryczna o celu, modelu, danych, kalibracji oraz obu widokach Unity, bez czasów, instrukcji dla prezentującego i notatek organizacyjnych.
+
+Decyzje:
+
+- `docs/MEETING_DEMO.md` pozostaje bez zmian jako wewnętrzny konspekt. Wyniki zależne od kalibracji 28.10 i nowego eksportu zachowano jako jawne pola do uzupełnienia, bez przypisywania starym danym statusu nowego wyniku.
+
+Sprawdzone:
+
+- Zgodność wzorów i treści z istniejącym konspektem, kompletność bloków matematycznych oraz zachowanie treści pliku konspektu.
+
+Otwarte / dalej:
+
+- Uzupełnienie zakresu danych, parametrów, wyników walidacji i przykładów GPS/DES po obliczeniach; dobór wykresu w rozmowie.
+
+
+## 2026-10-24 — uzgodniony Markdown na spotkanie 30.10 (część M7 #39)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/meeting-scenario-evidence`.
+
+Zrobione:
+
+- Przepisano `docs/MEETING_DEMO.md` zgodnie z ustaleniami użytkownika: 10 minut samego pokazu, cel i wzory → dane → szczegółowy proces dopasowania → całe miasto GPS → GPS/DES 179 → podsumowanie. Markdown jest głównym materiałem; scenariusze zakłóceń pominięto.
+
+Decyzje:
+
+- Wyniki i zakres parametrów po ponownym dostrojeniu 179 z 28.10 pozostają jawnie do uzupełnienia. Nie przedstawiamy obecnego eksportu jako nowej kalibracji. #66 obejmuje dane, kalibrację i ocenę; planowanie spotkania pozostaje w rozmowie i konspekcie.
+
+Sprawdzone:
+
+- Wzory względem `TEMAT.md` i `docs/DES_179_CHRONOLOGY.md`, opis dopasowania względem `docs/KALIBRACJA.md`; zachowano techniczne minimum odcinka i osobny zbiór valid. Podział czasu sumuje się do 10 minut.
+
+Otwarte / dalej:
+
+- Rodzaj wykresu, przykłady w Unity i uzupełnienie pól po kalibracji; próba z timerem i sprawdzenie renderowania Markdown przed spotkaniem.
+
+
+## 2026-10-24 — wynik scenariusza i materiały spotkania (część M6 #36 / M7 #39)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/meeting-scenario-evidence`, baza main `0b7a1e98` po PR #65.
+
+Zrobione:
+
+- Przygotowano [konspekt 4-minutowego pokazu i FAQ](meetings/2026-10-30/KONSPEKT.md), wykres PNG/PDF oraz generator z kontrolą pochodzenia istniejącej pary dwóch przebiegów DES (Bazowy i +120 s).
+- Sprawdzono obie sceny po scaleniu: City ma 91257 budynków i 537 trajektorii, Comparison179 10792 budynki, dwie niezależne floty po 15 trajektorii i sześć przystanków. Seek, pauza, skala, ukrywanie i zmiana scenariusza przeszły smoke; [raport](benchmarks/meeting_smoke_2026-10-24.json).
+- Nagrano lokalny film porównania 16 s / 32 próbki, 1859972 B, poza Gitem; obejrzano klatki obu wariantów. Scenę miasta przywrócono bez zapisu tymczasowych zmian.
+
+Decyzje:
+
+- Porównujemy te same przyjazdy po jednoznacznym kluczu, nie pozycje autobusów w tej samej chwili. Wybrany blok 179-14 ma eksponowany kurs w oknie replayu; wybór jest ilustracyjny.
+- Jeden seed nie uzasadnia skuteczności statystycznej ani trafności modelu. Chronological-v1 z minimum 1 s wymaga osobnej ponownej oceny kalibracji. Krzywe mają przerwę między kursami; nie interpolują pochłaniania na pętli.
+
+Sprawdzone:
+
+- SHA Parquet/run.json/network względem zatwierdzonego eksportu; pełne dopasowanie 6027 przyjazdów, 32 zmienione w czterech kursach, maksimum +120 s. W kolejnych kursach każdego z czterech bloków różnica zero, raportowane osobno per blok. [Dane wykresu](benchmarks/meeting_scenario_179_2026-10-24.json).
+- Generator odtworzono dwukrotnie; dopasowanie nie zależy od kolejności wierszy i odrzuca brak zdarzenia, duplikat i inny rozkład. Ruff src/tests/generator bez uwag, wykres obejrzany, przegląd po dwóch poprawkach bez pozostałych uwag. Kod produkcyjny nie zmieniony.
+- Odtworzenie: `uv run python tools/presentation/plot_scenario_demo.py`; wejściowe runy `2026-10-14_179_demo_base_simpy_s0` i `2026-10-14_179_demo_plus120_simpy_s0`, pair_id i pełne SHA w raporcie.
+
+Otwarte / dalej:
+
+- Próba zespołowa z timerem oraz końcowe zakresy #36/#39 pozostają otwarte; przygotowany materiał dotyczy najbliższego spotkania, nie finalnego oddania. Bez nowego PR na tym etapie. Lokalne zmiany ShelterGlass.mat i fontu TMP zachowane.
+
 ## 2026-10-24 — pełny odbiór zintegrowanego demo (U, #10)
 
 **Kto:** Kacper Lipiec
@@ -40,7 +233,7 @@ Zasady:
 
 Zrobione:
 
-- Domknięto sześć kryteriów #10 w [odbiorze](UNITY_DEMO_ACCEPTANCE.md): integracja miasta i 179, właściwy zoom, budżet, materiał demonstracyjny oraz odtworzenie lokalnych danych.
+- Domknięto sześć kryteriów #10 w [odbiorze](unity/UNITY_DEMO_ACCEPTANCE.md): integracja miasta i 179, właściwy zoom, budżet, materiał demonstracyjny oraz odtworzenie lokalnych danych.
 - Scena 179: 10792 budynki, oba źródła i sześć umownych przystanków (trzy słupki/trzy wiaty), zgodność wysokości, LOD, niezależne warstwy i zmiana scenariusza bez utraty mapy/czasu.
 
 Decyzje:
@@ -153,7 +346,7 @@ Decyzje:
 
 Sprawdzone:
 
-- Testy regresyjne najpierw odtworzyły pozostawioną siatkę w obu wariantach stabilizacji kamery i pozostawioną teksturę całkowicie przygotowanego kandydata. Po poprawce pełne Unity EditMode 176/176; pytest 560/560 w 91,87 s, Ruff bez uwag; ponowny przegląd bez otwartych uwag. [Weryfikacja i SHA](benchmarks/unity_optimization_pr_verification_2026-10-24.json), [raport pomiarów](UNITY_DEMO_PERFORMANCE.md).
+- Testy regresyjne najpierw odtworzyły pozostawioną siatkę w obu wariantach stabilizacji kamery i pozostawioną teksturę całkowicie przygotowanego kandydata. Po poprawce pełne Unity EditMode 176/176; pytest 560/560 w 91,87 s, Ruff bez uwag; ponowny przegląd bez otwartych uwag. [Weryfikacja i SHA](benchmarks/unity_optimization_pr_verification_2026-10-24.json), [raport pomiarów](unity/UNITY_DEMO_PERFORMANCE.md).
 - `origin/main` odświeżone i nadal wskazuje bazę `aa8a1a3d`; brak zmian w scenach i danych. ShelterGlass ma niezmienione SHA-256 `a13b1111d8bacbee29c293e5289210da52dec7bc73f6759bfd910da46ad9f7f8`.
 
 Otwarte / dalej:
@@ -178,7 +371,7 @@ Decyzje:
 Sprawdzone:
 
 - EditMode 175/175. RED wysokości 217088 bajtów / 1000 iteracji i mostów 368640 bajtów / 10000 zapytań; po poprawce pętle bez wzrostu sterty. W próbce aktualizacji floty pozostało 128 bajtów / 1 zdarzenie frustum, bez obu poprzednich stosów.
-- Ważna para aktywnego Game View: blisko 4,86/6,38/99,25 ms, daleko 14,31/16,39/83,49 ms (mediana/p95/max). Daleki kadr nie wykazuje poprawy względem poprzedniego zakresu. Identyczne bajty CityView, 32 szczegóły blisko i 397 L3 daleko, brak oczekującej pracy mapy/sieci. [Warunki i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [JSON](benchmarks/demo_sampling_keys_2026-10-24.json).
+- Ważna para aktywnego Game View: blisko 4,86/6,38/99,25 ms, daleko 14,31/16,39/83,49 ms (mediana/p95/max). Daleki kadr nie wykazuje poprawy względem poprzedniego zakresu. Identyczne bajty CityView, 32 szczegóły blisko i 397 L3 daleko, brak oczekującej pracy mapy/sieci. [Warunki i odtworzenie](unity/UNITY_DEMO_PERFORMANCE.md), [JSON](benchmarks/demo_sampling_keys_2026-10-24.json).
 
 Otwarte / dalej:
 
@@ -201,7 +394,7 @@ Decyzje:
 
 Sprawdzone:
 
-- Po poprawce stos EnsureInit znika z próbki aktualizacji floty; łączna próbka 52058 zamiast 375008 bajtów, przy różnych chwilach replayu. Dwie serie aktywnego Game View: p95 blisko 7,89/7,86 ms, daleko 16,12/17,01 ms; poprzednio 14,73/14,21 oraz 22,32/21,57 ms. [Warunki i odtworzenie](UNITY_DEMO_PERFORMANCE.md).
+- Po poprawce stos EnsureInit znika z próbki aktualizacji floty; łączna próbka 52058 zamiast 375008 bajtów, przy różnych chwilach replayu. Dwie serie aktywnego Game View: p95 blisko 7,89/7,86 ms, daleko 16,12/17,01 ms; poprzednio 14,73/14,21 oraz 22,32/21,57 ms. [Warunki i odtworzenie](unity/UNITY_DEMO_PERFORMANCE.md).
 - Cztery próby kończą bez zadań mapy/sieci; identyczne bajty tekstur/geometrii CityView i liczby szczegółów. ShelterGlass zachowany bajt w bajt; sceny, dane i cache Unity nietknięte.
 
 Otwarte / dalej:
@@ -226,7 +419,7 @@ Decyzje:
 Sprawdzone:
 
 - EditMode 169/169; test oczyszczania siatki wcześniej odtworzył wyciek. Kontrola obrazu BusReplayCity: 32 szczegóły, sieć 1724 siatki, oba sterowniki aktywne i bez oczekującej pracy. ShelterGlass zachowany bajt w bajt.
-- Powtórny sterownik diagnostyczny: 216 wywołań przy oczekującej pracy sieci, max 10,39 ms z GC0 +1; przed poprawką synchroniczna przebudowa około 34–36 ms. Zwykłe przejścia blisko: max pełnego okna 232,17/153,83 ms, bez potwierdzenia poprawy maksimum całej sceny. [Warunki, ograniczenia i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [raporty](benchmarks/demo_async_network_2026-10-23.json).
+- Powtórny sterownik diagnostyczny: 216 wywołań przy oczekującej pracy sieci, max 10,39 ms z GC0 +1; przed poprawką synchroniczna przebudowa około 34–36 ms. Zwykłe przejścia blisko: max pełnego okna 232,17/153,83 ms, bez potwierdzenia poprawy maksimum całej sceny. [Warunki, ograniczenia i odtworzenie](unity/UNITY_DEMO_PERFORMANCE.md), [raporty](benchmarks/demo_async_network_2026-10-23.json).
 
 Otwarte / dalej:
 
@@ -241,7 +434,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Oddzielono bufory CPU geometrii od obiektów Unity i zachowano synchroniczne API starych scen. Pliki, SHA, projekcja OSM, dane krawędzi i konwersja kolorów są przygotowywane w tle; zasoby Unity są przesyłane etapami na głównym wątku. Podmiana kafelka i krawędzi sąsiadów następuje po przygotowaniu całego zestawu.
-- Dodano pojedyncze zadanie w toku, ochronę rezerwacji pamięci, odrzucanie wyników po zmianie kamery i zachowanie poprzedniego widoku przy błędzie. Poprawiono początkową stabilizację kamery, aby zaokrąglenie float nie unieważniało nieruchomego widoku. [Zakres](superpowers/plans/2026-10-23-city-detail-stalls.md), [wyniki](UNITY_DEMO_PERFORMANCE.md), [JSON](benchmarks/demo_async_lod_2026-10-23.json).
+- Dodano pojedyncze zadanie w toku, ochronę rezerwacji pamięci, odrzucanie wyników po zmianie kamery i zachowanie poprzedniego widoku przy błędzie. Poprawiono początkową stabilizację kamery, aby zaokrąglenie float nie unieważniało nieruchomego widoku. [Zakres](superpowers/plans/2026-10-23-city-detail-stalls.md), [wyniki](unity/UNITY_DEMO_PERFORMANCE.md), [JSON](benchmarks/demo_async_lod_2026-10-23.json).
 
 Decyzje:
 
@@ -267,7 +460,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Wyizolowano koszt warstw: ukrycie sieci lub mapy daje niewielką poprawę, a wyłączenie renderowania floty skraca klatkę z około 50 do 7 ms. Tymczasowe usunięcie ośmiu pustych slotów samego Overview daje 14,64/14,73 ms, przy kontroli 49,83 ms.
-- Generator zachowuje wyłącznie niepuste podsiatki i odpowiadające im materiały. Przebudowano osiem siatek oraz trzy prefaby; usunięto puste sloty autobusów i przystanków, zachowując geometrię i kolory. [Wyniki i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [raport JSON](benchmarks/demo_render_diagnosis_2026-10-23.json).
+- Generator zachowuje wyłącznie niepuste podsiatki i odpowiadające im materiały. Przebudowano osiem siatek oraz trzy prefaby; usunięto puste sloty autobusów i przystanków, zachowując geometrię i kolory. [Wyniki i odtworzenie](unity/UNITY_DEMO_PERFORMANCE.md), [raport JSON](benchmarks/demo_render_diagnosis_2026-10-23.json).
 
 Decyzje:
 
@@ -291,7 +484,7 @@ Otwarte / dalej:
 
 Zrobione:
 
-- Zapisano 10 prób na pierwszym planie: 179 blisko/daleko z budynkami i bez, po dwa powtórzenia, oraz pełne miasto z nagraniem 537 pojazdów. Dodano [raport i odtworzenie](UNITY_DEMO_PERFORMANCE.md), [liczby i kontekst](benchmarks/demo_performance_2026-10-23.json) oraz fragmenty diagnostyczne poza Assets.
+- Zapisano 10 prób na pierwszym planie: 179 blisko/daleko z budynkami i bez, po dwa powtórzenia, oraz pełne miasto z nagraniem 537 pojazdów. Dodano [raport i odtworzenie](unity/UNITY_DEMO_PERFORMANCE.md), [liczby i kontekst](benchmarks/demo_performance_2026-10-23.json) oraz fragmenty diagnostyczne poza Assets.
 
 Decyzje:
 
@@ -395,7 +588,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Cykliczny przycisk zastąpiono listą rozwijaną `Scenariusz do wczytania`, opisem wybranego wariantu i przyciskiem `Wczytaj`. W obu scenach 179 dodano opisy: bazowy pozostawia zwykłe opóźnienia modelu, a zakłócenie oznacza dodatkowe 120 s na odcinku Konopnickiej → Jubilat w godzinach 07:00–07:30.
-- Podpis `Aktywny` i run_id odnoszą się do rzeczywiście wczytanego przebiegu, niezależnie od podglądu na liście. Wybranie aktywnego wariantu wyłącza zbędne ponowne wczytanie; błędne wczytanie zachowuje podgląd do ponowienia próby. Instrukcję zaktualizowano w [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md).
+- Podpis `Aktywny` i run_id odnoszą się do rzeczywiście wczytanego przebiegu, niezależnie od podglądu na liście. Wybranie aktywnego wariantu wyłącza zbędne ponowne wczytanie; błędne wczytanie zachowuje podgląd do ponowienia próby. Instrukcję zaktualizowano w [UNITY_SCENARIOS.md](unity/UNITY_SCENARIOS.md).
 
 Decyzje:
 
@@ -421,7 +614,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Dodano przycisk `Scenariusz` w `BusReplayDes179` i `BusReplayComparison179`: `Bazowy` / `Zakłócenie +120 s`, podpis aktywnego runu i wymiana floty DES bez przebudowy mapy ani GPS. Kamera, pauza, prędkość, aktualna godzina, skala i widoczność DES są zachowane; zaznaczenie starego DES jest zamykane.
-- Dodano odtwarzalny generator `uv run python -m krakbus.viz.scenario_demo`, dwie sparowane trajektorie chronological-v1 dla 179, dnia 14.10.2026 i seeda 0. Użyto istniejącej mechaniki S2: +120 s do u na odcinku 10560 → 11248 w oknach 07:00–07:30. Instrukcja w [UNITY_SCENARIOS.md](UNITY_SCENARIOS.md), pochodzenie i wyniki w `docs/benchmarks/unity_scenarios_2026-10-23.json`.
+- Dodano odtwarzalny generator `uv run python -m krakbus.viz.scenario_demo`, dwie sparowane trajektorie chronological-v1 dla 179, dnia 14.10.2026 i seeda 0. Użyto istniejącej mechaniki S2: +120 s do u na odcinku 10560 → 11248 w oknach 07:00–07:30. Instrukcja w [UNITY_SCENARIOS.md](unity/UNITY_SCENARIOS.md), pochodzenie i wyniki w `docs/benchmarks/unity_scenarios_2026-10-23.json`.
 - Dodano SHA256 JSONL przed wymianą, zgodność pary/seeda/modelu/minimum/GTFS/origin/daty/czasu oraz komunikat pozostawiający działającą flotę przy błędzie. Zakres zegara i podpisy aktualizują się; zakres wykluczający bieżącą godzinę jest odrzucany bez automatycznego przesunięcia czasu.
 
 Decyzje:
@@ -449,7 +642,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Dodano opcjonalne `model.min_travel_s`, walidację dodatniego minimum i jawne `model_variant` w metadanych przebiegu/eksportu. Minimum działa wewnątrz SimPy, fast oraz silnika interakcji, po gamma i przed propagacją na dalsze przystanki oraz pętle.
-- Utworzono `configs/replay/179_m3_chronological.yaml` z minimum 1 s i osobny run `2026-10-14_179_m3_c1_simpy_s0`. Obie sceny DES/porównania wskazują nowy plik; małego fragmentu miasta nie zmieniano. Instrukcja i pochodzenie w [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md), hashe i liczby w `docs/benchmarks/des179_chronological_v1_2026-10-23.json`.
+- Utworzono `configs/replay/179_m3_chronological.yaml` z minimum 1 s i osobny run `2026-10-14_179_m3_c1_simpy_s0`. Obie sceny DES/porównania wskazują nowy plik; małego fragmentu miasta nie zmieniano. Instrukcja i pochodzenie w [DES_179_CHRONOLOGY.md](model/DES_179_CHRONOLOGY.md), hashe i liczby w `docs/benchmarks/des179_chronological_v1_2026-10-23.json`.
 
 Decyzje:
 
@@ -476,7 +669,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Wygenerowano osobny przebieg `2026-10-14_pilot_m3_replay_v1_simpy_s0` z rozwiązanych warstw rejestru M3 dla 179, bez ponownego dopasowania i bez nadpisywania runu M2.
-- Kontrola chronologii wykazała zmianę 46 → 15 niepoprawnych kursów; próbny eksport M3 przyjął 231/246 kursów. Opis przyczyny, pochodzenie modeli i odtworzenie w [DES_179_CHRONOLOGY.md](DES_179_CHRONOLOGY.md), mały raport JSON w `docs/benchmarks/`.
+- Kontrola chronologii wykazała zmianę 46 → 15 niepoprawnych kursów; próbny eksport M3 przyjął 231/246 kursów. Opis przyczyny, pochodzenie modeli i odtworzenie w [DES_179_CHRONOLOGY.md](model/DES_179_CHRONOLOGY.md), mały raport JSON w `docs/benchmarks/`.
 
 Decyzje:
 
@@ -531,7 +724,7 @@ Zrobione:
 
 - `uv run --group geodata export-buildings`: pobiera archiwum LoD1 2024 powiatu Kraków (`opendata.geoportal.gov.pl/.../LOD1/2024/12/1261.zip`, ok. 29 MB) z sidecarem URL/SHA-256/czas, czyta CityGML prosto z zipa (tylko arkusze przecinające `unity_terrain.bbox`), wyciąga obrysy z dziedzińcami i wysokości podstawy/dachu, a potem zapisuje bryły w kafelkach 250 m z manifestem `buildings.json` i SHA-256 plików. Ustawienia w `unity_buildings` w `configs/config.yaml`.
 - Unity: `BuildingsView` sprawdza paczkę i teren, buduje jedną siatkę na kafelek (ściany i dachy jako dwie podsiatki, matowe kopie `Bus.mat`). Przycisk „Budynki” i klawisz B przełączają bryły i atrybucję GUGiK niezależnie od „Mapa OSM” / M. `BusReplayTerrain` ma `loadBuildings=true`; brak lub zła paczka daje komunikat, a replay działa dalej.
-- Instrukcja, źródło, format i ograniczenia: [UNITY_BUILDINGS.md](UNITY_BUILDINGS.md).
+- Instrukcja, źródło, format i ograniczenia: [UNITY_BUILDINGS.md](unity/UNITY_BUILDINGS.md).
 
 Decyzje:
 
@@ -711,7 +904,7 @@ Zrobione:
 Decyzje:
 
 - Oś pokazu ma zakres GPS; przy braku GPS wyznacza ją DES. Nie przesuwamy czasów na siłę. Surowe identyfikatory pojazdów są rozdzielone między floty: vehicle_id GPS nie jest utożsamiane z blokiem DES. Kurs GTFS może być punktem odniesienia, ale automatycznego parowania nie dodano.
-- Scena porównania zachowuje płaskie podłoże pilota #8. Budynki i dalsze rozszerzenie obszaru nie należą do tego zadania. Szczegóły i komendy: [UNITY_COMPARISON.md](UNITY_COMPARISON.md).
+- Scena porównania zachowuje płaskie podłoże pilota #8. Budynki i dalsze rozszerzenie obszaru nie należą do tego zadania. Szczegóły i komendy: [UNITY_COMPARISON.md](unity/UNITY_COMPARISON.md).
 
 Sprawdzone:
 
@@ -736,7 +929,7 @@ Zrobione:
 
 - Dodano `export-unity --replay --sim RUN --network FILE`, generujący pozycje DES po łamanych sieci z postojami arr/dep, dokładnymi czasami zakrętów, metadanymi źródła i SHA wejść. Domyślny krok i tolerancja łączników są w `configs/config.yaml`.
 - Loader obsługuje opcjonalne `visible=false`, dzięki czemu brak geometrii i niepołączone kursy nie powodują przejazdu prostą. Zachowuje run_id, seed, datę i source; stare GPS bez pola widoczności zachowują dotychczasowe zachowanie.
-- Dodano osobną scenę `BusReplayDes179` na płaskim podłożu, pozostawiając pozostałe sceny bez zmian. [Komendy odtworzenia i ograniczenia](EXPORT_UNITY.md).
+- Dodano osobną scenę `BusReplayDes179` na płaskim podłożu, pozostawiając pozostałe sceny bez zmian. [Komendy odtworzenia i ograniczenia](unity/EXPORT_UNITY.md).
 
 Decyzje:
 
@@ -764,7 +957,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Dodano `baseline`, `reblock_control`, `fewer` i `more`, pełne plany dnia/wariantu, lineage, domknięcie oryginalnych bloków i deterministyczną przebudowę z terminalami oraz obrotem 360 s. CRN mapuje zachowane kursy i zdarzenia po ID; nowe kursy mają niezależne stabilne strumienie z lokalnymi parametrami.
-- Wykonano S3 na sześciu i 27 liniach, interwencja na 179, dni 06/08/14.10.2026, N=30 na każdy dzień. Łącznie 180 sparowanych replikacji, 720 realizacji i 41 003 460 zdarzeń. Wyniki, hashe i ograniczenia: [WYNIKI_M5.md](WYNIKI_M5.md); komendy odtworzenia i aktualizacji: [SCENARIUSZE.md](SCENARIUSZE.md).
+- Wykonano S3 na sześciu i 27 liniach, interwencja na 179, dni 06/08/14.10.2026, N=30 na każdy dzień. Łącznie 180 sparowanych replikacji, 720 realizacji i 41 003 460 zdarzeń. Wyniki, hashe i ograniczenia: [WYNIKI_M5.md](results/WYNIKI_M5.md); komendy odtworzenia i aktualizacji: [SCENARIUSZE.md](model/SCENARIUSZE.md).
 
 Decyzje:
 
@@ -803,7 +996,7 @@ Sprawdzone:
 
 Otwarte / dalej:
 
-- Pozostają ograniczenia wydajności całego miasta opisane w [UNITY_CITY.md](UNITY_CITY.md). Rozdzielenie scen nie zmienia wyników dotychczasowego benchmarku.
+- Pozostają ograniczenia wydajności całego miasta opisane w [UNITY_CITY.md](unity/UNITY_CITY.md). Rozdzielenie scen nie zmienia wyników dotychczasowego benchmarku.
 
 
 ## 2026-10-21 — optymalizacja mapy miasta i floty (U, #57)
@@ -826,7 +1019,7 @@ Sprawdzone:
 
 - Python: 473/473 (27 testów miasta), Ruff bez uwag. Unity EditMode: 111/111. Świeży przegląd kodu bez pozostałych uwag Critical/Important po poprawce atomowego zapisu PNG; test regresji obejmuje częściowy PNG i współdzielony stary plik.
 - Kontrola paczki: 100% pokrycia, 397 kafelków, brak braków. Oba style obejrzane w Unity. Pauza, wybór autobusu 516/194, seek i zmiana LOD zachowują pozycję i wysokość: przy t=1791955808 Y=4,256378 m na profilu mostu. W zbliżeniu 383 pojazdy danych i 14 renderowanych modeli.
-- QHD/M1 Pro, Editor, 5 s stabilizacji +30 s: zbliżenie mediana/p95 7,0/42,8 ms, przejazd 6,2/32,4 ms (wcześniej 97,3/460,2 ms). Całe miasto 129,5/198,0 ms, czyli regresja wobec wcześniejszej serii. Geometria ogólna 121,6→22,5 MiB, trójkąty 6,91→1,99 mln, draw calls 6097→3192, tekstury 49,6→124,1 MiB. [Pełny raport i warunki](UNITY_CITY.md).
+- QHD/M1 Pro, Editor, 5 s stabilizacji +30 s: zbliżenie mediana/p95 7,0/42,8 ms, przejazd 6,2/32,4 ms (wcześniej 97,3/460,2 ms). Całe miasto 129,5/198,0 ms, czyli regresja wobec wcześniejszej serii. Geometria ogólna 121,6→22,5 MiB, trójkąty 6,91→1,99 mln, draw calls 6097→3192, tekstury 49,6→124,1 MiB. [Pełny raport i warunki](unity/UNITY_CITY.md).
 
 Otwarte / dalej:
 
@@ -844,7 +1037,7 @@ Zrobione:
 
 - Rozszerzono wycinek 1 × 1 km na 397 kafelków NMT, ortofotomapy i OSM dla całego miasta. Gotowa lokalna generacja `6551d1a0402474440296` obejmuje 325 680 854,06 m² granicy administracyjnej; pokrycie poprawnymi źródłami wynosi 100%, bez brakujących kafelków.
 - Dodano `export-city`, wznowienie z kontrolą SHA zależności i atomową publikację pełnej paczki. Unity utrzymuje widok ogólny i dobiera ograniczony szczegół LOD; wspólne wysokości aktualizują trasy, przystanki i autobusy także podczas pauzy. Zachowano starszy tryb wycinka.
-- Dodano 827 przybliżonych profili mostowych z kontekstem odcinka sieci. Opis odtworzenia, źródeł, pomiarów i ograniczeń: [UNITY_CITY.md](UNITY_CITY.md).
+- Dodano 827 przybliżonych profili mostowych z kontekstem odcinka sieci. Opis odtworzenia, źródeł, pomiarów i ograniczeń: [UNITY_CITY.md](unity/UNITY_CITY.md).
 
 Decyzje:
 
@@ -858,7 +1051,7 @@ Sprawdzone:
 
 Otwarte / dalej:
 
-- Cel p95≤33,3 ms nie został osiągnięty: w aktywnym Unity p95 wyniosło 73,4 ms dla miasta, 54,9 ms dla zbliżenia oraz 460,2/420,7 ms przy pierwszym/powtórzonym ruchu kamery. Pomiary QHD na M1 Pro i ograniczenia opisano w [UNITY_CITY.md](UNITY_CITY.md); odbiór wydajności pozostaje otwarty.
+- Cel p95≤33,3 ms nie został osiągnięty: w aktywnym Unity p95 wyniosło 73,4 ms dla miasta, 54,9 ms dla zbliżenia oraz 460,2/420,7 ms przy pierwszym/powtórzonym ruchu kamery. Pomiary QHD na M1 Pro i ograniczenia opisano w [UNITY_CITY.md](unity/UNITY_CITY.md); odbiór wydajności pozostaje otwarty.
 - 135 nierozstrzygniętych przypadków mostów pozostaje w diagnostyce. Budynki, pełny eksport DES oraz obs/sim są osobnym zakresem. Duże dane nie trafiają do Gita.
 
 
@@ -871,7 +1064,7 @@ Otwarte / dalej:
 Zrobione:
 
 - Rozszerzono runner o lokalny skok u według stabilnych identyfikatorów przystanków, bez zmiany wspólnych losowań. Dodano ekspozycję, zasięg bezpośredni i przez bloki, macierz osiągalności między liniami, profile i jawne cenzurowanie czasu powrotu.
-- Ukończono S2 korytarza i 27 linii: po 30 replikacji na dni 06/08/14.10.2026, cztery warianty, 180 par, 40 998 960 zdarzeń. Wyniki, SHA, mapy i ograniczenia: [WYNIKI_M5.md](WYNIKI_M5.md#s2--lokalny-skok-u-i-zasięg-przez-obiegi-30). Instrukcja: [SCENARIUSZE.md](SCENARIUSZE.md).
+- Ukończono S2 korytarza i 27 linii: po 30 replikacji na dni 06/08/14.10.2026, cztery warianty, 180 par, 40 998 960 zdarzeń. Wyniki, SHA, mapy i ograniczenia: [WYNIKI_M5.md](results/WYNIKI_M5.md#s2--lokalny-skok-u-i-zasięg-przez-obiegi-30). Instrukcja: [SCENARIUSZE.md](model/SCENARIUSZE.md).
 
 Decyzje:
 
@@ -901,7 +1094,7 @@ Zrobione:
 
 - Dodano `run-scenarios`, walidowane YAML, wspólne losowania baseline/interwencji, atomowe partycje, wznowienie z kontrolą hashy i raportowanie bez ponownej symulacji.
 - Dodano metryki opóźnień, sigma_e, pętli, wspólnych odcinków i W oraz sparowane CI Monte Carlo.
-- Ukończono `m5-s1-v1`: sześć linii, rozkłady 06/08/14.10.2026, 30 replikacji na dzień, baseline i zapas ×0,5/×1/×1,5; 90 par i 8 325 000 zdarzeń. Pełne wyniki, identyfikatory i SHA: [WYNIKI_M5.md](WYNIKI_M5.md).
+- Ukończono `m5-s1-v1`: sześć linii, rozkłady 06/08/14.10.2026, 30 replikacji na dzień, baseline i zapas ×0,5/×1/×1,5; 90 par i 8 325 000 zdarzeń. Pełne wyniki, identyfikatory i SHA: [WYNIKI_M5.md](results/WYNIKI_M5.md).
 
 Decyzje:
 
@@ -965,7 +1158,7 @@ Otwarte / dalej:
 
 Zrobione:
 - `uv run --group geodata export-osm`: lokalny PBF Geofabrik → snapshot obiektów z obszaru terenu (`data/osm/179_muzeum/`) → warstwy jezdni, obwódek, chodników, zieleni i wody w układzie replayu → siatki w kafelkach 250 m z manifestem `osm.json` w `StreamingAssets/data/osm_179/`. Projekt i plan w `docs/superpowers/specs|plans/2026-10-20-unity-osm*`.
-- Unity: `OsmView` osadza warstwy na samplerze terenu w stylu mapy (przygaszona, odbarwiona ortofotomapa, białe jezdnie, zieleń, pomarańczowe trasy), przycisk „Mapa OSM” i klawisz M, atrybucja „© OpenStreetMap contributors”, nieblokujący komunikat przy braku/niezgodności paczki. Włączone w `BusReplayTerrain`; `BusReplay` bez zmian. Instrukcja, tabele i ograniczenia: [UNITY_OSM.md](UNITY_OSM.md).
+- Unity: `OsmView` osadza warstwy na samplerze terenu w stylu mapy (przygaszona, odbarwiona ortofotomapa, białe jezdnie, zieleń, pomarańczowe trasy), przycisk „Mapa OSM” i klawisz M, atrybucja „© OpenStreetMap contributors”, nieblokujący komunikat przy braku/niezgodności paczki. Włączone w `BusReplayTerrain`; `BusReplay` bez zmian. Instrukcja, tabele i ograniczenia: [UNITY_OSM.md](unity/UNITY_OSM.md).
 
 Decyzje:
 - Geofabrik zamiast Overpass — Overpass kilkakrotnie odrzucał zapytania z powodu przeciążenia i odradza automatyczne użycie. Powtarzalna jest procedura, nie identyczne dane (`-latest` zmienia się codziennie); SHA-256 i data danych w metadanych, opcjonalne wymuszenie `unity_osm.pbf_sha256`.
@@ -1260,7 +1453,7 @@ Otwarte / dalej:
 **Kto:** Kacper Lipiec **Commity:** zmiany robocze gałęzi `feat/m3-implementatntion`; bez nowego commitu/push.
 
 Zrobione:
-- Zbiorczy [WYNIKI_M3.md](WYNIKI_M3.md): dotychczasowe badania, wyniki, ograniczenia i decyzje; odnośnik w README i wskazanie aktualizacji po eksperymentach w planie.
+- Zbiorczy [WYNIKI_M3.md](results/WYNIKI_M3.md): dotychczasowe badania, wyniki, ograniczenia i decyzje; odnośnik w README i wskazanie aktualizacji po eksperymentach w planie.
 - CLI profile-calibration i FixedSpace: stały parametr poza Optuną, ponowne dopasowanie pozostałych parametrów, checkpoint/resume, cache per worker, źródło i zakres przypięte do fitu. Raport zawiera oba restarty, minimum, wariant bez reoptymalizacji, późny postęp/granice, modele i SQLite z SHA oraz PNG/PDF.
 - Pilot u.sigma w trzech punktach; aktualizacja planu, instrukcji i checklisty.
 
@@ -1303,7 +1496,7 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Dalszy budżet, granice i identyfikowalność lokalnego fitu; Sobol/profile, dziedzina statystyk globalnych, zamrożenie warstw, gamma i leave-line-out. M3 nadal w toku.
-- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](KALIBRACJA.md#b2--lokalne-dopracowanie-najlepszego-fitu).
+- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](model/KALIBRACJA.md#b2--lokalne-dopracowanie-najlepszego-fitu).
 
 ---
 
@@ -1331,7 +1524,7 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Osobny projekt pogłębionej analizy (Sobol/profile), dziedzina globalnych statystyk, identyfikowalność i ewentualne zamrożenie global/group/route. Gamma i leave-line-out nadal otwarte.
-- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](KALIBRACJA.md#odporność-lokalnego-rankingu-na-realizacje-monte-carlo).
+- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](model/KALIBRACJA.md#odporność-lokalnego-rankingu-na-realizacje-monte-carlo).
 
 ---
 
@@ -1357,7 +1550,7 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Ocenić odporność lokalnego rankingu na realizacje Monte Carlo przed selekcją parametrów; szerokie przedziały części indeksów ograniczają pewność kolejności. Dziedzina statystyk globalnych, pełny screening/Sobol, identyfikowalność, zamrożenie warstw, gamma i leave-line-out nadal otwarte.
-- Dane/artefakty poza Git, Unity zachowane. [Szczegóły](KALIBRACJA.md#lokalny-eksperyment-wokół-wybranego-modelu).
+- Dane/artefakty poza Git, Unity zachowane. [Szczegóły](model/KALIBRACJA.md#lokalny-eksperyment-wokół-wybranego-modelu).
 
 ---
 
@@ -1384,7 +1577,7 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Obsługa dziedziny nieokreślonej korelacji w analizie wrażliwości; nowy jawny eksperyment po uzasadnieniu podejścia. Morris/Sobol, identyfikowalność, warstwy global/group/route, gamma i leave-line-out nadal otwarte.
-- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](KALIBRACJA.md#c--screening-wrażliwości-morrisa).
+- Dane/artefakty poza Git, Unity zachowane. [Instrukcja i wyniki](model/KALIBRACJA.md#c--screening-wrażliwości-morrisa).
 
 ---
 
@@ -1410,7 +1603,7 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Wrażliwość i identyfikowalność, dalszy budżet B2, zamrożenie global/group/route, gamma i leave-line-out. Cały M3 nadal w toku.
-- Dane/artefakty poza Git, lokalne pliki Unity zachowane. [Szczegóły i odtworzenie](KALIBRACJA.md#b2--stabilność-i-budżet).
+- Dane/artefakty poza Git, lokalne pliki Unity zachowane. [Szczegóły i odtworzenie](model/KALIBRACJA.md#b2--stabilność-i-budżet).
 
 ---
 

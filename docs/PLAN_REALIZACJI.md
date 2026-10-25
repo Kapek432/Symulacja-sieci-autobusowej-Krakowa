@@ -25,7 +25,7 @@ Dokument roboczy zespołu (3 osoby). Opis tematu dla prowadzącego jest w `TEMAT
 
 **Unity:** tor równoległy od M2; **Unity MCP**. Symulacja w Pythonie; Unity odtwarza eksport.
 
-**Kontekst miasta (tor U):** istniejące budynki Geoportal LoD1/LoD2 + automatycznie pobierane NMT i ortofotomapa WCS; geometria ulic/wody/zieleni z OSM pozostaje do dodania. Przygotowanie danych i próbny fragment miasta może iść równolegle z replayem i integracją DES. Pobieranie rastrów: [GEOPORTAL.md](GEOPORTAL.md), decyzja 10; import do Unity jest oddzielnym zadaniem.
+**Kontekst miasta (tor U):** istniejące budynki Geoportal LoD1/LoD2 + automatycznie pobierane NMT i ortofotomapa WCS; geometria ulic/wody/zieleni z OSM pozostaje do dodania. Przygotowanie danych i próbny fragment miasta może iść równolegle z replayem i integracją DES. Pobieranie rastrów: [GEOPORTAL.md](data/GEOPORTAL.md), decyzja 10; import do Unity jest oddzielnym zadaniem.
 
 **Wygląd pojazdów i przystanków (tor U):** autobusy jako rozpoznawalne modele 3D z kołami, szybami i malowaniem; przystanki jako słupki z nazwami oraz warianty z wiatą, ławką i fragmentem peronu. Pierwszy etap to jeden model autobusu i dwa warianty przystanku, sprawdzone na fragmencie linii 179. Osobne oznaczenia opóźnień zachowują malowanie pojazdu, a modele upraszczamy z odległością kamery (LOD). Szczegóły: decyzja 11 i checklisty toru U.
 
@@ -189,8 +189,8 @@ Pełne checklisty: [`milestones/`](milestones/README.md).
 - **M1 Done** (16.10): `route_ranking.csv` (160 linii; 26 linii daje 50% zdarzeń, 49 daje 70%), robocza propozycja podziału dni (valid 6, 8, 14.10; reszta calib), raport na `arr_good` z CI z bootstrapu (dryf 145 s [143, 147], reset X 0, 836 [0, 827, 0, 840]), Marey dla dowolnej linii. Korelacja residuów między liniami: ten sam odcinek 0, 29, sąsiedni 0, 04, dalej jak losowe, co jest wejściem do decyzji 5 w M2. Czeka na dane: kontrola 25.10 i okres przedświąteczny.
 - **M2 etap 1** (16.10): `uv run simulate` — sieć dnia z całego GTFS, silnik SimPy z regułą pętli, γ i warunkiem brzegowym, testy weryfikacyjne D zielone, decyzja 5 = `independent`. Doba city (10 279 kursów) liczy się w 0, 4 s.
 - **M2 etap 2** (16.10): `--engine fast` (numpy, γ = 0) zgodny z SimPy do 1e-6 s na pilocie, korytarzu i city; doba city 0, 015 s zamiast 0, 30 s. Decyzja 6 spełniona: fast można używać w kalibracji.
-- **M2 Done** (16.10, etap 3): `uv run marey 179 --sim <run_id>` (nakładka obserwacja ‖ symulacja), `uv run export-unity` z kontraktem v1 (`docs/EXPORT_UNITY.md`); tor U może zacząć scenę na próbce pilota.
-- M3 A (18.10): wersjonowany split, samowystarczalne migawki i wspólne S obs/sim gotowe; smoke 179 i 169 na 5 dniach calib. Aktualizacja danych: [instrukcja](KALIBRACJA.md).
+- **M2 Done** (16.10, etap 3): `uv run marey 179 --sim <run_id>` (nakładka obserwacja ‖ symulacja), `uv run export-unity` z kontraktem v1 (`docs/unity/EXPORT_UNITY.md`); tor U może zacząć scenę na próbce pilota.
+- M3 A (18.10): wersjonowany split, samowystarczalne migawki i wspólne S obs/sim gotowe; smoke 179 i 169 na 5 dniach calib. Aktualizacja danych: [instrukcja](model/KALIBRACJA.md).
 - M3 B (18.10): skale/wagi wyznaczane na calib, objective i trwały lokalny fit Optuny z baseline i wznowieniem. Wynik pilota nie identyfikuje globalnego `u`.
 - M3 — osobna walidacja 179 (18.10): 3 dni valid, 19 cech, d baseline 5.96891 → fitted 4.91665; wynik warunkowy z observed boundary, bez refitu.
 - M3 B2 (18.10): model per linia i wspólny job korytarza gotowe; u/e_d wspólne, parametry lokalne wolne, warstwy provisional.
@@ -198,7 +198,7 @@ Pełne checklisty: [`milestones/`](milestones/README.md).
 - M3 C (18.10): narzędzie Morrisa i projekt 416 ocen gotowe; 95 punktów z brakiem aktywnej cechy, pełny ranking niewyznaczony. Odtworzony przypadek zerowej wariancji i nieokreślonej korelacji; raport/diagnoza niezmienne, bez filtrowania trajektorii.
 - M3 C lokalnie (18.10): osobny projekt wokół treningowego best, promień 10% pierwotnych zakresów, 416/416 kompletnych punktów i wstępny ranking. Najsilniejszy łączny wpływ na S: u.sigma i lokalne skale eta; bez dowodu identyfikowalności lub poprawności całej przestrzeni.
 - M3 C MC (18.10): druga grupa DES na tych samych 416 lokalnych punktach kompletna; czołówka podobna (d: top 10 10/10, Spearman 0.919; cechy: 9/10 i 0.977). Bez redukcji parametrów lub zamrożenia na podstawie dwóch grup.
-- Rejestr wyników i wniosków M3: [WYNIKI_M3.md](WYNIKI_M3.md); aktualizować po każdym eksperymencie wraz z DZIENNIK.md.
+- Rejestr wyników i wniosków M3: [WYNIKI_M3.md](results/WYNIKI_M3.md); aktualizować po każdym eksperymencie wraz z DZIENNIK.md.
 - M3 B2 refinement (18.10): dwa lokalne joby po 96 od dotychczasowego best, poprawa treningowego d 12.41%/11.30%, na dodatkowych seedach 11.35%/10.90%. Minima bliskie, ale parametry różne i późny postęp w jednym jobie; warstwy nadal provisional.
 - M3 profile (18.10): pilot u.sigma z dopasowaniem 50 pozostałych parametrów, 288 COMPLETE; niski punkt gorszy, porównanie dwóch wyższych nierozstrzygnięte przy ograniczonej optymalizacji. Wyniki i decyzje w WYNIKI_M3.md, bez zamrożenia. Wybrany model B2 nadal refinement617-v1, d=3.9027951276.
 - M3 profile rho/efektu dnia (18.10): dodatkowe 576 COMPLETE, zero FAIL. Rho sugeruje sprawdzenie dolnej granicy, a efekt dnia ma rozstęp restartów do 0.11859 i późną poprawę 2.20%. Łącznie z sigma trzy pilotaże gotowe; identyfikowalność i zamrożenie nadal otwarte. Wyniki/ograniczenia w WYNIKI_M3.md.

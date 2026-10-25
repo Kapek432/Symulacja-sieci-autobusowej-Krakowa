@@ -40,7 +40,7 @@
 - `src/krakbus/scenarios/report.py`, `cli.py`, `__init__.py`: raport, publiczne polecenie i pakiet.
 - `tests/scenarios/`: małe syntetyczne sieci i testy wymienionych kontraktów; brak zależności testów jednostkowych od lokalnego `data/`.
 - `configs/config.yaml`, `configs/scenarios/s1-layover.yaml`, `pyproject.toml`: ustawienia, pierwszy eksperyment i entry point.
-- `docs/SCENARIUSZE.md`, `docs/WYNIKI_M5.md`, `docs/milestones/M5_scenariusze.md`, `docs/DZIENNIK.md`: użycie, rzeczywiste wyniki i stan wykonania.
+- `docs/model/SCENARIUSZE.md`, `docs/results/WYNIKI_M5.md`, `docs/milestones/M5_scenariusze.md`, `docs/DZIENNIK.md`: użycie, rzeczywiste wyniki i stan wykonania.
 
 ### Zadanie 1: Walidowany protokół i konfiguracja — #27
 
@@ -68,7 +68,7 @@
 - [x] Napisać `tests/scenarios/test_runner.py` i `test_cli.py`: dwa uruchomienia dają identyczne wartości zdarzeń; wznowienie nie uruchamia ponownie ukończonych par; uszkodzenie parquet jest wykrywane; brak manifestu, zmiana YAML/modelu/GTFS/kodu oraz niekompletne zadanie uniemożliwiają nieuprawnione wznowienie lub podsumowanie. Metadane czasu wykonania nie należą do porównania deterministyczności.
 - [x] Uruchomić `uv run pytest tests/scenarios/test_runner.py tests/scenarios/test_cli.py -q`; potwierdzić RED.
 - [x] Zaimplementować runner na `open_run`, `completed_partition`, `write_partition` i SHA istniejących snapshotów. Partycja dnia/replikacji obejmuje komplet wariantów, aby parowanie nie zależało od częściowego sukcesu. Manifest zapisuje również hashe źródeł przy niezacommitowanym kodzie i wersje bibliotek. Zapisać rozwiązaną konfigurację, seedy i diagnostykę CRN, banku i zapasu.
-- [x] Dodać entry point w `pyproject.toml`, dokumentację `docs/SCENARIUSZE.md` z poleceniami smoke/full/resume/report i zakazem mieszania modeli. Uruchomić testy do GREEN. Proponowany temat: `(feat) runner M5 z kontrolowanym wznowieniem`.
+- [x] Dodać entry point w `pyproject.toml`, dokumentację `docs/model/SCENARIUSZE.md` z poleceniami smoke/full/resume/report i zakazem mieszania modeli. Uruchomić testy do GREEN. Proponowany temat: `(feat) runner M5 z kontrolowanym wznowieniem`.
 
 ### Zadanie 4: Miary pojedynczej realizacji — #28
 
@@ -92,15 +92,15 @@
 
 ### Zadanie 6: Rzeczywisty S1, aktualizacje i domknięcie — #29
 
-**Files:** `configs/scenarios/s1-layover.yaml`, `docs/SCENARIUSZE.md`, `docs/WYNIKI_M5.md`, milestone M5 i dziennik.
+**Files:** `configs/scenarios/s1-layover.yaml`, `docs/model/SCENARIUSZE.md`, `docs/results/WYNIKI_M5.md`, milestone M5 i dziennik.
 
 - [x] Zweryfikować na dysku snapshot oraz rejestr M4 `data/processed/validation/m4-scaleout-v2/registries/batch-017`; użyć jawnej tożsamości modelu, nie automatycznie najnowszego katalogu. Ustalić korytarz 179/169/174/173/144/124 i dni 06/08/14.10.2026 z audytem aktywności. Zamrozić YAML przed oglądaniem efektów.
 - [x] Uruchomić audit i smoke N=2 dla baseline oraz mnożników 0,5/1/1,5. Potwierdzić kontrolę tożsamości 1, niezmienione hashe wejść, kompletne pary i poprawny raport. Smoke nie zaznacza #29 jako ukończonego.
 - [x] Uruchomić pełny S1 N=30, te same seedy dla wszystkich wariantów. W razie przerwania użyć sprawdzonego resume, bez wybierania seedów po wynikach. Zmierzyć czas i rozmiar; dopiero na tej podstawie ocenić budżet N=50–100.
-- [x] Zapisać w `docs/WYNIKI_M5.md` identyfikatory, hashe/protokół, liczebności, efekty i CI oraz wniosek także dla wyniku niejednoznacznego. Koszt przedstawić w sekundach zmienionego zapasu na przejście i łącznie; nie utożsamiać z kosztem floty. Dodać polecenia ponowienia na nowym snapshot/rejestrze i ponownego raportowania ze starych zdarzeń.
+- [x] Zapisać w `docs/results/WYNIKI_M5.md` identyfikatory, hashe/protokół, liczebności, efekty i CI oraz wniosek także dla wyniku niejednoznacznego. Koszt przedstawić w sekundach zmienionego zapasu na przejście i łącznie; nie utożsamiać z kosztem floty. Dodać polecenia ponowienia na nowym snapshot/rejestrze i ponownego raportowania ze starych zdarzeń.
 - [x] Uruchomić `uv run ruff check src tests` oraz `uv run --group geodata --group visualization pytest`. Sprawdzić wygenerowany wykres i HTML, zgodność tabel z metrykami, zakres diffu oraz brak danych i Unity w planowanym commicie.
 - [x] Zaznaczyć tylko rzeczywiście zrealizowane pozycje M5 i dopisać własny wpis na górze `docs/DZIENNIK.md` zgodnie z szablonem i `git config user.name`. Nie oznaczać S2–S5 i pozostałego M5 jako zakończone. Proponowany temat: `(feat) eksperyment S1 i wyniki M5`.
 
 ## Stan i sposób wykonania
 
-Plan zatwierdzony przez użytkownika 2026-10-21. Wykonanie kolejno w tej rozmowie; zadania 1–5 zaimplementowane i sprawdzone, z trzema uwagami review odtworzonymi w testach i poprawionymi. Zadanie 6 zakończone: `m5-s1-v1`, 90 par, 8 325 000 zdarzeń, 95% CI Monte Carlo i wyniki w `docs/WYNIKI_M5.md`. Pełna regresja: 432 testy zaliczone, Ruff bez uwag. Commit i publikacja PR zostały zlecone przez użytkownika po zakończeniu weryfikacji.
+Plan zatwierdzony przez użytkownika 2026-10-21. Wykonanie kolejno w tej rozmowie; zadania 1–5 zaimplementowane i sprawdzone, z trzema uwagami review odtworzonymi w testach i poprawionymi. Zadanie 6 zakończone: `m5-s1-v1`, 90 par, 8 325 000 zdarzeń, 95% CI Monte Carlo i wyniki w `docs/results/WYNIKI_M5.md`. Pełna regresja: 432 testy zaliczone, Ruff bez uwag. Commit i publikacja PR zostały zlecone przez użytkownika po zakończeniu weryfikacji.

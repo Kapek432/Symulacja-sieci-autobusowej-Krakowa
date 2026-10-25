@@ -1,0 +1,43 @@
+{
+  "accepted_main": "0b7a1e98049368d3a91b8e95c29a24099cf6db42",
+  "city": {
+    "scene": "BusReplayCity",
+    "ready": true,
+    "pending": false,
+    "buildings": 91257,
+    "policy": true,
+    "tracks": 537,
+    "paused": true,
+    "seek_changed": true,
+    "scaled": true,
+    "hide": true
+  },
+  "comparison": {
+    "scene": "BusReplayComparison179",
+    "buildings": 10792,
+    "overview": 21,
+    "gps_tracks": 15,
+    "des_tracks": 15,
+    "independent": true,
+    "switched": true,
+    "preserved": true,
+    "changed_run": "2026-10-14_179_demo_plus120_simpy_s0",
+    "base_restored": true,
+    "stop_models": 6
+  },
+  "capture": {
+    "frames": 32,
+    "fps": 2,
+    "notes": "Sampled captures outside FPS benchmarking; scenario switches after frame15, preserves clock; simulated speed10. Video duration differs from capture wall time."
+  },
+  "video": {
+    "path": "unity/Logs/meeting_smoke_2026-10-24/scenario_comparison.mp4",
+    "duration_s": 16,
+    "bytes": 1859972,
+    "inspected_frames": [
+      0,
+      20
+    ]
+  },
+  "scope": "Post-merge integration smoke, no FPS measurement. Existing local material/font edits preserved."
+}

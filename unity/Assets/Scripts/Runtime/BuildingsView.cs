@@ -51,7 +51,7 @@ namespace BusReplay
         {
             if (!File.Exists(manifestPath))
                 throw new ReplayDataException("Brak budynkow LoD1: " + manifestPath +
-                    "\nWygeneruj: " + ExportCmd + " (docs/UNITY_BUILDINGS.md)");
+                    "\nWygeneruj: " + ExportCmd + " (docs/unity/UNITY_BUILDINGS.md)");
             var m = BuildingManifest.Parse(File.ReadAllText(manifestPath));
             m.CheckSurface(surfaceKind,terrainManifestSha,heightOrigin);
             string dir = Path.GetDirectoryName(manifestPath);

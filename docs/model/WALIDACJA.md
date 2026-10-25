@@ -1,6 +1,6 @@
 # Ocena i aktualizacja modeli
 
-Wyniki i ograniczenia: [WYNIKI_M4.md](WYNIKI_M4.md). Protokół eksperymentu jest w sekcji `validation` konfiguracji. Parametry i progi ustalamy przed oceną; zmiana po obejrzeniu valid wymaga osobnego eksperymentu.
+Wyniki i ograniczenia: [WYNIKI_M4.md](../results/WYNIKI_M4.md). Protokół eksperymentu jest w sekcji `validation` konfiguracji. Parametry i progi ustalamy przed oceną; zmiana po obejrzeniu valid wymaga osobnego eksperymentu.
 
 ## Uruchomienie
 
