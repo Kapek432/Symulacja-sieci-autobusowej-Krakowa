@@ -37,9 +37,9 @@ Każdy pomiar to 120 wywołań `RenderPipelineManager.endFrameRendering`; odrzuc
 
 To dwie próbki działającego edytora, nie benchmark buildu ani porównanie przed/po: widoki mają inne odrzucanie obiektów poza kamerą. Trójkąty obejmują teren i sieć. Szerszy test obciążenia oraz budżet docelowego sprzętu są w #10.
 
-![Modele przy AGH / UR](images/city_models_close.png)
+![Modele przy AGH / UR](../images/city_models_close.png)
 
-![Widok ogólny wycinka](images/city_models_overview.png)
+![Widok ogólny wycinka](../images/city_models_overview.png)
 
 ## Sprawdzenie
 

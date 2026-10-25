@@ -1,6 +1,6 @@
 # Issue #57 — teren i mapa całego Krakowa w Unity
 
-Status: kierunek i specyfikacja zatwierdzone 21.10.2026; pełna mapa wdrożona i pokrycie potwierdzone. Cel wydajności pozostaje otwarty; wyniki i ograniczenia w [UNITY_CITY.md](../../UNITY_CITY.md). Issue: [#57](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/57).
+Status: kierunek i specyfikacja zatwierdzone 21.10.2026; pełna mapa wdrożona i pokrycie potwierdzone. Cel wydajności pozostaje otwarty; wyniki i ograniczenia w [UNITY_CITY.md](../../unity/UNITY_CITY.md). Issue: [#57](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/57).
 
 ## Cel i granice
 
@@ -68,7 +68,7 @@ NMT opisuje grunt, więc nie wolno traktować dna doliny jako nawierzchni mostu.
 - Unity EditMode: oba formaty paczek, wybór kafelka na brzegu i w narożniku, interpolacja zgodna z rysowanymi trójkątami, zszywanie LOD, NoData, budżet cache, zwalnianie zasobów, błędne pliki i przełączanie stylu podczas doładowywania. Zachować regresje wcześniejszych poprawek OSM przy sąsiedztwie NoData.
 - Odbiór w działającym edytorze przez MCP: widok całego miasta, zbliżenia centrum, Nowej Huty, zachodniej i południowej części miasta; kontrola zgodności mapy z trasami i przystankami. Sprawdzić płynne przejazdy kamery przez granice kafelków, ruch autobusów w kolejnych chwilach, pauzę, przewijanie, zaznaczanie, zmianę stylu i most.
 - Pomiary na tym samym komputerze i przy tej samej rozdzielczości: czas pierwszego ładowania, pamięć procesu i zasobów, liczba aktywnych kafelków, trójkątów i pojazdów, draw calls oraz medianowy i p95 czas klatki. Porównać widok ogólny, bliski i przemieszczanie kamery; powtórzyć trasę kamery po rozgrzaniu cache. Cel roboczy to p95 ≤33,3 ms po ustabilizowaniu widoku; rzeczywiste wyniki i ewentualne odstępstwa należy podać, bez deklarowania ich przed pomiarem.
-- Zapisać zrzuty całego miasta i zbliżeń oraz komendy odtworzenia. Uzupełnić `docs/UNITY_TERRAIN.md`, `docs/UNITY_OSM.md`, checklistę toru U i po zakończonej implementacji wpis w `docs/DZIENNIK.md` z faktycznymi wynikami i ograniczeniami.
+- Zapisać zrzuty całego miasta i zbliżeń oraz komendy odtworzenia. Uzupełnić `docs/unity/UNITY_TERRAIN.md`, `docs/unity/UNITY_OSM.md`, checklistę toru U i po zakończonej implementacji wpis w `docs/DZIENNIK.md` z faktycznymi wynikami i ograniczeniami.
 
 ## Organizacja pracy i zależności
 

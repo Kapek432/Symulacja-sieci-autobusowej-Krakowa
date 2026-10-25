@@ -1,0 +1,33 @@
+# Dokumentacja projektu
+
+## Najważniejsze dokumenty
+
+- [Temat projektu](../TEMAT.md) - zakres przedstawiony prowadzącemu.
+- [Plan realizacji](PLAN_REALIZACJI.md) i [kamienie milowe](milestones/README.md) - zadania, kolejność i status prac.
+- [Dziennik](DZIENNIK.md) - historia zmian, decyzji i sprawdzeń.
+- [Materiał dla prowadzącego na 30.10.2026](meetings/2026-10-30/README.md) i [wewnętrzny konspekt](meetings/2026-10-30/KONSPEKT.md).
+
+## Instrukcje i wyniki
+
+- [Model i eksperymenty](model/README.md) - kalibracja, walidacja, scenariusze i wariant chronologiczny.
+- [Wyniki badań](results/README.md) - podsumowania M3, M4 i M5.
+- [Dane przestrzenne](data/README.md) - pozyskiwanie NMT i ortofotomapy.
+- [Unity](unity/README.md) - eksport, sceny, modele, budynki, odtwarzanie i wydajność.
+- [Raport](raport/README.md) - robocze źródła LaTeX i generowanie wyników.
+- [Wzorzec AGH SSD](templates/README.md) - oryginalne materiały do sprawozdania.
+
+## Materiały pomocnicze
+
+- `meetings/` - dokumenty na poszczególne spotkania; materiał dla odbiorcy i konspekt prezentującego są osobnymi plikami.
+- `benchmarks/` - małe raporty pomiarowe, pochodzenie i wyniki kontroli. Dane źródłowe i duże artefakty pozostają poza Gitem.
+- `images/` - zrzuty i ilustracje dokumentacji.
+- `figures/` - wykresy do omówienia wyników.
+- `superpowers/specs/` i `superpowers/plans/` - specyfikacje i plany wykonania; stan projektu sprawdzamy w kamieniach milowych i wynikach.
+
+## Organizacja i odwołania
+
+W głównym katalogu dokumentacji pozostają indeks, plan i dziennik. Nowe instrukcje dodajemy do odpowiedniej kategorii, a linki zapisujemy względem pliku, w którym występują. Ścieżki poleceń w przykładach odnoszą się do głównego katalogu repozytorium, o ile opis nie wskazuje inaczej.
+
+Dokumenty przeniesione z głównego `docs/` zachowały nazwy, z wyjątkiem materiałów spotkania: `SPOTKANIE_2026-10-30.md` to teraz `meetings/2026-10-30/README.md`, a `MEETING_DEMO.md` to `meetings/2026-10-30/KONSPEKT.md`. Dawny katalog wzorca AGH znajduje się w `templates/agh-ssd/`.
+
+Historyczne raporty JSON oraz tekstowe opisy dawnych ścieżek w dzienniku zachowują stan z chwili pomiaru lub wpisu. Aktualne lokalizacje dokumentów wskazują powyższe indeksy; nie należy interpretować starych ścieżek i hashy jako identyfikacji obecnej wersji pliku.

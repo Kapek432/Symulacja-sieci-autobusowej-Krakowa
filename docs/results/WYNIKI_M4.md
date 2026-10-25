@@ -1,6 +1,6 @@
 # M4 — wyniki i wnioski
 
-Stan: M4 wykonane dla dostępnych danych. Zatwierdzony protokół opisuje [specyfikacja](superpowers/specs/2026-10-20-m4-validation-design.md), a kolejność prac [plan](superpowers/plans/2026-10-20-m4-validation.md).
+Stan: M4 wykonane dla dostępnych danych. Zatwierdzony protokół opisuje [specyfikacja](../superpowers/specs/2026-10-20-m4-validation-design.md), a kolejność prac [plan](../superpowers/plans/2026-10-20-m4-validation.md).
 
 ## Dane i pochodzenie
 
@@ -82,7 +82,7 @@ Eksport `m4-loo-reviewed-v1` przerwał się na braku sieci w starszym audycie. P
 
 Na weekendach AR ma niższe RMSE od M3 na 124/144/169/173, a M3 na 174/179. Dwa dni weekendowe i trzy valid dają tylko opisowe CI. Raporty nie uśredniają obu reżimów razem. `sigma_e_s` i podpisy figur dotyczą błędu odstępu między kursami; błędna początkowa etykieta „σ opóźnienia” została poprawiona po review.
 
-Procedura nowych danych jest w [WALIDACJA.md](WALIDACJA.md). Wykonany przykład `m4-evaluation-inputs-v1` zachował SHA wszystkich wejść treningowych, dopisał weekendy i wygenerował osobny protokół. Nie znaleziono kompletnych nowych dni OOT ani dni specjalnych; nie deklarujemy ich oceny.
+Procedura nowych danych jest w [WALIDACJA.md](../model/WALIDACJA.md). Wykonany przykład `m4-evaluation-inputs-v1` zachował SHA wszystkich wejść treningowych, dopisał weekendy i wygenerował osobny protokół. Nie znaleziono kompletnych nowych dni OOT ani dni specjalnych; nie deklarujemy ich oceny.
 
 Draft w `docs/raport/` zachowuje osiem rozdziałów wzorca AGH SSD. Liczby i figury czyta z eksportu raportu, a `generated/sources.json` identyfikuje ich pochodzenie. Kompilację sprawdzono wbudowanym kompilatorem i lokalnym Tectonic; źródła używają przenośnych fontów TeX Gyre Termes, bez zależności od systemowego Times New Roman. Końcowy PDF ma 17 stron; sprawdzono tytuł, tekst polski, tabelę i figury. `data/processed/validation/m4-final-checks-v1.json` zapisuje SHA sześciu raportów, wynik coverage, zgodność zamrożonych warstw i treningu oraz kontrolę wsparcia pętli. Niezależny review po fix passie nie zgłosił błędów blokujących.
 

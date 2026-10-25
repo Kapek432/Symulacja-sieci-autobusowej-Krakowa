@@ -16,7 +16,7 @@ uv run --group geodata export-terrain
 
 Otwórz `BusReplayTerrain` w Unity i kliknij Play. Kamera zaczyna nad wycinkiem. Sterowanie, pauza, przewijanie i wybieranie autobusów są takie jak w [podstawowym replayu](UNITY_MCP.md). Nie trzeba uruchamiać MCP do oglądania sceny. Projekt wymaga Unity 6000.6.6f1 i narzędzi opisanych w [UNITY_MCP.md](UNITY_MCP.md).
 
-Komenda pobierania korzysta z dotychczasowego cache, retry, walidacji i limitów [fetch-geoportal](GEOPORTAL.md). Ustawienia eksportu są w `unity_terrain` w `configs/config.yaml`; `--config`, `--input` i `--out` pozwalają wybrać inny pełny plik konfiguracji lub katalogi. Przy zmianie obszaru zmień także bbox w konfiguracji i argumenty pobierania. Ścieżki względne eksportera są względem katalogu uruchomienia, dlatego komendy wykonujemy z korzenia repozytorium.
+Komenda pobierania korzysta z dotychczasowego cache, retry, walidacji i limitów [fetch-geoportal](../data/GEOPORTAL.md). Ustawienia eksportu są w `unity_terrain` w `configs/config.yaml`; `--config`, `--input` i `--out` pozwalają wybrać inny pełny plik konfiguracji lub katalogi. Przy zmianie obszaru zmień także bbox w konfiguracji i argumenty pobierania. Ścieżki względne eksportera są względem katalogu uruchomienia, dlatego komendy wykonujemy z korzenia repozytorium.
 
 Duże dane nie są dostarczane w Git. GeoTIFF-y i ich metadane trafiają do `data/geoportal/rasters/179_muzeum/`, a lokalny pakiet do `unity/Assets/StreamingAssets/data/terrain_179/` — oba katalogi są ignorowane. Brak manifestu, pliku lub poprawnego SHA-256 powoduje czytelny błąd na ekranie, zamiast pokazania pozornie poprawnej płaskiej sceny. Po wygenerowaniu plików wyłącz i włącz Play. Nie eksportuj podczas ładowania sceny.
 
@@ -59,9 +59,9 @@ W Play Mode zaznaczono autobus **49, linia 179** i podczas pauzy przewinięto z 
 
 Widok ogólny i bliski zapisano jako niewielkie materiały kontrolne; zdjęcia są teksturą podłoża, a widoczne dachy nie są modelami budynków 3D:
 
-![Widok wycinka przy Muzeum Narodowym](images/terrain_179_overview.png)
+![Widok wycinka przy Muzeum Narodowym](../images/terrain_179_overview.png)
 
-![Zbliżenie przy przystankach AGH/UR](images/terrain_179_detail.png)
+![Zbliżenie przy przystankach AGH/UR](../images/terrain_179_detail.png)
 
 ## Ograniczenia i testy
 

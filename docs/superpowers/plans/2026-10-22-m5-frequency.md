@@ -92,7 +92,7 @@ Nowe `src/krakbus/scenarios/frequency.py` odpowiada za zmianę rozkładu, plan i
 
 ### Task 6: Rzeczywiste eksperymenty, dokumentacja i przegląd
 
-**Pliki:** nowe `configs/scenarios/s3-frequency.yaml`; zmiana `docs/SCENARIUSZE.md`, `docs/WYNIKI_M5.md`, `docs/milestones/M5_scenariusze.md`, `docs/DZIENNIK.md`. Opcjonalny szerszy protokół `configs/scenarios/s3-frequency-network27.yaml` dopiero po pomiarze smoke.
+**Pliki:** nowe `configs/scenarios/s3-frequency.yaml`; zmiana `docs/model/SCENARIUSZE.md`, `docs/results/WYNIKI_M5.md`, `docs/milestones/M5_scenariusze.md`, `docs/DZIENNIK.md`. Opcjonalny szerszy protokół `configs/scenarios/s3-frequency-network27.yaml` dopiero po pomiarze smoke.
 
 - [x] Zapisać protokół czterech wariantów dla sześciu linii z S2, rejestru `m4-scaleout-v2/registries/batch-017` i snapshotu `m3-a-corridor-v2`; jawne referencje `baseline`, `reblock_control`. Seed bazowy 405, dni 06/08/14.10, N=30. Osobna tymczasowa kopia smoke z N=1 i `smoke: true`, bez nadpisywania właściwego protokołu.
 - [x] Uruchomić `uv run run-scenarios --scenario configs/scenarios/s3-frequency.yaml --output data/processed/scenarios/m5-s3-corridor-v1 --stage audit`; wymagany audyt OK, pełne domknięcie obiegów i brak naruszeń horyzontu. Następnie smoke przez istniejące CLI na osobnym katalogu; zapisać czas, liczby kursów i audyt bloków przed analizą efektów.

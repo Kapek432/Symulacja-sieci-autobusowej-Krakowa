@@ -2,7 +2,7 @@
 
 ## Zakres ukończonego eksperymentu
 
-Ukończono infrastrukturę #27, metryki #28, pierwszy eksperyment S1 (#29) i S2 na korytarzu oraz 27 liniach (#30), a także S3 (#31) w obu zakresach. Nie oznacza to ukończenia całego M5: S4–S5 oraz analizy progu, kaskad i zbijania pozostają otwarte. Instrukcja uruchamiania i aktualizacji: [SCENARIUSZE.md](SCENARIUSZE.md).
+Ukończono infrastrukturę #27, metryki #28, pierwszy eksperyment S1 (#29) i S2 na korytarzu oraz 27 liniach (#30), a także S3 (#31) w obu zakresach. Nie oznacza to ukończenia całego M5: S4–S5 oraz analizy progu, kaskad i zbijania pozostają otwarte. Instrukcja uruchamiania i aktualizacji: [SCENARIUSZE.md](../model/SCENARIUSZE.md).
 
 Eksperyment `m5-s1-v1` wykonano 21.10.2026 dla linii 179, 169, 174, 173, 144 i 124 na rozkładach dni 06/08/14.10.2026. Użyto zamrożonej migawki `data/processed/calib/m3-a-corridor-v2` oraz rejestru `data/processed/validation/m4-scaleout-v2/registries/batch-017` w trybie `post_route_fit`. To modele po indywidualnych fitach M4, nie pierwotne zamrożone predykcje LOO. Pomocnicza migawka scaleout-support nie jest zgodna z tożsamością wsparcia rejestru i nie zastępuje wejścia wybranego przez audyt.
 
@@ -69,7 +69,7 @@ Nowe dni najpierw służą ocenie zamrożonego modelu. Jeśli zostanie przyjęta
 
 ## S2 — lokalny skok u i zasięg przez obiegi (#30)
 
-Ukończono dwa eksperymenty z interwencją 07:00–07:30: korytarz sześciu linii na odcinku Konopnickiej → Jubilat i duży podzbiór 27 skalibrowanych linii na odcinku Muzeum Narodowe → Jubilat. To różne miejsca zakłócenia; porównanie ich wyników nie izoluje wpływu samego rozszerzenia zakresu. Definicje, YAML i polecenia: [SCENARIUSZE.md](SCENARIUSZE.md#s2--lokalne-zakłócenie-korytarza-i-szerszej-sieci).
+Ukończono dwa eksperymenty z interwencją 07:00–07:30: korytarz sześciu linii na odcinku Konopnickiej → Jubilat i duży podzbiór 27 skalibrowanych linii na odcinku Muzeum Narodowe → Jubilat. To różne miejsca zakłócenia; porównanie ich wyników nie izoluje wpływu samego rozszerzenia zakresu. Definicje, YAML i polecenia: [SCENARIUSZE.md](../model/SCENARIUSZE.md#s2--lokalne-zakłócenie-korytarza-i-szerszej-sieci).
 
 Każdy zakres obejmuje dni 06/08/14.10.2026, 30 replikacji na dzień, baseline, zerową kontrolę tożsamości oraz skoki +120/+300 s na przejazd wskazanego odcinka. Łącznie policzono 180 kompletnych par, 720 realizacji wariantów i 40 998 960 zdarzeń. Modele: zamrożony rejestr `m4-scaleout-v2/registries/batch-017`; migawka `m3-a-corridor-v2`, gamma=0 i silnik fast. Nie wykonano ponownego fitu.
 

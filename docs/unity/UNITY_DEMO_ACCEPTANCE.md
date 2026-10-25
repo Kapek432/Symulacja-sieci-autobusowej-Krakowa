@@ -1,6 +1,6 @@
 # Odbiór zintegrowanego demo Unity — #10
 
-Odbiór z 24.10.2026 dotyczy gałęzi `feature/10-city-buildings-check` na bazie `a8023009fceecb626b48961e55498cfcd01e4bdc` (ówczesny `origin/main`). Sześć kryteriów #10 sprawdzono przed PR; po scaleniu wystarczy kontrola integracyjna tych samych scen. [Dane odbioru i zoomu](benchmarks/issue10_acceptance_2026-10-24.json), [pełny raport statyczny, pamięć i start](benchmarks/city_building_visibility_2026-10-24.json), [historia optymalizacji](UNITY_DEMO_PERFORMANCE.md).
+Odbiór z 24.10.2026 dotyczy gałęzi `feature/10-city-buildings-check` na bazie `a8023009fceecb626b48961e55498cfcd01e4bdc` (ówczesny `origin/main`). Sześć kryteriów #10 sprawdzono przed PR; po scaleniu wystarczy kontrola integracyjna tych samych scen. [Dane odbioru i zoomu](../benchmarks/issue10_acceptance_2026-10-24.json), [pełny raport statyczny, pamięć i start](../benchmarks/city_building_visibility_2026-10-24.json), [historia optymalizacji](UNITY_DEMO_PERFORMANCE.md).
 
 ## Kryteria i dowody
 
@@ -31,13 +31,13 @@ Pokrycie administracyjnego Krakowa wynosi 100% z tolerancją numeryczną, 325680
 
 Pomniejszone zrzuty odbioru są w repozytorium (oryginały PNG zachowano lokalnie):
 
-![Zbliżenie miasta z budynkami](images/issue10_city_near.jpg)
+![Zbliżenie miasta z budynkami](../images/issue10_city_near.jpg)
 
-![Daleki widok z ograniczoną zabudową](images/issue10_city_far.jpg)
+![Daleki widok z ograniczoną zabudową](../images/issue10_city_far.jpg)
 
-![Umowny wariant przystanku z wiatą](images/issue10_stop_shelter.jpg)
+![Umowny wariant przystanku z wiatą](../images/issue10_stop_shelter.jpg)
 
-![Umowny wariant przystanku ze słupkiem](images/issue10_stop_pole.jpg)
+![Umowny wariant przystanku ze słupkiem](../images/issue10_stop_pole.jpg)
 
 Lokalnie, poza Gitem: `unity/Logs/city_buildings_optimized_2026-10-24/near_verified.png`, `far_verified.png`, `city_buildings_policy_motion.mp4` (8 s; zapis pozycji potwierdza ruch 26 pojazdów), `unity/Logs/issue10_acceptance_2026-10-24/comparison179_stops_map.png` i `comparison179_stops_ortho.png`. Obrazy wykonano poza pomiarami. Dowody liczbowe i ich kontekst pozostają w małych raportach JSON w repozytorium.
 

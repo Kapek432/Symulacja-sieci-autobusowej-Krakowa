@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace BusReplay.Core
 {
-    /// <summary>Manifest osm.json z uv run --group geodata export-osm (docs/UNITY_OSM.md).</summary>
+    /// <summary>Manifest osm.json z uv run --group geodata export-osm (docs/unity/UNITY_OSM.md).</summary>
     public class OsmManifest
     {
         public class OriginData { public double lat, lon; }

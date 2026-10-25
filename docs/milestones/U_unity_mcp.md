@@ -25,7 +25,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 | `source` | `sim` \| `obs` |
 | `run_id`, `seed` | reprodukowalność |
 
-- [x] Opisać kontrakt w `docs/` lub `src/viz/EXPORT.md` (1 strona) — [`../EXPORT_UNITY.md`](../EXPORT_UNITY.md) (16.10)
+- [x] Opisać kontrakt w `docs/` lub `src/viz/EXPORT.md` (1 strona) — [`../EXPORT_UNITY.md`](../unity/EXPORT_UNITY.md) (16.10)
 - [x] Exporter w Pythonie (`src/viz/export_unity.py` lub podobny) — `uv run export-unity` (`krakbus.viz.export_unity`), parquet albo JSON Lines
 - [x] Jedna próbka pliku w `data/processed/unity_samples/` (mała, do gita OK jeśli bez surowego feedu) — próbki lokalnie (`2026-10-14_pilot_simpy_s0`, `obs_2026-10-14_179`), nie w gicie zgodnie z zasadą repo „bez `data/`”; każdy odtwarza je dwoma komendami z kontraktu
 - [x] Wersjonowanie schematu (`schema_version: 1`) — w `<nazwa>.meta.json`
@@ -34,7 +34,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 
 ### Faza 1 — scena i smoke (‖ M2)
 
-- [x] Instrukcja konfiguracji Unity MCP dla Codex i Claude Code, diagnostyka HTTP i rozróżnienie Unity CLI/Pipeline — [UNITY_MCP.md](../UNITY_MCP.md) (17.10)
+- [x] Instrukcja konfiguracji Unity MCP dla Codex i Claude Code, diagnostyka HTTP i rozróżnienie Unity CLI/Pipeline — [UNITY_MCP.md](../unity/UNITY_MCP.md) (17.10)
 - [x] Projekt Unity w repo (albo podkatalog uzgodniony; duże Library/ w gitignore)
 - [x] Przez Unity MCP: pusta scena + obiekt „Bus” + kamera
 - [x] Loader pliku eksportu (Editor play mode / runtime)
@@ -47,44 +47,44 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Wiele pojazdów naraz — 537 pojazdów, ok. 508 widocznych (replay v1, 16.10)
 - [x] Suwak czasu, pauza/wznowienie, powrót na początek oraz prędkości ×1, ×10 i ×60 — issue #2 (18.10); przewijanie odświeża flotę i zaznaczenie także podczas pauzy.
 - [x] Etykieta czasu symulacji
-- [x] Replay eksportu DES dla pilota 179 — #8, osobna scena `BusReplayDes179`, trajektorie po sieci, postoje i jawne luki, mapa wycinka 179, kontrastowe romby i rozmiar ×1/×2/×4; [odtworzenie i ograniczenia przebiegu](../EXPORT_UNITY.md) (23.10).
+- [x] Replay eksportu DES dla pilota 179 — #8, osobna scena `BusReplayDes179`, trajektorie po sieci, postoje i jawne luki, mapa wycinka 179, kontrastowe romby i rozmiar ×1/×2/×4; [odtworzenie i ograniczenia przebiegu](../unity/EXPORT_UNITY.md) (23.10).
 
 ### Faza 3 — rzeczywistość ‖ symulacja (‖ M4–M5)
 
-- [x] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem — #9, osobna scena `BusReplayComparison179` na wycinku pełnej trasy 179 z marginesem 300 m, kontrola dat/origin/GTFS i niezależność braków; [instrukcja](../UNITY_COMPARISON.md) (23.10).
+- [x] Dwa źródła (`source=obs` i `source=sim`) zsynchronizowane tym samym zegarem — #9, osobna scena `BusReplayComparison179` na wycinku pełnej trasy 179 z marginesem 300 m, kontrola dat/origin/GTFS i niezależność braków; [instrukcja](../unity/UNITY_COMPARISON.md) (23.10).
 - [x] Rozróżnienie źródeł niezależne od opóźnienia: kontrastowe koło GPS i romb DES nad mapą, oba w kolorze opóźnienia, przełączniki, wspólne powiększenie autobusów ×1/×2/×4 i panel z run_id — #9 (23.10).
 - [x] Linia 179 do pokazu GPS/DES w oknie 07:30–08:00 z 14.10.2026 — #9; roboczy model i jawne pominięcia kursów (23.10).
 
 ### Faza 4 — kontekst miasta (przygotowanie równolegle z replayem)
 
-- [x] Automatyczne pobieranie NMT i ortofotomapy z WCS Geoportalu: kafelki GeoTIFF + metadane, retry, kontrola i cache — [GEOPORTAL.md](../GEOPORTAL.md), decyzja 10 (17.10)
-- [x] Import NMT jako terenu Unity i ortofotomapy jako tekstury; wspólny układ z autobusami i zgodne wysokości — issue #3, scena `BusReplayTerrain`, wycinek przy 179 i [instrukcja odtworzenia](../UNITY_TERRAIN.md) (20.10)
-- [x] NMT, ortofotomapa i OSM dla całego administracyjnego Krakowa — #57: osobna scena `BusReplayCity`, zachowany wycinek `BusReplayTerrain`, 397 kafelków, 100% pokrycia; [odtworzenie i ograniczenia](../UNITY_CITY.md).
-- [x] Import budynków Geoportal LoD1 (2024) na wycinku 179 — #4: 703 bryły na NMT, przycisk „Budynki” i klawisz B w `BusReplayTerrain`, [odtworzenie i ograniczenia](../UNITY_BUILDINGS.md) (23.10); całe miasto w #10
+- [x] Automatyczne pobieranie NMT i ortofotomapy z WCS Geoportalu: kafelki GeoTIFF + metadane, retry, kontrola i cache — [GEOPORTAL.md](../data/GEOPORTAL.md), decyzja 10 (17.10)
+- [x] Import NMT jako terenu Unity i ortofotomapy jako tekstury; wspólny układ z autobusami i zgodne wysokości — issue #3, scena `BusReplayTerrain`, wycinek przy 179 i [instrukcja odtworzenia](../unity/UNITY_TERRAIN.md) (20.10)
+- [x] NMT, ortofotomapa i OSM dla całego administracyjnego Krakowa — #57: osobna scena `BusReplayCity`, zachowany wycinek `BusReplayTerrain`, 397 kafelków, 100% pokrycia; [odtworzenie i ograniczenia](../unity/UNITY_CITY.md).
+- [x] Import budynków Geoportal LoD1 (2024) na wycinku 179 — #4: 703 bryły na NMT, przycisk „Budynki” i klawisz B w `BusReplayTerrain`, [odtworzenie i ograniczenia](../unity/UNITY_BUILDINGS.md) (23.10); całe miasto w #10
 - [x] Poprawki review #62: walidacja ZIP/CRC/XML przed podmianą źródła i NoData względem rzeczywistego obrysu, z regresjami dziedzińca, wklęsłości i zachowania cache przy błędzie.
-- [x] Ulice, woda i zieleń z OSM; próbny fragment przy linii 179 — issue #5, styl mapy z przełącznikiem w `BusReplayTerrain`, [instrukcja i ograniczenia](../UNITY_OSM.md) (20.10); rozszerzenie obszaru do całego miasta: #57, [UNITY_CITY.md](../UNITY_CITY.md)
+- [x] Ulice, woda i zieleń z OSM; próbny fragment przy linii 179 — issue #5, styl mapy z przełącznikiem w `BusReplayTerrain`, [instrukcja i ograniczenia](../unity/UNITY_OSM.md) (20.10); rozszerzenie obszaru do całego miasta: #57, [UNITY_CITY.md](../unity/UNITY_CITY.md)
 - [x] Regresje OSM po review #52: zachowanie warstw przy NoData i bezpieczne odświeżanie PBF; scalenie main bez utraty wpisów dziennika (20.10).
-- [x] Ograniczenie kosztu miasta: wypalone dalekie poziomy OSM, szczegóły po zatrzymaniu kamery, ukrywanie modeli poza kadrem i ograniczenie aktualizacji floty; 111/111 EditMode, [pomiary i ograniczenia](../UNITY_CITY.md) (21.10).
-- [x] Performance wizualizacji: LOD terenu, odrzucanie modeli poza kadrem oraz ekranowa widoczność kafelków budynków i cieni; lokalny profil 537 trajektorii i budżet w [odbiorze #10](../UNITY_DEMO_ACCEPTANCE.md). Model Python zachowuje pełną sieć.
+- [x] Ograniczenie kosztu miasta: wypalone dalekie poziomy OSM, szczegóły po zatrzymaniu kamery, ukrywanie modeli poza kadrem i ograniczenie aktualizacji floty; 111/111 EditMode, [pomiary i ograniczenia](../unity/UNITY_CITY.md) (21.10).
+- [x] Performance wizualizacji: LOD terenu, odrzucanie modeli poza kadrem oraz ekranowa widoczność kafelków budynków i cieni; lokalny profil 537 trajektorii i budżet w [odbiorze #10](../unity/UNITY_DEMO_ACCEPTANCE.md). Model Python zachowuje pełną sieć.
 - [ ] Opcja: warstwa „cała sieć” jako uproszczone trajektorie + szczegół na korytarzu
 
 #### Modele autobusów i przystanków (decyzja 11)
 
 - [x] Jeden rozpoznawalny model autobusu 3D: koła, szyby i malowanie; prefab podłączony do pozycji i kierunku z replayu
 - [x] Zachować zaznaczanie autobusu i panel danych po zamianie bryły na model
-- [x] Opóźnienia jako osobny znacznik, bez utraty malowania; przegubowy autobus i sześć modeli przystanków na NMT — [modele i weryfikacja](../UNITY_MODELS.md), issues #6/#7.
+- [x] Opóźnienia jako osobny znacznik, bez utraty malowania; przegubowy autobus i sześć modeli przystanków na NMT — [modele i weryfikacja](../unity/UNITY_MODELS.md), issues #6/#7.
 - [x] Rozróżnienie źródeł obs/sim niezależne od koloru opóźnienia — issue #9, koło/romb i oznaczenie źródła w panelu (23.10).
 - [x] Dwa warianty przystanku: słupek z nazwą oraz słupek + wiata + ławka + fragment peronu
 - [x] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
 - [x] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów
-- [x] Próbny fragment linii 179: autobusy GPS/DES, trzy słupki i trzy wiaty na NMT/ortofotomapie/OSM z 10792 budynkami; wysokości, LOD i przełączniki sprawdzone 24.10, [odbiór](../UNITY_DEMO_ACCEPTANCE.md).
+- [x] Próbny fragment linii 179: autobusy GPS/DES, trzy słupki i trzy wiaty na NMT/ortofotomapie/OSM z 10792 budynkami; wysokości, LOD i przełączniki sprawdzone 24.10, [odbiór](../unity/UNITY_DEMO_ACCEPTANCE.md).
 - [ ] Po sprawdzeniu podstawy: kolejne typy autobusów i dokładniejsze modele wybranych przystanków
 
 Kolejność: przygotowanie danych miasta → próbny teren i budynki → integracja jednego autobusu i dwóch wariantów przystanku → kontrola wyglądu z bliska/z daleka i wydajności → rozszerzenie obszaru. Modele i dane miasta można przygotowywać równolegle ze sterowaniem czasem i integracją DES.
 
 ### Faza 5 — interakcja (tylko jeśli Fazy 1–3 Done i raport nie płonie)
 
-- [x] Proste przełączanie scenariusza / run_id z wyeksportowanych plików — #44, `Bazowy` / `Zakłócenie +120 s` w obu scenach 179; lista rozwijana, opis wariantu i jawne `Wczytaj`; wymiana DES bez restartu, zachowanie GPS/kamery/godziny/pauzy, kontrola SHA i zgodności pary. Odtworzenie: [UNITY_SCENARIOS.md](../UNITY_SCENARIOS.md) (23.10.2026).
+- [x] Proste przełączanie scenariusza / run_id z wyeksportowanych plików — #44, `Bazowy` / `Zakłócenie +120 s` w obu scenach 179; lista rozwijana, opis wariantu i jawne `Wczytaj`; wymiana DES bez restartu, zachowanie GPS/kamery/godziny/pauzy, kontrola SHA i zgodności pary. Odtworzenie: [UNITY_SCENARIOS.md](../unity/UNITY_SCENARIOS.md) (23.10.2026).
 - [ ] Nie budować pełnego UI „co by było gdyby” w Unity, jeśli pydeck + wykresy wystarczą do ocen
 
 ## Definition of Done (tor U na poziomie M6)
@@ -119,22 +119,22 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 
 ## Wydajność pokazu — pomiar bazowy #10 (23.10.2026)
 
-- [x] Próba LoD1 całego miasta (24.10): 91257 budynków w 3976 siatkach, poprawne SHA i bufory, kontrola Play i ruchu. Szeroki kadr 14,59→35,98 ms mediany po włączeniu warstwy; zbliżenie 4,85→4,94 ms. Dane przygotowano lokalnie, bez zmiany domyślnej konfiguracji sceny; [opis i ograniczenia](../UNITY_BUILDINGS.md), [raport](../benchmarks/city_krakow_buildings_probe_2026-10-24.json). Ograniczenie kosztu dalekiej zabudowy i pełny czas startu pozostają otwarte.
+- [x] Próba LoD1 całego miasta (24.10): 91257 budynków w 3976 siatkach, poprawne SHA i bufory, kontrola Play i ruchu. Szeroki kadr 14,59→35,98 ms mediany po włączeniu warstwy; zbliżenie 4,85→4,94 ms. Dane przygotowano lokalnie, bez zmiany domyślnej konfiguracji sceny; [opis i ograniczenia](../unity/UNITY_BUILDINGS.md), [raport](../benchmarks/city_krakow_buildings_probe_2026-10-24.json). Ograniczenie kosztu dalekiej zabudowy i pełny czas startu pozostają otwarte.
 
-- [x] Pierwsza seria 10 prób na aktywnym Game View: 179 blisko/daleko z budynkami i bez oraz nagranie 537 pojazdów w pełnym mieście; [warunki, wyniki i odtworzenie](../UNITY_DEMO_PERFORMANCE.md).
-- [x] Wyizolowano koszt geometrii sieci i ograniczono blokowanie przez przygotowanie w tle oraz etapowy upload. Aktualny profil i budżet zapisano w [odbiorze](../UNITY_DEMO_ACCEPTANCE.md); pozostają pojedyncze klatki około 83 ms, bez deklaracji usunięcia wszystkich przycięć.
-- [x] Pełny czas startu BusReplayCity, porównanie renderowania budynków po optymalizacji, zrzuty blisko/daleko i nagranie ruchu: 21,70 s do mapy z gotową siecią, 6 prób z pełnym fokusem; [raport i ograniczenia](../UNITY_DEMO_PERFORMANCE.md) (24.10).
-- [x] Pełny odbiór #10 przed PR na bazie aktualnego main a8023009: integracja 179, UI, pokrycie i właściwy zoom z kontrolą fokusu; [sześć kryteriów i odtworzenie](../UNITY_DEMO_ACCEPTANCE.md). Po merge krótki smoke integracyjny.
+- [x] Pierwsza seria 10 prób na aktywnym Game View: 179 blisko/daleko z budynkami i bez oraz nagranie 537 pojazdów w pełnym mieście; [warunki, wyniki i odtworzenie](../unity/UNITY_DEMO_PERFORMANCE.md).
+- [x] Wyizolowano koszt geometrii sieci i ograniczono blokowanie przez przygotowanie w tle oraz etapowy upload. Aktualny profil i budżet zapisano w [odbiorze](../unity/UNITY_DEMO_ACCEPTANCE.md); pozostają pojedyncze klatki około 83 ms, bez deklaracji usunięcia wszystkich przycięć.
+- [x] Pełny czas startu BusReplayCity, porównanie renderowania budynków po optymalizacji, zrzuty blisko/daleko i nagranie ruchu: 21,70 s do mapy z gotową siecią, 6 prób z pełnym fokusem; [raport i ograniczenia](../unity/UNITY_DEMO_PERFORMANCE.md) (24.10).
+- [x] Pełny odbiór #10 przed PR na bazie aktualnego main a8023009: integracja 179, UI, pokrycie i właściwy zoom z kontrolą fokusu; [sześć kryteriów i odtworzenie](../unity/UNITY_DEMO_ACCEPTANCE.md). Po merge krótki smoke integracyjny.
 
-- [x] Diagnoza kosztu warstw i poprawka pustych slotów materiałów autobusów/przystanków: daleki kadr 537 pojazdów 15,24 ms mediana / 19,92 ms p95 zamiast 50,73 / 67,94 ms; 161/161 EditMode, [raport](../UNITY_DEMO_PERFORMANCE.md). Przycięcia ładowania szczegółów pozostają otwarte.
+- [x] Diagnoza kosztu warstw i poprawka pustych slotów materiałów autobusów/przystanków: daleki kadr 537 pojazdów 15,24 ms mediana / 19,92 ms p95 zamiast 50,73 / 67,94 ms; 161/161 EditMode, [raport](../unity/UNITY_DEMO_PERFORMANCE.md). Przycięcia ładowania szczegółów pozostają otwarte.
 
-- [x] Przygotowanie szczegółów w tle, etapowy upload i wspólna podmiana krawędzi: 166/166 EditMode; w dwóch seriach max zbliżenia 83,92/93,96 ms zamiast 1788,15 ms przy zachowaniu 32 szczegółów. Pełna powtórka przejścia bez sekundowej blokady, [raport](../UNITY_DEMO_PERFORMANCE.md). Pozostają klatki około 90 ms oraz brak stałych 60 FPS.
+- [x] Przygotowanie szczegółów w tle, etapowy upload i wspólna podmiana krawędzi: 166/166 EditMode; w dwóch seriach max zbliżenia 83,92/93,96 ms zamiast 1788,15 ms przy zachowaniu 32 szczegółów. Pełna powtórka przejścia bez sekundowej blokady, [raport](../unity/UNITY_DEMO_PERFORMANCE.md). Pozostają klatki około 90 ms oraz brak stałych 60 FPS.
 
-- [x] Przygotowanie geometrii sieci poza głównym wątkiem, podmiana według rewizji terenu i zwalnianie ukrytych siatek; 169/169 EditMode. Pomiar etapów potwierdza usunięcie synchronicznego liczenia fragmentu (~34–36 ms), lecz cztery próby nie potwierdzają poprawy maksimum całego przejścia; [raport z ograniczeniami](../UNITY_DEMO_PERFORMANCE.md). Przycięcia i #10 nadal otwarte.
+- [x] Przygotowanie geometrii sieci poza głównym wątkiem, podmiana według rewizji terenu i zwalnianie ukrytych siatek; 169/169 EditMode. Pomiar etapów potwierdza usunięcie synchronicznego liczenia fragmentu (~34–36 ms), lecz cztery próby nie potwierdzają poprawy maksimum całego przejścia; [raport z ograniczeniami](../unity/UNITY_DEMO_PERFORMANCE.md). Przycięcia i #10 nadal otwarte.
 
-- [x] Usunięto alokacje opcjonalnego Renderer w aktualizacji autobusów w edytorze: izolowana regresja 598016→0 bajtów / 1000 wywołań, 171/171 EditMode. Dwie serie: p95 zbliżenia 7,89/7,86 ms i oddalenia 16,12/17,01 ms; [raport i ograniczenia](../UNITY_DEMO_PERFORMANCE.md). Klatka 118,42 ms i pozostałe wymagania #10 pozostają otwarte (24.10).
+- [x] Usunięto alokacje opcjonalnego Renderer w aktualizacji autobusów w edytorze: izolowana regresja 598016→0 bajtów / 1000 wywołań, 171/171 EditMode. Dwie serie: p95 zbliżenia 7,89/7,86 ms i oddalenia 16,12/17,01 ms; [raport i ograniczenia](../unity/UNITY_DEMO_PERFORMANCE.md). Klatka 118,42 ms i pozostałe wymagania #10 pozostają otwarte (24.10).
 
-- [x] Usunięto tworzenie tekstowych kluczy podczas próbkowania wysokości i mostów: 175/175 EditMode, brak wzrostu sterty w regresjach, próbka aktualizacji floty 128 bajtów / 1 zdarzenie. Ważna para: p95 blisko 6,38 ms, daleko 16,39 ms; brak deklaracji poprawy dalekiego kadru. Pozostają około 99 ms pojedynczej klatki oraz dalsze wymagania #10; [raport](../UNITY_DEMO_PERFORMANCE.md) (24.10).
+- [x] Usunięto tworzenie tekstowych kluczy podczas próbkowania wysokości i mostów: 175/175 EditMode, brak wzrostu sterty w regresjach, próbka aktualizacji floty 128 bajtów / 1 zdarzenie. Ważna para: p95 blisko 6,38 ms, daleko 16,39 ms; brak deklaracji poprawy dalekiego kadru. Pozostają około 99 ms pojedynczej klatki oraz dalsze wymagania #10; [raport](../unity/UNITY_DEMO_PERFORMANCE.md) (24.10).
 
 - [x] Końcowy przegląd i poprawka zwalniania nigdy nieaktywnych kafelków: jawne idempotentne zwalnianie obu tekstur, siatek i materiałów; regresje odtworzone przed poprawką, 176/176 EditMode, 560/560 pytest i Ruff bez uwag. Opis PR rozdziela historyczne pomiary FPS od końcowej weryfikacji; #10 pozostaje otwarte (24.10).
 

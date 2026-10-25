@@ -62,7 +62,7 @@ Wspólne typy w `protocol.py` i `inputs.py`:
 
 ## Task 2: Niezmienne uruchomienia i CLI
 
-**Pliki:** nowe `artifacts.py`, `cli.py`, `tests/validation/test_artifacts.py`; modyfikacja `pyproject.toml`, `docs/KALIBRACJA.md`.
+**Pliki:** nowe `artifacts.py`, `cli.py`, `tests/validation/test_artifacts.py`; modyfikacja `pyproject.toml`, `docs/model/KALIBRACJA.md`.
 
 **Interfejsy:** `open_run(output: Path, identity: dict, *, resume: bool) -> dict`; `write_partition(output: Path, key: str, tables: dict[str, pd.DataFrame]) -> Path`; `completed_partition(output: Path, key: str) -> bool`; `main(argv=None)`.
 
@@ -135,7 +135,7 @@ Wspólne typy w `protocol.py` i `inputs.py`:
 
 ## Task 8: Aktualizacja oceny, wykresy i instrukcja użytkownika
 
-**Pliki:** nowe `report.py`, `tests/validation/test_report.py`, `docs/WALIDACJA.md`, `docs/WYNIKI_M4.md`; użycie `viz/marey.py` i `viz/layers.py`; pydeck jako opcjonalna grupa zależności `visualization` w pyproject i odpowiednia aktualizacja uv.lock.
+**Pliki:** nowe `report.py`, `tests/validation/test_report.py`, `docs/model/WALIDACJA.md`, `docs/results/WYNIKI_M4.md`; użycie `viz/marey.py` i `viz/layers.py`; pydeck jako opcjonalna grupa zależności `visualization` w pyproject i odpowiednia aktualizacja uv.lock.
 
 **Interfejsy:** `render_report(run: Path, output: Path) -> Path` (samowystarczalny raport z tabelami CSV/parquet, PNG i mapą HTML, zapis atomowy).
 

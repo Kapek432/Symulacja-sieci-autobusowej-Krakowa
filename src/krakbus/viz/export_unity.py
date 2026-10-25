@@ -1,6 +1,6 @@
 """Komenda `export-unity`: przyjazdy i odjazdy obserwacji albo symulacji jako trajektorie dla Unity.
 
-Kontrakt: `docs/EXPORT_UNITY.md` (`schema_version` 1).
+Kontrakt: `docs/unity/EXPORT_UNITY.md` (`schema_version` 1).
 """
 
 import argparse

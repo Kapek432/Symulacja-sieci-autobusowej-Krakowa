@@ -1,6 +1,6 @@
 # Wyniki i wnioski M3
 
-Aktualizacja: 18.10.2026. To zbiorczy rejestr badań; po kolejnych eksperymentach dopisujemy wynik, ograniczenia i dalszą decyzję. Historia prac: [DZIENNIK](DZIENNIK.md). Komendy i metody: [KALIBRACJA](KALIBRACJA.md). Surowe artefakty w `data/` pozostają poza Git.
+Aktualizacja: 18.10.2026. To zbiorczy rejestr badań; po kolejnych eksperymentach dopisujemy wynik, ograniczenia i dalszą decyzję. Historia prac: [DZIENNIK](../DZIENNIK.md). Komendy i metody: [KALIBRACJA](../model/KALIBRACJA.md). Surowe artefakty w `data/` pozostają poza Git.
 
 ## Stan na dziś
 
@@ -61,7 +61,7 @@ Osobny projekt `morris-positive-domain-v1` bada szerokie granice przy delta_sd �
 
 ### Pilotaż profilu u.sigma_s
 
-- Artefakt: `calib_profiles/u-sigma-v1/report` (pod `data/processed/`), [wykres](../data/processed/calib_profiles/u-sigma-v1/report/profile.png).
+- Artefakt: `calib_profiles/u-sigma-v1/report` (pod `data/processed/`), [wykres](../../data/processed/calib_profiles/u-sigma-v1/report/profile.png).
 - Źródło: refinement617-v1; te same lokalne bounds, 50 pozostałych parametrów dopasowywanych w każdym punkcie. Trzy ustalone wartości × dwa restarty 817/818 × 48 prób = 288 COMPLETE, bez invalid/valid lub zmiany objective. DES 101/202/303, pięć calib.
 - Wartości u.sigma_s: 16.354138 /19.328146 /24.354138; minima d: 4.138542 /3.826312 /3.808539. Bez dopasowania nuisance: 4.169801 /3.902795 /3.876488. Rozstępy dwóch restartów: 0.02905 /0.07631 /0.06795.
 - Wniosek: w pilocie niski punkt daje gorszy wynik, a różnica dwóch wyższych (0.01777) jest mniejsza od rozstępów ograniczonej optymalizacji. Brak podstaw do jednoznacznego zamrożenia u.sigma. Trzy punkty i po 48 prób nie wyznaczają CI lub prawdziwego minimum po pozostałych parametrach.
@@ -70,7 +70,7 @@ Osobny projekt `morris-positive-domain-v1` bada szerokie granice przy delta_sd �
 
 ### Pilotaż profilu u.rho
 
-- Artefakt: `calib_profiles/u-rho-v1/report` (pod `data/processed/`), [wykres](../data/processed/calib_profiles/u-rho-v1/report/profile.png). Projekt: [profile globalne](superpowers/plans/2026-10-18-m3-global-profiles.md).
+- Artefakt: `calib_profiles/u-rho-v1/report` (pod `data/processed/`), [wykres](../../data/processed/calib_profiles/u-rho-v1/report/profile.png). Projekt: [profile globalne](../superpowers/plans/2026-10-18-m3-global-profiles.md).
 - Źródło refinement617-v1, te same granice i frozen objective; 50 pozostałych parametrów wolnych. Trzy wartości × restarty 817/818 × 48 prób = 288 COMPLETE, zero FAIL. Seedy samplera jak w profilu sigma, więc osobnych profili nie traktujemy jako dodatkowych niezależnych restartów tego samego problemu.
 - Wartości rho: 0.463423 / 0.618311 / 0.653423; minima d: 3.841460 / 3.871966 / 3.879653. Bez reoptymalizacji: 3.883872 / 3.902795 / 3.907675. Gorsze wyniki restartów: 3.848922 / 3.897567 / 3.907675; rozstępy 0.00746 / 0.02560 / 0.02802.
 - Wniosek: oba ograniczone restarty w najniższym punkcie dały mniejsze d niż oba restarty w pozostałych punktach. Minimum znajduje się na dolnej granicy badanego lokalnego zakresu; nie ustala to optimum poza nim ani nie wyznacza CI. Różnica minimum środka względem dolnego punktu wynosi 0.03051.
@@ -78,7 +78,7 @@ Osobny projekt `morris-positive-domain-v1` bada szerokie granice przy delta_sd �
 
 ### Pilotaż profilu efektu dnia
 
-- Artefakt: `calib_profiles/day-effect-v1/report` (pod `data/processed/`), [wykres](../data/processed/calib_profiles/day-effect-v1/report/profile.png). Ten sam projekt i źródło jak rho/sigma: 3 punkty × 2 restarty × 48 prób, 288 COMPLETE, zero FAIL; 50 pozostałych parametrów wolnych.
+- Artefakt: `calib_profiles/day-effect-v1/report` (pod `data/processed/`), [wykres](../../data/processed/calib_profiles/day-effect-v1/report/profile.png). Ten sam projekt i źródło jak rho/sigma: 3 punkty × 2 restarty × 48 prób, 288 COMPLETE, zero FAIL; 50 pozostałych parametrów wolnych.
 - Stałe SD efektu dnia: 0.211227 / 0.809205 / 1.411227 s/odcinek. Minima d: 3.829910 / 3.778923 / 3.733120; bez reoptymalizacji: 3.921969 / 3.902795 / 3.885293. Gorsze restarty: 3.852517 / 3.829770 / 3.851710; rozstępy 0.02261 / 0.05085 / 0.11859.
 - Wniosek: minima maleją w stronę górnej granicy, ale różnica minimum środka i górnego punktu (0.04580) jest mniejsza od rozstępu w górnym punkcie (0.11859). Kolejność środka/góry jest różna w obu restartach. Nie rozstrzygamy optymalnego SD.
 - Ograniczenia: późna poprawa środkowego punktu/restartu 818 wynosi 2.20% (próg 2%), a 2–8 pozostałych parametrów jest blisko granic. Wymaga to dalszego budżetu, nie odczytywania CI z trzech punktów. SHA poprawne, wykres obejrzany.

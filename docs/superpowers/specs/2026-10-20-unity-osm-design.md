@@ -74,7 +74,7 @@ Wybrany wygląd (decyzja użytkownika, porównanie trzech makiet na prawdziwych 
 - Testy Python na syntetycznych danych: multipolygon z otworem i wyspą, przycięcie do bbox, kolejność wyboru szerokości, pomijanie tuneli i budowy, zgodność z `geo.to_xz`, gęstość wierzchołków, manifest i SHA, odmowa przy niezgodnym bbox lub originie.
 - Testy Unity EditMode: wczytanie manifestu, błędne SHA i brakujące pliki, pomijanie trójkątów w dziurach NoData, kolejność wysokości warstw względem tras.
 - Próba w scenie: warstwy pokrywają się z ortofotomapą w kilku punktach kontrolnych (np. Al. Trzech Wieszczów, Park Jordana, Planty), brak migotania z bliska i z daleka, trasa 179 i autobusy czytelne, przewijanie i zaznaczanie działają. Zrzuty z bliska i z daleka do `docs/images/`.
-- Dokumentacja `docs/UNITY_OSM.md`: komendy odtworzenia, źródło i data danych, tabela szerokości, ograniczenia (brak wody, umowne szerokości, braki OSM), atrybucja.
+- Dokumentacja `docs/unity/UNITY_OSM.md`: komendy odtworzenia, źródło i data danych, tabela szerokości, ograniczenia (brak wody, umowne szerokości, braki OSM), atrybucja.
 
 ## Pozostawione wykonawcy
 

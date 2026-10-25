@@ -4,9 +4,9 @@ Pełny odbiór #10, budżet wydajności, dowody i kolejność przygotowania loka
 
 Issue #4. Scena **`unity/Assets/Scenes/BusReplayTerrain.unity`** stawia na terenie NMT z ortofotomapą ([UNITY_TERRAIN.md](UNITY_TERRAIN.md)) i warstwach OSM ([UNITY_OSM.md](UNITY_OSM.md)) bryły budynków LoD1 GUGiK: 703 budynki na wycinku AGH / UR – Muzeum Narodowe – Jubilat. To wyłącznie wizualizacja: graf GTFS, `network.json` i DES się nie zmieniają.
 
-![Wycinek z budynkami LoD1 na ortofotomapie](images/buildings_179_overview.png)
+![Wycinek z budynkami LoD1 na ortofotomapie](../images/buildings_179_overview.png)
 
-![Budynki z włączoną mapą OSM](images/buildings_179_map.png)
+![Budynki z włączoną mapą OSM](../images/buildings_179_map.png)
 
 ## Odtworzenie
 
@@ -52,7 +52,7 @@ W Unity `BuildingsView` sprawdza manifest, SHA-256 manifestu terenu i SHA-256 ka
 
 ## Kontrola zgodności
 
-![Ten sam kadr z góry: ortofotomapa bez budynków i z budynkami](images/buildings_179_check.png)
+![Ten sam kadr z góry: ortofotomapa bez budynków i z budynkami](../images/buildings_179_check.png)
 
 Próba w Play Mode (Linux, Unity 6000.6.6f1, MCP), 23.10.2026: konsola „wczytano 703 budynkow LoD1”, bez błędów. Na zrzutach z góry obrysy pokrywają się z dachami i cieniami na ortofotomapie przy AGH, Muzeum Narodowym i kamienicach przy Al. Mickiewicza. Dach wysokiego budynku przy brzegu kadru odchyla się od środka przez perspektywę kamery, a sama ortofotomapa nie jest prawdziwą ortofotomapą (dachy na zdjęciu są lekko przesunięte). Z ukosa i z poziomu ulicy budynki stoją na terenie, bez szpar i bez zapadania. Punkty kontrolne z `buildings.json` (np. budynek `28BA1C4E-9D15…`, E 566089, N 244095, lokalnie x −977, z −140) pozwalają powtórzyć porównanie w innej skali.
 
@@ -76,7 +76,7 @@ uv run --group geodata export-buildings --gml-dir data/geoportal/LoD1_Krakow_202
 
 Eksport wybiera budynki w obrębie załadowanych kafelków miasta, obsługuje bryły przecinające ich granice i sprawdza sumy plików NMT. Podstawę obniża do minimum węzłów komórek przecinających obrys we wszystkich poziomach LOD, żeby przy zmianie szczegółowości terenu nie pojawiały się szczeliny. Dach pozostaje na zmierzonej wysokości LoD1. `surface_kind: city`, `city_manifest_sha256`, datum i `height_origin_m` wiążą paczkę z konkretną mapą; Unity odrzuca paczkę innej mapy lub o innym odniesieniu wysokości. Po zmianie manifestu miasta należy powtórzyć eksport budynków.
 
-Próba lokalna 23.10.2026: 10792 budynki (109 z dziedzińcami), 310 siatek, 1150833 wierzchołki i 18417048 B plików binarnych. Z prostokąta źródłowego odrzucono 8995 budynków poza rzeczywiście wybranymi kafelkami oraz 223 przecinające krawędź prostokąta źródłowego; w tym eksporcie nie było odrzuceń NoData. To zabudowa obecnej mapy linii 179, a nie całego Krakowa. Kontrola: [raport](benchmarks/city179_buildings_2026-10-23.json).
+Próba lokalna 23.10.2026: 10792 budynki (109 z dziedzińcami), 310 siatek, 1150833 wierzchołki i 18417048 B plików binarnych. Z prostokąta źródłowego odrzucono 8995 budynków poza rzeczywiście wybranymi kafelkami oraz 223 przecinające krawędź prostokąta źródłowego; w tym eksporcie nie było odrzuceń NoData. To zabudowa obecnej mapy linii 179, a nie całego Krakowa. Kontrola: [raport](../benchmarks/city179_buildings_2026-10-23.json).
 
 Przycisk „Budynki” i klawisz B działają niezależnie od mapy OSM, GPS i DES. Zmiana scenariusza nie przebudowuje zabudowy i zachowuje jej widoczność. Pierwotny `BusReplayTerrain` oraz jego mała paczka budynków pozostają osobno dostępne. Renderery siatek korzystają ze standardowego odrzucania poza kadrem; wszystkie siatki tej paczki są w pamięci, bez osobnego streamingu budynków. To lokalny pokaz wycinka 179; rozszerzenie na całe miasto i systematyczny benchmark pozostają w #10.
 
@@ -96,7 +96,7 @@ Przy wyłączonym Play można ustawić w komponencie `ReplayApp` sceny `BusRepla
 
 Wczytanie samej warstwy zajęło 4031 ms. Suma `Profiler.GetRuntimeMemorySizeLong` siatek budynków wyniosła 215996280 B (206 MiB); nie jest to szczyt pamięci procesu. Wszystkie siatki są rezydentne również po ukryciu warstwy. Przycisk Budynki działa, a kontrola funkcjonalna potwierdziła wybór autobusu, seek, cykl ×1/×2/×4 i zachowanie zatrzymanego czasu oraz pozycji przy skalowaniu.
 
-Próby renderowania: Apple M1 Pro, 16 GiB, Metal, Unity 6000.6.6f1, Game View 2560×1440, 5 s rozgrzewki + 30 s pomiaru, ten sam początek replayu i skala autobusów ×1. We wszystkich czterech próbach fokus był potwierdzony przez cały obserwowany okres; na końcu mapa i sieć nie miały oczekujących przebudów. [Pełny raport](benchmarks/city_krakow_buildings_probe_2026-10-24.json).
+Próby renderowania: Apple M1 Pro, 16 GiB, Metal, Unity 6000.6.6f1, Game View 2560×1440, 5 s rozgrzewki + 30 s pomiaru, ten sam początek replayu i skala autobusów ×1. We wszystkich czterech próbach fokus był potwierdzony przez cały obserwowany okres; na końcu mapa i sieć nie miały oczekujących przebudów. [Pełny raport](../benchmarks/city_krakow_buildings_probe_2026-10-24.json).
 
 - Daleko, wysokość 24800 m: bez budynków mediana/p95 14,59/18,92 ms, z budynkami 35,98/38,19 ms. Mediana wywołań rysowania wzrosła 3174→19081, liczba trójkątów 1993142→6684260.
 - Blisko, wysokość 650 m przy AGH/Muzeum: bez budynków 4,85/6,36 ms, z budynkami 4,94/5,70 ms. Wywołania rysowania 344→593. Jedna sekwencja nie uzasadnia wniosku o poprawie p95 po włączeniu budynków.

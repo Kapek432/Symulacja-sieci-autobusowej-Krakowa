@@ -33,7 +33,7 @@ namespace BusReplay
         {
             if (!File.Exists(manifestPath))
                 throw new ReplayDataException("Brak warstw OSM: " + manifestPath +
-                    "\nWygeneruj: " + ExportCmd + " (docs/UNITY_OSM.md)");
+                    "\nWygeneruj: " + ExportCmd + " (docs/unity/UNITY_OSM.md)");
             var m = OsmManifest.Parse(File.ReadAllText(manifestPath));
             if (m.TerrainManifestSha256 != terrainManifestSha)
                 throw new ReplayDataException("Paczka OSM zbudowana dla innego terenu; uruchom ponownie " + ExportCmd);

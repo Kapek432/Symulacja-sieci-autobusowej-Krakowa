@@ -63,7 +63,7 @@ Python: **473 testy zaliczone**, w tym 27 testów miasta; `uv run ruff check src
 
 Pomiar lokalny zapisuje komponent `CityBenchmark`: `Begin(path, label, 30, 5, moveCamera)`. Wynik zawiera medianę/p95/max czasu klatki, liczbę pojazdów, draw calls, trójkąty, pamięć, parametry kamery i sprzęt. `map_load_ms` mierzy wczytanie terenu ogólnego; nie obejmuje późniejszego budowania całej geometrii sieci. Pełne raporty pozostają w ignorowanym `unity/Logs/`.
 
-Pomiary przed optymalizacją, po odblokowaniu Maca i uaktywnieniu Game View: Apple M1 Pro, 16 GB RAM, Metal, Unity Editor 6000.6.6f1, 2560 × 1440, około 429–433 widocznych pojazdów. Każda próba trwała 30 s po 5 s stabilizacji; inicjalizacja terenu ogólnego zajęła 24,26 s i była wyłączona z próby klatek. Wynik nie jest pomiarem samodzielnego buildu. Pełne liczby: [raport JSON](benchmarks/city_krakow_2026-10-21.json).
+Pomiary przed optymalizacją, po odblokowaniu Maca i uaktywnieniu Game View: Apple M1 Pro, 16 GB RAM, Metal, Unity Editor 6000.6.6f1, 2560 × 1440, około 429–433 widocznych pojazdów. Każda próba trwała 30 s po 5 s stabilizacji; inicjalizacja terenu ogólnego zajęła 24,26 s i była wyłączona z próby klatek. Wynik nie jest pomiarem samodzielnego buildu. Pełne liczby: [raport JSON](../benchmarks/city_krakow_2026-10-21.json).
 
 - Widok ogólny, wysokość kamery 25 km: mediana **62.4 ms**, p95 **73.4 ms**; 0 kafelków szczegółowych, tekstury 49.6 MiB, geometria 121.6 MiB.
 - Zbliżenie centrum, wysokość około 407 m: mediana **15.5 ms**, p95 **54.9 ms**; 16 kafelków szczegółowych, tekstury 72.6 MiB, geometria 175.7 MiB.
@@ -74,7 +74,7 @@ Pomiary przed optymalizacją, po odblokowaniu Maca i uaktywnieniu Game View: App
 
 Wcześniejsze próby przy zablokowanym Macu miały p95 około 183 ms dla miasta i 120 ms dla zbliżenia; nie są podstawą powyższych wyników. Podczas końcowych prób pojawiło się ostrzeżenie Metal `Ran out of Graphics Ring Buffer space`; nie odnotowano błędu loadera mapy. Ostrzeżenie i długie klatki pozostają częścią otwartego odbioru wydajności.
 
-Końcowa seria po optymalizacji: [raport JSON](benchmarks/city_krakow_optimization_2026-10-21.json). Przy tych samych parametrach głównych kamer zbliżenie dało medianę **7,0 ms / p95 42,8 ms**, a przejazd **6,2 ms / p95 32,4 ms** (przed zmianą 97,3/460,2 ms). To osobne przebiegi replayu, o innych czasach i obsadzie szczegółów; nie jest to izolowany pomiar jednej zmiany. Podczas ruchu szczegół nie przebudowuje się na bieżąco. Maksymalna klatka przejazdu nadal osiągnęła **1195 ms**, więc niski p95 nie oznacza braku zacięć.
+Końcowa seria po optymalizacji: [raport JSON](../benchmarks/city_krakow_optimization_2026-10-21.json). Przy tych samych parametrach głównych kamer zbliżenie dało medianę **7,0 ms / p95 42,8 ms**, a przejazd **6,2 ms / p95 32,4 ms** (przed zmianą 97,3/460,2 ms). To osobne przebiegi replayu, o innych czasach i obsadzie szczegółów; nie jest to izolowany pomiar jednej zmiany. Podczas ruchu szczegół nie przebudowuje się na bieżąco. Maksymalna klatka przejazdu nadal osiągnęła **1195 ms**, więc niski p95 nie oznacza braku zacięć.
 
 Pełny widok miasta miał **129,5 ms / p95 198,0 ms**, czyli pogorszenie względem wcześniejszej serii mimo spadku draw calls **6097 → 3192**, trójkątów **6,91 → 1,99 mln** i pamięci geometrii **121,6 → 22,5 MiB**. Tekstury wzrosły **49,6 → 124,1 MiB**; zbliżenie z 32 szczegółami zajmowało 183,6 MiB tekstur i 129,5 MiB geometrii. Powtórzony przejazd osiągnął p95 17,7 ms, ale wysokość zmieniła się do 1002 m, dlatego nie służy do porównania z poprzednim przebiegiem na 407 m. Próba powtórzenia pełnego widoku straciła fokus i została wyłączona z porównania. **Odbiór wydajności pozostaje otwarty**, zwłaszcza dla całego miasta, pojedynczych długich klatek i ostrzeżenia Metal.
 
@@ -82,9 +82,9 @@ Po zmianach sprawdzono ponownie oba style, pauzę, zaznaczenie, seek i zmianę L
 
 Obejrzano widok całego miasta oraz zbliżenia centrum, Nowej Huty, zachodu i południa. Sprawdzono również pauzę, przewijanie i zaznaczenie autobusu oraz powrót obu stylów. W rzeczywistym replayu pojazd **516, linia 194**, przy `t=1791955808`, X/Z=`−635,0/−831,9`, korzystał z profilu mostu: Y autobusu i pomostu **4,256 m**, a NMT pod nim **−0,752 m**. Jest to kontrola zgodności wizualizacji z przybliżonym profilem, nie geodezyjna walidacja mostu.
 
-![Widok całego Krakowa](images/city_krakow_overview.png)
+![Widok całego Krakowa](../images/city_krakow_overview.png)
 
-![Zbliżenie mapy centrum](images/city_krakow_center.png)
+![Zbliżenie mapy centrum](../images/city_krakow_center.png)
 
 ## Powrót do wycinka
 

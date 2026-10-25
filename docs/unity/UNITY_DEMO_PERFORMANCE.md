@@ -2,7 +2,7 @@
 
 ## Widoczność budynków całego miasta i pełny start (24.10)
 
-BusReplayCity wczytuje 91257 brył LoD1 z paczki buildings_krakow. BuildingsView używa opcjonalnej polityki z manifestu: dalekie kafelki o małej wysokości ekranowej są ukrywane, a cienie wymagają większej wysokości ekranowej. Histereza i aktualizacja przy zmianie kamery ograniczają miganie oraz pracę na nieruchomym widoku. Szczegóły i odtworzenie: [budynki](UNITY_BUILDINGS.md), [pełny raport JSON](benchmarks/city_building_visibility_2026-10-24.json).
+BusReplayCity wczytuje 91257 brył LoD1 z paczki buildings_krakow. BuildingsView używa opcjonalnej polityki z manifestu: dalekie kafelki o małej wysokości ekranowej są ukrywane, a cienie wymagają większej wysokości ekranowej. Histereza i aktualizacja przy zmianie kamery ograniczają miganie oraz pracę na nieruchomym widoku. Szczegóły i odtworzenie: [budynki](UNITY_BUILDINGS.md), [pełny raport JSON](../benchmarks/city_building_visibility_2026-10-24.json).
 
 Warunki pomiarów klatek: Apple M1 Pro, 16 GiB, Metal, Unity 6000.6.6f1, PC, Game View 2560×1440, vSync 0, targetFrameRate -1, 5 s rozgrzewki i 30 s próby. Każda para używa tego samego czasu początkowego replayu oraz skali autobusów ×1; pełna geometria jest już w pamięci. Sześć prób miało potwierdzony fokus wszystkich obserwowanych klatek. Zrzuty i nagranie wykonano dopiero po benchmarku. Statyczne kadry rozpoczynają się po zakończeniu przygotowania mapy i sieci; ruch to przesuwanie kamery ±2,5 km w poziomie i do 1,2 km w pionie mapy przy wysokości 650 m, bez zmiany zoomu.
 
@@ -20,7 +20,7 @@ Geometria zachowała generację **3276ffbc8113f1c9** i poprawne SHA wszystkich 3
 
 Przegląd integracyjny przed publikacją wykrył wyciek nieaktywnego kandydata kafelka: Unity nie wywołuje OnDestroy komponentów, które nigdy nie były aktywne. Dwa rozszerzone przypadki anulowania po ruchu kamery i osobny przypadek całkowicie przygotowanego kandydata odtworzyły pozostawione zasoby. CityTileView.ReleaseResources zwalnia teraz własne tekstury, siatki i materiały idempotentnie; jest wywoływane jawnie przez CityTileTransition.Dispose, ścieżkę błędu synchronicznego ładowania i OnDestroy. Zewnętrzne szablony materiałów pozostają własnością wywołującego. Test obejmuje obie tekstury i podwójne Dispose.
 
-Końcowy pełny zestaw po poprawce: **176/176 Unity EditMode**, **560/560 pytest** (`UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync pytest`) i Ruff bez uwag (`UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync ruff check src tests`). Powtórzony przegląd własności zasobów bez otwartych uwag. [Zapis weryfikacji i SHA plików](benchmarks/unity_optimization_pr_verification_2026-10-24.json).
+Końcowy pełny zestaw po poprawce: **176/176 Unity EditMode**, **560/560 pytest** (`UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync pytest`) i Ruff bez uwag (`UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync ruff check src tests`). Powtórzony przegląd własności zasobów bez otwartych uwag. [Zapis weryfikacji i SHA plików](../benchmarks/unity_optimization_pr_verification_2026-10-24.json).
 
 Poniższe wyniki klatek dotyczą opisanych historycznych etapów, **przed końcową poprawką zwalniania nieaktywnych kafelków**. Po niej powtórzono testy, bez nowej serii FPS. Nie zmieniano historycznych SHA ani wyników w JSON i nie deklarujemy na tej podstawie poprawy szczytu pamięci całego procesu. Pozostałe ograniczenia, w tym pojedyncze przycięcia i otwarte #10, nadal obowiązują.
 
@@ -43,7 +43,7 @@ Pierwsza próba zbliżenia miała fokus w 84,10% klatek i została wyłączona z
 
 Osobny ślad CPU Profilera miał fokus tylko w 493/4769 obserwacji, więc **nie służy do porównania płynności**. Pokazał między innymi Texture2D.GetPixels32 37,30 ms w nieaktywnej klatce, a w jednej aktywnej klatce 85,19 ms dwa znaczniki EditorLoop miały 59,35 i 17,53 ms. To wskazówki do dalszej diagnozy, bez przypisania wszystkich przycięć tym etapom. Pole player_ms pierwszego śladu zachowywało ostatni znacznik zamiast sumy i zostało wyłączone z wniosków; źródło poprawiono dla przyszłych zapisów. Obserwator śladu również ma koszt i nie jest zwykłym benchmarkiem.
 
-[Raporty, odrzucona próba i ślad diagnostyczny](benchmarks/demo_sampling_keys_2026-10-24.json). Odtworzenie: `tools/unity/benchmark_sampling_keys.csx`; ślad CPU: `tools/unity/profile_city_slow_frames.csx`; próbka alokacji: `tools/unity/capture_replay_allocations.csx`. Każdorazowo wybierz świeży katalog/nazwę. Bez zmian w scenach, paczkach danych i cache Unity; #10 pozostaje otwarte.
+[Raporty, odrzucona próba i ślad diagnostyczny](../benchmarks/demo_sampling_keys_2026-10-24.json). Odtworzenie: `tools/unity/benchmark_sampling_keys.csx`; ślad CPU: `tools/unity/profile_city_slow_frames.csx`; próbka alokacji: `tools/unity/capture_replay_allocations.csx`. Każdorazowo wybierz świeży katalog/nazwę. Bez zmian w scenach, paczkach danych i cache Unity; #10 pozostaje otwarte.
 
 ## Poprzedni etap: alokacje opcjonalnych komponentów autobusu (24.10)
 
@@ -60,7 +60,7 @@ Cztery zwykłe próby, po 30 s i 5 s rozgrzewki, z wyłączonym Profilerem i zap
 
 Poprzedni etap miał p95 zbliżenia 14,73/14,21 ms i oddalenia 22,32/21,57 ms. Typowe czasy poprawiły się w tych próbach, ale pozostała klatka 118,42 ms. To obserwacja kolejnych serii w edytorze, bez gwarancji stałych 60 FPS, deterministycznego maksimum ani rozwiązania wszystkich przycięć. Nadal odnotowano ostrzeżenie Graphics Ring Buffer, bez błędów aplikacji. Licznik Unity allocated w tej długiej sesji z wcześniejszym profilerowaniem pozostał około 4 GB, przy working set około 0,8–0,9 GB; także po wyczyszczeniu historii Profilera. Nie przypisujemy tego konkretnej poprawce i nie wnioskujemy o poprawie pamięci całego procesu bez pomiaru świeżej sesji. Bajty tekstur/geometrii CityView są identyczne z poprzednim etapem, 32 szczegóły blisko i 397 L3 daleko; każda próba kończyła bez oczekującej pracy mapy i sieci.
 
-[Wyniki, stosy alokacji i kontekst](benchmarks/demo_optional_lookup_2026-10-24.json). Odtworzenie: `tools/unity/benchmark_optional_lookup.csx` na gotowym BusReplayCity, każdorazowo ze świeżym katalogiem. Diagnoza pojedynczej klatki: `tools/unity/capture_replay_allocations.csx` po krótkim włączeniu Profilera i stosów GC.Alloc; przed benchmarkiem należy je wyłączyć. Context7 nie był dostępny (DNS ENOTFOUND); istnienie i sygnaturę TryGetComponent sprawdzono przez refleksję uruchomionego Unity. Bez zmian w scenach, paczkach danych i cache Unity.
+[Wyniki, stosy alokacji i kontekst](../benchmarks/demo_optional_lookup_2026-10-24.json). Odtworzenie: `tools/unity/benchmark_optional_lookup.csx` na gotowym BusReplayCity, każdorazowo ze świeżym katalogiem. Diagnoza pojedynczej klatki: `tools/unity/capture_replay_allocations.csx` po krótkim włączeniu Profilera i stosów GC.Alloc; przed benchmarkiem należy je wyłączyć. Context7 nie był dostępny (DNS ENOTFOUND); istnienie i sygnaturę TryGetComponent sprawdzono przez refleksję uruchomionego Unity. Bez zmian w scenach, paczkach danych i cache Unity.
 
 ## Poprzedni etap: przygotowanie geometrii sieci w tle
 
@@ -79,7 +79,7 @@ Te wyniki **nie potwierdzają poprawy maksymalnego czasu klatki całego przejśc
 
 W każdej próbie sieć i mapa kończyły bez oczekującej pracy. Zbliżenia zachowały 32 szczegóły (5 L0, 9 L1, 18 L2, 365 L3); oddalenia 397 L3. Końcowe bajty tekstur i geometrii CityView są identyczne z poprzednim etapem. Nie jest to pomiar szczytu pamięci całego procesu ani gwarancja 4 ms dla pojedynczego uploadu. Sceny, dane i cache Unity pozostały bez zmian.
 
-[Raporty z kontekstem i diagnozą etapów](benchmarks/demo_async_network_2026-10-23.json). Odtworzenie zwykłego pomiaru: `tools/unity/benchmark_async_network.csx`, po gotowości BusReplayCity; ustaw świeży katalog. Diagnoza etapów: `tools/unity/profile_city_phases.csx`; jest to ręczny sterownik wywołań, a jego wyników FPS nie należy mieszać ze zwykłym benchmarkiem. Stan #10 pozostaje otwarty: przycięcia, pełny start i materiał demonstracyjny.
+[Raporty z kontekstem i diagnozą etapów](../benchmarks/demo_async_network_2026-10-23.json). Odtworzenie zwykłego pomiaru: `tools/unity/benchmark_async_network.csx`, po gotowości BusReplayCity; ustaw świeży katalog. Diagnoza etapów: `tools/unity/profile_city_phases.csx`; jest to ręczny sterownik wywołań, a jego wyników FPS nie należy mieszać ze zwykłym benchmarkiem. Stan #10 pozostaje otwarty: przycięcia, pełny start i materiał demonstracyjny.
 
 ## Poprzedni etap: przygotowanie szczegółów w tle
 
@@ -98,7 +98,7 @@ Jakość i zasoby końcowe są zachowane: oba zbliżenia kończą się 32 szczeg
 
 Weryfikacja: **166/166 EditMode**, w tym regresja synchronicznej publikacji, praca na wątku bez obiektów Unity, zakończenie przygotowania, anulowanie ukrytego kafelka dla opóźnienia 0 i 0,2 s oraz zachowanie ogólnego terenu przy uszkodzonym pliku. Przegląd wskazał dwie ścieżki nieaktualnego wyboru po ruchu kamery; obie odtworzono testem i poprawiono. Dodatkowy test odtworzył błąd zaokrąglenia początkowego czasu stabilizacji kamery. Końcowy przegląd bez otwartych uwag. W pierwszej serii odnotowano ostrzeżenie Graphics Ring Buffer; nie przypisujemy go konkretnemu etapowi bez śladu Profilera.
 
-[Pełne raporty i kontekst](benchmarks/demo_async_lod_2026-10-23.json), [plan i zakres](superpowers/plans/2026-10-23-city-detail-stalls.md). Odtworzenie: `tools/unity/benchmark_async_lod.csx` jako body Unity MCP execute_code, po gotowości BusReplayCity. Skrypt czeka na aktywny Game View, kończy poprzednie szczegóły, czeka na dwa kadry gry, a następnie wykonuje oba skoki kamery; ustaw nowy katalog wyników przy każdej serii. Kontrola wizualna BusReplayComparison179: dwie warstwy, 10792 budynki, 11 kafelków szczegółowych, brak oczekującej pracy i brak błędów/ostrzeżeń konsoli; zrzut lokalny `unity/Logs/demo_async_lod_repeat_2026-10-23/comparison179_near.png`. Brak zmian w scenach, paczkach danych i cache Unity. #10 nadal wymaga domknięcia pomiaru pełnego startu i materiału demonstracyjnego.
+[Pełne raporty i kontekst](../benchmarks/demo_async_lod_2026-10-23.json), [plan i zakres](../superpowers/plans/2026-10-23-city-detail-stalls.md). Odtworzenie: `tools/unity/benchmark_async_lod.csx` jako body Unity MCP execute_code, po gotowości BusReplayCity. Skrypt czeka na aktywny Game View, kończy poprzednie szczegóły, czeka na dwa kadry gry, a następnie wykonuje oba skoki kamery; ustaw nowy katalog wyników przy każdej serii. Kontrola wizualna BusReplayComparison179: dwie warstwy, 10792 budynki, 11 kafelków szczegółowych, brak oczekującej pracy i brak błędów/ostrzeżeń konsoli; zrzut lokalny `unity/Logs/demo_async_lod_repeat_2026-10-23/comparison179_near.png`. Brak zmian w scenach, paczkach danych i cache Unity. #10 nadal wymaga domknięcia pomiaru pełnego startu i materiału demonstracyjnego.
 
 ## Poprzedni etap: usunięcie pustych slotów materiałów
 
@@ -107,7 +107,7 @@ Po diagnozie poprawiono `CityModelBuilder.Geometry`: generator zachowuje tylko p
 
 Pomiar zapisanych prefabów, 30 s + 5 s rozgrzewki przy warunkach opisanych poniżej: blisko mediana **6,06 ms**, p95 **8,93 ms**, maksimum **1788,15 ms**; daleko mediana **15,24 ms**, p95 **19,92 ms**, maksimum **677,33 ms**. Wcześniejszy daleki pomiar wynosił 50,73/67,94 ms (mediana/p95). Odwrotność mediany zmienia się z około 19,7 do 65,6 FPS; p95 nadal przekracza budżet 16,67 ms dla 60 FPS. Seria po ponownym załadowaniu sceny obejmuje pojedynczą próbę każdego kadru, z naturalnie nieco inną obsadą replayu; nie jest gwarancją stabilnych 60 FPS. Porównanie lokalne w jednej scenie potwierdza kierunek zmiany w dwóch powtórzeniach.
 
-[Raport diagnozy i pomiarów po poprawce](benchmarks/demo_render_diagnosis_2026-10-23.json) zawiera 10 poprawnych prób diagnostycznych po 20 s + 5 s rozgrzewki, jedną odrzuconą próbę bez aktywnego Game View oraz dwa pomiary zapisanych prefabów po 30 s + 5 s. Wszystkie zaakceptowane próby mają focus_fraction = 1 i ten sam viewport. Kod bazowy w kontekście raportu nadal wskazuje HEAD; pomiary zapisanych prefabów dotyczą jawnie opisanych lokalnych zmian, których SHA zapisano osobno.
+[Raport diagnozy i pomiarów po poprawce](../benchmarks/demo_render_diagnosis_2026-10-23.json) zawiera 10 poprawnych prób diagnostycznych po 20 s + 5 s rozgrzewki, jedną odrzuconą próbę bez aktywnego Game View oraz dwa pomiary zapisanych prefabów po 30 s + 5 s. Wszystkie zaakceptowane próby mają focus_fraction = 1 i ten sam viewport. Kod bazowy w kontekście raportu nadal wskazuje HEAD; pomiary zapisanych prefabów dotyczą jawnie opisanych lokalnych zmian, których SHA zapisano osobno.
 
 - Sieć widoczna: mediana 50,37/50,08 ms; sieć ukryta: 46,93/46,73 ms. Liczba draw calls spada z około 3172 do 1195, ale sama sieć wyjaśnia niewielką część opóźnienia.
 - Ukrycie wyłącznie renderowania floty daje 7,16 ms; ukrycie wyłącznie mapy 47,17 ms; kontrola z wszystkimi warstwami 49,67 ms. Aktualizacje replayu i istniejąca geometria pozostają aktywne.
@@ -160,7 +160,7 @@ Próbka szerokiego miasta: working set procesu 672,88 MiB, Unity allocated 591,1
 
 ## Odtworzenie
 
-1. Przygotuj paczki według [instrukcji miasta](UNITY_CITY.md) i [budynków](UNITY_BUILDINGS.md). SHA manifestów i run_id wszystkich warstw zachowuje [raport JSON](benchmarks/demo_performance_2026-10-23.json).
+1. Przygotuj paczki według [instrukcji miasta](UNITY_CITY.md) i [budynków](UNITY_BUILDINGS.md). SHA manifestów i run_id wszystkich warstw zachowuje [raport JSON](../benchmarks/demo_performance_2026-10-23.json).
 2. Otwórz BusReplayComparison179, wejdź w Play Mode, poczekaj na gotowe miasto i budynki. Użyj treści `tools/unity/benchmark_comparison179.csx` jako body wywołania Unity MCP execute_code. Dla drugiej serii otwórz BusReplayCity i analogicznie użyj `tools/unity/benchmark_city537.csx`. Są to fragmenty diagnostyczne wykonywane w edytorze, poza Assets.
 3. Przed każdą nową serią ustaw nowy katalog wyjściowy w skrypcie. Skrypt odrzuca istniejący katalog, by zachować wcześniejsze dane. Nie uruchamiaj dwóch serii równocześnie. Zachowaj Game View na pierwszym planie przez około 5 minut dla 179 i około 70 s dla pełnego miasta. Zmiana aktywności unieważnia próbę; sprawdź context.valid i focus_fraction = 1.
 4. Zachowaj każdy JSON i jego .context.json. Weryfikuj viewport, licznik próbek, dostępność draw calls i trójkątów oraz SHA manifestu. Zakończ Play Mode po serii; callback diagnostyczny sam się wyrejestruje. Skrypty nie zapisują zmian scen ani assetów.

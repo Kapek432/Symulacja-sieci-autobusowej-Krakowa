@@ -1,6 +1,6 @@
 # Unity MCP: konfiguracja Codex i Claude Code
 
-Tor [U](milestones/U_unity_mcp.md). Symulacja zostaje w Pythonie, Unity odtwarza wyeksportowane dane. Do pracy agenta w edytorze używamy **[MCP for Unity (CoplayDev)](https://github.com/CoplayDev/unity-mcp/tree/v10.3.0)** w wersji **10.3.0**.
+Tor [U](../milestones/U_unity_mcp.md). Symulacja zostaje w Pythonie, Unity odtwarza wyeksportowane dane. Do pracy agenta w edytorze używamy **[MCP for Unity (CoplayDev)](https://github.com/CoplayDev/unity-mcp/tree/v10.3.0)** w wersji **10.3.0**.
 
 **Ten pakiet obsługuje zarówno Codex, jak i Claude Code.** Wersja 10.3.0 zawiera konfigurator Codex zapisujący TOML do `~/.codex/config.toml`. Dotychczasowa instrukcja opisywała tylko Claude Code; nie jest on wymagany do korzystania z MCP w Codex.
 
@@ -63,7 +63,7 @@ Projekt ma także pakiet `com.unity.pipeline`, używany przez **Unity CLI**. To 
 
 ## Zasady
 
-- Logika modelu pozostaje w Pythonie; kontrakt danych opisuje [EXPORT.md](../src/viz/EXPORT.md), `schema_version: 1`.
+- Logika modelu pozostaje w Pythonie; kontrakt danych opisuje [EXPORT.md](../../src/viz/EXPORT.md), `schema_version: 1`.
 - Duże eksporty i cache edytora pozostają lokalne. Wyjątek stanowią trzy pliki demonstracyjne w `unity/Assets/StreamingAssets/data/`, jawnie dopuszczone przez `.gitignore` tej gałęzi.
 
 ## Replay v1: uruchomienie

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Istniejące Python/uv, rasterio, numpy, shapely, pyosmium, YAML; Unity 6000.6.6f1, C#, Newtonsoft.Json, Unity MCP i Unity CLI. Nie aktualizować pakietów Unity w ramach tego zadania.
 
-**Spec:** [2026-10-21-unity-city-map-design.md](../specs/2026-10-21-unity-city-map-design.md), zatwierdzona przez użytkownika 21.10.2026. Plan zatwierdzony; wykonanie inline. Stan i odstępstwa: [UNITY_CITY.md](../../UNITY_CITY.md) oraz lokalny ledger.
+**Spec:** [2026-10-21-unity-city-map-design.md](../specs/2026-10-21-unity-city-map-design.md), zatwierdzona przez użytkownika 21.10.2026. Plan zatwierdzony; wykonanie inline. Stan i odstępstwa: [UNITY_CITY.md](../../unity/UNITY_CITY.md) oraz lokalny ledger.
 
 ## Global Constraints
 
@@ -135,7 +135,7 @@ Nowe C# w `Core/`: `CityManifest.cs`, `IReplaySurface.cs`, `CitySurface.cs`, `Ci
 
 ## Zadanie 9: pełne dane miasta, odbiór i dokumentacja
 
-**Pliki:** konfiguracja `unity_city`, `docs/UNITY_CITY.md`, `docs/UNITY_TERRAIN.md`, `docs/UNITY_OSM.md`, `docs/milestones/U_unity_mcp.md`, `docs/DZIENNIK.md`; wybrane niewielkie zrzuty w `docs/images/`. Eksporty, coverage i duże raporty lokalnie w katalogu paczki/danych.
+**Pliki:** konfiguracja `unity_city`, `docs/unity/UNITY_CITY.md`, `docs/unity/UNITY_TERRAIN.md`, `docs/unity/UNITY_OSM.md`, `docs/milestones/U_unity_mcp.md`, `docs/DZIENNIK.md`; wybrane niewielkie zrzuty w `docs/images/`. Eksporty, coverage i duże raporty lokalnie w katalogu paczki/danych.
 
 **Interfejsy:** ukończona komenda `export-city` z zadania 4 i paczka zgodna z `CityManifest`. Dokumentacja podaje źródła, rozdzielczości, wersję modelu mapy, katalogi, dokładne komendy i wynik `--stage check`.
 
@@ -152,4 +152,4 @@ Każda część specyfikacji ma zadanie: granica i plan (2), kontrakt (1), rastr
 
 ## Stan odbioru 21.10.2026
 
-Pełne dane i funkcje są wdrożone, testy oraz przegląd kodu przechodzą. Niezaznaczony krok rozdzielenia IO od tworzenia obiektów nie został spełniony: odczyt i budowa całego kafelka nadal mogą przekroczyć 4 ms. Cel p95 33,3 ms pozostaje otwarty; pomiary i ograniczenia są częścią [UNITY_CITY.md](../../UNITY_CITY.md). Checkboxy odbioru odnoszą się do faktycznie wykonanych prób, bez deklarowania płynności na podstawie samych testów.
+Pełne dane i funkcje są wdrożone, testy oraz przegląd kodu przechodzą. Niezaznaczony krok rozdzielenia IO od tworzenia obiektów nie został spełniony: odczyt i budowa całego kafelka nadal mogą przekroczyć 4 ms. Cel p95 33,3 ms pozostaje otwarty; pomiary i ograniczenia są częścią [UNITY_CITY.md](../../unity/UNITY_CITY.md). Checkboxy odbioru odnoszą się do faktycznie wykonanych prób, bez deklarowania płynności na podstawie samych testów.

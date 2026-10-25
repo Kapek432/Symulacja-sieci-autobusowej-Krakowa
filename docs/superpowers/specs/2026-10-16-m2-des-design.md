@@ -77,7 +77,7 @@ Kursy w kolejności pozycji w łańcuchu (`blk_idx` w obrębie zakresu). Dla poz
 ## Etap 3: wizualizacja i eksport
 
 - `src/krakbus/viz/marey.py`: rysowanie Mareya przeniesione z `sandbox/gtfs-experiments/marey.py` (sandbox woła moduł), z opcjonalną nakładką: obserwacja i symulacja tej samej linii i dnia.
-- `src/krakbus/viz/export_unity.py` i `docs/EXPORT_UNITY.md`: `schema_version: 1`, jeden wiersz na przyjazd i odjazd (`t` w sekundach epoki, `vehicle_id`, `trip_id`, `route_id`, `lat`, `lon` przystanku, `delay_s`, `source`, `run_id`, `seed`), parquet. Unity interpoluje między wierszami. Próbka zostaje lokalnie w `data/processed/unity_samples/` (zasada repo: bez `data/` w gicie).
+- `src/krakbus/viz/export_unity.py` i `docs/unity/EXPORT_UNITY.md`: `schema_version: 1`, jeden wiersz na przyjazd i odjazd (`t` w sekundach epoki, `vehicle_id`, `trip_id`, `route_id`, `lat`, `lon` przystanku, `delay_s`, `source`, `run_id`, `seed`), parquet. Unity interpoluje między wierszami. Próbka zostaje lokalnie w `data/processed/unity_samples/` (zasada repo: bez `data/` w gicie).
 
 ## Testy (`tests/sim/`)
 
