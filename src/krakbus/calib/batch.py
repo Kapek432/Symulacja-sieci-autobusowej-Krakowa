@@ -25,10 +25,36 @@ class _RouteContext:
     routes: list
 
     def evaluate(self, config, seeds):
+        """Ocenia model na jednej linii przez współdzielone API.
+
+        Args:
+            config: Konfiguracja ocenianego modelu.
+            seeds: Różne nieujemne seedy replikacji.
+
+        Returns:
+            Średnie statystyki na wsparciu linii zapisanej w routes.
+        """
         return self.api.evaluate(config, seeds, route_id=self.routes[0])
 
 
 def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
+    """Dopasowuje jedną linię przy zamrożonych parametrach globalnych.
+
+    Args:
+        api: API kalibracji udostępniające konteksty, cele i ocenę replikacji.
+        registry: Rejestr zamrożonych warstw globalnej, grupowej i lokalnych.
+        route: Identyfikator dopasowywanej linii.
+        output: Katalog docelowy artefaktów.
+        raw: Ustawienia kalibracji z sekcjami fit, batch i sensitivity.
+        provenance: Metadane pochodzenia danych i modeli.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+
+    Returns:
+        Rekord wyniku lub status braku aktywności albo zbyt małej próby.
+
+    Raises:
+        ValueError: Batch zmienił zamrożone parametry globalne.
+    """
     route = str(route)
     require_loo_freeze(registry, [route])
     if route not in api.context.routes:
@@ -67,6 +93,7 @@ def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
         return {**result, "status": "low_n"}
     settings = deepcopy(raw["fit"])
     settings.pop("default_trials", None)
+    # Każda linia ma osobne badanie; ten sam seed samplera odtwarza jej kolejne próby.
     settings["sampler_seed"] = raw["batch"]["sampler_seed"]
     # Statystyki korelacji są nieokreślone dla dokładnie deterministycznego resetu.
     settings["bounds"]["loop.delta_sd_s"]["low"] = raw["sensitivity"][
@@ -121,6 +148,22 @@ def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
 def calibrate(
     snapshot, registry_path, routes, output, config=DEFAULT_CONFIG, *, resume=False
 ):
+    """Kalibruje wskazane linie i utrwala zbiorczy raport z pochodzeniem.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        registry_path: Katalog rejestru zamrożonych warstw modeli.
+        routes: Identyfikatory wybranych linii.
+        output: Katalog docelowy artefaktów.
+        config: Ścieżka głównej konfiguracji projektu.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+
+    Returns:
+        Raport zbiorczy statusów i wyników dopasowania linii.
+
+    Raises:
+        ValueError: Raport batch jest niezmienny; katalog istnieje; wymagane --resume.
+    """
     registry = ModelRegistry.load(registry_path)
     routes = list(dict.fromkeys(map(str, routes)))
     require_loo_freeze(registry, routes)
@@ -178,6 +221,11 @@ def calibrate(
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Batch per route_id: stałe global/grupa, lokalna Optuna i jawny coverage.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ["snapshot", "registry", "output"]:
         parser.add_argument("--" + name, type=Path, required=True)

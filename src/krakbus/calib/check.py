@@ -23,6 +23,20 @@ logger = logging.getLogger("check_calibration")
 def check_snapshot(
     path: Path, routes: list[str], seed: int = 0
 ) -> tuple[pd.DataFrame, dict]:
+    """Uruchamia bazową symulację i kontroluje pokrycie migawki.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+        routes: Identyfikatory wybranych linii.
+        seed: Nieujemny seed generatora losowego.
+
+    Returns:
+        Tabela porównania statystyk i raport pokrycia.
+
+    Raises:
+        ValueError: Linie poza zakresem przygotowanej migawki; brak wsparcia odcinków
+            wybranych linii.
+    """
     meta = verify_snapshot(path)["metadata"]
     if set(routes) - set(meta["routes"]):
         raise ValueError("linie poza zakresem przygotowanej migawki")
@@ -75,6 +89,11 @@ def check_snapshot(
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Uruchamia interfejs CLI: Smoke DES na stałym wsparciu migawki; bez fitu i bez odczytu bieżącego GTFS.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--routes", required=True, nargs="+")

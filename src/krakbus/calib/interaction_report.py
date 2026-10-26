@@ -24,10 +24,23 @@ logger = logging.getLogger("assess_interactions")
 
 
 def prepare_inputs(snapshot: Path, routes: list[str]):
-    """GTFS i surowe zdarzenia z utrwalonej migawki, bez bieżącego data/events.
+    """Odtwarza zdarzenia i rozkład z zamrożonej migawki calib.
 
-    Pierwszy dobry przyjazd i ostatni dobry odjazd są wybierane niezależnie,
-    tak jak w S. Znaczniki czasu odtwarzamy z opóźnienia i rozkładu tej migawki.
+    GTFS i surowe zdarzenia z utrwalonej migawki, bez bieżącego data/events. Pierwszy
+    dobry przyjazd i ostatni dobry odjazd są wybierane niezależnie, tak jak w S.
+    Znaczniki czasu odtwarzamy z opóźnienia i rozkładu tej migawki.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        routes: Identyfikatory wybranych linii.
+
+    Returns:
+        Kanoniczne obserwacje, plan GTFS i diagnostyka pokrycia.
+
+    Raises:
+        ValueError: Analiza interakcji wymaga calib; linie poza zakresem migawki; brak
+            dni calib; niezgodny dzień surowych zdarzeń; obserwacja nie pasuje do kluczy
+            GTFS migawki.
     """
     meta = verify_snapshot(snapshot)["metadata"]
     if meta.get("partition", "calib") != "calib":
@@ -138,6 +151,21 @@ def _render(regressions, directory):
 
 
 def report(snapshot: Path, directory: Path, config_path: Path, routes: list[str]):
+    """Utrwala analizę odstępów, postoju i propagacji błędu na treningu.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        directory: Katalog artefaktów eksperymentu.
+        config_path: Ścieżka pliku konfiguracji eksperymentu.
+        routes: Identyfikatory wybranych linii.
+
+    Returns:
+        Ścieżka raportu interakcji z kopiami danych wejściowych.
+
+    Raises:
+        ValueError: Raport jest niezmienny; użyj --verify lub nowego katalogu; analiza
+            nie może używać linii walidacyjnych.
+    """
     if (directory / "report").exists():
         raise ValueError("raport jest niezmienny; użyj --verify lub nowego katalogu")
     raw = yaml.safe_load(config_path.read_text())
@@ -190,6 +218,11 @@ def report(snapshot: Path, directory: Path, config_path: Path, routes: list[str]
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Przygotowanie niezmiennej analizy interakcji wyłącznie z migawki calib.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--routes", nargs="+")

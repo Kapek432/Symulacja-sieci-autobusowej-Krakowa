@@ -10,6 +10,22 @@ from krakbus.calib.snapshot import verify_snapshot
 
 
 def render_shock_figures(run, analysis, output, protocol, summary):
+    """Rysuje mapę interwencji i profile powrotu oraz zwraca sekcję HTML S2.
+
+    Args:
+        run: Katalog przebiegu z planem i współrzędnymi przystanków GTFS.
+        analysis: Katalog analizy z impact-profiles.parquet.
+        output: Istniejący katalog docelowych wykresów.
+        protocol: Protokół z zakłóceniami i progami liczebności oraz powrotu.
+        summary: Tabela podsumowań z metrykami sieci oznaczonymi __network__.
+
+    Returns:
+        Fragment HTML odwołujący się do zapisanych shock-map.png i shock-recovery.png.
+        Profile mają równe wagi dni i replikacji; brakujące okna pozostają brakujące.
+
+    Raises:
+        ValueError: Snapshot wejść jest niepoprawny lub brak współrzędnych zakłócenia.
+    """
     verify_snapshot(run / "partitions/inputs")
     stops = pd.read_parquet(run / "partitions/inputs/stops.parquet").copy()
     stops["stop_id"] = stops.stop_id.astype(str)

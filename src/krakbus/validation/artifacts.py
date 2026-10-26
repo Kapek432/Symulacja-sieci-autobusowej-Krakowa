@@ -12,6 +12,20 @@ from krakbus.observed.manifest import atomic_write_bytes
 
 
 def open_run(output: Path, identity: dict, *, resume: bool) -> dict:
+    """Otwiera manifest uruchomienia lub sprawdza zgodność tożsamości przy wznowieniu.
+
+    Args:
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+        identity: Tożsamość wejść i parametrów uruchomienia zapisywana w manifeście.
+        resume: Czy wznowić istniejące uruchomienie po sprawdzeniu tożsamości wejść.
+
+    Returns:
+        Rekord manifestu `run.json` dla bieżącego uruchomienia.
+
+    Raises:
+        ValueError: Gdy wznowienie jest niedozwolone lub tożsamość istniejącego
+            uruchomienia jest inna.
+    """
     identity = json.loads(json.dumps(identity, sort_keys=True, allow_nan=False))
     manifest = output / "run.json"
     if output.exists():
@@ -33,6 +47,16 @@ def open_run(output: Path, identity: dict, *, resume: bool) -> dict:
 
 
 def completed_partition(output: Path, key: str) -> bool:
+    """Sprawdza manifest i integralność ukończonej partycji.
+
+    Args:
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+        key: Unikalny identyfikator partycji wynikowej.
+
+    Returns:
+        True dla poprawnej partycji o zgodnym kluczu; False dla brakującej lub
+        uszkodzonej.
+    """
     partition = output / "partitions" / identifier(key)
     if not (partition / "snapshot.json").is_file():
         return False
@@ -48,6 +72,19 @@ def write_partition(
     sources: dict[str, Path] | None = None,
     expected_sources: dict[str, str] | None = None,
 ) -> Path:
+    """Publikuje niezmienną partycję tabel i plików z kontrolą sum źródeł.
+
+    Args:
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+        key: Unikalny identyfikator partycji wynikowej.
+        tables: Przypisanie względnej nazwy pliku Parquet do zapisywanej ramki.
+        sources: Dodatkowe pliki źródłowe do skopiowania do migawki; None oznacza brak.
+        expected_sources: Oczekiwane sumy SHA-256 źródeł, kontrolujące zmianę podczas
+            zapisu.
+
+    Returns:
+        Ścieżka zweryfikowanej migawki partycji.
+    """
     identifier(key)
     if not (output / "run.json").is_file():
         raise ValueError("brak manifestu uruchomienia")

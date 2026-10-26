@@ -22,6 +22,18 @@ VARIANTS = {
 
 
 def transform_network(net: Network, variant: str) -> Network:
+    """Odłącza poprzedników kursów zgodnie z wybraną ablacją grafu.
+
+    Args:
+        net: Sieć rozkładowa jednego dnia obsługi z kolejnością kursów i przystanków.
+        variant: Identyfikator wariantu modelu lub ablacji.
+
+    Returns:
+        Sieć z przeliczonymi kluczami bloków; dla wariantu bez zmian oryginalna sieć.
+
+    Raises:
+        ValueError: Gdy identyfikator ablacji nie jest obsługiwany.
+    """
     if variant not in VARIANTS:
         raise ValueError("nieznana ablacja grafu")
     if variant not in ("no_chains", "no_cross_route_blocks"):
@@ -34,6 +46,7 @@ def transform_network(net: Network, variant: str) -> Network:
         cut = trips.prev_trip.notna() & previous_route.ne(trips.route_id)
     trips.loc[cut, "prev_trip"] = None
     trips.loc[cut, "layover_in_s"] = np.nan
+    # Po przecięciu poprzedników korzeń identyfikuje nowy łańcuch wewnątrz starego bloku.
     roots = {}
     for trip, row in trips.iterrows():
         roots[trip] = (
@@ -49,6 +62,21 @@ def transform_network(net: Network, variant: str) -> Network:
 def transform_noise(
     noise: Noise, variant: str, *, day_effect: float | None = None
 ) -> Noise:
+    """Wyłącza wybrane składowe szumu lub podstawia warunkowy efekt dnia.
+
+    Args:
+        noise: Wylosowane składowe szumu modelu w sekundach.
+        variant: Identyfikator wariantu modelu lub ablacji.
+        day_effect: Warunkowy efekt dnia w sekundach; wymagany dla `m3_known_day`.
+
+    Returns:
+        Szum odpowiedni dla ablacji; niezmienione składowe zachowują wartości i
+        kolejność.
+
+    Raises:
+        ValueError: Gdy ablacja jest nieznana lub wymagany efekt dnia nie jest
+            skończony.
+    """
     if variant not in VARIANTS:
         raise ValueError("nieznana ablacja szumu")
     if variant == "no_u":
@@ -63,6 +91,21 @@ def transform_noise(
 
 
 def remap_noise(noise: Noise, original: Network, target: Network) -> Noise:
+    """Dopasowuje szum do sieci docelowej według tożsamości kursów i odcinków.
+
+    Args:
+        noise: Wylosowane składowe szumu modelu w sekundach.
+        original: Sieć, dla której pierwotnie wylosowano szum.
+        target: Sieć po ablacji, zawierająca wyłącznie identyfikatory obecne w sieci
+            oryginalnej.
+
+    Returns:
+        Szum indeksowany kolejnością kursów, przystanków i odcinków sieci docelowej.
+
+    Raises:
+        ValueError: Gdy sieć docelowa zawiera nowe identyfikatory kursów, przystanków
+            lub odcinków.
+    """
     trip_index = original.trips.index.get_indexer(target.trips.index)
     row_keys = ["trip_id", "stop_sequence"]
     rows = pd.MultiIndex.from_frame(original.stop_times[row_keys]).get_indexer(
@@ -80,6 +123,22 @@ def remap_noise(noise: Noise, original: Network, target: Network) -> Noise:
 def estimate_day_effect(
     training_model: SimConfig, plan: pd.DataFrame, observed: pd.DataFrame
 ) -> pd.DataFrame:
+    """Szacuje warunkowy efekt dnia ze średniej reszt przyrostów opóźnienia.
+
+    Args:
+        training_model: Parametry modelu dopasowanego na zbiorze kalibracyjnym.
+        plan: Plan GTFS z kluczem (`service_date`, `trip_id`, `stop_sequence`), czasami
+            `arr_s`/`dep_s` w sekundach doby GTFS i metadanymi linii.
+        observed: Obserwowane zdarzenia z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`) i opóźnieniami w sekundach.
+
+    Returns:
+        Tabela `service_date`, `e_d_s`, `n`, `conditional`, `status`; efekt w sekundach.
+        Brak par daje NaN i status `no_pairs`.
+
+    Raises:
+        ValueError: Gdy plan nie zawiera sąsiedztwa GTFS `next_sequence`.
+    """
     if "next_sequence" not in plan:
         raise ValueError("plan wymaga sąsiedztwa GTFS")
     values = observed[KEY + ["arr_delay_s", "dep_delay_s"]]
@@ -107,7 +166,9 @@ def estimate_day_effect(
             ),
             "poza",
         )
+        # Dryf w s/min mnożymy przez rozkładowy czas jazdy w minutach.
         drift.append(local.drift_s_per_min[period] * row.t_s / 60)
+    # To diagnostyka warunkowa: efekt używa obserwacji ocenianego dnia, nie prognoza ex ante.
     pairs["residual"] = pairs.next_delay_s - pairs.dep_delay_s - np.asarray(drift)
     result = []
     for day in sorted(plan.service_date.unique()):

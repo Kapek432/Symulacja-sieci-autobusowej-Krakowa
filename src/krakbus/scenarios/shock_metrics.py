@@ -8,6 +8,22 @@ from krakbus.scenarios.shocks import shock_geometry
 
 
 def recovery(profile, end_s, horizon_s, settings, *, min_n):
+    """Szuka potwierdzonego powrotu poniżej progu po ostatnim przekroczeniu.
+
+    Wymaga kolejnych dostatecznie licznych okien bez późniejszego zaobserwowanego
+    odbicia. Brak potwierdzenia jest cenzurą prawostronną, a nie czasem powrotu.
+
+    Args:
+        profile: Ramka bin_start_s, n i mean_extra_s, z czasami w sekundach.
+        end_s: Koniec zakłócenia w sekundach doby.
+        horizon_s: Koniec obserwacji w sekundach doby.
+        settings: Próg przyrostu [s], szerokość i wymagana liczba kolejnych okien.
+        min_n: Minimalna liczba zdarzeń w oknie.
+
+    Returns:
+        Słownik time_s, restricted_s i censored. Dla cenzury time_s=NaN,
+        restricted_s to horizon_s-end_s, a censored=1.
+    """
     consecutive = 0
     start = None
     # A later observed rebound invalidates an earlier quiet stretch.
@@ -40,6 +56,16 @@ def recovery(profile, end_s, horizon_s, settings, *, min_n):
 
 
 def descendants(trips, roots):
+    """Wyznacza kursy osiągalne przez kolejne relacje poprzednik-następca.
+
+    Args:
+        trips: Ramka indeksowana identyfikatorem kursu z kolumną prev_trip.
+        roots: Identyfikatory kursów źródłowych.
+
+    Returns:
+        Zbiór źródeł i wszystkich osiągalnych następców; odwiedzone kursy nie są
+        przetwarzane ponownie.
+    """
     reached = set(roots)
     children = {}
     for trip, parent in trips.prev_trip.items():
@@ -55,6 +81,25 @@ def descendants(trips, roots):
 
 
 def score_impact_pair(events, plan, protocol):
+    """Porównuje skutki lokalnego zakłócenia z baseline w jednej parze realizacji.
+
+    Osiągalność wyznaczają następstwa w blokach, a ekspozycję rozkładowe czasy.
+    Macierz linia źródłowa-linia docelowa zawiera nakładające się zbiory osiągalności.
+
+    Args:
+        events: Zdarzenia wszystkich wariantów jednego dnia i replikacji z arr_delay_s
+            [s].
+        plan: Wspólny plan z kluczem KEY, geometrią i prev_trip.
+        protocol: Warianty zakłóceń, zakres linii i ustawienia zasięgu oraz powrotu.
+
+    Returns:
+        Para długiej tabeli metryk skutków oraz profili czasowych mean_extra_s i n.
+        Przy braku zakłóceń zwraca dwie puste ramki.
+
+    Raises:
+        ValueError: Brak bezpośredniej ekspozycji, duplikaty lub niekompletne pary
+            zdarzeń.
+    """
     shocks = next((v.shocks for v in protocol.variants if v.shocks), ())
     if not shocks:
         return pd.DataFrame(), pd.DataFrame()

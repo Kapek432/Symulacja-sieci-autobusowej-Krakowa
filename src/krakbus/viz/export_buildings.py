@@ -35,13 +35,26 @@ CONTROL_POINTS = 3
 def _facing(tris: np.ndarray, want: np.ndarray) -> np.ndarray:
     """Odwraca trojkaty, ktorych normalna Unity cross(v1 - v0, v2 - v0) nie patrzy w strone want."""
     n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+    # Ujemny iloczyn skalarny oznacza normalną przeciwną do oczekiwanego kierunku.
     flip = (n * want).sum(axis=1) < 0
     tris[flip] = tris[flip][:, [0, 2, 1]]
     return tris
 
 
 def prism(footprint, *, base_y: float, top_y: float) -> tuple[np.ndarray, np.ndarray]:
-    """Sciany i dach (n, 3, 3) w x, y, z dla obrysu w x, z; otwory daja sciany dziedzincow."""
+    """Tworzy ściany i dach graniastosłupa z obrysu budynku.
+
+    Kierunek obrysów i normalnych uwzględnia wnętrza dziedzińców oraz kolejność
+    wierzchołków oczekiwaną przez Unity.
+
+    Args:
+        footprint: Geometria wielokątowa w lokalnych x, z, z otworami.
+        base_y: Lokalna wysokość podstawy w metrach.
+        top_y: Lokalna wysokość dachu w metrach.
+
+    Returns:
+        Para tablic trójkątów ścian i dachu, każda o kształcie (n, 3, 3).
+    """
     import shapely
 
     walls = []
@@ -69,12 +82,30 @@ def prism(footprint, *, base_y: float, top_y: float) -> tuple[np.ndarray, np.nda
 
 
 def pack_mesh(walls: np.ndarray, roof: np.ndarray):
+    """Pakuje ściany i dach do formatu binarnego Unity.
+
+    Args:
+        walls: Trójkąty ścian (n, 3, 3) w lokalnych metrach.
+        roof: Trójkąty dachu (m, 3, 3) w lokalnych metrach.
+
+    Returns:
+        Wierzchołki float32 (k, 3) i oddzielne indeksy int32 ścian oraz dachu,
+        little-endian.
+    """
     vertices = np.concatenate([walls, roof]).reshape(-1, 3).astype("<f4")
     n = 3 * len(walls)
     return vertices, np.arange(n, dtype="<i4"), np.arange(n, len(vertices), dtype="<i4")
 
 
 def write_mesh(path: Path, vertices, wall_indices, roof_indices) -> None:
+    """Zapisuje nagłówek, wierzchołki i indeksy brył.
+
+    Args:
+        path: Plik docelowy siatki.
+        vertices: Wierzchołki (n, 3) w metrach.
+        wall_indices: Płaskie indeksy trójkątów ścian.
+        roof_indices: Płaskie indeksy trójkątów dachu.
+    """
     with Path(path).open("wb") as f:
         np.array(
             [len(vertices), len(wall_indices), len(roof_indices)], dtype="<i4"
@@ -85,6 +116,14 @@ def write_mesh(path: Path, vertices, wall_indices, roof_indices) -> None:
 
 
 def read_mesh(path: Path):
+    """Odczytuje binarną siatkę ścian i dachu.
+
+    Args:
+        path: Plik binarny zapisany przez write_mesh.
+
+    Returns:
+        Wierzchołki (n, 3) oraz tablice indeksów ścian i dachu.
+    """
     data = Path(path).read_bytes()
     nv, nw, nr = np.frombuffer(data, dtype="<i4", count=3)
     vertices = np.frombuffer(data, dtype="<f4", count=3 * nv, offset=12).reshape(-1, 3)
@@ -119,7 +158,27 @@ def export_buildings(
     city_manifest: Path | None = None,
     rendering: dict | None = None,
 ) -> dict:
-    """Zapisuje buildings.json i siatki kafelkow; zwraca manifest."""
+    """Eksportuje budynki osadzone na zweryfikowanej powierzchni.
+
+    Args:
+        buildings: Rekordy LoD1 z obrysami i wysokościami.
+        out: Katalog docelowy paczki buildings.json.
+        terrain_manifest: Manifest wycinka albo None przy eksporcie miasta.
+        bbox_2180: Obszar wyboru [xmin, ymin, xmax, ymax] w EPSG:2180.
+        source: Metadane pochodzenia pobranego zbioru.
+        sheets: Nazwy wykorzystanych arkuszy GML.
+        crossing_bbox_edge: Liczba pominiętych obiektów przecinających granicę wyboru.
+        tile_size_m: Rozmiar grupujących kafelków brył w metrach.
+        base_margin_m: Margines obniżenia podstawy względem NMT w metrach.
+        city_manifest: Opcjonalny manifest miasta powiązany z siatkami.
+        rendering: Opcjonalne cztery progi widoczności, cieni, histerezy i interwału.
+
+    Returns:
+        Manifest opublikowanej paczki z licznikami, SHA i odniesieniem do podłoża.
+
+    Raises:
+        ValueError: Polityka rendering albo dane podłoża są niepoprawne.
+    """
     import shapely
 
     if rendering is not None:
@@ -277,6 +336,7 @@ def export_buildings(
 
 
 def main():
+    """Uruchamia CLI export buildings."""
     from krakbus.ingest.lod1 import ensure_zip, read_buildings
 
     parser = argparse.ArgumentParser(description=__doc__)

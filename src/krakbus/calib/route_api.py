@@ -26,6 +26,15 @@ def _evaluate(task):
 
 @dataclass
 class CalibrationAPI:
+    """Interfejs kalibracji z buforem kontekstów linii i opcjonalną pulą procesów.
+
+    Attributes:
+        context: Wspólny kontekst migawki.
+        frozen: Opcjonalny cel zamrożony na calib.
+        workers: Liczba procesów do oceny replikacji.
+        partition: Partycja calib albo valid; valid nie wyznacza skal celu.
+    """
+
     context: CalibrationContext
     frozen: FrozenObjective | None = None
     workers: int = 1
@@ -35,6 +44,12 @@ class CalibrationAPI:
     _pool: object = field(default=None, init=False, repr=False)
 
     def __post_init__(self):
+        """Sprawdza liczbę procesów i nazwę partycji danych.
+
+        Raises:
+            ValueError: Liczba procesów nie jest dodatnią liczbą całkowitą lub partycja
+                jest nieznana.
+        """
         if (
             type(self.workers) is not int
             or self.workers < 1
@@ -46,6 +61,18 @@ class CalibrationAPI:
     def from_snapshot(
         cls, path, routes=None, *, frozen=None, workers=1, partition="calib"
     ):
+        """Tworzy API z utrwalonej migawki i opcjonalnego celu treningowego.
+
+        Args:
+            path: Katalog zweryfikowanej migawki danych.
+            routes: Identyfikatory wybranych linii.
+            frozen: Opcjonalna funkcja celu zamrożona na calib.
+            workers: Liczba procesów roboczych.
+            partition: Partycja migawki: calib albo valid.
+
+        Returns:
+            API dla żądanej partycji i liczby procesów roboczych.
+        """
         meta = verify_snapshot(path)["metadata"]
         routes = meta["routes"] if routes is None else routes
         return cls(
@@ -56,6 +83,17 @@ class CalibrationAPI:
         )
 
     def context_for(self, route_id=None):
+        """Zwraca wspólny kontekst lub buforowany kontekst pojedynczej linii.
+
+        Args:
+            route_id: Identyfikator linii; None wybiera cały kontekst.
+
+        Returns:
+            Kontekst z ograniczonym wsparciem i odpowiednimi sieciami.
+
+        Raises:
+            ValueError: Linia poza zakresem kontekstu; linia nieaktywna w GTFS.
+        """
         if route_id is None:
             return self.context
         route = str(route_id)
@@ -89,9 +127,34 @@ class CalibrationAPI:
         return self._contexts[route]
 
     def summarize(self, events, *, route_id=None, source="sim"):
+        """Oblicza statystyki zdarzeń na wsparciu wybranej linii lub całego kontekstu.
+
+        Args:
+            events: Tabela zdarzeń z datą, kursem, stop_sequence i opóźnieniami w
+                sekundach.
+            route_id: Identyfikator linii; None wybiera cały kontekst.
+            source: Źródło zdarzeń: obs z filtrami jakości albo sim.
+
+        Returns:
+            Tabela statystyk zgodna ze wsparciem kontekstu.
+        """
         return summarize(events, self.context_for(route_id).support, source=source)
 
     def objective(self, *, route_id=None, settings=None):
+        """Udostępnia zamrożony cel lub wyznacza go wyłącznie na calib.
+
+        Args:
+            route_id: Identyfikator linii; None wybiera cały kontekst.
+            settings: Ustawienia statystyk lub eksperymentu dla danego etapu.
+
+        Returns:
+            Zamrożony cel wspólny albo podzbiór cech pojedynczej linii.
+
+        Raises:
+            ValueError: Nie wolno wyznaczać objective na valid; wymagane ustawienia
+                frozen objective; brak zamrożonych cech linii; zmienione ustawienia
+                frozen objective.
+        """
         route_id = None if route_id is None else str(route_id)
         context = self.context_for(route_id)
         if self.frozen is not None:
@@ -137,6 +200,20 @@ class CalibrationAPI:
         return objective
 
     def evaluate(self, config, seeds, *, route_id=None):
+        """Ocenia replikacje sekwencyjnie lub przez pulę procesów.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+            seeds: Różne nieujemne seedy replikacji symulacji.
+            route_id: Identyfikator linii; None wybiera cały kontekst.
+
+        Returns:
+            Tabela średnich statystyk z zachowaniem wspólnego wsparcia replikacji.
+
+        Raises:
+            ValueError: Wymagane unikalne nieujemne seedy; niezgodne wsparcie
+                replikacji.
+        """
         if (
             not seeds
             or any(
@@ -170,12 +247,23 @@ class CalibrationAPI:
         return first
 
     def close(self):
+        """Zamyka utworzoną pulę procesów i usuwa jej uchwyt."""
         if self._pool is not None:
             self._pool.shutdown(wait=True, cancel_futures=True)
             self._pool = None
 
     def __enter__(self):
+        """Udostępnia API w bloku zarządzającym czasem życia puli procesów.
+
+        Returns:
+            Bieżąca instancja API.
+        """
         return self
 
     def __exit__(self, *args):
+        """Zamyka pulę procesów po opuszczeniu bloku kontekstu.
+
+        Args:
+            *args: Typ wyjątku, wyjątek i traceback przekazane przez protokół kontekstu.
+        """
         self.close()

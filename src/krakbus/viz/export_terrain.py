@@ -30,6 +30,14 @@ LOCAL_CRS = (
 
 
 def sha256(path: Path) -> str:
+    """Oblicza SHA-256 zawartości pliku.
+
+    Args:
+        path: Plik wejściowy.
+
+    Returns:
+        Szesnastkowy skrót zawartości.
+    """
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
@@ -80,7 +88,25 @@ def export_terrain(
     texture_size: int,
     height_origin_m: float,
 ) -> dict:
-    """Publish a manifest and versioned binary/PNG files, keeping all data local."""
+    """Publikuje lokalne siatki NMT i teksturę ortofotomapy.
+
+    Wysokości i maski opisują węzły, a tekstura pokrywa komórki rastra. Publikacja
+    manifestu następuje po zapisaniu plików generacji.
+
+    Args:
+        input_dir: Katalog pobranych GeoTIFF-ów nmt_* i ortho_*.
+        out: Katalog paczki wynikowej.
+        bbox: Granice [xmin, ymin, xmax, ymax] w EPSG:2180.
+        grid_size: Liczba węzłów jednej osi kwadratowej siatki.
+        texture_size: Liczba pikseli jednej osi tekstury.
+        height_origin_m: Wysokość odniesienia odejmowana od NMT, w metrach.
+
+    Returns:
+        Manifest z odniesieniem pionowym, maską NoData i SHA opublikowanych plików.
+
+    Raises:
+        ValueError: Rozmiary, granice, wysokości lub pokrycie źródeł są niepoprawne.
+    """
     import rasterio
     from rasterio.transform import from_bounds, from_origin
     from rasterio.warp import Resampling, reproject, transform, transform_bounds
@@ -285,6 +311,7 @@ def export_terrain(
 
 
 def main():
+    """Uruchamia CLI export terrain."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--input", type=Path)

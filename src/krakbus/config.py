@@ -11,6 +11,14 @@ DEFAULT_CONFIG = ROOT / "configs" / "config.yaml"
 
 @dataclass(frozen=True)
 class DataConfig:
+    """Ścieżki danych i strefa czasu używana w przetwarzaniu.
+
+    Attributes:
+        raw_dir: Katalog surowych zapisów loggera.
+        processed_dir: Katalog pochodnych artefaktów.
+        timezone: Nazwa strefy czasu dni obsługi.
+    """
+
     raw_dir: Path
     processed_dir: Path
     timezone: str
@@ -18,6 +26,15 @@ class DataConfig:
 
 @dataclass(frozen=True)
 class EventsConfig:
+    """Progi wykrywania i jakości zdarzeń w sekundach.
+
+    Attributes:
+        episode_gap_s: Maksymalna przerwa wewnątrz epizodu przystanku.
+        unc_ok_s: Próg niepewności zdarzenia uznawanego za dobre.
+        outlier_s: Próg oznaczania skrajnych opóźnień.
+        wrong_day_min_s: Minimalna przewaga dopasowania alternatywnego dnia.
+    """
+
     episode_gap_s: int
     unc_ok_s: int
     outlier_s: int
@@ -26,11 +43,30 @@ class EventsConfig:
 
 @dataclass(frozen=True)
 class ChainsConfig:
+    """Ustawienia wiązania kursów na pętlach.
+
+    Attributes:
+        l_min_s: Minimalny dopuszczalny postój w sekundach.
+    """
+
     l_min_s: int
 
 
 @dataclass(frozen=True)
 class DaysConfig:
+    """Progi kompletności i podziału dni.
+
+    Attributes:
+        logger_gap_s: Próg przerwy loggera w sekundach.
+        service_hours: Godziny okna oceny kompletności.
+        max_gap_min: Maksymalna przerwa dopuszczalna dla kompletnego dnia, w minutach.
+        min_events: Minimalna liczba zdarzeń dla kwalifikacji dnia.
+        night_end_hour: Koniec nocnego okna w godzinach.
+        special_days_file: Plik reguł dni specjalnych.
+        split_file: Plik podziału calib/valid.
+        valid_fraction: Udział walidacji w proponowanym podziale.
+    """
+
     logger_gap_s: int
     service_hours: tuple[int, int]
     max_gap_min: float
@@ -43,6 +79,15 @@ class DaysConfig:
 
 @dataclass(frozen=True)
 class Config:
+    """Zbiera niezmienne ustawienia pipeline danych.
+
+    Attributes:
+        data: Ścieżki i strefa czasu.
+        events: Progi zdarzeń.
+        chains: Reguły łączenia kursów.
+        days: Kompletność i podział dni.
+    """
+
     data: DataConfig
     events: EventsConfig
     chains: ChainsConfig

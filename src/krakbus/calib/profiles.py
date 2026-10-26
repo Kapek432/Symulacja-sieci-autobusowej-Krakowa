@@ -31,18 +31,51 @@ logger = logging.getLogger("profile_calibration")
 
 @dataclass(frozen=True)
 class FixedSpace:
+    """Przestrzeń parametrów profilu z jedną współrzędną ustaloną.
+
+    Attributes:
+        parent: Pełna przestrzeń parametrów korytarza.
+        parameter: Nazwa ustalonego parametru.
+        fixed_value: Fizyczna wartość ustalonego parametru.
+        stage: Identyfikator warunkowego etapu profilowania.
+    """
+
     parent: CorridorSpace
     parameter: str
     fixed_value: float
     stage = "conditional-profile-provisional"
 
     def values(self, config):
+        """Odczytuje wartości parametrów aktywnych w tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+
+        Returns:
+            Słownik nazw i fizycznych wartości parametrów.
+
+        Raises:
+            ValueError: Nieznany lub niepoprawny parametr profilu.
+        """
         values = self.parent.values(config)
         if self.parameter not in values or not np.isfinite(self.fixed_value):
             raise ValueError("nieznany lub niepoprawny parametr profilu")
         return {k: v for k, v in values.items() if k != self.parameter}
 
     def apply(self, config, values):
+        """Tworzy konfigurację z wartościami parametrów tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+            values: Słownik parametrów przestrzeni nadrzędnej bez parametru
+                utrzymywanego na stałej wartości w tym profilu.
+
+        Returns:
+            Konfiguracja z zastosowanymi parametrami przestrzeni.
+
+        Raises:
+            ValueError: Niezgodne parametry nuisance.
+        """
         if set(values) != set(self.values(config)):
             raise ValueError("niezgodne parametry nuisance")
         return self.parent.apply(config, {**values, self.parameter: self.fixed_value})
@@ -215,6 +248,27 @@ def _render(table, cells, parameter, source_score, work):
 
 
 def profile(snapshot, source_fit, directory, parameter, options, *, resume=False):
+    """Wyznacza lokalny profil celu z reoptymalizacją pozostałych parametrów.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        source_fit: Katalog źródłowego dopasowania.
+        directory: Katalog artefaktów eksperymentu.
+        parameter: Nazwa parametru globalnego badanego profilem.
+        options: Ustawienia projektu i progów diagnostycznych.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+
+    Returns:
+        Ścieżka raportu profilu; wyniki nie stanowią przedziału ufności parametru.
+
+    Raises:
+        ValueError: Raport jest niezmienny; użyj --verify lub nowego katalogu; wymagane
+            jawne --resume; brak przygotowania do resume; niepoprawny projekt profilu;
+            inna migawka źródłowa; profil wymaga parametru globalnego; kolizja seedów
+            samplera; różne baseline przy tej samej wartości profilu.
+    """
+    # Płaski profil może wynikać z kompensacji przez pozostałe parametry.
+    # Ograniczony budżet i losowość optymalizacji nie pozwalają traktować profilu jako CI.
     report_path = directory / "report"
     if report_path.exists():
         raise ValueError("raport jest niezmienny; użyj --verify lub nowego katalogu")
@@ -407,6 +461,11 @@ def profile(snapshot, source_fit, directory, parameter, options, *, resume=False
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Lokalne profile funkcji celu z ograniczoną reoptymalizacją nuisance; bez CI.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--fit", type=Path)

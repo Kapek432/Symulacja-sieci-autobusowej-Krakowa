@@ -29,6 +29,22 @@ logger = logging.getLogger("screen_sobol")
 
 
 def select_parameters(indices, features, bounds, top_k, mandatory):
+    """Wybiera parametry Sobola z ważonych efektów Morrisa i listy obowiązkowej.
+
+    Args:
+        indices: Tabela indeksów czułości według parametru i wyjścia.
+        features: Tabela cech indeksowana nazwą, ze skalami i wagami z calib.
+        bounds: Granice low/high parametrów i opcjonalna flaga log.
+        top_k: Liczba czołowych parametrów rankingu.
+        mandatory: Nazwy parametrów obowiązkowo objętych analizą.
+
+    Returns:
+        Posortowane wybrane nazwy i pełny ranking z flagami wyboru.
+
+    Raises:
+        ValueError: Niepoprawny wybór parametrów Sobola; niepełny ranking parametrów;
+            brak poprawnych efektów cech.
+    """
     if type(top_k) is not int or top_k < 1 or set(mandatory) - set(bounds):
         raise ValueError("niepoprawny wybór parametrów Sobola")
     if (
@@ -53,6 +69,7 @@ def select_parameters(indices, features, bounds, top_k, mandatory):
     ranked = ranked.sort_values(
         ["influence", "parameter"], ascending=[False, True]
     ).reset_index(drop=True)
+    # Wybór bazuje na czułości cech z wagami celu, nie na późniejszych indeksach Sobola.
     chosen = set(ranked.parameter.head(top_k)) | set(mandatory)
     ranked["selected"] = ranked.parameter.isin(chosen)
     ranked["mandatory"] = ranked.parameter.isin(mandatory)
@@ -61,6 +78,18 @@ def select_parameters(indices, features, bounds, top_k, mandatory):
 
 @dataclass
 class ConditionalEvaluator:
+    """Ocena podzbioru parametrów z pozostałymi wartościami ustalonymi.
+
+    Attributes:
+        context: Kontekst symulacji i statystyk.
+        baseline: Model stanowiący punkt odniesienia.
+        bounds: Fizyczne granice zmienianych parametrów.
+        names: Kolejność zmienianych parametrów w punkcie projektu.
+        features: Zamrożona referencja, skale i wagi cech.
+        seeds: Wspólne seedy replikacji dla wszystkich punktów.
+        routes: Linie korytarza objęte oceną.
+    """
+
     context: object
     baseline: object
     bounds: dict
@@ -70,8 +99,17 @@ class ConditionalEvaluator:
     routes: tuple
 
     def __call__(self, point):
+        """Ocenia punkt Sobola przy pozostałych parametrach ustalonych w baseline.
+
+        Args:
+            point: Współrzędne [0, 1] wybranego podzbioru parametrów w kolejności names.
+
+        Returns:
+            Wektor odległości, wkładów rodzin i podpisanych reszt cech.
+        """
         space = CorridorSpace(self.routes)
         values = space.values(self.baseline)
+        # Niewybrane współrzędne pozostają w baseline, więc indeksy mają sens warunkowy.
         values.update(physical_values(self.names, point, self.bounds))
         model = space.apply(self.baseline, values)
         return outputs(self.context.evaluate(model, self.seeds), self.features)[1]
@@ -117,6 +155,25 @@ def _render(indices, directory):
 
 
 def screen(snapshot, fit, morris, directory, config_path, *, resume=False):
+    """Utrwala warunkową analizę Sobola na podzbiorze parametrów Morrisa.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        fit: Katalog źródłowego dopasowania.
+        morris: Katalog zakończonego raportu Morrisa.
+        directory: Katalog artefaktów eksperymentu.
+        config_path: Ścieżka pliku konfiguracji eksperymentu.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+
+    Returns:
+        Ścieżka ukończonego raportu Sobola.
+
+    Raises:
+        ValueError: Raport jest niezmienny; użyj --verify; wymagane jawne --resume; brak
+            prepared do wznowienia; niepoprawna liczba workerów; inna migawka fitu;
+            wymagany kompletny Morris; inne seedy Morrisa i Sobola; źródłowy best nie
+            odtwarza score.
+    """
     if (directory / "report").exists():
         raise ValueError("raport jest niezmienny; użyj --verify")
     if directory.exists() and not resume:
@@ -270,6 +327,11 @@ def screen(snapshot, fit, morris, directory, config_path, *, resume=False):
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Warunkowy Sobol na parametrach wybranych z kompletnego Morrisa.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--fit", type=Path)

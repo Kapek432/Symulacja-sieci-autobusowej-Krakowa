@@ -7,6 +7,21 @@ from krakbus.calib.summary import KEY
 
 
 def segment_increments(plan: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
+    """Łączy sąsiednie przystanki i oblicza przyrost opóźnienia na odcinku.
+
+    Args:
+        plan: Plan GTFS z kluczem (`service_date`, `trip_id`, `stop_sequence`), czasami
+            `arr_s`/`dep_s` w sekundach doby GTFS i metadanymi linii.
+        events: Zdarzenia z kluczem (`service_date`, `trip_id`, `stop_sequence`) i
+            opóźnieniami w sekundach; `replication` rozróżnia symulacje.
+
+    Returns:
+        Pary z `increment_s = next_delay_s - dep_delay_s`, godziną odjazdu modulo 24 i
+        replikacją; pary bez skończonych opóźnień są pomijane.
+
+    Raises:
+        ValueError: Gdy klucz zdarzenia i replikacji nie jest unikalny.
+    """
     values = events[KEY + ["arr_delay_s", "dep_delay_s"]].copy()
     values["replication"] = events.replication if "replication" in events else -1
     if values.duplicated(KEY + ["replication"]).any():
@@ -23,12 +38,26 @@ def segment_increments(plan: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame
     result = result.loc[
         np.isfinite(result.dep_delay_s) & np.isfinite(result.next_delay_s)
     ].copy()
+    # Odejmujemy odjazd z początku odcinka od przyjazdu na jego koniec.
     result["increment_s"] = result.next_delay_s - result.dep_delay_s
     result["hour"] = (result.dep_s // 3600 % 24).astype(int)
     return result
 
 
 def fit_centres(training: pd.DataFrame) -> pd.DataFrame:
+    """Wyznacza referencyjne mediany przyrostów na odcinkach z danych calib.
+
+    Args:
+        training: Zdarzenia kalibracyjne z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`), metadanymi planu i opóźnieniami w sekundach.
+
+    Returns:
+        Tabela `route_id`, `stop_id`, `to_stop`, `hour`, `center_s` w sekundach i
+        liczebności `n`.
+
+    Raises:
+        ValueError: Gdy nie ma poprawnych odcinków do ustalenia median calib.
+    """
     plan_columns = [
         c for c in training if c not in {"arr_delay_s", "dep_delay_s", "vehicle_id"}
     ]
@@ -43,6 +72,26 @@ def fit_centres(training: pd.DataFrame) -> pd.DataFrame:
 
 
 def score_shared_segments(pairs, centres, plan, events, reference, protocol):
+    """Ocenia korelacje reszt przyrostów linii na wspólnych odcinkach.
+
+    Args:
+        pairs: Tabela par linii z `route_a`, `route_b` i metadanymi doboru par.
+        centres: Mediany `center_s` przyrostów z calib według linii, odcinka i godziny.
+        plan: Plan GTFS z kluczem (`service_date`, `trip_id`, `stop_sequence`), czasami
+            `arr_s`/`dep_s` w sekundach doby GTFS i metadanymi linii.
+        events: Zdarzenia z kluczem (`service_date`, `trip_id`, `stop_sequence`) i
+            opóźnieniami w sekundach; `replication` rozróżnia symulacje.
+        reference: Zdarzenia obserwowane wyznaczające wspólne wsparcie oceny.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Korelacje według dnia, replikacji i okna (`window=-1` oznacza cały dzień); mała
+        liczebność lub stałe wartości dają NaN i jawny status.
+
+    Raises:
+        ValueError: Gdy predykcje nie pokrywają wymaganego wsparcia obserwowanych
+            odcinków.
+    """
     if pairs.empty:
         return pd.DataFrame()
     selected_routes = set(pairs.route_a) | set(pairs.route_b)
@@ -69,6 +118,7 @@ def score_shared_segments(pairs, centres, plan, events, reference, protocol):
         how="left",
         validate="many_to_one",
     )
+    # Brak profilu lokalnego zastępuje mediana centrów calib, bez uczenia na dniu oceny.
     increments["residual_s"] = increments.increment_s - increments.center_s.fillna(
         float(centres.center_s.median())
     )

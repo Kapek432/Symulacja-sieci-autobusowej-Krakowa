@@ -20,6 +20,16 @@ from krakbus.sim.network import build_network
 
 
 def cohort_days(registry, split, special):
+    """Wyznacza kohorty oceny z rejestru dni i zamrożonego podziału.
+
+    Args:
+        registry: Ramka rejestru dni z datą, statusem i dniem tygodnia.
+        split: Zamrożony podział dat na role kalibracyjne i walidacyjne.
+        special: Zbiór dat YYYY-MM-DD uznanych za specjalne.
+
+    Returns:
+        Przypisanie nazw kohort do dat obsługi, zgodne z jakością i rodzajem dnia.
+    """
     result = {
         "valid": list(split["valid"]),
         "out_of_time": [],
@@ -41,6 +51,16 @@ def cohort_days(registry, split, special):
 
 
 def refresh(snapshot: Path, output: Path, config: Path = DEFAULT_CONFIG):
+    """Buduje odświeżoną migawkę oceny przy zachowaniu danych kalibracyjnych.
+
+    Args:
+        snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+        config: Ścieżka konfiguracji YAML zawierającej protokół walidacji.
+
+    Returns:
+        Ścieżka nowej migawki z dodatkowymi dniami oceny i zaktualizowanym protokołem.
+    """
     record = verify_snapshot(snapshot)
     metadata = deepcopy(record["metadata"])
     cfg = load_config(config)
@@ -126,6 +146,7 @@ def refresh(snapshot: Path, output: Path, config: Path = DEFAULT_CONFIG):
 
 
 def main():
+    """Uruchamia interfejs wiersza poleceń modułu i zapisuje lub loguje wyniki."""
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("snapshot", "output"):
         parser.add_argument("--" + name, type=Path, required=True)

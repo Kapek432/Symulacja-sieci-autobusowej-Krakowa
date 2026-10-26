@@ -15,11 +15,31 @@ from krakbus.viz.export_terrain import sha256
 
 @dataclass
 class GroundGrid:
+    """Siatka NMT i maska poprawności w lokalnym prostokącie.
+
+    Attributes:
+        rect: Granice (xmin, zmin, xmax, zmax) w metrach.
+        heights: Kwadratowa tablica wysokości lokalnych w metrach.
+        valid: Maska poprawnych węzłów o kształcie takim jak heights.
+    """
+
     rect: tuple
     heights: np.ndarray
     valid: np.ndarray
 
     def minimum(self, polygon):
+        """Wyznacza minimum węzłów komórek dotkniętych obrysem.
+
+        Sprawdzenie czterech narożników komórki wykrywa także małe otwory NoData
+        pomiędzy wierzchołkami obrysu.
+
+        Args:
+            polygon: Obrys budynku w lokalnych współrzędnych x, z.
+
+        Returns:
+            Minimalna wysokość w metrach, None przy NoData lub dodatnia nieskończoność
+            przy braku wspólnej powierzchni.
+        """
         poly = polygon.intersection(shapely.box(*self.rect))
         if poly.area <= 1e-9:
             return math.inf
@@ -33,8 +53,10 @@ class GroundGrid:
         cells = shapely.box(
             x0 + cols * dx, z0 + rows * dz, x0 + (cols + 1) * dx, z0 + (rows + 1) * dz
         )
+        # Test komórek wykrywa NoData niewidoczne przy próbkowaniu samych wierzchołków.
         touched = shapely.intersects(poly, cells)
         rows, cols = rows[touched], cols[touched]
+        # Każda dotknięta komórka wymaga czterech poprawnych węzłów siatki.
         nr = rows[:, None] + np.array([0, 0, 1, 1])
         nc = cols[:, None] + np.array([0, 1, 0, 1])
         if not self.valid[nr, nc].all():
@@ -44,6 +66,17 @@ class GroundGrid:
 
 @dataclass
 class BuildingGround:
+    """Łączy siatki podłoża i tożsamość powierzchni użytej w eksporcie.
+
+    Attributes:
+        rect: Lokalny prostokąt całego obszaru w metrach.
+        height_origin: Wysokość odejmowana od wysokości bezwzględnych, w metrach.
+        digest: SHA manifestu powierzchni.
+        kind: Rodzaj powierzchni: terrain lub city.
+        grids: Siatki wszystkich poziomów szczegółowości.
+        area: Suma geometryczna prostokątów dostępnego terenu.
+    """
+
     rect: tuple
     height_origin: float
     digest: str
@@ -52,6 +85,18 @@ class BuildingGround:
     area: object
 
     def minimum(self, polygon):
+        """Znajduje wspólną bezpieczną podstawę bryły dla siatek terenu.
+
+        Minimum po wszystkich LOD zapobiega unoszeniu podstawy przy zmianie
+        szczegółowości terenu.
+
+        Args:
+            polygon: Lokalny obrys z zachowanymi otworami.
+
+        Returns:
+            Najmniejsza skończona wysokość w metrach albo None przy braku pokrycia lub
+            NoData.
+        """
         minimum = math.inf
         for grid in self.grids:
             value = grid.minimum(polygon)
@@ -62,6 +107,14 @@ class BuildingGround:
 
 
 def city_bbox(path: Path) -> list[float]:
+    """Wyznacza obwiednię źródłową kafelków miasta.
+
+    Args:
+        path: Ścieżka do manifestu city.json.
+
+    Returns:
+        Lista [xmin, ymin, xmax, ymax] w źródłowym EPSG:2180.
+    """
     m = validate_city_manifest(json.loads(Path(path).read_text()))
     boxes = np.asarray([t["source_bbox"] for t in m["tiles"]], dtype=float)
     return [
@@ -73,6 +126,19 @@ def city_bbox(path: Path) -> list[float]:
 
 
 def load_ground(terrain_manifest, bbox, city_manifest=None) -> BuildingGround:
+    """Wczytuje siatki powierzchni potrzebne do osadzenia budynków.
+
+    Args:
+        terrain_manifest: Manifest wycinka terenu; używany bez city_manifest.
+        bbox: Oczekiwane granice wycinka w EPSG:2180.
+        city_manifest: Opcjonalny manifest miasta, wybierany zamiast wycinka.
+
+    Returns:
+        BuildingGround z siatkami, maskami, datum i hashem powierzchni.
+
+    Raises:
+        ValueError: Manifest, maska, wysokości albo SHA plików miasta są niepoprawne.
+    """
     if city_manifest is None:
         path = Path(terrain_manifest)
         m = _load_terrain(path, bbox)

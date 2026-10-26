@@ -29,7 +29,24 @@ logger = logging.getLogger(__name__)
 
 
 def simulate_demo_pair(net, cfg, routes, shocks, seed):
-    """Te same losowania i granice; zakłócenie dodawane tylko do pola u."""
+    """Symuluje bazę i zakłócenie na wspólnych losowaniach.
+
+    Zakłócenie zmienia wyłącznie pole u. Te same losowania i stany wejścia pozwalają
+    przypisać różnicę interwencji, ale jedna para nie daje estymacji niepewności.
+
+    Args:
+        net: Sieć dnia z łańcuchami kursów.
+        cfg: Konfiguracja chronological-v1.
+        routes: Wybrane identyfikatory linii.
+        shocks: Interwencje na skierowanych odcinkach i oknach rozkładowych.
+        seed: Wspólne ziarno losowań pary.
+
+    Returns:
+        Słownik base/plus120 -> (zdarzenia, metadane) ze wspólnym scenario_pair_id.
+
+    Raises:
+        ValueError: Model nie jest chronologiczny albo nie ma eksponowanych kursów.
+    """
     if cfg.model.variant != "chronological-v1":
         raise ValueError("pokaz wymaga chronological-v1")
     selected = select_trips(net, routes)
@@ -72,6 +89,7 @@ def simulate_demo_pair(net, cfg, routes, shocks, seed):
 
 
 def main():
+    """Uruchamia CLI scenario demo."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", default="2026-10-14")
     parser.add_argument("--seed", type=int, default=0)

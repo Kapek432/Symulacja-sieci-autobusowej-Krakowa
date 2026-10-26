@@ -30,6 +30,13 @@ logger = logging.getLogger("calibrate_interactions")
 
 
 def write_variant(path, model, policy):
+    """Zapisuje konfigurację modelu z jawną polityką interakcji.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+        model: Konfiguracja modelu symulacji.
+        policy: Jawna polityka interakcji modelu.
+    """
     raw = asdict(model)
     raw["periods"] = raw["model"].pop("periods")
     raw["interaction_policy"] = asdict(policy)
@@ -39,6 +46,17 @@ def write_variant(path, model, policy):
 
 
 def load_variant(path):
+    """Odtwarza model i obowiązkową politykę interakcji z YAML.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+
+    Returns:
+        Para konfiguracja symulacji i polityka interakcji.
+
+    Raises:
+        ValueError: Wariant wymaga jawnej polityki interakcji.
+    """
     raw = yaml.safe_load(path.read_text())
     if "interaction_policy" not in raw:
         raise ValueError("wariant wymaga jawnej polityki interakcji")
@@ -137,6 +155,23 @@ def _render(table, directory):
 
 
 def calibrate(snapshot, fit, directory, config_path, *, resume=False):
+    """Porównuje warianty interakcji przy ustalonych parametrach bazowych.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        fit: Katalog źródłowego dopasowania.
+        directory: Katalog artefaktów eksperymentu.
+        config_path: Ścieżka pliku konfiguracji eksperymentu.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+
+    Returns:
+        Ścieżka raportu z decyzją i diagnostyką wariantów.
+
+    Raises:
+        ValueError: Raport jest niezmienny; użyj --verify; wymagane jawne --resume;
+            niepoprawny projekt interakcji; wymagana zgodna migawka i baseline gamma=0;
+            dodatkowe seedy muszą być rozłączne; źródłowy score nie jest odtwarzany.
+    """
     if (directory / "report").exists():
         raise ValueError("raport jest niezmienny; użyj --verify")
     if directory.exists() and not resume:
@@ -368,6 +403,11 @@ def calibrate(snapshot, fit, directory, config_path, *, resume=False):
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Warunkowe gamma route/stop i sweep blokowania; bez fitu na valid.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--fit", type=Path)

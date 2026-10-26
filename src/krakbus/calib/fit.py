@@ -30,6 +30,17 @@ logger = logging.getLogger("calibrate_route")
 
 
 def parameter_values(config: SimConfig) -> dict[str, float]:
+    """Spłaszcza lokalne parametry modelu bez warstw poszczególnych linii.
+
+    Args:
+        config: Konfiguracja symulacji z parametrami modelu.
+
+    Returns:
+        Parametry drift.*, eta.* i loop.* w jednostkach konfiguracji.
+
+    Raises:
+        ValueError: Model ma routes; użyj RouteSpace lub CorridorSpace.
+    """
     if config.model.routes:
         raise ValueError("model ma routes; użyj RouteSpace lub CorridorSpace")
     m = config.model
@@ -41,6 +52,19 @@ def parameter_values(config: SimConfig) -> dict[str, float]:
 
 
 def apply_parameters(config: SimConfig, values: dict[str, float]) -> SimConfig:
+    """Tworzy konfigurację z pełnym zestawem lokalnych parametrów.
+
+    Args:
+        config: Konfiguracja symulacji z parametrami modelu.
+        values: Słownik lokalnych parametrów drift.*, eta.* i loop.* zgodny z
+            kluczami parameter_values(config).
+
+    Returns:
+        Nowa konfiguracja z uzupełnionymi parametrami drift, eta i loop.
+
+    Raises:
+        ValueError: Niepełny lub nieznany zestaw parametrów lokalnych.
+    """
     if set(values) != set(parameter_values(config)):
         raise ValueError("niepełny lub nieznany zestaw parametrów lokalnych")
     m = config.model
@@ -56,22 +80,53 @@ def apply_parameters(config: SimConfig, values: dict[str, float]) -> SimConfig:
 
 
 def sampler_trial_seed(master_seed: int, trial_number: int) -> int:
-    """Osobny deterministyczny strumień dla pary, bez nakładania przez sumowanie."""
+    """Wyprowadza seed próby z pary seed nadrzędny i numer próby.
+
+    Osobny deterministyczny strumień dla pary, bez nakładania przez sumowanie.
+
+    Args:
+        master_seed: Nieujemny nadrzędny seed samplera.
+        trial_number: Numer próby liczony od zera.
+
+    Returns:
+        Seed uzyskany przez SeedSequence, bez sumowania składników.
+
+    Raises:
+        ValueError: Seedy i numery prób muszą być nieujemne.
+    """
     if master_seed < 0 or trial_number < 0:
         raise ValueError("seedy i numery prób muszą być nieujemne")
     return int(np.random.SeedSequence([master_seed, trial_number]).generate_state(1)[0])
 
 
 class LocalSpace:
+    """Adapter płaskich parametrów lokalnych pilota kalibracji.
+
+    Attributes:
+        stage: Identyfikator etapu zapisywany w kontrakcie badania.
+    """
+
     stage = "pilot-local"
     values = staticmethod(parameter_values)
     apply = staticmethod(apply_parameters)
 
 
 class RouteSpace:
+    """Przestrzeń parametrów lokalnych jednej linii z zachowaniem warstwy globalnej.
+
+    Attributes:
+        route: Identyfikator linii objętej dopasowaniem.
+        stage: Identyfikator etapu kalibracji linii.
+    """
+
     stage = "route-local"
 
     def __init__(self, route):
+        """Ustala linię, której parametry lokalne podlegają dopasowaniu.
+
+        Args:
+            route: Identyfikator linii konwertowany na tekst.
+        """
         self.route = str(route)
 
     def _flat(self, config):
@@ -88,9 +143,26 @@ class RouteSpace:
         )
 
     def values(self, config):
+        """Odczytuje wartości parametrów aktywnych w tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+
+        Returns:
+            Słownik nazw i fizycznych wartości parametrów.
+        """
         return parameter_values(self._flat(config))
 
     def apply(self, config, values):
+        """Tworzy konfigurację z wartościami parametrów tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+            values: Słownik lokalnych parametrów drift.*, eta.* i loop.* dla linii.
+
+        Returns:
+            Konfiguracja z zastosowanymi parametrami przestrzeni.
+        """
         local = apply_parameters(self._flat(config), values).model
         return replace(
             config,
@@ -108,6 +180,17 @@ class RouteSpace:
 
 @contextmanager
 def exclusive_run(path: Path):
+    """Chroni katalog eksperymentu nieblokującą blokadą procesu.
+
+    Args:
+        path: Katalog eksperymentu, którego sąsiedni plik .lock ma być zablokowany.
+
+    Yields:
+        None: Okres posiadania blokady, zwalnianej także po wyjątku.
+
+    Raises:
+        ValueError: Eksperyment jest już uruchomiony.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     with (path.parent / ("." + path.name + ".lock")).open("a") as lock:
         try:
@@ -132,6 +215,7 @@ def _export(study, output, context, objective, baseline_value, space):
         for t in study.trials
     ]
     atomic_write_parquet(pd.DataFrame(rows), output / "trials.parquet")
+    # Zwycięża najmniejsza odległość na treningu; valid nie uczestniczy w wyborze.
     best = study.best_trial
     fitted = space.apply(context.sim_config, best.params)
     cfg = {
@@ -174,6 +258,30 @@ def fit_study(
     resume: bool,
     space=None,
 ) -> dict:
+    """Dopasowuje parametry Optuną z trwałą historią i zamrożonym celem.
+
+    Args:
+        context: Kontekst z utrwalonym wsparciem, sieciami i warunkami brzegowymi.
+        objective: Funkcja celu z referencją, skalami i wagami zamrożonymi na calib.
+        settings: Ustawienia statystyk lub eksperymentu dla danego etapu.
+        contract: Utrwalony kontrakt danych, kodu i ustawień dopasowania.
+        output: Katalog docelowy artefaktów.
+        trials: Łączny budżet prób, obejmujący baseline.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+        space: Przestrzeń udostępniająca odczyt i zastosowanie parametrów.
+
+    Returns:
+        Wynik najlepszego trialu, baseline, poprawa i liczba prób.
+
+    Raises:
+        ValueError: Budżet obejmuje co najmniej baseline; katalog istnieje; wymagane
+            jawne --resume; brak przygotowanego eksperymentu do resume; bounds muszą
+            pokrywać dokładnie parametry lokalne; niepoprawne bounds wskazanego
+            elementu; baseline poza bounds wskazanego elementu; budżet mniejszy od
+            zapisanej liczby trialów; model routes wymaga jawnej przestrzeni
+            dopasowania; zmieniony kontrakt; wymagany nowy eksperyment; zmieniony
+            kontrakt objective.
+    """
     if space is None:
         if context.sim_config.model.routes:
             routes = getattr(context, "routes", [])
@@ -264,6 +372,7 @@ def fit_study(
             study.tell(trial.number, state=TrialState.FAIL)
         if trials < len(study.trials):
             raise ValueError("budżet mniejszy od zapisanej liczby trialów")
+        # Seed zależy od numeru próby, więc wznowienie nie wymaga stanu generatora TPE.
         while len(study.trials) < trials:
             number = len(study.trials)
             study.sampler = TPESampler(
@@ -314,6 +423,11 @@ def fit_study(
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Uruchamia interfejs CLI: Trwały fit lokalny Optuny: kontrakt, baseline, checkpoint i jawne wznowienie.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--route", required=True)

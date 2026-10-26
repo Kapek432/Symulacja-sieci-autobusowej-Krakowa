@@ -30,7 +30,7 @@ Przykład: rozkładowy przejazd trwa 60 s, a model proponuje zmniejszenie opóź
 
 *Objaśnienie ustne: „Nie pozwalamy autobusowi przyjechać przed odjazdem. Jedna sekunda jest zabezpieczeniem, a nie czasem przejazdu wyznaczonym z danych.”*
 
-**Implementacja przejazdu i minimum czasu:** [`chronological_increment`](../../../src/krakbus/sim/model.py#L10) ogranicza przyrost przez `max(step, min_travel_s - travel_s)`, co w przykładzie daje `max(-80, 1 - 60) = -59`. [`base_increments`](../../../src/krakbus/sim/model.py#L23) składa dryf, efekt dnia, wspólne zakłócenie i szum. [`run_simpy`](../../../src/krakbus/sim/engine.py#L19) dodaje ewentualny składnik gamma i stosuje ograniczenie przed aktualizacją opóźnienia.
+**Implementacja przejazdu i minimum czasu:** [`chronological_increment`](../../../src/krakbus/sim/model.py#L10) ogranicza przyrost przez `max(step, min_travel_s - travel_s)`, co w przykładzie daje `max(-80, 1 - 60) = -59`. [`base_increments`](../../../src/krakbus/sim/model.py#L31) składa dryf, efekt dnia, wspólne zakłócenie i szum. [`run_simpy`](../../../src/krakbus/sim/engine.py#L19) dodaje ewentualny składnik gamma i stosuje ograniczenie przed aktualizacją opóźnienia.
 
 **Odjazd kolejnego kursu tego samego pojazdu:**
 
@@ -40,7 +40,7 @@ $$
 
 $L_i$ to rozkładowy postój na pętli, $\ell_{\min}$ - minimalny postój, a $\delta$ - resztkowe opóźnienie startu. Zapas może pochłonąć opóźnienie; gdy jest niewystarczający, część przechodzi na następny kurs, również w przeciwnym kierunku.
 
-**Implementacja pętli i losowań:** [`loop_departure`](../../../src/krakbus/sim/model.py#L51) realizuje bezpośrednio powyższe maksimum. [`draw_noise`](../../../src/krakbus/sim/noise.py#L43) przygotowuje losowania efektu dnia, wspólnego zakłócenia, szumu indywidualnego i resztkowego opóźnienia startu. [`chain_order`](../../../src/krakbus/sim/network.py#L106) ustala kolejność kursów w blokach.
+**Implementacja pętli i losowań:** [`loop_departure`](../../../src/krakbus/sim/model.py#L68) realizuje bezpośrednio powyższe maksimum. [`draw_noise`](../../../src/krakbus/sim/noise.py#L55) przygotowuje losowania efektu dnia, wspólnego zakłócenia, szumu indywidualnego i resztkowego opóźnienia startu. [`chain_order`](../../../src/krakbus/sim/network.py#L155) ustala kolejność kursów w blokach.
 
 *Do powiedzenia krótko: „Model pamięta opóźnienie z poprzedniego przystanku i poprzedniego kursu - kolejne odjazdy nie są niezależnymi losowaniami.”*
 
@@ -65,8 +65,8 @@ Dopasowujemy obserwacje do właściwej wersji rozkładu i dnia obsługi, a nast�
 ### Odnośniki do kodu danych
 
 - [`logger_autobusy.main`](../../../sandbox/gtfs-experiments/logger_autobusy.py#L237) - pętla zbierania danych; [`parse_vehicle_positions`](../../../sandbox/gtfs-experiments/logger_autobusy.py#L94) - odczyt pozycji.
-- [`load_schedule`](../../../src/krakbus/ingest/gtfs_versions.py#L175) - łączenie wersji GTFS; [`assign_service_date`](../../../src/krakbus/ingest/gtfs_versions.py#L241) - przypisanie dnia obsługi.
-- [`build_events`](../../../src/krakbus/observed/events.py#L158) - wyznaczanie zdarzeń; [`build_chains`](../../../src/krakbus/observed/chains.py#L64) - łączenie obserwowanych kursów w łańcuchy.
+- [`load_schedule`](../../../src/krakbus/ingest/gtfs_versions.py#L189) - łączenie wersji GTFS; [`assign_service_date`](../../../src/krakbus/ingest/gtfs_versions.py#L259) - przypisanie dnia obsługi.
+- [`build_events`](../../../src/krakbus/observed/events.py#L220) - wyznaczanie zdarzeń; [`build_chains`](../../../src/krakbus/observed/chains.py#L67) - łączenie obserwowanych kursów w łańcuchy.
 
 ## 3. Jak dopasowujemy parametry - 2:00-4:00
 
@@ -100,12 +100,12 @@ Parametry wybieramy na dniach kalibracyjnych. Potem oceniamy zamrożony model na
 
 ### Odnośniki do kodu kalibracji
 
-- [`build_snapshot`](../../../src/krakbus/calib/prepare.py#L64) - przygotowanie wersjonowanej migawki wejść z podziałem dni.
-- [`summarize_canonical`](../../../src/krakbus/calib/summary.py#L186) - statystyki porównywane między obserwacjami i symulacją.
-- [`freeze_objective`](../../../src/krakbus/calib/objective.py#L54) - wybór aktywnych cech, skal i wag; [`FrozenObjective.distance`](../../../src/krakbus/calib/objective.py#L16) - ważona suma bezwzględnych różnic statystyk podzielonych przez skale.
-- [`fit_study`](../../../src/krakbus/calib/fit.py#L166) - pętla Optuny: propozycja parametrów, ocena symulacji i zapis wyniku próby; [`RouteSpace`](../../../src/krakbus/calib/fit.py#L71) - lokalna przestrzeń parametrów linii.
-- [`CalibrationContext.evaluate`](../../../src/krakbus/calib/context.py#L81) - symulacje dla dni i seedów oraz agregacja statystyk; ta ścieżka używa silnika fast przy gamma=0. Referencyjny DES pokazu jest uruchamiany w SimPy.
-- [`validate_run`](../../../src/krakbus/calib/validation.py#L135) - ocena zamrożonego fitu na osobnych danych walidacyjnych.
+- [`build_snapshot`](../../../src/krakbus/calib/prepare.py#L83) - przygotowanie wersjonowanej migawki wejść z podziałem dni.
+- [`summarize_canonical`](../../../src/krakbus/calib/summary.py#L252) - statystyki porównywane między obserwacjami i symulacją.
+- [`freeze_objective`](../../../src/krakbus/calib/objective.py#L84) - wybór aktywnych cech, skal i wag; [`FrozenObjective.distance`](../../../src/krakbus/calib/objective.py#L23) - ważona suma bezwzględnych różnic statystyk podzielonych przez skale.
+- [`fit_study`](../../../src/krakbus/calib/fit.py#L250) - pętla Optuny: propozycja parametrów, ocena symulacji i zapis wyniku próby; [`RouteSpace`](../../../src/krakbus/calib/fit.py#L114) - lokalna przestrzeń parametrów linii.
+- [`CalibrationContext.evaluate`](../../../src/krakbus/calib/context.py#L125) - symulacje dla dni i seedów oraz agregacja statystyk; ta ścieżka używa silnika fast przy gamma=0. Referencyjny DES pokazu jest uruchamiany w SimPy.
+- [`validate_run`](../../../src/krakbus/calib/validation.py#L165) - ocena zamrożonego fitu na osobnych danych walidacyjnych.
 
 To odnośniki do istniejącego pipeline'u. Zgodność celu, cache i konfiguracji z nowym eksperymentem chronological-v1 wymaga sprawdzenia w #66; sam odnośnik nie oznacza, że ponowna kalibracja została wykonana.
 
@@ -138,7 +138,7 @@ To odnośniki do istniejącego pipeline'u. Zgodność celu, cache i konfiguracji
 2. W Pythonie/SimPy uruchamiamy model z nowo dopasowanymi parametrami, ustalonym seedem oraz opisanym warunkiem początkowym/brzegowym. Powstają zdarzenia przyjazdów i odjazdów z opóźnieniami; wynik jednego kursu wpływa na następny w jego bloku.
 3. Eksporter wyznacza pozycję pomiędzy zdarzeniami na geometrii trasy i zapisuje replay. Unity odtwarza eksport, nie dopasowuje parametrów ani nie oblicza DES.
 
-**Implementacja tworzenia i odtwarzania DES:** [`simulate`](../../../src/krakbus/sim/run.py#L92) wybiera silnik i przygotowuje przebieg, a [`to_events`](../../../src/krakbus/sim/run.py#L66) zapisuje czasy jako rozkład + opóźnienie. [`build_positions`](../../../src/krakbus/viz/des_replay.py#L17) przekształca zdarzenia na pozycje na trasie i kontroluje spójność eksportu. Po stronie Unity [`VehicleTrack.Sample`](../../../unity/Assets/Scripts/Core/VehicleTrack.cs#L38) odczytuje/interpoluje trajektorię na zegarze replayu, a [`BusFleet.Tick`](../../../unity/Assets/Scripts/Runtime/BusFleet.cs#L61) aktualizuje widoki floty.
+**Implementacja tworzenia i odtwarzania DES:** [`simulate`](../../../src/krakbus/sim/run.py#L114) wybiera silnik i przygotowuje przebieg, a [`to_events`](../../../src/krakbus/sim/run.py#L76) zapisuje czasy jako rozkład + opóźnienie. [`build_positions`](../../../src/krakbus/viz/des_replay.py#L17) przekształca zdarzenia na pozycje na trasie i kontroluje spójność eksportu. Po stronie Unity [`VehicleTrack.Sample`](../../../unity/Assets/Scripts/Core/VehicleTrack.cs#L38) odczytuje/interpoluje trajektorię na zegarze replayu, a [`BusFleet.Tick`](../../../unity/Assets/Scripts/Runtime/BusFleet.cs#L61) aktualizuje widoki floty.
 
 **Konfiguracja, run_id, seed, data oraz warunek brzegowy nowego przebiegu:** **[UZUPEŁNIĆ PO KALIBRACJI I EKSPORCIE]**. Nie przedstawiać starego eksportu jako wyniku strojenia z 28.10. Aktualizację eksportu uzgodnimy osobno; issue #66 dotyczy kalibracji i jej oceny.
 
@@ -157,7 +157,7 @@ W implementacji dostępne są dwa sposoby ustalenia stanu na granicy:
 
 Wybrany sposób i źródło danych zapisujemy w konfiguracji przebiegu. Nie wolno opisywać wyniku jako niezależnej prognozy, jeśli na wejściu wykorzystano obserwacje, które nie byłyby dostępne w chwili prognozowania. Dla danego zakresu może nie być kursów wymagających takiego warunku brzegowego.
 
-**Implementacja warunku brzegowego:** [`boundary_starts`](../../../src/krakbus/sim/boundary.py#L18) wykrywa kursy z poprzednikiem spoza wybranego zakresu i wyznacza ich opóźnienie wejściowe z obserwacji poprzednika oraz reguły pętli albo z `noise.delta`. W [procesie `vehicle` silnika SimPy](../../../src/krakbus/sim/engine.py#L53) kurs bez symulowanego poprzednika dostaje `starts.get(p, noise.delta[p])`; dla poprzednika obecnego w symulacji działa `loop_departure`. Różnica dotyczy źródła stanu wejściowego, a nie sposobu rysowania mapy.
+**Implementacja warunku brzegowego:** [`boundary_starts`](../../../src/krakbus/sim/boundary.py#L26) wykrywa kursy z poprzednikiem spoza wybranego zakresu i wyznacza ich opóźnienie wejściowe z obserwacji poprzednika oraz reguły pętli albo z `noise.delta`. W [procesie `vehicle` silnika SimPy](../../../src/krakbus/sim/engine.py#L58) kurs bez symulowanego poprzednika dostaje `starts.get(p, noise.delta[p])`; dla poprzednika obecnego w symulacji działa `loop_departure`. Różnica dotyczy źródła stanu wejściowego, a nie sposobu rysowania mapy.
 
 **Warunek zastosowany w nowym przebiegu i liczba kursów na granicy:** **[UZUPEŁNIĆ PO KALIBRACJI I EKSPORCIE]**.
 

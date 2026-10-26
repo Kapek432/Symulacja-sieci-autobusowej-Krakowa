@@ -1,10 +1,14 @@
 """Komenda `propose-split`: robocza propozycja podzialu dni na kalibracje i walidacje.
 
-Warstwy to typ dnia (roboczy, sobota, niedziela) razy pokolenie rozkladu, ktore obsluzylo dzien
-(dominujacy prefiks `service_id`). W kazdej warstwie dni walidacyjne sa rozlozone rownomiernie
-w czasie, zeby obie czesci mialy rozne dni tygodnia, a kazda warstwa z co najmniej dwoma dniami
+Warstwy to typ dnia (roboczy, sobota, niedziela) razy pokolenie rozkladu, ktore
+obsluzylo dzien
+(dominujacy prefiks `service_id`). W kazdej warstwie dni walidacyjne sa rozlozone
+rownomiernie
+w czasie, zeby obie czesci mialy rozne dni tygodnia, a kazda warstwa z co najmniej dwoma
+dniami
 miala dzien walidacyjny.
-Wynik ma format `configs/days_split.yaml`; zamrozenie (skopiowanie do configs) nastepuje w M3.
+Wynik ma format `configs/days_split.yaml`; zamrozenie (skopiowanie do configs) nastepuje
+w M3.
 """
 
 import argparse
@@ -25,12 +29,29 @@ logger = logging.getLogger("propose_split")
 
 
 def day_type(service_date: str) -> str:
+    """Klasyfikuje datę obsługi jako dzień roboczy, sobotę lub niedzielę.
+
+    Args:
+        service_date: Data obsługi YYYY-MM-DD.
+
+    Returns:
+        Etykieta `roboczy`, `sobota` albo `niedziela` według dnia tygodnia.
+    """
     dow = pd.Timestamp(service_date).dayofweek
     return "roboczy" if dow < 5 else ("sobota" if dow == 5 else "niedziela")
 
 
 def day_generations(ev: pd.DataFrame) -> pd.Series:
-    """Dominujace pokolenie rozkladu (prefiks daty `service_id`) w kazdym dniu obslugi."""
+    """Dominujace pokolenie rozkladu (prefiks daty `service_id`) w kazdym dniu obslugi.
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+
+    Returns:
+        Dominujące pokolenie GTFS według daty obsługi; uwzględnia tylko obecne
+        identyfikatory usług.
+    """
     gen = ev["service_id"].astype("string").str.split("_").str[0]
     return gen.groupby(ev["service_date"].astype("string")).agg(
         lambda s: s.value_counts().idxmax()
@@ -38,6 +59,7 @@ def day_generations(ev: pd.DataFrame) -> pd.Series:
 
 
 def _valid_positions(n: int, valid_fraction: float) -> set[int]:
+    # Zaokrąglenie half-up ustala liczebność; środki równych przedziałów rozkładają dni w czasie.
     n_valid = int(n * valid_fraction + 0.5)
     return {int((k + 0.5) * n / n_valid) for k in range(n_valid)}
 
@@ -46,12 +68,15 @@ def propose_split(generations: pd.Series, valid_fraction: float) -> pd.DataFrame
     """Rola (`calib` / `valid`) kazdego dnia w warstwach typ dnia x pokolenie.
 
     Args:
-        generations: pokolenie rozkladu indeksowane data YYYY-MM-DD (tylko dni do podzialu).
-        valid_fraction: docelowy udzial dni walidacyjnych w warstwie; warstwa z jednym dniem
+        generations: pokolenie rozkladu indeksowane data YYYY-MM-DD (tylko dni do
+            podzialu).
+        valid_fraction: docelowy udzial dni walidacyjnych w warstwie; warstwa z jednym
+            dniem
             przy udziale < 0.5 trafia w calosci do kalibracji.
 
     Returns:
-        Ramka z kolumnami `service_date`, `day_type`, `generation`, `role`, posortowana po dacie.
+        Ramka z kolumnami `service_date`, `day_type`, `generation`, `role`, posortowana
+        po dacie.
     """
     t = pd.DataFrame(
         {
@@ -69,7 +94,15 @@ def propose_split(generations: pd.Series, valid_fraction: float) -> pd.DataFrame
 
 
 def split_yaml(split: pd.DataFrame, excluded: list[str]) -> str:
-    """Tekst w formacie `days_split.yaml` (klucze `calib`, `valid`, `excluded`)."""
+    """Tekst w formacie `days_split.yaml` (klucze `calib`, `valid`, `excluded`).
+
+    Args:
+        split: Ramka dat z kolumnami `service_date` i `role`.
+        excluded: Daty YYYY-MM-DD trwale wyłączone z podziału.
+
+    Returns:
+        Dokument YAML zawierający daty `calib`, `valid` i `excluded`.
+    """
     body = {
         CALIB: split.loc[split["role"] == CALIB, "service_date"].tolist(),
         VALID: split.loc[split["role"] == VALID, "service_date"].tolist(),

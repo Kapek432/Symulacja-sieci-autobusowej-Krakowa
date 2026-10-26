@@ -42,6 +42,18 @@ def _digest(payload):
 
 @dataclass
 class ModelEvaluator:
+    """Ocena punktu czułości z ustalonym wsparciem i seedami.
+
+    Attributes:
+        context: Kontekst symulacji i statystyk.
+        baseline: Model stanowiący punkt odniesienia.
+        bounds: Fizyczne granice zmienianych parametrów.
+        names: Kolejność zmienianych parametrów w punkcie projektu.
+        features: Zamrożona referencja, skale i wagi cech.
+        seeds: Wspólne seedy replikacji dla wszystkich punktów.
+        routes: Linie korytarza objęte oceną.
+    """
+
     context: CalibrationContext
     baseline: object
     bounds: dict
@@ -51,6 +63,14 @@ class ModelEvaluator:
     routes: tuple
 
     def __call__(self, point):
+        """Ocenia punkt Morrisa po przeliczeniu go na fizyczne parametry korytarza.
+
+        Args:
+            point: Wektor współrzędnych [0, 1] w kolejności names.
+
+        Returns:
+            Wektor odległości, wkładów rodzin i podpisanych reszt cech.
+        """
         model = CorridorSpace(self.routes).apply(
             self.baseline, physical_values(self.names, point, self.bounds)
         )
@@ -67,7 +87,26 @@ def _evaluate_worker(point):
 
 
 def evaluate_project(x, output_names, evaluate, directory, *, executor=None):
-    """Checkpoints are written by the parent; completion order cannot change row order."""
+    """Ocenia punkty projektu z trwałymi checkpointami i stałą kolejnością.
+
+    Checkpointy zapisuje proces nadrzędny; kolejność ukończenia nie zmienia kolejności
+    wierszy.
+
+    Args:
+        x: Macierz punktów projektu w kolejności oceny.
+        output_names: Nazwy wyjść odpowiadające kolumnom wyników.
+        evaluate: Funkcja oceniająca pojedynczy punkt projektu.
+        directory: Katalog artefaktów eksperymentu.
+        executor: Opcjonalny executor procesów; None oznacza ocenę sekwencyjną.
+
+    Returns:
+        Macierz wyników i błędy posortowane według numeru punktu.
+
+    Raises:
+        ValueError: Niezgodny lub uszkodzony checkpoint; niepoprawne wartości
+            checkpoint; niekompletne wyjścia punktu.
+    """
+    # Błędy pozostają w przypisanych wierszach; usunięcie punktu zniszczyłoby trajektorię Morrisa.
     points = directory / "points"
     points.mkdir(parents=True, exist_ok=True)
     values = np.full((len(x), len(output_names)), np.nan)
@@ -154,6 +193,17 @@ def evaluate_project(x, output_names, evaluate, directory, *, executor=None):
 
 
 def render_ranking(indices, features, work, *, scope="global"):
+    """Zapisuje wykresy rankingu czułości funkcji celu i rodzin cech.
+
+    Args:
+        indices: Tabela indeksów czułości według parametru i wyjścia.
+        features: Tabela cech indeksowana nazwą, ze skalami i wagami z calib.
+        work: Katalog roboczy wykresów i odtworzonych plików.
+        scope: Zakres screeningu global albo local.
+
+    Returns:
+        Mapowanie nazw artefaktów na pliki wykresów.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -191,6 +241,19 @@ def render_ranking(indices, features, work, *, scope="global"):
 
 
 def evaluation_seeds(training, requested):
+    """Weryfikuje dodatkowe seedy oceny rozłączne z seedami treningowymi.
+
+    Args:
+        training: Seedy użyte do dopasowania.
+        requested: Żądane dodatkowe seedy oceny.
+
+    Returns:
+        Lista seedów oceny po sprawdzeniu unikalności i rozłączności.
+
+    Raises:
+        ValueError: Wymagane unikalne nieujemne całkowite seedy oceny; dodatkowe seedy
+            muszą być rozłączne z treningiem.
+    """
     seeds = training if requested is None else requested
     if (
         not seeds
@@ -204,6 +267,24 @@ def evaluation_seeds(training, requested):
 
 
 def screen(snapshot, fit, directory, options, *, resume=False):
+    """Przeprowadza globalny lub lokalny screening Morrisa na danych calib.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        fit: Katalog źródłowego dopasowania.
+        directory: Katalog artefaktów eksperymentu.
+        options: Ustawienia projektu i progów diagnostycznych.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+
+    Returns:
+        Ścieżka raportu czułości z kompletnym projektem i checkpointami.
+
+    Raises:
+        ValueError: Raport jest niezmienny; użyj --verify lub nowego katalogu; katalog
+            istnieje; wymagane jawne --resume; brak prepared do wznowienia; inna migawka
+            niż w ficie; nieznany scope; niezgodna przestrzeń parametrów; workers musi
+            być dodatnią liczbą całkowitą; score środka różni się od wybranego trialu.
+    """
     report_path = directory / "report"
     if report_path.exists():
         raise ValueError("raport jest niezmienny; użyj --verify lub nowego katalogu")
@@ -366,6 +447,11 @@ def screen(snapshot, fit, directory, options, *, resume=False):
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Screening Morrisa na calib z trwałym checkpointem i frozen objective.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--fit", type=Path)

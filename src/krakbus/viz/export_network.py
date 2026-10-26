@@ -40,7 +40,8 @@ def read_gtfs(zip_path: Path) -> dict[str, pd.DataFrame]:
         Slownik `stops`, `trips`, `stop_times`, `shapes` -> ramki.
 
     Raises:
-        ValueError: Gdy w archiwum brakuje ktoregos z plikow (komunikat zawiera jego nazwe).
+        ValueError: Gdy w archiwum brakuje ktoregos z plikow (komunikat zawiera jego
+            nazwe).
     """
     out: dict[str, pd.DataFrame] = {}
     with zipfile.ZipFile(zip_path) as z:
@@ -210,7 +211,15 @@ def build_network(
 
 
 def write_network(net: dict, out_dir: Path) -> Path:
-    """Zapisuje `network.json` (UTF-8, bez BOM) w `out_dir`."""
+    """Zapisuje graf sieci w pliku network.json.
+
+    Args:
+        net: Słownik meta/stops/segments z build_network.
+        out_dir: Katalog docelowy.
+
+    Returns:
+        Ścieżka do zapisanego pliku UTF-8.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "network.json"
     path.write_text(
@@ -220,7 +229,7 @@ def write_network(net: dict, out_dir: Path) -> Path:
 
 
 def main() -> None:
-    """Punkt wejscia `uv run export-network`."""
+    """Uruchamia CLI export network."""
     parser = argparse.ArgumentParser(
         description="Eksport grafu sieci dla Unity (kontrakt v1)"
     )

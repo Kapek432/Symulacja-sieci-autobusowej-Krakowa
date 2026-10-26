@@ -9,6 +9,17 @@ from krakbus.calib.fit import RouteSpace
 
 
 def route_descriptors(networks):
+    """Oblicza cechy linii wyłącznie z rozkładów GTFS.
+
+    Args:
+        networks: Mapowanie dat obsługi na sieci GTFS.
+
+    Returns:
+        Tabela median odstępów i czasów kursów w sekundach oraz liczebności.
+
+    Raises:
+        ValueError: Brak sieci GTFS; niepoprawny czas kursu GTFS.
+    """
     frames = [
         net.trips.reset_index().assign(service_date=day)
         for day, net in networks.items()
@@ -38,6 +49,20 @@ def route_descriptors(networks):
 
 
 def group_plan(features, training_routes, excluded_routes):
+    """Wyznacza grupy częstotliwości z progiem obliczonym tylko na treningu.
+
+    Args:
+        features: Tabela cech indeksowana nazwą, ze skalami i wagami z calib.
+        training_routes: Linie dopuszczone do treningu.
+        excluded_routes: Linie wyłączone z treningu.
+
+    Returns:
+        Próg w sekundach, przypisania grup i rozłączne role linii.
+
+    Raises:
+        ValueError: Pusty trening lub użycie linii walidacyjnej; brak jednoznacznych
+            cech GTFS linii treningowych.
+    """
     training = sorted(set(map(str, training_routes)))
     excluded = sorted(set(map(str, excluded_routes)))
     if not training or set(training) & set(excluded):
@@ -50,6 +75,7 @@ def group_plan(features, training_routes, excluded_routes):
         dtype=float, na_value=np.nan
     )
     finite = values[np.isfinite(values) & (values > 0)]
+    # Próg pochodzi tylko z treningu; przypisanie wyłączonych linii używa ich metadanych GTFS.
     cutoff = float(np.median(finite)) if len(finite) else None
     assignments = {}
     for route, row in features.iterrows():
@@ -82,11 +108,25 @@ def group_plan(features, training_routes, excluded_routes):
 
 @dataclass(frozen=True)
 class GroupSpace:
+    """Przestrzeń parametrów wspólnych dla członków poszczególnych grup.
+
+    Attributes:
+        members: Mapowanie grup na rozłączne, niepuste zbiory linii treningowych.
+        excluded_routes: Linie niedopuszczone do dopasowania grup.
+        stage: Identyfikator roboczego etapu pooling.
+    """
+
     members: dict
     excluded_routes: tuple = ()
     stage = "group-pooling-provisional"
 
     def __post_init__(self):
+        """Normalizuje członkostwo grup i sprawdza rozłączność ról linii.
+
+        Raises:
+            ValueError: Puste grupy, niedozwolone nazwy, duplikaty linii lub linie
+                wyłączone.
+        """
         members = {
             str(group): tuple(map(str, routes))
             for group, routes in self.members.items()
@@ -103,11 +143,20 @@ class GroupSpace:
         object.__setattr__(self, "members", members)
 
     def values(self, config):
+        """Odczytuje wartości parametrów aktywnych w tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+
+        Returns:
+            Słownik nazw i fizycznych wartości parametrów.
+        """
         result = {}
         for group, routes in self.members.items():
             locals_ = [RouteSpace(route).values(config) for route in routes]
             result.update(
                 {
+                    # Mediana inicjuje wspólny parametr, a fit wiąże go dla całej grupy.
                     f"group.{group}.{name}": float(
                         np.median([v[name] for v in locals_])
                     )
@@ -117,6 +166,19 @@ class GroupSpace:
         return result
 
     def apply(self, config, values):
+        """Tworzy konfigurację z wartościami parametrów tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+            values: Słownik skończonych parametrów group.<grupa>.<parametr>,
+                z kluczami zgodnymi z self.values(config).
+
+        Returns:
+            Konfiguracja z zastosowanymi parametrami przestrzeni.
+
+        Raises:
+            ValueError: Niepełne lub nieskończone parametry grupowe.
+        """
         if (
             set(values) != set(self.values(config))
             or not np.isfinite(list(values.values())).all()

@@ -13,6 +13,15 @@ from krakbus.validation.protocol import load_protocol
 
 @dataclass
 class ScenarioInputs:
+    """Zamrożone wejścia modelu i przygotowane rozkłady wariantów.
+
+    Attributes:
+        source: Wejścia walidacji obejmujące sieci dni, bank brzegowy i plan.
+        cfg: Konfiguracja modelu z empirycznym warunkiem brzegowym.
+        origins: Pochodzenie modeli rozwiązanych dla linii.
+        frequency: Para (dzień, nazwa wariantu) -> przygotowany FrequencyPlan.
+    """
+
     source: Inputs
     cfg: object
     origins: dict
@@ -20,22 +29,58 @@ class ScenarioInputs:
 
     @property
     def networks(self):
+        """Udostępnia sieci dni indeksowane datą obsługi ISO.
+
+        Returns:
+            Obiekt source.networks, przekazywany bez kopiowania.
+        """
         return self.source.networks
 
     @property
     def boundary(self):
+        """Udostępnia bank empirycznych opóźnień końca kursu do losowania warunku brzegowego.
+
+        Returns:
+            Obiekt source.boundary, przekazywany bez kopiowania.
+        """
         return self.source.boundary
 
     @property
     def plan(self):
+        """Udostępnia wspólny plan zdarzeń bazowej sieci dla dni eksperymentu.
+
+        Returns:
+            Obiekt source.plan, przekazywany bez kopiowania.
+        """
         return self.source.plan
 
     @property
     def fingerprints(self):
+        """Udostępnia słownik odcisków wejść używany do identyfikacji eksperymentu.
+
+        Returns:
+            Obiekt source.fingerprints, przekazywany bez kopiowania.
+        """
         return self.source.fingerprints
 
 
 def load_scenario_inputs(protocol: ScenarioProtocol, config: Path) -> ScenarioInputs:
+    """Wczytuje zamrożone modele i bank kalibracyjny oraz audytuje warianty.
+
+    Obserwacje ocenianych dni nie sterują interwencjami. Podział kalibracyjny
+    pochodzi ze snapshotu M4; aktywność linii wynika z planu każdego dnia.
+
+    Args:
+        protocol: Protokół scenariusza ze snapshotem, rejestrem, dniami i wariantami.
+        config: Ścieżka konfiguracji podstawowego protokołu walidacji.
+
+    Returns:
+        Wejścia z sieciami dni, modelami linii, bankiem brzegowym i rozkładami S3.
+
+    Raises:
+        ValueError: Nieaktywna wymagana linia, gamma dla fast, brak ekspozycji
+            lub niezgodna geometria, horyzont albo obieg wariantu.
+    """
     base = load_protocol(config)
     # M4 controls the training identity and selects the empirical calib bank.
     from krakbus.calib.snapshot import verify_snapshot

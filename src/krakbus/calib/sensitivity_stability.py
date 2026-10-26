@@ -17,6 +17,19 @@ logger = logging.getLogger("compare_sensitivity")
 
 
 def rank_metrics(first, second, top_k):
+    """Porównuje rankingi przez korelację Spearmana i część wspólną top-k.
+
+    Args:
+        first: Pierwszy raport lub ranking do porównania.
+        second: Drugi raport lub ranking do porównania.
+        top_k: Liczba czołowych parametrów rankingu.
+
+    Returns:
+        Wiersze porównania i metryki z jawną regułą rozstrzygania remisów.
+
+    Raises:
+        ValueError: Niezgodne klucze rankingu lub top_k; niepoprawne efekty rankingu.
+    """
     if (
         type(top_k) is not int
         or top_k < 1
@@ -172,6 +185,16 @@ def _effects(indices, features):
 
 
 def render_comparison(rows, metadata, work):
+    """Zapisuje wykresy zgodności dwóch rankingów czułości.
+
+    Args:
+        rows: Tabela wspólnych pozycji rankingów i efektów parametrów.
+        metadata: Metadane pochodzenia i ustawień artefaktu.
+        work: Katalog roboczy wykresów i odtworzonych plików.
+
+    Returns:
+        Mapowanie nazw artefaktów na pliki wykresów.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -221,6 +244,21 @@ def render_comparison(rows, metadata, work):
 
 
 def compare_reports(first, second, output, top_k=10):
+    """Utrwala porównanie dwóch zakończonych raportów czułości.
+
+    Args:
+        first: Pierwszy raport lub ranking do porównania.
+        second: Drugi raport lub ranking do porównania.
+        output: Katalog docelowy artefaktów.
+        top_k: Liczba czołowych parametrów rankingu.
+
+    Returns:
+        Metadane utworzonego raportu.
+
+    Raises:
+        ValueError: Raport jest niezmienny; użyj --verify lub nowego katalogu; wymagane
+            różne raporty.
+    """
     if output.exists():
         raise ValueError("raport jest niezmienny; użyj --verify lub nowego katalogu")
     if first.resolve() == second.resolve():
@@ -272,6 +310,11 @@ def compare_reports(first, second, output, top_k=10):
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Opisowa zgodność lokalnego Morrisa między grupami seedów DES.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, nargs=2)
     parser.add_argument("--output", type=Path, required=True)

@@ -21,7 +21,9 @@ def _point_at(line: np.ndarray, cum: np.ndarray, s: float) -> np.ndarray:
     return line[i] + t * (line[i + 1] - line[i])
 
 
-def _candidates(line: np.ndarray, cum: np.ndarray, stop: np.ndarray) -> list[tuple[float, float]]:
+def _candidates(
+    line: np.ndarray, cum: np.ndarray, stop: np.ndarray
+) -> list[tuple[float, float]]:
     """Kandydaci rzutu przystanku: lokalne minima odleglosci po segmentach."""
     a, b = line[:-1], line[1:]
     ab = b - a
@@ -47,21 +49,18 @@ def _candidates(line: np.ndarray, cum: np.ndarray, stop: np.ndarray) -> list[tup
 
 
 def project_stops(line: np.ndarray, stops: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Rzutuje przystanki na lamana z zachowaniem niemalejacej kolejnosci.
+    """Rzutuje uporządkowane przystanki na łamaną bez cofania po trasie.
 
-    Dla kazdego przystanku bierze kandydatow (lokalne minima odleglosci po
-    segmentach, maks. 5 najblizszych), a potem programowaniem dynamicznym
-    (Viterbi) wybiera sekwencje o najmniejszej sumie odleglosci z warunkiem
-    `s[j] >= s[j-1]`. Gdy z kandydata nie ma dozwolonego przejscia, dodawany
-    jest kandydat zastepczy w tym samym `s`.
+    Programowanie dynamiczne minimalizuje sumę błędów rzutu przy s[j] >= s[j-1].
+    Kandydaci z lokalnych minimów pozwalają rozróżniać powracające fragmenty trasy.
 
     Args:
-        line: Lamana (n, 2) w metrach.
-        stops: Przystanki (k, 2) w metrach, w kolejnosci przejazdu.
+        line: Wierzchołki (n, 2) w metrach.
+        stops: Pozycje (k, 2) w kolejności przejazdu.
 
     Returns:
-        Krotka `(s, dist)`: pozycja rzutu jako dlugosc luku od poczatku
-        lamanej (niemalejaca) oraz odleglosc przystanku od rzutu.
+        Para tablic: niemalejące odległości łuku s i odległości punktów od rzutu, w
+        metrach.
     """
     line = np.asarray(line, float)
     stops = np.asarray(stops, float)
@@ -93,6 +92,8 @@ def project_stops(line: np.ndarray, stops: np.ndarray) -> tuple[np.ndarray, np.n
             for pi, (p_s, _) in enumerate(prev):
                 if c_s >= p_s and cost[j - 1][pi] < best:
                     best, arg = cost[j - 1][pi], pi
+            # Rekurencja Viterbiego: koszt poprzednika + błąd bieżącego rzutu.
+            # Dozwolone są wyłącznie przejścia bez cofania długości łuku.
             cur_cost.append(best + c_d)
             cur_back.append(arg)
         layers.append(cands)
@@ -109,16 +110,15 @@ def project_stops(line: np.ndarray, stops: np.ndarray) -> tuple[np.ndarray, np.n
 
 
 def cut_polyline(line: np.ndarray, s_from: float, s_to: float) -> np.ndarray:
-    """Wycina fragment lamanej miedzy dlugosciami luku `s_from` i `s_to`.
+    """Wycina fragment łamanej według długości łuku.
 
     Args:
-        line: Lamana (n, 2) w metrach.
-        s_from: Poczatek fragmentu (dlugosc luku).
-        s_to: Koniec fragmentu (dlugosc luku).
+        line: Wierzchołki (n, 2) w metrach.
+        s_from: Początkowa odległość łuku w metrach.
+        s_to: Końcowa odległość łuku w metrach.
 
     Returns:
-        Tablica (m, 2), m >= 2: punkt w `s_from`, wierzcholki oryginalu
-        pomiedzy oraz punkt w `s_to`.
+        Tablica (m, 2) z punktami krańcowymi i wierzchołkami pomiędzy nimi.
     """
     line = np.asarray(line, float)
     cum = _cumulative(line)
@@ -129,14 +129,14 @@ def cut_polyline(line: np.ndarray, s_from: float, s_to: float) -> np.ndarray:
 
 
 def simplify(points: np.ndarray, tol_m: float = 2.0) -> np.ndarray:
-    """Upraszcza lamana algorytmem Douglasa-Peuckera (konce zachowane).
+    """Upraszcza łamaną z zachowaniem jej końców.
 
     Args:
-        points: Punkty (n, 2) w metrach.
-        tol_m: Maksymalne odchylenie w metrach.
+        points: Wierzchołki (n, 2) w metrach.
+        tol_m: Tolerancja odchylenia Douglasa-Peuckera w metrach.
 
     Returns:
-        Uproszczone punkty (m, 2), m >= 2 gdy n >= 2.
+        Tablica zachowanych wierzchołków (m, 2).
     """
     pts = np.asarray(points, float)
     n = len(pts)

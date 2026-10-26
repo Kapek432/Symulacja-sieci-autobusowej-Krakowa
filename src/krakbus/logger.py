@@ -6,5 +6,9 @@ FORMAT = "%(asctime)s %(levelname)s [%(name)s] %(message)s"
 
 
 def setup_logging(level: int = logging.INFO) -> None:
-    """Ustawia format i poziom logowania; wywolywane raz w `main()` komendy."""
+    """Ustawia wspólny format i próg logowania komend.
+
+    Args:
+        level: Próg biblioteki logging, np. logging.INFO.
+    """
     logging.basicConfig(level=level, format=FORMAT, datefmt="%H:%M:%S")

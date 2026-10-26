@@ -7,6 +7,25 @@ GROUPS = ["route_id", "other_route", "position_bin", "metric", "unit"]
 
 
 def summarize_effects(metrics, protocol):
+    """Agreguje sparowane efekty i bootstrapuje całe replikacje.
+
+    Każdy dzień ma równą wagę. Przedział opisuje niepewność Monte Carlo przy
+    ustalonym modelu i dniach, bez niepewności kalibracji ani doboru dni.
+    Brak miary w którymkolwiek dniu uniemożliwia wyznaczenie pełnego efektu.
+
+    Args:
+        metrics: Długa tabela miar, kompletna po dniach, replikacjach i wariantach
+            wewnątrz każdej grupy GROUPS; value jest wyrażone w unit.
+        protocol: Referencje, warianty, liczba replikacji i ustawienia bootstrapu.
+
+    Returns:
+        Tabela średnich value, efektów wariant minus referencja, ci_low, ci_high,
+        liczebności i statusu. Przedziały zachowują jednostkę miary.
+
+    Raises:
+        ValueError: Duplikaty kluczy lub niekompletny iloczyn dni, replikacji i
+            wariantów.
+    """
     keys = GROUPS + ["service_date", "replication", "variant"]
     if metrics.duplicated(keys).any():
         raise ValueError("duplikat sparowanej replikacji")
@@ -51,6 +70,8 @@ def summarize_effects(metrics, protocol):
                 )
                 ok = np.isfinite(effects).all()
                 if ok:
+                    # Resamplujemy replikacje po uśrednieniu stałego zestawu dni,
+                    # zachowując parowanie wariantów; nie jest to bootstrap dni ani modelu.
                     low, high = np.quantile(
                         effects.to_numpy()[draws].mean(axis=1), [alpha, 1 - alpha]
                     )

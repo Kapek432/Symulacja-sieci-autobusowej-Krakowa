@@ -11,6 +11,17 @@ from krakbus.viz.geo import ORIGIN_LAT, ORIGIN_LON
 
 
 def safe_path(value: str) -> str:
+    """Sprawdza względną ścieżkę wewnątrz paczki.
+
+    Args:
+        value: Ścieżka POSIX bez pustych segmentów, .., dwukropka i backslashy.
+
+    Returns:
+        Oryginalna ścieżka po walidacji.
+
+    Raises:
+        ValueError: Ścieżka jest pusta, absolutna albo zawiera niedozwolony segment.
+    """
     if (
         not isinstance(value, str)
         or not value
@@ -24,6 +35,17 @@ def safe_path(value: str) -> str:
 
 
 def load_city_settings(config: Path = DEFAULT_CONFIG) -> dict:
+    """Wczytuje i scala konfigurację miasta z ustawieniami źródeł.
+
+    Args:
+        config: Ścieżka YAML projektu.
+
+    Returns:
+        Słownik unity_city rozszerzony o geoportal i osm_settings.
+
+    Raises:
+        ValueError: Rozmiar kafelka albo poziomy szczegółowości są niepoprawne.
+    """
     raw = yaml.safe_load(Path(config).read_text(encoding="utf-8"))
     s = dict(raw["unity_city"])
     s["geoportal"] = raw["geoportal"]
@@ -35,10 +57,23 @@ def load_city_settings(config: Path = DEFAULT_CONFIG) -> dict:
 
 
 def validate_levels(levels: list) -> None:
+    """Sprawdza rozmiary i zagnieżdżenie poziomów szczegółowości.
+
+    Liczba komórek n-1 musi być potęgą dwójki i zmniejszać się dwukrotnie. Dzięki temu
+    grubsze węzły są podzbiorem drobniejszych.
+
+    Args:
+        levels: Lista grid_size i texture_size od najdokładniejszego poziomu.
+
+    Raises:
+        ValueError: Lista jest pusta, rozmiar niepoprawny lub poziomy nie są
+            zagnieżdżone.
+    """
     if not levels:
         raise ValueError("Brak poziomow")
     previous = None
     for level in levels:
+        # n węzłów tworzy n-1 komórek; potęga dwójki umożliwia wspólny podzbiór LOD.
         n, t = level["grid_size"], level["texture_size"]
         if (
             not isinstance(n, int)
@@ -56,6 +91,21 @@ def validate_levels(levels: list) -> None:
 
 
 def validate_city_manifest(value: dict) -> dict:
+    """Sprawdza kontrakt geometrii, datum i metadanych manifestu.
+
+    Sprawdzenie formatu hashy i ścieżek nie zastępuje odczytu plików; ich treść
+    weryfikuje check_coverage.
+
+    Args:
+        value: Wczytany słownik city.json.
+
+    Returns:
+        Ten sam słownik po kontroli struktury.
+
+    Raises:
+        ValueError: Format, origin, granice, poziomy, ścieżki lub metadane plików są
+            niepoprawne.
+    """
     try:
         if value["schema_version"] != 1 or value["vertical_datum"] != "PL-EVRF2007-NH":
             raise ValueError("Niepoprawny format lub datum miasta")

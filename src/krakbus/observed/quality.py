@@ -33,6 +33,12 @@ def _window(
 
 
 def log_delays(ev: pd.DataFrame) -> None:
+    """Loguje rozkłady opóźnień przyjazdu i pierwszego odjazdu o dobrej niepewności.
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+    """
     good = ev[ev["arr_ok"] & ev["arr_delay_s"].notna()]
     logger.info(
         "opoznienie przyjazdu [s], przystanki posrednie z dobra niepewnoscia, n = %d\n%s",
@@ -53,7 +59,15 @@ def log_delays(ev: pd.DataFrame) -> None:
 
 
 def log_coverage(ev: pd.DataFrame, vp: pd.DataFrame, stop_times: pd.DataFrame) -> None:
-    """Udzial przystankow miedzy pierwszym a ostatnim widzianym w kursie, ktore maja zdarzenie."""
+    """Udzial przystankow miedzy pierwszym a ostatnim widzianym w kursie, ktore maja zdarzenie.
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+        vp: Raporty VehiclePositions z `VP_COLS`; `veh_ts` i `fetched_at` w sekundach
+            epoki UTC.
+        stop_times: Czasy przystankowe GTFS z `trip_id`, `stop_sequence` i `stop_id`.
+    """
     vp = clean_positions(vp)
     vp = vp[vp["trip_id"].isin(set(ev["trip_id"]))]
     rng = (
@@ -62,6 +76,7 @@ def log_coverage(ev: pd.DataFrame, vp: pd.DataFrame, stop_times: pd.DataFrame) -
         .reset_index()
     )
     inner = rng.merge(stop_times[["trip_id", "stop_sequence"]], on="trip_id")
+    # Mianownik obejmuje tylko przystanki ściśle wewnątrz obserwowanego fragmentu kursu.
     inner = inner[
         (inner["stop_sequence"] > inner["lo"]) & (inner["stop_sequence"] < inner["hi"])
     ]
@@ -84,7 +99,15 @@ def log_coverage(ev: pd.DataFrame, vp: pd.DataFrame, stop_times: pd.DataFrame) -
 def log_tripupdates_check(
     ev: pd.DataFrame, tu: pd.DataFrame, stop_times: pd.DataFrame
 ) -> None:
-    """Niezalezna kontrola: zaobserwowany przyjazd minus ostatnia prognoza TripUpdates przed nim."""
+    """Niezalezna kontrola: zaobserwowany przyjazd minus ostatnia prognoza TripUpdates przed nim.
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+        tu: Raporty TripUpdates z identyfikatorami kursu i przystanku, czasem pobrania i
+            prognozą przyjazdu.
+        stop_times: Czasy przystankowe GTFS z `trip_id`, `stop_sequence` i `stop_id`.
+    """
     tu = tu[(tu["arr_time"] > 10**9).fillna(False)].copy()
     tu["arr_time"] = tu["arr_time"].astype("int64")
     tu = tu.sort_values("fetched_at")
@@ -100,6 +123,7 @@ def log_tripupdates_check(
     for df in (chk, tu):
         df["trip_id"] = df["trip_id"].astype(str)
         df["stop_id"] = df["stop_id"].astype(str)
+    # Dopasowanie wstecz wyklucza prognozy pobrane po przyjeździe; limit wieku to 900 s.
     m = pd.merge_asof(
         chk,
         tu,
@@ -138,7 +162,12 @@ def log_tripupdates_check(
 
 
 def log_chains(ch: pd.DataFrame, max_delay_s: int = 1800) -> None:
-    """Zgodnosc z blokami, przejscia miedzyliniowe i przenoszenie opoznienia na petli."""
+    """Zgodnosc z blokami, przejscia miedzyliniowe i przenoszenie opoznienia na petli.
+
+    Args:
+        ch: Tabela łańcuchów kursów z `CHAIN_COLUMNS`.
+        max_delay_s: Górny próg opóźnienia w sekundach uwzględnianego w diagnostyce.
+    """
     nxt = ch[ch["next_trip_id"].notna()]
     logger.info(
         "lancuchy: %d kursow, %d pojazdo-dni; z nastepnym kursem %d; zgodne z block_id %.3f; cross_route %.3f",
@@ -178,6 +207,12 @@ def log_chains(ch: pd.DataFrame, max_delay_s: int = 1800) -> None:
 
 
 def log_extremes(ev: pd.DataFrame) -> None:
+    """Loguje kursy o skrajnych opóźnieniach w celu kontroli danych.
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+    """
     cols = [
         "vehicle_id",
         "trip_id",
@@ -204,7 +239,12 @@ def log_extremes(ev: pd.DataFrame) -> None:
 
 
 def report(cfg: Config, days: list[str]) -> None:
-    """Loguje raport jakosci zdarzen z podanych dni."""
+    """Loguje raport jakosci zdarzen z podanych dni.
+
+    Args:
+        cfg: Konfiguracja progów i ścieżek przetwarzania.
+        days: Daty YYYY-MM-DD do uwzględnienia; None oznacza wszystkie dostępne daty.
+    """
     ev = load_events(days, statuses=None, processed_dir=cfg.data.processed_dir)
     logger.info(
         "dni: %s; zdarzen %d, pojazdow %d, kursow %d",

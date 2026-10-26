@@ -25,6 +25,18 @@ def _validate(options):
 
 
 def design(bounds, options):
+    """Generuje projekt Saltellego bez indeksów drugiego rzędu.
+
+    Args:
+        bounds: Granice low/high parametrów i opcjonalna flaga log.
+        options: Ustawienia projektu i progów diagnostycznych.
+
+    Returns:
+        Nazwy parametrów i macierz N * (D + 2) punktów jednostkowych.
+
+    Raises:
+        ValueError: Pusta przestrzeń Sobola.
+    """
     _validate(options)
     if not bounds:
         raise ValueError("pusta przestrzeń Sobola")
@@ -35,6 +47,8 @@ def design(bounds, options):
         "names": names,
         "bounds": [[0.0, 1.0]] * len(names),
     }
+    # Rozkład wejść jest iloczynem jednostajnych współrzędnych [0, 1].
+    # Po transformacji log parametr nie ma rozkładu jednostajnego w skali fizycznej.
     x = sample(
         problem,
         options["base_samples"],
@@ -46,6 +60,22 @@ def design(bounds, options):
 
 
 def analyze_outputs(names, x, y, output_names, options):
+    """Oblicza warunkowe indeksy Sobola z kompletnego projektu Saltellego.
+
+    Args:
+        names: Nazwy parametrów w kolejności kolumn projektu.
+        x: Macierz punktów projektu w kolejności oceny.
+        y: Macierz wyników projektu, wiersze odpowiadają x.
+        output_names: Nazwy wyjść odpowiadające kolumnom wyników.
+        options: Ustawienia projektu i progów diagnostycznych.
+
+    Returns:
+        Tabela S1, ST i ich niepewności; stałe wyjście ma status constant_output.
+
+    Raises:
+        ValueError: Niekompletny projekt Sobola; bez usuwania punktów/cech; niezgodny
+            projekt Saltellego.
+    """
     _validate(options)
     x, y = np.asarray(x, float), np.asarray(y, float)
     d, n = len(names), options["base_samples"]
@@ -68,6 +98,7 @@ def analyze_outputs(names, x, y, output_names, options):
     problem = {"num_vars": d, "names": names, "bounds": [[0.0, 1.0]] * d}
     rows = []
     for j, output in enumerate(output_names):
+        # S1 i ST dzielą wkłady przez wariancję wyjścia; dla stałego wyjścia są nieokreślone.
         constant = np.std(y[:, j]) == 0
         values = (
             None

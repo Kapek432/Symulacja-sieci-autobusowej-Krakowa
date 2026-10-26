@@ -25,6 +25,17 @@ from krakbus.sim.params import load_sim_config, local_params
 
 
 def group_settings(raw, space, config, seed):
+    """Buduje granice parametrów grup i ustawienia samplera.
+
+    Args:
+        raw: Słownik konfiguracji kalibracji z granicami parametrów.
+        space: Przestrzeń udostępniająca odczyt i zastosowanie parametrów.
+        config: Konfiguracja symulacji z parametrami modelu.
+        seed: Nieujemny seed generatora losowego.
+
+    Returns:
+        Ustawienia fitu dopasowane do przestrzeni grupowej.
+    """
     settings = deepcopy(raw["fit"])
     settings.pop("default_trials", None)
     original = settings.pop("bounds")
@@ -41,6 +52,15 @@ def group_settings(raw, space, config, seed):
 
 
 def layer_payload(config, plan):
+    """Buduje warstwę grupową z medianowym wariantem pooled.
+
+    Args:
+        config: Konfiguracja symulacji z parametrami modelu.
+        plan: Plan grup z przypisaniami, członkostwem i rolami linii.
+
+    Returns:
+        Treść warstwy grup, przypisań i pochodzenia dla walidacji.
+    """
     groups = {
         group: {
             k: v
@@ -50,6 +70,7 @@ def layer_payload(config, plan):
         for group, routes in plan["members"].items()
     }
     space = GroupSpace({"pooled": plan["training_routes"]})
+    # Pooled to mediana składowych dopasowanych linii treningowych, bez osobnego fitu MLE.
     pooled = space.apply(config, space.values(config))
     groups["pooled"] = asdict(local_params(pooled.model, plan["training_routes"][0]))
     return {
@@ -92,6 +113,23 @@ def _job(task):
 
 
 def calibrate(snapshot, fit, output, config=DEFAULT_CONFIG, interaction_report=None):
+    """Porównuje grupowe warianty kalibracji na treningowej migawce.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        fit: Katalog źródłowego dopasowania.
+        output: Katalog docelowy artefaktów.
+        config: Ścieżka głównej konfiguracji projektu.
+        interaction_report: Raport decyzji o interakcjach wymagany przed fitami grup.
+
+    Returns:
+        Ścieżka raportu z wynikami i wybranym wariantem.
+
+    Raises:
+        ValueError: Wymagany zakończony raport decyzji o interakcjach; interakcje
+            wymagają wspólnego refitu lub inny model źródłowy; raport niezmienny; nowy
+            katalog albo verify_snapshot; inna migawka treningowa.
+    """
     raw = yaml.safe_load(config.read_text())["calibration"]
     excluded = raw["validation_routes"]
     if interaction_report is None:
@@ -188,6 +226,7 @@ def calibrate(snapshot, fit, output, config=DEFAULT_CONFIG, interaction_report=N
                 ],
             )
         )
+    # Dodatkowe seedy służą diagnostyce; wyboru dokonuje treningowy best_value.
     winner = min(results, key=lambda r: (r["best_value"], r["sampler_seed"]))
     selected = output / f"seed-{winner['sampler_seed']}"
     model = load_sim_config(selected / "best.yaml")
@@ -221,6 +260,11 @@ def calibrate(snapshot, fit, output, config=DEFAULT_CONFIG, interaction_report=N
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Wspólny fit grup częstotliwości bez linii walidacyjnych; globalne u/e_d/γ stałe.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ["snapshot", "fit", "output"]:
         parser.add_argument("--" + name, type=Path, required=True)

@@ -29,6 +29,7 @@ log = logging.getLogger(__name__)
 
 
 def main():
+    """Uruchamia CLI miasta: cli."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument(
@@ -47,6 +48,15 @@ def main():
 
 
 def exporter_dependencies(settings: dict, sources: dict) -> dict:
+    """Zbiera fingerprint kodu, bibliotek, sieci i rastrów.
+
+    Args:
+        settings: Konfiguracja miasta z lokalizacją sieci.
+        sources: Źródła NMT i ortofotomapy według kafelków.
+
+    Returns:
+        Kontrakt SHA wejść i wersji zależności wymagany do bezpiecznego wznowienia.
+    """
     network_path = Path(
         settings.get("network_file", "unity/Assets/StreamingAssets/data/network.json")
     )
@@ -79,6 +89,20 @@ def exporter_dependencies(settings: dict, sources: dict) -> dict:
 def execute(
     settings: dict, stage: str, resume: bool = False, tile_ids: list[str] | None = None
 ) -> dict:
+    """Wykonuje wybrany etap przygotowania paczki miasta.
+
+    Args:
+        settings: Zweryfikowana konfiguracja miasta i źródeł.
+        stage: Etap plan/fetch/export/check/overview/all.
+        resume: Czy próbować użyć zgodnych artefaktów istniejącej pracy.
+        tile_ids: Opcjonalny wybór kafelków do próby częściowej.
+
+    Returns:
+        Plan, źródła, raport kontroli albo manifest zależnie od etapu.
+
+    Raises:
+        ValueError: Wybór, kontrakt wznowienia, dane lub kompletność są niepoprawne.
+    """
     source_root, destination = (
         Path(settings["source_dir"]),
         Path(settings["output_dir"]),

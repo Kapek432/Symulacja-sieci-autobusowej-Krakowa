@@ -11,6 +11,14 @@ from krakbus.scenarios.runner import run_experiment
 
 
 def main(argv=None):
+    """Obsługuje etapy audytu, symulacji, metryk i raportu scenariuszy.
+
+    Args:
+        argv: Argumenty wiersza poleceń bez nazwy programu albo None dla sys.argv.
+
+    Raises:
+        ValueError: Niepoprawny protokół, wejścia, stan wznowienia lub dane analizy.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)

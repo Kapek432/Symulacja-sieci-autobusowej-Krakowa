@@ -17,10 +17,27 @@ log = logging.getLogger(__name__)
 def build_positions(
     events, network, run, step_s=5, timezone="Europe/Warsaw", geometry_tolerance_m=100
 ):
-    """Zwraca JSONL-compatible pozycje i metadane; brak geometrii ukrywa przedzial.
+    """Buduje trajektorie DES po geometrii trasy i metadane replayu.
 
-    Predkosc na odcinku jest stala wzgledem dlugosci lamanej. Wierzcholki
-    sa osobnymi probkami, aby interpolacja Unity nie scinala zakretow.
+    Prędkość jest stała względem długości łuku odcinka. Wierzchołki łamanej są
+    dodatkowymi próbkami, aby interpolacja w Unity nie ścinała zakrętów. Brak geometrii
+    ukrywa przedział, zamiast tworzyć fikcyjny przejazd.
+
+    Args:
+        events: Zdarzenia przyjazdów/odjazdów z run_id, czasem Unix i opóźnieniami w
+            sekundach.
+        network: Graf meta/stops/segments ze wspólnym origin i geometrią w metrach.
+        run: Metadane przebiegu, wariantu modelu i użytych wersji GTFS.
+        step_s: Docelowy krok próbek w sekundach, z przedziału (0, 120].
+        timezone: Strefa interpretacji dnia i lokalnych podpisów czasu.
+        geometry_tolerance_m: Dopuszczalna odległość geometrii od słupka w metrach.
+
+    Returns:
+        Para (rows, meta): rekordy JSONL i metadane wraz z diagnostyką odrzuceń.
+
+    Raises:
+        ValueError: Czas, origin, wersja GTFS lub podstawowy kontrakt wejść są
+            niezgodne.
     """
     if not np.isfinite(step_s) or not 0 < step_s <= 120:
         raise ValueError("step_s musi byc w (0, 120]")
@@ -246,7 +263,14 @@ def build_positions(
 
 
 def write_replay(rows, meta, destination, name):
-    """Zapisuje pozycje i naglowek, nie nadpisujac eksportu zdarzen DES."""
+    """Zapisuje pozycje i nagłówek bez nadpisania eksportu zdarzeń.
+
+    Args:
+        rows: Rekordy trajektorii z build_positions.
+        meta: Metadane i diagnostyka replayu.
+        destination: Katalog docelowy.
+        name: Rdzeń nazw pliku JSONL i metadanych.
+    """
     destination = Path(destination)
     content = rows.to_json(orient="records", lines=True, double_precision=15).encode()
     path = destination / f"{name}.jsonl"
@@ -263,7 +287,12 @@ def write_replay(rows, meta, destination, name):
 
 
 def export_replay(args, cfg):
-    """Obsluga `export-unity --replay --sim RUN --network FILE`."""
+    """Obsługuje eksport DES wskazanego przez argumenty CLI.
+
+    Args:
+        args: Argumenty export-unity zawierające run, network i out.
+        cfg: Konfiguracja projektu ze ścieżkami danych.
+    """
     run_dir = cfg.data.processed_dir / "sim" / args.sim
     run = json.loads((run_dir / "run.json").read_text())
     events = pd.read_parquet(run_dir / "events.parquet")

@@ -59,10 +59,15 @@ def _half_cells(xs: np.ndarray, z: float, sx: float, sz: float):
 
 
 def triangulate(geom, *, rect, step) -> np.ndarray:
-    """Trojkaty (n, 3, 2) w x, z; kazdy w jednym trojkacie siatki terenu.
+    """Dzieli warstwę na trójkąty zgodne z przekątnymi siatki terenu.
 
-    step: krok siatki (sx, sz) albo jedna liczba dla obu osi; prostokat terenu
-    zwykle nie jest kwadratem, wiec kroki osi roznia sie.
+    Args:
+        geom: Geometria powierzchniowa w lokalnych x, z.
+        rect: Granice terenu (xmin, zmin, xmax, zmax) w metrach.
+        step: Krok siatki: skalar albo para (sx, sz) w metrach.
+
+    Returns:
+        Tablica (n, 3, 2) trójkątów, każdy wewnątrz jednego trójkąta NMT.
     """
     import shapely
 
@@ -106,7 +111,16 @@ def _signed_area(t: np.ndarray) -> np.ndarray:
 
 
 def pack_mesh(tris: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Wspolne wierzcholki (zaokraglone do 1 mm) i indeksy w kolejnosci Unity."""
+    """Łączy wspólne wierzchołki i orientuje indeksy dla Unity.
+
+    Zaokrąglenie do 1 mm jest kluczem deduplikacji, nie zmianą rozdzielczości terenu.
+
+    Args:
+        tris: Trójkąty (n, 3, 2) w metrach.
+
+    Returns:
+        Wierzchołki float32 (k, 2) i płaskie indeksy int32, little-endian.
+    """
     keys = np.round(np.asarray(tris, dtype=float).reshape(-1, 2) * 1000).astype(
         np.int64
     )
@@ -121,6 +135,13 @@ def pack_mesh(tris: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def write_mesh(path: Path, vertices, indices) -> None:
+    """Zapisuje binarne współrzędne x, z i indeksy warstwy.
+
+    Args:
+        path: Plik docelowy.
+        vertices: Wierzchołki (n, 2) w metrach.
+        indices: Płaskie indeksy trójkątów.
+    """
     with Path(path).open("wb") as f:
         np.array([len(vertices), len(indices)], dtype="<i4").tofile(f)
         np.asarray(vertices, dtype="<f4").tofile(f)
@@ -128,6 +149,14 @@ def write_mesh(path: Path, vertices, indices) -> None:
 
 
 def read_mesh(path: Path) -> tuple[np.ndarray, np.ndarray]:
+    """Odczytuje binarną warstwę OSM.
+
+    Args:
+        path: Plik w formacie write_mesh.
+
+    Returns:
+        Wierzchołki (n, 2) i płaskie indeksy trójkątów.
+    """
     data = Path(path).read_bytes()
     nv, ni = np.frombuffer(data, dtype="<i4", count=2)
     vertices = np.frombuffer(data, dtype="<f4", count=2 * nv, offset=8).reshape(-1, 2)
@@ -169,7 +198,22 @@ def export_osm(
     lane_width_m: float,
     casing_m: float,
 ) -> dict:
-    """Zapisuje osm.json i siatki kafelkow; zwraca manifest."""
+    """Publikuje warstwy OSM zgodne z tożsamością terenu.
+
+    Args:
+        features: Obiekty snapshotu OSM.
+        out: Katalog paczki wynikowej.
+        terrain_manifest: Manifest podłoża terrain.json.
+        bbox_2180: Oczekiwany prostokąt terenu w EPSG:2180.
+        snapshot: Metadane pochodzenia obiektów OSM.
+        tile_size_m: Rozmiar grup siatek w metrach.
+        widths: Szerokości dróg według klas w metrach.
+        lane_width_m: Domyślna szerokość pasa w metrach.
+        casing_m: Szerokość obwódki drogi w metrach.
+
+    Returns:
+        Manifest osm.json z siatkami, licznikami i SHA terenu.
+    """
     terrain = _load_terrain(terrain_manifest, bbox_2180)
     rect = (terrain["x_min"], terrain["z_min"], terrain["x_max"], terrain["z_max"])
     n = terrain["grid_size"] - 1
@@ -258,6 +302,7 @@ def export_osm(
 
 
 def main():
+    """Uruchamia CLI export osm."""
     from krakbus.ingest.osm import ensure_pbf, load_snapshot
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -273,7 +318,9 @@ def main():
     try:
         pbf = Path(settings["pbf_path"])
         meta = ensure_pbf(
-            settings["pbf_url"], pbf, expected_sha256=settings.get("pbf_sha256"),
+            settings["pbf_url"],
+            pbf,
+            expected_sha256=settings.get("pbf_sha256"),
             refresh=args.refresh,
         )
         features, snapshot = load_snapshot(

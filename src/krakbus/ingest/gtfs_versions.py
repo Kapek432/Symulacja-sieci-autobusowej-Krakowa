@@ -1,9 +1,13 @@
 """Laczenie wersji rozkladu GTFS zapisanych przez logger i przypisanie daty obslugi.
 
-ZTP publikuje feed kroczacy: kazda wersja zawiera kilka "pokolen" uslug (prefiks daty w `service_id`
-i `trip_id`, np. `20261005_1_...`), a kalendarz jest tylko w `calendar_dates.txt`. Ten sam `trip_id`
-w roznych wersjach ma identyczne `stop_times`, wiec rozklad kursu bierzemy z najnowszej wersji,
-ktora go zawiera. Kalendarz dnia D bierzemy z najnowszej wersji, ktora ma jakikolwiek wpis na D
+ZTP publikuje feed kroczacy: kazda wersja zawiera kilka "pokolen" uslug (prefiks daty w
+`service_id`
+i `trip_id`, np. `20261005_1_...`), a kalendarz jest tylko w `calendar_dates.txt`. Ten
+sam `trip_id`
+w roznych wersjach ma identyczne `stop_times`, wiec rozklad kursu bierzemy z najnowszej
+wersji,
+ktora go zawiera. Kalendarz dnia D bierzemy z najnowszej wersji, ktora ma jakikolwiek
+wpis na D
 (starsza wersja moze jeszcze wymieniac uslugi, ktore nowsza zastapila).
 """
 
@@ -38,10 +42,12 @@ class Schedule:
     """Polaczony rozklad ze wszystkich wersji GTFS.
 
     Attributes:
-        trips: `trips.txt` bez duplikatow `trip_id`, z kolumna `gtfs_stamp` (wersja zrodlowa).
+        trips: `trips.txt` bez duplikatow `trip_id`, z kolumna `gtfs_stamp` (wersja
+            zrodlowa).
         stop_times: `stop_times.txt` dla kursow z `trips`.
         stops: `stops.txt`, najnowszy wpis dla kazdego `stop_id`.
-        calendar: aktywne pary (`service_id`, `date` YYYYMMDD) z kolumnami `exception_type` = "1"
+        calendar: aktywne pary (`service_id`, `date` YYYYMMDD) z kolumnami
+            `exception_type` = "1"
             i `gtfs_stamp` (wersja, z ktorej wzieto kalendarz tego dnia).
         versions: znaczniki wersji (`YYYYMMDD_HHMMSS`) od najstarszej.
     """
@@ -54,7 +60,14 @@ class Schedule:
 
 
 def version_stamp(path: Path) -> str:
-    """Zwraca znacznik wersji z nazwy `GTFS_KRK_A_YYYYMMDD_HHMMSS.zip`."""
+    """Zwraca znacznik wersji z nazwy `GTFS_KRK_A_YYYYMMDD_HHMMSS.zip`.
+
+    Args:
+        path: Ścieżka odczytywanego lub zapisywanego pliku.
+
+    Returns:
+        Końcowe człony nazwy pliku w postaci YYYYMMDD_HHMMSS.
+    """
     return "_".join(path.stem.split("_")[-2:])
 
 
@@ -160,7 +173,8 @@ def load_version_calendars(static_dir: Path) -> dict[str, pd.DataFrame]:
         static_dir: katalog z plikami ZIP zapisanymi przez logger.
 
     Returns:
-        Znacznik wersji -> aktywne pary (`service_id`, `date`) tej wersji, od najstarszej.
+        Znacznik wersji -> aktywne pary (`service_id`, `date`) tej wersji, od
+        najstarszej.
 
     Raises:
         FileNotFoundError: gdy w katalogu nie ma zadnej wersji GTFS.
@@ -179,7 +193,8 @@ def load_schedule(
 
     Args:
         static_dir: katalog z plikami ZIP zapisanymi przez logger.
-        stop_time_cols: kolumny `stop_times.txt` do wczytania (domyslnie `STOP_TIME_COLS`).
+        stop_time_cols: kolumny `stop_times.txt` do wczytania (domyslnie
+            `STOP_TIME_COLS`).
 
     Returns:
         Polaczony rozklad.
@@ -220,7 +235,8 @@ def load_schedule(
 def gtfs_day_start(dates: pd.Series, tz: str = TZ) -> pd.Series:
     """Poczatek doby GTFS (lokalne poludnie minus 12 h) w sekundach epoki.
 
-    Tak definiuje czasy `stop_times` specyfikacja GTFS, dzieki czemu doby zmiany czasu (25 albo 23 h)
+    Tak definiuje czasy `stop_times` specyfikacja GTFS, dzieki czemu doby zmiany czasu
+    (25 albo 23 h)
     nie przesuwaja opoznien o godzine.
 
     Args:
@@ -232,6 +248,8 @@ def gtfs_day_start(dates: pd.Series, tz: str = TZ) -> pd.Series:
     """
     uniq = pd.Series(dates.dropna().unique())
     noon = pd.to_datetime(uniq, format="%Y%m%d") + pd.Timedelta(hours=12)
+    # Lokalizujemy południe, po czym odejmujemy 12 rzeczywistych godzin, a nie północ zegarową.
+    # Dzięki temu zmiana czasu nie zmienia osi sekund stop_times na 23- lub 25-godzinną.
     start = noon.dt.tz_localize(tz) - pd.Timedelta(hours=12)
     epoch = pd.Timestamp("1970-01-01", tz="UTC")
     lookup = dict(zip(uniq, (start - epoch).dt.total_seconds()))
@@ -247,19 +265,23 @@ def assign_service_date(
 ) -> tuple[pd.Series, pd.Series]:
     """Przypisuje zdarzeniu date obslugi: wczoraj, dzis albo jutro wzgledem lokalnej daty przyjazdu.
 
-    Kandydat musi miec usluge kursu aktywna w kalendarzu tego dnia. Sposrod aktywnych wybierany jest
-    ten, ktory daje najmniejsze |opoznienie|; przy remisie wygrywa dzis. Zdarzenie bez rozkladu albo
+    Kandydat musi miec usluge kursu aktywna w kalendarzu tego dnia. Sposrod aktywnych
+    wybierany jest
+    ten, ktory daje najmniejsze |opoznienie|; przy remisie wygrywa dzis. Zdarzenie bez
+    rozkladu albo
     bez aktywnego kandydata dostaje brak daty (nie cichy wybor "wczoraj").
 
     Args:
         arr_ts: czas przyjazdu w sekundach epoki.
-        sched_arr_s: rozkladowy czas przyjazdu w sekundach od poczatku doby GTFS (NaN = brak).
+        sched_arr_s: rozkladowy czas przyjazdu w sekundach od poczatku doby GTFS (NaN =
+            brak).
         service_id: usluga kursu (NaN = kurs nieznany w rozkladzie).
         active: aktywne pary (`service_id`, `date` YYYYMMDD).
         tz: strefa czasowa feedu.
 
     Returns:
-        Para serii: data obslugi `YYYY-MM-DD` (pd.NA gdy brak) i poczatek doby GTFS tej daty
+        Para serii: data obslugi `YYYY-MM-DD` (pd.NA gdy brak) i poczatek doby GTFS tej
+        daty
         w sekundach epoki (NaN gdy brak).
     """
     # wejscie z pandas 3 bywa nullable (Int64/Float64), a porownania z pd.NA nie daja masek bool
@@ -276,6 +298,7 @@ def assign_service_date(
     best_abs = pd.Series(np.inf, index=arr_ts.index)
     best_date = pd.Series(pd.NA, index=arr_ts.index, dtype="string")
     best_ref = pd.Series(np.nan, index=arr_ts.index)
+    # Ścisłe < zachowuje pierwszego kandydata przy remisie: dziś, następnie wczoraj, jutro.
     for k in (0, -1, 1):
         cand = (base + pd.Timedelta(days=k)).dt.strftime("%Y%m%d")
         ok = pd.MultiIndex.from_arrays([service_id.astype(str), cand]).isin(act_idx)

@@ -23,6 +23,19 @@ def _outside(net, routes):
 
 
 def audit_training_boundary(context, training_routes, excluded_routes):
+    """Audytuje obserwowanych poprzedników kursów treningowych.
+
+    Args:
+        context: Kontekst z utrwalonym wsparciem, sieciami i warunkami brzegowymi.
+        training_routes: Linie dopuszczone do treningu.
+        excluded_routes: Linie wyłączone z treningu.
+
+    Returns:
+        Tabela poprzedników z opóźnieniem końcowym w sekundach i flagą obserwacji.
+
+    Raises:
+        ValueError: Obserwowany poprzednik linii walidacyjnej w treningu.
+    """
     training, excluded = _roles(training_routes, excluded_routes)
     rows = []
     for day, net in context.networks.items():
@@ -60,6 +73,15 @@ def audit_training_boundary(context, training_routes, excluded_routes):
 
 @dataclass(frozen=True)
 class EmpiricalBoundary:
+    """Bank treningowych opóźnień końcowych dla prognoz wyłączonych linii.
+
+    Attributes:
+        table: Wiersze kursów treningowych z end_delay_s i grupą.
+        assignments: Mapowanie linii na grupy.
+        training_routes: Linie dostarczające obserwacji do banku.
+        excluded_routes: Linie wyłączone z treningu banku.
+    """
+
     table: pd.DataFrame
     assignments: dict
     training_routes: tuple
@@ -67,6 +89,20 @@ class EmpiricalBoundary:
 
     @classmethod
     def from_context(cls, context, training_routes, excluded_routes, assignments):
+        """Buduje bank skończonych opóźnień końcowych tylko z linii treningowych.
+
+        Args:
+            context: Kontekst z utrwalonym wsparciem, sieciami i warunkami brzegowymi.
+            training_routes: Linie dopuszczone do treningu.
+            excluded_routes: Linie wyłączone z treningu.
+            assignments: Mapowanie identyfikatorów linii na nazwy grup.
+
+        Returns:
+            Bank empiryczny z grupami i utrwalonymi rolami linii.
+
+        Raises:
+            ValueError: Pusty bank empiryczny treningu.
+        """
         training, excluded = _roles(training_routes, excluded_routes)
         frames = []
         for day, net in context.networks.items():
@@ -92,6 +128,19 @@ class EmpiricalBoundary:
         )
 
     def draw(self, net, routes, seed):
+        """Losuje warunki brzegowe poprzedników z grupowego banku treningowego.
+
+        Args:
+            net: Dzienna sieć GTFS.
+            routes: Identyfikatory wybranych linii.
+            seed: Nieujemny seed generatora losowego.
+
+        Returns:
+            Seria opóźnień w sekundach indeksowana identyfikatorem poprzedniego kursu.
+
+        Raises:
+            ValueError: Niepoprawny seed banku.
+        """
         if not isinstance(seed, (int, np.integer)) or seed < 0:
             raise ValueError("niepoprawny seed banku")
         result = {}

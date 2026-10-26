@@ -33,6 +33,21 @@ Bbox = tuple[float, float, float, float]
 
 @dataclass(frozen=True)
 class Settings:
+    """Limity pobierania i definicje warstw WCS Geoportalu.
+
+    Attributes:
+        output_dir: Domyślny katalog kafelków GeoTIFF i metadanych JSON.
+        tile_size_m: Bok kafelka w metrach EPSG:2180.
+        max_tiles: Maksymalna liczba kafelków na obszar.
+        max_tile_pixels: Maksymalna liczba pikseli pojedynczego kafelka.
+        max_response_bytes: Limit rozmiaru pobieranej odpowiedzi w bajtach.
+        timeout_s: Limit czasu odpowiedzi w sekundach.
+        attempts: Liczba prób pobrania kafelka.
+        retry_delay_s: Początkowy czas między próbami w sekundach, podwajany po błędzie.
+        layers: Nazwa warstwy -> endpoint, coverage, format, resolution_m i opcjonalny
+            vertical_crs.
+    """
+
     output_dir: Path
     tile_size_m: float
     max_tiles: int
@@ -45,7 +60,14 @@ class Settings:
 
 
 def load_settings(path: Path = DEFAULT_CONFIG) -> Settings:
-    """Wczytuje progi i definicje uslug; sciezki wzgledne od korzenia repo."""
+    """Wczytuje progi i definicje uslug; sciezki wzgledne od korzenia repo.
+
+    Args:
+        path: Ścieżka odczytywanego lub zapisywanego pliku.
+
+    Returns:
+        Ustawienia Geoportalu z katalogiem wyjściowym względem korzenia repozytorium.
+    """
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))["geoportal"]
     return Settings(**(raw | {"output_dir": ROOT / raw["output_dir"]}))
 
@@ -53,7 +75,24 @@ def load_settings(path: Path = DEFAULT_CONFIG) -> Settings:
 def plan_tiles(
     bbox: Bbox, tile_size_m: float, grid_m: float, max_tiles: int
 ) -> list[Bbox]:
-    """Wyrownuje bbox na zewnatrz do siatki i dzieli bez nakladania kafelkow."""
+    """Wyrownuje bbox na zewnatrz do siatki i dzieli bez nakladania kafelkow.
+
+    Args:
+        bbox: Granice (xmin, ymin, xmax, ymax) w metrach EPSG:2180, x na wschód, y na
+            północ.
+        tile_size_m: Bok kafelka w metrach, będący dodatnią wielokrotnością
+            rozdzielczości.
+        grid_m: Rozdzielczość siatki w metrach.
+        max_tiles: Maksymalna dopuszczalna liczba kafelków.
+
+    Returns:
+        Lista granic kafelków bez nakładania, obejmująca obszar wyrównany na zewnątrz do
+        siatki.
+
+    Raises:
+        ValueError: Gdy granice lub siatka są niepoprawne albo obszar przekracza limit
+            kafelków.
+    """
     if len(bbox) != 4 or not all(math.isfinite(x) for x in bbox):
         raise ValueError("bbox musi zawierac cztery skonczone liczby")
     x0, y0, x1, y1 = bbox
@@ -113,6 +152,25 @@ def _download(url: str, path: Path, settings: Settings) -> None:
 def _convert(
     raw: Path, target: Path, bbox: Bbox, width: int, height: int, layer: str
 ) -> dict:
+    """Sprawdza wymiary, georeferencję i wartości rastra przed publikacją GeoTIFF.
+
+    Args:
+        raw: Pobrany raster źródłowy.
+        target: Tymczasowy docelowy GeoTIFF.
+        bbox: Granice (xmin, ymin, xmax, ymax) w metrach EPSG:2180.
+        width: Oczekiwana liczba kolumn rastra.
+        height: Oczekiwana liczba wierszy rastra.
+        layer: Nazwa `nmt` lub `ortho`, określająca liczbę kanałów i dopuszczalny brak
+            CRS.
+
+    Returns:
+        Metadane geometrii, rozdzielczości i poprawnych wartości; maski NoData są
+        zachowane.
+
+    Raises:
+        ValueError: Gdy rozmiar, granice, CRS, kanały lub wartości nie spełniają
+            kontraktu.
+    """
     import rasterio
 
     with rasterio.open(raw) as src:
@@ -127,6 +185,8 @@ def _convert(
             raise ValueError("brak ukladu wspolrzednych w GeoTIFF")
         if (layer == "nmt" and src.count != 1) or (layer == "ortho" and src.count < 3):
             raise ValueError("niezgodna liczba kanalow")
+        # Zachowujemy transformację źródła: tablica to (kanał, wiersz, kolumna), nie siatka x/y.
+        # Granice opisują krawędzie pikseli; orientację osi wierszy koduje transformacja rastra.
         data = src.read(masked=True)
         valid = data.compressed()
         if not valid.size or not np.isfinite(valid).all():
@@ -234,7 +294,26 @@ def fetch_area(
     overwrite: bool = False,
     dry_run: bool = False,
 ) -> list[Path]:
-    """Pobiera kafelki i metadane; zgodny cache pomija, uszkodzony wymaga --overwrite."""
+    """Pobiera kafelki i metadane; zgodny cache pomija, uszkodzony wymaga --overwrite.
+
+    Args:
+        settings: Ustawienia usług, limitów pobierania i parametrów kafelków.
+        bbox: Granice (xmin, ymin, xmax, ymax) w metrach EPSG:2180, x na wschód, y na
+            północ.
+        layers: Nazwy warstw do pobrania: `nmt` i/lub `ortho`.
+        out: Docelowy katalog kafelków i metadanych.
+        overwrite: Czy zastąpić istniejącą pamięć podręczną zweryfikowanym nowym
+            wynikiem.
+        dry_run: Czy tylko sprawdzić plan bez pobierania lub zapisywania wyników.
+
+    Returns:
+        Ścieżki poprawnych GeoTIFF-ów; `dry_run` daje pustą listę po sprawdzeniu
+        limitów.
+
+    Raises:
+        ValueError: Gdy warstwy, limity, siatka lub cache są niezgodne.
+        RuntimeError: Gdy pobieranie kafelka wyczerpie skonfigurowane próby.
+    """
     if (
         not layers
         or set(layers) - {"nmt", "ortho"}
@@ -280,6 +359,7 @@ def fetch_area(
 
 
 def main() -> None:
+    """Uruchamia interfejs wiersza poleceń modułu i zapisuje lub loguje wyniki."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--bbox",

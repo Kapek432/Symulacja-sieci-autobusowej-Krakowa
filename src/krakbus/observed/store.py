@@ -11,12 +11,30 @@ KINDS = ("events", "chains")
 
 
 def day_path(processed_dir: Path, day: str, kind: str = "events") -> Path:
-    """Plik dnia `day` danego rodzaju (`events` albo `chains`)."""
+    """Plik dnia `day` danego rodzaju (`events` albo `chains`).
+
+    Args:
+        processed_dir: Katalog przetworzonych danych z `days.csv`, `events/` i
+            `chains/`; None używa konfiguracji.
+        day: Data obsługi w formacie YYYY-MM-DD.
+        kind: Rodzaj partycji: `events` albo `chains`.
+
+    Returns:
+        Ścieżka `<processed_dir>/<kind>/<day>.parquet`; nie sprawdza istnienia pliku.
+    """
     return processed_dir / kind / f"{day}.parquet"
 
 
 def load_days(processed_dir: Path | None = None) -> pd.DataFrame:
-    """Wczytuje rejestr `days.csv`."""
+    """Wczytuje rejestr `days.csv`.
+
+    Args:
+        processed_dir: Katalog przetworzonych danych z `days.csv`, `events/` i
+            `chains/`; None używa konfiguracji.
+
+    Returns:
+        Rejestr `days.csv` z tekstową kolumną `service_date` i statusami dni.
+    """
     processed_dir = processed_dir or load_config().data.processed_dir
     return pd.read_csv(processed_dir / "days.csv", dtype={"service_date": str})
 
@@ -26,7 +44,17 @@ def select_days(
     days: list[str] | None = None,
     statuses: tuple[str, ...] | None = (COMPLETE,),
 ) -> list[str]:
-    """Daty z rejestru o podanych statusach (None = dowolny), opcjonalnie zawezone do `days`."""
+    """Daty z rejestru o podanych statusach (None = dowolny), opcjonalnie zawezone do `days`.
+
+    Args:
+        registry: Rejestr dni z kolumnami `service_date` i `status`.
+        days: Daty YYYY-MM-DD do uwzględnienia; None oznacza wszystkie dostępne daty.
+        statuses: Dopuszczalne statusy rejestru dni; None wyłącza filtrowanie.
+
+    Returns:
+        Posortowane daty obsługi spełniające oba filtry; pusta lista przy braku
+        dopasowań.
+    """
     sel = registry
     if statuses is not None:
         sel = sel[sel["status"].isin(statuses)]
@@ -66,7 +94,8 @@ def load_events(
         columns: kolumny do wczytania (None = wszystkie).
 
     Returns:
-        Polaczone zdarzenia; pusta ramka, gdy zaden dzien nie pasuje.
+        Połączone zdarzenia; brakujące pliki dni są pomijane, brak danych daje pustą
+        ramkę z żądanymi kolumnami.
     """
     return _load("events", days, statuses, processed_dir, columns)
 
@@ -77,5 +106,17 @@ def load_chains(
     processed_dir: Path | None = None,
     columns: list[str] | None = None,
 ) -> pd.DataFrame:
-    """Lancuchy kursow (`krakbus.observed.chains.CHAIN_COLUMNS`) z wybranych dni; argumenty jak w `load_events`."""
+    """Lancuchy kursow (`krakbus.observed.chains.CHAIN_COLUMNS`) z wybranych dni; argumenty jak w `load_events`.
+
+    Args:
+        days: Daty YYYY-MM-DD do uwzględnienia; None oznacza wszystkie dostępne daty.
+        statuses: Dopuszczalne statusy rejestru dni; None wyłącza filtrowanie.
+        processed_dir: Katalog przetworzonych danych z `days.csv`, `events/` i
+            `chains/`; None używa konfiguracji.
+        columns: Nazwy kolumn do odczytu; None oznacza wszystkie kolumny.
+
+    Returns:
+        Połączone ramki `CHAIN_COLUMNS`; brakujące pliki dni są pomijane, brak danych
+        daje pustą ramkę z żądanymi kolumnami.
+    """
     return _load("chains", days, statuses, processed_dir, columns)

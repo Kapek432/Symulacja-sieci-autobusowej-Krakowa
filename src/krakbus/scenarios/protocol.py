@@ -13,9 +13,25 @@ from krakbus.config import ROOT
 
 
 class UniqueLoader(yaml.SafeLoader):
-    """Powtórzone klucze nie mogą po cichu zmieniać interwencji."""
+    """Wczytuje bezpieczny YAML, odrzucając powtórzone klucze mapowań.
+
+    Raises:
+        ValueError: Ten sam klucz pojawia się w mapowaniu więcej niż raz.
+    """
 
     def construct_mapping(self, node, deep=False):
+        """Konstruuje mapowanie YAML z kontrolą unikalności kluczy.
+
+        Args:
+            node: Węzeł mapowania YAML; scalania są rozwijane przed kontrolą kluczy.
+            deep: Czy obiekty zagnieżdżone mają być konstruowane głęboko.
+
+        Returns:
+            Słownik skonstruowanych kluczy i wartości.
+
+        Raises:
+            ValueError: Powtórzony klucz, również po rozwinięciu scalania.
+        """
         self.flatten_mapping(node)
         result = {}
         for key_node, value_node in node.value:
@@ -27,10 +43,35 @@ class UniqueLoader(yaml.SafeLoader):
 
 
 def read_yaml(path):
+    """Wczytuje UTF-8 YAML z kontrolą powtórzonych kluczy.
+
+    Args:
+        path: Ścieżka pliku YAML.
+
+    Returns:
+        Obiekt zdeserializowany przez UniqueLoader.
+
+    Raises:
+        ValueError: Powtórzony klucz mapowania.
+    """
     return yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueLoader)
 
 
 def number(value, name, *, minimum=0, integer=False):
+    """Sprawdza typ, skończoność i dolną granicę liczby protokołu.
+
+    Args:
+        value: Wartość do sprawdzenia; bool nie jest akceptowany jako liczba.
+        name: Nazwa pola używana w komunikacie błędu.
+        minimum: Dolna granica włącznie, w jednostce pola.
+        integer: Czy wymagany jest dokładnie typ int zamiast int lub float.
+
+    Returns:
+        Wejściowa wartość bez konwersji.
+
+    Raises:
+        ValueError: Niepoprawny typ, nieskończona wartość lub naruszona dolna granica.
+    """
     if (
         type(value) not in ((int,) if integer else (int, float))
         or not math.isfinite(value)
@@ -42,6 +83,21 @@ def number(value, name, *, minimum=0, integer=False):
 
 @dataclass(frozen=True)
 class MetricSettings:
+    """Progi i okna obliczania miar scenariusza.
+
+    Attributes:
+        min_n: Minimalna liczba obserwacji dla miary, co najmniej 2.
+        window_s: Długość okna wspólnych przyrostów w sekundach.
+        analysis_start_s: Początek analizy w sekundach doby, włącznie.
+        analysis_end_s: Koniec analizy w sekundach doby, wyłącznie.
+        position_bins: Liczba przedziałów względnej pozycji na trasie.
+        min_headway_s: Dolny próg rozkładowego odstępu w sekundach.
+        max_headway_s: Górny próg rozkładowego odstępu w sekundach.
+
+    Raises:
+        ValueError: Niepoprawny typ, niedodatni próg lub nieuporządkowane granice.
+    """
+
     min_n: int = 10
     window_s: int = 7200
     analysis_start_s: int = 18000
@@ -51,6 +107,12 @@ class MetricSettings:
     max_headway_s: int = 3600
 
     def __post_init__(self):
+        """Sprawdza liczebności, przedziały czasu i granice odstępów.
+
+        Raises:
+            ValueError: Niepoprawny typ, dolna granica lub kolejność granic analizy i
+                odstępów.
+        """
         for key in (
             "min_n",
             "window_s",
@@ -75,6 +137,19 @@ class MetricSettings:
 
 @dataclass(frozen=True)
 class SegmentShock:
+    """Specyfikacja dodatkowego wspólnego opóźnienia jednego odcinka.
+
+    Attributes:
+        from_stop: Identyfikator przystanku początku odcinka.
+        to_stop: Identyfikator innego przystanku końca odcinka.
+        start_s: Początek okna rozkładowych odjazdów w sekundach doby, włącznie.
+        end_s: Koniec okna w sekundach doby, wyłącznie.
+        delay_s: Nieujemny skok u w sekundach na odcinek.
+
+    Raises:
+        ValueError: Pusty lub zapętlony odcinek, niepoprawny czas/skok lub puste okno.
+    """
+
     from_stop: str
     to_stop: str
     start_s: int
@@ -82,6 +157,11 @@ class SegmentShock:
     delay_s: float
 
     def __post_init__(self):
+        """Sprawdza końce odcinka, przedział czasu i wielkość skoku.
+
+        Raises:
+            ValueError: Pusty lub zapętlony odcinek, niepoprawna liczba albo puste okno.
+        """
         if not self.from_stop or not self.to_stop or self.from_stop == self.to_stop:
             raise ValueError("niepoprawny odcinek zakłócenia")
         number(self.start_s, "start_s", integer=True)
@@ -93,12 +173,30 @@ class SegmentShock:
 
 @dataclass(frozen=True)
 class ImpactSettings:
+    """Ustawienia pomiaru zasięgu i potwierdzenia powrotu po zakłóceniu.
+
+    Attributes:
+        threshold_s: Dodatni próg maksimum przyrostu opóźnienia kursu w sekundach.
+        bin_s: Szerokość okna profilu wygasania w sekundach.
+        recovery_threshold_s: Nieujemny próg średniego przyrostu oznaczający powrót [s].
+        recovery_bins: Wymagana liczba kolejnych okien spełniających próg.
+
+    Raises:
+        ValueError: Niedozwolony typ, nieskończona wartość lub naruszona dolna granica.
+    """
+
     threshold_s: float = 30
     bin_s: int = 900
     recovery_threshold_s: float = 10
     recovery_bins: int = 3
 
     def __post_init__(self):
+        """Sprawdza progi zasięgu oraz szerokość i liczbę okien powrotu.
+
+        Raises:
+            ValueError: Niepoprawny typ, nieskończona wartość lub naruszona dolna
+                granica.
+        """
         number(self.threshold_s, "threshold_s", minimum=0.000001)
         number(self.bin_s, "bin_s", minimum=1, integer=True)
         number(self.recovery_threshold_s, "recovery_threshold_s")
@@ -107,6 +205,20 @@ class ImpactSettings:
 
 @dataclass(frozen=True)
 class FrequencyChange:
+    """Ustawienia deterministycznej zmiany częstotliwości kursów.
+
+    Attributes:
+        routes: Unikalne identyfikatory linii objętych interwencją.
+        mode: control, thin albo insert.
+        every: Co którą kwalifikowaną pozycję lub przerwę wybierać, co najmniej 2.
+        start_s: Początek okna startów kursów w sekundach doby, włącznie.
+        end_s: Koniec okna startów kursów w sekundach doby, włącznie.
+        min_turnaround_s: Minimalny czas obrotu na zgodnym terminalu w sekundach.
+
+    Raises:
+        ValueError: Niepoprawne linie, tryb, liczby lub puste okno.
+    """
+
     routes: tuple[str, ...]
     mode: str
     every: int = 4
@@ -115,6 +227,12 @@ class FrequencyChange:
     min_turnaround_s: int = 360
 
     def __post_init__(self):
+        """Sprawdza linie, tryb, częstość wyboru i okno interwencji.
+
+        Raises:
+            ValueError: Niepoprawne identyfikatory, powtórzone linie, nieznany tryb lub
+                błędne liczby.
+        """
         if not self.routes or len(set(self.routes)) != len(self.routes):
             raise ValueError("wymagane unikalne linie interwencji")
         for route in self.routes:
@@ -130,6 +248,20 @@ class FrequencyChange:
 
 @dataclass(frozen=True)
 class Variant:
+    """Definiuje pojedynczy wariant interwencji względem modelu bazowego.
+
+    Attributes:
+        name: Unikalna w protokole nazwa; baseline oznacza brak interwencji.
+        layover_factor: Nieujemny mnożnik efektywnego zapasu reguły pętli.
+        overrides: Ścieżka parametru -> wartość w jednostce parametru.
+        shocks: Lokalne skoki wspólnego pola u.
+        frequency: Opcjonalna zmiana częstotliwości wykluczająca pozostałe interwencje.
+
+    Raises:
+        ValueError: Niepoprawna nazwa, parametr, połączenie interwencji lub zmieniony
+            baseline.
+    """
+
     name: str
     layover_factor: float = 1.0
     overrides: dict[str, float] = field(default_factory=dict)
@@ -137,6 +269,12 @@ class Variant:
     frequency: FrequencyChange | None = None
 
     def __post_init__(self):
+        """Sprawdza nazwę, nadpisania i zgodność rodzajów interwencji.
+
+        Raises:
+            ValueError: Niedozwolone parametry, zmieniony baseline albo wykluczające się
+                interwencje.
+        """
         identifier(self.name)
         number(self.layover_factor, "layover_factor")
         for key, value in self.overrides.items():
@@ -172,6 +310,32 @@ class Variant:
 
 @dataclass(frozen=True)
 class ScenarioProtocol:
+    """Walidowany opis sparowanego eksperymentu na zamrożonym modelu.
+
+    Attributes:
+        name: Nazwa eksperymentu.
+        snapshot: Ścieżka zamrożonych danych kalibracji.
+        registry: Ścieżka rejestru modeli linii.
+        model_mode: temporal_route albo post_route_fit.
+        routes: Unikalne linie zakresu.
+        days: Unikalne daty obsługi ISO.
+        engine: fast albo simpy; fast wymaga gamma=0 w nadpisaniach.
+        base_seed: Ziarno nadrzędne replikacji.
+        replications: Liczba par realizacji, co najmniej 30 poza smoke.
+        variants: Unikalne warianty obejmujące dokładnie jeden baseline.
+        smoke: Czy dopuścić krótki przebieg techniczny.
+        bootstrap_seed: Ziarno bootstrapu całych replikacji.
+        bootstrap_resamples: Liczba próbek bootstrapu, co najmniej 100.
+        confidence: Poziom przedziału Monte Carlo z zakresu (0, 1).
+        metrics: Okna i progi miar.
+        impact: Progi zasięgu i powrotu po zakłóceniu.
+        references: Nazwy wariantów odniesienia efektów.
+
+    Raises:
+        ValueError: Niepoprawne pola, niezgodne interwencje, referencje lub horyzont
+            obserwacji.
+    """
+
     name: str
     snapshot: Path
     registry: Path
@@ -191,6 +355,12 @@ class ScenarioProtocol:
     references: tuple[str, ...] = ("baseline",)
 
     def __post_init__(self):
+        """Sprawdza spójność całego protokołu sparowanego eksperymentu.
+
+        Raises:
+            ValueError: Niepoprawne pola, referencje, warianty, geometria lub horyzont
+                obserwacji.
+        """
         identifier(self.name)
         if type(self.smoke) is not bool:
             raise ValueError("smoke musi być bool")
@@ -267,6 +437,18 @@ class ScenarioProtocol:
 
 
 def replication_seeds(base_seed: int, n: int) -> tuple[int, ...]:
+    """Wyprowadza powtarzalne seedy niezależnych strumieni replikacji.
+
+    Args:
+        base_seed: Nieujemne całkowite ziarno nadrzędne SeedSequence.
+        n: Dodatnia liczba strumieni.
+
+    Returns:
+        Krotka n ziaren uint64 zamienionych na liczby int.
+
+    Raises:
+        ValueError: Ziarno lub liczba strumieni nie spełnia wymagań liczbowych.
+    """
     number(base_seed, "base_seed", integer=True)
     number(n, "n", minimum=1, integer=True)
     return tuple(
@@ -276,6 +458,21 @@ def replication_seeds(base_seed: int, n: int) -> tuple[int, ...]:
 
 
 def load_protocol(path: Path, config: Path) -> ScenarioProtocol:
+    """Łączy YAML scenariusza z domyślnymi ustawieniami konfiguracji.
+
+    Sekcje metrics i impact są scalane po polach. Ścieżki względne snapshotu
+    oraz rejestru są rozwiązywane względem katalogu projektu.
+
+    Args:
+        path: Ścieżka pliku protokołu scenariusza.
+        config: Ścieżka konfiguracji z opcjonalną sekcją scenarios.
+
+    Returns:
+        Zwalidowany ScenarioProtocol z obiektami wariantów i ustawień.
+
+    Raises:
+        ValueError: Powtórzone klucze YAML lub niepoprawne pola protokołu.
+    """
     raw = read_yaml(path)
     defaults = read_yaml(config).get("scenarios", {})
     values = defaults | raw

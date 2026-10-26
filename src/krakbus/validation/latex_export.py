@@ -12,6 +12,15 @@ from krakbus.calib.snapshot import sha256, verify_snapshot
 
 
 def export_latex(report: Path, output: Path):
+    """Eksportuje tabele raportu walidacji do plików LaTeX.
+
+    Args:
+        report: Katalog raportu walidacji z tabelami wynikowymi.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+
+    Returns:
+        Katalog zawierający wygenerowane tabele LaTeX.
+    """
     record = verify_snapshot(report)
     summary = pd.read_parquet(report / "compare/summary.parquet")
     frame = summary.loc[summary.metric.eq("rmse_s") & summary.comparison.eq("absolute")]
@@ -66,6 +75,7 @@ def export_latex(report: Path, output: Path):
 
 
 def main():
+    """Uruchamia interfejs wiersza poleceń modułu i zapisuje lub loguje wyniki."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

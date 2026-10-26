@@ -15,6 +15,22 @@ from krakbus.validation.protocol import Protocol
 def fit_baselines(
     training: pd.DataFrame, assignments: dict, protocol: Protocol
 ) -> dict:
+    """Dopasowuje modele odniesienia wyłącznie do dni calib i dozwolonych linii.
+
+    Args:
+        training: Zdarzenia kalibracyjne z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`), metadanymi planu i opóźnieniami w sekundach.
+        assignments: Przypisanie identyfikatora linii do grupy kalibracyjnej.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Słownik `ar`, `increments`, `starts`, `assignments`, `training_days`; przyrosty,
+        reszty i początkowe opóźnienia w sekundach.
+
+    Raises:
+        ValueError: Gdy dane wykraczają poza calib, zawierają duplikaty lub brak
+            użytecznych par i początków kursów.
+    """
     if set(training.service_date) - set(protocol.calibration_days):
         raise ValueError("baseline może używać wyłącznie dni calib")
     train = training.copy()
@@ -36,6 +52,7 @@ def fit_baselines(
         validate="many_to_one",
     )
     pairs = pairs.loc[np.isfinite(pairs.y) & np.isfinite(pairs.dep_delay_s)].copy()
+    # Przyrost na odcinku to opóźnienie kolejnego przyjazdu minus bieżącego odjazdu.
     pairs["increment"] = pairs.y - pairs.dep_delay_s
     if pairs.empty:
         raise ValueError("brak sąsiednich par calib baseline'u")
@@ -46,12 +63,14 @@ def fit_baselines(
 
     def fit(frame, level, key):
         x, y = frame.arr_delay_s.to_numpy(float), frame.y.to_numpy(float)
+        # Współczynnik AR to cov(x, y) / var(x); dla stałego x wybieramy phi=0.
         centered = x - x.mean()
         phi = (
             float(np.dot(centered, y - y.mean()) / np.dot(centered, centered))
             if np.ptp(x)
             else 0.0
         )
+        # Ograniczenie |phi| < 1 zapobiega rozbieganiu rekurencji w długich kursach.
         phi = float(np.clip(phi, -0.99, 0.99))
         intercept = float(y.mean() - phi * x.mean())
         fits.append(
@@ -107,6 +126,23 @@ def _pools(fitted, protocol):
 def predict_baseline(
     fitted: dict, name: str, inputs: Inputs, protocol: Protocol
 ) -> pd.DataFrame:
+    """Generuje replikacje modelu rozkładowego, autoregresyjnego lub empirycznego.
+
+    Args:
+        fitted: Wynik `fit_baselines`: modele AR, przyrosty, początki kursów i
+            przypisania grup.
+        name: Nazwa modelu odniesienia: `schedule`, `ar` lub `empirical`.
+        inputs: Zweryfikowane wejścia walidacji: sieci dzienne, obserwacje, trening i
+            rejestr modeli.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Zdarzenia z opóźnieniami w sekundach i kolumną `fallback` określającą poziom
+        puli; pusta ramka przy braku aktywnych kursów.
+
+    Raises:
+        ValueError: Gdy nazwa modelu odniesienia jest nieznana.
+    """
     if name not in ("schedule", "ar", "empirical"):
         raise ValueError("nieznany baseline")
     models = {(r.level, r.key): r for r in fitted["ar"].itertuples(index=False)}
@@ -141,6 +177,7 @@ def predict_baseline(
                     if name == "schedule":
                         delays[first : first + size] = 0.0
                         continue
+                    # Tożsamość dnia/kursu stabilizuje losowania niezależnie od kolejności linii.
                     digest = hashlib.sha256(f"{day}|{trip_id}|{name}".encode()).digest()
                     rng = np.random.default_rng(
                         np.random.SeedSequence(

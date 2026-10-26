@@ -11,6 +11,18 @@ KEY = ["service_date", "trip_id", "stop_sequence"]
 
 @dataclass(frozen=True)
 class Settings:
+    """Ustawienia wspólnych statystyk obserwacji i symulacji.
+
+    Attributes:
+        periods: Nazwy okresów i granice godzinowe [start, end).
+        quantiles: Poziomy kwantyli z przedziału [0, 1].
+        reserve_bins_s: Rosnące granice zapasu czasu na pętli w sekundach.
+        ontime_tolerance_s: Tolerancja punktualnego odjazdu w sekundach.
+        min_n: Minimalna liczebność statystyki.
+        u_window_s: Szerokość okna wspólnych zakłóceń w sekundach.
+        u_min_pairs: Minimalna liczba par do korelacji między liniami.
+    """
+
     periods: dict[str, tuple[int, int]] = field(default_factory=dict)
     quantiles: tuple[float, ...] = (0.1, 0.5, 0.9, 0.95)
     reserve_bins_s: tuple[float, ...] = (0, 600, 1200, 2400)
@@ -20,6 +32,11 @@ class Settings:
     u_min_pairs: int = 5
 
     def __post_init__(self):
+        """Sprawdza progi liczebności, okno, granice zapasu i poziomy kwantyli.
+
+        Raises:
+            ValueError: Niepoprawne progi, nierosnące granice lub kwantyl poza [0, 1].
+        """
         if self.min_n < 1 or self.u_min_pairs < 2 or self.u_window_s <= 0:
             raise ValueError("niepoprawne progi liczebności/okna")
         if sorted(set(self.reserve_bins_s)) != list(self.reserve_bins_s):
@@ -30,6 +47,16 @@ class Settings:
 
 @dataclass
 class Support:
+    """Stałe wsparcie obserwacyjne używane do porównania modeli.
+
+    Attributes:
+        observed: Kanoniczne obserwacje z opóźnieniami w sekundach.
+        segments: Odcinki GTFS ze wsparciem na obu końcach.
+        loops: Obserwowane pary kolejnych kursów z końcem i początkiem.
+        settings: Ustawienia statystyk.
+        coverage: Diagnostyka pokrycia i wykluczeń.
+    """
+
     observed: pd.DataFrame
     segments: pd.DataFrame
     loops: pd.DataFrame
@@ -38,7 +65,20 @@ class Support:
 
 
 def normalize(events: pd.DataFrame, source: str) -> tuple[pd.DataFrame, int]:
-    """Pierwszy dobry przyjazd i ostatni dobry odjazd; sim nie ma filtrów jakości."""
+    """Wybiera pierwszy poprawny przyjazd i ostatni poprawny odjazd.
+
+    Pierwszy dobry przyjazd i ostatni dobry odjazd; sim nie ma filtrów jakości.
+
+    Args:
+        events: Tabela zdarzeń z datą, kursem, stop_sequence i opóźnieniami w sekundach.
+        source: Źródło zdarzeń: obs z filtrami jakości albo sim.
+
+    Returns:
+        Kanoniczne zdarzenia i liczba kursów z niejednoznacznym pojazdem.
+
+    Raises:
+        ValueError: Source: obs lub sim; duplikaty klucza symulacji.
+    """
     if source not in ("obs", "sim"):
         raise ValueError("source: obs lub sim")
     e = events.copy()
@@ -77,10 +117,25 @@ def prepare_support(
     settings: Settings,
     routes: list[str] | None = None,
 ) -> Support:
-    """Plan to stop_times Network połączone z route_id/prev_trip i service_date.
+    """Ustala wspólne wsparcie odcinków i pętli na podstawie obserwacji.
 
-    Wsparcie pętli wymaga obserwowanego follows_block, zgodności z planem i pojazdu.
-    Poprzednik spoza zakresu jest warunkiem brzegowym, więc nie jest cechą objective.
+    Plan zawiera czasy przystankowe sieci połączone z route_id, prev_trip i
+    service_date. Wsparcie pętli wymaga obserwowanego follows_block, zgodności z planem
+    i pojazdu. Poprzednik spoza zakresu jest warunkiem brzegowym, więc nie jest cechą
+    funkcji celu.
+
+    Args:
+        events: Tabela zdarzeń z datą, kursem, stop_sequence i opóźnieniami w sekundach.
+        plan: Rozkład GTFS z datą, kursem, linią i czasami w sekundach.
+        chains: Obserwowane pary kolejnych kursów i ich zgodność z blokiem.
+        settings: Ustawienia statystyk lub eksperymentu dla danego etapu.
+        routes: Identyfikatory wybranych linii.
+
+    Returns:
+        Kanoniczne obserwacje, odcinki, pary kursów i diagnostyka pokrycia.
+
+    Raises:
+        ValueError: Niejednoznaczny rozkład; niejednoznaczne pary łańcucha.
     """
     obs, ambiguous = normalize(events, "obs")
     p = plan.copy()
@@ -178,18 +233,43 @@ def _corr(x, y, minimum):
 
 
 def summarize(events: pd.DataFrame, support: Support, *, source: str) -> pd.DataFrame:
-    """Stałe klucze i n; niedostateczne wsparcie/zerowa wariancja → NaN, nie zero."""
+    """Normalizuje zdarzenia i oblicza statystyki na ustalonym wsparciu.
+
+    Stałe klucze i n; niedostateczne wsparcie/zerowa wariancja daje NaN, nie zero.
+
+    Args:
+        events: Tabela zdarzeń z datą, kursem, stop_sequence i opóźnieniami w sekundach.
+        support: Ustalone wsparcie obserwacji, odcinków i pętli.
+        source: Źródło zdarzeń: obs z filtrami jakości albo sim.
+
+    Returns:
+        Tabela indeksowana cechą z value, n, n_days i unit; brak wsparcia daje NaN.
+    """
     e, _ = normalize(events, source)
     return summarize_canonical(e, support)
 
 
 def summarize_canonical(events: pd.DataFrame, support: Support) -> pd.DataFrame:
-    """S z już znormalizowanych zdarzeń; również do bootstrapu całych dni."""
+    """Oblicza statystyki z kanonicznych zdarzeń, także dla bootstrapu dni.
+
+    S z już znormalizowanych zdarzeń; również do bootstrapu całych dni.
+
+    Args:
+        events: Tabela zdarzeń z datą, kursem, stop_sequence i opóźnieniami w sekundach.
+        support: Ustalone wsparcie obserwacji, odcinków i pętli.
+
+    Returns:
+        Tabela cech odcinków, pętli, łańcuchów i wspólnego składnika u.
+
+    Raises:
+        ValueError: Duplikaty kanonicznych zdarzeń.
+    """
     if events.duplicated(KEY).any():
         raise ValueError("duplikaty kanonicznych zdarzeń")
     e = events.set_index(KEY)
     cfg = support.settings
     seg, loops = support.segments.copy(), support.loops.copy()
+    # Różnica opóźnień na końcach odcinka usuwa rozkładowy czas przejazdu.
     seg["value"] = _values(e, seg, "trip_id", "next_sequence", "arr") - _values(
         e, seg, "trip_id", "stop_sequence", "dep"
     )
@@ -255,6 +335,7 @@ def summarize_canonical(events: pd.DataFrame, support: Support) -> pd.DataFrame:
             med = frame.groupby(
                 ["route_id", "stop_id", "to_stop", "period"]
             ).value.transform("median")
+            # Odejmujemy typowy efekt linii i odcinka przed pomiarem wspólnej zmienności.
             frame["residual"] = frame.value - med
             return (
                 frame.groupby(

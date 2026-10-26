@@ -13,6 +13,17 @@ from krakbus.viz.export_terrain import LOCAL_CRS, sha256
 
 
 def choose_boundary(candidates: list[dict]) -> dict:
+    """Wybiera jednoznaczną granicę administracyjną Krakowa.
+
+    Args:
+        candidates: Kandydaci z tags i geometrią GeoJSON.
+
+    Returns:
+        Wybrany rekord granicy.
+
+    Raises:
+        ValueError: Brak jednej poprawnej, niepustej granicy poziomu 8 dla Krakowa.
+    """
     matches = [
         c
         for c in candidates
@@ -32,6 +43,14 @@ def choose_boundary(candidates: list[dict]) -> dict:
 
 
 def read_city_boundary(pbf: Path) -> dict:
+    """Odczytuje relację granicy Krakowa z lokalnego PBF.
+
+    Args:
+        pbf: Ścieżka snapshotu OpenStreetMap.
+
+    Returns:
+        Rekord granicy z geometrią, identyfikatorem i SHA źródła.
+    """
     import osmium
 
     factory = osmium.geom.WKBFactory()
@@ -59,6 +78,19 @@ def read_city_boundary(pbf: Path) -> dict:
 
 
 def plan_city(boundary: dict, settings: dict) -> dict:
+    """Wyznacza wspólną całkowitą siatkę kafelków miasta.
+
+    Floor i ceil względem jednego origin zapewniają wspólne krawędzie również dla
+    ujemnych indeksów. Do planu trafiają kafelki przecinające granicę, a nie cały
+    prostokąt obwiedni.
+
+    Args:
+        boundary: Rekord granicy GeoJSON; local wskazuje lokalne współrzędne.
+        settings: Ustawienia tile_size_m i source_margin_m.
+
+    Returns:
+        Plan kafelków z lokalnymi granicami i bbox źródeł EPSG:2180.
+    """
     geom = shape(boundary["geometry"])
     if not boundary.get("local"):
 

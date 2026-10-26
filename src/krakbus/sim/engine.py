@@ -23,18 +23,23 @@ def run_simpy(
     model: ModelParams,
     starts: dict[int, float],
 ) -> np.ndarray:
-    """Doba w SimPy dla kursow z wyboru.
+    """Symuluje dobę dla wybranych bloków w silniku zdarzeń dyskretnych.
+
+    Dodatnie gamma dodaje błąd odstępu od poprzedniego autobusu tej samej linii
+    oraz kierunku na przystanku. Wariant legacy może mieć nominalny przyjazd
+    przed bieżącym zegarem; czas oczekiwania procesu jest wtedy zerowy.
 
     Args:
-        net: siec dnia.
-        sel: pozycje kursow w zakresie.
-        noise: szum przebiegu.
-        model: parametry; przy `gamma` != 0 przyrost dostaje skladnik od bledu odstepu do
-            poprzedniego autobusu tej samej linii i kierunku na przystanku.
-        starts: Δ0 kursow z poprzednikiem spoza zakresu (`boundary_starts`).
+        net: Sieć dnia z czasami rozkładowymi w sekundach doby GTFS.
+        sel: Jednowymiarowa tablica pozycji kursów w net.trips.
+        noise: Losowania zgodne z kolejnością kursów, zdarzeń i odcinków sieci.
+        model: Parametry dryfu, reguły pętli, gamma i minimum czasu przejazdu.
+        starts: Pozycja kursu -> początkowe opóźnienie [s] dla poprzednika poza
+            zakresem.
 
     Returns:
-        Opoznienie przyjazdu (= odjazdu) dla kazdego wiersza `net.stop_times`; NaN poza wyborem.
+        Tablica (liczba wierszy stop_times,) opóźnień przyjazdu i odjazdu w sekundach;
+        NaN poza wyborem. Przyjazd i odjazd mają jednakowe opóźnienie.
     """
     inc = base_increments(net, noise, model)
     st, trips = net.stop_times, net.trips
@@ -69,6 +74,8 @@ def run_simpy(
                     key = (*line[p], stop[j])
                     if key in last:
                         t_prev, s_prev = last[key]
+                        # Błąd odstępu [s] = odstęp rzeczywisty minus rozkładowy.
+                        # Dodatnie gamma wzmacnia przyrost dla autobusu ze zwiększoną luką.
                         step += gamma * ((t - t_prev) - (arr_s[j] - s_prev))
                     last[key] = (t, arr_s[j])
                 step = chronological_increment(step, travel_s[j], model)

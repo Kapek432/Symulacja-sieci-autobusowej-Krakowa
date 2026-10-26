@@ -9,6 +9,41 @@ import yaml
 
 @dataclass(frozen=True)
 class Protocol:
+    """Niezmienny kontrakt doboru dni, replikacji i metryk walidacji.
+
+    Attributes:
+        seeds: Unikalne nieujemne seedy replikacji symulacji.
+        bootstrap_seed: Seed losowania całych dni w bootstrapie.
+        bootstrap_resamples: Liczba prób bootstrap.
+        confidence: Poziom ufności przedziałów w przedziale (0, 1).
+        min_n: Minimalna liczebność wsparcia do oznaczenia metryki jako poprawnej.
+        min_training_n: Minimalna liczebność lokalnej puli treningowej przed przejściem
+            do poziomu ogólniejszego.
+        window_s: Długość okna agregacji korelacji w sekundach.
+        coverage_target: Docelowy udział zdarzeń calib obsługiwanych przez modele
+            indywidualne.
+        cohorts: Pary (nazwa kohorty, daty YYYY-MM-DD); daty kohort muszą być rozłączne.
+        routes: Unikalne identyfikatory ocenianych linii.
+        variants: Unikalne nazwy wariantów porównania.
+        model_mode: Tryb: `temporal_route`, `spatial_loo` albo `post_route_fit`.
+        calibration_days: Niepuste dni calib, rozłączne z dniami oceny.
+        excluded_routes: Linie wyłączone z treningu w przestrzennym LOO.
+        interaction_artifact: Ścieżka przypiętego artefaktu wariantu interakcji lub
+            None.
+        controls_per_pair: Maksymalna liczba kontroli dla pary połączonej blokiem.
+        control_frequency_tolerance: Względna tolerancja częstotliwości przy doborze
+            kontroli.
+        block_min_windows: Minimalna liczba wspólnych okien do obliczenia korelacji
+            pary.
+        shared_pairs_limit: Limit diagnostycznych par linii na wspólnych odcinkach.
+        workers: Liczba procesów roboczych.
+        schema_version: Obsługiwana wersja schematu kontraktu.
+
+    Raises:
+        ValueError: Gdy seedy, progi, kohorty albo rozdział dni calib i oceny są
+            niepoprawne.
+    """
+
     seeds: tuple[int, ...]
     bootstrap_seed: int
     bootstrap_resamples: int
@@ -32,6 +67,12 @@ class Protocol:
     schema_version: int = 1
 
     def __post_init__(self):
+        """Sprawdza seedy, progi i rozłączność dni przed użyciem protokołu.
+
+        Raises:
+            ValueError: Gdy konfiguracja narusza kontrakt replikacji, kohort lub
+                podziału calib/ocena.
+        """
         if (
             not self.seeds
             or len(set(self.seeds)) != len(self.seeds)
@@ -82,6 +123,17 @@ class Protocol:
             raise ValueError("niepoprawne dni calib/valid protokołu")
 
     def cohort_for(self, day: str) -> str:
+        """Odnajduje kohortę oceny przypisaną do daty obsługi.
+
+        Args:
+            day: Data obsługi w formacie YYYY-MM-DD.
+
+        Returns:
+            Nazwa kohorty obejmującej podany dzień.
+
+        Raises:
+            ValueError: Gdy dzień nie należy do żadnej kohorty protokołu.
+        """
         for name, days in self.cohorts:
             if day in days:
                 return name
@@ -89,6 +141,14 @@ class Protocol:
 
 
 def load_protocol(config: Path) -> Protocol:
+    """Wczytuje i waliduje niezmienny protokół z sekcji `validation` YAML.
+
+    Args:
+        config: Ścieżka konfiguracji YAML zawierającej protokół walidacji.
+
+    Returns:
+        Protokół z datami i identyfikatorami linii znormalizowanymi do tekstu.
+    """
     raw = yaml.safe_load(config.read_text(encoding="utf-8"))["validation"]
     values = dict(raw)
     for name in ("seeds", "routes", "variants", "calibration_days"):
