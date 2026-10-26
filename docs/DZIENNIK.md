@@ -42,6 +42,7 @@ Zrobione:
 - Ujednolicono docstringi publicznych interfejsów produkcyjnego Pythona do stylu Google: argumenty, wyniki, wyjątki i atrybuty. Uwzględniono model, kalibrację, scenariusze, walidację, przetwarzanie danych, eksport oraz starszy eksporter `src/viz/export_unity.py`.
 - Dodano komentarze objaśniające wzory i jednostki, m.in. ograniczenie czasu jazdy, propagację na pętli, dryf, szumy, normalizację celu, bootstrap, metryki scenariuszy, projekcję współrzędnych i interpolację terenu. Sformatowano źródła Ruff i włączono jego kontrolę docstringów Google.
 - Odświeżono numery linii w wewnętrznym konspekcie na podstawie tożsamości funkcji; materiał dla prowadzącego zachowuje dotychczasową treść.
+- Utrwalono w AGENTS.md zasady docstringów Google, opisów kontraktów i jednostek, komentarzy przy wzorach oraz formatowania i kontroli Ruff.
 
 Decyzje:
 
