@@ -12,6 +12,18 @@ from krakbus.sim.params import _route, load_sim_config
 
 @dataclass(frozen=True)
 class ModelRegistry:
+    """Rejestr zamrożonych warstw globalnej, grupowej i lokalnych.
+
+    Attributes:
+        root: Katalog plików modeli.
+        base: Konfiguracja warstwy globalnej bez parametrów linii.
+        groups: Parametry lokalne poszczególnych grup.
+        assignments: Przypisania linii do grup.
+        training_routes: Linie użyte do dopasowania warstw.
+        excluded_routes: Linie chronione przed użyciem w treningu.
+        hashes: Skróty SHA-256 warstw global.yaml i groups.yaml.
+    """
+
     root: Path
     base: object
     groups: dict
@@ -22,6 +34,19 @@ class ModelRegistry:
 
     @classmethod
     def load(cls, root):
+        """Wczytuje warstwy globalną i grupową oraz weryfikuje role linii.
+
+        Args:
+            root: Katalog główny migawki lub warstw modeli.
+
+        Returns:
+            Rejestr modeli z identyfikatorami treningu i skrótami warstw.
+
+        Raises:
+            ValueError: Nieznany schemat grup; linia walidacyjna w treningu lub
+                niespójne role; niepoprawna warstwa globalna; wymagana jawna grupa
+                fallback pooled.
+        """
         root = Path(root)
         base = load_sim_config(root / "global.yaml")
         global_raw = yaml.safe_load((root / "global.yaml").read_text())
@@ -67,6 +92,19 @@ class ModelRegistry:
         )
 
     def resolve(self, routes, *, leave_line_out=False):
+        """Składa model z warstw globalnej, grupowej i dostępnej warstwy linii.
+
+        Args:
+            routes: Identyfikatory wybranych linii.
+            leave_line_out: Czy pominąć warstwy pojedynczych linii podczas prognoz poza
+                próbą.
+
+        Returns:
+            Konfiguracja wybranych linii i słownik pochodzenia parametrów.
+
+        Raises:
+            ValueError: Niepoprawny identyfikator linii; niespójna linia w rejestrze.
+        """
         selected, origins = {}, {}
         for route in map(str, routes):
             if not route or "/" in route or "\\" in route or route in [".", ".."]:
@@ -77,6 +115,7 @@ class ModelRegistry:
             selected[route] = self.groups[group]
             origins[route] = "group:" + group
             file = self.root / "routes" / f"{route}.yaml"
+            # Ocena wyłączonej linii używa grupy, nawet gdy plik lokalny już istnieje.
             if not leave_line_out and file.exists():
                 raw = yaml.safe_load(file.read_text())
                 if str(raw["route_id"]) != route:
@@ -89,6 +128,17 @@ class ModelRegistry:
 
 
 def require_loo_freeze(registry, routes):
+    """Weryfikuje zamrożenie prognoz przed kalibracją linii wyłączonych.
+
+    Args:
+        registry: Rejestr zamrożonych warstw globalnej, grupowej i lokalnych.
+        routes: Identyfikatory wybranych linii.
+
+    Raises:
+        ValueError: Najpierw zamroź leave-line-out przed kalibracją linii walidacyjnej;
+            niezgodne zamrożenie leave-line-out; zmienione wyniki leave-line-out; wyniki
+            leave-line-out nie pokrywają modelu/linii.
+    """
     protected = set(map(str, routes)) & set(registry.excluded_routes)
     if not protected:
         return

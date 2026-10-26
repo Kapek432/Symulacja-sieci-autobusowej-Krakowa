@@ -26,6 +26,27 @@ from krakbus.sim.params import load_sim_config
 def refine(
     snapshot, source_fit, neighborhood, output, *, sampler_seed, trials, resume=False
 ):
+    """Uruchamia osobny fit w lokalnych granicach ustalonych przez screening.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        source_fit: Katalog źródłowego dopasowania.
+        neighborhood: Katalog lokalnego raportu czułości określającego nowe granice.
+        output: Katalog docelowy artefaktów.
+        sampler_seed: Nieujemny seed samplera optymalizacji.
+        trials: Łączny budżet prób, obejmujący baseline.
+        resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+
+    Returns:
+        Wynik najlepszego dopasowania w lokalnym otoczeniu.
+
+    Raises:
+        ValueError: Nowy fit musi mieć osobny katalog; sampler_seed musi być nieujemną
+            liczbą całkowitą; inna migawka niż w źródłowym ficie; wymagany kompletny
+            lokalny raport źródłowego fitu; raport nie dotyczy źródłowego fitu;
+            zmienione granice lub objective źródłowego fitu; zmieniony runtime
+            otoczenia: wskazanego elementu.
+    """
     if source_fit.resolve() == output.resolve():
         raise ValueError("nowy fit musi mieć osobny katalog")
     if type(sampler_seed) is not int or sampler_seed < 0:
@@ -87,7 +108,9 @@ def refine(
                 "schema_version": 1,
                 "stage": CorridorSpace.stage,
                 "sampler_seed_scheme": "SeedSequence[master_seed,trial_number]",
-                "day_seed_scheme": parent.get("day_seed_scheme", "SeedSequence[replication_seed,YYYYMMDD]"),
+                "day_seed_scheme": parent.get(
+                    "day_seed_scheme", "SeedSequence[replication_seed,YYYYMMDD]"
+                ),
                 "routes": parent["routes"],
                 "snapshot_sha256": parent["snapshot_sha256"],
                 "sim_config": asdict(base),
@@ -127,6 +150,11 @@ def refine(
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Nowy lokalny fit B2 od zweryfikowanego best, bez rebootstrapu objective.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--fit", type=Path, required=True)

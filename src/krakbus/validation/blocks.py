@@ -24,6 +24,21 @@ PAIR_COLUMNS = [
 def select_pairs(
     training_networks: dict, training: pd.DataFrame, protocol: Protocol
 ) -> pd.DataFrame:
+    """Dobiera pary linii i kontrole częstotliwości wyłącznie z sieci calib.
+
+    Args:
+        training_networks: Sieci GTFS indeksowane datą obsługi, wyłącznie dla dni calib.
+        training: Zdarzenia kalibracyjne z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`), metadanymi planu i opóźnieniami w sekundach.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Tabela `PAIR_COLUMNS`; brak dopuszczalnych kontroli oznacza
+        `no_eligible_controls` przy parze referencyjnej.
+
+    Raises:
+        ValueError: Gdy sieci wykraczają poza dni calib albo mają niezgodną datę.
+    """
     if set(training_networks) - set(protocol.calibration_days):
         raise ValueError("wybór par wymaga wyłącznie GTFS calib")
     shared, blocks = set(), set()
@@ -104,6 +119,23 @@ def select_pairs(
 def score_pairs(
     pairs: pd.DataFrame, plan: pd.DataFrame, events: pd.DataFrame, protocol: Protocol
 ) -> pd.DataFrame:
+    """Liczy dobowe korelacje średnich opóźnień w wspólnych oknach czasu.
+
+    Args:
+        pairs: Tabela par linii z `route_a`, `route_b` i metadanymi doboru par.
+        plan: Plan GTFS z kluczem (`service_date`, `trip_id`, `stop_sequence`), czasami
+            `arr_s`/`dep_s` w sekundach doby GTFS i metadanymi linii.
+        events: Zdarzenia z kluczem (`service_date`, `trip_id`, `stop_sequence`) i
+            opóźnieniami w sekundach; `replication` rozróżnia symulacje.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Tabela korelacji par i liczby wspólnych okien; niewystarczające lub stałe dane
+        dają NaN ze statusem, brak zdarzeń daje pustą ramkę.
+
+    Raises:
+        ValueError: Gdy zdarzenia zawierają duplikaty klucza i replikacji.
+    """
     selected = pairs.loc[pairs.kind.isin(["block_only", "control"])]
     if selected.empty or events.empty:
         return pd.DataFrame()
@@ -115,6 +147,7 @@ def score_pairs(
     values = values[KEY + ["arr_delay_s", "replication"]].merge(
         plan[KEY + ["route_id", "arr_s"]], on=KEY, validate="many_to_one"
     )
+    # Okna wyznacza plan GTFS, aby opóźnienie nie przenosiło zdarzeń między oknami.
     values["window"] = (values.arr_s // protocol.window_s).astype(int)
     cells = values.groupby(
         ["service_date", "replication", "window", "route_id"]

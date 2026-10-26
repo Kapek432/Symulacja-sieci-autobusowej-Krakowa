@@ -8,10 +8,22 @@ from krakbus.sim.params import RouteParams, SimConfig, local_params
 
 @dataclass(frozen=True)
 class CorridorSpace:
+    """Wspólne parametry u i efektu dnia oraz lokalne parametry linii korytarza.
+
+    Attributes:
+        routes: Co najmniej dwa różne identyfikatory linii.
+        stage: Identyfikator roboczego etapu dopasowania korytarza.
+    """
+
     routes: tuple[str, ...]
     stage = "corridor-joint-provisional"
 
     def __post_init__(self):
+        """Sprawdza, czy korytarz zawiera co najmniej dwie różne linie.
+
+        Raises:
+            ValueError: Zbyt mało linii lub powtórzone identyfikatory.
+        """
         if len(self.routes) < 2 or len(set(self.routes)) != len(self.routes):
             raise ValueError("korytarz wymaga co najmniej dwóch różnych linii")
 
@@ -30,6 +42,14 @@ class CorridorSpace:
         )
 
     def values(self, config: SimConfig) -> dict[str, float]:
+        """Odczytuje wartości parametrów aktywnych w tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+
+        Returns:
+            Słownik nazw i fizycznych wartości parametrów.
+        """
         values = {}
         for route in self.routes:
             values |= {
@@ -44,6 +64,19 @@ class CorridorSpace:
         return values
 
     def apply(self, config: SimConfig, values: dict[str, float]) -> SimConfig:
+        """Tworzy konfigurację z wartościami parametrów tej przestrzeni.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+            values: Słownik parametrów route.<linia>.*, u.sigma_s, u.rho i
+                day_effect_sd_s, z kluczami zgodnymi z self.values(config).
+
+        Returns:
+            Konfiguracja z zastosowanymi parametrami przestrzeni.
+
+        Raises:
+            ValueError: Niepełna przestrzeń parametrów korytarza.
+        """
         if set(values) != set(self.values(config)):
             raise ValueError("niepełna przestrzeń parametrów korytarza")
         local_models = dict(config.model.routes)
@@ -70,7 +103,15 @@ class CorridorSpace:
 
 
 def export_layers(output, config, routes):
-    """Warstwy robocze; nie publikujemy ich jako ukończonego modelu globalnego."""
+    """Zapisuje roboczą warstwę globalną i warstwy linii wraz z pochodzeniem.
+
+    Warstwy robocze; nie publikujemy ich jako ukończonego modelu globalnego.
+
+    Args:
+        output: Katalog docelowy artefaktów.
+        config: Konfiguracja symulacji z parametrami modelu.
+        routes: Identyfikatory wybranych linii.
+    """
     import json
     from dataclasses import asdict
 
@@ -102,6 +143,15 @@ def export_layers(output, config, routes):
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Wspólna przestrzeń u/e_d oraz niezależnych lokalnych parametrów linii.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+
+    Raises:
+        ValueError: Brak aktywnych cech wspólnych u; fit korytarza nieidentyfikowalny;
+            warm-start: wymagane różne ROUTE=BEST_YAML należące do korytarza.
+    """
     import argparse
     import logging
     from copy import deepcopy
@@ -219,6 +269,7 @@ def main(argv=None):
             family_weights=settings["family_weights"],
         )
     u_keys = objective.features.index.str.startswith("u/")
+    # Bez cech wspólnych między liniami brak bezpośredniego celu dla parametrów składnika u.
     if not u_keys.any():
         raise ValueError(
             "brak aktywnych cech wspólnych u; fit korytarza nieidentyfikowalny"

@@ -13,6 +13,17 @@ from krakbus.viz.city.rasters import file_info
 
 
 def work_identity(settings: dict, pbf_sha: str, tile_ids) -> str:
+    """Oblicza tożsamość pracy zależną od geometrii i wyboru kafelków.
+
+    Args:
+        settings: Konfiguracja miasta; parametry wykonania i runtime są wyłączane z
+            klucza geometrii.
+        pbf_sha: SHA źródłowego snapshotu OSM.
+        tile_ids: Wybrane identyfikatory kafelków albo None.
+
+    Returns:
+        Pełny SHA-256 kanonicznych wejść budowy.
+    """
     geometry = {
         k: v
         for k, v in settings.items()
@@ -27,6 +38,21 @@ def work_identity(settings: dict, pbf_sha: str, tile_ids) -> str:
 def load_complete(
     destination: Path, identity: str, runtime: dict, dependencies: dict | None = None
 ) -> dict | None:
+    """Sprawdza, czy opublikowana paczka nadaje się do wznowienia.
+
+    Args:
+        destination: Katalog zawierający city.json.
+        identity: Oczekiwana tożsamość budowy.
+        runtime: Oczekiwane ustawienia runtime.
+        dependencies: Opcjonalny kontrakt kodu, źródeł i bibliotek.
+
+    Returns:
+        Zgodny manifest po kontroli plików i pokrycia albo None dla braku zgodnej
+        paczki.
+
+    Raises:
+        ValueError: Pasująca paczka nie przechodzi kontroli kompletności.
+    """
     index = Path(destination) / "city.json"
     if not index.is_file():
         return None
@@ -47,6 +73,21 @@ def load_complete(
 
 
 def check_coverage(manifest: dict, root: Path) -> dict:
+    """Kontroluje pliki oraz pokrycie właściwej granicy miasta.
+
+    Komórka jest poprawna tylko przy czterech poprawnych węzłach. Pokrycie liczymy po
+    przecięciu z granicą miasta; bbox poza granicą nie zwiększa mianownika.
+
+    Args:
+        manifest: Manifest miasta, opcjonalnie z boundary_local.
+        root: Katalog z plikami sprawdzanej generacji.
+
+    Returns:
+        Raport powierzchni w m², udziałów pokrycia, braków i kompletności.
+
+    Raises:
+        ValueError: Manifest, plik, jego SHA albo maska są niepoprawne.
+    """
     validate_city_manifest(manifest)
     root = Path(root)
     for name, expected in manifest.get("extra_files", {}).items():
@@ -95,6 +136,7 @@ def check_coverage(manifest: dict, root: Path) -> dict:
                         missing.append(
                             {"id": tile["id"], "missing_city_area_m2": float(lost)}
                         )
+    # Mianownik jest powierzchnią miasta, nie prostokątną sumą pełnych kafelków.
     uncovered = boundary.difference(shapely.union_all(polygons)).area
     return {
         "city_area_m2": boundary.area,
@@ -107,6 +149,18 @@ def check_coverage(manifest: dict, root: Path) -> dict:
 
 
 def publish_city(staging: Path, destination: Path) -> dict:
+    """Publikuje kompletną generację przez atomową podmianę indeksu.
+
+    Args:
+        staging: Katalog gotowej roboczej paczki.
+        destination: Katalog publikacji z city.json i generations/.
+
+    Returns:
+        Manifest z polem generation.
+
+    Raises:
+        ValueError: Paczka lub jej pokrycie nie są kompletne.
+    """
     staging, destination = Path(staging), Path(destination)
     manifest = json.loads((staging / "city.json").read_text())
     coverage = check_coverage(manifest, staging)

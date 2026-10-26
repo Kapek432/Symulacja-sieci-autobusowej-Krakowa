@@ -1,4 +1,4 @@
-"""Materialized timetables and lineage for frequency interventions."""
+"""Materializacja rozkładów i pochodzenie kursów po zmianie częstotliwości."""
 
 import hashlib
 from dataclasses import dataclass, replace
@@ -12,6 +12,20 @@ from krakbus.sim.network import Network
 
 
 def reindex_network(net: Network, trips: pd.DataFrame, rows: pd.DataFrame) -> Network:
+    """Porządkuje kursy i zdarzenia wariantu oraz odtwarza indeksy wierszy.
+
+    Args:
+        net: Sieć dostarczająca datę, początek doby i wspólne odcinki.
+        trips: Ramka kursów indeksowana trip_id z block_key i start_s.
+        rows: Ramka stop_times ze zdarzeniami i czasami w sekundach.
+
+    Returns:
+        Sieć z uporządkowanymi kursami i zdarzeniami; odcinki są kopiowane bez zmian.
+
+    Raises:
+        ValueError: Kurs ma mniej niż dwa przystanki, zdarzenia się powtarzają
+            lub rozkład zawiera ujemny czas jazdy albo postoju.
+    """
     trips = (
         trips.reset_index()
         .sort_values(["block_key", "start_s", "trip_id"])
@@ -39,6 +53,23 @@ def reindex_network(net: Network, trips: pd.DataFrame, rows: pd.DataFrame) -> Ne
 def change_timetable(
     net: Network, change: FrequencyChange
 ) -> tuple[Network, pd.DataFrame]:
+    """Materializuje usuwanie lub wstawianie kursów tej samej trasy.
+
+    Kurs syntetyczny kopiuje wcześniejszy kurs i przesuwa go do połowy przerwy.
+    Tryb thin zachowuje skrajne kursy grupy linii, kierunku i wzorca przystanków.
+
+    Args:
+        net: Oryginalna sieć dnia.
+        change: Tryb, linie, okno startów [start_s, end_s] i częstość wyboru przerw.
+
+    Returns:
+        Para sieci wariantu i tabeli trip_id, source_trip_id, action, shift_s;
+        shift_s jest przesunięciem rozkładu w sekundach.
+
+    Raises:
+        ValueError: Kolizja identyfikatora, brak kwalifikowanych zmian albo niepoprawne
+            zdarzenia.
+    """
     trips, rows = net.trips.copy(deep=True), net.stop_times.copy(deep=True)
     patterns = rows.groupby("trip_id", sort=False).stop_id.agg(tuple)
     chosen = trips.loc[
@@ -102,6 +133,14 @@ def change_timetable(
 
 
 def variant_plan(net: Network) -> pd.DataFrame:
+    """Tworzy plan wariantu do metryk i audytu poprzedników.
+
+    Args:
+        net: Zmaterializowana sieć wariantu.
+
+    Returns:
+        Plan zdarzeń z next_sequence, to_stop, prev_trip i layover_in_s [s].
+    """
     plan = plan_frame(net)
     adjacency = net.stop_times[["trip_id", "stop_sequence"]].copy()
     group = net.stop_times.groupby("trip_id", sort=False)
@@ -119,6 +158,16 @@ def variant_plan(net: Network) -> pd.DataFrame:
 
 @dataclass(frozen=True)
 class FrequencyPlan:
+    """Rozkład interwencji częstotliwości wraz z audytem.
+
+    Attributes:
+        network: Sieć po zmianie kursów i przebudowie bloków.
+        plan: Plan zdarzeń do obliczania metryk.
+        lineage: Pochodzenie zachowanych, usuniętych i wstawionych kursów.
+        audit: Przypisanie kursów do nowych bloków i poprzedników.
+        resources: Miary rozkładowe linii i całego zakresu; czasy w sekundach.
+    """
+
     network: Network
     plan: pd.DataFrame
     lineage: pd.DataFrame
@@ -129,6 +178,19 @@ class FrequencyPlan:
 def prepare_frequency(
     net: Network, change: FrequencyChange, scope: tuple[str, ...]
 ) -> FrequencyPlan:
+    """Przygotowuje zmianę częstotliwości, wykonalne bloki i audyt.
+
+    Args:
+        net: Oryginalna sieć dnia.
+        change: Specyfikacja zmiany kursów i minimum obrotu na pętli.
+        scope: Linie zakresu, obejmujące domknięcie zmienianych bloków.
+
+    Returns:
+        FrequencyPlan z siecią, planem, pochodzeniem kursów i miarami zasobów.
+
+    Raises:
+        ValueError: Niepoprawna zmiana, niedomknięty zakres lub niewykonalny obieg.
+    """
     from krakbus.scenarios.frequency_blocks import rebuild_blocks, resource_summary
 
     target, lineage = change_timetable(net, change)

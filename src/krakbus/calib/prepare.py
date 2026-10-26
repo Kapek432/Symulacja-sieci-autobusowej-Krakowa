@@ -26,7 +26,17 @@ logger = logging.getLogger("prepare_calibration")
 
 
 def inspect_inputs(processed: Path, days: list[str]) -> tuple[dict, pd.Series]:
-    """Ścisły odczyt: żadnego cichego pomijania pliku lub dnia bez manifestu."""
+    """Weryfikuje manifest i zdarzenia wszystkich zadanych dni.
+
+    Ścisły odczyt: żadnego cichego pomijania pliku lub dnia bez manifestu.
+
+    Args:
+        processed: Katalog przetworzonych danych wejściowych.
+        days: Daty dni; bootstrap dopuszcza powtórzenia.
+
+    Returns:
+        Skróty wejść i seria przypisująca dniom generacje GTFS.
+    """
     manifest = load_manifest(processed / "manifest.json")["days"]
     fingerprints = {}
     generations = []
@@ -48,6 +58,15 @@ def inspect_inputs(processed: Path, days: list[str]) -> tuple[dict, pd.Series]:
 
 
 def settings_from(config_path: Path, sim_path: Path) -> Settings:
+    """Łączy ustawienia statystyk z konfiguracją symulacji.
+
+    Args:
+        config_path: Ścieżka pliku konfiguracji eksperymentu.
+        sim_path: Ścieżka konfiguracji symulacji.
+
+    Returns:
+        Progi, kwantyle, okresy i okna używane do budowy statystyk.
+    """
     raw = yaml.safe_load(config_path.read_text())["calibration"]
     sim = load_sim_config(sim_path)
     return Settings(
@@ -64,7 +83,22 @@ def settings_from(config_path: Path, sim_path: Path) -> Settings:
 def build_snapshot(
     cfg, config_path, sim_path, split, fingerprints, experiment_id, routes
 ):
-    """Wszystkie wejścia objective i DES utrwalone; valid tylko kontrola/kopia wejść."""
+    """Utrwala wejścia statystyk i symulacji dla wybranej wersji podziału.
+
+    Wszystkie wejścia objective i DES utrwalone; valid tylko kontrola/kopia wejść.
+
+    Args:
+        cfg: Konfiguracja ścieżek projektu.
+        config_path: Ścieżka pliku konfiguracji eksperymentu.
+        sim_path: Ścieżka konfiguracji symulacji.
+        split: Wersjonowany podział dat na calib i valid.
+        fingerprints: Skróty wejść przypisane do dat i plików.
+        experiment_id: Identyfikator niezmiennej wersji eksperymentu.
+        routes: Identyfikatory wybranych linii.
+
+    Returns:
+        Ścieżka przygotowanej migawki eksperymentu.
+    """
     settings = settings_from(config_path, sim_path)
     processed = cfg.data.processed_dir
     idx = index_schedule(load_schedule(cfg.data.raw_dir / "static"))
@@ -157,6 +191,16 @@ def build_snapshot(
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Uruchamia interfejs CLI: prepare-calibration: preview, wersje splitu i samowystarczalne migawki M3.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+
+    Raises:
+        ValueError: Najpierw --freeze; split już zamrożony; użyj --refresh lub
+            --extend-calib; najpierw jawnie --freeze / --refresh; snapshot wymaga
+            aktywnej wersji.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--sim-config", type=Path, default=DEFAULT_SIM_CONFIG)

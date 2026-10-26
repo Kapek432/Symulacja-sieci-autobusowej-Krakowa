@@ -19,11 +19,30 @@ from krakbus.sim.run import simulate, to_events
 
 @dataclass(frozen=True)
 class InteractionPolicy:
+    """Ustala zakres interakcji i przybliżonego blokowania przystanku.
+
+    Attributes:
+        gamma_scope: route dla tej samej linii i kierunku albo stop dla całego
+            przystanku.
+        clearance_window_s: Wymagany odstęp od odjazdu innego pojazdu w sekundach.
+        blocking_gain: Udział dodatniego konfliktu czasowego przenoszony na opóźnienie
+            [0, 1].
+
+    Raises:
+        ValueError: Nieznany zakres, niepoprawne skale lub blokowanie bez okna odstępu.
+    """
+
     gamma_scope: str = "route"
     clearance_window_s: float = 0.0
     blocking_gain: float = 0.0
 
     def __post_init__(self):
+        """Sprawdza zakres gamma i parametry blokowania.
+
+        Raises:
+            ValueError: Nieznany zakres, niedozwolone skale lub dodatnie blokowanie bez
+                okna.
+        """
         if (
             self.gamma_scope not in ("route", "stop")
             or not np.isfinite([self.clearance_window_s, self.blocking_gain]).all()
@@ -36,6 +55,20 @@ class InteractionPolicy:
 
 @dataclass
 class InteractionDelays:
+    """Opóźnienia i zegary wariantu z interakcjami.
+
+    Attributes:
+        arrival_delay: Opóźnienia przyjazdu [s], tablica (liczba wierszy stop_times,).
+        departure_delay: Opóźnienia odjazdu [s], taki sam układ jak arrival_delay.
+        arrival_clock: Zegar symulacji przyjazdu w sekundach od początku doby GTFS.
+        departure_clock: Zegar symulacji odjazdu w sekundach od początku doby GTFS.
+        clock_clamps: Liczba zdarzeń z nominalnym przyjazdem przed bieżącym zegarem.
+        max_clock_clamp_s: Największa korekta zegara w sekundach.
+        queued_stops: Liczba zdarzeń z dodatnim blokowaniem.
+
+    Wszystkie tablice mają NaN poza symulowanym wyborem kursów.
+    """
+
     arrival_delay: np.ndarray
     departure_delay: np.ndarray
     arrival_clock: np.ndarray
@@ -46,6 +79,22 @@ class InteractionDelays:
 
 
 def run_interactions(net, sel, noise, model, starts, policy):
+    """Symuluje bloki z historią innych pojazdów na przystankach.
+
+    Args:
+        net: Sieć dnia i rozkładowe czasy w sekundach.
+        sel: Pozycje wybranych kursów w net.trips.
+        noise: Szum zgodny z siecią.
+        model: Parametry przyrostów, gamma i pętli.
+        starts: Pozycja kursu -> początkowe opóźnienie w sekundach.
+        policy: Zakres gamma i parametry blokowania.
+
+    Returns:
+        Opóźnienia, zegary i liczniki diagnostyczne w InteractionDelays.
+
+    Raises:
+        ValueError: Pusty zakres, nieskończone gamma, przyrosty lub nominalne przyjazdy.
+    """
     if not len(sel) or not np.isfinite(model.gamma):
         raise ValueError("pusty zakres lub niepoprawne gamma")
     inc = base_increments(net, noise, model)
@@ -96,6 +145,8 @@ def run_interactions(net, sel, noise, model, starts, policy):
                 previous = max(eligible, key=lambda v: v["arrival"], default=None)
                 step = inc[j]
                 if model.gamma and previous is not None:
+                    # Odejmujemy odstęp rozkładowy od rzeczywistego, oba w sekundach.
+                    # Zakres historii określa, czy porównujemy tę samą linię czy cały przystanek.
                     step += model.gamma * (
                         (clock - previous["arrival"]) - (arr[j] - previous["schedule"])
                     )
@@ -133,6 +184,25 @@ def run_interactions(net, sel, noise, model, starts, policy):
 def simulate_with_interactions(
     net, config, routes, seed, end_delays, policy, *, engine="simpy"
 ):
+    """Tworzy zdarzenia i metadane przebiegu z interakcjami.
+
+    Args:
+        net: Sieć dnia.
+        config: Konfiguracja modelu i warunku brzegowego.
+        routes: Lista linii albo None dla całej sieci.
+        seed: Ziarno szumu.
+        end_delays: Obserwowane końce poprzedników [s], używane przy boundary=observed.
+        policy: Parametry zakresu gamma i blokowania.
+        engine: simpy lub fast; fast wymaga wyłączonych interakcji.
+
+    Returns:
+        Para ramki zdarzeń i słownika metadanych. SimPy dodaje clock_arr_ts
+        i clock_dep_ts w sekundach epoki oraz oddzielne opóźnienia odjazdu.
+
+    Raises:
+        ValueError: Nieznany silnik, interakcje dla fast lub niepoprawne wejście
+            symulacji.
+    """
     if engine == "fast":
         if config.model.gamma != 0 or policy.blocking_gain != 0:
             raise ValueError("aktywne interakcje wymagają SimPy")

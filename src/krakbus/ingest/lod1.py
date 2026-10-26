@@ -28,7 +28,16 @@ _CORNER = re.compile(r"<gml:(lower|upper)Corner>([^<]+)</gml:")
 
 @dataclass(frozen=True)
 class Building:
-    """Budynek LoD1; footprint w EPSG:2180 (wschod, polnoc), wysokosci w EVRF2007-NH."""
+    """Bryła LoD1 o płaskiej podstawie i dachu, odczytana z CityGML.
+
+    Attributes:
+        building_id: Identyfikator GML bez prefiksu `ID-`.
+        footprint: Geometria obrysu w metrach EPSG:2180 (wschód, północ).
+        base_m: Bezwzględna wysokość podstawy w metrach EVRF2007-NH.
+        top_m: Bezwzględna wysokość dachu w metrach EVRF2007-NH.
+        measured_height_m: Wysokość `measuredHeight` w metrach lub None przy braku
+            pomiaru.
+    """
 
     building_id: str
     footprint: object
@@ -40,7 +49,22 @@ class Building:
 def ensure_zip(
     url: str, path: Path, *, expected_sha256: str | None, refresh: bool = False
 ) -> dict:
-    """Pobiera archiwum, jesli go brak, i zapisuje sidecar z URL, SHA-256 i czasem."""
+    """Pobiera archiwum, jesli go brak, i zapisuje sidecar z URL, SHA-256 i czasem.
+
+    Args:
+        url: Adres źródłowego pliku do pobrania.
+        path: Ścieżka odczytywanego lub zapisywanego pliku.
+        expected_sha256: Oczekiwana suma SHA-256; None wyłącza porównanie z przypiętą
+            sumą.
+        refresh: Czy pobrać nową wersję także przy istniejącym lokalnym pliku.
+
+    Returns:
+        Metadane `url`, `sha256`, `bytes`, `downloaded_at_utc`; aktualizacja zastępuje
+        plik dopiero po walidacji ZIP i XML.
+
+    Raises:
+        ValueError: Gdy suma, struktura ZIP, CRC lub XML arkuszy nie przejdą kontroli.
+    """
     path = Path(path)
     sidecar = path.with_name(path.name + ".meta.json")
     if refresh or not path.exists():
@@ -156,7 +180,21 @@ def _parse_building(el) -> Building:
 
 
 def read_buildings(zip_path: Path, bbox_2180) -> tuple[list[Building], dict]:
-    """Budynki, ktorych obrys lezy w calosci w bbox (xmin, ymin, xmax, ymax)."""
+    """Budynki, ktorych obrys lezy w calosci w bbox (xmin, ymin, xmax, ymax).
+
+    Args:
+        zip_path: Archiwum ZIP LoD1 lub katalog rozpakowanych arkuszy GML.
+        bbox_2180: Granice (xmin, ymin, xmax, ymax) w metrach EPSG:2180, x na wschód, y
+            na północ.
+
+    Returns:
+        Lista budynków w całości w obszarze oraz statystyki arkuszy i odrzuconych
+        obiektów brzegowych; duplikaty identyfikatorów są pomijane.
+
+    Raises:
+        ValueError: Gdy bryła nie ma dokładnie dwóch poziomów wysokości podstawy i
+            dachu.
+    """
     import shapely
 
     clip = shapely.box(*bbox_2180)

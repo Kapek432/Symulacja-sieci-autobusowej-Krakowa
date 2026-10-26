@@ -1,4 +1,4 @@
-"""Scheduled resources and vehicle spans for frequency reports."""
+"""Zasoby rozkładowe i przedziały pracy pojazdów w raportach częstotliwości."""
 
 from pathlib import Path
 
@@ -14,6 +14,20 @@ from krakbus.scenarios.runner import read_variant_plan
 def render_frequency_figures(
     run: Path, protocol: ScenarioProtocol, analysis: Path
 ) -> dict[str, Path]:
+    """Zapisuje tabelę zasobów i wykresy odstępów oraz obiegów S3.
+
+    Args:
+        run: Katalog przebiegu ze zweryfikowanymi planami i tabelami resources.
+        protocol: Protokół zawierający co najmniej jeden wariant częstotliwości.
+        analysis: Katalog analizy, którego nazwa wyznacza katalog raportu.
+
+    Returns:
+        Słownik resources, headways i blocks ze ścieżkami CSV oraz dwóch plików PNG.
+        Statystyki odstępów [s] są uśredniane po dniach, obiegi pokazują pierwszy dzień.
+
+    Raises:
+        ValueError: Brakuje audytu zasobów lub planu wariantu w snapshocie wejść.
+    """
     record = verify_snapshot(run / "partitions/inputs")
     frames = []
     for day in protocol.days:

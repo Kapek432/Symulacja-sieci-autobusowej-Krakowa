@@ -31,6 +31,35 @@ Zasady:
 
 ---
 
+## 2026-10-26 - docstringi Google i objaśnienia obliczeń (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** niniejszy commit na `feature/google-docstrings`, baza `32a4fac9`.
+
+Zrobione:
+
+- Ujednolicono docstringi publicznych interfejsów produkcyjnego Pythona do stylu Google: argumenty, wyniki, wyjątki i atrybuty. Uwzględniono model, kalibrację, scenariusze, walidację, przetwarzanie danych, eksport oraz starszy eksporter `src/viz/export_unity.py`.
+- Dodano komentarze objaśniające wzory i jednostki, m.in. ograniczenie czasu jazdy, propagację na pętli, dryf, szumy, normalizację celu, bootstrap, metryki scenariuszy, projekcję współrzędnych i interpolację terenu. Sformatowano źródła Ruff i włączono jego kontrolę docstringów Google.
+- Odświeżono numery linii w wewnętrznym konspekcie na podstawie tożsamości funkcji; materiał dla prowadzącego zachowuje dotychczasową treść.
+- Utrwalono w AGENTS.md zasady docstringów Google, opisów kontraktów i jednostek, komentarzy przy wzorach oraz formatowania i kontroli Ruff.
+
+Decyzje:
+
+- Zakres obejmuje dokumentację i formatowanie Pythona. Semantyka obliczeń, sygnatury, konfiguracja symulacji i C# pozostają zgodne z bazą. Historyczne fingerprinty źródeł w snapshotach nie są przepisywane, mimo zmiany fizycznych SHA plików.
+- Kontrola docstringów nie obejmuje testów, narzędzi pomocniczych ani sandboxu. Lokalne zmiany materiału i fontu Unity zachowano poza zakresem.
+- Użytkownik zlecił commit, push i utworzenie PR do main.
+
+Sprawdzone:
+
+- `UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync pytest -q`: 567/567, ponownie przed commitem 101,98 s. Ruff `check src tests` i `format --check src` przechodzą.
+- AST 130 modułów po usunięciu docstringów jest identyczne ze stanem wyjściowym; SHA TEMAT.md oraz obu chronionych assetów Unity pozostały zgodne. Zweryfikowano 25 odnośników Python według nazw deklaracji, w tym funkcji zagnieżdżonej; 14 odnośników C# pozostaje bez zmian. `git diff --check` dla źródeł, konfiguracji Ruff i dokumentacji przechodzi.
+- Niezależny przegląd wybranych objaśnień matematycznych potwierdził zgodność z kodem; poprawiono sześć zbyt ogólnych opisów słowników parametrów oraz opis konfiguracji adaptera. W przejrzanym zakresie nie zostały dalsze istotne uwagi.
+
+Otwarte / dalej:
+
+- Ponowna kalibracja 179 pozostaje zadaniem #66 na 28.10; ta zmiana nie dostraja parametrów ani nie aktualizuje eksportów.
+
 
 ## 2026-10-25 - weryfikacja materiałów i porządków przed PR (M7 #36/#39)
 

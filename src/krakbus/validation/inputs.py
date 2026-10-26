@@ -26,6 +26,24 @@ from krakbus.validation.protocol import Protocol
 
 @dataclass
 class Inputs:
+    """Zweryfikowane dane wspólne dla predykcji i oceny walidacyjnej.
+
+    Attributes:
+        split: Zamrożone zbiory dat `calib`, `valid` i opcjonalnie `additional`.
+        networks: Data obsługi YYYY-MM-DD -> sieć GTFS.
+        plan: Plan oceny z kluczem (`service_date`, `trip_id`, `stop_sequence`),
+            sąsiedztwem przystanków i czasami w sekundach GTFS.
+        observed: Zdarzenia oceny po kontroli rozkładu i jakości; opóźnienia w
+            sekundach.
+        training: Zdarzenia wyłącznie z calib, z `partition=calib` i metadanymi planu.
+        registry: Rejestr parametrów z potwierdzonym pochodzeniem i wykluczeniami linii.
+        boundary: Empiryczne warunki brzegowe utworzone wyłącznie z calib.
+        fingerprints: Sumy SHA-256 migawki, modeli i dodatkowych artefaktów.
+        statuses: Tabela dzień/linia z `n_planned`, `n_good` i statusem braku aktywności
+            lub obserwacji.
+        stops: Tabela przystanków i współrzędnych; pusta, gdy migawka ich nie zawiera.
+    """
+
     split: dict
     networks: dict[str, Network]
     plan: pd.DataFrame
@@ -50,6 +68,22 @@ def _observation(raw, plan):
 
 
 def load_inputs(snapshot: Path, registry: Path, protocol: Protocol) -> Inputs:
+    """Odtwarza wejścia i sprawdza rozdział calib/oceny oraz pochodzenie modeli.
+
+    Args:
+        snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
+        registry: Katalog rejestru zamrożonych modeli.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Wejścia z sieciami dla wszystkich wymaganych dni, treningiem calib i
+        obserwacjami oceny; brak obserwacji linii jest opisany w `statuses`.
+
+    Raises:
+        ValueError: Gdy wykryto przeciek dni, niezgodny rozkład, model lub tożsamość
+            migawki.
+        FileNotFoundError: Gdy trzeba odtworzyć sieć, a brakuje archiwów GTFS.
+    """
     record = verify_snapshot(snapshot)
     meta = record["metadata"]
     split = meta["split"]

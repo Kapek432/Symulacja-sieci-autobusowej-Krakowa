@@ -10,16 +10,36 @@ from krakbus.calib.summary import Support, summarize_canonical
 
 @dataclass(frozen=True)
 class FrozenObjective:
+    """Referencja i normalizacja funkcji celu zamrożone na danych calib.
+
+    Attributes:
+        features: Tabela indeksowana nazwą cechy z value, scale, weight, unit i family.
+        excluded: Odrzucone cechy i ich diagnostyka bootstrapu albo None.
+    """
+
     features: pd.DataFrame
     excluded: pd.DataFrame | None = None
 
     def distance(self, simulated: pd.DataFrame) -> float:
+        """Oblicza ważoną sumę bezwzględnych, znormalizowanych rozbieżności.
+
+        Args:
+            simulated: Tabela statystyk z kolumną value i unikalnym indeksem nazw cech.
+
+        Returns:
+            Bezwymiarowa odległość od zamrożonej referencji obserwacyjnej.
+
+        Raises:
+            ValueError: Duplikaty cech kandydata; brak aktywnej cechy lub niepoprawna
+                replikacja kandydata.
+        """
         if simulated.index.has_duplicates:
             raise ValueError("duplikaty cech kandydata")
         values = simulated.value.reindex(self.features.index).to_numpy(float)
         if not np.isfinite(values).all():
             raise ValueError("brak aktywnej cechy lub niepoprawna replikacja kandydata")
         f = self.features
+        # Skala usuwa jednostkę cechy, moduł zapobiega znoszeniu błędów, waga ustala wkład.
         return float(
             np.sum(
                 f.weight.to_numpy()
@@ -29,7 +49,17 @@ class FrozenObjective:
 
 
 def resample_days(support: Support, days: list[str]) -> Support:
-    """Losowanie całych dni z powtórzeniem, bez kolizji kluczy powielonego dnia."""
+    """Buduje próbę całych dni z rozróżnieniem powtórzonych losowań.
+
+    Losowanie całych dni z powtórzeniem, bez kolizji kluczy powielonego dnia.
+
+    Args:
+        support: Ustalone wsparcie obserwacji, odcinków i pętli.
+        days: Daty dni; bootstrap dopuszcza powtórzenia.
+
+    Returns:
+        Wsparcie z syntetycznymi identyfikatorami dni, bez kolizji kluczy.
+    """
 
     def resample(table):
         return pd.concat(
@@ -60,7 +90,30 @@ def freeze_objective(
     scale_floors: dict[str, float],
     family_weights: dict[str, float],
 ) -> FrozenObjective:
-    """Skala = SD bootstrapowych S; nie jest CI parametrów ani dzielnikiem sqrt(n)."""
+    """Zamraża referencję, aktywne cechy, skale bootstrapowe i wagi rodzin.
+
+    Skala to odchylenie standardowe statystyk z bootstrapu całych dni. Nie jest
+    przedziałem ufności parametrów ani błędem standardowym dzielonym dodatkowo przez
+    sqrt(n).
+
+    Args:
+        support: Ustalone wsparcie obserwacji, odcinków i pętli.
+        n_bootstrap: Liczba replik bootstrapu całych dni, co najmniej dwa.
+        seed: Nieujemny seed generatora losowego.
+        min_valid_fraction: Minimalny udział poprawnych replik bootstrapu dla aktywnej
+            cechy.
+        scale_floors: Dodatnie dolne granice skal według jednostek cech.
+        family_weights: Dodatnie względne wagi rodzin cech.
+
+    Returns:
+        Funkcja celu oraz tabela cech odrzuconych z powodu braku wsparcia.
+
+    Raises:
+        ValueError: Niepoprawna konfiguracja bootstrapu; dolne granice skal muszą być
+            dodatnie; wagi rodzin muszą być dodatnie; skale wymagają co najmniej dwóch
+            dni calib; brak aktywnych cech objective; brak wag rodzin wskazanego
+            elementu; brak dolnej granicy skali jednostki.
+    """
     if n_bootstrap < 2 or not 0 < min_valid_fraction <= 1:
         raise ValueError("niepoprawna konfiguracja bootstrapu")
     if any(v <= 0 or not np.isfinite(v) for v in scale_floors.values()):
@@ -82,6 +135,7 @@ def freeze_objective(
         )
     bootstrap = pd.DataFrame(draws)
     reference["bootstrap_valid"] = bootstrap.notna().mean().reindex(reference.index)
+    # Zmienność dni opisuje rozrzut statystyk S; nie dzielimy jej przez sqrt(liczby dni).
     reference["scale"] = bootstrap.std(ddof=1).reindex(reference.index)
     reference["family"] = reference.index.str.split("/").str[0]
     active = (
@@ -102,5 +156,6 @@ def freeze_objective(
     features["scale"] = np.maximum(features.scale, floors)
     family_total = sum(family_weights[k] for k in features.family.unique())
     counts = features.groupby("family").family.transform("size")
+    # Dzielnik liczebności utrzymuje łączną wagę rodziny niezależnie od liczby jej cech.
     features["weight"] = features.family.map(family_weights) / family_total / counts
     return FrozenObjective(features, excluded)

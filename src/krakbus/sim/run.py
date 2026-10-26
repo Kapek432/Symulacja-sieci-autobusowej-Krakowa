@@ -50,11 +50,21 @@ SIM_COLUMNS = [
 logger = logging.getLogger("simulate")
 
 
-def scope_routes(sim_cfg: SimConfig, scope: str, routes: list[str] | None) -> list[str] | None:
-    """Linie przebiegu: jawna lista albo zakres z configu (None = cala siec).
+def scope_routes(
+    sim_cfg: SimConfig, scope: str, routes: list[str] | None
+) -> list[str] | None:
+    """Wybiera jawną listę linii albo nazwany zakres konfiguracji.
+
+    Args:
+        sim_cfg: Konfiguracja z mapą scopes.
+        scope: Nazwa zakresu używana, gdy routes jest puste.
+        routes: Jawna lista linii mająca pierwszeństwo przed zakresem.
+
+    Returns:
+        Lista tekstowych identyfikatorów linii albo None dla całej sieci.
 
     Raises:
-        ValueError: zakresu nie ma w configu.
+        ValueError: Nieznany zakres przy braku jawnej listy linii.
     """
     if routes:
         return [str(r) for r in routes]
@@ -66,9 +76,21 @@ def scope_routes(sim_cfg: SimConfig, scope: str, routes: list[str] | None) -> li
 def to_events(
     net: Network, sel: np.ndarray, delay: np.ndarray, run_id: str, seed: int
 ) -> pd.DataFrame:
-    """Zdarzenia symulacji w schemacie zblizonym do `data/processed/events/`.
+    """Przekształca opóźnienia w schemat zdarzeń obserwowanych.
 
-    `vehicle_id` to klucz bloku: w symulacji pojazd jedzie caly blok z planu.
+    Pojazd jest utożsamiany z blokiem. Eksportowane są wszystkie wiersze
+    z opóźnieniem innym niż NaN; wybór określa więc wynik silnika.
+
+    Args:
+        net: Sieć dnia z czasami rozkładowymi i początkiem doby GTFS.
+        sel: Pozycje wybranych kursów; parametr nie filtruje dodatkowo delay.
+        delay: Tablica (liczba wierszy stop_times,) opóźnień w sekundach.
+        run_id: Identyfikator przebiegu do kolumny run_id.
+        seed: Ziarno do kolumny seed.
+
+    Returns:
+        Ramka SIM_COLUMNS; *_s oznaczają sekundy doby lub opóźnienia,
+        *_ts sekundy epoki, a opóźnienie przyjazdu i odjazdu jest jednakowe.
     """
     st = net.stop_times
     rows = np.flatnonzero(~np.isnan(delay))
@@ -98,22 +120,26 @@ def simulate(
     engine: str,
     end_delays: pd.Series | None,
 ) -> tuple[pd.DataFrame, dict]:
-    """Jeden przebieg doby bez zapisu na dysk.
+    """Symuluje jeden przebieg doby bez zapisu na dysk.
 
     Args:
-        net: siec dnia.
-        sim_cfg: config symulacji (model, `boundary`).
-        routes: linie zakresu; None = cala siec.
-        label: nazwa zakresu w `run_id`.
-        seed: ziarno szumu.
-        engine: klucz z `ENGINES`.
-        end_delays: obserwowane opoznienia na koncu kursow (uzywane przy `boundary: observed`).
+        net: Sieć dnia z rozkładem całej sieci.
+        sim_cfg: Konfiguracja modelu i warunku brzegowego.
+        routes: Lista linii zakresu albo None dla całej sieci.
+        label: Nazwa zakresu w identyfikatorze run_id.
+        seed: Ziarno szumu losowanego dla całej sieci przed wyborem kursów.
+        engine: Klucz silnika w ENGINES, np. simpy lub fast.
+        end_delays: Obserwowane opóźnienia końca kursów [s] indeksowane trip_id;
+            wykorzystywane przy boundary=observed.
 
     Returns:
-        Zdarzenia (`SIM_COLUMNS`) i metadane przebiegu.
+        Para zdarzeń SIM_COLUMNS i słownika metadanych obejmującego run_id,
+        liczebności, czasy wykonania [s], parametry oraz nazwę wariantu modelu.
 
     Raises:
-        ValueError: w zakresie nie ma kursow tego dnia.
+        ValueError: W zakresie nie ma kursów danego dnia lub fast otrzymuje gamma różne
+            od zera.
+        KeyError: Nieznany klucz silnika.
     """
     t0 = time.perf_counter()
     sel = select_trips(net, routes)
@@ -161,15 +187,26 @@ def _end_delays(processed: Path, day: str) -> pd.Series | None:
     if not path.exists():
         logger.warning("brak %s; warunek brzegowy z delta", path)
         return None
-    return observed_end_delays(pd.read_parquet(path, columns=["trip_id", "arr_end_delay_s"]))
+    return observed_end_delays(
+        pd.read_parquet(path, columns=["trip_id", "arr_end_delay_s"])
+    )
 
 
 def main() -> None:
-    """Punkt wejscia `uv run simulate`."""
+    """Obsługuje komendę simulate i zapisuje zdarzenia oraz metadane przebiegu.
+
+    Konfigurację i argumenty pobiera z wiersza poleceń. Wyniki events.parquet
+    oraz run.json trafiają do katalogu przetworzonych symulacji według run_id.
+
+    Raises:
+        ValueError: Niepoprawna konfiguracja, zakres lub parametry przebiegu.
+    """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--date", required=True, help="data obslugi YYYY-MM-DD")
     parser.add_argument("--scope", default="pilot", help="pilot | corridor | city")
-    parser.add_argument("--routes", nargs="*", help="jawna lista linii (zamiast zakresu)")
+    parser.add_argument(
+        "--routes", nargs="*", help="jawna lista linii (zamiast zakresu)"
+    )
     parser.add_argument("--seed", type=int, help="ziarno (domyslnie z configu)")
     parser.add_argument("--engine", default="simpy", choices=sorted(ENGINES))
     parser.add_argument("--config", type=Path, default=DEFAULT_SIM_CONFIG)
@@ -182,7 +219,9 @@ def main() -> None:
     sched = load_schedule(cfg.data.raw_dir / "static")
     net = build_network(index_schedule(sched), args.date, cfg.data.timezone)
     processed = cfg.data.processed_dir
-    end_delays = _end_delays(processed, args.date) if sim_cfg.boundary == "observed" else None
+    end_delays = (
+        _end_delays(processed, args.date) if sim_cfg.boundary == "observed" else None
+    )
     label = "-".join(args.routes) if args.routes else args.scope
     ev, meta = simulate(net, sim_cfg, routes, label, seed, args.engine, end_delays)
     meta |= {
@@ -193,7 +232,9 @@ def main() -> None:
     }
     out = processed / "sim" / meta["run_id"]
     atomic_write_parquet(ev, out / "events.parquet")
-    atomic_write_bytes(out / "run.json", json.dumps(meta, indent=1, ensure_ascii=False).encode())
+    atomic_write_bytes(
+        out / "run.json", json.dumps(meta, indent=1, ensure_ascii=False).encode()
+    )
     logger.info(
         "%s: kursow %d (brzegowych %d), zdarzen %d, silnik %.3f s, przebieg %.1f s; "
         "mediana opoznienia %.0f s",

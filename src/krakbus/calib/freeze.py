@@ -21,6 +21,23 @@ from krakbus.sim.params import load_sim_config
 
 
 def freeze_layers(fit, groups_report, output, snapshot, config=DEFAULT_CONFIG):
+    """Zamraża zgodne warstwy globalną i grupową do późniejszej walidacji.
+
+    Args:
+        fit: Katalog źródłowego dopasowania.
+        groups_report: Raport wybranego dopasowania grupowego.
+        output: Katalog docelowy artefaktów.
+        snapshot: Ścieżka utrwalonej migawki danych.
+        config: Ścieżka głównej konfiguracji projektu.
+
+    Returns:
+        Rejestr utworzonych, zamrożonych modeli.
+
+    Raises:
+        ValueError: Istniejące warstwy są zamrożone; wybierz nowy katalog; inna migawka
+            treningowa; grupy pochodzą z innej warstwy globalnej/migawki; grupy nie
+            odpowiadają wybranemu trialowi SQLite; inne linie treningowe grup i global.
+    """
     if (output / "global.yaml").exists() or (output / "groups.yaml").exists():
         raise ValueError("istniejące warstwy są zamrożone; wybierz nowy katalog")
     report = verify_snapshot(groups_report)
@@ -106,19 +123,50 @@ def freeze_layers(fit, groups_report, output, snapshot, config=DEFAULT_CONFIG):
 
 
 def verify_model_commit(registry, model_commit):
-    if len(model_commit) != 40 or any(c not in '0123456789abcdef' for c in model_commit):
-        raise ValueError('wymagany pełny hash commitu modeli')
+    """Sprawdza obecność zgodnych warstw modeli we wskazanym commicie Git.
+
+    Args:
+        registry: Rejestr zamrożonych warstw globalnej, grupowej i lokalnych.
+        model_commit: Pełny hash commitu zawierającego zamrożone modele.
+
+    Raises:
+        ValueError: Wymagany pełny hash commitu modeli; commit nie zawiera zgodnych
+            global.yaml/groups.yaml; commit nie zawiera zamrożonych modeli.
+    """
+    if len(model_commit) != 40 or any(
+        c not in "0123456789abcdef" for c in model_commit
+    ):
+        raise ValueError("wymagany pełny hash commitu modeli")
     try:
-        for name,checksum in registry.hashes.items():
-            relative = (registry.root/name).resolve().relative_to(ROOT)
-            content = subprocess.run(['git','show',f'{model_commit}:{relative.as_posix()}'],cwd=ROOT,check=True,capture_output=True).stdout
+        for name, checksum in registry.hashes.items():
+            relative = (registry.root / name).resolve().relative_to(ROOT)
+            content = subprocess.run(
+                ["git", "show", f"{model_commit}:{relative.as_posix()}"],
+                cwd=ROOT,
+                check=True,
+                capture_output=True,
+            ).stdout
             if hashlib.sha256(content).hexdigest() != checksum:
-                raise ValueError('commit nie zawiera zamrożonych modeli')
+                raise ValueError("commit nie zawiera zamrożonych modeli")
     except (ValueError, subprocess.CalledProcessError) as exc:
-        raise ValueError('commit nie zawiera zgodnych global.yaml/groups.yaml') from exc
+        raise ValueError("commit nie zawiera zgodnych global.yaml/groups.yaml") from exc
 
 
 def freeze_predictions(registry_path, artifact, model_commit):
+    """Wiąże prognozy leave-line-out z warstwami modeli i commitem Git.
+
+    Args:
+        registry_path: Katalog rejestru zamrożonych warstw modeli.
+        artifact: Katalog zamrożonego artefaktu prognoz.
+        model_commit: Pełny hash commitu zawierającego zamrożone modele.
+
+    Returns:
+        Treść zapisanego potwierdzenia zamrożenia prognoz.
+
+    Raises:
+        ValueError: Inne modele lub niepełne linie prognoz; wymagany pełny hash commitu
+            modeli; leave-line-out już zamrożone.
+    """
     registry = ModelRegistry.load(registry_path)
     meta = verify_snapshot(artifact)["metadata"]
     if meta["model_hashes"] != registry.hashes or set(meta["routes"]) != set(
@@ -149,6 +197,11 @@ def freeze_predictions(registry_path, artifact, model_commit):
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Publikacja zweryfikowanego punktu operacyjnego M3 i rejestru prognoz OOS.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     layers = sub.add_parser("layers")

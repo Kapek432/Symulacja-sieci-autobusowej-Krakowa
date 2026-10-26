@@ -19,6 +19,17 @@ from krakbus.validation.uncertainty import summarize_days
 
 
 def rescore(source: Path, output: Path, snapshot: Path, registry: Path):
+    """Przelicza metryki istniejących predykcji na odświeżonym wsparciu obserwacji.
+
+    Args:
+        source: Katalog źródłowej, niezmiennej migawki.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+        snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
+        registry: Katalog rejestru zamrożonych modeli.
+
+    Returns:
+        Katalog wynikowy zawierający zweryfikowane partycje nowych ocen.
+    """
     record = json.loads((source / "run.json").read_text())
     protocol = Protocol(**record["identity"]["protocol"])
     inputs = load_inputs(snapshot, registry, protocol)
@@ -122,6 +133,7 @@ def rescore(source: Path, output: Path, snapshot: Path, registry: Path):
 
 
 def main():
+    """Uruchamia interfejs wiersza poleceń modułu i zapisuje lub loguje wyniki."""
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "output", "snapshot", "registry"):
         parser.add_argument("--" + name, type=Path, required=True)

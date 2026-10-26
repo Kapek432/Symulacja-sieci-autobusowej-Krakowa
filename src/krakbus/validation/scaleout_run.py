@@ -22,6 +22,18 @@ logger = logging.getLogger(__name__)
 
 
 def pending_batches(corridor, excluded, ranking, accepted):
+    """Układa rozłączne partie kalibracji: korytarz, wykluczone linie, ranking.
+
+    Args:
+        corridor: Linie korytarza kalibrowane w pierwszej kolejności.
+        excluded: Wykluczone linie wymagające osobnej partii kalibracji.
+        ranking: Identyfikatory linii w kolejności malejącej liczby zdarzeń calib.
+        accepted: Identyfikatory linii z już zaakceptowanym modelem indywidualnym.
+
+    Returns:
+        Lista niepustych list linii; zaakceptowane i wcześniej przydzielone linie są
+        pomijane.
+    """
     seen = set(accepted)
     batches = []
     for routes in [corridor, excluded, *[[r] for r in ranking]]:
@@ -33,6 +45,15 @@ def pending_batches(corridor, excluded, ranking, accepted):
 
 
 def freeze_worker(root: Path, output: Path) -> Path:
+    """Archiwizuje źródła i konfigurację procesu kalibracyjnego.
+
+    Args:
+        root: Katalog główny źródeł lub plików wynikowych.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+
+    Returns:
+        Katalog zweryfikowanej migawki kodu z dowiązaniem do danych projektu.
+    """
     if output.exists():
         verify_snapshot(output)
         return output
@@ -49,6 +70,14 @@ def freeze_worker(root: Path, output: Path) -> Path:
 
 
 def training_frame(snapshot: Path):
+    """Odtwarza ramkę rankingową wyłącznie z dni calib migawki.
+
+    Args:
+        snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
+
+    Returns:
+        Obserwacje połączone z linią według klucza zdarzenia, z `partition=calib`.
+    """
     metadata = verify_snapshot(snapshot)["metadata"]
     frame = pd.read_parquet(snapshot / "observed.parquet")
     if not frame.service_date.isin(metadata["split"]["calib"]).all():
@@ -60,6 +89,16 @@ def training_frame(snapshot: Path):
 
 
 def run(snapshot: Path, output: Path, *, resume=False):
+    """Kalibruje kolejne partie linii do docelowego pokrycia zdarzeń calib.
+
+    Args:
+        snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+        resume: Czy wznowić istniejące uruchomienie po sprawdzeniu tożsamości wejść.
+
+    Returns:
+        Ścieżka ostatniego opublikowanego rejestru modeli.
+    """
     training = training_frame(snapshot)
     worker = freeze_worker(ROOT, output / "worker")
     config = worker / "configs/config.yaml"
@@ -181,6 +220,7 @@ def run(snapshot: Path, output: Path, *, resume=False):
 
 
 def main():
+    """Uruchamia interfejs wiersza poleceń modułu i zapisuje lub loguje wyniki."""
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("snapshot", "output"):
         parser.add_argument("--" + name, type=Path, required=True)

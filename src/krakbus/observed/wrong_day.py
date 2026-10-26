@@ -1,11 +1,17 @@
 """Kursy z usluga innego dnia (`wrong_service_day`) i ich przepiecie na odpowiednik z wlasciwej doby.
 
-RT ZTP czasem podaje `trip_id` z uslugi innego dnia tygodnia albo z nastepnego pokolenia rozkladu
-(np. w czwartek kursy uslugi pon-sr, w poniedzialek 12.10 kursy pokolenia 20261013, w nocy 9->10.10
-kursy nocne piatku z uslugi 20261010_4, ktora nie jest aktywna w zadnym dniu). Godzina i przebieg
-sa te same, wiec data obslugi wypada o dobe obok (opoznienie ok. +-24 h) albo nie ma jej wcale.
-Takie kursy przepinamy na kurs z uslugi aktywnej w faktycznym dniu o tej samej linii, kierunku,
-godzinie startu i identycznym przebiegu (przystanki i czasy); bez jednoznacznego odpowiednika
+RT ZTP czasem podaje `trip_id` z uslugi innego dnia tygodnia albo z nastepnego pokolenia
+rozkladu
+(np. w czwartek kursy uslugi pon-sr, w poniedzialek 12.10 kursy pokolenia 20261013, w
+nocy 9->10.10
+kursy nocne piatku z uslugi 20261010_4, ktora nie jest aktywna w zadnym dniu). Godzina i
+przebieg
+sa te same, wiec data obslugi wypada o dobe obok (opoznienie ok. +-24 h) albo nie ma jej
+wcale.
+Takie kursy przepinamy na kurs z uslugi aktywnej w faktycznym dniu o tej samej linii,
+kierunku,
+godzinie startu i identycznym przebiegu (przystanki i czasy); bez jednoznacznego
+odpowiednika
 zostaja z klasa `wrong_service_day`.
 """
 
@@ -47,7 +53,8 @@ def find_equivalents(wrong: pd.DataFrame, idx: ScheduleIndex) -> pd.DataFrame:
         idx: rozklad z `index_schedule`.
 
     Returns:
-        Ramka `trip_id`, `actual_date`, `new_trip_id`; tylko kursy z dokladnie jednym odpowiednikiem.
+        Ramka `trip_id`, `actual_date`, `new_trip_id`; tylko kursy z dokladnie jednym
+        odpowiednikiem.
     """
     plan = idx.trip_plan
     key = ["route_id", "direction_id", "start_s"]
@@ -70,9 +77,19 @@ def find_equivalents(wrong: pd.DataFrame, idx: ScheduleIndex) -> pd.DataFrame:
 def actual_service_dates(ev: pd.DataFrame, tz: str) -> pd.Series:
     """Faktyczna doba obslugi zdarzenia (YYYYMMDD) wprost z obserwacji, niezaleznie od kalendarza.
 
-    Poczatek doby GTFS to w przyblizeniu `arr_ts - arr_s` (z dokladnoscia do opoznienia); plus 12 h
-    daje lokalna date odporna na opoznienia do +-12 h i na kursy nocne z czasami po 24:00. Liczone
+    Poczatek doby GTFS to w przyblizeniu `arr_ts - arr_s` (z dokladnoscia do
+    opoznienia); plus 12 h
+    daje lokalna date odporna na opoznienia do +-12 h i na kursy nocne z czasami po
+    24:00. Liczone
     per zdarzenie, bo ten sam pojazd moze jechac ten sam `trip_id` w dwoch dobach okna.
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+        tz: Nazwa strefy czasowej rozkładu, np. `Europe/Warsaw`.
+
+    Returns:
+        Seria tekstowa YYYYMMDD z indeksem zdarzeń; brak czasu lub planu daje brak daty.
     """
     mid = ev["arr_ts"].astype(float) - ev["arr_s"].astype(float) + DAY_S / 2
     out = pd.Series(pd.NA, index=ev.index, dtype="string")
@@ -87,10 +104,24 @@ def remap_wrong_day(
 ) -> pd.DataFrame:
     """Przepina kursy z usluga innego dnia na odpowiednik z faktycznej doby obslugi.
 
-    Kandydaci: kursy bez daty obslugi (usluga nieaktywna wczoraj, dzis i jutro) albo z medianowym
-    |opoznieniem| > `wrong_day_min_s`. Decyzja zapada dla calego kursu pojazdu w jednej dobie
-    (mediana opoznienia po zdarzeniach o tej samej dacie przypisanej i faktycznej). Oryginalny kurs zostaje w `rt_trip_id`, `trip_remapped` oznacza
+    Kandydaci: kursy bez daty obslugi (usluga nieaktywna wczoraj, dzis i jutro) albo z
+    medianowym
+    |opoznieniem| > `wrong_day_min_s`. Decyzja zapada dla calego kursu pojazdu w jednej
+    dobie
+    (mediana opoznienia po zdarzeniach o tej samej dacie przypisanej i faktycznej).
+    Oryginalny kurs zostaje w `rt_trip_id`, `trip_remapped` oznacza
     przepiete zdarzenia.
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+        idx: Indeks rozkładu przygotowany przez `index_schedule`.
+        cfg: Konfiguracja progów i ścieżek przetwarzania.
+        tz: Nazwa strefy czasowej rozkładu, np. `Europe/Warsaw`.
+
+    Returns:
+        Kopia zdarzeń z poprawionym kursem i datą oraz `rt_trip_id` i `trip_remapped`;
+        niejednoznaczny odpowiednik pozostaje bez zmian.
     """
     ev = ev.copy()
     ev["rt_trip_id"] = ev["trip_id"]
@@ -134,9 +165,21 @@ def remap_wrong_day(
 def classify_delays(ev: pd.DataFrame, cfg: EventsConfig) -> pd.DataFrame:
     """Jeden filtr jakosci opoznien dla wszystkich analiz.
 
-    `delay_class`: `ok` (|opoznienie przyjazdu| <= `outlier_s`), `outlier`, `wrong_service_day`
-    (|opoznienie| > `wrong_day_min_s` po probie przepiecia). `arr_good` / `dep_good` = dobra
-    niepewnosc i opoznienie w klasie `ok` (dla odjazdu: |opoznienie odjazdu| <= `outlier_s`).
+    `delay_class`: `ok` (|opoznienie przyjazdu| <= `outlier_s`), `outlier`,
+    `wrong_service_day`
+    (|opoznienie| > `wrong_day_min_s` po probie przepiecia). `arr_good` / `dep_good` =
+    dobra
+    niepewnosc i opoznienie w klasie `ok` (dla odjazdu: |opoznienie odjazdu| <=
+    `outlier_s`).
+
+    Args:
+        ev: Zdarzenia przystankowe z identyfikatorami kursu i pojazdu oraz czasami epoki
+            i opóźnieniami w sekundach.
+        cfg: Konfiguracja progów i ścieżek przetwarzania.
+
+    Returns:
+        Ramka wejściowa uzupełniona w miejscu o `delay_class`, `arr_good` i `dep_good`;
+        brak opóźnienia daje brak klasy i fałszywe flagi jakości.
     """
     d = ev["arr_delay_s"].abs()
     cls = pd.Series("ok", index=ev.index, dtype="string")

@@ -31,6 +31,19 @@ def execute(
     resume: bool,
     stage: str,
 ) -> Path:
+    """Wykonuje wybrany etap wznawialnej walidacji na zamrożonych wejściach.
+
+    Args:
+        snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
+        registry: Katalog rejestru zamrożonych modeli.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+        config: Ścieżka konfiguracji YAML zawierającej protokół walidacji.
+        resume: Czy wznowić istniejące uruchomienie po sprawdzeniu tożsamości wejść.
+        stage: Etap walidacji do wykonania zgodnie z interfejsem polecenia.
+
+    Returns:
+        Katalog uruchomienia lub końcowego raportu zależnie od etapu.
+    """
     if stage == "report":
         from krakbus.validation.report import render_report
 
@@ -211,6 +224,11 @@ def execute(
 
 
 def main(argv=None):
+    """Uruchamia interfejs wiersza poleceń modułu i zapisuje lub loguje wyniki.
+
+    Args:
+        argv: Argumenty wiersza poleceń; None pobiera argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("snapshot", "registry", "output"):
         parser.add_argument("--" + name, type=Path, required=True)

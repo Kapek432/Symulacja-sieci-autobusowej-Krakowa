@@ -42,7 +42,14 @@ logger = logging.getLogger("export_unity")
 
 
 def stop_coords(stops: pd.DataFrame) -> pd.DataFrame:
-    """Wspolrzedne przystankow: indeks `stop_id`, kolumny `lat`, `lon` (float)."""
+    """Buduje współrzędne geograficzne słupków GTFS.
+
+    Args:
+        stops: Ramka stops.txt z stop_id, stop_lat i stop_lon.
+
+    Returns:
+        Ramka lat/lon typu float z indeksem stop_id.
+    """
     s = stops.drop_duplicates("stop_id").set_index("stop_id")
     return pd.DataFrame(
         {"lat": s["stop_lat"].astype(float), "lon": s["stop_lon"].astype(float)}
@@ -66,7 +73,8 @@ def export_rows(
         seed: ziarno symulacji; None dla obserwacji.
 
     Returns:
-        Ramka `EXPORT_COLUMNS`; zdarzenia bez czasu albo bez wspolrzednych przystanku odpadaja.
+        Ramka `EXPORT_COLUMNS`; zdarzenia bez czasu albo bez wspolrzednych przystanku
+        odpadaja.
     """
     parts = [
         layer[KEYS].assign(t=layer[f"{e}_ts"], event=e, delay_s=layer[f"{e}_delay_s"])
@@ -91,7 +99,19 @@ def export_meta(
     service_date: str,
     routes: list[str] | None,
 ) -> dict:
-    """Metadane pliku eksportu (`<nazwa>.meta.json`)."""
+    """Buduje metadane eksportowanych zdarzeń.
+
+    Args:
+        rows: Ramka wierszy eksportu ze współrzędnymi i czasem.
+        source: Źródło obs albo sim.
+        run_id: Identyfikator obserwacji lub symulacji.
+        seed: Ziarno symulacji albo None dla obserwacji.
+        service_date: Dzień obsługi YYYY-MM-DD.
+        routes: Wybrane linie albo None dla wszystkich.
+
+    Returns:
+        Słownik metadanych z zakresem czasu, liczbą wierszy i pojazdów.
+    """
     return {
         "schema_version": SCHEMA_VERSION,
         "source": source,
@@ -116,10 +136,17 @@ def export_meta(
 def write_export(
     rows: pd.DataFrame, meta: dict, out_dir: Path, name: str, fmt: str
 ) -> Path:
-    """Zapisuje `<name>.parquet|jsonl` i `<name>.meta.json`.
+    """Zapisuje zdarzenia i towarzyszące metadane.
+
+    Args:
+        rows: Ramka EXPORT_COLUMNS.
+        meta: Metadane eksportu.
+        out_dir: Katalog docelowy.
+        name: Wspólny rdzeń nazwy plików.
+        fmt: Format parquet albo jsonl.
 
     Raises:
-        ValueError: format spoza `FORMATS`.
+        ValueError: Format nie należy do obsługiwanych FORMATS.
     """
     if fmt not in FORMATS:
         raise ValueError(f"format {fmt}; dostepne: {FORMATS}")
@@ -137,7 +164,7 @@ def write_export(
 
 
 def main() -> None:
-    """Punkt wejscia `uv run export-unity`."""
+    """Uruchamia CLI export unity."""
     parser = argparse.ArgumentParser(
         description="Eksport przyjazdow i odjazdow dla Unity (kontrakt v1)"
     )

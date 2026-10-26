@@ -15,6 +15,19 @@ from krakbus.sim.run import ENGINES, to_events
 
 
 def _override(params, key, value):
+    """Zastępuje parametr globalny lub pojedynczą wartość zagnieżdżoną.
+
+    Args:
+        params: Obiekt parametrów obsługiwany przez dataclasses.replace.
+        key: Nazwa pola lub ścieżka section.leaf.
+        value: Nowa wartość w jednostce zastępowanego parametru.
+
+    Returns:
+        Nowy obiekt parametrów bez modyfikacji wejściowego obiektu.
+
+    Raises:
+        ValueError: Nieznana pora przy zmianie dryfu.
+    """
     if "." not in key:
         return replace(params, **{key: value})
     section, leaf = key.split(".", 1)
@@ -27,6 +40,24 @@ def _override(params, key, value):
 
 
 def apply_variant(net, cfg, variant, routes):
+    """Stosuje mnożnik zapasu pętli i nadpisania parametrów modelu.
+
+    Zmiana zapasu dotyczy istniejących nieujemnych przerw z poprzednikiem;
+    nie przesuwa rozkładu. Nadpisania drift, eta i loop obejmują też parametry linii.
+
+    Args:
+        net: Sieć bazowa.
+        cfg: Konfiguracja bazowego modelu.
+        variant: Wariant ze współczynnikiem zapasu i mapą nadpisań.
+        routes: Linie objęte zmianą zapasu.
+
+    Returns:
+        Sieć, konfiguracja i diagnostyka rezerw z eligible, effective_reserve_s,
+        change_s i changed; wielkości czasowe wyrażone są w sekundach.
+
+    Raises:
+        ValueError: Nadpisanie wskazuje nieznaną porę dryfu.
+    """
     trips = net.trips.copy(deep=True)
     chosen = trips.route_id.astype(str).isin(routes)
     eligible = (
@@ -56,10 +87,28 @@ def apply_variant(net, cfg, variant, routes):
 
 
 def simulate_pair(inputs, protocol, day, replication):
+    """Symuluje wszystkie warianty jednej sparowanej replikacji dnia.
+
+    Wspólne liczby losowe (CRN) i empiryczny warunek brzegowy ograniczają szum
+    różnic wariantów. Zmiany topologii dopasowują losowania po tożsamości zdarzeń.
+
+    Args:
+        inputs: Zamrożone wejścia scenariusza i przygotowane sieci częstotliwości.
+        protocol: Protokół określający warianty, linie, silnik i seedy.
+        day: Dzień obsługi ISO obecny w inputs.networks.
+        replication: Indeks replikacji od zera.
+
+    Returns:
+        Słownik nazwa wariantu -> ramka zdarzeń z kolumnami replication i variant.
+
+    Raises:
+        ValueError: Niezgodne zakłócenie, topologia lub wymagania silnika.
+    """
     net = inputs.networks[day]
     seed = CalibrationContext.day_seed(
         replication_seeds(protocol.base_seed, protocol.replications)[replication], day
     )
+    # Para wariantów współdzieli ziarno dnia i losowanie końców poprzedników (CRN).
     ends = inputs.boundary.draw(net, list(protocol.routes), seed)
     base_noise = draw_noise(net, inputs.cfg.model, seed)
     frames = {}

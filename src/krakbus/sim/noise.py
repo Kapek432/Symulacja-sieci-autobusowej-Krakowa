@@ -12,13 +12,13 @@ from krakbus.sim.params import ModelParams
 
 @dataclass(frozen=True)
 class Noise:
-    """Wszystkie liczby losowe jednego przebiegu.
+    """Składniki losowe jednego przebiegu, w sekundach.
 
     Attributes:
-        e_d: efekt dnia [s na odcinek].
-        delta: resztkowe spoznienie odjazdu z petli, po jednym na kurs (kolejnosc `net.trips`).
-        eta: szum indywidualny, po jednym na wiersz `net.stop_times` (odcinek wychodzacy).
-        u: zaklocenie wspolne [odcinek, okno].
+        e_d: Wspólny efekt dnia dodawany na każdym odcinku.
+        delta: Tablica (liczba kursów,) resztkowych opóźnień odjazdu, według net.trips.
+        eta: Tablica (liczba wierszy stop_times,) szumu odcinka wychodzącego.
+        u: Tablica (liczba odcinków, liczba okien) wspólnych zakłóceń odcinka.
     """
 
     e_d: float
@@ -30,10 +30,22 @@ class Noise:
 def ar1(
     rng: np.random.Generator, n_series: int, n_steps: int, sigma: float, rho: float
 ) -> np.ndarray:
-    """Niezalezne szeregi AR(1) o wariancji stacjonarnej `sigma**2` i korelacji `rho` miedzy krokami."""
+    """Losuje niezależne stacjonarne szeregi AR(1).
+
+    Args:
+        rng: Generator liczb losowych, którego stan jest zużywany.
+        n_series: Liczba niezależnych szeregów.
+        n_steps: Liczba kroków; wymagany co najmniej jeden krok.
+        sigma: Stacjonarne odchylenie standardowe szeregu w jednostkach wyniku.
+        rho: Korelacja sąsiednich kroków; założenie stacjonarności wymaga abs(rho) < 1.
+
+    Returns:
+        Tablica (n_series, n_steps) o wariancji marginalnej sigma**2.
+    """
     z = rng.standard_normal((n_series, n_steps))
     out = np.empty_like(z)
     out[:, 0] = sigma * z[:, 0]
+    # Var(u_k) = rho**2 * sigma**2 + innov**2 = sigma**2 w stanie stacjonarnym.
     innov = sigma * np.sqrt(1.0 - rho**2)
     for k in range(1, n_steps):
         out[:, k] = rho * out[:, k - 1] + innov * z[:, k]
@@ -41,10 +53,18 @@ def ar1(
 
 
 def draw_noise(net: Network, model: ModelParams, seed: int) -> Noise:
-    """Losuje szum dla calej sieci dnia, wiec kurs dostaje ten sam szum niezaleznie od zakresu.
+    """Losuje szum całej sieci dnia przed wyborem zakresu kursów.
 
-    Kolejnosc losowan (e_d, delta, eta, u) jest stala; zmiana parametru skali nie zmienia
-    pozostalych skladnikow.
+    Stała kolejność losowań e_d, delta, eta, u umożliwia wspólne losowania
+    w porównaniach wariantów. Zmiana df lokalnego eta używa osobnego strumienia linii.
+
+    Args:
+        net: Sieć dnia określająca kolejność kursów, zdarzeń i odcinków.
+        model: Parametry rozkładów i szerokości okna u w sekundach.
+        seed: Ziarno losowania.
+
+    Returns:
+        Szum w sekundach: delta dla kursów, eta dla wierszy i u dla odcinków i okien.
     """
     rng = np.random.default_rng(seed)
     e_d = float(rng.normal(0.0, model.day_effect_sd_s))

@@ -7,6 +7,18 @@ import pandas as pd
 
 
 def incumbent_curve(trials: pd.DataFrame) -> pd.DataFrame:
+    """Odtwarza najlepszą osiągniętą odległość po każdej próbie Optuny.
+
+    Args:
+        trials: Łączny budżet prób, obejmujący baseline.
+
+    Returns:
+        Tabela numeru próby od 1 i najlepszego skończonego wyniku.
+
+    Raises:
+        ValueError: Nieciągła lub powtórzona historia trialów; niezakończone badanie;
+            brak poprawnego baseline lub niepoprawna odległość.
+    """
     t = trials.sort_values("number").copy()
     if not np.array_equal(t.number.to_numpy(), np.arange(len(t))):
         raise ValueError("nieciągła lub powtórzona historia trialów")
@@ -25,6 +37,20 @@ def incumbent_curve(trials: pd.DataFrame) -> pd.DataFrame:
 
 
 def budget_diagnostics(curve, budgets, late_window):
+    """Mierzy poprawę najlepszego wyniku dla zadanych budżetów prób.
+
+    Args:
+        curve: Tabela trial/best z najlepszym wynikiem po każdej próbie.
+        budgets: Budżety prób porównywane na wspólnym zakresie historii.
+        late_window: Długość końcowego okna prób do oceny poprawy.
+
+    Returns:
+        Wyniki budżetów, względna poprawa w końcowym oknie i liczba prób.
+
+    Raises:
+        ValueError: Niepoprawny budżet/okno; niepełny budżet porównania; budżet za
+            krótki dla końcowego okna.
+    """
     if late_window < 1 or not budgets or any(b < 1 for b in budgets):
         raise ValueError("niepoprawny budżet/okno")
     if max(budgets) > len(curve):
@@ -44,6 +70,21 @@ def budget_diagnostics(curve, budgets, late_window):
 
 
 def parameter_diagnostics(values, bounds, boundary_fraction):
+    """Porównuje rozrzut parametrów i bliskość granic w jednostkowej skali.
+
+    Args:
+        values: Lista słowników parametrów porównywanych modeli.
+        bounds: Granice low/high parametrów i opcjonalna flaga log.
+        boundary_fraction: Próg bliskości granicy w jednostkowej skali parametrów.
+
+    Returns:
+        Tabela zakresów fizycznych, względnych rozpiętości i flag granicznych.
+
+    Raises:
+        ValueError: Wymagane co najmniej dwa modele i poprawny próg granicy; różne
+            klucze parametrów; parametry poza granicami; log granice wymagają dodatnich
+            wartości.
+    """
     if len(values) < 2 or not 0 <= boundary_fraction < 0.5:
         raise ValueError("wymagane co najmniej dwa modele i poprawny próg granicy")
     if any(set(v) != set(bounds) for v in values):
@@ -81,6 +122,15 @@ def parameter_diagnostics(values, bounds, boundary_fraction):
 
 
 def compatible_runs(records):
+    """Sprawdza wspólny kontrakt badań i różne seedy samplera.
+
+    Args:
+        records: Manifesty porównywanych badań.
+
+    Raises:
+        ValueError: Wymagane co najmniej dwa badania; wymagane różne seedy samplera;
+            nieporównywalny kontrakt lub objective settings.
+    """
     if len(records) < 2:
         raise ValueError("wymagane co najmniej dwa badania")
     normalized, seeds = [], []
@@ -99,6 +149,18 @@ def compatible_runs(records):
 
 
 def additional_seed_diagnostics(evaluations, baseline):
+    """Wykrywa zmiany rankingu modeli i regresję zwycięzcy na nowych seedach.
+
+    Args:
+        evaluations: Wyniki modeli na seedach treningowych i dodatkowych.
+        baseline: Odległość baseline na dodatkowych seedach albo None.
+
+    Returns:
+        Odwrócenia rankingu, sampler wybrany na treningu i flaga regresji.
+
+    Raises:
+        ValueError: Brak modeli do porównania.
+    """
     if not evaluations:
         raise ValueError("brak modeli do porównania")
     selected = min(evaluations, key=lambda item: item["training_distance"])

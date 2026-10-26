@@ -12,13 +12,39 @@ from krakbus.validation.shared import segment_increments
 
 
 def waiting_time(headways):
+    """Szacuje oczekiwanie pasażera przy losowym przyjściu na przystanek.
+
+    Założenia obejmują równomierne przyjścia niezależne od kursów i brak ograniczeń
+    pojemności. Wykorzystuje tylko przekazane kompletne odstępy, bez korekty brzegów
+    okna.
+
+    Args:
+        headways: Jednowymiarowy zbiór rzeczywistych odstępów między przyjazdami w
+            sekundach.
+
+    Returns:
+        E[H**2] / (2 * E[H]) w sekundach albo NaN dla pustych, nieskończonych,
+        ujemnych odstępów lub niedodatniej średniej.
+    """
     h = np.asarray(headways, dtype=float)
     if not len(h) or not np.isfinite(h).all() or np.any(h < 0) or h.mean() <= 0:
         return np.nan
+    # Losowe przyjście trafia w odstęp proporcjonalnie do jego długości (H).
+    # Średnie resztkowe oczekiwanie H/2 daje E[H**2] / (2 * E[H]).
     return float(np.mean(h * h) / (2 * h.mean()))
 
 
 def correlation(a, b, min_n):
+    """Oblicza korelację Pearsona po usunięciu niekompletnych par.
+
+    Args:
+        a: Pierwszy szereg obserwacji.
+        b: Drugi szereg wyrównywany z a przez konstrukcję ramki pandas.
+        min_n: Minimalna liczba kompletnych i skończonych par.
+
+    Returns:
+        Bezwymiarowa korelacja albo NaN przy zbyt małej liczbie par lub stałym szeregu.
+    """
     pair = pd.DataFrame({"a": a, "b": b}).replace([np.inf, -np.inf], np.nan).dropna()
     if len(pair) < min_n or pair.a.std() == 0 or pair.b.std() == 0:
         return np.nan
@@ -26,6 +52,22 @@ def correlation(a, b, min_n):
 
 
 def score_replication(events, plan, settings):
+    """Oblicza miary jednego dnia, wariantu i replikacji na pełnym planie.
+
+    Args:
+        events: Zdarzenia jednej realizacji z kluczem KEY, opóźnieniami [s] i
+            vehicle_id.
+        plan: Plan o tym samym zestawie kluczy zdarzeń, z geometrią i czasami [s].
+        settings: Progi liczebności, przedział analizy [start, end), odstępy i okna u.
+
+    Returns:
+        Długa tabela miar z identyfikatorami realizacji, route_id, other_route,
+        position_bin, metric, value, n, unit i status. Niewystarczające miary mają NaN.
+
+    Raises:
+        ValueError: Powtórzone lub niepełne wsparcie, wiele realizacji lub brak
+            skończonych opóźnień.
+    """
     if events.duplicated(KEY).any() or plan.duplicated(KEY).any():
         raise ValueError("duplikaty wsparcia")
     if set(map(tuple, events[KEY].to_numpy())) != set(map(tuple, plan[KEY].to_numpy())):

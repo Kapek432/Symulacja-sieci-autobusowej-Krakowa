@@ -23,6 +23,26 @@ def score(
     predictions: pd.DataFrame,
     protocol: Protocol,
 ) -> dict[str, pd.DataFrame]:
+    """Ocenia warianty na identycznym wsparciu obserwacji dla każdej replikacji.
+
+    Args:
+        plan: Plan GTFS z kluczem (`service_date`, `trip_id`, `stop_sequence`), czasami
+            `arr_s`/`dep_s` w sekundach doby GTFS i metadanymi linii.
+        observed: Obserwowane zdarzenia z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`) i opóźnieniami w sekundach.
+        predictions: Predykcje zdarzeń z kluczem przystankowym oraz `variant`, `cohort`,
+            `model_mode` i `replication`; opóźnienia w sekundach.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Tabele `metrics`, `positions`, `hours`, `slopes`, `pairs`, `mc` i `loops`; brak
+        danych daje puste ramki. Opóźnienia i ich błędy są w sekundach, korelacje bez
+        jednostki.
+
+    Raises:
+        ValueError: Gdy brakuje wariantu, seeda lub wymaganego klucza albo etykiety
+            kohort i trybu są niezgodne.
+    """
     quality_observed = observed
     observed = observed.loc[np.isfinite(observed.arr_delay_s)].copy()
     if predictions.empty:
@@ -97,7 +117,7 @@ def score(
         )
         for seed, replica in pred.groupby("replication"):
             candidate = loop_pairs(local_plan, replica)
-            # The reference support is defined by observed loop ends and starts.
+            # Wsparcie ustalają obserwowane końce i początki kursów, wspólne dla wszystkich seedów.
             candidate = candidate.merge(reference[KEY], on=KEY, validate="one_to_one")
             if len(candidate) != len(reference):
                 raise ValueError("utrata wymaganej pary pętli w predykcji")
@@ -125,6 +145,7 @@ def score(
                 value, _ = _correlation(sim_pairs, protocol.min_n)
                 sim_r.append(value)
             valid = np.isfinite(sim_r)
+            # Brak korelacji choćby jednej replikacji pozostaje jawny; nie uśredniamy lepszej podpróby.
             mean_r = float(np.mean(sim_r)) if valid.all() else np.nan
             common = dict(service_date=day, route_id=route, n=len(selected), **labels)
             correlations.extend(

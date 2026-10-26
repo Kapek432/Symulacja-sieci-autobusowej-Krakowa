@@ -25,7 +25,23 @@ logger = logging.getLogger("validate_calibration")
 
 
 def score_validation(features, observed, baseline, fitted):
-    """Nowa referencja obs valid; wszystkie skale/wagi i klucze pozostają z calib."""
+    """Ocenia baseline i fit względem valid przy skalach i wagach z calib.
+
+    Nowa referencja obs valid; wszystkie skale/wagi i klucze pozostają z calib.
+
+    Args:
+        features: Tabela cech indeksowana nazwą, ze skalami i wagami z calib.
+        observed: Utrwalone obserwacje na ustalonym wsparciu.
+        baseline: Statystyki bazowych symulacji na dniach valid.
+        fitted: Statystyki modelu dopasowanego.
+
+    Returns:
+        Porównanie cech i raport odległości z jawną obsługą braków.
+
+    Raises:
+        ValueError: Niepoprawne zamrożone klucze; niepoprawne zamrożone skale/wagi;
+            duplikaty kluczy statystyk.
+    """
     if features.index.has_duplicates or features.empty:
         raise ValueError("niepoprawne zamrożone klucze")
     if (
@@ -66,6 +82,11 @@ def score_validation(features, observed, baseline, fitted):
 def runtime_identity():
     # Zależności legacy simulate(); nie rozszerzamy ich o nieimportowane warianty.
     # Przy dodaniu importu do legacy runnera trzeba uzupełnić tę listę.
+    """Zbiera skróty chronionego kodu oraz wersje bibliotek oceny.
+
+    Returns:
+        Tożsamość runtime używanego do walidacji.
+    """
     modules = (
         "__init__.py",
         "boundary.py",
@@ -91,6 +112,15 @@ def runtime_identity():
 
 
 def check_runtime(contract):
+    """Sprawdza zgodność silnika i statystyk z kontraktem dopasowania.
+
+    Args:
+        contract: Utrwalony kontrakt danych, kodu i ustawień dopasowania.
+
+    Raises:
+        ValueError: Runtime silnika/statystyk różni się od fitu; użyj zgodnego kodu i
+            bibliotek.
+    """
     current = runtime_identity()
     if (
         any(contract.get("code", {}).get(k) != v for k, v in current["code"].items())
@@ -135,6 +165,25 @@ def _selection(snapshot, fit):
 def validate_run(
     snapshot: Path, fit: Path, output: Path, *, static_dir: Path | None = None
 ):
+    """Waliduje zamrożony model na dniach valid rozłącznych z calib.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        fit: Katalog źródłowego dopasowania.
+        output: Katalog docelowy artefaktów.
+        static_dir: Katalog statycznych rozkładów GTFS; None używa konfiguracji.
+
+    Returns:
+        Metadane niezmiennego raportu porównania baseline i fitu.
+
+    Raises:
+        ValueError: Wynik walidacji jest niezmienny; użyj --verify albo nowego katalogu;
+            valid wymaga niepustych dni rozłącznych z calib; GTFS zmienił się podczas
+            przygotowania walidacji; brak porównywalnych odcinków valid; obcy lub pusty
+            dzień valid: wskazanego elementu; GTFS nie pokrywa poprawnych utrwalonych
+            kluczy obserwacji; GTFS niezgodny z wskazanego elementu utrwalonych
+            obserwacji; GTFS niezgodny z czasami planowymi utrwalonych obserwacji.
+    """
     if output.exists():
         raise ValueError(
             "wynik walidacji jest niezmienny; użyj --verify albo nowego katalogu"
@@ -270,6 +319,7 @@ def validate_run(
             [route],
         )
         observed = summarize_canonical(support.observed, support)
+        # Te same seedy parują szum MC obu wariantów; valid nie zmienia wybranego modelu.
         baseline, fitted = ctx.evaluate(base, seeds), ctx.evaluate(best, seeds)
         comparison, report = score_validation(features, observed, baseline, fitted)
         report |= {
@@ -319,6 +369,11 @@ def validate_run(
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Osobna ocena zamrożonego modelu na valid, bez refitu i zmiany wag.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--fit", type=Path)

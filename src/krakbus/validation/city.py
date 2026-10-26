@@ -66,6 +66,17 @@ def _metrics(scores, protocol):
 
 
 def run_city(inputs, protocol, output: Path):
+    """Uruchamia ocenę relacji między liniami dla całego miasta z wznawialnymi partycjami.
+
+    Args:
+        inputs: Zweryfikowane wejścia walidacji: sieci dzienne, obserwacje, trening i
+            rejestr modeli.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+
+    Returns:
+        Ścieżka partycji `blocks` z metrykami, podsumowaniami i diagnostyką.
+    """
     evaluation_days = {d for _, days in protocol.cohorts for d in days}
     active = {
         str(route)

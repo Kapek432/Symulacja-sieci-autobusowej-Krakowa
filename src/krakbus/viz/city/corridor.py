@@ -25,6 +25,22 @@ log = logging.getLogger(__name__)
 def export_corridor(
     source: Path, network: Path, destination: Path, route: str, margin_m: float
 ) -> dict:
+    """Wydziela samodzielny korytarz linii z istniejącej paczki miasta.
+
+    Args:
+        source: Katalog kompletnej paczki źródłowej.
+        network: Plik network.json zgodny z origin miasta.
+        destination: Osobny katalog docelowy.
+        route: Identyfikator wybranej linii.
+        margin_m: Dodatni promień bufora wokół trasy w metrach.
+
+    Returns:
+        Opublikowany manifest wycinka.
+
+    Raises:
+        ValueError: Origin, geometria, margines, pokrycie lub katalog docelowy są
+            niezgodne.
+    """
     source, network, destination = Path(source), Path(network), Path(destination)
     if source.resolve() == destination.resolve():
         raise ValueError("Wycinek wymaga osobnego katalogu docelowego")
@@ -95,6 +111,7 @@ def export_corridor(
 
 
 def main():
+    """Uruchamia CLI miasta: corridor."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--city", type=Path, required=True)
     parser.add_argument("--network", type=Path, required=True)

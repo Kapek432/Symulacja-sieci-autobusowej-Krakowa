@@ -24,7 +24,13 @@ EXTRACT_VERSION = 2
 
 @dataclass(frozen=True)
 class Feature:
-    """Obiekt OSM w lon/lat; osm_id: w<id> dla drog, a<id> dla obszarow."""
+    """Obiekt OSM z geometrią w długości i szerokości geograficznej.
+
+    Attributes:
+        osm_id: Identyfikator `w<id>` dla drogi lub `a<id>` dla obszaru.
+        tags: Oryginalne tekstowe tagi obiektu OSM.
+        geometry: Geometria Shapely w stopniach EPSG:4326 (lon, lat).
+    """
 
     osm_id: str
     tags: dict[str, str]
@@ -64,7 +70,23 @@ def _download(url: str, path: Path) -> None:
 def ensure_pbf(
     url: str, path: Path, *, expected_sha256: str | None, refresh: bool = False
 ) -> dict:
-    """Pobiera i sprawdza nowy PBF przed zastapieniem lokalnego snapshotu."""
+    """Pobiera i sprawdza nowy PBF przed zastapieniem lokalnego snapshotu.
+
+    Args:
+        url: Adres źródłowego pliku do pobrania.
+        path: Ścieżka odczytywanego lub zapisywanego pliku.
+        expected_sha256: Oczekiwana suma SHA-256; None wyłącza porównanie z przypiętą
+            sumą.
+        refresh: Czy pobrać nową wersję także przy istniejącym lokalnym pliku.
+
+    Returns:
+        Metadane `url`, `sha256`, `downloaded_at_utc` i `data_timestamp` (None przy
+        braku w nagłówku).
+
+    Raises:
+        ValueError: Gdy pobrany plik jest pusty lub jego SHA-256 nie odpowiada
+            oczekiwaniu.
+    """
     path = Path(path)
     sidecar = path.with_name(path.name + ".meta.json")
     downloading = refresh or not path.exists()
@@ -105,7 +127,16 @@ def ensure_pbf(
 
 
 def extract_features(pbf: Path, bbox_wgs84) -> tuple[list[Feature], str | None]:
-    """Obiekty z KEYS przecinajace bbox (lon_min, lat_min, lon_max, lat_max)."""
+    """Obiekty z KEYS przecinajace bbox (lon_min, lat_min, lon_max, lat_max).
+
+    Args:
+        pbf: Ścieżka lokalnego pliku OSM PBF.
+        bbox_wgs84: Granice (lon_min, lat_min, lon_max, lat_max) w stopniach EPSG:4326.
+
+    Returns:
+        Lista obiektów przecinających obszar i znacznik danych; uszkodzone geometrie OSM
+        są pomijane i raportowane w logu.
+    """
     import osmium
     import shapely
 
@@ -154,7 +185,20 @@ def _bbox_wgs84(bbox_2180) -> list[float]:
 def load_snapshot(
     pbf_meta: dict, bbox_2180, snapshot_dir: Path
 ) -> tuple[list[Feature], dict]:
-    """Czyta snapshot z cache albo wycina go z PBF (pbf_meta["path"])."""
+    """Czyta snapshot z cache albo wycina go z PBF (pbf_meta["path"]).
+
+    Args:
+        pbf_meta: Metadane PBF: `path`, `sha256`, `url`, `downloaded_at_utc` i
+            opcjonalnie `data_timestamp`.
+        bbox_2180: Granice (xmin, ymin, xmax, ymax) w metrach EPSG:2180, x na wschód, y
+            na północ.
+        snapshot_dir: Katalog plików `snapshot.json` i `features.geojson` pamięci
+            podręcznej.
+
+    Returns:
+        Obiekty i metadane zweryfikowanego cache lub nowego wycinka; niezgodność
+        tożsamości albo sumy powoduje odbudowę.
+    """
     import shapely
 
     snapshot_dir = Path(snapshot_dir)

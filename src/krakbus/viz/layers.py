@@ -28,10 +28,14 @@ def _normalize(ev: pd.DataFrame, routes: list[str] | None) -> pd.DataFrame:
     if routes is not None:
         ev = ev[ev["route_id"].astype(str).isin(routes)]
     out = ev[LAYER_COLUMNS].astype({c: "float64" for c in FLOAT_COLUMNS})
-    return out.astype({"route_id": str, "vehicle_id": str, "trip_id": str}).reset_index(drop=True)
+    return out.astype({"route_id": str, "vehicle_id": str, "trip_id": str}).reset_index(
+        drop=True
+    )
 
 
-def observed_layer(ev: pd.DataFrame, net: Network, routes: list[str] | None) -> pd.DataFrame:
+def observed_layer(
+    ev: pd.DataFrame, net: Network, routes: list[str] | None
+) -> pd.DataFrame:
     """Zdarzenia obserwowane z `delay_class` = ok, z kierunkiem kursu z rozkladu dnia.
 
     Args:
@@ -48,16 +52,30 @@ def observed_layer(ev: pd.DataFrame, net: Network, routes: list[str] | None) -> 
 
 
 def sim_layer(run_dir: Path, routes: list[str] | None) -> tuple[pd.DataFrame, dict]:
-    """Zdarzenia przebiegu z `data/processed/sim/<run_id>/` i jego `run.json`."""
+    """Wczytuje i normalizuje zdarzenia istniejącej symulacji.
+
+    Args:
+        run_dir: Katalog z events.parquet i run.json.
+        routes: Filtr linii albo None dla wszystkich.
+
+    Returns:
+        Para (ramka LAYER_COLUMNS, metadane przebiegu).
+    """
     meta = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     return _normalize(pd.read_parquet(run_dir / "events.parquet"), routes), meta
 
 
 def last_complete_workday(processed: Path) -> str:
-    """Ostatni dzien roboczy o statusie `complete` z `days.csv`.
+    """Wybiera ostatni kompletny dzień roboczy z rejestru.
+
+    Args:
+        processed: Katalog przetworzonych danych zawierający days.csv.
+
+    Returns:
+        Data YYYY-MM-DD.
 
     Raises:
-        ValueError: brak takiego dnia.
+        ValueError: Nie ma żadnego kompletnego dnia roboczego.
     """
     reg = load_days(processed)
     work = reg[pd.to_datetime(reg["service_date"]).dt.dayofweek < 5]

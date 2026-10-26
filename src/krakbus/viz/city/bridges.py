@@ -14,6 +14,18 @@ from krakbus.viz.osm_layers import _to_local
 
 
 def make_height_sampler(manifest: dict, root: Path):
+    """Tworzy sampler trójkątowego NMT najwyższej rozdzielczości.
+
+    Interpolacja odpowiada przekątnej SW-NE terenu, a nie interpolacji biliniowej. Cache
+    ogranicza liczbę wczytanych siatek.
+
+    Args:
+        manifest: Manifest miasta z prostokątami i poziomami kafelków.
+        root: Katalog generacji zawierający siatki i maski.
+
+    Returns:
+        Funkcja sample(x, z) -> lokalna wysokość w metrach albo None.
+    """
     tiles = {t["id"]: t for t in manifest["tiles"]}
     size = manifest["tile_size_m"]
     n = manifest["levels"][0]["grid_size"]
@@ -47,6 +59,8 @@ def make_height_sampler(manifest: dict, root: Path):
                 sw, se, nw, ne = map(
                     float, (h[r, c], h[r, c + 1], h[r + 1, c], h[r + 1, c + 1])
                 )
+                # Wybór półkomórki SW-NE odtwarza płaszczyznę trójkąta Unity.
+                # Biliniowe mieszanie czterech narożników dałoby inną powierzchnię.
                 return (
                     sw + fx * (se - sw) + fz * (ne - se)
                     if fx >= fz
@@ -65,6 +79,21 @@ def export_bridge_profiles(
     *,
     height_origin_m: float = 200,
 ) -> dict:
+    """Zapisuje przybliżone profile pomostów przypisane do odcinków.
+
+    Wysokość pomostu jest linią między próbkami przyczółków. To przybliżenie
+    wizualizacji, nie pomiar konstrukcji ani zmiana czasu przejazdu.
+
+    Args:
+        network: Graf replayu z geometrią odcinków.
+        features: Obiekty OSM, w tym drogi oznaczone bridge.
+        sample_height: Sampler lokalnej wysokości NMT lub None dla braku pokrycia.
+        out: Ścieżka JSON profili.
+        height_origin_m: Odniesienie pionowe w metrach zapisane w metadanych.
+
+    Returns:
+        Profile i nierozstrzygnięte dopasowania z flagą approximation.
+    """
     segments = []
     for entry in network["segments"]:
         points = np.asarray(entry["points"], dtype=float).reshape(-1, 2)
@@ -108,6 +137,7 @@ def export_bridge_profiles(
             points = []
             for xy in deck.coords:
                 distance = deck.project(shapely.Point(xy))
+                # Wysokość zmienia się liniowo po długości łuku między przyczółkami.
                 points.append([*xy, float(h0 + (h1 - h0) * distance / deck.length)])
             profiles.append(
                 {

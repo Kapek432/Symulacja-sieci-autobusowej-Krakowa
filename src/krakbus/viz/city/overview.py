@@ -34,7 +34,22 @@ def _checked(root: Path, level: dict, name: str) -> Path:
 
 
 def bake_level(root: Path, level: dict, size: int) -> dict:
-    """Return an extended level; input manifest and existing files stay immutable."""
+    """Wypala mapę ogólną na nowej teksturze wybranego poziomu.
+
+    Zachowuje alfę ortofotomapy i nie modyfikuje istniejących plików generacji. PNG jest
+    podmieniany atomowo.
+
+    Args:
+        root: Katalog plików generacji.
+        level: Metadane poziomu z ortofotomapą i siatkami OSM.
+        size: Bok wynikowej tekstury w pikselach, od 16 do 4096.
+
+    Returns:
+        Kopia poziomu rozszerzona o map_texture i SHA nowego pliku.
+
+    Raises:
+        ValueError: Rozmiar, SHA wejść albo rozmiary siatki są niepoprawne.
+    """
     root = Path(root)
     if not isinstance(size, int) or not 16 <= size <= 4096:
         raise ValueError("Niepoprawny rozmiar mapy")
@@ -42,6 +57,7 @@ def bake_level(root: Path, level: dict, size: int) -> dict:
     photo = photo.resize((size, size), Image.Resampling.BILINEAR)
     pixels = np.asarray(photo).copy()
     rgb = pixels[:, :, :3].astype(float)
+    # Luminancja zachowuje jasność; mniejsza saturacja ułatwia czytanie warstw OSM.
     lum = rgb @ np.array([0.299, 0.587, 0.114])
     pixels[:, :, :3] = (
         np.rint((lum[:, :, None] + (rgb - lum[:, :, None]) * 0.25) * 0.75)
@@ -89,7 +105,19 @@ def bake_level(root: Path, level: dict, size: int) -> dict:
 
 
 def bake_bundle(destination: Path, size: int = 256, minimum_lod: int = 2) -> dict:
-    """Atomically upgrade an existing complete bundle; do not require raw PBF/rasters."""
+    """Dodaje tekstury ogólne do kompletnej paczki bez ponownego pobrania.
+
+    Stare duże pliki są współdzielone przez hardlinki tylko do odczytu; zapis nowych
+    indeksów i tekstur odłącza plik przed zmianą.
+
+    Args:
+        destination: Katalog opublikowanego miasta.
+        size: Bok wypalanej tekstury w pikselach.
+        minimum_lod: Pierwszy indeks poziomu przeznaczonego do wypalenia.
+
+    Returns:
+        Nowy opublikowany manifest.
+    """
     from krakbus.viz.city.bundle import check_coverage, publish_city
 
     destination = Path(destination)

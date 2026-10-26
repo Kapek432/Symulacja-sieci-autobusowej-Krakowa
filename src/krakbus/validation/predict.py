@@ -26,6 +26,26 @@ from krakbus.validation.protocol import Protocol
 
 
 def simulate_variant(net, cfg, routes, day_seed, ends, variant, *, day_effect=None):
+    """Symuluje wariant DES z tymi samymi losowaniami dopasowanymi po kluczach.
+
+    Args:
+        net: Sieć rozkładowa jednego dnia obsługi z kolejnością kursów i przystanków.
+        cfg: Konfiguracja progów i ścieżek przetwarzania.
+        routes: Identyfikatory linii przeznaczonych do symulacji.
+        day_seed: Seed losowania przypisany do konkretnego dnia obsługi.
+        ends: Opóźnienia końcowe poprzedników kursów w sekundach, używane jako warunki
+            brzegowe.
+        variant: Identyfikator wariantu modelu lub ablacji.
+        day_effect: Warunkowy efekt dnia w sekundach; wymagany dla `m3_known_day`.
+
+    Returns:
+        Zdarzenia symulacji z opóźnieniami w sekundach; wariant warunkowy dodaje
+        `conditional` i `e_d_s`.
+
+    Raises:
+        ValueError: Gdy model fast ma niezerową intensywność interakcji gamma lub
+            ablacja jest niepoprawna.
+    """
     if cfg.model.gamma != 0:
         raise ValueError("ablacje fast wymagają gamma=0")
     if variant == "m3":
@@ -49,6 +69,21 @@ def simulate_variant(net, cfg, routes, day_seed, ends, variant, *, day_effect=No
 
 
 def predict_des(inputs: Inputs, protocol: Protocol, *, variant: str) -> pd.DataFrame:
+    """Tworzy predykcje DES lub odczytuje zamrożone wyniki przestrzennego LOO.
+
+    Args:
+        inputs: Zweryfikowane wejścia walidacji: sieci dzienne, obserwacje, trening i
+            rejestr modeli.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+        variant: Identyfikator wariantu modelu lub ablacji.
+
+    Returns:
+        Zdarzenia wszystkich kohort i seedów z etykietami wariantu; brak kursów daje
+        pustą ramkę o zdefiniowanych kolumnach.
+
+    Raises:
+        ValueError: Gdy wariant, model, seedy lub zamrożone dni oceny są niezgodne.
+    """
     if variant.startswith("interaction:"):
         from krakbus.validation.interaction_variants import predict_interaction
 

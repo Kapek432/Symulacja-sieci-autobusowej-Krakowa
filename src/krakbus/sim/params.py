@@ -16,6 +16,15 @@ BOUNDARY = ("observed", "delta")
 
 @dataclass(frozen=True)
 class UParams:
+    """Parametry wspólnego zakłócenia odcinka w kolejnych oknach.
+
+    Attributes:
+        spatial: Wariant zależności przestrzennej; obsługiwany jest independent.
+        window_s: Szerokość okna czasu rozkładowego w sekundach.
+        sigma_s: Stacjonarne odchylenie standardowe u w sekundach.
+        rho: Bezwymiarowa korelacja AR(1) sąsiednich okien.
+    """
+
     spatial: str
     window_s: int
     sigma_s: float
@@ -24,12 +33,27 @@ class UParams:
 
 @dataclass(frozen=True)
 class EtaParams:
+    """Parametry indywidualnego szumu o rozkładzie t-Studenta.
+
+    Attributes:
+        df: Liczba stopni swobody rozkładu.
+        scale_s: Mnożnik losowania w sekundach; nie jest odchyleniem standardowym.
+    """
+
     df: float
     scale_s: float
 
 
 @dataclass(frozen=True)
 class LoopParams:
+    """Parametry przekazywania opóźnienia między kursami bloku.
+
+    Attributes:
+        l_min_s: Minimalny wymagany postój na pętli w sekundach.
+        delta_mean_s: Średnie resztkowe opóźnienie odjazdu w sekundach.
+        delta_sd_s: Odchylenie standardowe resztkowego opóźnienia w sekundach.
+    """
+
     l_min_s: float
     delta_mean_s: float
     delta_sd_s: float
@@ -37,6 +61,14 @@ class LoopParams:
 
 @dataclass(frozen=True)
 class RouteParams:
+    """Lokalne parametry linii przy wspólnym efekcie dnia i polu u.
+
+    Attributes:
+        drift_s_per_min: Przyrost opóźnienia w sekundach na minutę jazdy według pory.
+        eta: Parametry indywidualnego szumu linii.
+        loop: Parametry reguły pętli dla rozpoczynanego kursu.
+    """
+
     drift_s_per_min: dict[str, float]
     eta: EtaParams
     loop: LoopParams
@@ -44,6 +76,25 @@ class RouteParams:
 
 @dataclass(frozen=True)
 class ModelParams:
+    """Parametry równań opóźnienia i opcjonalnej chronologii przejazdu.
+
+    Attributes:
+        periods: Nazwa pory -> para godzin początku i końca, przedział [początek,
+            koniec).
+        drift_s_per_min: Dryf w sekundach na minutę, w tym wpis poza dla pozostałych
+            godzin.
+        day_effect_sd_s: Odchylenie wspólnego efektu dnia w sekundach na odcinek.
+        u: Parametry wspólnego zakłócenia odcinka.
+        eta: Domyślne parametry szumu indywidualnego.
+        loop: Domyślne parametry reguły pętli.
+        gamma: Bezwymiarowe wzmocnienie błędu odstępu między autobusami.
+        routes: Identyfikator linii -> lokalne parametry zastępujące drift, eta i loop.
+        min_travel_s: Dodatni minimalny czas przejazdu w sekundach; None wybiera legacy.
+
+    Raises:
+        ValueError: Minimum przejazdu nie jest skończone i dodatnie ani None.
+    """
+
     periods: dict[str, tuple[int, int]]
     drift_s_per_min: dict[str, float]
     day_effect_sd_s: float
@@ -55,6 +106,11 @@ class ModelParams:
     min_travel_s: float | None = None
 
     def __post_init__(self) -> None:
+        """Sprawdza opcjonalne minimum czasu przejazdu.
+
+        Raises:
+            ValueError: Minimum nie jest skończone i dodatnie ani None.
+        """
         if self.min_travel_s is not None and (
             not math.isfinite(self.min_travel_s) or self.min_travel_s <= 0
         ):
@@ -64,11 +120,25 @@ class ModelParams:
 
     @property
     def variant(self) -> str:
+        """Zwraca nazwę wariantu wynikającą z ograniczenia czasu przejazdu.
+
+        Returns:
+            legacy dla min_travel_s=None, w przeciwnym razie chronological-v1.
+        """
         return "legacy" if self.min_travel_s is None else "chronological-v1"
 
 
 @dataclass(frozen=True)
 class SimConfig:
+    """Konfiguracja zakresów i pojedynczego przebiegu.
+
+    Attributes:
+        scopes: Nazwa zakresu -> lista linii albo None dla całej sieci.
+        model: Parametry modelu opóźnienia.
+        boundary: observed dla obserwacji poprzednika albo delta dla szumu pętli.
+        seed: Domyślne ziarno generatora.
+    """
+
     scopes: dict[str, list[str] | None]
     model: ModelParams
     boundary: str
@@ -76,6 +146,18 @@ class SimConfig:
 
 
 def _model(raw: dict, periods: dict[str, tuple[int, int]]) -> ModelParams:
+    """Konwertuje słownik YAML na globalne parametry modelu.
+
+    Args:
+        raw: Sekcja model z parametrami globalnymi i opcjonalnymi routes.
+        periods: Nazwa pory -> para godzin początku i końca.
+
+    Returns:
+        ModelParams; czasy są w sekundach, dryf w s/min, gamma i rho bezwymiarowe.
+
+    Raises:
+        ValueError: Niepoprawne minimum przejazdu lub lokalne parametry linii.
+    """
     u, eta, loop = raw["u"], raw["eta"], raw["loop"]
     return ModelParams(
         periods=periods,
@@ -105,6 +187,19 @@ def _model(raw: dict, periods: dict[str, tuple[int, int]]) -> ModelParams:
 
 
 def _route(raw: dict, periods: dict[str, tuple[int, int]]) -> RouteParams:
+    """Konwertuje i sprawdza pełne lokalne parametry jednej linii.
+
+    Args:
+        raw: Sekcja linii zawierająca dokładnie drift_s_per_min, eta i loop.
+        periods: Nazwy pór wymagane obok wartości poza.
+
+    Returns:
+        RouteParams bez lokalnych kopii wspólnego u, efektu dnia lub gamma.
+
+    Raises:
+        ValueError: Niepełne pola/pory, nieskończone wartości, niedodatnie df
+            lub ujemne skale, minimum postoju albo odchylenie delta.
+    """
     if set(raw) != {"drift_s_per_min", "eta", "loop"}:
         raise ValueError(
             "lokalne routes wymagają wyłącznie pełnego drift/eta/loop; u/e_d/gamma są wspólne"
@@ -136,20 +231,31 @@ def _route(raw: dict, periods: dict[str, tuple[int, int]]) -> RouteParams:
 
 
 def local_params(model: ModelParams, route: str) -> RouteParams | ModelParams:
+    """Wybiera parametry linii z globalnym zestawem jako wartością domyślną.
+
+    Args:
+        model: Parametry globalne z opcjonalnymi wpisami routes.
+        route: Identyfikator linii porównywany jako tekst.
+
+    Returns:
+        Lokalne parametry linii albo cały model, gdy brak wpisu.
+    """
     return model.routes.get(str(route), model)
 
 
 def load_sim_config(path: Path = DEFAULT_SIM_CONFIG) -> SimConfig:
-    """Wczytuje i sprawdza config symulacji.
+    """Wczytuje i sprawdza konfigurację symulacji.
 
     Args:
-        path: plik YAML z sekcjami `scopes`, `periods`, `model`, `boundary`, `seed`.
+        path: Plik YAML z scopes, periods, model, boundary i seed.
 
     Returns:
-        Niezmienny obiekt configu.
+        Niezmienna konfiguracja z czasami w sekundach, dryfem w s/min
+        oraz godzinowymi przedziałami pór dnia.
 
     Raises:
-        ValueError: nieznany wariant `u.spatial` albo `boundary`, brak dryfu dla pory dnia.
+        ValueError: Nieznany wariant u.spatial lub boundary, brak dryfu dla pory,
+            niepoprawne minimum przejazdu albo niepełne lub niepoprawne parametry linii.
     """
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     periods = {k: (int(v[0]), int(v[1])) for k, v in raw["periods"].items()}

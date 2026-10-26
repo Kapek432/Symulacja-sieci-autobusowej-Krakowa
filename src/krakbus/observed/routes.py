@@ -46,9 +46,12 @@ def route_ranking(ev: pd.DataFrame, chains: pd.DataFrame) -> pd.DataFrame:
         chains: lancuchy kursow z kolumnami `CHAIN_COLUMNS`.
 
     Returns:
-        Tabela `RANKING_COLUMNS` od linii z najwieksza liczba zdarzen. `cum_share_events` to
-        udzial zdarzen sieci pokryty przez linie do danej pozycji (cel batchy w M4). Udzialy
-        `cross_route` i `carried` licza tylko kursy z zaobserwowanym nastepnym kursem pojazdu.
+        Tabela `RANKING_COLUMNS` od linii z najwieksza liczba zdarzen.
+        `cum_share_events` to
+        udzial zdarzen sieci pokryty przez linie do danej pozycji (cel batchy w M4).
+        Udzialy
+        `cross_route` i `carried` licza tylko kursy z zaobserwowanym nastepnym kursem
+        pojazdu.
     """
     good = ev[ev["arr_good"].fillna(False).astype(bool)]
     g = good.groupby("route_id")

@@ -27,6 +27,14 @@ from krakbus.sim.run import simulate
 
 
 def calibration_identity(record):
+    """Wybiera tożsamość utrwalonych wejść dotyczących wyłącznie dni calib.
+
+    Args:
+        record: Manifest źródłowego dopasowania.
+
+    Returns:
+        Daty treningowe i skróty wymaganych plików migawki.
+    """
     days = record["metadata"]["split"]["calib"]
     return {
         "days": days,
@@ -45,6 +53,14 @@ def calibration_identity(record):
 
 
 def plan_frame(net):
+    """Łączy czasy przystankowe z metadanymi kursów i datą obsługi.
+
+    Args:
+        net: Dzienna sieć GTFS.
+
+    Returns:
+        Tabela planu GTFS z identyfikatorami linii, bloków i pozycją na trasie.
+    """
     frame = (
         net.stop_times.merge(
             net.trips[["route_id", "direction_id", "block_key"]],
@@ -62,6 +78,16 @@ def plan_frame(net):
 
 
 def check_schedule(raw, plan):
+    """Sprawdza zgodność poprawnych obserwacji z utrwalonym rozkładem.
+
+    Args:
+        raw: Surowe obserwacje z flagami jakości i metadanymi rozkładu.
+        plan: Rozkład GTFS z datą, kursem, linią i czasami w sekundach.
+
+    Raises:
+        ValueError: GTFS nie pokrywa poprawnych kluczy obserwacji; GTFS zmienił metadane
+            obserwacji; GTFS zmienił czas rozkładowy.
+    """
     required = raw.loc[raw.arr_good.fillna(False) | raw.dep_good.fillna(False)]
     joined = required.merge(
         plan[KEY + ["route_id", "stop_id", "arr_s", "dep_s"]],
@@ -93,6 +119,25 @@ def check_schedule(raw, plan):
 
 
 def predict(networks, registry, routes, bank, seeds, output, split, provenance):
+    """Zamraża prognozy linii wyłączonych, korzystając tylko z banku treningowego.
+
+    Args:
+        networks: Mapowanie dat obsługi na sieci GTFS.
+        registry: Rejestr zamrożonych warstw globalnej, grupowej i lokalnych.
+        routes: Identyfikatory wybranych linii.
+        bank: Empiryczny bank warunków brzegowych z treningu.
+        seeds: Różne nieujemne seedy replikacji symulacji.
+        output: Katalog docelowy artefaktów.
+        split: Wersjonowany podział dat na calib i valid.
+        provenance: Metadane pochodzenia danych i modeli.
+
+    Returns:
+        Ścieżka migawki prognoz wraz z modelami i pochodzeniem.
+
+    Raises:
+        ValueError: Ten protokół prognoz wymaga wybranego bazowego gamma=0; żadna linia
+            walidacyjna nieaktywna w GTFS.
+    """
     model, origins = registry.resolve(routes, leave_line_out=True)
     if model.model.gamma != 0:
         raise ValueError("ten protokół prognoz wymaga wybranego bazowego gamma=0")
@@ -156,6 +201,25 @@ def predict(networks, registry, routes, bank, seeds, output, split, provenance):
 def evaluate(
     snapshot, registry_path, output, config=DEFAULT_CONFIG, *, static_dir=None
 ):
+    """Ocenia wyłączone linie na dniach calib i valid bez dopasowania lokalnego.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        registry_path: Katalog rejestru zamrożonych warstw modeli.
+        output: Katalog docelowy artefaktów.
+        config: Ścieżka głównej konfiguracji projektu.
+        static_dir: Katalog statycznych rozkładów GTFS; None używa konfiguracji.
+
+    Returns:
+        Ścieżka niezmiennego raportu oceny poza próbą linii.
+
+    Raises:
+        ValueError: Wyniki leave-line-out są niezmienne; nowy katalog; zmienione dane
+            calib względem zamrożonych parametrów; niepoprawny split calib/valid; GTFS
+            zmienił się w trakcie przygotowania; inna zamrożona prognoza; nowy katalog;
+            obserwacje poza zamrożonym planem.
+        FileNotFoundError: Brak statycznego GTFS.
+    """
     if output.exists():
         raise ValueError("wyniki leave-line-out są niezmienne; nowy katalog")
     registry = ModelRegistry.load(registry_path)
@@ -334,6 +398,11 @@ def evaluate(
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Najpierw niezmienne prognozy global+grupa, potem metryki sześciu linii OOS.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ["snapshot", "registry", "output"]:
         parser.add_argument("--" + name, type=Path, required=True)

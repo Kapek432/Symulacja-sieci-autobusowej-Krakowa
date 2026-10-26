@@ -16,6 +16,16 @@ from krakbus.sim.run import simulate
 def select_support(
     support: Support, selected: pd.DataFrame, routes: list[str]
 ) -> Support:
+    """Ogranicza wsparcie do wybranych kursów i linii.
+
+    Args:
+        support: Ustalone wsparcie obserwacji, odcinków i pętli.
+        selected: Tabela wybranych par service_date/trip_id.
+        routes: Identyfikatory wybranych linii.
+
+    Returns:
+        Wsparcie z pętlami, których oba kursy należą do wyboru.
+    """
     selected = selected[["service_date", "trip_id"]].drop_duplicates()
     loops = support.loops.merge(selected, on=["service_date", "trip_id"])
     loops = loops.merge(
@@ -33,6 +43,16 @@ def select_support(
 
 @dataclass
 class CalibrationContext:
+    """Wczytane wejścia wielokrotnych ocen modelu na jednej partycji.
+
+    Attributes:
+        support: Stałe wsparcie statystyk.
+        networks: Sieci GTFS indeksowane datą obsługi.
+        end_delays: Opóźnienia końcowe poprzedników w sekundach, według daty.
+        sim_config: Bazowa konfiguracja symulacji.
+        routes: Wybrane identyfikatory linii.
+    """
+
     support: Support
     networks: dict[str, Network]
     end_delays: dict[str, pd.Series | None]
@@ -41,6 +61,20 @@ class CalibrationContext:
 
     @classmethod
     def load(cls, path: Path, routes: list[str], *, partition: str = "calib"):
+        """Odtwarza kontekst wybranych linii z właściwej partycji migawki.
+
+        Args:
+            path: Ścieżka wejściowego lub chronionego artefaktu.
+            routes: Identyfikatory wybranych linii.
+            partition: Partycja migawki: calib albo valid.
+
+        Returns:
+            Kontekst z sieciami dziennymi i utrwalonymi warunkami brzegowymi.
+
+        Raises:
+            ValueError: Niezgodny partition migawki; linie poza zakresem migawki; brak
+                wsparcia odcinków wybranych linii.
+        """
         meta = verify_snapshot(path)["metadata"]
         if (
             partition not in ("calib", "valid")
@@ -72,6 +106,16 @@ class CalibrationContext:
 
     @staticmethod
     def day_seed(seed: int, day: str) -> int:
+        """Wyprowadza seed dnia z seedu replikacji i daty kalendarzowej.
+
+        Args:
+            seed: Nieujemny seed generatora losowego.
+            day: Data obsługi YYYY-MM-DD.
+
+        Returns:
+            Seed SeedSequence dla pary replikacja i data YYYY-MM-DD.
+        """
+        # Data jest składnikiem sekwencji, więc kolejność iterowania po dniach nie zmienia strumienia.
         return int(
             np.random.SeedSequence([seed, int(day.replace("-", ""))]).generate_state(1)[
                 0
@@ -79,6 +123,18 @@ class CalibrationContext:
         )
 
     def evaluate(self, config: SimConfig, seeds: list[int]) -> pd.DataFrame:
+        """Symuluje replikacje gamma=0 i uśrednia statystyki na stałym wsparciu.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+            seeds: Różne nieujemne seedy replikacji symulacji.
+
+        Returns:
+            Tabela statystyk ze średnią value; NaN replikacji propaguje się do wyniku.
+
+        Raises:
+            ValueError: Wymagane różne, nieujemne seedy; pilot fast wymaga gamma=0.
+        """
         if not seeds or len(set(seeds)) != len(seeds) or any(s < 0 for s in seeds):
             raise ValueError("wymagane różne, nieujemne seedy")
         if config.model.gamma != 0:
@@ -104,6 +160,7 @@ class CalibrationContext:
             )
         result = replications[0].copy()
         # Bez pandas skipna: utrata cechy w jednej replice unieważnia średnią tej cechy.
+        # Średnia zmniejsza szum Monte Carlo, lecz nie opisuje niepewności parametrów.
         result["value"] = np.mean(
             [r.value.reindex(result.index).to_numpy() for r in replications], axis=0
         )

@@ -13,6 +13,15 @@ from krakbus.calib.summary import KEY, Settings, prepare_support
 
 
 def prepare_scaleout_snapshot(source: Path, output: Path) -> Path:
+    """Tworzy migawkę calib dla kalibracji modeli kolejnych linii.
+
+    Args:
+        source: Katalog źródłowej, niezmiennej migawki.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+
+    Returns:
+        Ścieżka niezmiennej migawki z planem, obserwacjami i warunkami brzegowymi.
+    """
     record = verify_snapshot(source)
     metadata = record["metadata"].copy()
     raw_settings = metadata["settings"].copy()
@@ -77,6 +86,7 @@ def prepare_scaleout_snapshot(source: Path, output: Path) -> Path:
 
 
 def main():
+    """Uruchamia interfejs wiersza poleceń modułu i zapisuje lub loguje wyniki."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

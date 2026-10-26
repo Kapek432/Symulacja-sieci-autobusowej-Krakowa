@@ -16,7 +16,16 @@ from krakbus.sim.params import ModelParams
 def _offsets(
     inc: np.ndarray, trip_of_row: np.ndarray, row_start: np.ndarray
 ) -> np.ndarray:
-    """Suma przyrostow od poczatku kursu do wiersza, bez przyrostu z samego wiersza."""
+    """Sumuje przyrosty od początku kursu do wiersza, bez samego wiersza.
+
+    Args:
+        inc: Przyrosty opóźnienia [s], tablica (liczba wierszy stop_times,).
+        trip_of_row: Pozycja kursu każdego wiersza, o takim samym kształcie jak inc.
+        row_start: Początkowy indeks wiersza każdego kursu, tablica (liczba kursów,).
+
+    Returns:
+        Tablica o kształcie inc z sumą poprzednich przyrostów w ramach kursu [s].
+    """
     before = np.cumsum(inc) - inc
     return before - before[row_start[trip_of_row]]
 
@@ -28,25 +37,26 @@ def run_fast(
     model: ModelParams,
     starts: dict[int, float],
 ) -> np.ndarray:
-    """Doba dla kursow z wyboru bez SimPy; wynik jak `run_simpy` przy gamma = 0.
+    """Symuluje dobę przy gamma=0 przez rekursję po pozycji kursu w bloku.
 
-    Przy gamma = 0 kurs zalezy od innych tylko przez poprzednika w lancuchu, wiec opoznienie
-    w wierszu to opoznienie odjazdu kursu plus suma przyrostow od jego poczatku. Petla idzie
-    po pozycji w lancuchu: na pozycji k wszystkie kursy dostaja odjazd z reguly petli
-    zastosowanej do kursow z pozycji k - 1.
+    Bez interakcji między autobusami opóźnienie w wierszu jest sumą opóźnienia
+    startu i wcześniejszych przyrostów kursu. Kursy pozycji k zależą tylko od
+    poprzedników z wcześniejszych pozycji, co umożliwia wektoryzację.
 
     Args:
-        net: siec dnia.
-        sel: pozycje kursow w zakresie.
-        noise: szum przebiegu.
-        model: parametry modelu.
-        starts: Δ0 kursow z poprzednikiem spoza zakresu (`boundary_starts`).
+        net: Sieć dnia z uporządkowanymi kursami i wierszami stop_times.
+        sel: Jednowymiarowa tablica pozycji kursów w net.trips.
+        noise: Losowania zgodne z siecią.
+        model: Parametry modelu z gamma równym zero.
+        starts: Pozycja kursu -> opóźnienie startu w sekundach dla poprzednika spoza
+            zakresu.
 
     Returns:
-        Opoznienie przyjazdu (= odjazdu) dla kazdego wiersza `net.stop_times`; NaN poza wyborem.
+        Tablica (liczba wierszy stop_times,) opóźnień przyjazdu i odjazdu [s];
+        NaN poza wyborem, wynik zgodny z run_simpy przy gamma=0.
 
     Raises:
-        ValueError: gamma != 0.
+        ValueError: gamma jest różne od zera.
     """
     if model.gamma != 0:
         raise ValueError(

@@ -1,8 +1,11 @@
 """Komenda `build-events`: przyrostowe przeliczenie zdarzen przystankowych i lancuchow dzien po dniu.
 
-Przelicza tylko dni, ktorych odcisk wejsc (pliki `part-*` z okna D-1..D+1, wlasciciel kalendarza,
-progi `events` i `chains`, `PIPELINE_VERSION`) zmienil sie od poprzedniego uruchomienia. Status i role
-dni liczy od nowa za kazdym razem, bo zaleza tylko od zapisanych statystyk i plikow w `configs/`.
+Przelicza tylko dni, ktorych odcisk wejsc (pliki `part-*` z okna D-1..D+1, wlasciciel
+kalendarza,
+progi `events` i `chains`, `PIPELINE_VERSION`) zmienil sie od poprzedniego uruchomienia.
+Status i role
+dni liczy od nowa za kazdym razem, bo zaleza tylko od zapisanych statystyk i plikow w
+`configs/`.
 """
 
 import argparse
@@ -44,7 +47,18 @@ def days_to_build(
     processed_dir: Path,
     force: set[str],
 ) -> list[str]:
-    """Dni z nowym lub zmienionym odciskiem, z brakujacym plikiem albo wymuszone."""
+    """Dni z nowym lub zmienionym odciskiem, z brakujacym plikiem albo wymuszone.
+
+    Args:
+        fingerprints: Przypisanie daty obsługi do aktualnego odcisku wejść.
+        manifest: Manifest przetworzonych dni z odciskami wejść i statystykami.
+        processed_dir: Katalog przetworzonych danych z `days.csv`, `events/` i
+            `chains/`; None używa konfiguracji.
+        force: Daty YYYY-MM-DD wymuszające przebudowę niezależnie od odcisku.
+
+    Returns:
+        Posortowana lista dni wymagających przebudowy.
+    """
     known = manifest.get("days", {})
     out = []
     for day, fp in sorted(fingerprints.items()):

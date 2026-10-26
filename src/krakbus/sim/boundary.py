@@ -10,7 +10,15 @@ from krakbus.sim.params import ModelParams
 
 
 def observed_end_delays(chains: pd.DataFrame) -> pd.Series:
-    """Opoznienie przyjazdu na koniec kursu z lancuchow dnia (mediana, gdy kilka pojazdow)."""
+    """Agreguje obserwowane opóźnienia końca kursu.
+
+    Args:
+        chains: Ramka łańcuchów z trip_id i arr_end_delay_s w sekundach.
+
+    Returns:
+        Seria indeksowana trip_id z medianą niebrakujących opóźnień końca kursu;
+        kilka obserwowanych pojazdów tego samego kursu wnosi medianę ich wartości.
+    """
     c = chains.dropna(subset=["arr_end_delay_s"])
     return c.groupby("trip_id")["arr_end_delay_s"].median().astype(float)
 
@@ -22,17 +30,22 @@ def boundary_starts(
     model: ModelParams,
     end_delays: pd.Series | None,
 ) -> dict[int, float]:
-    """Opoznienie odjazdu kursow z wyboru, ktorych poprzednik w bloku jest spoza wyboru.
+    """Wyznacza opóźnienie startu kursów z poprzednikiem poza wyborem.
+
+    Kursy bez poprzednika nie otrzymują tu wpisu; silnik używa dla nich delta.
+    Dla brakującej obserwacji poprzednika również stosowana jest wartość delta.
 
     Args:
-        net: siec dnia.
-        sel: pozycje kursow w zakresie.
-        noise: szum przebiegu (`delta` dla kursow bez obserwacji).
-        model: parametry (regula petli).
-        end_delays: obserwowane opoznienie na koncu kursu wg `trip_id`; None = zawsze `delta`.
+        net: Sieć dnia z bezpośrednimi poprzednikami w blokach.
+        sel: Tablica pozycji wybranych kursów w net.trips.
+        noise: Szum przebiegu, w tym delta w sekundach dla wszystkich kursów.
+        model: Parametry reguły pętli globalne i lokalne dla nadchodzącej linii.
+        end_delays: Seria obserwowanych końcowych opóźnień [s] według trip_id;
+            None wyłącza wykorzystanie obserwacji.
 
     Returns:
-        Pozycja kursu -> Δ0 z reguly petli zastosowanej do obserwacji poprzednika albo `delta`.
+        Słownik pozycja kursu -> początkowe opóźnienie [s], obliczone z obserwacji
+        poprzednika i reguły pętli albo pobrane bezpośrednio z delta.
     """
     trips = net.trips
     at = pd.Series(np.arange(len(trips)), index=trips.index)

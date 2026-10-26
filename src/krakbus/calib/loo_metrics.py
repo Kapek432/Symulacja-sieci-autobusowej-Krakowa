@@ -8,6 +8,20 @@ from krakbus.calib.summary import KEY
 
 
 def headway_pairs(plan, values, *, min_headway_s=180, max_headway_s=3600):
+    """Łączy opóźnienia par kolejnych kursów ustalonych z pełnego GTFS.
+
+    Args:
+        plan: Rozkład GTFS z datą, kursem, linią i czasami w sekundach.
+        values: Kanoniczna tabela opóźnień arr_delay_s i identyfikatorów pojazdów.
+        min_headway_s: Dolna granica odstępu rozkładowego w sekundach.
+        max_headway_s: Górna granica odstępu rozkładowego w sekundach.
+
+    Returns:
+        Pary różnych pojazdów z błędem odstępu error_s i godziną rozkładową.
+
+    Raises:
+        ValueError: Duplikaty obserwacji/predykcji.
+    """
     p = plan.sort_values(
         [
             "service_date",
@@ -51,6 +65,7 @@ def headway_pairs(plan, values, *, min_headway_s=180, max_headway_s=3600):
         p[["arr_delay_s", "prev_delay"]].to_numpy(dtype=float, na_value=np.nan)
     ).all(axis=1)
     p = p.loc[finite & p.vehicle_id.ne(p.prev_vehicle)].copy()
+    # Rzeczywisty odstęp minus planowany to różnica opóźnień bieżącego i poprzedniego kursu.
     p["error_s"] = p.arr_delay_s - p.prev_delay
     p["hour"] = (p.arr_s // 3600 % 24).astype(int)
     return p
@@ -85,6 +100,25 @@ def compare_events(
     headway_min_s=180,
     headway_max_s=3600,
 ):
+    """Porównuje prognozy z obserwacjami na ich wspólnym, ustalonym wsparciu.
+
+    Args:
+        plan: Rozkład GTFS z datą, kursem, linią i czasami w sekundach.
+        observed: Utrwalone obserwacje na ustalonym wsparciu.
+        simulated: Zdarzenia symulacji z kolumną replication i opóźnieniami arr_delay_s.
+        min_n: Minimalna liczebność wymagana do obliczenia statystyki.
+        position_bins: Liczba przedziałów znormalizowanej pozycji na trasie.
+        headway_min_s: Dolna granica odstępu rozkładowego w sekundach.
+        headway_max_s: Górna granica odstępu rozkładowego w sekundach.
+
+    Returns:
+        Metryki dzienne linii, krzywe pozycji, krzywe godzinowe i pary obserwacji.
+
+    Raises:
+        ValueError: Niepoprawne progi metryk; duplikaty ustalonego wsparcia; obserwacja
+            poza GTFS; brak predykcji; duplikaty predykcji; brak wymaganej predykcji na
+            wsparciu obserwacji; utrata par odstępów predykcji.
+    """
     if min_n < 2 or position_bins < 3 or not 0 < headway_min_s < headway_max_s:
         raise ValueError("niepoprawne progi metryk")
     obs = observed.loc[
@@ -107,6 +141,8 @@ def compare_events(
         ).all():
             raise ValueError("brak wymaganej predykcji na wsparciu obserwacji")
         sims.append((seed, rep))
+    # RMSE porównuje obserwacje ze średnią MC, a kwantyle/KS z połączonymi replikacjami.
+    # Wspólne obserwacje w replikacjach wykluczają interpretację KS jako niezależnego testu.
     mean = np.mean([rep.arr_delay_s.to_numpy(float) for _, rep in sims], axis=0)
     result = []
     for (day, route), group in obs.assign(predicted=mean).groupby(
@@ -163,6 +199,15 @@ def compare_events(
 
 
 def slopes(position_curves, position_bins):
+    """Estymuje trend odchylenia błędu odstępu wzdłuż znormalizowanej trasy.
+
+    Args:
+        position_curves: Krzywe sigma_e_s według pozycji na trasie i replikacji.
+        position_bins: Liczba przedziałów znormalizowanej pozycji na trasie.
+
+    Returns:
+        Nachylenia w sekundach na pełną długość trasy; mniej niż trzy koszyki daje NaN.
+    """
     rows = []
     for key, group in position_curves.groupby(
         ["service_date", "route_id", "direction_id", "source", "replication"]

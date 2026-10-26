@@ -11,11 +11,32 @@ from krakbus.viz.osm_layers import LAYERS, _to_local, build_layers
 
 
 class FeatureIndex:
+    """Indeksuje obiekty OSM do zapytań o lokalne kafelki.
+
+    Attributes:
+        features: Źródłowe obiekty OSM w kolejności drzewa.
+        tree: STRtree obrysów przeliczonych na współrzędne lokalne.
+    """
+
     def __init__(self, features: list):
+        """Buduje przestrzenny indeks obiektów OSM.
+
+        Args:
+            features: Obiekty z geometrią geograficzną do przeliczenia lokalnie.
+        """
         self.features = features
         self.tree = shapely.STRtree([_to_local(f.geometry) for f in features])
 
     def query(self, rect, margin=30) -> list:
+        """Wybiera kandydatów przecinających powiększoną obwiednię.
+
+        Args:
+            rect: Prostokąt (xmin, zmin, xmax, zmax) w metrach.
+            margin: Margines zapytania w metrach.
+
+        Returns:
+            Lista obiektów-kandydatów; dokładne cięcie następuje przy eksporcie.
+        """
         x0, z0, x1, z1 = rect
         return [
             self.features[int(i)]
@@ -28,6 +49,18 @@ class FeatureIndex:
 def export_osm_tile(
     tile: dict, features: list, terrain: dict, settings: dict, out: Path
 ) -> list[dict]:
+    """Eksportuje warstwy OSM dla wszystkich poziomów kafelka.
+
+    Args:
+        tile: Rekord planu z id i lokalnym rect.
+        features: Obiekty-kandydaci z indeksu przestrzennego.
+        terrain: Wyeksportowane poziomy rastra i ich SHA.
+        settings: Ustawienia siatek, dróg i tekstur ogólnych.
+        out: Katalog roboczy generacji.
+
+    Returns:
+        Lista metadanych poziomów z plikami OSM i opcjonalną wypaloną teksturą mapy.
+    """
     cfg = settings["osm_settings"]
     (Path(out) / tile["id"]).mkdir(parents=True, exist_ok=True)
     layers = build_layers(

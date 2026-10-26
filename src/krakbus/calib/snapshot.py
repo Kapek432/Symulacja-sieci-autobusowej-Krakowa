@@ -13,6 +13,14 @@ from krakbus.calib.split import identifier
 
 
 def sha256(path: Path) -> str:
+    """Oblicza SHA-256 pliku, odczytując go porcjami.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+
+    Returns:
+        Szesnastkowy skrót zawartości pliku.
+    """
     h = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -30,7 +38,16 @@ def _inside(root: Path, name: str) -> Path:
 
 
 def verify_snapshot(path: Path) -> dict:
-    """Wznowienie korzysta wyłącznie z kopii; obecny pipeline jest nieistotny."""
+    """Sprawdza skróty utrwalonych plików bez odczytu bieżącego pipeline.
+
+    Wznowienie korzysta wyłącznie z kopii; obecny pipeline jest nieistotny.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+
+    Returns:
+        Manifest migawki po weryfikacji skrótów plików.
+    """
     meta = json.loads((path / "snapshot.json").read_text())
     for name, checksum in meta["files"].items():
         file = _inside(path, name)
@@ -48,10 +65,28 @@ def create_snapshot(
     *,
     expected_sources: dict[str, str] | None = None,
 ) -> Path:
-    """Najpierw kompletny staging; żaden przerwany zapis nie staje się eksperymentem.
+    """Tworzy kompletną migawkę przez staging i sprawdza niezmienność powtórzeń.
 
-    Zwykłe powtórzenie sprawdza konfigurację, źródła i przygotowane tabele.
-    Wznowienie starego badania po zmianie pipeline: verify_snapshot, bez create.
+    Najpierw kompletny staging; żaden przerwany zapis nie staje się eksperymentem.
+    Zwykłe powtórzenie sprawdza konfigurację, źródła i przygotowane tabele. Wznowienie
+    starego badania po zmianie pipeline: verify_snapshot, bez create.
+
+    Args:
+        root: Katalog główny migawki lub warstw modeli.
+        experiment_id: Identyfikator niezmiennej wersji eksperymentu.
+        metadata: Metadane pochodzenia i ustawień artefaktu.
+        tables: Mapowanie nazw plików Parquet na tabele do utrwalenia.
+        sources: Mapowanie nazw kopii na ścieżki źródeł.
+        expected_sources: Oczekiwane skróty źródeł; None pomija kontrolę wcześniejszej
+            rewizji.
+
+    Returns:
+        Ścieżka nowej lub zgodnej istniejącej migawki.
+
+    Raises:
+        ValueError: Zmieniona rewizja źródeł od przygotowania tabel; powtórzone nazwy
+            wejść; źródło zmieniło się w trakcie kopiowania: wskazanego elementu;
+            zmienione wejścia; wymagany nowy experiment_id.
     """
     metadata = json.loads(json.dumps(metadata))
     target = root / identifier(experiment_id)
@@ -96,7 +131,16 @@ def create_snapshot(
 
 
 def load_support(path: Path):
-    """Odtwarza ustalone wsparcie bez ponownej selekcji z bieżących obserwacji."""
+    """Odtwarza wsparcie statystyk bez ponownej selekcji obserwacji.
+
+    Odtwarza ustalone wsparcie bez ponownej selekcji z bieżących obserwacji.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+
+    Returns:
+        Wsparcie z tabel migawki i zapisanych ustawień.
+    """
     from krakbus.calib.summary import Settings, Support
 
     meta = verify_snapshot(path)["metadata"]
@@ -114,7 +158,17 @@ def load_support(path: Path):
 
 
 def load_network(path: Path, day: str):
-    """Odtwarza Network z migawki, bez ładowania aktualnego feedu GTFS."""
+    """Odtwarza dzienną sieć z migawki zamiast bieżącego feedu GTFS.
+
+    Odtwarza Network z migawki, bez ładowania aktualnego feedu GTFS.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+        day: Data obsługi YYYY-MM-DD.
+
+    Returns:
+        Sieć rozkładu dla wskazanej daty obsługi.
+    """
     from krakbus.sim.network import Network
 
     meta = verify_snapshot(path)["metadata"]

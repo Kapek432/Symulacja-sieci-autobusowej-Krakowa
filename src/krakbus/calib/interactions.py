@@ -21,10 +21,28 @@ def fixed_effect_slope(
     bootstrap_replicates,
     seed,
 ):
-    """Nachylenie po demeaning FE; percentile CI z losowania całych dni.
+    """Estymuje nachylenie po usunięciu efektów stałych i bootstrapuje całe dni.
 
-    FE muszą zawierać datę. Wtedy momenty within można sumować per dzień
-    również w bootstrapie; wielokrotne losowanie dnia nie łączy jego FE z innym.
+    Efekty stałe obejmują datę, więc momenty po odjęciu średnich grupowych można sumować
+    osobno dla dni. Przedział percentylowy pochodzi z bootstrapu całych dni; powtórne
+    losowanie dnia nie łączy jego grup z innymi dniami.
+
+    Args:
+        frame: Tabela obserwacji regresji.
+        outcome: Nazwa kolumny zmiennej objaśnianej.
+        predictor: Nazwa kolumny predyktora.
+        effects: Kolumny efektów stałych; muszą zawierać service_date.
+        min_group_n: Minimalna liczba wierszy grupy efektów stałych.
+        min_rows: Minimalna liczba wierszy potrzebna do estymacji.
+        bootstrap_replicates: Liczba replik bootstrapu całych dni.
+        seed: Nieujemny seed generatora losowego.
+
+    Returns:
+        Estymata nachylenia, percentylowy przedział bootstrapowy i diagnostyka wsparcia.
+
+    Raises:
+        ValueError: Niepoprawny projekt FE/bootstrapu dni; nieskończone momenty
+            regresji.
     """
     if (
         "service_date" not in effects
@@ -68,10 +86,13 @@ def fixed_effect_slope(
     if xx.sum() <= 0:
         result["status"] = "no_within_variation"
         return result
+    # Regresja bez wyrazu wolnego po usunięciu średnich grup: beta = suma(x*y)/suma(x*x).
+    # Zerowa wariancja wewnątrz grup uniemożliwia identyfikację nachylenia.
     result["beta"] = float(xy.sum() / xx.sum())
     if len(daily) < 2:
         result["status"] = "single_day"
         return result
+    # Losujemy dni jako klastry, zachowując zależności obserwacji w obrębie dnia.
     draws = np.random.default_rng(seed).integers(
         len(daily), size=(bootstrap_replicates, len(daily))
     )
@@ -88,11 +109,22 @@ def fixed_effect_slope(
 
 
 def actual_headways(canonical):
-    """Poprzedni inny pojazd w rzeczywistym czasie, w trzech zakresach.
+    """Wyznacza rzeczywiste odstępy do poprzedniego innego pojazdu.
 
-    route oznacza tę samą linię i kierunek, stop dowolną linię, other_route
-    inną linię. Zakres analizowanych linii określa wywołujący przed tą funkcją.
-    Remisy czasów są jawne (simultaneous), kolejność remisu deterministyczna.
+    Poprzedni inny pojazd w rzeczywistym czasie, w trzech zakresach. route oznacza tę
+    samą linię i kierunek, stop dowolną linię, other_route inną linię. Zakres
+    analizowanych linii określa wywołujący przed tą funkcją. Remisy czasów są jawne
+    (simultaneous), kolejność remisu deterministyczna.
+
+    Args:
+        canonical: Kanoniczne zdarzenia z unikalnymi kluczami dnia, kursu i przystanku.
+
+    Returns:
+        Odstępy w sekundach dla zakresów route, stop i other_route z flagą remisów.
+
+    Raises:
+        ValueError: Duplikaty kanonicznych zdarzeń; wymagane kompletne dane przyjazdu i
+            tożsamość pojazdu.
     """
     columns = [*KEY, "stop_id", "vehicle_id", "route_id", "direction_id", "arr_ts"]
     d = canonical[columns].copy()
@@ -152,11 +184,26 @@ def actual_headways(canonical):
 
 
 def headway_error_segments(plan, observed, *, min_s, max_s, error_clip_s, window_s):
-    """Błąd odstępu i jego zmiana na sąsiednim odcinku obu kursów GTFS.
+    """Wyznacza błąd odstępu i jego przyrost na sąsiednich odcinkach GTFS.
 
-    Poprzednik ustalany przed połączeniem z obserwacjami; brak autobusu nie
-    przesuwa poprzednika na wcześniejszy kurs. Sąsiedztwo wynika z pozycji
-    w GTFS, a nie różnicy wartości stop_sequence równej jeden.
+    Błąd odstępu i jego zmiana na sąsiednim odcinku obu kursów GTFS. Poprzednik ustalany
+    przed połączeniem z obserwacjami; brak autobusu nie przesuwa poprzednika na
+    wcześniejszy kurs. Sąsiedztwo wynika z pozycji w GTFS, a nie różnicy wartości
+    stop_sequence równej jeden.
+
+    Args:
+        plan: Rozkład GTFS z datą, kursem, linią i czasami w sekundach.
+        observed: Utrwalone obserwacje na ustalonym wsparciu.
+        min_s: Dolna granica odstępu rozkładowego w sekundach.
+        max_s: Górna granica odstępu rozkładowego w sekundach.
+        error_clip_s: Próg modułu błędu odstępu w sekundach.
+        window_s: Szerokość okna agregacji w sekundach.
+
+    Returns:
+        Pary kursów z błędami odstępów po filtracji progów i zgodności odcinków.
+
+    Raises:
+        ValueError: Niepoprawne progi odstępów; duplikaty kluczy rozkładu/obserwacji.
     """
     if not 0 < min_s < max_s or error_clip_s <= 0 or window_s <= 0:
         raise ValueError("niepoprawne progi odstępów")
@@ -218,11 +265,25 @@ def headway_error_segments(plan, observed, *, min_s, max_s, error_clip_s, window
 
 
 def interaction_analysis(canonical, plan, settings, routes):
-    """Zamrożona kohorta treningowa: gamma FE, postój i kontrast krótkiego odstępu.
+    """Analizuje interakcje na jawnej kohorcie treningowej.
 
-    Wykluczenie linii walidacyjnych następuje przed wyborem poprzedników.
-    Zakres stop/other_route obejmuje wyłącznie zadeklarowaną kohortę;
-    nie oznacza wszystkich autobusów miasta. Remisy przyjazdów nie wchodzą do FE.
+    Zamrożona kohorta treningowa: gamma FE, postój i kontrast krótkiego odstępu.
+    Wykluczenie linii walidacyjnych następuje przed wyborem poprzedników. Zakres
+    stop/other_route obejmuje wyłącznie zadeklarowaną kohortę; nie oznacza wszystkich
+    autobusów miasta. Remisy przyjazdów nie wchodzą do FE.
+
+    Args:
+        canonical: Kanoniczne zdarzenia z unikalnymi kluczami dnia, kursu i przystanku.
+        plan: Rozkład GTFS z datą, kursem, linią i czasami w sekundach.
+        settings: Ustawienia statystyk lub eksperymentu dla danego etapu.
+        routes: Identyfikatory wybranych linii.
+
+    Returns:
+        Słownik tabel regresji, odstępów, odcinków oraz diagnostyki pokrycia.
+
+    Raises:
+        ValueError: Pusta kohorta lub użycie linii walidacyjnej; niepoprawne przedziały
+            odstępów/postoju.
     """
     routes = set(map(str, routes))
     if not routes or routes & set(map(str, settings["excluded_routes"])):

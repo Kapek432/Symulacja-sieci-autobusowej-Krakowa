@@ -24,6 +24,18 @@ from krakbus.validation.artifacts import completed_partition
 
 
 def _identity(run, protocol):
+    """Sprawdza zgodność protokołu analizy z tożsamością przebiegu.
+
+    Args:
+        run: Katalog z run.json.
+        protocol: Protokół używany do raportowania.
+
+    Returns:
+        Słownik identity manifestu przebiegu.
+
+    Raises:
+        ValueError: Protokół raportowania różni się od protokołu symulacji.
+    """
     identity = json.loads((run / "run.json").read_text())["identity"]
     if identity["protocol"] != protocol_record(protocol):
         raise ValueError("niezgodny protokół raportowania i symulacji")
@@ -31,6 +43,19 @@ def _identity(run, protocol):
 
 
 def write_metrics(run: Path, protocol) -> Path:
+    """Wylicza metryki i zapisuje identyfikowalny snapshot analizy.
+
+    Args:
+        run: Katalog ukończonego eksperymentu z partycjami zdarzeń i wejść.
+        protocol: Protokół zgodny z manifestem przebiegu.
+
+    Returns:
+        Katalog snapshotu metrics-*; zapisuje też summary.csv i wskaźnik analysis.json.
+
+    Raises:
+        ValueError: Niezgodny protokół, niepełne warianty/partycje, niespójna
+            tożsamość pary lub niepoprawne dane do metryk i bootstrapu.
+    """
     identity = _identity(run, protocol)
     plan = read_plan(run)
     frames, reserves, profiles = [], [], []
@@ -108,6 +133,19 @@ def write_metrics(run: Path, protocol) -> Path:
 
 
 def render_report(run: Path, protocol) -> Path:
+    """Generuje HTML i wykresy na podstawie zweryfikowanego snapshotu metryk.
+
+    Args:
+        run: Katalog przebiegu z analysis.json.
+        protocol: Protokół zgodny z symulacją i analizą metryk.
+
+    Returns:
+        Ścieżka reports/<nazwa analizy>/index.html z wykresami w tym samym katalogu.
+
+    Raises:
+        ValueError: Analiza wychodzi poza katalog przebiegu, protokoły są niezgodne
+            lub wejścia i zdarzenia zmieniły się od zapisanej analizy.
+    """
     _identity(run, protocol)
     relative = json.loads((run / "analysis.json").read_text())["path"]
     analysis = run / relative
@@ -253,7 +291,15 @@ def render_report(run: Path, protocol) -> Path:
 
 
 def mean_position_curves(metrics: pd.DataFrame) -> pd.DataFrame:
-    """Preserve missing days/replications instead of silently reweighting support."""
+    """Uśrednia krzywe rozrzutu bez usuwania brakujących dni lub replikacji.
+
+    Args:
+        metrics: Długa tabela miar z route_id, variant, position_bin, metric i value.
+
+    Returns:
+        Średnie sigma_e_position_s w sekundach dla linii, wariantu i przedziału
+        pozycji; obecność NaN w grupie daje NaN zamiast zmiany jej wag.
+    """
     part = metrics.loc[metrics.metric.eq("sigma_e_position_s")]
     return (
         part.groupby(["route_id", "variant", "position_bin"], sort=True)

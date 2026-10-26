@@ -29,11 +29,27 @@ def _counts(training):
 
 
 def rank_routes(training: pd.DataFrame, target: float) -> pd.DataFrame:
+    """Wybiera najmniejszy prefiks rankingu osiągający docelowy udział zdarzeń calib.
+
+    Args:
+        training: Zdarzenia kalibracyjne z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`), metadanymi planu i opóźnieniami w sekundach.
+        target: Wymagany udział poprawnych zdarzeń kalibracyjnych, w przedziale (0, 1].
+
+    Returns:
+        Linie z `n_good`, `event_share`, `cumulative_share` i flagą `selected`; udział
+        dotyczy zdarzeń, nie liczby linii.
+
+    Raises:
+        ValueError: Gdy cel nie należy do (0, 1] lub brak poprawnych zdarzeń calib.
+    """
     if not 0 < target <= 1:
         raise ValueError("cel coverage poza (0,1]")
     result = _counts(training)
+    # Mianownikiem jest liczba poprawnych przyjazdów calib, nie liczba linii lub kursów.
     result["event_share"] = result.n_good / result.n_good.sum()
     result["cumulative_share"] = result.event_share.cumsum()
+    # Porównanie udziału przed dodaniem linii włącza także linię przekraczającą próg.
     result["selected"] = result.cumulative_share.sub(result.event_share).lt(target)
     return result
 
@@ -87,6 +103,17 @@ def _verified_route(path, registry):
 
 
 def build_registry(base: Path, route_artifacts: list[Path], output: Path) -> Path:
+    """Łączy bazowy rejestr ze zweryfikowanymi modelami poszczególnych linii.
+
+    Args:
+        base: Katalog bazowego rejestru z modelami globalnymi i grupowymi.
+        route_artifacts: Ścieżki modeli per linia z ukończonych, zweryfikowanych
+            raportów kalibracji.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+
+    Returns:
+        Katalog niezmiennej migawki rejestru z pochodzeniem zaakceptowanych modeli.
+    """
     registry = ModelRegistry.load(base)
     previous = (
         verify_snapshot(base)["metadata"] if (base / "snapshot.json").exists() else {}
@@ -119,6 +146,20 @@ def build_registry(base: Path, route_artifacts: list[Path], output: Path) -> Pat
 
 
 def coverage(training: pd.DataFrame, registry: Path) -> pd.DataFrame:
+    """Mierzy pokrycie zdarzeń calib zaakceptowanymi modelami indywidualnymi.
+
+    Args:
+        training: Zdarzenia kalibracyjne z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`), metadanymi planu i opóźnieniami w sekundach.
+        registry: Katalog rejestru zamrożonych modeli.
+
+    Returns:
+        Tabela linii z udziałem poprawnych przyjazdów, flagą `calibrated`, źródłem
+        parametrów i statusem; linie bez przyjazdów mają udział zero.
+
+    Raises:
+        ValueError: Gdy brakuje jawnej partycji calib lub poprawnych przyjazdów.
+    """
     reg = ModelRegistry.load(registry)
     metadata = (
         verify_snapshot(registry)["metadata"]

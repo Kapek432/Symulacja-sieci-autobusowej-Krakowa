@@ -1,4 +1,4 @@
-"""Deterministic feasible vehicle allocation and scheduled resource accounting."""
+"""Deterministyczny przydział wykonalnych obiegów i rozkładowe miary zasobów."""
 
 import heapq
 
@@ -13,6 +13,24 @@ from krakbus.sim.network import Network
 def rebuild_blocks(
     original: Network, changed: Network, change: FrequencyChange, scope: tuple[str, ...]
 ) -> tuple[Network, pd.DataFrame]:
+    """Zachłannie przydziela pojazdy do zmienionych kursów zgodnych terminalami.
+
+    Wybierany jest najpóźniej gotowy pojazd na terminalu; gdy go brak,
+    powstaje nowy blok. Wynik nie jest dowodem minimalnej liczby pojazdów.
+
+    Args:
+        original: Sieć określająca bloki dotknięte interwencją.
+        changed: Sieć po zmianie listy kursów.
+        change: Linie interwencji i minimum obrotu w sekundach.
+        scope: Linie dopuszczone w symulacji.
+
+    Returns:
+        Para sieci z przebudowanymi blokami i tabeli audytu przypisań.
+
+    Raises:
+        ValueError: Zakres nie obejmuje bloków, wystąpiła kolizja nazwy lub niewykonalny
+            obieg.
+    """
     blocks = set(
         original.trips.loc[
             original.trips.route_id.astype(str).isin(change.routes), "block_key"
@@ -84,6 +102,17 @@ def rebuild_blocks(
 
 
 def resource_summary(net: Network, routes: tuple[str, ...]) -> pd.DataFrame:
+    """Oblicza rozkładowe zasoby i odstępy dla linii oraz całego zakresu.
+
+    Args:
+        net: Sieć wariantu z przypisaniem bloków.
+        routes: Linie uwzględniane osobno i łącznie jako all.
+
+    Returns:
+        Ramka scope, trips, blocks, peak_in_service, in_service_s, occupied_s,
+        headway_median_s i headway_p90_s. Czasy są w sekundach; occupied_s
+        obejmuje przerwy między skrajnymi kursami bloku w danym wyborze.
+    """
     records = []
     patterns = net.stop_times.groupby("trip_id").stop_id.agg(tuple)
     for label, selection in [(r, (r,)) for r in routes] + [("all", routes)]:

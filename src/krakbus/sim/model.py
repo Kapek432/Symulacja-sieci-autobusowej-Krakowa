@@ -10,21 +10,37 @@ from krakbus.sim.params import OFF_PEAK, ModelParams, local_params
 def chronological_increment(
     step: np.ndarray | float, travel_s: np.ndarray | float, model: ModelParams
 ) -> np.ndarray | float:
-    """Ogranicza przyrost po gamma: następny przyjazd >= odjazd + minimum.
+    """Ogranicza przyrost opóźnienia, aby zachować minimalny czas jazdy.
 
-    travel_s to rozkładowy czas od odjazdu do kolejnego przyjazdu (bez postoju).
-    None zachowuje równania legacy, również ujemne czasy przejazdu.
+    Args:
+        step: Przyrost opóźnienia po uwzględnieniu gamma, w sekundach; skalar lub
+            tablica.
+        travel_s: Rozkładowy czas od odjazdu do kolejnego przyjazdu, bez postoju, w
+            sekundach.
+        model: Parametry; min_travel_s=None pozostawia równania legacy bez ograniczenia.
+
+    Returns:
+        Przyrost w sekundach, z rozgłaszaniem tablic NumPy; w legacy niezmienione step.
     """
     if model.min_travel_s is None:
         return step
+    # Czas rzeczywisty to travel_s + step, więc step >= minimum - travel_s.
     return np.maximum(step, model.min_travel_s - travel_s)
 
 
 def base_increments(net: Network, noise: Noise, model: ModelParams) -> np.ndarray:
-    """Przyrost opoznienia na odcinku wychodzacym z kazdego wiersza `stop_times`, bez skladnika gamma.
+    """Wyznacza przyrosty opóźnienia przed składnikiem gamma.
 
-    a_p * t_s / 60 + e_d + u[odcinek, okno] + eta; okno i pora dnia wg rozkladowego odjazdu
-    z przystanku. Na ostatnim przystanku kursu 0.
+    Pora i okno u wynikają z rozkładowego odjazdu. Lokalne parametry linii
+    zastępują dryf, lecz wspólny efekt dnia i u pozostają globalne.
+
+    Args:
+        net: Sieć dnia z czasem odcinka t_s i identyfikatorem seg_id.
+        noise: Szum zgodny z kolejnością kursów i wierszy sieci.
+        model: Parametry dryfu w sekundach na minutę oraz składników losowych.
+
+    Returns:
+        Tablica (liczba wierszy stop_times,) w sekundach; ostatni przystanek kursu ma 0.
     """
     st = net.stop_times
     dep = st["dep_s"].to_numpy(float)
@@ -43,6 +59,7 @@ def base_increments(net: Network, noise: Noise, model: ModelParams) -> np.ndarra
     has = seg >= 0
     u = np.zeros(len(st))
     u[has] = noise.u[seg[has], (dep[has] // model.u.window_s).astype(int)]
+    # Dryf ma jednostkę s/min; dzielenie czasu jazdy [s] przez 60 daje minuty.
     inc = drift * st["t_s"].to_numpy(float) / 60 + noise.e_d + u + noise.eta
     inc[~has] = 0.0
     return inc
@@ -54,12 +71,32 @@ def loop_departure(
     l_min_s: float,
     delta: np.ndarray | float,
 ) -> np.ndarray | float:
-    """Opoznienie odjazdu nastepnego kursu: max(opoznienie na koncu + l_min - zapas, delta)."""
+    """Wyznacza opóźnienie odjazdu kolejnego kursu z reguły pętli.
+
+    Args:
+        end_delay: Opóźnienie na końcu poprzedniego kursu w sekundach.
+        layover_s: Rozkładowa przerwa między kursami w sekundach.
+        l_min_s: Minimalny postój wymagany przez model w sekundach.
+        delta: Resztkowe opóźnienie odjazdu w sekundach.
+
+    Returns:
+        Maksimum ograniczenia gotowości pojazdu i delta, z rozgłaszaniem tablic NumPy.
+    """
+    # Przerwa rozkładowa pochłania opóźnienie, ale pojazd musi odbyć l_min_s postoju.
+    # Maksimum zachowuje dolne ograniczenie odjazdu narzucone przez resztkowe delta.
     return np.maximum(end_delay + l_min_s - layover_s, delta)
 
 
 def trip_l_min(net: Network, model: ModelParams) -> np.ndarray:
-    """Reguła pętli według linii nadchodzącego kursu, także przy zmianie linii."""
+    """Wybiera minimum postoju według linii nadchodzącego kursu.
+
+    Args:
+        net: Sieć z identyfikatorem linii każdego kursu.
+        model: Globalne i lokalne parametry pętli.
+
+    Returns:
+        Tablica (liczba kursów,) minimów postoju w sekundach, w kolejności net.trips.
+    """
     return np.array(
         [local_params(model, r).loop.l_min_s for r in net.trips.route_id], dtype=float
     )

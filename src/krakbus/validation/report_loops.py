@@ -5,6 +5,15 @@ import pandas as pd
 
 
 def loop_curves(frame):
+    """Agreguje pochłanianie opóźnień po przedziałach rezerwy najpierw w dniach.
+
+    Args:
+        frame: Tabela par pętli z opóźnieniami i rezerwą w sekundach oraz etykietami
+            wariantu i dnia.
+
+    Returns:
+        Krzywe z `absorption_s`, `n_days` i `n_pairs`; pusta ramka przy braku par.
+    """
     if frame.empty:
         return pd.DataFrame()
     frame = frame.copy()
@@ -21,6 +30,7 @@ def loop_curves(frame):
     replicas = frame.groupby(labels + ["service_date", "replication"]).absorption_s.agg(
         absorption_s="mean", n="size"
     )
+    # Najpierw uśredniamy seedy, potem dni z równą wagą; liczba replikacji nie zwiększa n_pairs.
     daily = replicas.groupby(labels + ["service_date"]).agg(
         absorption_s=("absorption_s", "mean"), n=("n", "max")
     )
@@ -36,12 +46,22 @@ def loop_curves(frame):
 
 
 def render_loops(curves, root, prefix):
+    """Zapisuje wykresy pochłaniania opóźnień na pętlach.
+
+    Args:
+        curves: Krzywe średniego pochłaniania opóźnienia według przedziałów rezerwy.
+        root: Katalog główny źródeł lub plików wynikowych.
+        prefix: Prefiks nazwy zapisywanych wykresów.
+
+    Returns:
+        Lista względnych ścieżek zapisanych wykresów PNG; pusta, gdy brak krzywych.
+    """
     paths = []
     if curves.empty:
         return paths
     for (cohort, route), group in curves.groupby(["cohort", "route_id"]):
         fig, ax = plt.subplots(figsize=(9, 5), layout="constrained")
-        # One representative observed curve; it is copied under each variant.
+        # Obserwacje są skopiowane pod wariantami, więc rysujemy je tylko raz dla danej rezerwy.
         seen = set()
         for (variant, source, reserve), part in group.groupby(
             ["variant", "source", "reserve_bin_s"]

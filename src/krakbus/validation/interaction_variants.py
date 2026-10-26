@@ -17,6 +17,18 @@ from krakbus.sim.interactions import simulate_with_interactions
 
 
 def predict_interaction(inputs, protocol, variant):
+    """Generuje predykcje wariantu interakcji z przypiętego artefaktu.
+
+    Args:
+        inputs: Zweryfikowane wejścia walidacji: sieci dzienne, obserwacje, trening i
+            rejestr modeli.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+        variant: Identyfikator wariantu modelu lub ablacji.
+
+    Returns:
+        Zdarzenia wszystkich replikacji z etykietami kohort i wariantu; pusta ramka przy
+        braku kursów.
+    """
     if not protocol.interaction_artifact or protocol.model_mode == "spatial_loo":
         raise ValueError(
             "wariant interakcji wymaga osobnego artefaktu M3 i oceny czasowej"

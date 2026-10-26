@@ -36,6 +36,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 ### B. Odtwarzalność
 
+- [x] Dokumentacja produkcyjnego Pythona w stylu Google, komentarze do wzorów i jednostek oraz aktualne odnośniki do implementacji w konspekcie; Google-style sprawdzany przez Ruff (26.10.2026).
 - [ ] `README.md`: wymagania, `uv sync`, gdzie dane, jak zbudować events, jak odpalić sim, calib (skrót), scenariusze, eksport Unity
 - [ ] Jedno „główne” polecenie lub krótki skrypt `scripts/reproduce_core.sh` (nawet jeśli pełna kalibracja trwa długo — wtedy reproduce na zamrożonych artefaktach)
 - [ ] Wersje zależności (`uv.lock`)

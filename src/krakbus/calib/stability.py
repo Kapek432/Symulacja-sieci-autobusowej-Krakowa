@@ -33,12 +33,34 @@ logger = logging.getLogger("assess_calibration")
 
 
 def baseline_yaml(record):
+    """Odtwarza konfigurację bazową YAML z kontraktu dopasowania.
+
+    Args:
+        record: Manifest źródłowego dopasowania.
+
+    Returns:
+        Tekst konfiguracji bazowej.
+    """
     config = json.loads(json.dumps(record["contract"]["sim_config"]))
     config["periods"] = config["model"].pop("periods")
     return yaml.safe_dump(config, sort_keys=False)
 
 
 def read_run(path: Path, work: Path):
+    """Odczytuje fit korytarza i sprawdza zgodność eksportów z historią SQLite.
+
+    Args:
+        path: Ścieżka wejściowego lub chronionego artefaktu.
+        work: Katalog roboczy wykresów i odtworzonych plików.
+
+    Returns:
+        Słownik kontraktu, modeli, prób, cech i krzywej najlepszego wyniku.
+
+    Raises:
+        ValueError: Diagnostyka wymaga wspólnego fitu korytarza; wybrany model niezgodny
+            z SQLite; nieaktualny eksport wyniku; dokończ resume; baseline niezgodny z
+            przygotowaniem i SQLite.
+    """
     frozen = verify_snapshot(path / "prepared")
     record = frozen["metadata"]
     contract = record["contract"]
@@ -100,6 +122,15 @@ def read_run(path: Path, work: Path):
 
 
 def check_runtime(contract):
+    """Sprawdza wersje bibliotek i skróty kodu względem kontraktu fitu.
+
+    Args:
+        contract: Utrwalony kontrakt danych, kodu i ustawień dopasowania.
+
+    Raises:
+        ValueError: Brak przypiętego runtime fitu; inne wersje bibliotek niż w ficie;
+            runtime różni się od fitu: wskazanego elementu.
+    """
     code = contract.get("code", {})
     required = {
         "src/krakbus/sim/model.py",
@@ -133,6 +164,18 @@ def check_runtime(contract):
 
 
 def render_curve(curves, baseline, work, budgets, days):
+    """Zapisuje wykresy najlepszego wyniku w funkcji budżetu prób.
+
+    Args:
+        curves: Krzywe najlepszych wyników kolejnych badań.
+        baseline: Model lub wynik bazowy używany w porównaniu.
+        work: Katalog roboczy wykresów i odtworzonych plików.
+        budgets: Budżety prób porównywane na wspólnym zakresie historii.
+        days: Daty dni; bootstrap dopuszcza powtórzenia.
+
+    Returns:
+        Mapowanie nazw wykresów na zapisane pliki.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -165,6 +208,24 @@ def render_curve(curves, baseline, work, budgets, days):
 
 
 def assess_runs(snapshot: Path, runs: list[Path], output: Path, options: dict):
+    """Porównuje powtarzalność fitów na wspólnym kontrakcie i dodatkowych seedach.
+
+    Args:
+        snapshot: Ścieżka utrwalonej migawki danych.
+        runs: Katalogi zakończonych fitów o wspólnym kontrakcie.
+        output: Katalog docelowy artefaktów.
+        options: Ustawienia projektu i progów diagnostycznych.
+
+    Returns:
+        Metadane utrwalonego raportu stabilności.
+
+    Raises:
+        ValueError: Raport jest niezmienny; użyj --verify lub nowego katalogu;
+            powtórzone katalogi badań; inna migawka niż w badaniach; niepełny zestaw
+            zaplanowanych samplerów; seedy oceny muszą być różne i rozłączne z seedami
+            dopasowania; różny zamrożony objective; badania muszą mieć dokładnie
+            zaplanowany końcowy budżet.
+    """
     if output.exists():
         raise ValueError("raport jest niezmienny; użyj --verify lub nowego katalogu")
     if len({p.resolve() for p in runs}) != len(runs):
@@ -321,6 +382,11 @@ def assess_runs(snapshot: Path, runs: list[Path], output: Path, options: dict):
 
 
 def main(argv=None):
+    """Uruchamia interfejs CLI: Ocena budżetu i restartów B2 na calib, bez strojenia na valid.
+
+    Args:
+        argv: Argumenty CLI; None odczytuje argumenty procesu.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--runs", type=Path, nargs="+")

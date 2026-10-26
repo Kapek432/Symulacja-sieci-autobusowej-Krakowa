@@ -21,10 +21,30 @@ log = logging.getLogger(__name__)
 
 
 def file_info(path: Path) -> dict:
+    """Zwraca skrót i rozmiar pliku paczki.
+
+    Args:
+        path: Plik wejściowy.
+
+    Returns:
+        Słownik sha256 oraz bytes.
+    """
     return {"sha256": sha256(path), "bytes": path.stat().st_size}
 
 
 def prepare_sources(plan: dict, settings: dict) -> dict:
+    """Pobiera ograniczone partie rastrów dla planowanych kafelków.
+
+    Args:
+        plan: Plan kafelków z source_bbox w EPSG:2180.
+        settings: Ustawienia Geoportalu, cache, rozdzielczości i współbieżności.
+
+    Returns:
+        Słownik id kafelka -> ścieżki źródeł nmt/ortho.
+
+    Raises:
+        ValueError: Nie udało się pobrać wszystkich partii; szczegóły są w errors.json.
+    """
     cfg = dict(settings["geoportal"])
     cfg["output_dir"] = Path(settings["source_dir"])
     cfg["layers"] = {
@@ -87,6 +107,20 @@ def _source(paths: list[str]):
 
 
 def export_raster_tile(tile: dict, sources: dict, settings: dict, out: Path) -> dict:
+    """Eksportuje zagnieżdżone siatki wysokości i tekstury kafelka.
+
+    Węzły najdrobniejszego poziomu są próbkowane raz, a grubsze poziomy biorą wspólny
+    podzbiór. Maski zachowują braki źródeł zamiast wypełniać je zerową wysokością.
+
+    Args:
+        tile: Kafelek z id i lokalnym rect w metrach.
+        sources: Ścieżki GeoTIFF-ów nmt i ortho.
+        settings: Poziomy siatek/tekstur i pionowy origin.
+        out: Katalog roboczy generacji.
+
+    Returns:
+        Metadane kafelka z fingerprintem źródeł i plikami wszystkich LOD.
+    """
     out = Path(out)
     dest = out / tile["id"]
     dest.mkdir(parents=True, exist_ok=True)
@@ -128,10 +162,12 @@ def export_raster_tile(tile: dict, sources: dict, settings: dict, out: Path) -> 
         dst_nodata=np.nan,
         resampling=Resampling.bilinear,
     )
+    # Raster ma pierwszy wiersz na północy; lokalne tablice Unity rosną ku północy.
     height = np.flipud(height)
     levels = []
     for number, spec in enumerate(settings["levels"]):
         n, t = spec["grid_size"], spec["texture_size"]
+        # Odstęp w indeksach zachowuje identyczne węzły między poziomami LOD.
         stride = (fine_n - 1) // (n - 1)
         step_x, step_z = (x1 - x0) / (n - 1), (z1 - z0) / (n - 1)
         node_affine = from_origin(x0 - step_x / 2, z1 + step_z / 2, step_x, step_z)

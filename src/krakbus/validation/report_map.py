@@ -10,6 +10,24 @@ from krakbus.validation.shared import segment_increments
 
 
 def map_cells(plan, observed, predictions, protocol):
+    """Agreguje różnice przyrostów opóźnienia na odcinkach do komórek mapy.
+
+    Args:
+        plan: Plan GTFS z kluczem (`service_date`, `trip_id`, `stop_sequence`), czasami
+            `arr_s`/`dep_s` w sekundach doby GTFS i metadanymi linii.
+        observed: Obserwowane zdarzenia z kluczem (`service_date`, `trip_id`,
+            `stop_sequence`) i opóźnieniami w sekundach.
+        predictions: Predykcje zdarzeń z kluczem przystankowym oraz `variant`, `cohort`,
+            `model_mode` i `replication`; opóźnienia w sekundach.
+        protocol: Zamrożony protokół dni, wariantów, seedów i progów liczebności.
+
+    Returns:
+        Tabela dzień/linia/odcinek/okno/wariant z `observed_s`, `simulated_s` i
+        `difference_s` w sekundach.
+
+    Raises:
+        ValueError: Gdy wariant lub seed traci wymagane wsparcie obserwowanych odcinków.
+    """
     reference = segment_increments(plan, observed)
     candidate = pd.concat(
         [
@@ -41,6 +59,20 @@ def map_cells(plan, observed, predictions, protocol):
 
 
 def render_maps(cells: pd.DataFrame, stops: pd.DataFrame, root: Path):
+    """Zapisuje mapy różnic przyrostów opóźnienia na wspólnych odcinkach.
+
+    Args:
+        cells: Tabela ocen według przystanku i wariantu, utworzona przez map_cells.
+        stops: Tabela przystanków z identyfikatorami i współrzędnymi.
+        root: Katalog główny źródeł lub plików wynikowych.
+
+    Returns:
+        Lista względnych ścieżek map HTML; pusta dla pustej tabeli ocen lub przystanków.
+
+    Raises:
+        ValueError: Gdy któremuś końcowi ocenianego odcinka brakuje współrzędnych
+            przystanku.
+    """
     import pydeck as pdk
 
     if cells.empty or stops.empty:
@@ -62,7 +94,7 @@ def render_maps(cells: pd.DataFrame, stops: pd.DataFrame, root: Path):
             [float(coords.loc[s, "stop_lon"]), float(coords.loc[s, "stop_lat"])]
             for s in frame.to_stop
         ]
-        # Fixed +/-120s colour scale, comparable across all maps.
+        # Stała skala +/-120 s pozwala porównywać kolory między dniami i wariantami.
         frame["color"] = [
             [220, int(220 * (1 - min(abs(v) / 120, 1))), 40]
             if v >= 0

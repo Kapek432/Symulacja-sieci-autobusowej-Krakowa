@@ -38,12 +38,31 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def hms(col):
     # reindex: an empty column (no matched trips) splits into zero columns
+    """Przelicza GTFS HH:MM:SS na sekundy od początku dnia obsługi.
+
+    Args:
+        col: Seria tekstowych czasów, także z godziną większą od 23.
+
+    Returns:
+        Seria sekund zgodna z indeksem wejścia.
+    """
     p = col.str.split(":", expand=True).reindex(columns=range(3)).astype(int)
     return p[0] * 3600 + p[1] * 60 + p[2]
 
 
 def pick_gtfs(static_dir, first_ts):
-    """Newest ZIP fetched no later than the first report; otherwise the oldest one."""
+    """Wybiera archiwum rozkładu według chwili pierwszego raportu.
+
+    Args:
+        static_dir: Katalog archiwów GTFS_KRK_A_*.zip.
+        first_ts: Znacznik pierwszego raportu, porównywalny z UTC.
+
+    Returns:
+        Najnowszy ZIP nie późniejszy od raportu albo najstarszy ZIP z katalogu.
+
+    Raises:
+        SystemExit: Katalog nie zawiera pasującego archiwum.
+    """
     zips = sorted(glob.glob(str(static_dir / "GTFS_KRK_A_*.zip")))
     if not zips:
         raise SystemExit(f"no schedule in {static_dir}")
@@ -54,6 +73,18 @@ def pick_gtfs(static_dir, first_ts):
 
 
 def load_vp(raw, t_from, t_to, routes):
+    """Wczytuje i filtruje raporty pozycji do eksportu GPS.
+
+    Args:
+        raw: Katalog surowych danych zawierający vehicle_positions.
+        t_from: Początek przedziału z określoną strefą czasu albo None.
+        t_to: Wyłączny koniec przedziału z określoną strefą czasu albo None.
+        routes: Filtr linii; pusta wartość oznacza wszystkie.
+
+    Returns:
+        Raporty posortowane po czasie i pojeździe, bez braków kluczowych pól
+        i duplikatów pary pojazd/czas.
+    """
     vp = pd.read_parquet(
         raw / "vehicle_positions",
         columns=[
@@ -82,6 +113,16 @@ def load_vp(raw, t_from, t_to, routes):
 
 
 def load_schedule(zpath, trip_ids):
+    """Wczytuje czasy i pozycje słupków wybranych kursów GTFS.
+
+    Args:
+        zpath: Ścieżka archiwum GTFS.
+        trip_ids: Identyfikatory kursów obecnych w obserwacjach.
+
+    Returns:
+        Ramka czasów arr_s/dep_s w sekundach, kolejności przystanków
+        i geograficznych współrzędnych słupków.
+    """
     with zipfile.ZipFile(zpath) as z:
         st = pd.read_csv(
             z.open("stop_times.txt"),
@@ -108,11 +149,20 @@ def load_schedule(zpath, trip_ids):
 
 
 def scheduled_offset(vp, st):
-    """Scheduled window (seconds since service-day midnight) at the report's place.
+    """Wyznacza rozkładowy przedział czasu w miejscu raportu GPS.
 
-    Returns (lo, hi, dep_origin, at_origin): a stopped vehicle is on time anywhere
-    between arrival `lo` and departure `hi`; en route lo == hi. `dep_origin` is the
-    scheduled departure from the first stop, set only where `at_origin`.
+    Args:
+        vp: Raporty pozycji z current_stop_sequence i current_status.
+        st: Rozkładowe czasy i pozycje przystanków wybranych kursów.
+
+    Returns:
+        Para granic lo/hi w sekundach doby oraz dep_origin/at_origin.
+        W ruchu lo == hi; na przystanku przedział obejmuje planowy postój.
+        dep_origin jest określone tylko dla raportów uznanych za pobyt
+        na początkowej pętli.
+
+    Przybliżenie czasu w ruchu opiera się na prostych odległościach do
+    sąsiednich słupków, nie na długości łuku shapes.txt.
     """
     cur = st.rename(
         columns={
@@ -143,6 +193,7 @@ def scheduled_offset(vp, st):
     d_prev = np.hypot(x - xp, z - zp)
     d_cur = np.hypot(x - xc, z - zc)
     with np.errstate(invalid="ignore", divide="ignore"):
+        # Udział pokonanego odcinka przybliżamy odległościami do dwóch słupków.
         frac = np.clip(d_prev / (d_prev + d_cur), 0, 1)
     between = df["dep_prev"].to_numpy() + frac * (
         df["arr_cur"].to_numpy() - df["dep_prev"].to_numpy()
@@ -164,6 +215,20 @@ def scheduled_offset(vp, st):
 
 
 def build(vp, st):
+    """Buduje wiersze replayu GPS z przybliżonym opóźnieniem rozkładowym.
+
+    Args:
+        vp: Wybrane raporty GPS z czasem Unix w sekundach.
+        st: Rozkładowe czasy i pozycje przystanków.
+
+    Returns:
+        Ramka pozycji z opóźnieniami w sekundach, pozycją lokalną w metrach
+        i oznaczeniem postoju na pętli. Nieznane opóźnienia pozostają puste.
+
+    Ten samodzielny eksporter wybiera heurystycznie bieżący lub poprzedni
+    lokalny dzień według mniejszej rozbieżności czasu. Nie zastępuje to
+    wersjonowanego dopasowania dni w krakbus.ingest.gtfs_versions.
+    """
     sched, hi, dep_origin, at_origin = scheduled_offset(vp, st)
     local = pd.to_datetime(
         vp["veh_ts"].astype("int64"), unit="s", utc=True
@@ -178,6 +243,7 @@ def build(vp, st):
     mid = np.where(use0, mid0, mid1)
     t = ts - mid
     # early before arrival, 0 during the scheduled dwell, late after departure
+    # Wewnątrz planowego postoju wynik jest zerowy; poza nim liczy się najbliższa granica.
     delay = t - np.clip(t, sched, hi)
     # before leaving the terminus a negative "delay" is just time to departure, not delay
     layover = at_origin & ((delay < 0) | (t < dep_origin))
@@ -212,10 +278,19 @@ def build(vp, st):
 
 
 def parse_local(s):
+    """Interpretuje argument czasu w strefie Europe/Warsaw.
+
+    Args:
+        s: Tekst czasu bez strefy lub pusta wartość.
+
+    Returns:
+        Timestamp z lokalną strefą albo None.
+    """
     return pd.Timestamp(s).tz_localize(TZ) if s else None
 
 
 def main():
+    """Uruchamia samodzielny eksporter pozycji GPS do plików Unity."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--raw", type=Path, default=ROOT / "data" / "raw_A")
     ap.add_argument(

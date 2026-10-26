@@ -98,6 +98,15 @@ def _profile_plots(frame, column, root):
 
 
 def render_report(run: Path, output: Path) -> Path:
+    """Tworzy niezmienny raport walidacji z kontrolą pochodzenia plików.
+
+    Args:
+        run: Katalog ukończonego uruchomienia walidacji.
+        output: Docelowy katalog artefaktu lub plik wynikowy.
+
+    Returns:
+        Katalog migawki raportu z tabelami i wykresami.
+    """
     manifest = run / "run.json"
     if not manifest.is_file() or not completed_partition(run, "audit"):
         raise ValueError("niekompletny run: brak audytu")

@@ -35,7 +35,14 @@ _WIDTH = re.compile(r"^\s*(\d+(?:[.,]\d+)?)\s*m?\s*$")
 
 
 def parse_width(value: str | None) -> float | None:
-    """Szerokosc w metrach z tagu width; formy nieliczbowe zwracaja None."""
+    """Odczytuje szerokość z tagu OSM.
+
+    Args:
+        value: Tekst tagu width albo None.
+
+    Returns:
+        Szerokość w metrach albo None dla nierozpoznanej wartości.
+    """
     if value is None:
         return None
     match = _WIDTH.match(value)
@@ -54,7 +61,16 @@ def _below_ground(tags: dict[str, str]) -> bool:
 def road_width(
     tags: dict[str, str], *, widths: dict[str, float], lane_width_m: float
 ) -> float | None:
-    """Szerokosc rysowanej drogi albo None, gdy obiektu nie rysujemy."""
+    """Dobiera szerokość rysowanej drogi z tagów i ustawień.
+
+    Args:
+        tags: Tagi obiektu OSM.
+        widths: Domyślne szerokości klas dróg w metrach.
+        lane_width_m: Szerokość jednego pasa w metrach.
+
+    Returns:
+        Szerokość w metrach albo None dla niewyświetlanego obiektu.
+    """
     highway = tags.get("highway")
     if highway not in ROAD_CLASSES | FOOT_CLASSES or highway not in widths:
         return None
@@ -106,7 +122,17 @@ def _area_layer(tags: dict[str, str]) -> str | None:
 def build_layers(
     features, *, widths: dict[str, float], lane_width_m: float, casing_m: float
 ) -> dict:
-    """Geometria kazdej warstwy z LAYERS w ukladzie lokalnym, scalona union_all."""
+    """Buduje scalone geometrie warstw mapy w układzie replayu.
+
+    Args:
+        features: Obiekty OSM z tagami i geometrią geograficzną.
+        widths: Szerokości domyślne klas dróg w metrach.
+        lane_width_m: Domyślna szerokość pasa w metrach.
+        casing_m: Poszerzenie obwódki drogi w metrach.
+
+    Returns:
+        Słownik LAYERS -> geometria lokalna po scaleniu union_all.
+    """
     import shapely
 
     parts = {name: [] for name in LAYERS}

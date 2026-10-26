@@ -9,6 +9,23 @@ from krakbus.calib.summary import KEY
 def loop_pairs(
     plan: pd.DataFrame, values: pd.DataFrame, *, require_same_vehicle=False
 ) -> pd.DataFrame:
+    """Dobiera końce i początki kolejnych kursów według poprzedników GTFS.
+
+    Args:
+        plan: Plan GTFS z kluczem (`service_date`, `trip_id`, `stop_sequence`), czasami
+            `arr_s`/`dep_s` w sekundach doby GTFS i metadanymi linii.
+        values: Zdarzenia z kluczem przystankowym, `arr_delay_s` i `dep_delay_s`;
+            opcjonalnie `vehicle_id`.
+        require_same_vehicle: Czy wymagać tego samego niepustego `vehicle_id` na końcu i
+            początku pary kursów.
+
+    Returns:
+        Pary z `reserve_s` i `absorption_s` w sekundach; brak opóźnień, ujemny postój
+        lub niespełniona zgodność pojazdu usuwa parę.
+
+    Raises:
+        ValueError: Gdy plan nie określa poprzedników kursów i długości postoju.
+    """
     if not {"prev_trip", "layover_in_s"}.issubset(plan):
         raise ValueError("plan wymaga rzeczywistych poprzedników bloków")
     ordered = plan.sort_values(["service_date", "trip_id", "arr_s", "dep_s"])
@@ -41,5 +58,6 @@ def loop_pairs(
         & pairs.layover_in_s.ge(0)
     ].copy()
     pairs["reserve_s"] = pairs.layover_in_s
+    # Dodatnia różnica oznacza spadek opóźnienia podczas postoju na pętli.
     pairs["absorption_s"] = pairs.end_delay_s - pairs.dep_delay_s
     return pairs

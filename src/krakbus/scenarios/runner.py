@@ -21,6 +21,15 @@ logger = logging.getLogger(__name__)
 
 
 def protocol_record(protocol):
+    """Tworzy serializowalny zapis protokołu zgodny z historycznymi manifestami.
+
+    Args:
+        protocol: Protokół złożony z dataclasses i ścieżek.
+
+    Returns:
+        Słownik zgodny z JSON; pomija nieużywane pola impact, frequency, shocks
+        i domyślną referencję baseline dla zgodności wcześniejszych eksperymentów.
+    """
     result = json.loads(json.dumps(asdict(protocol), default=str, allow_nan=False))
     # Keep existing S1 manifests readable after extending the protocol.
     if not any(v["shocks"] for v in result["variants"]):
@@ -36,12 +45,37 @@ def protocol_record(protocol):
 
 
 def pair_keys(protocol):
+    """Nadaje klucze partycji wszystkim parom dnia i replikacji.
+
+    Args:
+        protocol: Protokół z dniami i liczbą replikacji.
+
+    Returns:
+        Lista kluczy pair-YYYY-MM-DD-NNNN w kolejności dni i replikacji od zera.
+    """
     return [
         f"pair-{d}-{r:04d}" for d in protocol.days for r in range(protocol.replications)
     ]
 
 
 def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Path:
+    """Uruchamia lub wznawia eksperyment z atomowym zapisem całych par wariantów.
+
+    Tożsamość obejmuje protokół, wejścia, kod, wersje bibliotek i seedy.
+    Ukończone partycje są pomijane; w parze zapisuje się wszystkie warianty razem.
+
+    Args:
+        protocol: Zwalidowany protokół eksperymentu.
+        config: Ścieżka konfiguracji wejść.
+        output: Katalog przebiegu i partycji.
+        resume: Czy wznowić istniejący przebieg o zgodnej tożsamości.
+
+    Returns:
+        Ścieżka output po wykonaniu wymaganych par.
+
+    Raises:
+        ValueError: Niezgodne wejścia, tożsamość wznowienia lub niepoprawny wariant.
+    """
     inputs = load_scenario_inputs(protocol, config)
     identity = {
         "protocol": protocol_record(protocol),
@@ -144,6 +178,18 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
 
 
 def read_events(output: Path) -> pd.DataFrame:
+    """Wczytuje zdarzenia wszystkich ukończonych par przebiegu.
+
+    Args:
+        output: Katalog przebiegu z run.json i partycjami.
+
+    Returns:
+        Połączona ramka zdarzeń wszystkich dni, replikacji i wariantów.
+
+    Raises:
+        ValueError: Partycja jest niekompletna lub nie zawiera wymaganego zestawu
+            wariantów.
+    """
     identity = json.loads((output / "run.json").read_text())["identity"]
     frames = []
     variants = {v["name"] for v in identity["protocol"]["variants"]}
@@ -158,11 +204,30 @@ def read_events(output: Path) -> pd.DataFrame:
 
 
 def read_plan(output: Path) -> pd.DataFrame:
+    """Wczytuje plan bazowy po sprawdzeniu snapshotu wejść.
+
+    Args:
+        output: Katalog przebiegu z partycją inputs.
+
+    Returns:
+        Ramka plan.parquet, obejmująca dni eksperymentu.
+
+    Raises:
+        ValueError: Snapshot wejść nie przechodzi weryfikacji.
+    """
     verify_snapshot(output / "partitions/inputs")
     return pd.read_parquet(output / "partitions/inputs/plan.parquet")
 
 
 def table_fingerprint(table: pd.DataFrame) -> str:
+    """Identyfikuje schemat, wartości, indeks i kolejność ramki.
+
+    Args:
+        table: Ramka danych do identyfikacji w manifeście częstotliwości.
+
+    Returns:
+        Szesnastkowy SHA256 schematu oraz skrótów wierszy pandas z indeksem.
+    """
     schema = json.dumps([(str(c), str(t)) for c, t in zip(table.columns, table.dtypes)])
     return hashlib.sha256(
         schema.encode()
@@ -171,6 +236,20 @@ def table_fingerprint(table: pd.DataFrame) -> str:
 
 
 def read_variant_plan(output: Path, day: str, variant: str) -> pd.DataFrame:
+    """Wczytuje zweryfikowany plan wariantu albo bazowy plan dnia.
+
+    Args:
+        output: Katalog przebiegu.
+        day: Data obsługi ISO.
+        variant: Nazwa wariantu protokołu.
+
+    Returns:
+        Plan wariantu S3 lub kopia planu bazowego ograniczona do day.
+
+    Raises:
+        ValueError: Snapshot jest niepoprawny lub eksperyment S3 nie zawiera planu
+            wariantu.
+    """
     record = verify_snapshot(output / "partitions/inputs")
     name = f"plans/{day}/{variant}.parquet"
     if name in record["files"]:

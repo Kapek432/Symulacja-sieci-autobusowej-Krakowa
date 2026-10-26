@@ -8,6 +8,19 @@ from krakbus.viz.marey import marey_figure
 
 
 def render_marey(audit, predictions, stops, root):
+    """Zapisuje wykresy Mareya porównujące plan, obserwacje i predykcje.
+
+    Args:
+        audit: Katalog audytu z planem, obserwacjami, początkami dni i zarchiwizowanymi
+            sieciami.
+        predictions: Predykcje zdarzeń z kluczem przystankowym oraz `variant`, `cohort`,
+            `model_mode` i `replication`; opóźnienia w sekundach.
+        stops: Tabela przystanków z identyfikatorami i współrzędnymi.
+        root: Katalog główny źródeł lub plików wynikowych.
+
+    Returns:
+        Lista względnych ścieżek PNG dla pierwszego dnia i seeda każdej kohorty.
+    """
     plan = pd.read_parquet(audit / "plan.parquet")
     observed = pd.read_parquet(audit / "observed.parquet")
     starts = (
