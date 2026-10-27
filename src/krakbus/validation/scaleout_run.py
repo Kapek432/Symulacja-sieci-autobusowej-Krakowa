@@ -22,6 +22,7 @@ from krakbus.validation.queue import (
     Handle,
     available_cpus,
     available_memory_gib,
+    parse_route_jobs,
     resolve_route_jobs,
     run_ordered,
 )
@@ -114,15 +115,41 @@ def append_failures(path: Path, rows: list[dict]) -> None:
             log.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
 
 
-def failed_routes(outcomes: pd.DataFrame) -> list[str]:
-    """Wybiera linie, których ostatni zapisany wynik to `failed`.
+def _published(outcomes: pd.DataFrame) -> pd.Series:
+    # Starsze outcomes.csv nie mają kolumny published: wszystkie wiersze były wynikiem.
+    if "published" not in outcomes:
+        return pd.Series(True, index=outcomes.index)
+    return outcomes.published.astype(str).str.lower().eq("true")
+
+
+def official_outcomes(outcomes: pd.DataFrame) -> pd.DataFrame:
+    """Wybiera wiersze, które ustalają status linii w coverage.
+
+    Wynik partii uruchomionej, ale nieopublikowanej (po osiągnięciu celu albo za
+    partią z awarią) zależy od liczby jobów, więc nie wpływa na statusy ani retry.
+    Awaria procesu pozostaje widoczna jako diagnoza.
 
     Args:
-        outcomes: Wyniki jobów z kolumnami `route_id` i `status` w kolejności zapisu.
+        outcomes: Wyniki jobów z kolumnami `route_id`, `status` i opcjonalnie
+            `published`.
+
+    Returns:
+        Wiersze opublikowane oraz wiersze `crashed`.
+    """
+    return outcomes.loc[_published(outcomes) | outcomes.status.eq("crashed")]
+
+
+def failed_routes(outcomes: pd.DataFrame) -> list[str]:
+    """Wybiera linie, których ostatni opublikowany wynik to `failed`.
+
+    Args:
+        outcomes: Wyniki jobów z kolumnami `route_id`, `status` i opcjonalnie
+            `published`, w kolejności zapisu.
 
     Returns:
         Linie do retry w kolejności pierwszego wystąpienia.
     """
+    outcomes = outcomes.loc[_published(outcomes)]
     frame = outcomes.assign(route_id=outcomes.route_id.astype(str))
     last = frame.groupby("route_id", sort=False).status.last()
     return [route for route, status in last.items() if status == "failed"]
@@ -284,13 +311,18 @@ def _route_jobs(raw: dict, setting) -> int:
 def _write_progress(output, training, published, outcomes, route_jobs):
     frame = pd.DataFrame(outcomes).assign(route_jobs=route_jobs)
     frame.to_csv(output / "outcomes.csv", index=False)
-    current = coverage(training, published, frame)
+    current = coverage(
+        training, published, official_outcomes(frame) if len(frame) else frame
+    )
     current.to_csv(output / "coverage.csv", index=False)
     return current
 
 
-def _write_result(output, published, current, target):
+def _write_result(output, published, current, target, blocked_batch=None):
     summary = {
+        # Niepełny wynik po awarii partii: rejestr kończy się przed tą partią.
+        "complete": blocked_batch is None,
+        "blocked_batch": blocked_batch,
         "registry": str(published.resolve()),
         "coverage": float(current.loc[current.calibrated, "event_share"].sum()),
         "target": target,
@@ -325,8 +357,11 @@ def run(
         Ścieżka ostatniego opublikowanego rejestru modeli.
 
     Raises:
-        ValueError: Retry bez `--resume` lub ukończonej kolejki.
+        ValueError: Niepoprawne `route_jobs`; retry bez `--resume` lub ukończonej
+            kolejki; zwykłe wznowienie po wykonanym retry.
     """
+    if route_jobs is not None:
+        route_jobs = parse_route_jobs(route_jobs)
     training = training_frame(snapshot)
     worker = freeze_worker(ROOT, output / "worker")
     config = worker / "configs/config.yaml"
@@ -368,9 +403,19 @@ def run(
         return _launch_batch(command, worker, folder.parent / f"{folder.name}.log")
 
     if retry_failed:
-        if not resume or not (output / "result.json").exists():
+        result = output / "result.json"
+        if (
+            not resume
+            or not result.exists()
+            or not json.loads(result.read_text()).get("complete", True)
+        ):
             raise ValueError("retry wymaga --resume i ukończonej kolejki")
         return _retry(snapshot, output, raw, training, target, jobs, start)
+    # Zwykłe wznowienie przebudowałoby wynik z samych partii i zgubiło retry.
+    if any((output / "registries").glob("retry-*")):
+        raise ValueError(
+            "kolejka ma już retry; użyj --resume --retry-failed albo nowego katalogu"
+        )
 
     ranking = rank_routes(training, target)
     ranking.to_csv(output / "ranking.csv", index=False)
@@ -428,7 +473,11 @@ def run(
     )
     published = state["published"]
     current = _write_progress(output, training, published, outcomes, jobs)
-    _write_result(output, published, current, target)
+    crashed = [r["batch"] for r in outcomes if r["status"] == "crashed"]
+    blocked = min(crashed) if crashed else None
+    if blocked is not None:
+        logger.error("Partia %s z awarią; dokończ przez --resume", blocked)
+    _write_result(output, published, current, target, blocked)
     return published
 
 
@@ -444,7 +493,6 @@ def _retry(snapshot, output, raw, training, target, jobs, start):
         return published
     attempt, again = next_attempt(output)
     folder = output / attempt
-    folder.mkdir(exist_ok=True)
     accepted = accepted_params(published)
     segments = route_segments(snapshot)
     corridor = list(map(str, raw["calibration"]["corridor"]["routes"]))
@@ -457,14 +505,24 @@ def _retry(snapshot, output, raw, training, target, jobs, start):
     )
     warm_file = folder / "warm_start.yaml"
     text = yaml.safe_dump(warm, sort_keys=True)
+    # Katalog powstaje dopiero z gotowym plikiem warm-startu, więc nieudane
+    # przygotowanie nie zostawia retry, którego nie da się wznowić.
     if again and warm_file.read_text() != text:
         raise ValueError("zmienione wejścia retry; nowy eksperyment")
     if not again:
+        folder.mkdir()
         warm_file.write_text(text)
         append_failures(output / "failures.jsonl", rows)
-    origin = previous.groupby("route_id").batch.last()
+    published_rows = previous.loc[_published(previous) & previous.batch.notna()]
+    origin = published_rows.groupby("route_id").batch.last().astype(int)
+    # Osobny katalog na linię: kilka linii z jednej pierwotnej partii nie dzieli
+    # raportu ani blokady fitu.
     batch_jobs = sorted(
-        (int(origin[route]), folder / f"batch-{int(origin[route]):03d}", [route])
+        (
+            int(origin[route]),
+            folder / f"batch-{int(origin[route]):03d}-{route}",
+            [route],
+        )
         for route in warm
     )
 
@@ -491,7 +549,9 @@ def _retry(snapshot, output, raw, training, target, jobs, start):
     build_registry(
         published,
         [
-            folder / f"batch-{r['batch']:03d}/report/route-{r['route_id']}/route.yaml"
+            folder
+            / f"batch-{r['batch']:03d}-{r['route_id']}"
+            / f"report/route-{r['route_id']}/route.yaml"
             for r in outcomes
             if r["status"] == "ok"
         ],
@@ -510,7 +570,9 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument(
-        "--route-jobs", help="liczba jednoczesnych partii albo auto (domyślnie config)"
+        "--route-jobs",
+        type=parse_route_jobs,
+        help="liczba jednoczesnych partii albo auto (domyślnie config)",
     )
     parser.add_argument("--retry-failed", action="store_true")
     args = parser.parse_args()
@@ -522,6 +584,10 @@ def main():
         route_jobs=args.route_jobs,
         retry_failed=args.retry_failed,
     )
+    result = args.output.resolve() / "result.json"
+    if result.exists() and not json.loads(result.read_text()).get("complete", True):
+        # Niezerowy kod: skrypt lub nocne uruchomienie nie uzna awarii za sukces.
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

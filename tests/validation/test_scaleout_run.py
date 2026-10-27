@@ -5,11 +5,13 @@ import pandas as pd
 import pytest
 
 from krakbus.calib.snapshot import create_snapshot, verify_snapshot
+from krakbus.validation.queue import parse_route_jobs
 from krakbus.validation.scaleout_run import (
     append_failures,
     failed_routes,
     freeze_worker,
     next_attempt,
+    official_outcomes,
     pending_batches,
     plan_retry,
     queue_batches,
@@ -170,43 +172,68 @@ def test_retry_records_missing_warm_start_as_failure():
     ]
 
 
-def test_run_publishes_in_order_and_stops_at_target(tmp_path, monkeypatch):
-    import yaml
+class FakeRun:
+    """Środowisko `run()` bez symulacji: partie tworzą raporty od razu.
 
-    from krakbus.validation import scaleout_run as module
+    Attributes:
+        crash: Linie, których partia kończy się kodem 137 bez raportu.
+        fail: Linie z wynikiem `failed` w raporcie partii.
+    """
 
-    worker = tmp_path / "worker"
-    (worker / "configs/calib").mkdir(parents=True)
-    raw = yaml.safe_load(Path("configs/config.yaml").read_text())
-    raw["validation"]["coverage_target"] = 0.5
-    raw["validation"]["routes"] = ["C"]
-    raw["validation"]["excluded_routes"] = ["X"]
-    (worker / "configs/config.yaml").write_text(yaml.safe_dump(raw))
-    (worker / "snapshot.json").write_text("{}")
-    snapshot = tmp_path / "snapshot"
-    create_snapshot(tmp_path, "snapshot", {"routes": ["C", "X", "R1", "R2"]}, {}, {})
-    training = pd.DataFrame(
-        {
-            "route_id": ["C"] * 2 + ["X"] + ["R1"] * 4 + ["R2"] * 3,
-            "partition": "calib",
-            "arr_delay_s": 0.0,
-        }
-    )
-    published = []
+    def __init__(self, tmp_path, monkeypatch, corridor=("C",)):
+        import yaml
 
-    def fake_registry(base, routes, output):
+        from krakbus.validation import scaleout_run as module
+
+        self.module = module
+        self.crash, self.fail = set(), set()
+        self.published, self.commands = [], []
+        self.worker = tmp_path / "worker"
+        (self.worker / "configs/calib").mkdir(parents=True)
+        raw = yaml.safe_load(Path("configs/config.yaml").read_text())
+        raw["validation"]["coverage_target"] = 0.5
+        raw["validation"]["routes"] = list(corridor)
+        raw["validation"]["excluded_routes"] = ["X"]
+        raw["calibration"]["corridor"]["routes"] = list(corridor)
+        (self.worker / "configs/config.yaml").write_text(yaml.safe_dump(raw))
+        (self.worker / "snapshot.json").write_text("{}")
+        self.snapshot = create_snapshot(
+            tmp_path, "snapshot", {"routes": ["C", "D", "X", "R1", "R2"]}, {}, {}
+        )
+        self.output = tmp_path / "run"
+        training = pd.DataFrame(
+            {
+                "route_id": ["C"] * 2 + ["X"] + ["R1"] * 4 + ["R2"] * 3,
+                "partition": "calib",
+                "arr_delay_s": 0.0,
+            }
+        )
+        monkeypatch.setattr(module, "training_frame", lambda s: training)
+        monkeypatch.setattr(module, "freeze_worker", lambda root, out: self.worker)
+        monkeypatch.setattr(module, "build_registry", self.registry)
+        monkeypatch.setattr(module, "coverage", self.coverage)
+        monkeypatch.setattr(module, "_launch_batch", self.launch)
+        monkeypatch.setattr(module, "accepted_params", lambda registry: {})
+        monkeypatch.setattr(module, "route_segments", lambda snapshot: {})
+        monkeypatch.setattr(
+            module,
+            "choose_warm_start",
+            lambda route, *a: {"values": {}, "source": {"kind": "corridor_median"}},
+        )
+
+    def registry(self, base, routes, output):
         accepted = (
             []
             if base.name == "calib"
             else list(verify_snapshot(base)["metadata"]["accepted_routes"])
         )
         accepted += [Path(p).parent.name.removeprefix("route-") for p in routes]
-        published.append(output.name)
+        self.published.append(output.name)
         return create_snapshot(
             output.parent, output.name, {"accepted_routes": accepted}, {}, {}
         )
 
-    def fake_coverage(training, registry, outcomes=None):
+    def coverage(self, training, registry, outcomes=None):
         accepted = verify_snapshot(registry)["metadata"]["accepted_routes"]
         counts = training.groupby("route_id").size()
         return pd.DataFrame(
@@ -217,36 +244,116 @@ def test_run_publishes_in_order_and_stops_at_target(tmp_path, monkeypatch):
             }
         )
 
-    commands = []
-
-    def fake_launch(command, worker_dir, log):
-        commands.append(command)
+    def launch(self, command, worker_dir, log):
+        self.commands.append(command)
         folder = Path(command[command.index("--output") + 1])
         routes = command[command.index("--routes") + 1 : command.index("--output")]
         folder.mkdir(parents=True, exist_ok=True)
-        create_snapshot(
-            folder,
-            "report",
-            {"results": [{"route_id": r, "status": "ok"} for r in routes]},
-            {},
-            {},
-        )
+        if set(routes) & self.crash:
+            return FakeHandle(1, 137)
+        results = [
+            {"route_id": r, "status": "failed" if r in self.fail else "ok"}
+            for r in routes
+        ]
+        create_snapshot(folder, "report", {"results": results}, {}, {})
         return FakeHandle(1)
 
-    monkeypatch.setattr(module, "training_frame", lambda s: training)
-    monkeypatch.setattr(module, "freeze_worker", lambda root, out: worker)
-    monkeypatch.setattr(module, "build_registry", fake_registry)
-    monkeypatch.setattr(module, "coverage", fake_coverage)
-    monkeypatch.setattr(module, "_launch_batch", fake_launch)
-    output = tmp_path / "run"
-    module.run(snapshot, output, route_jobs=2)
-    assert published[0] == "initial"
-    assert published[1:] == sorted(published[1:])
-    assert [c[c.index("--routes") + 1] for c in commands][:2] == ["C", "X"]
-    result = json.loads((output / "result.json").read_text())
+    def run(self, **kwargs):
+        return self.module.run(self.snapshot, self.output, **kwargs)
+
+    def result(self):
+        return json.loads((self.output / "result.json").read_text())
+
+    def routes_of(self, command):
+        return command[command.index("--routes") + 1 : command.index("--output")]
+
+
+def test_run_publishes_in_order_and_stops_at_target(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch)
+    env.run(route_jobs=2)
+    assert env.published[0] == "initial"
+    assert [env.routes_of(c) for c in env.commands][:2] == [["C"], ["X"]]
+    result = env.result()
     # C 0,2 + X 0,1 + R1 0,4 = 0,7 >= 0,5 po partii 4; R2 nie jest publikowana.
     assert result["coverage"] == pytest.approx(0.7)
+    assert result["complete"] is True
     assert "R2" not in result["accepted_routes"]
-    assert published[1:] == ["batch-002", "batch-003", "batch-004"]
-    outcomes = pd.read_csv(output / "outcomes.csv")
+    assert env.published[1:] == ["batch-002", "batch-003", "batch-004"]
+    outcomes = pd.read_csv(env.output / "outcomes.csv")
     assert set(outcomes.route_jobs) == {2}
+
+
+def test_retry_runs_each_failed_line_of_one_batch_separately(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch, corridor=("C", "D"))
+    env.fail = {"C", "D"}
+    env.run(route_jobs=1)
+    env.fail = set()
+    env.commands.clear()
+    env.run(resume=True, retry_failed=True, route_jobs=1)
+    outputs = [c[c.index("--output") + 1] for c in env.commands]
+    assert [env.routes_of(c) for c in env.commands] == [["C"], ["D"]]
+    assert len(set(outputs)) == 2
+    assert env.published[-1] == "retry-001"
+    registry = verify_snapshot(env.output / "registries/retry-001")
+    assert {"C", "D"} <= set(registry["metadata"]["accepted_routes"])
+    assert env.result()["registry"].endswith("registries/retry-001")
+
+
+def test_unpublished_failures_do_not_drive_retry():
+    outcomes = pd.DataFrame(
+        {
+            "route_id": ["A", "B", "C"],
+            "status": ["failed", "failed", "crashed"],
+            "published": [True, False, False],
+        }
+    )
+    assert failed_routes(outcomes) == ["A"]
+    assert official_outcomes(outcomes).route_id.tolist() == ["A", "C"]
+    legacy = outcomes.drop(columns="published")
+    assert failed_routes(legacy) == ["A", "B"]
+
+
+def test_crash_marks_run_incomplete_and_blocks_retry(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch)
+    env.crash = {"X"}
+    env.run(route_jobs=1)
+    result = env.result()
+    assert result["complete"] is False and result["blocked_batch"] == 3
+    with pytest.raises(ValueError, match="ukończonej"):
+        env.run(resume=True, retry_failed=True)
+    env.crash = set()
+    env.run(resume=True)
+    assert env.result()["complete"] is True
+
+
+def test_plain_resume_after_retry_is_refused(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch)
+    env.fail = {"C"}
+    env.run()
+    env.fail = set()
+    env.run(resume=True, retry_failed=True)
+    with pytest.raises(ValueError, match="retry"):
+        env.run(resume=True)
+
+
+def test_invalid_route_jobs_refused_before_any_side_effect(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch)
+    for bad in ("0", "-1", "abc"):
+        with pytest.raises(ValueError, match="route_jobs"):
+            env.run(route_jobs=bad)
+    assert not env.output.exists()
+    assert parse_route_jobs("auto") == "auto" and parse_route_jobs("4") == 4
+
+
+def test_failed_warm_start_preparation_leaves_no_retry_folder(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch)
+    env.fail = {"C"}
+    env.run()
+
+    def broken(snapshot):
+        raise RuntimeError("uszkodzona sieć")
+
+    monkeypatch.setattr(env.module, "route_segments", broken)
+    with pytest.raises(RuntimeError):
+        env.run(resume=True, retry_failed=True)
+    assert not (env.output / "retry-001").exists()

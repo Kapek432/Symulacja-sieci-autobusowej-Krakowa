@@ -158,6 +158,27 @@ def available_memory_gib(meminfo: Path = Path("/proc/meminfo")) -> float | None:
     return None
 
 
+def parse_route_jobs(value: int | str) -> int | str:
+    """Sprawdza ustawienie liczby jobów przed jakimkolwiek efektem ubocznym.
+
+    Args:
+        value: Liczba całkowita >= 1, ten sam tekst z CLI albo `auto`.
+
+    Returns:
+        `auto` albo liczba całkowita >= 1.
+
+    Raises:
+        ValueError: Ustawienie nie jest liczbą >= 1 ani `auto`.
+    """
+    if value == "auto":
+        return value
+    if isinstance(value, str) and value.isdigit():
+        value = int(value)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError("route_jobs: liczba >= 1 albo auto")
+    return value
+
+
 def resolve_route_jobs(
     setting: int | str,
     *,
@@ -183,6 +204,7 @@ def resolve_route_jobs(
     Raises:
         ValueError: Ustawienie nie jest liczbą >= 1 ani `auto`.
     """
+    setting = parse_route_jobs(setting)
     why = {"setting": setting, "cpus": cpus, "memory_gib": memory_gib}
     if setting == "auto":
         # +1: proces główny joba działa obok swojej puli replikacji.
@@ -201,10 +223,6 @@ def resolve_route_jobs(
             "memory_limit": memory_limit,
             "route_jobs": jobs,
         }
-    if isinstance(setting, str) and setting.isdigit():
-        setting = int(setting)
-    if isinstance(setting, bool) or not isinstance(setting, int) or setting < 1:
-        raise ValueError("route_jobs: liczba >= 1 albo auto")
     return setting, {
         **why,
         "cpu_limit": None,
