@@ -35,7 +35,7 @@ Zasady:
 
 **Kto:** trojancoding
 
-**Commity:** f2e58de, f7b3b6d, daa2eb6, 0a94603, 8260e3e, 82ed7fc, 6719f11, 4e11a58, 491a75e oraz commit dokumentacji na `feature/22-23-n-kolejka-retry`; projekt i plan: 2b5fd9d, a376360.
+**Commity:** f2e58de, f7b3b6d, daa2eb6, 0a94603, 8260e3e, 82ed7fc, 6719f11, 4e11a58, 491a75e, bd28b80, 3ad657d na `feature/22-23-n-kolejka-retry`; projekt i plan: 2b5fd9d, a376360.
 
 Zrobione:
 
@@ -51,11 +51,12 @@ Decyzje:
 - `calibration.queue` poza tożsamością uruchomienia - to ustawienie laptopa; wznowienie na innej maszynie może użyć innej liczby jobów.
 - Retry: wolne tylko dryf trzech pór, `eta.scale_s` i `loop.l_min_s`, 48 prób, seed 1517; reszta ustalona na warm-starcie. Warm-start z linii o największej liczbie wspólnych odcinków (co najmniej 3), inaczej mediana korytarza. Retry tylko na jawne żądanie; `low_n` nie jest ponawiane, bo to brak danych, a nie błąd fitu.
 - Linia dopasowana poza rejestrem (po osiągnięciu celu) ma w coverage status `group_only`, bo w symulacji nadal używa fallbacku grupowego.
+- Po przeglądzie całej gałęzi: retry ma osobny katalog na linię (wcześniej dwie nieudane linie z jednej partii korytarza dzieliły raport i druga ginęła); statusy i wybór retry tylko z opublikowanych partii; po awarii `result.json` ma `complete: false`, komenda zwraca kod 1, a retry jest odrzucany; zwykłe `--resume` po retry jest odrzucane; `--route-jobs` sprawdzane przed utworzeniem katalogów.
 - Pomiar na migawce lokalnej, bez publikacji do rejestru. Migawka `local-m3-v1` odtworzona z `sim.yaml` sprzed 23.10 okazała się zgodna z `calibration_identity` z `global.yaml` (wszystkie pliki danych miały identyczne SHA, różnił się tylko bieżący `sim.yaml`).
 
 Sprawdzone:
 
-- `uv run pytest`: 605 passed (przed zmianami 567); `uv run ruff check src tests` i `uv run ruff format --check src` bez uwag. Nowe testy: harmonogram (kolejność publikacji dla 1, 2, 4 jobów, stop po celu, awaria, wznowienie, Ctrl+C), dobór `auto`, zapis awarii, retry i warm-start, statusy coverage, awaria i wznowienie kolejki, smoke `run()` ze zmutowanym warunkiem stopu.
+- `uv run pytest`: 611 passed (przed zmianami 567); `uv run ruff check src tests` i `uv run ruff format --check src` bez uwag. Nowe testy: harmonogram (kolejność publikacji dla 1, 2, 4 jobów, stop po celu, awaria, wznowienie, Ctrl+C), dobór `auto`, zapis awarii, retry i warm-start, statusy coverage, awaria i wznowienie kolejki, smoke `run()` ze zmutowanym warunkiem stopu.
 - `profile city --date 2026-10-07 --engines fast simpy --seeds 1 2 3`: 154 linie, 10279 kursów; `fast` 0,31 s, SimPy 0,61 s, budowa sieci 14,3 s, szczyt 2,3 GiB (`docs/benchmarks/city_profile_2026-10-27.json`).
 - `profile queue` na `local-m3-v1-scaleout`, linie 132, 192, 102, 6 prób: 31,0 s przy 1 jobie, 15,0 s przy 3; 9 z 9 artefaktów identycznych bajtowo; wszystkie linie `ok`; 2,23 GiB na job, stąd `memory_per_job_gib: 2.8` (`docs/benchmarks/queue_determinism_2026-10-27.json`).
 - Dane: dni calib 05/07/09/12/13.10.2026 z lokalnych events i chains; split `s-2a3c21f60441e1b2`.
