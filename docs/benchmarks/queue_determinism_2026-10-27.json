@@ -1,0 +1,49 @@
+{
+  "benchmark": "profile-queue",
+  "generated": "2026-10-27",
+  "hardware": {
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "cpus": 24,
+    "memory_total_gib": 30.3,
+    "os": "Linux-7.2.8-9-omarchy-x86_64-with-glibc2.44",
+    "versions": {
+      "python": "3.14.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "simpy": "4.1.2",
+      "optuna": "5.0.0"
+    },
+    "git_commit": "4e11a58f25af535c116381f2dc6e3f4ea9441d44"
+  },
+  "settings": {
+    "snapshot": "data/processed/validation/local-m3-v1-scaleout",
+    "snapshot_note": "lokalna migawka testowa, poza rejestrem",
+    "routes": [
+      "132",
+      "192",
+      "102"
+    ],
+    "trials": 6,
+    "route_jobs": 3
+  },
+  "result": {
+    "runs": {
+      "1": {
+        "elapsed_s": 31.0,
+        "peak_memory_gib": 2.23
+      },
+      "3": {
+        "elapsed_s": 15.0,
+        "peak_memory_gib": 5.96
+      }
+    },
+    "seconds_per_trial": 1.72,
+    "speedup": 2.07,
+    "memory_per_job_gib_measured": 2.23,
+    "comparison": {
+      "identical": true,
+      "differences": [],
+      "compared": 9
+    }
+  }
+}
