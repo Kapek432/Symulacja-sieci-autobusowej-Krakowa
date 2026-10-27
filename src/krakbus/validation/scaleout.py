@@ -93,12 +93,13 @@ def _verified_route(path, registry):
         != payload["provenance"]["fit_prepared_sha256"]
         or contract.get("global_group_hashes") != registry.hashes
         or str(contract.get("route")) != route
-        or contract.get("parameter_space") != "route"
+        or contract.get("parameter_space") not in ("route", "route-retry")
     ):
         raise ValueError("niespójne pochodzenie modelu per linia")
     return route, {
         "report_sha256": sha256(report / "snapshot.json"),
         "route_sha256": sha256(path),
+        "attempt": record["metadata"].get("attempt", "batch"),
     }
 
 
@@ -145,17 +146,23 @@ def build_registry(base: Path, route_artifacts: list[Path], output: Path) -> Pat
     )
 
 
-def coverage(training: pd.DataFrame, registry: Path) -> pd.DataFrame:
+def coverage(
+    training: pd.DataFrame, registry: Path, outcomes: pd.DataFrame | None = None
+) -> pd.DataFrame:
     """Mierzy pokrycie zdarzeń calib zaakceptowanymi modelami indywidualnymi.
 
     Args:
         training: Zdarzenia kalibracyjne z kluczem (`service_date`, `trip_id`,
             `stop_sequence`), metadanymi planu i opóźnieniami w sekundach.
         registry: Katalog rejestru zamrożonych modeli.
+        outcomes: Opcjonalne wyniki kolejnych jobów z kolumnami `route_id` i
+            `status`, w kolejności zapisu; ostatni wiersz linii ustala jej status.
 
     Returns:
         Tabela linii z udziałem poprawnych przyjazdów, flagą `calibrated`, źródłem
-        parametrów i statusem; linie bez przyjazdów mają udział zero.
+        parametrów i statusem: `ok`/`ok_retry` dla modeli z rejestru, ostatni status
+        z `outcomes` (np. `low_n`, `failed`, `crashed`) albo `group_only`; linie bez
+        przyjazdów mają udział zero i status `no_good_arrivals`.
 
     Raises:
         ValueError: Gdy brakuje jawnej partycji calib lub poprawnych przyjazdów.
@@ -167,6 +174,7 @@ def coverage(training: pd.DataFrame, registry: Path) -> pd.DataFrame:
         else {}
     )
     accepted = set(metadata.get("accepted_routes", []))
+    origins = metadata.get("route_origins", {})
     result = _counts(training)
     total = result.n_good.sum()
     routes = sorted(set(result.route_id) | set(reg.assignments))
@@ -175,7 +183,24 @@ def coverage(training: pd.DataFrame, registry: Path) -> pd.DataFrame:
     result = result.reset_index()
     result["calibrated"] = result.route_id.isin(accepted)
     result["event_share"] = result.n_good / total
-    result["status"] = np.where(result.calibrated, "ok", "group_only")
+    last = (
+        {}
+        if outcomes is None or outcomes.empty
+        else outcomes.assign(route_id=outcomes.route_id.astype(str))
+        .groupby("route_id")
+        .status.last()
+        .to_dict()
+    )
+    result["status"] = [
+        (
+            "ok_retry"
+            if str(origins.get(route, {}).get("attempt", "")).startswith("retry-")
+            else "ok"
+        )
+        if route in accepted
+        else last.get(route, "group_only")
+        for route in result.route_id
+    ]
     result.loc[result.n_good.eq(0), "status"] = "no_good_arrivals"
     _, sources = reg.resolve(result.route_id.tolist())
     result["source"] = result.route_id.map(sources)
