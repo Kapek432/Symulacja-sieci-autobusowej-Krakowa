@@ -189,6 +189,12 @@ calibration:
     sampler_seed: 1417
     workers: 3
     min_observed_events: 200
+  # Ustawienia maszyny, poza tożsamością eksperymentu; --route-jobs nadpisuje.
+  queue:
+    route_jobs: auto
+    # Zachowawczo do czasu pomiaru `profile queue` (#22).
+    memory_per_job_gib: 2.0
+    memory_fraction: 0.7
   leave_line_out:
     seeds: [1501, 1502, 1503]
     min_bin_n: 10
