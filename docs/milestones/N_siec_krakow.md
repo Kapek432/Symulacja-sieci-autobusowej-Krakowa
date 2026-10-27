@@ -27,6 +27,8 @@ Decyzja M3 F (18.10.2026): zachowujemy linię 704 jako odłożony przypadek por�
 
 Stan M4 (20.10.2026): `m4-scaleout-v2` ukończył korytarz, batch 3 i ranking do 27 indywidualnych modeli, pokrywających 50,36% dobrych przyjazdów calib. Rejestr: `data/processed/validation/m4-scaleout-v2/registries/batch-017`; `coverage.csv`, `outcomes.csv` i `result.json` zachowują wynik. Global/groups i oryginalne LOO pozostają bez zmian. Pełna doba smoke obejmuje 27 lokalnych i 133 grupowe modele; 100% kalibracji nadal należy do M6.
 
+Stan 27.10.2026 (#22, #23): kolejka `scaleout_run` uruchamia partie równolegle (`--route-jobs N|auto`) z wynikiem niezależnym od liczby jobów, zapisuje awarie w `failures.jsonl` i ponawia nieudane linie przez `--resume --retry-failed` w uproszczonej przestrzeni z warm-startem. Pomiary maszyny referencyjnej: `docs/benchmarks/city_profile_2026-10-27.json`, `docs/benchmarks/queue_determinism_2026-10-27.json`; instrukcja w `docs/model/WALIDACJA.md`. Migawkę zgodną z rejestrem można odtworzyć lokalnie (tamże). Faktyczny batch pozostałych linii należy do #24.
+
 ## Backlog
 
 ### A. Infrastruktura (start ‖ M2)
@@ -38,11 +40,11 @@ Stan M4 (20.10.2026): `m4-scaleout-v2` ukończył korytarz, batch 3 i ranking do
 
 ### B. Compute i wydajność (‖ M3–M4)
 
-- [ ] Profil doby city-wide (cel orientacyjny: jedna replika w czasie akceptowalnym na CI/laptopie lub oznaczona maszyna), osobno SimPy i szybka ścieżka `sim.fast`
+- [x] Profil doby city-wide (cel orientacyjny: jedna replika w czasie akceptowalnym na CI/laptopie lub oznaczona maszyna), osobno SimPy i szybka ścieżka `sim.fast`
 - [x] Joby kalibracyjne przy γ=0 na `sim.fast`; dodatnie interakcje na SimPy
 - [x] Cache GTFS/grafu w migawce, logi i zamrożony kod workerów
 - [x] Kolejka linii z trzema równoległymi procesami replikacji wewnątrz fitu
-- [ ] Warm-start: init parametrów z linii sąsiedniej / mediany korytarza
+- [x] Warm-start: init parametrów z linii sąsiedniej / mediany korytarza
 - [x] Checkpointowanie trialów Optuna i wznowienie zgodnej kolejki
 
 ### C. Kalibracja gęsta (‖ M3–M6)
@@ -52,7 +54,7 @@ Stan M4 (20.10.2026): `m4-scaleout-v2` ukończył korytarz, batch 3 i ranking do
 - [ ] Warunek brzegowy łańcuchów międzyliniowych w jobie (M3 D); linie z wysokim udziałem `cross_route` oznaczone w coverage
 - [x] Blokada: linia walidacyjna bez zgodnego `lol_frozen` nie wchodzi do kolejki
 - [ ] Drugi przebieg (opcjonalnie, wysoka wartość): lekki refit wspólnych `u` przy zamrożonych route-level
-- [ ] Rejestr nieudanych linii + retry z uproszczoną przestrzenią parametrów
+- [x] Rejestr nieudanych linii + retry z uproszczoną przestrzenią parametrów
 - [ ] Test: po skalibrowaniu batcha korytarza korelacja między liniami na wspólnych odcinkach nie znika
 
 ### D. Symulacja city-wide (‖ M4–M6)
