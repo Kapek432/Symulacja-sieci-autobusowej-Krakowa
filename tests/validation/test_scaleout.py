@@ -171,3 +171,10 @@ def test_coverage_uses_last_outcome_for_unaccepted_routes(workspace):
         coverage(training(), workspace[1], low).set_index("route_id").loc["B", "status"]
         == "low_n"
     )
+
+
+def test_fitted_but_unpublished_route_stays_group_only(workspace):
+    outcomes = pd.DataFrame({"route_id": ["B"], "status": ["ok"]})
+    result = coverage(training(), workspace[1], outcomes).set_index("route_id")
+    assert result.loc["B", "status"] == "group_only"
+    assert not bool(result.loc["B", "calibrated"])

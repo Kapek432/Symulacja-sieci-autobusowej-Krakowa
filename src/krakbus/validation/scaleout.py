@@ -198,7 +198,8 @@ def coverage(
             else "ok"
         )
         if route in accepted
-        else last.get(route, "group_only")
+        # Fit `ok` poza rejestrem (np. po osiągnięciu celu) nadal oznacza fallback.
+        else {"ok": "group_only"}.get(last.get(route), last.get(route, "group_only"))
         for route in result.route_id
     ]
     result.loc[result.n_good.eq(0), "status"] = "no_good_arrivals"

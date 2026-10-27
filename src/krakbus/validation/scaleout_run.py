@@ -6,16 +6,25 @@ import logging
 import os
 import subprocess
 import sys
-import time
+from collections.abc import Callable
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
 from krakbus.calib.summary import KEY
+from krakbus.calib.warm_start import accepted_params, choose_warm_start, route_segments
 from krakbus.config import ROOT
 from krakbus.logger import setup_logging
 from krakbus.validation.artifacts import open_run
+from krakbus.validation.queue import (
+    Handle,
+    available_cpus,
+    available_memory_gib,
+    resolve_route_jobs,
+    run_ordered,
+)
 from krakbus.validation.scaleout import build_registry, coverage, rank_routes
 
 logger = logging.getLogger(__name__)
@@ -88,26 +97,244 @@ def training_frame(snapshot: Path):
     )
 
 
-def run(snapshot: Path, output: Path, *, resume=False):
+def append_failures(path: Path, rows: list[dict]) -> None:
+    """Dopisuje wiersze nieudanych linii do dziennika JSON Lines.
+
+    Dziennik nigdy nie jest nadpisywany, więc wznowienie i retry nie usuwają
+    wcześniejszej diagnozy.
+
+    Args:
+        path: Plik `failures.jsonl` uruchomienia.
+        rows: Wiersze linii ze statusem `failed` lub `crashed`.
+    """
+    if not rows:
+        return
+    with path.open("a") as log:
+        for row in rows:
+            log.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+
+
+def failed_routes(outcomes: pd.DataFrame) -> list[str]:
+    """Wybiera linie, których ostatni zapisany wynik to `failed`.
+
+    Args:
+        outcomes: Wyniki jobów z kolumnami `route_id` i `status` w kolejności zapisu.
+
+    Returns:
+        Linie do retry w kolejności pierwszego wystąpienia.
+    """
+    frame = outcomes.assign(route_id=outcomes.route_id.astype(str))
+    last = frame.groupby("route_id", sort=False).status.last()
+    return [route for route, status in last.items() if status == "failed"]
+
+
+def next_attempt(output: Path) -> tuple[str, bool]:
+    """Wskazuje katalog kolejnego retry albo nieukończony retry do wznowienia.
+
+    Args:
+        output: Katalog uruchomienia kolejki.
+
+    Returns:
+        Nazwa `retry-NNN` i flaga, czy wznowić istniejący, nieopublikowany retry.
+    """
+    existing = sorted(
+        p.name for p in output.glob("retry-[0-9][0-9][0-9]") if p.is_dir()
+    )
+    if existing and not (output / "registries" / existing[-1]).exists():
+        return existing[-1], True
+    number = int(existing[-1].split("-")[1]) + 1 if existing else 1
+    return f"retry-{number:03d}", False
+
+
+def plan_retry(
+    routes: list[str], choose: Callable[[str], dict], attempt: str
+) -> tuple[dict, list[dict]]:
+    """Ustala warm-starty retry; linia bez źródła warm-startu dostaje `failed`.
+
+    Args:
+        routes: Linie do ponowienia.
+        choose: Funkcja zwracająca warm-start linii lub zgłaszająca ValueError.
+        attempt: Nazwa podejścia `retry-NNN`.
+
+    Returns:
+        Warm-starty według linii i wiersze wyników dla linii bez warm-startu.
+    """
+    warm, rows = {}, []
+    for route in routes:
+        try:
+            warm[route] = choose(route)
+        except ValueError as exc:
+            rows.append(
+                {
+                    "route_id": route,
+                    "status": "failed",
+                    "error_type": type(exc).__name__,
+                    "error": str(exc),
+                    "attempt": attempt,
+                    "published": False,
+                }
+            )
+    return warm, rows
+
+
+def queue_batches(
+    jobs: list[tuple[int, Path, list[str]]],
+    route_jobs: int,
+    start: Callable[[Path, list[str], bool], Handle],
+    accept: Callable[[int, list[dict], list[dict]], bool],
+    failures: Path,
+    *,
+    attempt: str = "batch",
+    poll_s: float = 1.0,
+) -> list[dict]:
+    """Uruchamia partie równolegle i zbiera wyniki linii z diagnozą awarii.
+
+    Partia z istniejącym raportem nie jest liczona ponownie. Linie `failed` z partii
+    uruchomionych w tym wywołaniu i linie `crashed` trafiają do `failures.jsonl`.
+
+    Args:
+        jobs: Partie jako (numer, katalog, linie) w kolejności publikacji.
+        route_jobs: Maksymalna liczba jednocześnie działających partii.
+        start: Uruchamia proces partii (katalog, linie, czy wznowić).
+        accept: Publikuje udaną partię (numer, wyniki linii, dotychczasowe wiersze
+            wyników); False zatrzymuje start kolejnych partii.
+        failures: Dziennik `failures.jsonl`.
+        attempt: Nazwa podejścia zapisywana w wierszach.
+        poll_s: Przerwa między odpytaniami procesów, w sekundach.
+
+    Returns:
+        Wiersze wyników linii: najpierw opublikowane, potem pozostałe uruchomione.
+    """
+    outcomes: list[dict] = []
+    ran: set[Path] = set()
+
+    def rows_from_report(job, published):
+        number, folder, _ = job
+        results = verify_snapshot(folder / "report")["metadata"]["results"]
+        rows = [
+            {**r, "batch": number, "attempt": attempt, "published": published}
+            for r in results
+        ]
+        if folder in ran:
+            append_failures(failures, [r for r in rows if r["status"] == "failed"])
+        return results, rows
+
+    def launch(job):
+        _, folder, routes = job
+        if (folder / "report").exists():
+            return None
+        ran.add(folder)
+        return start(folder, routes, folder.exists())
+
+    def publish(job):
+        results, rows = rows_from_report(job, True)
+        outcomes.extend(rows)
+        return accept(job[0], results, outcomes)
+
+    for result in run_ordered(jobs, route_jobs, launch, publish, poll_s=poll_s):
+        if result.published:
+            continue
+        number, folder, routes = result.job
+        if result.returncode != 0:
+            rows = [
+                {
+                    "route_id": route,
+                    "status": "crashed",
+                    "batch": number,
+                    "attempt": attempt,
+                    "returncode": result.returncode,
+                    "log": str(folder.parent / f"{folder.name}.log"),
+                    "published": False,
+                }
+                for route in routes
+            ]
+            append_failures(failures, rows)
+        else:
+            _, rows = rows_from_report(result.job, False)
+        outcomes.extend(rows)
+    return outcomes
+
+
+def _launch_batch(command: list[str], worker: Path, log: Path) -> Handle:
+    with log.open("a") as stream:
+        # Proces potomny dziedziczy deskryptor; rodzic może zamknąć swoją kopię.
+        return subprocess.Popen(
+            command,
+            cwd=worker,
+            env={**os.environ, "PYTHONPATH": str(worker / "src")},
+            stdout=stream,
+            stderr=subprocess.STDOUT,
+        )
+
+
+def _route_jobs(raw: dict, setting) -> int:
+    queue = raw["calibration"].get("queue", {})
+    jobs, why = resolve_route_jobs(
+        setting if setting is not None else queue.get("route_jobs", "auto"),
+        batch_workers=raw["calibration"]["batch"]["workers"],
+        memory_per_job_gib=queue.get("memory_per_job_gib", 2.0),
+        memory_fraction=queue.get("memory_fraction", 0.7),
+        cpus=available_cpus(),
+        memory_gib=available_memory_gib(),
+    )
+    logger.info("Równoległe partie: %d (%s)", jobs, why)
+    return jobs
+
+
+def _write_progress(output, training, published, outcomes, route_jobs):
+    frame = pd.DataFrame(outcomes).assign(route_jobs=route_jobs)
+    frame.to_csv(output / "outcomes.csv", index=False)
+    current = coverage(training, published, frame)
+    current.to_csv(output / "coverage.csv", index=False)
+    return current
+
+
+def _write_result(output, published, current, target):
+    summary = {
+        "registry": str(published.resolve()),
+        "coverage": float(current.loc[current.calibrated, "event_share"].sum()),
+        "target": target,
+        "accepted_routes": current.loc[current.calibrated, "route_id"].tolist(),
+    }
+    (output / "result.json").write_text(json.dumps(summary, indent=2))
+
+
+def run(
+    snapshot: Path,
+    output: Path,
+    *,
+    resume=False,
+    route_jobs: int | str | None = None,
+    retry_failed=False,
+):
     """Kalibruje kolejne partie linii do docelowego pokrycia zdarzeń calib.
+
+    Partie działają równolegle, ale rejestry są publikowane w kolejności partii,
+    więc wynik nie zależy od liczby procesów. Awaria procesu partii nie przerywa
+    kolejki; jej linie dostają `crashed`, a `--resume` liczy partię ponownie.
 
     Args:
         snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
         output: Docelowy katalog artefaktu lub plik wynikowy.
         resume: Czy wznowić istniejące uruchomienie po sprawdzeniu tożsamości wejść.
+        route_jobs: Liczba jednoczesnych partii lub `auto`; None bierze
+            `calibration.queue.route_jobs` z configu workera.
+        retry_failed: Czy jawnie ponowić linie `failed` (wymaga `resume`).
 
     Returns:
         Ścieżka ostatniego opublikowanego rejestru modeli.
+
+    Raises:
+        ValueError: Retry bez `--resume` lub ukończonej kolejki.
     """
     training = training_frame(snapshot)
     worker = freeze_worker(ROOT, output / "worker")
     config = worker / "configs/config.yaml"
-    import yaml
-
     raw = yaml.safe_load(config.read_text())
     target = raw["validation"]["coverage_target"]
     registry = worker / "configs/calib"
     source_record = verify_snapshot(snapshot)
+    # calibration.queue celowo poza tożsamością: to ustawienie maszyny.
     identity = {
         "snapshot_sha256": sha256(snapshot / "snapshot.json"),
         "worker_sha256": sha256(worker / "snapshot.json"),
@@ -116,6 +343,35 @@ def run(snapshot: Path, output: Path, *, resume=False):
     }
     # Keep the run manifest separate from the pre-existing archived worker.
     open_run(output / "execution", identity, resume=resume)
+    jobs = _route_jobs(raw, route_jobs)
+
+    def start(folder, routes, resume_batch, extra=()):
+        command = [
+            sys.executable,
+            "-m",
+            "krakbus.calib.batch",
+            "--snapshot",
+            str(snapshot.resolve()),
+            "--registry",
+            str(registry.resolve()),
+            "--routes",
+            *routes,
+            "--output",
+            str(folder.resolve()),
+            "--config",
+            str(config.resolve()),
+            *extra,
+        ]
+        if resume_batch:
+            command.append("--resume")
+        logger.info("Partia %s, linie %s", folder.name, routes)
+        return _launch_batch(command, worker, folder.parent / f"{folder.name}.log")
+
+    if retry_failed:
+        if not resume or not (output / "result.json").exists():
+            raise ValueError("retry wymaga --resume i ukończonej kolejki")
+        return _retry(snapshot, output, raw, training, target, jobs, start)
+
     ranking = rank_routes(training, target)
     ranking.to_csv(output / "ranking.csv", index=False)
     reusable = (
@@ -136,60 +392,14 @@ def run(snapshot: Path, output: Path, *, resume=False):
         ranking.route_id.tolist(),
         initial,
     )
-    outcomes = []
-    for index, routes in enumerate(batches):
-        current = coverage(training, published)
-        # Always finish both prescribed initial batches before the coverage stop.
-        if (
-            index >= 2
-            and current.loc[current.calibrated, "event_share"].sum() >= target
-        ):
-            break
-        batch = output / f"batch-{index + 2:03d}"
-        report = batch / "report"
-        started = time.monotonic()
-        if not report.exists():
-            command = [
-                sys.executable,
-                "-m",
-                "krakbus.calib.batch",
-                "--snapshot",
-                str(snapshot.resolve()),
-                "--registry",
-                str(registry.resolve()),
-                "--routes",
-                *routes,
-                "--output",
-                str(batch.resolve()),
-                "--config",
-                str(config.resolve()),
-            ]
-            if batch.exists():
-                command.append("--resume")
-            with (output / f"batch-{index + 2:03d}.log").open("a") as log:
-                logger.info("Batch %s, linie %s", index + 2, routes)
-                subprocess.run(
-                    command,
-                    cwd=worker,
-                    env={**os.environ, "PYTHONPATH": str(worker / "src")},
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    check=True,
-                )
-        record = verify_snapshot(report)
-        results = record["metadata"]["results"]
-        outcomes.extend(
-            {
-                **r,
-                "batch": index + 2,
-                "invocation_elapsed_s": time.monotonic() - started,
-            }
-            for r in results
-        )
-        next_registry = output / f"registries/batch-{index + 2:03d}"
+    state = {"published": published}
+
+    def accept(number, results, outcomes):
+        report = output / f"batch-{number:03d}/report"
+        next_registry = output / f"registries/batch-{number:03d}"
         if not next_registry.exists():
             build_registry(
-                published,
+                state["published"],
                 [
                     report / f"route-{r['route_id']}/route.yaml"
                     for r in results
@@ -199,24 +409,98 @@ def run(snapshot: Path, output: Path, *, resume=False):
             )
         else:
             verify_snapshot(next_registry)
-        published = next_registry
-        current = coverage(training, published)
-        current.to_csv(output / "coverage.csv", index=False)
-        pd.DataFrame(outcomes).to_csv(output / "outcomes.csv", index=False)
-        logger.info(
-            "Coverage %.3f, rejestr %s",
-            current.loc[current.calibrated, "event_share"].sum(),
-            published,
-        )
-    final = coverage(training, published)
-    summary = {
-        "registry": str(published.resolve()),
-        "coverage": float(final.loc[final.calibrated, "event_share"].sum()),
-        "target": target,
-        "accepted_routes": final.loc[final.calibrated, "route_id"].tolist(),
-    }
-    (output / "result.json").write_text(json.dumps(summary, indent=2))
+        state["published"] = next_registry
+        current = _write_progress(output, training, next_registry, outcomes, jobs)
+        share = current.loc[current.calibrated, "event_share"].sum()
+        logger.info("Coverage %.3f, rejestr %s", share, next_registry)
+        # Oba początkowe partie (numery 2 i 3) zawsze przed zatrzymaniem po celu.
+        return not (number >= 3 and share >= target)
+
+    outcomes = queue_batches(
+        [
+            (index + 2, output / f"batch-{index + 2:03d}", routes)
+            for index, routes in enumerate(batches)
+        ],
+        jobs,
+        start,
+        accept,
+        output / "failures.jsonl",
+    )
+    published = state["published"]
+    current = _write_progress(output, training, published, outcomes, jobs)
+    _write_result(output, published, current, target)
     return published
+
+
+def _retry(snapshot, output, raw, training, target, jobs, start):
+    if "retry" not in raw["calibration"]:
+        raise ValueError("worker bez calibration.retry; wymagany nowy eksperyment")
+    settings = raw["calibration"]["retry"]
+    published = Path(json.loads((output / "result.json").read_text())["registry"])
+    previous = pd.read_csv(output / "outcomes.csv", dtype={"route_id": str})
+    routes = failed_routes(previous)
+    if not routes:
+        logger.info("Brak linii failed do retry")
+        return published
+    attempt, again = next_attempt(output)
+    folder = output / attempt
+    folder.mkdir(exist_ok=True)
+    accepted = accepted_params(published)
+    segments = route_segments(snapshot)
+    corridor = list(map(str, raw["calibration"]["corridor"]["routes"]))
+    warm, rows = plan_retry(
+        routes,
+        lambda route: choose_warm_start(
+            route, accepted, segments, corridor, settings["min_shared_segments"]
+        ),
+        attempt,
+    )
+    warm_file = folder / "warm_start.yaml"
+    text = yaml.safe_dump(warm, sort_keys=True)
+    if again and warm_file.read_text() != text:
+        raise ValueError("zmienione wejścia retry; nowy eksperyment")
+    if not again:
+        warm_file.write_text(text)
+        append_failures(output / "failures.jsonl", rows)
+    origin = previous.groupby("route_id").batch.last()
+    batch_jobs = sorted(
+        (int(origin[route]), folder / f"batch-{int(origin[route]):03d}", [route])
+        for route in warm
+    )
+
+    def retry_start(batch, batch_routes, resume_batch):
+        return start(
+            batch,
+            batch_routes,
+            resume_batch,
+            ("--warm-start", str(warm_file.resolve()), "--attempt", attempt),
+        )
+
+    outcomes = queue_batches(
+        batch_jobs,
+        jobs,
+        retry_start,
+        lambda number, results, outcomes: True,
+        output / "failures.jsonl",
+        attempt=attempt,
+    )
+    if any(r["status"] == "crashed" for r in outcomes):
+        logger.warning("Retry %s z awarią; uruchom ponownie z --resume", attempt)
+        return published
+    registry = output / "registries" / attempt
+    build_registry(
+        published,
+        [
+            folder / f"batch-{r['batch']:03d}/report/route-{r['route_id']}/route.yaml"
+            for r in outcomes
+            if r["status"] == "ok"
+        ],
+        registry,
+    )
+    combined = previous.to_dict("records") + rows + outcomes
+    current = _write_progress(output, training, registry, combined, jobs)
+    _write_result(output, registry, current, target)
+    return registry
 
 
 def main():
@@ -225,12 +509,18 @@ def main():
     for name in ("snapshot", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--route-jobs", help="liczba jednoczesnych partii albo auto (domyślnie config)"
+    )
+    parser.add_argument("--retry-failed", action="store_true")
     args = parser.parse_args()
     setup_logging()
     run(
         args.snapshot.resolve(),
         args.output.resolve(),
         resume=args.resume,
+        route_jobs=args.route_jobs,
+        retry_failed=args.retry_failed,
     )
 
 
