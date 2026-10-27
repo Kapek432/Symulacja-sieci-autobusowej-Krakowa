@@ -177,7 +177,7 @@ def test_run_publishes_in_order_and_stops_at_target(tmp_path, monkeypatch):
 
     worker = tmp_path / "worker"
     (worker / "configs/calib").mkdir(parents=True)
-    raw = yaml.safe_load(open("configs/config.yaml").read())
+    raw = yaml.safe_load(Path("configs/config.yaml").read_text())
     raw["validation"]["coverage_target"] = 0.5
     raw["validation"]["routes"] = ["C"]
     raw["validation"]["excluded_routes"] = ["X"]
