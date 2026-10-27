@@ -1,6 +1,9 @@
 """Batch per route_id: stałe global/grupa, lokalna Optuna i jawny coverage."""
 
 import argparse
+import json
+import logging
+import traceback
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -16,6 +19,8 @@ from krakbus.calib.snapshot import create_snapshot, sha256
 from krakbus.config import DEFAULT_CONFIG, ROOT
 from krakbus.logger import setup_logging
 from krakbus.sim.params import load_sim_config, local_params
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -145,8 +150,49 @@ def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
     return {**result, **fitted, "status": "ok", "source": "route"}
 
 
+def record_failure(output: Path, route: str, exc: BaseException) -> dict:
+    """Zapisuje przyczynę nieudanego dopasowania linii i zwraca jej wynik.
+
+    Traceback trafia do `failures/route-<id>.json`, poza katalogiem fitu, aby
+    istniejący plik nie blokował późniejszego `--resume` tej linii.
+
+    Args:
+        output: Katalog partii.
+        route: Identyfikator linii.
+        exc: Zgłoszony wyjątek.
+
+    Returns:
+        Wynik linii ze statusem `failed`, typem i treścią błędu oraz ścieżką pliku
+        względem katalogu partii.
+    """
+    name = f"failures/route-{route}.json"
+    record = {
+        "route_id": route,
+        "error_type": type(exc).__name__,
+        "error": str(exc),
+        "traceback": "".join(traceback.format_exception(exc)),
+    }
+    (output / "failures").mkdir(parents=True, exist_ok=True)
+    (output / name).write_text(json.dumps(record, indent=2, ensure_ascii=False))
+    return {
+        "route_id": route,
+        "status": "failed",
+        "error_type": record["error_type"],
+        "error": record["error"],
+        "failure_file": name,
+    }
+
+
 def calibrate(
-    snapshot, registry_path, routes, output, config=DEFAULT_CONFIG, *, resume=False
+    snapshot,
+    registry_path,
+    routes,
+    output,
+    config=DEFAULT_CONFIG,
+    *,
+    resume=False,
+    warm_starts=None,
+    attempt="batch",
 ):
     """Kalibruje wskazane linie i utrwala zbiorczy raport z pochodzeniem.
 
@@ -157,6 +203,8 @@ def calibrate(
         output: Katalog docelowy artefaktów.
         config: Ścieżka głównej konfiguracji projektu.
         resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+        warm_starts: Opcjonalne warm-starty retry według linii; None to zwykły fit.
+        attempt: Nazwa podejścia zapisywana w raporcie (`batch` lub `retry-NNN`).
 
     Returns:
         Raport zbiorczy statusów i wyników dopasowania linii.
@@ -190,8 +238,10 @@ def calibrate(
                     provenance,
                     resume=(resume and (output / f"route-{route}/prepared").exists()),
                 )
-            except ValueError as exc:
-                result = {"route_id": route, "status": "failed", "error": str(exc)}
+            except Exception as exc:
+                # Ctrl+C (BaseException) nadal przerywa partię; inne błędy są danymi.
+                logger.exception("linia %s: dopasowanie nieudane", route)
+                result = record_failure(output, route, exc)
             results.append(result)
     sources = {
         "inputs/config.yaml": config,
@@ -199,6 +249,9 @@ def calibrate(
         "inputs/groups.yaml": registry_path / "groups.yaml",
         "inputs/training-snapshot.json": snapshot / "snapshot.json",
     }
+    sources.update(
+        {str(p.relative_to(output)): p for p in sorted(output.glob("failures/*.json"))}
+    )
     for route in routes:
         folder = output / f"route-{route}"
         if folder.exists():
@@ -212,7 +265,12 @@ def calibrate(
     report = create_snapshot(
         output,
         "report",
-        {"routes": routes, "model_hashes": registry.hashes, "results": results},
+        {
+            "routes": routes,
+            "model_hashes": registry.hashes,
+            "results": results,
+            "attempt": attempt,
+        },
         {"coverage.parquet": pd.DataFrame(results)},
         sources,
     )
