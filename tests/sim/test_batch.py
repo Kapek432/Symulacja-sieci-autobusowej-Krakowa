@@ -3,6 +3,7 @@ from contextlib import nullcontext
 from dataclasses import asdict
 from pathlib import Path
 
+import pandas as pd
 import pytest
 import yaml
 
@@ -78,3 +79,76 @@ def test_calibrate_catches_exceptions_but_not_keyboard_interrupt(tmp_path, monke
     assert "failures/route-A.json" in record["files"]
     with pytest.raises(KeyboardInterrupt):
         calibrate(snapshot, reg, ["B"], tmp_path / "out-b")
+
+
+def test_calibrate_keeps_warm_start_and_attempt_in_report(tmp_path, monkeypatch):
+    reg = tmp_path / "registry"
+    reg.mkdir()
+    registry(reg)
+    snapshot = tmp_path / "snapshot"
+    snapshot.mkdir()
+    (snapshot / "snapshot.json").write_text("{}")
+    seen = {}
+
+    def fake(api, registry, route, *args, warm_start=None, **kwargs):
+        seen[route] = warm_start
+        return {"route_id": route, "status": "low_n"}
+
+    monkeypatch.setattr(batch, "fit_route", fake)
+    monkeypatch.setattr(
+        CalibrationAPI, "from_snapshot", classmethod(lambda *a, **k: nullcontext())
+    )
+    warm = {"A": {"values": {"eta.scale_s": 9.0}, "source": {"kind": "neighbour"}}}
+    report = calibrate(
+        snapshot, reg, ["A"], tmp_path / "out", warm_starts=warm, attempt="retry-001"
+    )
+    record = verify_snapshot(report)
+    assert seen == warm
+    assert record["metadata"]["attempt"] == "retry-001"
+    assert "inputs/warm_start.yaml" in record["files"]
+
+
+def retry_inputs(small_net, tmp_path):
+    from krakbus.calib.fit import RouteSpace
+
+    ctx, _, frozen = context(small_net)
+    reg = registry(tmp_path)
+    raw = yaml.safe_load(Path("configs/config.yaml").read_text())["calibration"]
+    raw["retry"]["default_trials"] = 2
+    raw["batch"]["min_observed_events"] = 1
+    config, _ = reg.resolve(["A"])
+    values = RouteSpace("A").values(config)
+    values.update({"eta.df": 7.0, "loop.delta_mean_s": 11.0, "loop.delta_sd_s": 5.0})
+    warm = {
+        "values": values,
+        "source": {"kind": "corridor_median", "routes": ["A"]},
+    }
+    return ctx, frozen, reg, raw, warm
+
+
+def test_retry_fit_starts_from_warm_start_and_fixes_other_parameters(
+    small_net, tmp_path
+):
+    ctx, frozen, reg, raw, warm = retry_inputs(small_net, tmp_path)
+    with CalibrationAPI(ctx, frozen=frozen) as api:
+        result = fit_route(api, reg, "A", tmp_path / "retry", raw, {}, warm_start=warm)
+    assert result["status"] == "ok" and result["source"] == "route_retry"
+    contract = verify_snapshot(tmp_path / "retry/prepared")["metadata"]["contract"]
+    assert contract["parameter_space"] == "route-retry"
+    assert contract["warm_start"] == warm["source"]
+    assert contract["free_parameters"] == raw["retry"]["free_parameters"]
+    route = yaml.safe_load((tmp_path / "retry/route.yaml").read_text())["params"]
+    assert route["eta"]["df"] == 7.0 and route["loop"]["delta_mean_s"] == 11.0
+    trials = pd.read_parquet(tmp_path / "retry/trials.parquet")
+    first = json.loads(trials.params.iloc[0])
+    assert set(first) == set(raw["retry"]["free_parameters"])
+    assert first["eta.scale_s"] == warm["values"]["eta.scale_s"]
+
+
+def test_retry_on_validation_line_still_requires_freeze(small_net, tmp_path):
+    ctx, frozen, reg, raw, warm = retry_inputs(small_net, tmp_path)
+    with (
+        CalibrationAPI(ctx, frozen=frozen) as api,
+        pytest.raises(ValueError, match="leave-line-out"),
+    ):
+        fit_route(api, reg, "X", tmp_path / "x", raw, {}, warm_start=warm)

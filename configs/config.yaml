@@ -195,6 +195,12 @@ calibration:
     # Zachowawczo do czasu pomiaru `profile queue` (#22).
     memory_per_job_gib: 2.0
     memory_fraction: 0.7
+  # Jawny retry nieudanych linii (#23); granice wolnych z calibration.fit.bounds.
+  retry:
+    free_parameters: [drift.poza, drift.szczyt_rano, drift.szczyt_pop, eta.scale_s, loop.l_min_s]
+    default_trials: 48
+    sampler_seed: 1517
+    min_shared_segments: 3
   leave_line_out:
     seeds: [1501, 1502, 1503]
     min_bin_n: 10
