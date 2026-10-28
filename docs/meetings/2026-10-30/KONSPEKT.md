@@ -76,6 +76,68 @@ Parametry opisują m.in. tempo narastania opóźnienia w różnych porach dnia, 
 
 **Optymalizowano 8 parametrów:** trzy dryfy, eta.scale/df i trzy parametry pętli. Globalne u i efekt dnia pozostawiono z M3, gamma=0; jedna linia nie daje celu korelacji między liniami ani jednoznacznego rozdzielenia wszystkich wariancji. Wybrany dryf: rano 2,16, popołudnie 9,29, poza szczytem 11,99 s/min; ostatnia wartość blisko granicy 12. Minimum postoju 119,41 s; pełne parametry i pochodzenie w [konfiguracji](../../../configs/experiments/179_20261027/fitted.yaml).
 
+### Objaśnienia ośmiu parametrów - do pytań i własnego przygotowania
+
+Poniższe rozwinięcie służy do zrozumienia modelu i odpowiedzi na pytania; nie trzeba omawiać wszystkich szczegółów podczas dziesięciominutowego pokazu. Wartości dla 179 pochodzą z sekcji `model.routes.'179'` konfiguracji; zastępują wartości domyślne `model.drift_s_per_min`, `model.eta` i `model.loop`.
+
+Na odcinku najpierw obliczamy proponowany przyrost opóźnienia:
+
+$$
+q=a_p\frac{t_s}{60}+e_d+u+\eta.
+$$
+
+$t_s$ jest rozkładowym czasem jazdy odcinka w sekundach, a $a_p$ to dryf wybranej pory dnia w s/min. Pozostałe składniki są w sekundach. Dodatnie $q$ zwiększa opóźnienie, ujemne pozwala je odrobić. Następnie wariant chronologiczny stosuje $q_{\mathrm{chron}}=\max(q,1-t_s)$, aby czas jazdy $t_s+q_{\mathrm{chron}}$ wynosił co najmniej techniczne 1 s. Przykłady dryfu poniżej pokazują jego wkład przed dodaniem losowości i ograniczeniem.
+
+#### 1. Dryf rano: 2,1637 s/min
+
+`drift_s_per_min.szczyt_rano` działa od 07:00 włącznie do 09:00 wyłącznie, według rozkładowego odjazdu z przystanku. Na każdą minutę rozkładowej jazdy model dodaje około 2,16 s opóźnienia. Dla odcinka trwającego w rozkładzie 5 minut wkład dryfu wynosi $2{,}1637\cdot5\approx10{,}82$ s. To tempo narastania opóźnienia, nie opóźnienie całego kursu ani liczba sekund dodawana raz na przystanek niezależnie od długości odcinka.
+
+#### 2. Dryf po południu: 9,2869 s/min
+
+`drift_s_per_min.szczyt_pop` działa od 15:00 włącznie do 18:00 wyłącznie. Dla pięciominutowego odcinka dodaje około $9{,}2869\cdot5=46{,}43$ s. Wyższa wartość niż rano oznacza silniejszy systematyczny przyrost w dopasowanym modelu; nie jest bezpośrednim pomiarem korków ani dowodem ich konkretnej przyczyny.
+
+#### 3. Dryf poza szczytem: 11,9857 s/min
+
+`drift_s_per_min.poza` dotyczy wszystkich pozostałych godzin, również nocy. Dla pięciominutowego odcinka wkład wynosi około $11{,}9857\cdot5=59{,}93$ s. Wartość jest bliska górnej granicy przeszukiwania 12 s/min. To sygnał do diagnozy: funkcja celu mogłaby preferować jeszcze większy dryf albo parametr może kompensować niedoskonałości innych składników. Nie stwierdzamy na tej podstawie, że poza szczytem ruch rzeczywiście jest najtrudniejszy ani że parametr został jednoznacznie zidentyfikowany.
+
+#### 4. Skala indywidualnego szumu: `eta.scale_s = 12,4340 s`
+
+Dla pojedynczego przejazdu odcinka losujemy $\eta=\text{scale}\cdot T_{\nu}$, gdzie $T_{\nu}$ ma standardowy rozkład t-Studenta z $\nu=\text{df}$. Szum opisuje indywidualne, nieprzewidziane różnice przejazdu, np. wymianę pasażerów czy trafienie na światła; model nie rozpoznaje osobno ich fizycznych przyczyn. Dodatnie losowanie zwiększa opóźnienie, ujemne umożliwia jego odrobienie. Większa skala daje większy rozrzut. Skala 12,43 s nie jest maksimum ani odchyleniem standardowym. Przy dopasowanym df odchylenie przed ograniczeniem chronologicznym wynosi $\text{scale}\sqrt{\nu/(\nu-2)}\approx14{,}19$ s.
+
+#### 5. Stopnie swobody szumu: `eta.df = 8,6109`
+
+Parametr jest bezwymiarowy i określa kształt rozkładu t-Studenta. Mniejsze df oznacza cięższe ogony, czyli częstsze bardzo duże zakłócenia obu znaków; większe df zbliża rozkład do normalnego. `scale` ustala skalę wahań, a `df` wpływa na częstość skrajności, ale oba parametry wspólnie określają wariancję. Nie interpretujemy df jako liczby autobusów, obserwacji ani minut. Przycięcie czasu przejazdu ogranicza skutki skrajnych ujemnych losowań, więc wynikowy przyrost nie ma już dokładnie tego samego rozkładu co samo $\eta$.
+
+#### 6. Minimalny postój na pętli: `loop.l_min_s = 119,4117 s`
+
+Jest to minimalny czas postoju wymagany przez model przed kolejnym kursem tego samego pojazdu. Reguła przekazywania opóźnienia ma postać:
+
+$$
+\Delta_{\mathrm{start}}=\max\left(\Delta_{\mathrm{koniec}}+L_{\min}-L_{\mathrm{rozkład}},\delta\right).
+$$
+
+$\Delta_{\mathrm{koniec}}$ to opóźnienie na końcu poprzedniego kursu, a $L_{\mathrm{rozkład}}$ to przerwa między jego rozkładowym końcem a rozkładowym początkiem kolejnego kursu. Wszystkie wielkości są w sekundach. Jeśli autobus przyjeżdża 300 s spóźniony, a przerwa rozkładowa wynosi 600 s, ograniczenie gotowości daje $300+119{,}41-600=-180{,}59$ s. Rezerwa wystarcza na odrobienie opóźnienia, ale odjazd ogranicza jeszcze losowe $\delta$. Gdy przerwa wynosi tylko 180 s, dostajemy $300+119{,}41-180=239{,}41$ s: kolejny kurs musi rozpocząć się co najmniej tyle po rozkładzie. Dopasowane 119,41 s nie jest zmierzoną średnią przerwą ani formalnym wymogiem odpoczynku kierowcy. To inne ograniczenie niż techniczne minimum 1 s jazdy odcinka.
+
+#### 7. Średnia resztkowego opóźnienia startu: `loop.delta_mean_s = 24,3172 s`
+
+Dla każdego kursu losujemy $\delta\sim\mathcal N(24{,}3172;36{,}8259^2)$ w sekundach. Średnia około 24,32 s opisuje tendencję do niewielkiego opóźnienia rozpoczęcia kursu nawet wtedy, gdy rezerwa na pętli wystarcza na odrobienie wcześniejszego opóźnienia. Nie dodajemy tej średniej do opóźnienia odziedziczonego: reguła wybiera maksimum ograniczenia gotowości i wylosowanego $\delta$. Jeśli pierwsze wynosi 239 s, a losowanie daje 30 s, start następuje z opóźnieniem 239 s, a nie 269 s. Dla kursu bez symulowanego poprzednika silnik korzysta z dostępnego warunku brzegowego albo z $\delta$.
+
+#### 8. Zmienność resztkowego opóźnienia startu: `loop.delta_sd_s = 36,8259 s`
+
+Jest to odchylenie standardowe tego samego losowania $\delta$, a nie szum dodawany na każdym odcinku. Określa rozrzut między kursami wokół średniej 24,32 s. Rozkład normalny dopuszcza ujemne wartości, dlatego przy wystarczającej rezerwie model dopuszcza również start przed rozkładem. Nie oznacza to odjazdu przed przyjazdem pojazdu: ograniczenie gotowości nadal obowiązuje dla kursów połączonych regułą pętli. Po wybraniu maksimum rzeczywiste opóźnienie startu nie ma już prostego rozkładu normalnego, ponieważ zależy także od wcześniejszego kursu i długości przerwy.
+
+### Parametry pozostawione z M3 - co oznaczają
+
+**Wspólne zakłócenie odcinka $u$.** Autobusy przejeżdżające ten sam odcinek w tym samym oknie rozkładowego czasu dostają ten sam składnik. Wspólne są realizacje zakłócenia odcinka, nie jedna liczba dla całego miasta. `window_s = 900 s` oznacza okna 15-minutowe. `sigma_s = 26,9442 s` jest stacjonarnym odchyleniem standardowym tego składnika. `rho = 0,7329` to korelacja sąsiednich okien: zakłócenie częściowo utrzymuje się w czasie. Rekurencja to $u_k=\rho u_{k-1}+\sigma\sqrt{1-\rho^2}Z_k$, gdzie $Z_k\sim\mathcal N(0,1)$. Ustawienie `spatial: independent` oznacza niezależne szeregi różnych odcinków; nie modeluje rozchodzenia się korka między sąsiednimi odcinkami.
+
+**Efekt dnia $e_d$.** Raz na symulowaną dobę losujemy $e_d\sim\mathcal N(0;1{,}5220^2)$ s i tę samą wartość dodajemy na każdym odcinku. Dodatnia oznacza systematycznie trudniejszy dzień, ujemna łatwiejszy. Wartość 1,52 s opisuje odchylenie składnika dodawanego na każdym odcinku, nie łączne opóźnienie całej doby; jego wpływ może kumulować się w kursie.
+
+**Sprzężenie przez odstęp, `gamma = 0`.** W tym eksperymencie jest wyłączone. Przy dodatniej wartości w silniku SimPy do przyrostu dochodzi $\gamma(h_{\mathrm{rzecz}}-h_{\mathrm{rozkład}})$, czyli bezwymiarowe wzmocnienie błędu odstępu od poprzedniego autobusu tej samej linii i kierunku na danym przystanku. Większa od rozkładu luka zwiększa przyrost, mniejsza go zmniejsza. Zero nie wyłącza przekazywania opóźnień między kursami pojazdu ani wspólnych zakłóceń $u$.
+
+**Dlaczego ich nie dopasowywaliśmy?** Model 179 dopasowano warunkowo, przy ustalonym tle z M3. Jedna linia nie pozwala wyznaczyć celu korelacji między liniami, a podobny rozrzut wyników może pochodzić z różnych kombinacji efektu dnia, $u$ i $\eta$. Nie oznacza to, że z jednej linii nie można oszacować żadnej cechy $u$; oznacza ograniczoną możliwość osobnego rozpoznania wszystkich źródeł wariancji. Zachowanie części parametrów ogranicza zakres optymalizacji, ale nie usuwa niepewności ani nie gwarantuje jednoznacznego rozwiązania.
+
+**Implementacja parametrów:** [`base_increments`](../../../src/krakbus/sim/model.py#L31) składa dryf i składniki losowe; [`chronological_increment`](../../../src/krakbus/sim/model.py#L10) ogranicza czas jazdy; [`loop_departure`](../../../src/krakbus/sim/model.py#L68) przenosi opóźnienie przez pętlę. [`draw_noise`](../../../src/krakbus/sim/noise.py#L55) losuje efekt dnia, $\delta$, $\eta$ i pole $u$, a [`ar1`](../../../src/krakbus/sim/noise.py#L30) tworzy jego zależność czasową. [`run_simpy`](../../../src/krakbus/sim/engine.py#L19) realizuje sprzężenie gamma i starty kursów. Wartości lokalne i pochodzenie są w [konfiguracji kandydata](../../../configs/experiments/179_20261027/fitted.yaml).
+
 ### Pętla dopasowania
 
 **Parametry → symulacja → statystyki wyniku → porównanie z danymi → kolejna próba parametrów.**

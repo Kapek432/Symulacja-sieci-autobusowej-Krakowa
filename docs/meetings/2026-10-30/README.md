@@ -2,13 +2,13 @@
 
 Spotkanie projektowe - 30 października 2026 r.
 
-Stan na 28.10.2026: zakończono ponowne dopasowanie 179 na danych dostępnych do 27.10 i sprawdzono osobny pokaz nowego modelu. Wynik treningowy poprawił się, natomiast ocena poza treningiem jest niepełna i daje mieszany obraz zgodności z obserwacjami.
+Stan na 28.10.2026: przygotowano model linii 179 na danych dostępnych do 27.10 oraz pokaz porównujący symulację z rzeczywistym ruchem. Model lepiej odtwarza część dużych opóźnień, ale gorzej typowe opóźnienie; ocena wymaga dalszych danych.
 
 ## Cel projektu
 
 Badamy, jak opóźnienia autobusów narastają podczas przejazdu i przenoszą się na kolejne kursy tego samego pojazdu. Analizujemy również, kiedy zapas czasu na pętli ogranicza dalszą propagację. Model dopasowujemy do obserwacji rzeczywistego ruchu, a wyniki przedstawiamy w Unity.
 
-Dane obejmują sieć autobusową Krakowa. Ponowne dopasowanie i porównanie symulacji z obserwacjami wykonano dla linii **179**.
+Dane obejmują sieć autobusową Krakowa. Dopasowanie prezentowanego modelu i porównanie symulacji z obserwacjami wykonano dla linii **179**.
 
 ## Model propagacji
 
@@ -26,16 +26,6 @@ $$
 - $\tau_{\min}$ - minimalny czas przejazdu, obecnie techniczne **1 s** w wariancie chronologicznym.
 
 Ograniczenie czasu przejazdu zapewnia chronologię zdarzeń. Wartość 1 s jest zabezpieczeniem technicznym, a nie empirycznym oszacowaniem czasu przejazdu odcinka.
-
-**Co oznacza techniczne minimum 1 s?** Ograniczamy czas między odjazdem z jednego przystanku a przyjazdem na następny. Bez ograniczenia modelowany czas wynosiłby $t_s+q_{i,s}$. Wariant chronologiczny stosuje:
-
-$$
-T_{i,s}=\max\!\left(t_s+q_{i,s},\ \tau_{\min}\right).
-$$
-
-Przykład: rozkładowy przejazd trwa 60 s, a model proponuje zmniejszenie opóźnienia o 80 s. Dałoby to czas przejazdu $60-80=-20$ s, czyli przyjazd przed odjazdem. Dla $\tau_{\min}=1$ s przyrost zostaje ograniczony do $-59$ s, a przejazd trwa 1 s. To zabezpieczenie kolejności zdarzeń, nie założenie, że autobus zwykle pokonuje odcinek w sekundę. Minimum dotyczy czasu przejazdu, nie wartości opóźnienia.
-
-„Empiryczny czas jazdy” oznaczałby czas oszacowany z obserwacji rzeczywistych przejazdów. Obecne 1 s jest wartością techniczną; częste osiąganie tego minimum może oznaczać nierealistycznie szybkie przejazdy i wymaga kontroli przy ocenie modelu.
 
 ### Przejście na kolejny kurs
 
@@ -66,19 +56,19 @@ Obserwacje przypisujemy do właściwej wersji rozkładu i dnia obsługi. Następ
 
 ## Dopasowanie parametrów
 
-### Parametry i identyfikowalność
+### Dopasowywane parametry
 
-Parametry opisują m.in. tempo narastania opóźnienia w różnych porach dnia, rozrzut zakłóceń i zachowanie na pętli. Część wielkości można dopasować na podstawie danych jednej linii; rozdzielenie wszystkich źródeł zmienności wymaga dodatkowych informacji i założeń.
+Pierwsze dopasowanie oparto na pięciu dniach: 05/07/09/12/13.10.2026. Drugie rozszerzono do 11 dni z okresu 05-22.10, wymienionych powyżej jako calib. Korzysta ono z danych dostępnych do 27.10, po odłożeniu dni do oceny i pominięciu niekompletnych lub problematycznych zapisów.
 
-Ponownie optymalizowano **8 parametrów lokalnych**: dryf trzech pór dnia, skalę i liczbę stopni swobody szumu indywidualnego oraz minimalny postój, średnią i odchylenie resztkowego opóźnienia startu. Wspólne zakłócenie odcinka i efekt dnia pozostawiono z wcześniejszego wspólnego dopasowania, a sprzężenie od odstępu między autobusami pozostaje wyłączone, gamma=0. To dopasowanie warunkowe linii, z jawnym ograniczeniem identyfikowalności składników globalnych.
+Optymalizowano **8 parametrów linii 179**: tempo narastania opóźnienia w trzech porach dnia, skalę i liczbę stopni swobody szumu indywidualnego oraz trzy parametry postoju i rozpoczęcia kolejnego kursu. Liczba stopni swobody określa, jak często szum daje skrajnie duże zakłócenia: mniejsza wartość oznacza częstsze skrajności.
 
-Wybrany model ma dryf 2,16 s/min rano, 9,29 s/min po południu i 11,99 s/min poza szczytem. Skala szumu wynosi 12,43 s przy 8,61 stopniach swobody; minimum postoju to 119,41 s, a resztkowy start ma średnią 24,32 s i odchylenie 36,83 s. Skala rozkładu t-Studenta nie jest jego odchyleniem standardowym. Dryf poza szczytem dochodzi do górnej granicy poszukiwania, co ogranicza interpretację tego punktu jako jednoznacznego oszacowania parametrów.
+Wspólne zakłócenia odcinka i efekt dnia pozostawiono z pierwszego dopasowania. Podobne wahania opóźnień mogą wynikać zarówno z gorszych warunków całego dnia, problemów na konkretnym odcinku, jak i pojedynczego przejazdu. Na jednej linii trudno ustalić osobno udział każdej z tych przyczyn. Sprzężenie zależne od odstępu między autobusami jest w tym pokazie wyłączone.
+
+Dopasowane tempo narastania opóźnienia wynosi około **2,16 s na minutę jazdy rano, 9,29 s po południu i 11,99 s poza szczytem**. Minimalny postój na pętli wynosi około **2 minut**. Są to parametry modelu, a nie bezpośrednie pomiary przyczyn opóźnień. Wartość poza szczytem jest bliska dopuszczonej granicy i wymaga dalszego sprawdzenia.
 
 ### Procedura optymalizacji
 
 **Parametry → symulacja → statystyki wyniku → porównanie z danymi → kolejna próba parametrów.**
-
-Porównujemy statystyki zachowania ruchu: kwantyle przyrostów opóźnienia, pochłanianie opóźnienia na pętlach, udział punktualnych startów i zależność między kolejnymi kursami. Zestaw cech, ich skale i wagi ustalamy przed optymalizacją.
 
 Ideę dopasowania opisuje:
 
@@ -90,21 +80,21 @@ gdzie $\theta$ to parametry modelu, $S$ - wektor porównywanych statystyk, a $D$
 
 Optuna sprawdza kolejne zestawy parametrów. Ustalone seedy generatora losowego i protokół replikacji ograniczają wpływ przypadkowych losowań na porównanie kandydatów. Celem jest odtworzenie statystycznych właściwości ruchu; pojedynczy losowy przebieg nie musi pokrywać się z każdą zaobserwowaną pozycją autobusu.
 
-Zamrożono 21 aktywnych statystyk, z równą łączną wagą trzech rodzin: przyrostów na odcinkach, zachowania na pętlach i korelacji między kolejnymi kursami. Rozbieżności dzielimy przez skale ustalone z bootstrapu całych dni calib. Mediana całych opóźnień przyjazdu jest sprawdzana dodatkowo i nie jest bezpośrednim składnikiem tej funkcji celu.
+Porównujemy **21 statystyk**, np. medianę i wysokie kwantyle zmiany opóźnienia na odcinku, udział punktualnych startów po postoju oraz zależność opóźnienia następnego kursu od poprzedniego. Odcinki, pętle i zależność między kursami mają po jednej trzeciej łącznej wagi. Różnice przeliczamy do wspólnej skali, aby można było połączyć je w jeden wynik. Osobno sprawdzamy też poziom opóźnień przyjazdu.
 
-Wykonano dwa restarty Optuny po 64 próby, łącznie 128 zakończonych prób. Każdy kandydat był oceniany przy trzech ustalonych seedach symulacji. Wybrano minimum na calib: **2,5603 -> 2,0806, poprawa o 18,7%**. Jest to poprawa konkretnego celu treningowego, a nie procentowa poprawa całego ruchu ani wynik walidacji.
+Wykonano dwie serie po 64 próby, łącznie **128 zestawów parametrów**. Każdy sprawdzono przy trzech losowych realizacjach symulacji. Wynik dopasowania zmalał z **2,5603 do 2,0806**, czyli o **18,7%**. Niższa wartość oznacza mniejszą różnicę między wybranymi statystykami symulacji i danych użytych do dopasowania. Nie oznacza to skrócenia opóźnień autobusów o 18,7%.
 
 ### Walidacja
 
 Parametry wybieramy na dniach kalibracyjnych. Zamrożony model oceniamy następnie na osobnych dniach, bez ponownego dopasowania. Wyniki kalibracji i walidacji raportujemy oddzielnie, wraz z liczebnościami, brakami i rozbieżnościami.
 
-Pełny wynik valid jest **niedostępny**: dwie z 21 zamrożonych statystyk dotyczą zapasu na pętli od 2400 s, dla którego valid ma jedną parę przy wymaganych co najmniej 10. Nie usuwano tych cech ani nie przeliczano wag po ocenie. W 19 dostępnych cechach nowy fit zmniejsza błąd w 10 i zwiększa w 9.
+Pełna ocena jest jeszcze **niekompletna**. Dwie z 21 statystyk dotyczą postojów z zapasem co najmniej 40 minut. W dniach oceny znaleziono tylko jedną taką parę kursów, a potrzebujemy co najmniej 10. Spośród pozostałych 19 statystyk nowy model lepiej odtwarza 10, a gorzej 9.
 
 ![Mediana i kwantyl 0,95 opóźnienia dla 179 na nowym dniu valid 26.10.2026](../../figures/recalibration_179_valid_20261026.png)
 
 Na nowym dniu 26.10 mediana obserwowana wynosi 162 s, punkt odniesienia daje średnio 199,3 s, a nowy model 208,2 s. Dla kwantyla 0,95 wartości wynoszą odpowiednio 700,2 s, 499,6 s i 554,1 s. Symulację przedstawiono jako średnią statystyki z 10 replikacji; kreski oznaczają odchylenie Monte Carlo. Nie są przedziałami ufności parametrów ani niepewnością między dniami. Ocena liczbowa dotyczy całego dnia i 5217 dobrych przyjazdów, a poniższy pokaz Unity - jego 30-minutowego fragmentu.
 
-**Interpretacja:** nowy fit lepiej odtwarza część prawego ogona, lecz pogarsza medianę. Odcinki równe technicznemu minimum 1 s stanowią w sprawdzonych replikacjach valid 0,682% wobec 0,337% dla punktu odniesienia. Nie znaleziono naruszeń chronologii ani nakładania sąsiednich wybranych kursów bloku. Model zachowuje status kandydata z ograniczoną oceną, bez stwierdzenia ogólnej przewagi poza treningiem.
+**Interpretacja:** nowy model lepiej oddaje duże opóźnienia, ale typowe opóźnienie nadal zawyża, nawet nieco mocniej niż model bazowy. Symulacja zachowuje kolejność zdarzeń i kursów, lecz częściej generuje bardzo krótkie przejazdy. Nie uznajemy jeszcze nowego modelu za ogólnie lepszy.
 
 ## Wizualizacja całego miasta
 
@@ -139,23 +129,20 @@ Warstwy można niezależnie ukrywać. Panel pojazdu przedstawia m.in. kurs, opó
 2. Model w Pythonie/SimPy wyznacza zdarzenia przyjazdu i odjazdu z opóźnieniami, korzystając z dopasowanych parametrów, ustalonego seeda oraz warunków początkowych i brzegowych. Wynik kursu wpływa na następny kurs tego samego bloku.
 3. Eksporter wyznacza pozycje pomiędzy zdarzeniami na geometrii trasy i zapisuje dane do odtwarzania. Unity wizualizuje zapisany wynik.
 
-**Model wykorzystany w porównaniu:** wybrany na calib kandydat po dopasowaniu na danych dostępnych do 27.10, wariant chronologiczny z minimum 1 s, SimPy, seed 0. W interfejsie ma etykietę **„Kalibracja 27.10 - kandydat”**. GPS i DES zawierają po 15 trajektorii; aktywna liczba pojazdów zmienia się w czasie. Dzień, seed i okno ustalono przed oglądaniem animacji. Dotychczasowe sceny pozostają dostępne jako historyczne przykłady.
+**Model wykorzystany w porównaniu:** wybrany na calib kandydat po dopasowaniu na danych dostępnych do 27.10, wariant chronologiczny z minimum 1 s, SimPy, seed 0. W interfejsie ma etykietę **„Kalibracja 27.10 - kandydat”**. GPS i DES zawierają po 15 trajektorii; aktywna liczba pojazdów zmienia się w czasie.
 
 ### Warunek początkowy i warunek brzegowy
 
 **Warunek początkowy** określa stan, od którego rozpoczynamy symulację, np. opóźnienie pierwszego kursu w łańcuchu. Nie musi ono wynosić zero.
 
 **Warunek brzegowy** opisuje wpływ części systemu, której nie symulujemy. W naszym modelu jest to sposób ustalenia opóźnienia startowego kursu, którego poprzedni kurs tego samego pojazdu znajduje się poza wybranym zakresem symulacji.
-Przykład: hipotetycznie autobus przed kursem 179 realizował kurs innej linii. Jeśli symulujemy tylko 179, nie wyznaczyliśmy opóźnienia tamtego kursu. Musimy zatem dostarczyć stan wejściowy. Gdy oba kursy należą do symulacji, opóźnienie przechodzi między nimi bezpośrednio przez regułę pętli.
 
 W implementacji dostępne są dwa sposoby ustalenia stanu na granicy:
 
 - Z obserwowanego opóźnienia na końcu poprzedniego kursu, po zastosowaniu reguły pętli uwzględniającej zapas i minimalny postój.
 - Z modelowego losowania resztkowego opóźnienia startu $\delta$, gdy nie korzystamy z obserwacji poprzednika lub ich brakuje.
 
-Wybrany sposób i źródło danych zapisujemy w konfiguracji przebiegu. Nie wolno opisywać wyniku jako niezależnej prognozy, jeśli na wejściu wykorzystano obserwacje, które nie byłyby dostępne w chwili prognozowania. Dla danego zakresu może nie być kursów wymagających takiego warunku brzegowego.
-
-**Warunek w pokazie:** konfiguracja dopuszcza obserwowany koniec poprzednika spoza zakresu, lecz dla wybranych kursów 179 dnia 26.10 liczba kursów brzegowych wynosi **0**. Pełny run obejmuje 246 kursów i 6027 zdarzeń; powiązania kursów obecnych w symulacji realizuje reguła pętli.
+**W tym pokazie** żaden kurs nie potrzebuje opóźnienia przejętego z kursu spoza symulacji. Pełna symulowana doba obejmuje 246 kursów; opóźnienia przechodzą między nimi przez postoje na pętlach.
 
 ### Zgodności i rozbieżności
 
@@ -169,7 +156,7 @@ Otoczenie linii zawiera także modele przystanków: słupki oraz warianty z wiat
 
 ## Wyniki i dalsze prace
 
-Zakończono odtwarzalny eksperyment i przygotowano odpowiadającą mu demonstrację. Poprawa celu treningowego o 18,7% współistnieje z mieszanym wynikiem mediany i ogona poza treningiem. Pełny score valid pozostaje niedostępny przez brak wsparcia rzadkich długich postojów, a nowy dzień oceny jest tylko jeden.
+Przygotowano model i pokaz GPS/DES dla linii 179. Dopasowanie do danych treningowych jest lepsze, ale na osobnych dniach część wyników się poprawia, a część pogarsza. Do pełnej oceny brakuje przykładów długich postojów na pętlach i kolejnych nowych dni obserwacji.
 
 ### Dalsze prace
 

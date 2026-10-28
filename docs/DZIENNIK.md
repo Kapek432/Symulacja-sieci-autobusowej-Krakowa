@@ -31,6 +31,29 @@ Zasady:
 
 ---
 
+## 2026-10-28 - szczegółowe objaśnienia parametrów w notatkach spotkania (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze po `04e4d6c3`.
+
+Zrobione:
+
+- Rozwinięto [notatki prezentera](meetings/2026-10-30/KONSPEKT.md) o wszystkie osiem dopasowanych parametrów oraz stałe u, efekt dnia i gamma: jednostki, wzory, przykłady i ograniczenia interpretacji.
+- Uproszczono [README dla prowadzącego](meetings/2026-10-30/README.md): usunięto rozbudowany przykład minimum 1 s i szczegóły techniczne, dodano daty obu dopasowań, krótkie objaśnienie stopni swobody oraz przykłady statystyk; wyniki i brakujące dane opisano prostszym językiem.
+
+Decyzje:
+
+- Szczegóły pozostają materiałem pomocniczym prezentera; nie rozszerzano tekstu dla prowadzącego ani zakresu dziesięciominutowego wystąpienia. Rozróżniono skalę i odchylenie szumu, minimum postoju i minimum jazdy oraz maksimum reguły pętli i sumowanie opóźnień.
+
+Sprawdzone:
+
+- Zgodność z konfiguracją kandydata i implementacją modelu, losowań i silnika; odchylenie eta około 14,19 s. Lokalne odnośniki i kotwice funkcji Python poprawne; kontrola różnic bez błędów formatowania.
+
+Otwarte / dalej:
+
+- Zmiana dokumentacyjna gotowa do aktualizacji PR #71.
+
 ## 2026-10-28 - diagnoza celu, nowy pokaz 179 i materiały spotkania (M3/M7)
 
 **Kto:** Kacper Lipiec
