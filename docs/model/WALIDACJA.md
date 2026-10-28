@@ -82,6 +82,8 @@ Wynik nie zależy od liczby partii. Każda linia jest dopasowywana wobec tego sa
 
 Błąd dopasowania linii (dowolny wyjątek) daje status `failed` z `error_type`, `error` i tracebackiem w `batch-NNN/failures/route-<id>.json`. Awaria procesu partii, np. zabicie przez brak pamięci, nie zatrzymuje kolejki: linie partii dostają `crashed` z kodem wyjścia i ścieżką logu, a publikacja kolejnych partii czeka na tę partię. Oba przypadki trafiają do `failures.jsonl`, który jest tylko dopisywany. Po awarii `result.json` ma `complete: false` i numer partii w `blocked_batch`, a komenda kończy się kodem 1. Ta sama komenda z `--resume` ponownie uruchamia partie bez raportu, a stare wpisy diagnozy zostają. Statusy w `coverage.csv` i wybór linii do retry biorą pod uwagę tylko wyniki opublikowanych partii (oraz awarie), bo wynik partii uruchomionej za celem lub za awarią zależy od liczby jobów.
 
+Awaria dodatkowej partii uruchomionej przed osiągnięciem celu i pozostającej poza opublikowanym prefiksem trafia do diagnozy, ale nie zmienia `complete: true` ani kodu wyjścia ukończonej kolejki. Wynik pozostaje zgodny dla jednego i wielu procesów.
+
 ```bash
 uv run python -m krakbus.validation.scaleout_run \
   --snapshot data/processed/validation/moje-wsparcie \
@@ -89,6 +91,10 @@ uv run python -m krakbus.validation.scaleout_run \
 ```
 
 Retry wybiera linie, których ostatni status to `failed`; `crashed` najpierw wznawiamy zwykłym `--resume`, a `low_n`, `inactive` i `not_in_snapshot` zostają na fallbacku grupowym. Retry wymaga ukończonej kolejki (`complete: true`). Każde wywołanie tworzy `retry-NNN/` z osobnym katalogiem na linię (`batch-<pierwotna partia>-<linia>`) i rejestr `registries/retry-NNN`; retry z awarią procesu kończymy tą samą komendą. Po wykonanym retry zwykłe `--resume` jest odrzucane, bo przebudowałoby wynik bez retry. Wolne są tylko `calibration.retry.free_parameters` (dryf trzech pór, `eta.scale_s`, `loop.l_min_s`), pozostałe parametry są ustalone na warm-starcie. Warm-start to parametry zaakceptowanej linii o największej liczbie wspólnych skierowanych odcinków w sieciach calib (co najmniej `min_shared_segments`, remis: mniejszy `route_id`), a bez takiej linii mediana linii `calibration.corridor.routes`. Linia bez żadnego źródła dostaje `failed` z przyczyną. Pochodzenie warm-startu, wolne parametry, budżet i seed są w kontrakcie fitu (`parameter_space: route-retry`); retry przechodzi przez kontrolę freeze leave-line-out i nie zmienia wcześniejszych raportów partii.
+
+Przed startem procesów retry zapisuje `complete: false` i `retry_attempt` w `result.json`. Awaria procesu daje kod wyjścia 1; ta sama komenda z `--resume --retry-failed` wznawia wskazane podejście mimo niekompletnego wyniku. Gotowe raporty są używane ponownie, a częściowe sukcesy nie zmieniają bazowego rejestru ani wyboru warm-startów. Zwykłe `--resume` jest odrzucane już po rozpoczęciu retry.
+
+Publikacja retry najpierw utrwala kompletny zestaw `outcomes.csv`, `coverage.csv` i `result.json` w niezmiennej migawce `retry-NNN/publication/`. Pliki główne są podmieniane atomowo, JSON jako ostatni znacznik ukończenia. Po przerwaniu zapisu wznowienie odtwarza checkpoint przed wyborem linii do następnego retry, bez ponownej kalibracji. Samo istnienie `registries/retry-NNN` nie oznacza ukończonej publikacji. Wznowienie naprawia również starszy stan, w którym CSV już zawiera wyniki retry, ale JSON nadal wskazuje bazowy rejestr.
 
 `coverage.csv` rozróżnia: `ok` (fit w zwykłej partii), `ok_retry`, `low_n`, `failed`, `crashed`, `inactive`, `not_in_snapshot`, `group_only` (linia bez modelu lokalnego, także dopasowana po osiągnięciu celu) i `no_good_arrivals`. Udział zdarzeń liczy wyłącznie modele z rejestru.
 

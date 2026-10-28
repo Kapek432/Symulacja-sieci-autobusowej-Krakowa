@@ -1,4 +1,7 @@
 from dataclasses import replace
+from pathlib import Path
+
+import pytest
 
 from krakbus.observed.events import index_schedule
 from krakbus.sim.network import build_network
@@ -68,6 +71,27 @@ def test_compare_runs_treats_missing_artifact_as_difference(tmp_path):
 
 def test_hardware_info_names_machine():
     info = hardware_info()
-    assert info["cpus"] >= 1 and info["memory_total_gib"] > 0
+    assert info["cpus"] >= 1
+    assert info["memory_total_gib"] is None or info["memory_total_gib"] > 0
     assert {"python", "numpy", "pandas", "simpy", "optuna"} <= set(info["versions"])
     assert len(info["git_commit"]) == 40
+
+
+@pytest.mark.parametrize("has_proc", [True, False])
+def test_hardware_info_memory_with_and_without_proc(monkeypatch, has_proc):
+    original = Path.read_text
+
+    def read_text(path, *args, **kwargs):
+        if str(path) in {"/proc/cpuinfo", "/proc/meminfo"}:
+            if not has_proc:
+                raise FileNotFoundError(path)
+            return (
+                "model name : test CPU\n"
+                if path.name == "cpuinfo"
+                else "MemTotal: 8388608 kB\n"
+            )
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", read_text)
+    info = hardware_info()
+    assert info["memory_total_gib"] == (8.0 if has_proc else None)

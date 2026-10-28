@@ -46,6 +46,7 @@ Stan 27.10.2026 (#22, #23): kolejka `scaleout_run` uruchamia partie równolegle 
 - [x] Kolejka linii z trzema równoległymi procesami replikacji wewnątrz fitu
 - [x] Warm-start: init parametrów z linii sąsiedniej / mediany korytarza
 - [x] Checkpointowanie trialów Optuna i wznowienie zgodnej kolejki
+- [x] Regresje PR #69: awaria partii za celem nie zmienia sukcesu kolejki dla 1/2/4 jobów; test pamięci działa także bez `/proc`
 
 ### C. Kalibracja gęsta (‖ M3–M6)
 
@@ -55,6 +56,7 @@ Stan 27.10.2026 (#22, #23): kolejka `scaleout_run` uruchamia partie równolegle 
 - [x] Blokada: linia walidacyjna bez zgodnego `lol_frozen` nie wchodzi do kolejki
 - [ ] Drugi przebieg (opcjonalnie, wysoka wartość): lekki refit wspólnych `u` przy zamrożonych route-level
 - [x] Rejestr nieudanych linii + retry z uproszczoną przestrzenią parametrów
+- [x] Regresje PR #69: niezerowy kod po awarii retry, wznowienie tego samego podejścia i odtwarzanie przerwanej publikacji CSV/JSON z checkpointu
 - [ ] Test: po skalibrowaniu batcha korytarza korelacja między liniami na wspólnych odcinkach nie znika
 
 ### D. Symulacja city-wide (‖ M4–M6)

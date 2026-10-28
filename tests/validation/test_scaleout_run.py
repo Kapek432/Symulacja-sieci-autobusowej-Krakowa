@@ -74,9 +74,16 @@ def test_append_failures_never_overwrites(tmp_path):
 
 def test_next_attempt_resumes_unpublished_retry(tmp_path):
     assert next_attempt(tmp_path) == ("retry-001", False)
+    (tmp_path / "result.json").write_text(
+        json.dumps({"registry": "registries/batch-004"})
+    )
     (tmp_path / "retry-001").mkdir()
     assert next_attempt(tmp_path) == ("retry-001", True)
     (tmp_path / "registries/retry-001").mkdir(parents=True)
+    assert next_attempt(tmp_path) == ("retry-001", True)
+    (tmp_path / "result.json").write_text(
+        json.dumps({"registry": "registries/retry-001"})
+    )
     assert next_attempt(tmp_path) == ("retry-002", False)
 
 
@@ -357,3 +364,178 @@ def test_failed_warm_start_preparation_leaves_no_retry_folder(tmp_path, monkeypa
     with pytest.raises(RuntimeError):
         env.run(resume=True, retry_failed=True)
     assert not (env.output / "retry-001").exists()
+
+
+def test_retry_crash_sets_exit_failure_and_resumes_same_attempt(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch, corridor=("C", "D"))
+    env.fail = {"C", "D"}
+    env.run(route_jobs=1)
+    base_registry = env.result()["registry"]
+    env.fail = set()
+    env.crash = {"D"}
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "scaleout_run",
+            "--snapshot",
+            str(env.snapshot),
+            "--output",
+            str(env.output),
+            "--resume",
+            "--retry-failed",
+            "--route-jobs",
+            "1",
+        ],
+    )
+    with pytest.raises(SystemExit) as exc:
+        env.module.main()
+    assert exc.value.code == 1
+    assert env.result()["complete"] is False
+    assert env.result()["registry"] == base_registry
+    outcomes = pd.read_csv(env.output / "outcomes.csv")
+    assert "crashed" in set(outcomes.status)
+
+    env.crash = set()
+    env.commands.clear()
+    env.run(resume=True, retry_failed=True, route_jobs=2)
+    assert [env.routes_of(c) for c in env.commands] == [["D"]]
+    assert env.result()["complete"] is True
+    assert env.result()["registry"].endswith("registries/retry-001")
+    registry = verify_snapshot(env.output / "registries/retry-001")
+    assert {"C", "D"} <= set(registry["metadata"]["accepted_routes"])
+
+
+@pytest.mark.parametrize("boundary", ["registry", "progress", "result"])
+def test_interrupted_retry_publication_recovers_without_refitting(
+    tmp_path, monkeypatch, boundary
+):
+    env = FakeRun(tmp_path, monkeypatch)
+    env.fail = {"C"}
+    env.run(route_jobs=1)
+    env.fail = set()
+    originals = {
+        "registry": env.module.build_registry,
+        "progress": env.module._write_progress,
+        "result": env.module._write_result,
+    }
+    names = {
+        "registry": "build_registry",
+        "progress": "_write_progress",
+        "result": "_write_result",
+    }
+
+    def interrupted(*args, **kwargs):
+        registry = args[2] if boundary != "result" else args[1]
+        if registry.name == "retry-001":
+            if boundary != "result":
+                originals[boundary](*args, **kwargs)
+            raise OSError("przerwany zapis publikacji")
+        return originals[boundary](*args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(env.module, names[boundary], interrupted)
+        with pytest.raises(OSError, match="przerwany zapis"):
+            env.run(resume=True, retry_failed=True, route_jobs=1)
+    env.commands.clear()
+    env.run(resume=True, retry_failed=True, route_jobs=1)
+    assert env.commands == []
+    assert env.result()["complete"] is True
+    assert env.result()["registry"].endswith("registries/retry-001")
+    assert "C" in env.result()["accepted_routes"]
+    outcomes = pd.read_csv(env.output / "outcomes.csv")
+    assert len(outcomes.loc[outcomes.attempt.eq("retry-001")]) == 1
+    assert not (env.output / "retry-002").exists()
+
+
+@pytest.mark.parametrize("route_jobs", [1, 2, 4])
+def test_speculative_crash_after_target_keeps_run_complete(
+    tmp_path, monkeypatch, route_jobs
+):
+    env = FakeRun(tmp_path, monkeypatch)
+    env.crash = {"R2"}
+    env.run(route_jobs=route_jobs)
+    result = env.result()
+    assert result["complete"] is True
+    assert result["blocked_batch"] is None
+    assert result["coverage"] == pytest.approx(0.7)
+    assert set(result["accepted_routes"]) == {"C", "X", "R1"}
+    if route_jobs > 1:
+        failures = [
+            json.loads(row)
+            for row in (env.output / "failures.jsonl").read_text().splitlines()
+        ]
+        assert any(r["route_id"] == "R2" and r["status"] == "crashed" for r in failures)
+
+
+@pytest.mark.parametrize("filename", ["outcomes.csv", "coverage.csv", "result.json"])
+def test_retry_checkpoint_replays_after_repeated_interrupted_file_replacement(
+    tmp_path, monkeypatch, filename
+):
+    import os
+
+    env = FakeRun(tmp_path, monkeypatch)
+    env.fail = {"C"}
+    env.run(route_jobs=1)
+    env.fail = set()
+    original = os.replace
+    checkpoint = env.output / "retry-001/publication"
+
+    def interrupted(source, target):
+        if Path(target) == env.output / filename and checkpoint.exists():
+            raise OSError("przerwana podmiana pliku")
+        return original(source, target)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "replace", interrupted)
+        for _ in range(2):
+            with pytest.raises(OSError, match="przerwana podmiana"):
+                env.run(resume=True, retry_failed=True, route_jobs=1)
+            assert env.result()["complete"] is False
+    env.commands.clear()
+    env.run(resume=True, retry_failed=True, route_jobs=2)
+    assert env.commands == []
+    assert env.result()["complete"] is True
+    assert "C" in env.result()["accepted_routes"]
+    for name in ("outcomes.csv", "coverage.csv", "result.json"):
+        assert (env.output / name).read_bytes() == (checkpoint / name).read_bytes()
+
+
+def test_resume_repairs_legacy_csv_published_before_result(tmp_path, monkeypatch):
+    env = FakeRun(tmp_path, monkeypatch)
+    env.fail = {"C"}
+    env.run(route_jobs=1)
+    old_result = (env.output / "result.json").read_bytes()
+    env.fail = set()
+    original = env.module._write_result
+
+    def interrupted(output, registry, *args, **kwargs):
+        if registry.name == "retry-001":
+            raise OSError("przerwany zapis")
+        return original(output, registry, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(env.module, "_write_result", interrupted)
+        with pytest.raises(OSError, match="przerwany zapis"):
+            env.run(resume=True, retry_failed=True, route_jobs=1)
+    # Stan starej wersji: CSV zawiera ok, JSON nadal wskazuje bazowy rejestr,
+    # a katalog rejestru retry istnieje bez checkpointu publikacji.
+    staging = next((env.output / "retry-001").glob("batch-*/report"))
+    rows = pd.read_csv(env.output / "outcomes.csv").to_dict("records")
+    rows.append(
+        {
+            "route_id": "C",
+            "status": "ok",
+            "batch": 2,
+            "attempt": "retry-001",
+            "published": True,
+        }
+    )
+    pd.DataFrame(rows).to_csv(env.output / "outcomes.csv", index=False)
+    (env.output / "result.json").write_bytes(old_result)
+    assert staging.exists()
+    env.commands.clear()
+    env.run(resume=True, retry_failed=True, route_jobs=1)
+    assert env.commands == []
+    assert env.result()["complete"] is True
+    assert env.result()["registry"].endswith("registries/retry-001")
+    assert "C" in env.result()["accepted_routes"]

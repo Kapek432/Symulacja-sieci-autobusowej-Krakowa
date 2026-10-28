@@ -8,6 +8,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 import yaml
@@ -17,6 +18,7 @@ from krakbus.calib.summary import KEY
 from krakbus.calib.warm_start import accepted_params, choose_warm_start, route_segments
 from krakbus.config import ROOT
 from krakbus.logger import setup_logging
+from krakbus.observed.manifest import atomic_write_bytes
 from krakbus.validation.artifacts import open_run
 from krakbus.validation.queue import (
     Handle,
@@ -159,16 +161,20 @@ def next_attempt(output: Path) -> tuple[str, bool]:
     """Wskazuje katalog kolejnego retry albo nieukończony retry do wznowienia.
 
     Args:
-        output: Katalog uruchomienia kolejki.
+        output: Katalog uruchomienia kolejki z `result.json`, jeżeli istnieją retry.
 
     Returns:
         Nazwa `retry-NNN` i flaga, czy wznowić istniejący, nieopublikowany retry.
+        Ukończenie publikacji określa rejestr wskazany w `result.json`.
     """
     existing = sorted(
         p.name for p in output.glob("retry-[0-9][0-9][0-9]") if p.is_dir()
     )
-    if existing and not (output / "registries" / existing[-1]).exists():
-        return existing[-1], True
+    if existing:
+        result = json.loads((output / "result.json").read_text())
+        # Sam rejestr może już istnieć po przerwaniu zapisu CSV lub JSON.
+        if Path(result["registry"]).name != existing[-1]:
+            return existing[-1], True
     number = int(existing[-1].split("-")[1]) + 1 if existing else 1
     return f"retry-{number:03d}", False
 
@@ -310,25 +316,38 @@ def _route_jobs(raw: dict, setting) -> int:
 
 def _write_progress(output, training, published, outcomes, route_jobs):
     frame = pd.DataFrame(outcomes).assign(route_jobs=route_jobs)
-    frame.to_csv(output / "outcomes.csv", index=False)
+    atomic_write_bytes(output / "outcomes.csv", frame.to_csv(index=False).encode())
     current = coverage(
         training, published, official_outcomes(frame) if len(frame) else frame
     )
-    current.to_csv(output / "coverage.csv", index=False)
+    atomic_write_bytes(output / "coverage.csv", current.to_csv(index=False).encode())
     return current
 
 
-def _write_result(output, published, current, target, blocked_batch=None):
+def _write_result(
+    output, published, current, target, blocked_batch=None, retry_attempt=None
+):
     summary = {
         # Niepełny wynik po awarii partii: rejestr kończy się przed tą partią.
-        "complete": blocked_batch is None,
+        "complete": blocked_batch is None and retry_attempt is None,
         "blocked_batch": blocked_batch,
         "registry": str(published.resolve()),
         "coverage": float(current.loc[current.calibrated, "event_share"].sum()),
         "target": target,
         "accepted_routes": current.loc[current.calibrated, "route_id"].tolist(),
     }
-    (output / "result.json").write_text(json.dumps(summary, indent=2))
+    if retry_attempt is not None:
+        summary["retry_attempt"] = retry_attempt
+    atomic_write_bytes(output / "result.json", json.dumps(summary, indent=2).encode())
+
+
+def _publish_retry(output, checkpoint):
+    verify_snapshot(checkpoint)
+    # JSON jest znacznikiem ukończenia: dopiero po nim wolno zacząć kolejne retry.
+    # Przerwany zapis odtwarzamy z tej samej niezmiennej migawki, także wielokrotnie.
+    for name in ("outcomes.csv", "coverage.csv", "result.json"):
+        atomic_write_bytes(output / name, (checkpoint / name).read_bytes())
+    return Path(json.loads((checkpoint / "result.json").read_text())["registry"])
 
 
 def run(
@@ -344,6 +363,9 @@ def run(
     Partie działają równolegle, ale rejestry są publikowane w kolejności partii,
     więc wynik nie zależy od liczby procesów. Awaria procesu partii nie przerywa
     kolejki; jej linie dostają `crashed`, a `--resume` liczy partię ponownie.
+    Awaria partii za osiągniętym celem nie zmienia ukończonego wyniku. Retry w toku
+    ma `complete: false` i jest wznawiane przez `--resume --retry-failed`, także
+    po przerwaniu publikacji CSV i JSON, bez ponownego fitu gotowych raportów.
 
     Args:
         snapshot: Katalog migawki wejść z manifestem `snapshot.json`.
@@ -358,7 +380,7 @@ def run(
 
     Raises:
         ValueError: Niepoprawne `route_jobs`; retry bez `--resume` lub ukończonej
-            kolejki; zwykłe wznowienie po wykonanym retry.
+            kolejki ani retry w toku; zwykłe wznowienie po rozpoczętym retry.
     """
     if route_jobs is not None:
         route_jobs = parse_route_jobs(route_jobs)
@@ -404,15 +426,16 @@ def run(
 
     if retry_failed:
         result = output / "result.json"
+        summary = json.loads(result.read_text()) if result.exists() else {}
         if (
             not resume
             or not result.exists()
-            or not json.loads(result.read_text()).get("complete", True)
+            or (not summary.get("complete", True) and not summary.get("retry_attempt"))
         ):
             raise ValueError("retry wymaga --resume i ukończonej kolejki")
         return _retry(snapshot, output, raw, training, target, jobs, start)
     # Zwykłe wznowienie przebudowałoby wynik z samych partii i zgubiło retry.
-    if any((output / "registries").glob("retry-*")):
+    if any(output.glob("retry-[0-9][0-9][0-9]")):
         raise ValueError(
             "kolejka ma już retry; użyj --resume --retry-failed albo nowego katalogu"
         )
@@ -437,7 +460,7 @@ def run(
         ranking.route_id.tolist(),
         initial,
     )
-    state = {"published": published}
+    state = {"published": published, "stopped_at_target": False}
 
     def accept(number, results, outcomes):
         report = output / f"batch-{number:03d}/report"
@@ -459,7 +482,8 @@ def run(
         share = current.loc[current.calibrated, "event_share"].sum()
         logger.info("Coverage %.3f, rejestr %s", share, next_registry)
         # Oba początkowe partie (numery 2 i 3) zawsze przed zatrzymaniem po celu.
-        return not (number >= 3 and share >= target)
+        state["stopped_at_target"] = number >= 3 and share >= target
+        return not state["stopped_at_target"]
 
     outcomes = queue_batches(
         [
@@ -474,7 +498,7 @@ def run(
     published = state["published"]
     current = _write_progress(output, training, published, outcomes, jobs)
     crashed = [r["batch"] for r in outcomes if r["status"] == "crashed"]
-    blocked = min(crashed) if crashed else None
+    blocked = min(crashed) if crashed and not state["stopped_at_target"] else None
     if blocked is not None:
         logger.error("Partia %s z awarią; dokończ przez --resume", blocked)
     _write_result(output, published, current, target, blocked)
@@ -486,13 +510,20 @@ def _retry(snapshot, output, raw, training, target, jobs, start):
         raise ValueError("worker bez calibration.retry; wymagany nowy eksperyment")
     settings = raw["calibration"]["retry"]
     published = Path(json.loads((output / "result.json").read_text())["registry"])
+    attempt, again = next_attempt(output)
+    folder = output / attempt
+    checkpoint = folder / "publication"
+    if again and checkpoint.exists():
+        return _publish_retry(output, checkpoint)
     previous = pd.read_csv(output / "outcomes.csv", dtype={"route_id": str})
+    if again:
+        # Nieukończone podejście nie zmienia bazy wyboru linii i warm-startów.
+        # Odtwarza to także CSV zapisane przez starszy kod przed result.json.
+        previous = previous.loc[previous.attempt.ne(attempt)]
     routes = failed_routes(previous)
     if not routes:
         logger.info("Brak linii failed do retry")
         return published
-    attempt, again = next_attempt(output)
-    folder = output / attempt
     accepted = accepted_params(published)
     segments = route_segments(snapshot)
     corridor = list(map(str, raw["calibration"]["corridor"]["routes"]))
@@ -534,6 +565,8 @@ def _retry(snapshot, output, raw, training, target, jobs, start):
             ("--warm-start", str(warm_file.resolve()), "--attempt", attempt),
         )
 
+    current = coverage(training, published, official_outcomes(previous))
+    _write_result(output, published, current, target, retry_attempt=attempt)
     outcomes = queue_batches(
         batch_jobs,
         jobs,
@@ -543,6 +576,20 @@ def _retry(snapshot, output, raw, training, target, jobs, start):
         attempt=attempt,
     )
     if any(r["status"] == "crashed" for r in outcomes):
+        combined = (
+            previous.to_dict("records")
+            + rows
+            + [{**row, "published": False} for row in outcomes]
+        )
+        current = _write_progress(output, training, published, combined, jobs)
+        _write_result(
+            output,
+            published,
+            current,
+            target,
+            min(r["batch"] for r in outcomes if r["status"] == "crashed"),
+            retry_attempt=attempt,
+        )
         logger.warning("Retry %s z awarią; uruchom ponownie z --resume", attempt)
         return published
     registry = output / "registries" / attempt
@@ -558,9 +605,23 @@ def _retry(snapshot, output, raw, training, target, jobs, start):
         registry,
     )
     combined = previous.to_dict("records") + rows + outcomes
-    current = _write_progress(output, training, registry, combined, jobs)
-    _write_result(output, registry, current, target)
-    return registry
+    # Najpierw utrwalamy cały zestaw do publikacji. Istnienie rejestru nie oznacza
+    # jeszcze, że CSV i JSON wskazują nowe modele.
+    with TemporaryDirectory(prefix=".publication-", dir=folder) as temporary:
+        staging = Path(temporary)
+        current = _write_progress(staging, training, registry, combined, jobs)
+        _write_result(staging, registry, current, target)
+        create_snapshot(
+            folder,
+            "publication",
+            {"attempt": attempt},
+            {},
+            {
+                name: staging / name
+                for name in ("outcomes.csv", "coverage.csv", "result.json")
+            },
+        )
+    return _publish_retry(output, checkpoint)
 
 
 def main():

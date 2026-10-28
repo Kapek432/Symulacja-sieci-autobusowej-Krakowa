@@ -31,6 +31,40 @@ Zasady:
 
 ---
 
+## 2026-10-28 - poprawki retry i publikacji po review PR #69 (N, #22, #23)
+
+**Kto:** trojancoding
+
+**Commity:** niniejszy commit na `feature/22-23-n-kolejka-retry`, baza `f24b668`.
+
+Zrobione:
+
+- Potwierdzono testami trzy zgłoszone błędy stanu: fałszywy sukces po awarii retry, utratę publikacji po przerwaniu zapisu CSV/JSON oraz błąd ukończenia po awarii partii uruchomionej za celem pokrycia.
+- Retry zapisuje `complete: false` i `retry_attempt` przed startem procesów; po awarii komenda zwraca kod 1, zapisuje wyniki diagnostyczne i wznawia to samo podejście bez ponownego fitu gotowych raportów. Zwykłe wznowienie po rozpoczętym retry jest odrzucane.
+- Publikacja retry zapisuje niezmienny checkpoint `retry-NNN/publication/` z CSV i JSON, a wznowienie odtwarza go przed wyborem kolejnych linii. Obsłużono też starszy stan z nowymi wynikami w CSV i starym rejestrem w JSON.
+- Awaria spekulacyjnej partii za osiągniętym celem nie zmienia ukończenia kolejki; diagnoza zostaje w dzienniku. Test pamięci dopuszcza brak odczytu, a osobne przypadki sprawdzają syntetyczne `/proc` i jego brak.
+- Uzupełniono instrukcję w `docs/model/WALIDACJA.md`, checklistę toru N i plan `docs/superpowers/plans/2026-10-28-pr69-retry-publication.md`.
+
+Decyzje:
+
+- `result.json` jest znacznikiem ukończenia publikacji i jest atomowo podmieniany jako ostatni plik - obecność samego rejestru nie dowodzi, że opublikowano CSV i JSON. Niezmienny checkpoint pozwala powtarzać odtwarzanie po kolejnych przerwaniach.
+- Dopóki całe retry nie jest gotowe, rejestr bazowy i opublikowane wyniki wcześniejszych podejść wyznaczają linie i warm-starty - częściowy sukces nie może zmienić wejść wznowienia.
+- Powodzenie zwykłej kolejki wynika z opublikowanego prefiksu i jego warunku stopu - procesy uruchomione z wyprzedzeniem nie mogą zmieniać wyniku w zależności od liczby jobów.
+
+Sprawdzone:
+
+- `uv run pytest`: 624 passed, 59,04 s. Przed poprawką nowe regresje dały 6 failures potwierdzających zgłoszenia. Po poprawce zestaw `test_scaleout_run.py`, `test_profile.py` i `test_queue.py`: 42 passed.
+- Testy przerwań po budowie rejestru, po zapisie postępu i przed JSON, dwukrotnego przerwania każdej podmiany pliku z checkpointu, starego rozjechanego CSV/JSON, awarii jednej z dwóch linii retry i niezmienności sukcesu po celu przy 1/2/4 jobach.
+- `uv run ruff check src tests`, `uv run ruff format --check src` i kontrola formatowania obu zmienionych plików testów przechodzą. Test braku `/proc` działa na symulowanym odczycie bez zależności od systemu hosta.
+- Niezależny przegląd lokalnych poprawek nie znalazł istotnych uwag; reviewer dodatkowo uruchomił testy `test_scaleout_run.py` i `test_profile.py`: 34 passed. `git diff --check` dla plików poprawki przechodzi.
+
+Otwarte / dalej:
+
+- Walidacja wykonana na Linuksie; bez bezpośredniego uruchomienia na macOS i bez nowej rzeczywistej kalibracji danych. Dalszy batch i kalibracja pozostają w #24.
+- Niezależne lokalne zmiany materiałów Unity i `.codex/` pozostawiono poza zakresem. Globalny `git diff --check` zgłasza istniejące białe znaki w tych materiałach; kontrola plików tej poprawki jest osobna.
+
+---
+
 ## 2026-10-27 - równoległa kolejka linii, profil doby city, rejestr błędów i retry (N, #22, #23)
 
 **Kto:** trojancoding
