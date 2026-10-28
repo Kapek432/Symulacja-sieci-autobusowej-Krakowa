@@ -171,7 +171,7 @@ Parametry wybieramy na dniach kalibracyjnych. Potem oceniamy zamrożony model na
 - [`build_snapshot`](../../../src/krakbus/calib/prepare.py#L83) - przygotowanie wersjonowanej migawki wejść z podziałem dni.
 - [`summarize_canonical`](../../../src/krakbus/calib/summary.py#L252) - statystyki porównywane między obserwacjami i symulacją.
 - [`freeze_objective`](../../../src/krakbus/calib/objective.py#L84) - wybór aktywnych cech, skal i wag; [`FrozenObjective.distance`](../../../src/krakbus/calib/objective.py#L23) - ważona suma bezwzględnych różnic statystyk podzielonych przez skale.
-- [`fit_study`](../../../src/krakbus/calib/fit.py#L250) - pętla Optuny: propozycja parametrów, ocena symulacji i zapis wyniku próby; [`RouteSpace`](../../../src/krakbus/calib/fit.py#L114) - lokalna przestrzeń parametrów linii.
+- [`fit_study`](../../../src/krakbus/calib/fit.py#L312) - pętla Optuny: propozycja parametrów, ocena symulacji i zapis wyniku próby; [`RouteSpace`](../../../src/krakbus/calib/fit.py#L114) - lokalna przestrzeń parametrów linii.
 - [`CalibrationContext.evaluate`](../../../src/krakbus/calib/context.py#L125) - symulacje dla dni i seedów oraz agregacja statystyk; ta ścieżka używa silnika fast przy gamma=0. Referencyjny DES pokazu jest uruchamiany w SimPy.
 - [`validate_run`](../../../src/krakbus/calib/validation.py#L165) - ocena zamrożonego fitu na osobnych danych walidacyjnych.
 

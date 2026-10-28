@@ -31,6 +31,30 @@ Zasady:
 
 ---
 
+## 2026-10-28 - scalenie main po PR #69 i #70 do PR #71
+
+**Kto:** Kacper Lipiec
+
+**Commity:** niniejszy merge `origin/main` (`d7e66e84`) do `feature/66-recalibration-179`, poprzedni commit gałęzi `17792d74`.
+
+Zrobione:
+
+- Rozwiązano konflikt dziennika, zachowując pełną treść wszystkich wpisów obu gałęzi: dopasowania 179 i materiałów spotkania oraz kontroli zmiany czasu, kolejki i poprawek retry.
+- Odświeżono odnośnik `fit_study` w notatkach prezentera po przesunięciu funkcji przez zmiany z main. Aktualizacja M1 połączyła się automatycznie, zachowując oba zakresy.
+
+Decyzje:
+
+- Scalono main do gałęzi PR bez przepisywania historii i cudzych wpisów. Lokalne zmiany szkła, fontu oraz pliki odzyskiwania Unity pozostały poza scaleniem.
+
+Sprawdzone:
+
+- Pełny zestaw po scaleniu: `uv run --no-sync pytest -q`, 632/632 w 102,35 s. Ruff, formatowanie produkcyjnego Pythona i zmienionych testów oraz kontrola różnic zakresu zmian przechodzą.
+- Porównanie bloków dziennika potwierdza zachowanie wpisów obu rodziców w całości; odnośniki materiałów spotkania i skróty chronionych plików poprawne.
+
+Otwarte / dalej:
+
+- Przegląd i scalenie PR #71.
+
 ## 2026-10-28 - szczegółowe objaśnienia parametrów w notatkach spotkania (M7)
 
 **Kto:** Kacper Lipiec
@@ -111,6 +135,107 @@ Sprawdzone:
 Otwarte / dalej:
 
 - Przegląd/scalenie zmian i ewentualny PR na polecenie użytkownika. Do pełniejszej oceny potrzebne są dalsze niezależne dni, zwłaszcza wsparcie rzadkich długich postojów. Nowego fitu nie należy przedstawiać jako potwierdzonej poprawy poza treningiem. Aktualizacja demonstracji pozostaje poza #66.
+
+## 2026-10-28 - poprawki retry i publikacji po review PR #69 (N, #22, #23)
+
+**Kto:** trojancoding
+
+**Commity:** `fe3d663` oraz niniejszy merge `origin/main` (`66ecab8`) na `feature/22-23-n-kolejka-retry`; baza poprawek `f24b668`.
+
+Zrobione:
+
+- Potwierdzono testami trzy zgłoszone błędy stanu: fałszywy sukces po awarii retry, utratę publikacji po przerwaniu zapisu CSV/JSON oraz błąd ukończenia po awarii partii uruchomionej za celem pokrycia.
+- Retry zapisuje `complete: false` i `retry_attempt` przed startem procesów; po awarii komenda zwraca kod 1, zapisuje wyniki diagnostyczne i wznawia to samo podejście bez ponownego fitu gotowych raportów. Zwykłe wznowienie po rozpoczętym retry jest odrzucane.
+- Publikacja retry zapisuje niezmienny checkpoint `retry-NNN/publication/` z CSV i JSON, a wznowienie odtwarza go przed wyborem kolejnych linii. Obsłużono też starszy stan z nowymi wynikami w CSV i starym rejestrem w JSON.
+- Awaria spekulacyjnej partii za osiągniętym celem nie zmienia ukończenia kolejki; diagnoza zostaje w dzienniku. Test pamięci dopuszcza brak odczytu, a osobne przypadki sprawdzają syntetyczne `/proc` i jego brak.
+- Uzupełniono instrukcję w `docs/model/WALIDACJA.md`, checklistę toru N i plan `docs/superpowers/plans/2026-10-28-pr69-retry-publication.md`.
+- Scalono aktualny `main` i rozwiązano konflikt dziennika, zachowując w całości wpis o kontroli zmiany czasu (#17) oraz wpisy kolejki i retry (#22, #23). Publikacja na gałęzi PR #69 na zlecenie użytkownika.
+
+Decyzje:
+
+- `result.json` jest znacznikiem ukończenia publikacji i jest atomowo podmieniany jako ostatni plik - obecność samego rejestru nie dowodzi, że opublikowano CSV i JSON. Niezmienny checkpoint pozwala powtarzać odtwarzanie po kolejnych przerwaniach.
+- Dopóki całe retry nie jest gotowe, rejestr bazowy i opublikowane wyniki wcześniejszych podejść wyznaczają linie i warm-starty - częściowy sukces nie może zmienić wejść wznowienia.
+- Powodzenie zwykłej kolejki wynika z opublikowanego prefiksu i jego warunku stopu - procesy uruchomione z wyprzedzeniem nie mogą zmieniać wyniku w zależności od liczby jobów.
+
+Sprawdzone:
+
+- `uv run pytest`: 624 passed, 59,04 s. Przed poprawką nowe regresje dały 6 failures potwierdzających zgłoszenia. Po poprawce zestaw `test_scaleout_run.py`, `test_profile.py` i `test_queue.py`: 42 passed.
+- Testy przerwań po budowie rejestru, po zapisie postępu i przed JSON, dwukrotnego przerwania każdej podmiany pliku z checkpointu, starego rozjechanego CSV/JSON, awarii jednej z dwóch linii retry i niezmienności sukcesu po celu przy 1/2/4 jobach.
+- `uv run ruff check src tests`, `uv run ruff format --check src` i kontrola formatowania obu zmienionych plików testów przechodzą. Test braku `/proc` działa na symulowanym odczycie bez zależności od systemu hosta.
+- Niezależny przegląd lokalnych poprawek nie znalazł istotnych uwag; reviewer dodatkowo uruchomił testy `test_scaleout_run.py` i `test_profile.py`: 34 passed. `git diff --check` dla plików poprawki przechodzi.
+- Po scaleniu `origin/main` (`66ecab8`): `uv run pytest` 624 passed w 62,15 s; Ruff i kontrola formatowania bez uwag. Porównanie wpisów dziennika z obiema gałęziami potwierdza zachowanie ich pełnej treści, a skróty SHA-256 obu lokalnie zmienionych materiałów Unity pozostały zgodne.
+
+Otwarte / dalej:
+
+- Walidacja wykonana na Linuksie; bez bezpośredniego uruchomienia na macOS i bez nowej rzeczywistej kalibracji danych. Dalszy batch i kalibracja pozostają w #24.
+- Niezależne lokalne zmiany materiałów Unity i `.codex/` pozostawiono poza zakresem. Globalny `git diff --check` zgłasza istniejące białe znaki w tych materiałach; kontrola plików tej poprawki jest osobna.
+
+---
+
+## 2026-10-27 - równoległa kolejka linii, profil doby city, rejestr błędów i retry (N, #22, #23)
+
+**Kto:** trojancoding
+
+**Commity:** f2e58de, f7b3b6d, daa2eb6, 0a94603, 8260e3e, 82ed7fc, 6719f11, 4e11a58, 491a75e, bd28b80, 3ad657d na `feature/22-23-n-kolejka-retry`; projekt i plan: 2b5fd9d, a376360.
+
+Zrobione:
+
+- `validation/queue.py`: harmonogram procesów partii z limitem `route_jobs` i publikacją ściśle w kolejności listy; dobór `auto` z CPU i `MemAvailable`; Ctrl+C zatrzymuje wszystkie procesy partii.
+- `scaleout_run`: partie równolegle (`--route-jobs N|auto`, sekcja `calibration.queue`), awaria procesu partii zapisuje `crashed` zamiast przerywać kolejkę, dziennik `failures.jsonl` tylko dopisywany, `--resume --retry-failed` z katalogami `retry-NNN/` i rejestrem `registries/retry-NNN`.
+- `calib/batch.py`: dowolny wyjątek linii daje `failed` z typem, treścią i tracebackiem w `failures/route-<id>.json`; tryb retry `fit_route(..., warm_start=...)`; CLI `--warm-start`, `--attempt`. `calib/fit.py`: `RetrySpace`. `calib/warm_start.py`: wybór linii sąsiedniej po wspólnych odcinkach albo mediany korytarza.
+- `validation/scaleout.py`: rejestr przyjmuje `parameter_space: route-retry` i zapisuje `attempt`; coverage rozróżnia `ok`, `ok_retry`, `low_n`, `failed`, `crashed`, `inactive`, `not_in_snapshot`, `group_only`, `no_good_arrivals`.
+- `validation/profile.py`: polecenia `city` (doba city-wide, oba silniki) i `queue` (determinizm i koszt joba); wyniki w `docs/benchmarks/`. Instrukcja w `docs/model/WALIDACJA.md`, checklista w `docs/milestones/N_siec_krakow.md`.
+
+Decyzje:
+
+- Publikacja rejestrów w kolejności partii, a nie w kolejności kończenia - dzięki temu opublikowany rejestr i warunek celu coverage nie zależą od liczby jobów. Partie uruchomione przed osiągnięciem celu kończą się, ale nie są publikowane.
+- `calibration.queue` poza tożsamością uruchomienia - to ustawienie laptopa; wznowienie na innej maszynie może użyć innej liczby jobów.
+- Retry: wolne tylko dryf trzech pór, `eta.scale_s` i `loop.l_min_s`, 48 prób, seed 1517; reszta ustalona na warm-starcie. Warm-start z linii o największej liczbie wspólnych odcinków (co najmniej 3), inaczej mediana korytarza. Retry tylko na jawne żądanie; `low_n` nie jest ponawiane, bo to brak danych, a nie błąd fitu.
+- Linia dopasowana poza rejestrem (po osiągnięciu celu) ma w coverage status `group_only`, bo w symulacji nadal używa fallbacku grupowego.
+- Po przeglądzie całej gałęzi: retry ma osobny katalog na linię (wcześniej dwie nieudane linie z jednej partii korytarza dzieliły raport i druga ginęła); statusy i wybór retry tylko z opublikowanych partii; po awarii `result.json` ma `complete: false`, komenda zwraca kod 1, a retry jest odrzucany; zwykłe `--resume` po retry jest odrzucane; `--route-jobs` sprawdzane przed utworzeniem katalogów.
+- Pomiar na migawce lokalnej, bez publikacji do rejestru. Migawka `local-m3-v1` odtworzona z `sim.yaml` sprzed 23.10 okazała się zgodna z `calibration_identity` z `global.yaml` (wszystkie pliki danych miały identyczne SHA, różnił się tylko bieżący `sim.yaml`).
+
+Sprawdzone:
+
+- `uv run pytest`: 611 passed (przed zmianami 567); `uv run ruff check src tests` i `uv run ruff format --check src` bez uwag. Nowe testy: harmonogram (kolejność publikacji dla 1, 2, 4 jobów, stop po celu, awaria, wznowienie, Ctrl+C), dobór `auto`, zapis awarii, retry i warm-start, statusy coverage, awaria i wznowienie kolejki, smoke `run()` ze zmutowanym warunkiem stopu.
+- `profile city --date 2026-10-07 --engines fast simpy --seeds 1 2 3`: 154 linie, 10279 kursów; `fast` 0,31 s, SimPy 0,61 s, budowa sieci 14,3 s, szczyt 2,3 GiB (`docs/benchmarks/city_profile_2026-10-27.json`).
+- `profile queue` na `local-m3-v1-scaleout`, linie 132, 192, 102, 6 prób: 31,0 s przy 1 jobie, 15,0 s przy 3; 9 z 9 artefaktów identycznych bajtowo; wszystkie linie `ok`; 2,23 GiB na job, stąd `memory_per_job_gib: 2.8` (`docs/benchmarks/queue_determinism_2026-10-27.json`).
+- Dane: dni calib 05/07/09/12/13.10.2026 z lokalnych events i chains; split `s-2a3c21f60441e1b2`.
+
+Otwarte / dalej:
+
+- #24: `scaleout_run` nadal wymaga lokalnego `data/processed/calib_batch/pilot179-v1` (pilot 179 jako rejestr początkowy); na tym laptopie go nie ma. Trzeba go skopiować od Kacpra albo odtworzyć dopasowanie 179 na `local-m3-v1`. Rejestr M4 `batch-017` (27 linii) także jest tylko u Kacpra.
+- Retry nie był jeszcze uruchomiony na rzeczywistej nieudanej linii; logika jest pokryta testami, pierwszy realny przypadek pojawi się w #24.
+- Szacunek czasu #24 z pomiaru jest przybliżony: 1,7 s na próbę obejmuje wczytanie migawki, a linie mają różną liczbę zdarzeń.
+
+---
+## 2026-10-27 - kontrola zmiany czasu na rzeczywistych danych (#17, M1)
+
+**Kto:** Bartosz Lech (tożsamość uwierzytelnionego konta GitHub `l3chster`).
+
+**Commity:** niniejszy commit na `feature/17-dst-data-check`, baza `0246ab10f96a77941900fd972f2e737c4438bfd9`.
+
+Zrobione:
+
+- Istniejącym `build-events` przetworzono rzeczywiste dane loggera 4-27.10 oraz osiem wersji GTFS. Powstały lokalne zdarzenia, łańcuchy, `days.csv` i manifest `743870cd691c03a9`; 20 dni complete, dwa gap, jeden special i jeden provisional.
+- Wykonano `events-quality` dla 24-26.10. Dodano [raport kontroli](data/DST_2026-10-25.md), [mały JSON](benchmarks/dst_audit_2026-10-27.json) oraz odtwarzalny skrypt `tools/audit_dst.py`. Zestawiono niedzielę i poniedziałek z poprzednim tygodniem, nocne kursy, oba wystąpienia 02:00, surowe timestampy i opóźnienia bez odcinania godzinowych ogonów.
+- Potwierdzono brak załamania liczby zdarzeń 25-26.10, ale wykryto koncentrację +3600 s w nocnych kursach daty obsługi 24.10. W pierwszej powtarzanej godzinie surowe VP zawierają `veh_ts` około godziny w przyszłości względem pobrania. Osobno wykryto lukę 327,9 min 23.10.
+
+Decyzje:
+
+- #17 domyka kontrolę przez odtwarzalną diagnozę anomalii, nie deklarację poprawności całej nocy. Nie stosowano automatycznego odejmowania godziny ani zmiany istniejącego mechanizmu czasu. Wyjaśnienie lub jawne wykluczenie nocnych obserwacji 24.10 jest warunkiem ich użycia w nowym eksperymencie #66.
+- 25.10 pozostaje special/excluded; zamrożony split, historyczne wyniki, parametry i surowe dane zachowano. Duże artefakty i pełny log jakości są poza Gitem. Istniejące zmiany dwóch ustawień Unity zachowano bajtowo.
+
+Sprawdzone:
+
+- `build-events` zakończone kodem 0; ponowne `--dry-run` wskazuje brak dni do przeliczenia. `events-quality` zakończone kodem 0: 326 065 zdarzeń, 537 pojazdów i 299 785 dopasowań TU. Hash manifestu zapisano w raporcie.
+- Testy `tests/ingest/test_gtfs_versions.py`, `tests/observed/test_days.py`, `tests/observed/test_manifest.py`: 27/27. Pierwsza próba testów napotkała brak uprawnień do istniejącego katalogu tymczasowego; ponowienie z własnym `--basetemp` przeszło. Ruff i kontrola formatowania obejmują źródła, testy oraz skrypt audytu.
+- Przed PR: `tests/ingest/test_gtfs_versions.py tests/observed` 43/43; pełny `pytest` zablokowany podczas kolekcji przez istniejące importy unixowego `fcntl` na Windowsie (20 błędów, 6 pominiętych). Niezależny przegląd bez istotnych uwag; doprecyzowano zakres hashy. Brak zmian w modułach wymagających `fcntl`.
+
+Otwarte / dalej:
+
+- Wyjaśnić anomalię nocnych timestampów i interpretację nocnego rozkładu; sam status complete dla 24.10 nie oznacza poprawności każdego zdarzenia. W #66 zapisać jawny zakres i filtry, bez modyfikowania starego splitu. Nie używać 23.10 jako kompletnego dnia ani 27.10 przed domknięciem nocy.
+- Publikacja na prośbę użytkownika obejmuje raport, skrypt audytu, mały JSON oraz aktualizację dokumentacji. Istniejące lokalne zmiany Unity pozostają poza commitem i PR.
 
 ## 2026-10-26 - docstringi Google i objaśnienia obliczeń (M7)
 

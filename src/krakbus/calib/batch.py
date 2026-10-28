@@ -1,6 +1,9 @@
 """Batch per route_id: stałe global/grupa, lokalna Optuna i jawny coverage."""
 
 import argparse
+import json
+import logging
+import traceback
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -9,13 +12,15 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from krakbus.calib.fit import RouteSpace, fit_study
+from krakbus.calib.fit import RetrySpace, RouteSpace, fit_study
 from krakbus.calib.registry import ModelRegistry, require_loo_freeze
 from krakbus.calib.route_api import CalibrationAPI
 from krakbus.calib.snapshot import create_snapshot, sha256
 from krakbus.config import DEFAULT_CONFIG, ROOT
 from krakbus.logger import setup_logging
 from krakbus.sim.params import load_sim_config, local_params
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -37,8 +42,13 @@ class _RouteContext:
         return self.api.evaluate(config, seeds, route_id=self.routes[0])
 
 
-def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
+def fit_route(
+    api, registry, route, output, raw, provenance, *, resume=False, warm_start=None
+):
     """Dopasowuje jedną linię przy zamrożonych parametrach globalnych.
+
+    Z `warm_start` wykonuje retry: start z wartości warm-startu, wolne tylko
+    `retry.free_parameters`, pozostałe ustalone na warm-starcie, osobny budżet i seed.
 
     Args:
         api: API kalibracji udostępniające konteksty, cele i ocenę replikacji.
@@ -48,6 +58,8 @@ def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
         raw: Ustawienia kalibracji z sekcjami fit, batch i sensitivity.
         provenance: Metadane pochodzenia danych i modeli.
         resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+        warm_start: Opcjonalny słownik `values` (8 płaskich parametrów lokalnych)
+            i `source` (pochodzenie warm-startu); None oznacza zwykły fit.
 
     Returns:
         Rekord wyniku lub status braku aktywności albo zbyt małej próby.
@@ -99,13 +111,25 @@ def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
     settings["bounds"]["loop.delta_sd_s"]["low"] = raw["sensitivity"][
         "nondegenerate_delta_sd_floor_s"
     ]
-    space = RouteSpace(route)
-    config = space.apply(config, space.values(config))
+    trials = raw["batch"]["default_trials"]
+    retry = {}
+    if warm_start is None:
+        space = RouteSpace(route)
+        config = space.apply(config, space.values(config))
+    else:
+        # Warm-start ustala wszystkie 8 parametrów; retry zwalnia tylko część z nich.
+        config = RouteSpace(route).apply(config, warm_start["values"])
+        space = RetrySpace(route, raw["retry"]["free_parameters"])
+        settings["bounds"] = {k: settings["bounds"][k] for k in space.free}
+        settings["sampler_seed"] = raw["retry"]["sampler_seed"]
+        trials = raw["retry"]["default_trials"]
+        retry = {"free_parameters": space.free, "warm_start": warm_start["source"]}
     objective = api.objective(route_id=route, settings=raw["fit"])
     contract = {
         **provenance,
         "route": route,
-        "parameter_space": "route",
+        "parameter_space": "route" if warm_start is None else "route-retry",
+        **retry,
         "sim_config": asdict(config),
         "global_group_hashes": registry.hashes,
         "code": {
@@ -119,7 +143,7 @@ def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
         settings,
         contract,
         output,
-        raw["batch"]["default_trials"],
+        trials,
         resume=resume,
         space=space,
     )
@@ -142,11 +166,53 @@ def fit_route(api, registry, route, output, raw, provenance, *, resume=False):
         },
     }
     (output / "route.yaml").write_text(yaml.safe_dump(payload, sort_keys=False))
-    return {**result, **fitted, "status": "ok", "source": "route"}
+    source = "route" if warm_start is None else "route_retry"
+    return {**result, **fitted, "status": "ok", "source": source}
+
+
+def record_failure(output: Path, route: str, exc: BaseException) -> dict:
+    """Zapisuje przyczynę nieudanego dopasowania linii i zwraca jej wynik.
+
+    Traceback trafia do `failures/route-<id>.json`, poza katalogiem fitu, aby
+    istniejący plik nie blokował późniejszego `--resume` tej linii.
+
+    Args:
+        output: Katalog partii.
+        route: Identyfikator linii.
+        exc: Zgłoszony wyjątek.
+
+    Returns:
+        Wynik linii ze statusem `failed`, typem i treścią błędu oraz ścieżką pliku
+        względem katalogu partii.
+    """
+    name = f"failures/route-{route}.json"
+    record = {
+        "route_id": route,
+        "error_type": type(exc).__name__,
+        "error": str(exc),
+        "traceback": "".join(traceback.format_exception(exc)),
+    }
+    (output / "failures").mkdir(parents=True, exist_ok=True)
+    (output / name).write_text(json.dumps(record, indent=2, ensure_ascii=False))
+    return {
+        "route_id": route,
+        "status": "failed",
+        "error_type": record["error_type"],
+        "error": record["error"],
+        "failure_file": name,
+    }
 
 
 def calibrate(
-    snapshot, registry_path, routes, output, config=DEFAULT_CONFIG, *, resume=False
+    snapshot,
+    registry_path,
+    routes,
+    output,
+    config=DEFAULT_CONFIG,
+    *,
+    resume=False,
+    warm_starts=None,
+    attempt="batch",
 ):
     """Kalibruje wskazane linie i utrwala zbiorczy raport z pochodzeniem.
 
@@ -157,6 +223,8 @@ def calibrate(
         output: Katalog docelowy artefaktów.
         config: Ścieżka głównej konfiguracji projektu.
         resume: Czy jawnie wznowić zgodny, wcześniej przygotowany eksperyment.
+        warm_starts: Opcjonalne warm-starty retry według linii; None to zwykły fit.
+        attempt: Nazwa podejścia zapisywana w raporcie (`batch` lub `retry-NNN`).
 
     Returns:
         Raport zbiorczy statusów i wyników dopasowania linii.
@@ -189,9 +257,12 @@ def calibrate(
                     raw,
                     provenance,
                     resume=(resume and (output / f"route-{route}/prepared").exists()),
+                    warm_start=warm_starts[route] if warm_starts else None,
                 )
-            except ValueError as exc:
-                result = {"route_id": route, "status": "failed", "error": str(exc)}
+            except Exception as exc:
+                # Ctrl+C (BaseException) nadal przerywa partię; inne błędy są danymi.
+                logger.exception("linia %s: dopasowanie nieudane", route)
+                result = record_failure(output, route, exc)
             results.append(result)
     sources = {
         "inputs/config.yaml": config,
@@ -199,6 +270,15 @@ def calibrate(
         "inputs/groups.yaml": registry_path / "groups.yaml",
         "inputs/training-snapshot.json": snapshot / "snapshot.json",
     }
+    if warm_starts:
+        # Warm-starty są wejściem retry, więc raport utrwala je obok konfiguracji.
+        (output / "warm_start.yaml").write_text(
+            yaml.safe_dump(warm_starts, sort_keys=True)
+        )
+        sources["inputs/warm_start.yaml"] = output / "warm_start.yaml"
+    sources.update(
+        {str(p.relative_to(output)): p for p in sorted(output.glob("failures/*.json"))}
+    )
     for route in routes:
         folder = output / f"route-{route}"
         if folder.exists():
@@ -212,7 +292,12 @@ def calibrate(
     report = create_snapshot(
         output,
         "report",
-        {"routes": routes, "model_hashes": registry.hashes, "results": results},
+        {
+            "routes": routes,
+            "model_hashes": registry.hashes,
+            "results": results,
+            "attempt": attempt,
+        },
         {"coverage.parquet": pd.DataFrame(results)},
         sources,
     )
@@ -232,8 +317,18 @@ def main(argv=None):
     parser.add_argument("--routes", nargs="+", required=True)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--warm-start", type=Path, help="YAML {route_id: warm-start}")
+    parser.add_argument("--attempt", default="batch")
     args = parser.parse_args(argv)
     setup_logging()
+    warm_starts = None
+    if args.warm_start:
+        warm_starts = {
+            str(k): v for k, v in yaml.safe_load(args.warm_start.read_text()).items()
+        }
+        missing = set(map(str, args.routes)) - set(warm_starts)
+        if missing:
+            raise ValueError(f"brak warm-startu dla linii: {sorted(missing)}")
     calibrate(
         args.snapshot,
         args.registry,
@@ -241,6 +336,8 @@ def main(argv=None):
         args.output,
         args.config,
         resume=args.resume,
+        warm_starts=warm_starts,
+        attempt=args.attempt,
     )
 
 

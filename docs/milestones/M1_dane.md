@@ -1,7 +1,7 @@
 # M1 — Dane obserwowane wiarygodne
 
 **Najpóźniej:** 24.10.2026  
-**Status:** Done (16.10.2026). Otwarte punkty poniżej nie blokują M3: dwa czekają na dane (25.10, grudzień), krzywa pochłaniania z `chains/` przechodzi do modułu kalibracji pętli w M3, reszta jest opcjonalna (`move_ts`, sekcja E).  
+**Status:** Done (16.10.2026). Kontrola zmiany czasu wykonana w #17 (27.10): wykryto anomalię nocnych znaczników i opóźnień, opisaną [w raporcie](../data/DST_2026-10-25.md); wynik nie oznacza pozytywnej walidacji całej nocy. Pozostałe punkty obejmują okres grudniowy, krzywą pochłaniania z `chains/` w module kalibracji pętli M3 oraz opcjonalne rozszerzenia (`move_ts`, sekcja E).
 **Tor:** D  
 **Blokuje:** sensowną kalibrację (M3) i uczciwe fakty stylizowane pod model
 
@@ -42,7 +42,7 @@ Struktura feedu ZTP (sprawdzone na 4 wersjach): feed kroczący, `service_id`/`tr
 - [x] Przeliczyć `observed_events` od zera
 - [x] Smoke: wydruk `build_events` „zdarzenia dzień po dniu” (data obsługi vs data lokalna, zdarzenia bez daty, wersja kalendarza); sekcja 2 `week_analysis` z sensownym udziałem dla 5–9.10
 - [x] Zmiana czasu 25.10: czasy GTFS liczone od „południe − 12 h” (doba 25 h nie przesuwa opóźnień); test w `tests/ingest/test_gtfs_versions.py`. Dobę 25.10 i tak oznaczyć jako specjalną (patrz D)
-- [ ] (czeka na dane) Po pierwszym sync po 25.10: sprawdzić w `days.csv` i `events-quality`, że 25–26.10 nie mają spadku liczby zdarzeń ani skoku |opóźnienia| ≈ 1 h
+- [x] #17, 27.10: wykonano kontrolę `days.csv`, `events-quality`, obu wystąpień 02:00 i nocnych kursów. Bez załamania liczebności 25-26.10; **wykryto +1 h w nocnych kursach daty obsługi 24.10 i przyszłe `veh_ts` w surowych VP**. [Diagnoza, manifest i odtworzenie](../data/DST_2026-10-25.md). To zakończenie kontroli, nie naprawa ani pozytywny odbiór nocy; ograniczenie uwzględnić w #66.
 - [x] Przenieść `gtfs_versions.py` do `src/krakbus/ingest/` przy szkielecie repo (M2 A)
 
 ### A2. Przetwarzanie przyrostowe (dane napływają cały czas)

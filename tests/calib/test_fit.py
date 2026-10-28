@@ -151,3 +151,29 @@ def test_sampler_streams_do_not_overlap_between_master_seeds():
         for trial in range(64)
     ]
     assert len(set(seeds)) == len(seeds)
+
+
+RETRY_FREE = [
+    "drift.poza",
+    "drift.szczyt_rano",
+    "drift.szczyt_pop",
+    "eta.scale_s",
+    "loop.l_min_s",
+]
+
+
+def test_retry_space_frees_only_listed_parameters():
+    from krakbus.calib.fit import RetrySpace, RouteSpace
+
+    config = load_sim_config()
+    space = RetrySpace("A", RETRY_FREE)
+    assert space.stage == "route-retry"
+    assert list(space.values(config)) == RETRY_FREE
+    out = space.apply(config, {**space.values(config), "eta.scale_s": 33.0})
+    full = RouteSpace("A").values(out)
+    assert full["eta.scale_s"] == 33.0
+    assert full["eta.df"] == RouteSpace("A").values(config)["eta.df"]
+    with pytest.raises(ValueError):
+        RetrySpace("A", ["eta.nieznany"]).values(config)
+    with pytest.raises(ValueError):
+        space.apply(config, {**space.values(config), "eta.df": 3.0})
