@@ -35,7 +35,7 @@ Zasady:
 
 **Kto:** trojancoding
 
-**Commity:** niniejszy commit na `feature/22-23-n-kolejka-retry`, baza `f24b668`.
+**Commity:** `fe3d663` oraz niniejszy merge `origin/main` (`66ecab8`) na `feature/22-23-n-kolejka-retry`; baza poprawek `f24b668`.
 
 Zrobione:
 
@@ -44,6 +44,7 @@ Zrobione:
 - Publikacja retry zapisuje niezmienny checkpoint `retry-NNN/publication/` z CSV i JSON, a wznowienie odtwarza go przed wyborem kolejnych linii. Obsłużono też starszy stan z nowymi wynikami w CSV i starym rejestrem w JSON.
 - Awaria spekulacyjnej partii za osiągniętym celem nie zmienia ukończenia kolejki; diagnoza zostaje w dzienniku. Test pamięci dopuszcza brak odczytu, a osobne przypadki sprawdzają syntetyczne `/proc` i jego brak.
 - Uzupełniono instrukcję w `docs/model/WALIDACJA.md`, checklistę toru N i plan `docs/superpowers/plans/2026-10-28-pr69-retry-publication.md`.
+- Scalono aktualny `main` i rozwiązano konflikt dziennika, zachowując w całości wpis o kontroli zmiany czasu (#17) oraz wpisy kolejki i retry (#22, #23). Publikacja na gałęzi PR #69 na zlecenie użytkownika.
 
 Decyzje:
 
@@ -57,6 +58,7 @@ Sprawdzone:
 - Testy przerwań po budowie rejestru, po zapisie postępu i przed JSON, dwukrotnego przerwania każdej podmiany pliku z checkpointu, starego rozjechanego CSV/JSON, awarii jednej z dwóch linii retry i niezmienności sukcesu po celu przy 1/2/4 jobach.
 - `uv run ruff check src tests`, `uv run ruff format --check src` i kontrola formatowania obu zmienionych plików testów przechodzą. Test braku `/proc` działa na symulowanym odczycie bez zależności od systemu hosta.
 - Niezależny przegląd lokalnych poprawek nie znalazł istotnych uwag; reviewer dodatkowo uruchomił testy `test_scaleout_run.py` i `test_profile.py`: 34 passed. `git diff --check` dla plików poprawki przechodzi.
+- Po scaleniu `origin/main` (`66ecab8`): `uv run pytest` 624 passed w 62,15 s; Ruff i kontrola formatowania bez uwag. Porównanie wpisów dziennika z obiema gałęziami potwierdza zachowanie ich pełnej treści, a skróty SHA-256 obu lokalnie zmienionych materiałów Unity pozostały zgodne.
 
 Otwarte / dalej:
 
@@ -102,6 +104,33 @@ Otwarte / dalej:
 - Szacunek czasu #24 z pomiaru jest przybliżony: 1,7 s na próbę obejmuje wczytanie migawki, a linie mają różną liczbę zdarzeń.
 
 ---
+## 2026-10-27 - kontrola zmiany czasu na rzeczywistych danych (#17, M1)
+
+**Kto:** Bartosz Lech (tożsamość uwierzytelnionego konta GitHub `l3chster`).
+
+**Commity:** niniejszy commit na `feature/17-dst-data-check`, baza `0246ab10f96a77941900fd972f2e737c4438bfd9`.
+
+Zrobione:
+
+- Istniejącym `build-events` przetworzono rzeczywiste dane loggera 4-27.10 oraz osiem wersji GTFS. Powstały lokalne zdarzenia, łańcuchy, `days.csv` i manifest `743870cd691c03a9`; 20 dni complete, dwa gap, jeden special i jeden provisional.
+- Wykonano `events-quality` dla 24-26.10. Dodano [raport kontroli](data/DST_2026-10-25.md), [mały JSON](benchmarks/dst_audit_2026-10-27.json) oraz odtwarzalny skrypt `tools/audit_dst.py`. Zestawiono niedzielę i poniedziałek z poprzednim tygodniem, nocne kursy, oba wystąpienia 02:00, surowe timestampy i opóźnienia bez odcinania godzinowych ogonów.
+- Potwierdzono brak załamania liczby zdarzeń 25-26.10, ale wykryto koncentrację +3600 s w nocnych kursach daty obsługi 24.10. W pierwszej powtarzanej godzinie surowe VP zawierają `veh_ts` około godziny w przyszłości względem pobrania. Osobno wykryto lukę 327,9 min 23.10.
+
+Decyzje:
+
+- #17 domyka kontrolę przez odtwarzalną diagnozę anomalii, nie deklarację poprawności całej nocy. Nie stosowano automatycznego odejmowania godziny ani zmiany istniejącego mechanizmu czasu. Wyjaśnienie lub jawne wykluczenie nocnych obserwacji 24.10 jest warunkiem ich użycia w nowym eksperymencie #66.
+- 25.10 pozostaje special/excluded; zamrożony split, historyczne wyniki, parametry i surowe dane zachowano. Duże artefakty i pełny log jakości są poza Gitem. Istniejące zmiany dwóch ustawień Unity zachowano bajtowo.
+
+Sprawdzone:
+
+- `build-events` zakończone kodem 0; ponowne `--dry-run` wskazuje brak dni do przeliczenia. `events-quality` zakończone kodem 0: 326 065 zdarzeń, 537 pojazdów i 299 785 dopasowań TU. Hash manifestu zapisano w raporcie.
+- Testy `tests/ingest/test_gtfs_versions.py`, `tests/observed/test_days.py`, `tests/observed/test_manifest.py`: 27/27. Pierwsza próba testów napotkała brak uprawnień do istniejącego katalogu tymczasowego; ponowienie z własnym `--basetemp` przeszło. Ruff i kontrola formatowania obejmują źródła, testy oraz skrypt audytu.
+- Przed PR: `tests/ingest/test_gtfs_versions.py tests/observed` 43/43; pełny `pytest` zablokowany podczas kolekcji przez istniejące importy unixowego `fcntl` na Windowsie (20 błędów, 6 pominiętych). Niezależny przegląd bez istotnych uwag; doprecyzowano zakres hashy. Brak zmian w modułach wymagających `fcntl`.
+
+Otwarte / dalej:
+
+- Wyjaśnić anomalię nocnych timestampów i interpretację nocnego rozkładu; sam status complete dla 24.10 nie oznacza poprawności każdego zdarzenia. W #66 zapisać jawny zakres i filtry, bez modyfikowania starego splitu. Nie używać 23.10 jako kompletnego dnia ani 27.10 przed domknięciem nocy.
+- Publikacja na prośbę użytkownika obejmuje raport, skrypt audytu, mały JSON oraz aktualizację dokumentacji. Istniejące lokalne zmiany Unity pozostają poza commitem i PR.
 
 ## 2026-10-26 - docstringi Google i objaśnienia obliczeń (M7)
 
