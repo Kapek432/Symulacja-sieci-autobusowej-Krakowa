@@ -1,0 +1,43 @@
+experiment_id: 179-chronological-20261027-v1
+issue: 66
+data_cutoff: '2026-10-27'
+route: '179'
+variant: chronological-v1
+min_travel_s: 1.0
+baseline: configs/experiments/179_20261027/baseline.yaml
+pipeline: configs/experiments/179_20261027/pipeline.yaml
+split_policy:
+  parent: s-2a3c21f60441e1b2
+  preserve_parent_valid: true
+  new_training_through: '2026-10-23'
+  new_validation_from: '2026-10-26'
+  eligible: complete_weekdays_excluding_special
+  incomplete_days: exclude_without_overriding_quality_thresholds
+fit:
+  parameter_space: route
+  optimized:
+  - drift.poza
+  - drift.szczyt_rano
+  - drift.szczyt_pop
+  - eta.scale_s
+  - eta.df
+  - loop.l_min_s
+  - loop.delta_mean_s
+  - loop.delta_sd_s
+  fixed_global:
+    source: configs/experiments/179_20261027/baseline.yaml
+    parameters: [u.sigma_s, u.rho, u.window_s, u.spatial, day_effect_sd_s, gamma]
+    rationale: Jedna linia nie dostarcza celu korelacji miedzyliniowych u; efekt dnia kompensuje dryf i wariancje. Pozostawiamy kontekst globalny M3 oraz gamma=0. Wynik jest warunkowym dopasowaniem 8 parametrow lokalnych, nie ponowna identyfikacja wszystkich skladnikow.
+  trials_per_restart: 64
+  sampler_seeds: [179, 180]
+  simulation_seeds: [101, 202, 303]
+  objective: frozen_on_calib_from_pipeline_config
+  selection: minimum_training_distance_across_two_restarts
+  no_validation_based_refit: true
+evaluation:
+  primary: unchanged_training_objective_on_valid
+  independent_mc_seeds: [404, 505, 606, 707, 808, 909, 1010, 1111, 1212, 1313]
+  report_old_and_new_valid_separately: true
+  diagnostics: [coverage, delay_quantiles, increment_quantiles, loop_transfer, chronology, block_overlap, minimum_travel_frequency]
+  baseline_comparison: same_days_filters_seeds_and_chronological_equation
+  uncertainty: Monte_Carlo_variability_is_not_parameter_uncertainty

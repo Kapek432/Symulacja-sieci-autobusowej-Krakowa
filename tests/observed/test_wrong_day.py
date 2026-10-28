@@ -138,3 +138,24 @@ def test_classify_delays_thresholds() -> None:
     assert out["arr_good"].tolist() == [True, False, False, False]
     # odjazd moze byc dobry przy duzym "opoznieniu przyjazdu" (np. dlugie czekanie na petli)
     assert out["dep_good"].tolist() == [True, True, False, True]
+
+
+def test_actual_dates_across_dst_keep_night_trip_and_missing_values() -> None:
+    from krakbus.observed.wrong_day import actual_service_dates
+
+    events = pd.DataFrame(
+        {
+            "arr_ts": [
+                pd.Timestamp("2026-10-25T00:30:00Z").timestamp(),
+                pd.Timestamp("2026-10-25T01:30:00Z").timestamp(),
+                pd.Timestamp("2026-10-26T00:30:00Z").timestamp(),
+                float("nan"),
+            ],
+            "arr_s": [5400.0, 9000.0, 91800.0, 100.0],
+        },
+        index=[40, 10, 40, 7],
+    )
+    dates = actual_service_dates(events, TZ)
+    assert dates.index.equals(events.index)
+    assert dates.iloc[:3].tolist() == ["20261025"] * 3
+    assert pd.isna(dates.iloc[3])

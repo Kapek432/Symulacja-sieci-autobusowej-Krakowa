@@ -298,9 +298,13 @@ def assign_service_date(
     best_abs = pd.Series(np.inf, index=arr_ts.index)
     best_date = pd.Series(pd.NA, index=arr_ts.index, dtype="string")
     best_ref = pd.Series(np.nan, index=arr_ts.index)
+    # Okno zawiera niewiele dat, ale setki tysięcy obserwacji. Formatowanie unikalnych
+    # dni omija koszt strftime dla każdego wiersza, zachowując lokalną datę i indeks.
+    unique_dates = pd.Series(base.unique())
     # Ścisłe < zachowuje pierwszego kandydata przy remisie: dziś, następnie wczoraj, jutro.
     for k in (0, -1, 1):
-        cand = (base + pd.Timedelta(days=k)).dt.strftime("%Y%m%d")
+        shifted = unique_dates + pd.Timedelta(days=k)
+        cand = base.map(dict(zip(unique_dates, shifted.dt.strftime("%Y%m%d"))))
         ok = pd.MultiIndex.from_arrays([service_id.astype(str), cand]).isin(act_idx)
         ok &= sched_arr_s.notna().to_numpy() & service_id.notna().to_numpy()
         ref = gtfs_day_start(cand, tz)
@@ -308,6 +312,8 @@ def assign_service_date(
         better = ok & (dev < best_abs).to_numpy()
         best_abs = best_abs.mask(better, dev)
         best_ref = best_ref.mask(better, ref)
-        iso = (base + pd.Timedelta(days=k)).dt.strftime("%Y-%m-%d").astype("string")
+        iso = base.map(dict(zip(unique_dates, shifted.dt.strftime("%Y-%m-%d")))).astype(
+            "string"
+        )
         best_date = best_date.mask(better, iso)
     return best_date, best_ref

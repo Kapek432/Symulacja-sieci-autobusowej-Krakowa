@@ -1,6 +1,7 @@
 # Wyniki badań
 
 - [M3: kalibracja](WYNIKI_M3.md).
+- [Ponowne dopasowanie 179, dane do 27.10.2026](REKALIBRACJA_179_20261027.md) - wariant chronologiczny, odrębna migawka i jawne ograniczenia walidacji.
 - [M4: walidacja i rozszerzanie modelu](WYNIKI_M4.md).
 - [M5: scenariusze](WYNIKI_M5.md).
 

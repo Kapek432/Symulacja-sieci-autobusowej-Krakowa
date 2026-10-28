@@ -1,0 +1,434 @@
+unity_replay:
+  step_s: 5
+  geometry_tolerance_m: 100
+validation:
+  schema_version: 1
+  seeds:
+  - 404
+  - 505
+  - 606
+  - 707
+  - 808
+  - 909
+  - 1010
+  - 1111
+  - 1212
+  - 1313
+  bootstrap_seed: 1421
+  bootstrap_resamples: 1000
+  confidence: 0.95
+  min_n: 10
+  min_training_n: 30
+  window_s: 7200
+  coverage_target: 0.5
+  workers: 3
+  controls_per_pair: 5
+  control_frequency_tolerance: 0.2
+  block_min_windows: 5
+  shared_pairs_limit: 10
+  routes:
+  - '179'
+  - '169'
+  - '174'
+  - '173'
+  - '144'
+  - '124'
+  cohorts:
+    valid:
+    - '2026-10-06'
+    - '2026-10-08'
+    - '2026-10-14'
+    out_of_time: []
+    weekend: []
+    special: []
+  variants:
+  - m3
+  - schedule
+  - ar
+  - empirical
+  - no_chains
+  - no_u
+  - no_day_effect
+  - no_cross_route_blocks
+  - no_interactions
+  - m3_known_day
+  model_mode: temporal_route
+  calibration_days:
+  - '2026-10-05'
+  - '2026-10-07'
+  - '2026-10-09'
+  - '2026-10-12'
+  - '2026-10-13'
+  excluded_routes:
+  - '123'
+  - '138'
+  - '139'
+  - '194'
+  - '494'
+  - '704'
+data:
+  raw_dir: data/raw_A
+  processed_dir: data/processed/recalibration179-20261027
+  timezone: Europe/Warsaw
+events:
+  episode_gap_s: 600
+  unc_ok_s: 30
+  outlier_s: 1800
+  wrong_day_min_s: 43200
+chains:
+  l_min_s: 60
+days:
+  logger_gap_s: 120
+  service_hours:
+  - 5
+  - 23
+  max_gap_min: 30
+  min_events: 500
+  night_end_hour: 4
+  special_days_file: configs/special_days.yaml
+  split_file: configs/experiments/179_20261027/days_split.yaml
+  valid_fraction: 0.34
+unity_city:
+  corridor_margin_m: 300
+  overview_texture_size: 256
+  tile_size_m: 1000
+  source_margin_m: 16
+  source_dir: data/geoportal/city
+  snapshot_dir: data/osm/city
+  output_dir: unity/Assets/StreamingAssets/data/city_krakow
+  height_origin_m: 200.0
+  source_resolution_m:
+    nmt: 2
+    ortho: 1
+  download_workers: 4
+  source_timeout_s: 120
+  source_attempts: 3
+  levels:
+  - grid_size: 257
+    texture_size: 1024
+  - grid_size: 129
+    texture_size: 512
+  - grid_size: 65
+    texture_size: 256
+  - grid_size: 33
+    texture_size: 128
+  runtime:
+    texture_budget_mib: 256
+    geometry_budget_mib: 256
+    detail_tile_limit: 32
+    build_budget_ms: 4
+    lod_pixels:
+    - 512
+    - 256
+    - 128
+    hysteresis: 0.15
+    camera_settle_s: 0.2
+unity_terrain:
+  bbox:
+  - 565800
+  - 243600
+  - 566800
+  - 244600
+  input_dir: data/geoportal/rasters/179_muzeum
+  output_dir: unity/Assets/StreamingAssets/data/terrain_179
+  grid_size: 257
+  texture_size: 2048
+  height_origin_m: 200.0
+unity_osm:
+  pbf_url: https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf
+  pbf_path: data/osm/malopolskie-latest.osm.pbf
+  pbf_sha256: null
+  snapshot_dir: data/osm/179_muzeum
+  terrain_manifest: unity/Assets/StreamingAssets/data/terrain_179/terrain.json
+  output_dir: unity/Assets/StreamingAssets/data/osm_179
+  tile_size_m: 250
+  lane_width_m: 3.0
+  casing_m: 0.75
+  widths_m:
+    primary: 14
+    primary_link: 7
+    secondary: 11
+    secondary_link: 7
+    tertiary: 9
+    tertiary_link: 6
+    residential: 6
+    unclassified: 6
+    living_street: 5
+    service: 4
+    pedestrian: 4
+    platform: 3
+    footway: 2.2
+    cycleway: 2.2
+    steps: 2.2
+    path: 1.6
+unity_buildings:
+  dataset: Modele 3D budynkow LoD1 2024, powiat Krakow (1261)
+  url: https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/12/1261.zip
+  zip_path: data/geoportal/LoD1_Krakow_2024/1261.zip
+  zip_sha256: null
+  terrain_manifest: unity/Assets/StreamingAssets/data/terrain_179/terrain.json
+  output_dir: unity/Assets/StreamingAssets/data/buildings_179
+  tile_size_m: 250
+  base_margin_m: 0.2
+  rendering:
+    visibility_screen_height: 0.025
+    shadow_screen_height: 0.18
+    hysteresis_ratio: 0.8
+    update_interval_s: 0.1
+geoportal:
+  output_dir: data/geoportal/rasters
+  tile_size_m: 500
+  max_tiles: 100
+  max_tile_pixels: 4000000
+  max_response_bytes: 67108864
+  timeout_s: 45
+  attempts: 3
+  retry_delay_s: 1
+  layers:
+    nmt:
+      endpoint: https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModel
+      coverage: DTM_PL-EVRF2007-NH
+      format: image/x-aaigrid
+      resolution_m: 1
+      vertical_crs: PL-EVRF2007-NH
+    ortho:
+      endpoint: https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WCS/StandardResolution
+      coverage: Orthoimagery_StandardResolution
+      format: GEOTIFF
+      resolution_m: 0.5
+calibration:
+  quantiles:
+  - 0.1
+  - 0.5
+  - 0.9
+  - 0.95
+  reserve_bins_s:
+  - 0
+  - 600
+  - 1200
+  - 2400
+  ontime_tolerance_s: 60
+  min_n: 10
+  u_min_pairs: 5
+  fit:
+    bootstrap_replicates: 100
+    bootstrap_seed: 421
+    bootstrap_min_valid_fraction: 0.8
+    scale_floors:
+      s: 5.0
+      fraction: 0.05
+      correlation: 0.05
+    family_weights:
+      segment: 1.0
+      loop: 1.0
+      chain: 1.0
+      u: 1.0
+    seeds:
+    - 101
+    - 202
+    - 303
+    sampler_seed: 179
+    startup_trials: 10
+    default_trials: 64
+    bounds:
+      drift.poza:
+        low: -12.0
+        high: 12.0
+      drift.szczyt_rano:
+        low: -12.0
+        high: 12.0
+      drift.szczyt_pop:
+        low: -12.0
+        high: 12.0
+      eta.scale_s:
+        low: 1.0
+        high: 80.0
+        log: true
+      eta.df:
+        low: 2.1
+        high: 15.0
+        log: true
+      loop.l_min_s:
+        low: 0.0
+        high: 300.0
+      loop.delta_mean_s:
+        low: -120.0
+        high: 120.0
+      loop.delta_sd_s:
+        low: 0.0
+        high: 120.0
+  validation_routes:
+  - '194'
+  - '494'
+  - '139'
+  - '138'
+  - '123'
+  - '704'
+  groups:
+    sampler_seeds:
+    - 1317
+    - 1318
+    default_trials: 96
+    evaluation_seeds:
+    - 404
+    - 505
+    - 606
+    workers: 2
+  batch:
+    default_trials: 64
+    sampler_seed: 1417
+    workers: 3
+    min_observed_events: 200
+  leave_line_out:
+    seeds:
+    - 1501
+    - 1502
+    - 1503
+    min_bin_n: 10
+    position_bins: 5
+    headway_min_s: 180
+    headway_max_s: 3600
+    error_clip_s: 900
+  corridor:
+    routes:
+    - '179'
+    - '169'
+    - '174'
+    - '173'
+    - '144'
+    - '124'
+    default_trials: 30
+    sampler_seed: 517
+    global_bounds:
+      u.sigma_s:
+        low: 0.0
+        high: 40.0
+      u.rho:
+        low: 0.0
+        high: 0.95
+      day_effect_sd_s:
+        low: 0.0
+        high: 6.0
+  stability:
+    sampler_seeds:
+    - 517
+    - 518
+    - 519
+    trial_budgets:
+    - 32
+    - 64
+    evaluation_seeds:
+    - 404
+    - 505
+    - 606
+    late_window: 16
+    late_improvement_tol: 0.02
+    score_spread_tol: 0.1
+    global_parameter_span_tol: 0.2
+    boundary_fraction: 0.05
+  sensitivity:
+    nondegenerate_delta_sd_floor_s: 0.001
+    local_radius_fraction: 0.1
+    trajectories: 8
+    levels: 4
+    design_seed: 731
+    bootstrap_seed: 732
+    bootstrap_resamples: 1000
+    confidence: 0.95
+    workers: 3
+  sensitivity_stability:
+    top_k: 10
+  sobol:
+    base_samples: 128
+    design_seed: 951
+    bootstrap_seed: 952
+    bootstrap_resamples: 1000
+    confidence: 0.95
+    top_k: 6
+    mandatory:
+    - u.rho
+    - day_effect_sd_s
+    workers: 6
+  interactions:
+    excluded_routes:
+    - '194'
+    - '494'
+    - '139'
+    - '138'
+    - '123'
+    - '704'
+    window_s: 7200
+    min_group_n: 3
+    min_rows: 200
+    bootstrap_replicates: 1000
+    bootstrap_seed: 941
+    schedule_min_s: 180
+    schedule_max_s: 3600
+    error_clip_s: 900
+    dwell_max_s: 900
+    headway_max_s: 3600
+    short_headway_s: 120
+    blocking_gap_s: 30
+    control_gap_min_s: 120
+    control_gap_max_s: 600
+  interaction_fit:
+    sampler_seeds:
+    - 1117
+    - 1118
+    default_trials: 16
+    startup_trials: 5
+    gamma_bounds:
+      low: 0.0
+      high: 0.1
+    clearance_window_s: 20.0
+    blocking_gains:
+    - 0.0
+    - 0.1
+    - 0.25
+    - 0.5
+    - 1.0
+    evaluation_seeds:
+    - 404
+    - 505
+    - 606
+    workers: 4
+    material_improvement_fraction: 0.02
+  refinement:
+    sampler_seeds:
+    - 617
+    - 618
+    default_trials: 96
+    trial_budgets:
+    - 48
+    - 96
+    late_window: 24
+  expanded:
+    sampler_seeds:
+    - 1017
+    - 1018
+    default_trials: 128
+    trial_budgets:
+    - 64
+    - 128
+    late_window: 32
+  profiles:
+    restart_seeds:
+    - 817
+    - 818
+    trials: 48
+    late_window: 12
+    workers: 3
+    boundary_fraction: 0.05
+    late_improvement_tol: 0.02
+scenarios:
+  bootstrap_seed: 1421
+  bootstrap_resamples: 1000
+  confidence: 0.95
+  metrics:
+    min_n: 10
+    window_s: 7200
+    analysis_start_s: 18000
+    analysis_end_s: 82800
+    position_bins: 10
+    min_headway_s: 180
+    max_headway_s: 3600

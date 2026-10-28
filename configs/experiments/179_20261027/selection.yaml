@@ -1,0 +1,20 @@
+selection_rule: minimum training distance across two predeclared 64-trial restarts
+selected_sampler_seed: 179
+selected_trial: 55
+selected_model_sha256: 6f24a88105000bd3007a182f525e2f4821f7601fe0121f29ccb616dc191c183d
+n_active_features: 21
+runs:
+- sampler_seed: 179
+  n_trials: 64
+  best_trial: 55
+  best_value: 2.0806017097225715
+  baseline_value: 2.560305422690993
+  improvement: 0.4797037129684214
+  best_sha256: 6f24a88105000bd3007a182f525e2f4821f7601fe0121f29ccb616dc191c183d
+- sampler_seed: 180
+  n_trials: 64
+  best_trial: 50
+  best_value: 2.189292327010526
+  baseline_value: 2.560305422690993
+  improvement: 0.37101309568046714
+  best_sha256: 0564926dae0327fe804b77208148c8d88349b68565510b07b7f4b81116593e6c

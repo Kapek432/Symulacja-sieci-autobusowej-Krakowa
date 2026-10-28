@@ -137,3 +137,11 @@ Na samym 179 `u` zlewa się z `a` i `η` — wyróżnia je korelacja między lin
 - Gamma: warunkowe route/stop, cztery joby × 16, oraz porównanie wariantów blokowania. Maksimum zysku 1.23% < próg 2%; roboczo gamma=0/gain=0. **Nie wyznaczono CI gamma zgodnego z danymi**; zakres 0–0.1 do M5 jest eksploracją, nie przedziałem ufności. Stwierdzenie tego ograniczenia zastępuje pozorną precyzję.
 - Leave-line-out: 601872 zdarzenia MC, 48/48 route×day ze wsparciem, wszystkie 6 na calib/valid. Wynik `data/processed/calib/leave_line_out/m3-v1`, SHA `aac3c6db808deee5416cc8fa9e163b30cef0043e4e9e87ac84602fe95a5ab365`. Predykcje SHA `cc035ff5a6553570a2c95ad1289e85dc0f096f13476cd8d6d98292aa4d3cfca3` zapisane przed oceną opóźnień. Rejestr `loo_freeze.yaml` pozwala rozpocząć N, także 704 przeniesioną do batcha 3.
 - M4 pozostaje osobnym etapem: baseline'y, ablacje, CI całych dni, wzór korelacji i rzetelna ocena błędów poza treningiem. Nie dostrajano modelu po wynikach OOS.
+
+## Dodatkowy eksperyment chronological-v1 dla 179 - dane do 27.10.2026 (#66)
+
+- [x] Odrębne dane przetworzone, kontrola jakości/DST, zamrożony split 11 calib / 4 valid i protokół przed optymalizacją; stare M3-M5 pozostają bez zmian.
+- [x] Ponowne dopasowanie 8 parametrów lokalnych: dwa restarty po 64 triale, wybór na calib, minimum czasu odcinka 1 s zachowane w silnikach i kontrakcie fitu.
+- [x] Niezależna ocena valid i diagnostyka 10 seedów, ogonów, mediany, pętli, chronologii oraz częstości technicznego minimum; zapis konfiguracji i [raportu](../results/REKALIBRACJA_179_20261027.md).
+
+Ograniczenie: pełny score valid jest niedostępny przez dwie rzadkie cechy pętli (19/21 dostępnych), a wynik mediany i ogona jest mieszany. To kandydat warunkowy, bez automatycznej aktywacji; globalne składniki i gamma pozostają ustalone. Powyższe punkty potwierdzają wykonanie eksperymentu i jawnej oceny, nie udowodnienie przewagi ani identyfikacji parametrów. Dalsze niezależne dni i pełniejsze wsparcie pętli wymagają odrębnej oceny bez refitu na dotychczasowym valid.

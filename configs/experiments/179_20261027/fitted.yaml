@@ -1,0 +1,59 @@
+scopes:
+  179_recalibrated_c1_20261027:
+  - '179'
+periods:
+  szczyt_rano:
+  - 7
+  - 9
+  szczyt_pop:
+  - 15
+  - 18
+model:
+  drift_s_per_min:
+    szczyt_rano: 3.5
+    szczyt_pop: 4.5
+    poza: 3.0
+  day_effect_sd_s: 1.5219844308832202
+  u:
+    spatial: independent
+    window_s: 900
+    sigma_s: 26.944233466059703
+    rho: 0.7329296895039855
+  eta:
+    df: 3.0
+    scale_s: 15.0
+  loop:
+    l_min_s: 60.0
+    delta_mean_s: 20.0
+    delta_sd_s: 20.0
+  gamma: 0.0
+  routes:
+    '179':
+      drift_s_per_min:
+        szczyt_rano: 2.163714185555887
+        szczyt_pop: 9.286946678288109
+        poza: 11.98568471664413
+      eta:
+        df: 8.610912435059632
+        scale_s: 12.433979602553885
+      loop:
+        l_min_s: 119.4117096789313
+        delta_mean_s: 24.31718546044621
+        delta_sd_s: 36.82586815370476
+  min_travel_s: 1.0
+boundary: observed
+seed: 0
+calibration:
+  stage: route-local
+  best_trial: 55
+  value: 2.0806017097225715
+provenance:
+  experiment_id: 179-chronological-20261027-v1
+  data_cutoff: '2026-10-27'
+  training_snapshot_sha256: 71a99bdc705911f43b5b10859bd44c61395a8d32b0667537d315c1d3b9092aae
+  fit_prepared_sha256: e2b4ae8f1a5e1c6f0e568b72ad35feaa7ce035f8621bcffc0e09b4ba24640ea4
+  source_model_sha256: 6f24a88105000bd3007a182f525e2f4821f7601fe0121f29ccb616dc191c183d
+  selected_sampler_seed: 179
+  selected_trial: 55
+  selection: minimum training distance; validation not used
+  scope: conditional fit of eight local parameters; fixed M3 globals

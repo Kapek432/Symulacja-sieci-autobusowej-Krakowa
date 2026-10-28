@@ -31,6 +31,64 @@ Zasady:
 
 ---
 
+## 2026-10-28 - diagnoza celu, nowy pokaz 179 i materiały spotkania (M3/M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/66-recalibration-179`, baza `0246ab10`.
+
+Zrobione:
+
+- Rozłożono poprawę celu na cechy i rodziny wyłącznie na calib. Dodatkowe 10 seedów potwierdza niższą średnią odległość treningową (2,9062 -> 2,2528); około 90,53% pierwotnej poprawy pochodzi z korelacji łańcuchów i absorpcji w najdłuższym przedziale postoju. Skrypt odtworzenia: `uv run tools/calibration/diagnose_recalibration179.py --help`; szczegóły i pochodzenie w [raporcie](results/REKALIBRACJA_179_20261027.md) i [podsumowaniu gotowości](benchmarks/meeting_fit179_readiness_20261028.json).
+- Przygotowano osobny pokaz `BusReplayComparison179Calibrated`: GPS i DES z 26.10, okno 07:30-08:00, z góry ustalony seed 0, 15 torów każdej warstwy. Przycięcie eksportu zachowuje próbki potrzebne do interpolacji przy granicach okna oraz dokładne identyfikatory GTFS. Oryginalne sceny pozostają dostępne.
+- Po kontroli technicznej zaktualizowano [materiał dla prowadzącego](meetings/2026-10-30/README.md) i [notatki prezentera](meetings/2026-10-30/KONSPEKT.md), dodano wykres walidacji oraz przykłady zgodności i rozbieżności. Czasy, instrukcje pokazu i odnośniki do kodu pozostają w notatkach wewnętrznych.
+
+Decyzje:
+
+- Diagnoza wskazuje kompromis funkcji celu, bez podstaw do deklaracji poprawy całego rozkładu. Nie zmieniano celu, wag, granic ani wyboru modelu po valid; nowy model zachowuje jawny status kandydata. Pełny score valid nadal jest niedostępny (19/21 cech), a mediana i ogon dają mieszany wynik.
+- Duże dane, eksporty i logi pozostają lokalnie. Pokaz całego miasta zachowuje dzień 14.10; nie sugerujemy, że przedstawia tę samą dobę co porównanie 179.
+
+Sprawdzone:
+
+- Pełny zestaw Python: 575/575 w 96,19 s; Unity EditMode: 183/183. Ruff i formatowanie produkcyjnego Pythona, zmienionych testów i narzędzi przechodzą.
+- W działającym Unity sprawdzono zegar, pauzę, przewijanie, niezależne warstwy, skale autobusów, mapę, budynki i ponowne wczytanie kandydata. Skontrolowano także `BusReplayCity` (537 torów, 397 kafli, 91257 budynków). Brak nowych błędów lub ostrzeżeń od kursora kontrolnego; nie wykonywano nowego benchmarku FPS.
+- Niezależny przegląd eksportu i sceny nie wykazał usterek. Sprawdzono hashe pochodzenia, regresje interpolacji i identyfikatorów, odnośniki materiałów oraz zachowanie chronionych konfiguracji i lokalnych zasobów użytkownika.
+
+Otwarte / dalej:
+
+- Próba wystąpienia z zegarkiem i decyzja o commit/PR. Dalsze badanie funkcji celu wymaga osobnego protokołu oraz kolejnych, niewykorzystanych dni walidacji.
+
+## 2026-10-28 - ponowne dopasowanie 179 na danych do 27.10 (M3 #66)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/66-recalibration-179`, baza `0246ab10`.
+
+Zrobione:
+
+- Zmieniono datę odcięcia #66 na 27.10 i przygotowano osobny eksperyment chronological-v1. Przeliczono 16 zmienionych dni events/chains; hash manifestu `743870cd691c03a9`, osiem wersji GTFS i inwentaryzacja SHA 6485 plików. Nie nadpisywano historycznych danych przetworzonych, modeli ani splitu.
+- Zamrożono 11 dni calib (05/07/09/12/13/15/16/19/20/21/22.10) i 4 valid (06/08/14/26.10). Wykluczono 23.10 z luką 327,9 min, specjalny 25.10 i niekompletny 27.10. W nocnych raportach całej sieci z 25.10 wykryto przyszłe znaczniki pojazdów, w tym około godzinnego przesunięcia; brak tego problemu w odczytanych danych 179 i partycjach 26-27.10. #17 pozostaje osobną diagnozą, bez deklaracji zamknięcia.
+- Dopasowano 8 parametrów lokalnych, zachowując globalne u, efekt dnia i gamma=0 z jawnym uzasadnieniem. Dwa restarty po 64 COMPLETE; wybrano trial 55 samplera 179 wyłącznie według calib. Wynik 2,560305 -> 2,080602, poprawa treningowa 18,74%; drugi restart 2,189292.
+- Zapisano [raport](results/REKALIBRACJA_179_20261027.md), [podsumowanie JSON](benchmarks/recalibration_179_20261027.json), samowystarczalną konfigurację kandydata, protokół i podział w `configs/experiments/179_20261027/`, a także skrypt audytu i regresje. Duże wyniki i dane pozostają lokalnie.
+
+Decyzje:
+
+- Pełny wynik valid jest niedostępny: 19/21 cech ma wsparcie, ale najdłuższy przedział postoju ma tylko jedną parę wobec wymaganych 10. Zachowano `complete: false` i score null, bez zmiany celu lub wag po walidacji.
+- Wynik jest mieszany. Przy 10 niezależnych seedach na valid mediana symulowanego opóźnienia pogarsza się (197,1 -> 205,6 s wobec obserwowanych 142 s), a kwantyl 0,95 poprawia (501,4 -> 561,2 s wobec 623 s). Nowy model pozostaje kandydatem, bez automatycznej aktywacji w rejestrze lub Unity. Dryf poza szczytem dochodzi do granicy, a liczba odcinków przy technicznym minimum rośnie; nie deklarujemy identyfikowalności ani zbieżności.
+- Przygotowanie przyspieszono przez formatowanie unikalnych lokalnych dat, bez zmiany interpretacji epok i DST. Nie korygowano surowej anomalii z 25.10 przesunięciem wszystkich znaczników.
+
+Sprawdzone:
+
+- `UV_CACHE_DIR=/tmp/krakbus57-uv uv run --no-sync pytest -q`: 572/572 w 95,40 s; Ruff src/tests oraz skryptu audytu i kontrola formatowania zmienionych plików przechodzą.
+- W 10 000 przypisaniach dat wyniki przed/po identyczne, czas 4,138 -> 0,01484 s; osobna operacja faktycznych dat 1,366 -> 0,00394 s. Pełne tabele 12.10 zgodne: 149 186 zdarzeń i 8984 wiersze chains. Niezależny przegląd poprawki dat bez usterek.
+- Calib: 11 dni x 3 seedy; valid: 4 dni x 10 niezależnych seedów. Zero odcinków poniżej 1 s, ujemnych postojów i nakładających się sąsiednich wybranych kursów bloku. Minimum osiąga 1247/190 773 odcinków calib i 1577/231 240 valid, odpowiednio 0,654% i 0,682%.
+- Fast/SimPy dla 26.10, seedu 0 i obu modeli: maksymalny błąd zapisanych epok 2,3842e-7 s. Wznowienie fitu odrzuca zmianę minimum i SHA wejść bez zmiany plików wyniku; SHA zamrożonej walidacji poprawne. Historyczne konfiguracje, TEMAT.md i oba lokalne assety Unity zachowane.
+- Niezależny przegląd eksperymentu potwierdził podział bez przecieku, wybór minimum treningowego, zgodność hashy, statystyk i konfiguracji wybranego modelu; bez znalezionych blokujących usterek. Nie odtwarzał całego ingestu ani 128 triali.
+
+Otwarte / dalej:
+
+- Przegląd/scalenie zmian i ewentualny PR na polecenie użytkownika. Do pełniejszej oceny potrzebne są dalsze niezależne dni, zwłaszcza wsparcie rzadkich długich postojów. Nowego fitu nie należy przedstawiać jako potwierdzonej poprawy poza treningiem. Aktualizacja demonstracji pozostaje poza #66.
+
 ## 2026-10-26 - docstringi Google i objaśnienia obliczeń (M7)
 
 **Kto:** Kacper Lipiec

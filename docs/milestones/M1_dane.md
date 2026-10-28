@@ -133,6 +133,8 @@ Zrobione 16.10: `src/krakbus/observed/chains.py`, wynik `data/processed/chains/Y
 
 ## Pułapki
 
+Kontrola danych dla #66 (27-28.10.2026) wykryła przyszłe znaczniki `veh_ts` w nocnych raportach całej sieci z 25.10, w tym przesunięcie około godziny. Dzień pozostaje specjalny i wykluczony; w skontrolowanych danych 179 i partycjach 26-27.10 nie znaleziono tej anomalii. Szczegóły są w [raporcie ponownego dopasowania](../results/REKALIBRACJA_179_20261027.md). To dowód do dalszej diagnozy #17, bez odhaczania jego pełnego zakresu.
+
 - Sam weekend z „dobrym” `z_rozkladem` nie ratuje dni roboczych sprzed zmiany ZIP.
 - Pooling dni przed naprawą GTFS zafałszuje dryf i pętlę.
 - 704 ma krótkie zapasy — nie uśredniać wniosków o przenoszeniu tylko po 179.

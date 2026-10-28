@@ -1,0 +1,1567 @@
+{
+  "experiment_id": "179-chronological-20261027-v1",
+  "data_cutoff": "2026-10-27",
+  "execution_dates": [
+    "2026-10-27",
+    "2026-10-28"
+  ],
+  "status": "conditional_candidate_validation_incomplete",
+  "preparation": {
+    "snapshot": "data/processed/recalibration179-20261027/calib/179-chronological-20261027-v1",
+    "snapshot_sha256": "71a99bdc705911f43b5b10859bd44c61395a8d32b0667537d315c1d3b9092aae",
+    "split_id": "s-a83ceca9f57910dd",
+    "raw_inventory_sha256": "89018ea5e9dfe3e53a2f365fa44b4765f21da525e7f23f0e33ad90c46611db6e",
+    "processed_manifest_sha256": "09064b4e250ad102120ce71b4fc4ccff58ee9d9a8fe10a9f336628cfbdc87f6d",
+    "manifest_hash": "743870cd691c03a9"
+  },
+  "selection": {
+    "selection_rule": "minimum training distance across two predeclared 64-trial restarts",
+    "selected_sampler_seed": 179,
+    "selected_trial": 55,
+    "selected_model_sha256": "6f24a88105000bd3007a182f525e2f4821f7601fe0121f29ccb616dc191c183d",
+    "n_active_features": 21,
+    "runs": [
+      {
+        "sampler_seed": 179,
+        "n_trials": 64,
+        "best_trial": 55,
+        "best_value": 2.0806017097225715,
+        "baseline_value": 2.560305422690993,
+        "improvement": 0.4797037129684214,
+        "best_sha256": "6f24a88105000bd3007a182f525e2f4821f7601fe0121f29ccb616dc191c183d"
+      },
+      {
+        "sampler_seed": 180,
+        "n_trials": 64,
+        "best_trial": 50,
+        "best_value": 2.189292327010526,
+        "baseline_value": 2.560305422690993,
+        "improvement": 0.37101309568046714,
+        "best_sha256": "0564926dae0327fe804b77208148c8d88349b68565510b07b7f4b81116593e6c"
+      }
+    ]
+  },
+  "fitted_config_sha256": "93fab463fa983ee4343e4ad99d2b36f7a22cb51ae84370c69fb5b58f9452c917",
+  "fit_prepared_sha256": "e2b4ae8f1a5e1c6f0e568b72ad35feaa7ce035f8621bcffc0e09b4ba24640ea4",
+  "validation_snapshot_sha256": "4016a6d765696a1c9c99cbf8f9f549c461dea2b18e360edc03f23ffc165034fa",
+  "audit_summary_sha256": "aaf60cf2ba600cbb3de8938b11fb7a0fde4db877f7013738fafc51a382a820ad",
+  "primary_validation": {
+    "active_features": 21,
+    "baseline_distance": null,
+    "complete": false,
+    "conditional_boundary": "observed",
+    "coverage": {
+      "ambiguous_trips": 272,
+      "chains_rejected": 32836,
+      "days": 4,
+      "loops": 619,
+      "segments": 20113
+    },
+    "days": [
+      "2026-10-06",
+      "2026-10-08",
+      "2026-10-14",
+      "2026-10-26"
+    ],
+    "fit_selection": {
+      "baseline_value": 2.560305422690993,
+      "best_trial": 55,
+      "best_value": 2.0806017097225715,
+      "improvement": 0.4797037129684214,
+      "n_trials": 64
+    },
+    "fitted_distance": null,
+    "missing": {
+      "baseline": [
+        "loop/179/3/absorption",
+        "loop/179/3/ontime"
+      ],
+      "fitted": [
+        "loop/179/3/absorption",
+        "loop/179/3/ontime"
+      ],
+      "observed": [
+        "loop/179/3/absorption",
+        "loop/179/3/ontime"
+      ]
+    },
+    "partition": "valid",
+    "route": "179",
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  },
+  "validation_feature_comparison": [
+    {
+      "feature": "chain/179/correlation",
+      "calib_observed": 0.2788875631,
+      "n": 1679,
+      "n_days": 11,
+      "unit": "correlation",
+      "bootstrap_valid": 1.0,
+      "scale": 0.0588126307,
+      "family": "chain",
+      "weight": 0.3333333333,
+      "observed": 0.2039698498,
+      "baseline": 0.1643815119,
+      "fitted": 0.2667189108,
+      "valid_n": 619,
+      "valid_n_days": 4,
+      "baseline_error": 0.6731264612,
+      "fitted_error": 1.0669317171
+    },
+    {
+      "feature": "loop/179/0/absorption",
+      "calib_observed": 315.0,
+      "n": 365,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": 315.0,
+      "baseline": 289.2485246601,
+      "fitted": 300.5882903211,
+      "valid_n": 131,
+      "valid_n_days": 4,
+      "baseline_error": 5.150295068,
+      "fitted_error": 2.8823419358
+    },
+    {
+      "feature": "loop/179/0/ontime",
+      "calib_observed": 0.4273972603,
+      "n": 365,
+      "n_days": 11,
+      "unit": "fraction",
+      "bootstrap_valid": 1.0,
+      "scale": 0.05,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": 0.4961832061,
+      "baseline": 0.6005089059,
+      "fitted": 0.417302799,
+      "valid_n": 131,
+      "valid_n_days": 4,
+      "baseline_error": 2.0865139949,
+      "fitted_error": 1.5776081425
+    },
+    {
+      "feature": "loop/179/1/absorption",
+      "calib_observed": 487.0,
+      "n": 659,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 12.0180461949,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": 467.0,
+      "baseline": 364.568256273,
+      "fitted": 356.8904727928,
+      "valid_n": 242,
+      "valid_n_days": 4,
+      "baseline_error": 8.5231610917,
+      "fitted_error": 9.1620156406
+    },
+    {
+      "feature": "loop/179/1/ontime",
+      "calib_observed": 0.7389984825,
+      "n": 659,
+      "n_days": 11,
+      "unit": "fraction",
+      "bootstrap_valid": 1.0,
+      "scale": 0.05,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": 0.7190082645,
+      "baseline": 0.7314049587,
+      "fitted": 0.8195592287,
+      "valid_n": 242,
+      "valid_n_days": 4,
+      "baseline_error": 0.2479338843,
+      "fitted_error": 2.0110192837
+    },
+    {
+      "feature": "loop/179/2/absorption",
+      "calib_observed": 413.0,
+      "n": 639,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 17.3146198516,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": 427.0,
+      "baseline": 358.9342939312,
+      "fitted": 409.8465688381,
+      "valid_n": 245,
+      "valid_n_days": 4,
+      "baseline_error": 3.9311117802,
+      "fitted_error": 0.9906906019
+    },
+    {
+      "feature": "loop/179/2/ontime",
+      "calib_observed": 0.799687011,
+      "n": 639,
+      "n_days": 11,
+      "unit": "fraction",
+      "bootstrap_valid": 1.0,
+      "scale": 0.05,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": 0.812244898,
+      "baseline": 0.7333333333,
+      "fitted": 0.8204081633,
+      "valid_n": 245,
+      "valid_n_days": 4,
+      "baseline_error": 1.5782312925,
+      "fitted_error": 0.1632653061
+    },
+    {
+      "feature": "loop/179/3/absorption",
+      "calib_observed": 178.5,
+      "n": 16,
+      "n_days": 9,
+      "unit": "s",
+      "bootstrap_valid": 0.97,
+      "scale": 45.4618788797,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": null,
+      "baseline": null,
+      "fitted": null,
+      "valid_n": 1,
+      "valid_n_days": 1,
+      "baseline_error": null,
+      "fitted_error": null
+    },
+    {
+      "feature": "loop/179/3/ontime",
+      "calib_observed": 0.6875,
+      "n": 16,
+      "n_days": 9,
+      "unit": "fraction",
+      "bootstrap_valid": 0.97,
+      "scale": 0.1031018796,
+      "family": "loop",
+      "weight": 0.0416666667,
+      "observed": null,
+      "baseline": null,
+      "fitted": null,
+      "valid_n": 1,
+      "valid_n_days": 1,
+      "baseline_error": null,
+      "fitted_error": null
+    },
+    {
+      "feature": "segment/179/poza/q0.1",
+      "calib_observed": -50.0,
+      "n": 37459,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": -50.0,
+      "baseline": -20.5704186026,
+      "fitted": -22.8804670922,
+      "valid_n": 13825,
+      "valid_n_days": 4,
+      "baseline_error": 5.8859162795,
+      "fitted_error": 5.4239065816
+    },
+    {
+      "feature": "segment/179/poza/q0.5",
+      "calib_observed": -8.0,
+      "n": 37459,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": -8.0,
+      "baseline": 15.77631928,
+      "fitted": 17.038437771,
+      "valid_n": 13825,
+      "valid_n_days": 4,
+      "baseline_error": 4.755263856,
+      "fitted_error": 5.0076875542
+    },
+    {
+      "feature": "segment/179/poza/q0.9",
+      "calib_observed": 35.0,
+      "n": 37459,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": 35.0,
+      "baseline": 53.1920788292,
+      "fitted": 58.0291456143,
+      "valid_n": 13825,
+      "valid_n_days": 4,
+      "baseline_error": 3.6384157658,
+      "fitted_error": 4.6058291229
+    },
+    {
+      "feature": "segment/179/poza/q0.95",
+      "calib_observed": 53.0,
+      "n": 37459,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": 52.0,
+      "baseline": 63.8744094968,
+      "fitted": 69.9050222883,
+      "valid_n": 13825,
+      "valid_n_days": 4,
+      "baseline_error": 2.3748818994,
+      "fitted_error": 3.5810044577
+    },
+    {
+      "feature": "segment/179/szczyt_pop/q0.1",
+      "calib_observed": -54.0,
+      "n": 10418,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": -52.0,
+      "baseline": -27.1834386693,
+      "fitted": -26.3108381985,
+      "valid_n": 3761,
+      "valid_n_days": 4,
+      "baseline_error": 4.9633122661,
+      "fitted_error": 5.1378323603
+    },
+    {
+      "feature": "segment/179/szczyt_pop/q0.5",
+      "calib_observed": -7.0,
+      "n": 10418,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": -6.0,
+      "baseline": 10.644948587,
+      "fitted": 15.5486739363,
+      "valid_n": 3761,
+      "valid_n_days": 4,
+      "baseline_error": 3.3289897174,
+      "fitted_error": 4.3097347873
+    },
+    {
+      "feature": "segment/179/szczyt_pop/q0.9",
+      "calib_observed": 51.0,
+      "n": 10418,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": 51.0,
+      "baseline": 45.6396452953,
+      "fitted": 56.2338678892,
+      "valid_n": 3761,
+      "valid_n_days": 4,
+      "baseline_error": 1.0720709409,
+      "fitted_error": 1.0467735778
+    },
+    {
+      "feature": "segment/179/szczyt_pop/q0.95",
+      "calib_observed": 83.0,
+      "n": 10418,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": 79.0,
+      "baseline": 55.1631629414,
+      "fitted": 66.8824855112,
+      "valid_n": 3761,
+      "valid_n_days": 4,
+      "baseline_error": 4.7673674117,
+      "fitted_error": 2.4235028978
+    },
+    {
+      "feature": "segment/179/szczyt_rano/q0.1",
+      "calib_observed": -58.0,
+      "n": 6868,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": -59.0,
+      "baseline": -23.1230482116,
+      "fitted": -36.2820323787,
+      "valid_n": 2527,
+      "valid_n_days": 4,
+      "baseline_error": 7.1753903577,
+      "fitted_error": 4.5435935243
+    },
+    {
+      "feature": "segment/179/szczyt_rano/q0.5",
+      "calib_observed": -8.0,
+      "n": 6868,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": -10.0,
+      "baseline": 14.1032954943,
+      "fitted": 4.3372610661,
+      "valid_n": 2527,
+      "valid_n_days": 4,
+      "baseline_error": 4.8206590989,
+      "fitted_error": 2.8674522132
+    },
+    {
+      "feature": "segment/179/szczyt_rano/q0.9",
+      "calib_observed": 44.0,
+      "n": 6868,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": 42.0,
+      "baseline": 50.2235361018,
+      "fitted": 42.6576613335,
+      "valid_n": 2527,
+      "valid_n_days": 4,
+      "baseline_error": 1.6447072204,
+      "fitted_error": 0.1315322667
+    },
+    {
+      "feature": "segment/179/szczyt_rano/q0.95",
+      "calib_observed": 73.0,
+      "n": 6868,
+      "n_days": 11,
+      "unit": "s",
+      "bootstrap_valid": 1.0,
+      "scale": 5.0,
+      "family": "segment",
+      "weight": 0.0277777778,
+      "observed": 70.7,
+      "baseline": 61.669901925,
+      "fitted": 54.2452622984,
+      "valid_n": 2527,
+      "valid_n_days": 4,
+      "baseline_error": 1.806019615,
+      "fitted_error": 3.2909475403
+    }
+  ],
+  "cohorts": {
+    "valid_all": {
+      "observed": {
+        "n_arrivals": 20968,
+        "delay_quantiles_s": {
+          "0.1": 14.0,
+          "0.5": 142.0,
+          "0.9": 465.0,
+          "0.95": 623.0,
+          "0.99": 955.0
+        },
+        "delay_mean_s": 200.98802937809995,
+        "p_delay_over_300s": 0.22248187714612744,
+        "features": [
+          {
+            "feature": "chain/179/correlation",
+            "value": 0.2039698498,
+            "n": 619,
+            "n_days": 4,
+            "unit": "correlation"
+          },
+          {
+            "feature": "loop/179/0/absorption",
+            "value": 315.0,
+            "n": 131,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/0/ontime",
+            "value": 0.4961832061,
+            "n": 131,
+            "n_days": 4,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/1/absorption",
+            "value": 467.0,
+            "n": 242,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/1/ontime",
+            "value": 0.7190082645,
+            "n": 242,
+            "n_days": 4,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/2/absorption",
+            "value": 427.0,
+            "n": 245,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/2/ontime",
+            "value": 0.812244898,
+            "n": 245,
+            "n_days": 4,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/3/absorption",
+            "value": null,
+            "n": 1,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/3/ontime",
+            "value": null,
+            "n": 1,
+            "n_days": 1,
+            "unit": "fraction"
+          },
+          {
+            "feature": "segment/179/poza/q0.1",
+            "value": -50.0,
+            "n": 13825,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.5",
+            "value": -8.0,
+            "n": 13825,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.9",
+            "value": 35.0,
+            "n": 13825,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.95",
+            "value": 52.0,
+            "n": 13825,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.1",
+            "value": -52.0,
+            "n": 3761,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.5",
+            "value": -6.0,
+            "n": 3761,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.9",
+            "value": 51.0,
+            "n": 3761,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.95",
+            "value": 79.0,
+            "n": 3761,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.1",
+            "value": -59.0,
+            "n": 2527,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.5",
+            "value": -10.0,
+            "n": 2527,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.9",
+            "value": 42.0,
+            "n": 2527,
+            "n_days": 4,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.95",
+            "value": 70.7,
+            "n": 2527,
+            "n_days": 4,
+            "unit": "s"
+          }
+        ]
+      },
+      "variants": {
+        "baseline": {
+          "delay_quantiles_s": {
+            "0.1": {
+              "mean": 32.55743573722755,
+              "mc_sd": 10.855958514845497
+            },
+            "0.5": {
+              "mean": 197.0618638913973,
+              "mc_sd": 14.087221281621963
+            },
+            "0.9": {
+              "mean": 433.16572482812296,
+              "mc_sd": 20.748745027656984
+            },
+            "0.95": {
+              "mean": 501.3649292848903,
+              "mc_sd": 24.03582524796496
+            },
+            "0.99": {
+              "mean": 626.0889876939852,
+              "mc_sd": 31.470823493431222
+            }
+          },
+          "chronology": {
+            "segments": 231240,
+            "at_1s": 780,
+            "below_1s": 0,
+            "negative_dwell": 0,
+            "block_pairs": 9240,
+            "block_overlap": 0
+          }
+        },
+        "fitted": {
+          "delay_quantiles_s": {
+            "0.1": {
+              "mean": 21.814849474637363,
+              "mc_sd": 9.002790891925542
+            },
+            "0.5": {
+              "mean": 205.59692860413756,
+              "mc_sd": 15.614281628386099
+            },
+            "0.9": {
+              "mean": 480.146289459555,
+              "mc_sd": 24.761314057323492
+            },
+            "0.95": {
+              "mean": 561.2073184568907,
+              "mc_sd": 27.31263798262171
+            },
+            "0.99": {
+              "mean": 723.1015516701228,
+              "mc_sd": 40.80945006424717
+            }
+          },
+          "chronology": {
+            "segments": 231240,
+            "at_1s": 1577,
+            "below_1s": 0,
+            "negative_dwell": 0,
+            "block_pairs": 9240,
+            "block_overlap": 0
+          }
+        }
+      }
+    },
+    "valid_historical": {
+      "observed": {
+        "n_arrivals": 15751,
+        "delay_quantiles_s": {
+          "0.1": 12.0,
+          "0.5": 136.0,
+          "0.9": 439.0,
+          "0.95": 593.5,
+          "0.99": 912.5
+        },
+        "delay_mean_s": 190.30531394832073,
+        "p_delay_over_300s": 0.20500285696146275,
+        "features": [
+          {
+            "feature": "chain/179/correlation",
+            "value": 0.185160151,
+            "n": 463,
+            "n_days": 3,
+            "unit": "correlation"
+          },
+          {
+            "feature": "loop/179/0/absorption",
+            "value": 321.0,
+            "n": 101,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/0/ontime",
+            "value": 0.495049505,
+            "n": 101,
+            "n_days": 3,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/1/absorption",
+            "value": 458.5,
+            "n": 178,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/1/ontime",
+            "value": 0.7528089888,
+            "n": 178,
+            "n_days": 3,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/2/absorption",
+            "value": 408.0,
+            "n": 183,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/2/ontime",
+            "value": 0.825136612,
+            "n": 183,
+            "n_days": 3,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/3/absorption",
+            "value": null,
+            "n": 1,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/3/ontime",
+            "value": null,
+            "n": 1,
+            "n_days": 1,
+            "unit": "fraction"
+          },
+          {
+            "feature": "segment/179/poza/q0.1",
+            "value": -49.0,
+            "n": 10353,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.5",
+            "value": -8.0,
+            "n": 10353,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.9",
+            "value": 35.0,
+            "n": 10353,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.95",
+            "value": 54.0,
+            "n": 10353,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.1",
+            "value": -52.0,
+            "n": 2845,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.5",
+            "value": -7.0,
+            "n": 2845,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.9",
+            "value": 48.0,
+            "n": 2845,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.95",
+            "value": 77.0,
+            "n": 2845,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.1",
+            "value": -59.0,
+            "n": 1891,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.5",
+            "value": -11.0,
+            "n": 1891,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.9",
+            "value": 40.0,
+            "n": 1891,
+            "n_days": 3,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.95",
+            "value": 65.0,
+            "n": 1891,
+            "n_days": 3,
+            "unit": "s"
+          }
+        ]
+      },
+      "variants": {
+        "baseline": {
+          "delay_quantiles_s": {
+            "0.1": {
+              "mean": 31.761734701988825,
+              "mc_sd": 12.159960447866832
+            },
+            "0.5": {
+              "mean": 196.9380591952135,
+              "mc_sd": 16.394744551387603
+            },
+            "0.9": {
+              "mean": 431.88029528238985,
+              "mc_sd": 27.122315098303766
+            },
+            "0.95": {
+              "mean": 499.32065681036073,
+              "mc_sd": 30.11871483960675
+            },
+            "0.99": {
+              "mean": 625.8330289239614,
+              "mc_sd": 40.09181868716426
+            }
+          },
+          "chronology": {
+            "segments": 173430,
+            "at_1s": 587,
+            "below_1s": 0,
+            "negative_dwell": 0,
+            "block_pairs": 6930,
+            "block_overlap": 0
+          }
+        },
+        "fitted": {
+          "delay_quantiles_s": {
+            "0.1": {
+              "mean": 20.77786840452209,
+              "mc_sd": 11.603373503931822
+            },
+            "0.5": {
+              "mean": 205.1278276056865,
+              "mc_sd": 17.417397410405822
+            },
+            "0.9": {
+              "mean": 480.9619650602214,
+              "mc_sd": 25.944498515236955
+            },
+            "0.95": {
+              "mean": 562.8320919578533,
+              "mc_sd": 28.01945137116244
+            },
+            "0.99": {
+              "mean": 724.3734217677617,
+              "mc_sd": 40.04960317687704
+            }
+          },
+          "chronology": {
+            "segments": 173430,
+            "at_1s": 1221,
+            "below_1s": 0,
+            "negative_dwell": 0,
+            "block_pairs": 6930,
+            "block_overlap": 0
+          }
+        }
+      }
+    },
+    "valid_new": {
+      "observed": {
+        "n_arrivals": 5217,
+        "delay_quantiles_s": {
+          "0.1": 22.0,
+          "0.5": 162.0,
+          "0.9": 531.4000000000005,
+          "0.95": 700.1999999999998,
+          "0.99": 1093.0
+        },
+        "delay_mean_s": 233.2409430707303,
+        "p_delay_over_300s": 0.275253977381637,
+        "features": [
+          {
+            "feature": "chain/179/correlation",
+            "value": 0.2690982136,
+            "n": 156,
+            "n_days": 1,
+            "unit": "correlation"
+          },
+          {
+            "feature": "loop/179/0/absorption",
+            "value": 297.0,
+            "n": 30,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/0/ontime",
+            "value": 0.5,
+            "n": 30,
+            "n_days": 1,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/1/absorption",
+            "value": 495.5,
+            "n": 64,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/1/ontime",
+            "value": 0.625,
+            "n": 64,
+            "n_days": 1,
+            "unit": "fraction"
+          },
+          {
+            "feature": "loop/179/2/absorption",
+            "value": 491.5,
+            "n": 62,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "loop/179/2/ontime",
+            "value": 0.7741935484,
+            "n": 62,
+            "n_days": 1,
+            "unit": "fraction"
+          },
+          {
+            "feature": "segment/179/poza/q0.1",
+            "value": -51.0,
+            "n": 3472,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.5",
+            "value": -8.0,
+            "n": 3472,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.9",
+            "value": 34.0,
+            "n": 3472,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/poza/q0.95",
+            "value": 47.45,
+            "n": 3472,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.1",
+            "value": -51.0,
+            "n": 916,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.5",
+            "value": -4.0,
+            "n": 916,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.9",
+            "value": 54.0,
+            "n": 916,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_pop/q0.95",
+            "value": 88.25,
+            "n": 916,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.1",
+            "value": -58.0,
+            "n": 636,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.5",
+            "value": -7.0,
+            "n": 636,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.9",
+            "value": 49.0,
+            "n": 636,
+            "n_days": 1,
+            "unit": "s"
+          },
+          {
+            "feature": "segment/179/szczyt_rano/q0.95",
+            "value": 79.25,
+            "n": 636,
+            "n_days": 1,
+            "unit": "s"
+          }
+        ]
+      },
+      "variants": {
+        "baseline": {
+          "delay_quantiles_s": {
+            "0.1": {
+              "mean": 37.399180524546765,
+              "mc_sd": 17.607581424132388
+            },
+            "0.5": {
+              "mean": 199.3181519960294,
+              "mc_sd": 28.176481591678236
+            },
+            "0.9": {
+              "mean": 431.31698235102493,
+              "mc_sd": 35.78743491493711
+            },
+            "0.95": {
+              "mean": 499.6003871490787,
+              "mc_sd": 35.622865281146694
+            },
+            "0.99": {
+              "mean": 615.467339619749,
+              "mc_sd": 34.52035292849463
+            }
+          },
+          "chronology": {
+            "segments": 57810,
+            "at_1s": 193,
+            "below_1s": 0,
+            "negative_dwell": 0,
+            "block_pairs": 2310,
+            "block_overlap": 0
+          }
+        },
+        "fitted": {
+          "delay_quantiles_s": {
+            "0.1": {
+              "mean": 26.740364931818682,
+              "mc_sd": 15.221820846267677
+            },
+            "0.5": {
+              "mean": 208.15863316054316,
+              "mc_sd": 29.540721809143204
+            },
+            "0.9": {
+              "mean": 475.3596952433647,
+              "mc_sd": 49.36638055747715
+            },
+            "0.95": {
+              "mean": 554.1200477862326,
+              "mc_sd": 58.27643575486346
+            },
+            "0.99": {
+              "mean": 705.2687769466191,
+              "mc_sd": 71.38543179015711
+            }
+          },
+          "chronology": {
+            "segments": 57810,
+            "at_1s": 356,
+            "below_1s": 0,
+            "negative_dwell": 0,
+            "block_pairs": 2310,
+            "block_overlap": 0
+          }
+        }
+      }
+    }
+  },
+  "training_chronology": {
+    "baseline": {
+      "segments": 190773,
+      "at_1s": 647,
+      "below_1s": 0,
+      "negative_dwell": 0,
+      "block_pairs": 7623,
+      "block_overlap": 0
+    },
+    "fitted": {
+      "segments": 190773,
+      "at_1s": 1247,
+      "below_1s": 0,
+      "negative_dwell": 0,
+      "block_pairs": 7623,
+      "block_overlap": 0
+    }
+  },
+  "engine_equivalence": [
+    {
+      "variant": "baseline",
+      "day": "2026-10-26",
+      "seed": 0,
+      "max_timestamp_difference_s": 2.384185791015625e-07
+    },
+    {
+      "variant": "fitted",
+      "day": "2026-10-26",
+      "seed": 0,
+      "max_timestamp_difference_s": 2.384185791015625e-07
+    }
+  ],
+  "raw_clock_audit": [
+    {
+      "utc_partition": "2026-10-24",
+      "scope": "city",
+      "n": 3121980,
+      "median_age_s": 11.141907572746277,
+      "min_age_s": -13.656264305114746,
+      "future_over_60_s": 0,
+      "future_near_hour": 0
+    },
+    {
+      "utc_partition": "2026-10-24",
+      "scope": "179",
+      "n": 53171,
+      "median_age_s": 11.48073673248291,
+      "min_age_s": -10.656264305114746,
+      "future_over_60_s": 0,
+      "future_near_hour": 0
+    },
+    {
+      "utc_partition": "2026-10-25",
+      "scope": "city",
+      "n": 3148164,
+      "median_age_s": 11.233927011489868,
+      "min_age_s": -3598.0986456871033,
+      "future_over_60_s": 22642,
+      "future_near_hour": 17061
+    },
+    {
+      "utc_partition": "2026-10-25",
+      "scope": "179",
+      "n": 52646,
+      "median_age_s": 11.432051181793213,
+      "min_age_s": -21.69049644470215,
+      "future_over_60_s": 0,
+      "future_near_hour": 0
+    },
+    {
+      "utc_partition": "2026-10-26",
+      "scope": "city",
+      "n": 5539574,
+      "median_age_s": 11.83869218826294,
+      "min_age_s": -17.396828651428223,
+      "future_over_60_s": 0,
+      "future_near_hour": 0
+    },
+    {
+      "utc_partition": "2026-10-26",
+      "scope": "179",
+      "n": 150538,
+      "median_age_s": 12.163856148719788,
+      "min_age_s": -11.396828651428223,
+      "future_over_60_s": 0,
+      "future_near_hour": 0
+    },
+    {
+      "utc_partition": "2026-10-27",
+      "scope": "city",
+      "n": 5391107,
+      "median_age_s": 12.100032567977905,
+      "min_age_s": -0.01006007194519043,
+      "future_over_60_s": 0,
+      "future_near_hour": 0
+    },
+    {
+      "utc_partition": "2026-10-27",
+      "scope": "179",
+      "n": 141509,
+      "median_age_s": 12.508538722991943,
+      "min_age_s": 2.227174997329712,
+      "future_over_60_s": 0,
+      "future_near_hour": 0
+    }
+  ],
+  "days": [
+    {
+      "day": "2026-10-04",
+      "status": "gap",
+      "reason": "przerwa 1080.0 min",
+      "n_events": 9,
+      "n_trips": 1,
+      "n_vehicles": 1,
+      "n_arr_good": 9,
+      "arr_delay_median_s": 161.0,
+      "arr_delay_q95_s": 287.4,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-05",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5566,
+      "n_trips": 241,
+      "n_vehicles": 18,
+      "n_arr_good": 5312,
+      "arr_delay_median_s": 134.0,
+      "arr_delay_q95_s": 473.0,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-06",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5601,
+      "n_trips": 243,
+      "n_vehicles": 21,
+      "n_arr_good": 5327,
+      "arr_delay_median_s": 139.0,
+      "arr_delay_q95_s": 605.0,
+      "role": "valid"
+    },
+    {
+      "day": "2026-10-07",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5688,
+      "n_trips": 245,
+      "n_vehicles": 17,
+      "n_arr_good": 5414,
+      "arr_delay_median_s": 152.0,
+      "arr_delay_q95_s": 500.0,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-08",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5559,
+      "n_trips": 238,
+      "n_vehicles": 16,
+      "n_arr_good": 5315,
+      "arr_delay_median_s": 156.0,
+      "arr_delay_q95_s": 664.0,
+      "role": "valid"
+    },
+    {
+      "day": "2026-10-09",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5680,
+      "n_trips": 246,
+      "n_vehicles": 18,
+      "n_arr_good": 5372,
+      "arr_delay_median_s": 172.0,
+      "arr_delay_q95_s": 740.0,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-10",
+      "status": "complete",
+      "reason": null,
+      "n_events": 2064,
+      "n_trips": 89,
+      "n_vehicles": 8,
+      "n_arr_good": 1952,
+      "arr_delay_median_s": 147.5,
+      "arr_delay_q95_s": 727.0,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-11",
+      "status": "complete",
+      "reason": null,
+      "n_events": 1753,
+      "n_trips": 87,
+      "n_vehicles": 6,
+      "n_arr_good": 1543,
+      "arr_delay_median_s": 86.0,
+      "arr_delay_q95_s": 1035.7999999999984,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-12",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5517,
+      "n_trips": 237,
+      "n_vehicles": 18,
+      "n_arr_good": 5270,
+      "arr_delay_median_s": 118.0,
+      "arr_delay_q95_s": 416.0,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-13",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5508,
+      "n_trips": 237,
+      "n_vehicles": 15,
+      "n_arr_good": 5213,
+      "arr_delay_median_s": 128.0,
+      "arr_delay_q95_s": 552.3999999999996,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-14",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5478,
+      "n_trips": 238,
+      "n_vehicles": 21,
+      "n_arr_good": 5210,
+      "arr_delay_median_s": 111.0,
+      "arr_delay_q95_s": 470.5500000000002,
+      "role": "valid"
+    },
+    {
+      "day": "2026-10-15",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5499,
+      "n_trips": 238,
+      "n_vehicles": 14,
+      "n_arr_good": 5246,
+      "arr_delay_median_s": 128.0,
+      "arr_delay_q95_s": 532.0,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-16",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5438,
+      "n_trips": 237,
+      "n_vehicles": 17,
+      "n_arr_good": 5192,
+      "arr_delay_median_s": 147.0,
+      "arr_delay_q95_s": 615.4499999999998,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-17",
+      "status": "complete",
+      "reason": null,
+      "n_events": 2084,
+      "n_trips": 89,
+      "n_vehicles": 6,
+      "n_arr_good": 1986,
+      "arr_delay_median_s": 142.0,
+      "arr_delay_q95_s": 531.0,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-18",
+      "status": "complete",
+      "reason": null,
+      "n_events": 1622,
+      "n_trips": 71,
+      "n_vehicles": 5,
+      "n_arr_good": 1531,
+      "arr_delay_median_s": 107.0,
+      "arr_delay_q95_s": 415.0,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-19",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5241,
+      "n_trips": 230,
+      "n_vehicles": 25,
+      "n_arr_good": 4982,
+      "arr_delay_median_s": 113.0,
+      "arr_delay_q95_s": 497.0,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-20",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5662,
+      "n_trips": 245,
+      "n_vehicles": 17,
+      "n_arr_good": 5353,
+      "arr_delay_median_s": 146.0,
+      "arr_delay_q95_s": 652.3999999999996,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-21",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5308,
+      "n_trips": 228,
+      "n_vehicles": 18,
+      "n_arr_good": 5060,
+      "arr_delay_median_s": 171.5,
+      "arr_delay_q95_s": 674.1000000000004,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-22",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5317,
+      "n_trips": 235,
+      "n_vehicles": 17,
+      "n_arr_good": 5047,
+      "arr_delay_median_s": 249.0,
+      "arr_delay_q95_s": 1215.3999999999996,
+      "role": "calib"
+    },
+    {
+      "day": "2026-10-23",
+      "status": "gap",
+      "reason": "przerwa 327.9 min",
+      "n_events": 3752,
+      "n_trips": 170,
+      "n_vehicles": 17,
+      "n_arr_good": 3576,
+      "arr_delay_median_s": 118.0,
+      "arr_delay_q95_s": 487.25,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-24",
+      "status": "complete",
+      "reason": null,
+      "n_events": 2096,
+      "n_trips": 89,
+      "n_vehicles": 6,
+      "n_arr_good": 2000,
+      "arr_delay_median_s": 170.0,
+      "arr_delay_q95_s": 860.05,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-25",
+      "status": "special",
+      "reason": "zmiana czasu CEST -> CET (doba 25 h)",
+      "n_events": 2058,
+      "n_trips": 89,
+      "n_vehicles": 6,
+      "n_arr_good": 1959,
+      "arr_delay_median_s": 103.0,
+      "arr_delay_q95_s": 378.39999999999964,
+      "role": "excluded"
+    },
+    {
+      "day": "2026-10-26",
+      "status": "complete",
+      "reason": null,
+      "n_events": 5540,
+      "n_trips": 241,
+      "n_vehicles": 16,
+      "n_arr_good": 5287,
+      "arr_delay_median_s": 164.0,
+      "arr_delay_q95_s": 708.0,
+      "role": "valid"
+    },
+    {
+      "day": "2026-10-27",
+      "status": "provisional",
+      "reason": "dane do 2026-10-27T21:54:58+01:00",
+      "n_events": 5091,
+      "n_trips": 227,
+      "n_vehicles": 22,
+      "n_arr_good": 4856,
+      "arr_delay_median_s": 173.0,
+      "arr_delay_q95_s": 894.0,
+      "role": "excluded"
+    }
+  ],
+  "limitations": [
+    "Two active loop features have insufficient validation support; full distance remains null.",
+    "Ten independent simulation seeds quantify MC variability only; new validation consists of one day.",
+    "Globals fixed to M3; eight local parameters refit.",
+    "Off-peak drift near upper bound; no claim of parameter identification or optimization convergence.",
+    "Tail improves while delay median worsens; no automatic activation in registry or Unity.",
+    "DST input timestamp anomaly on excluded 25 October remains a separate investigation."
+  ],
+  "cache_checks": {
+    "rejected_changes": [
+      "minimum",
+      "inputs"
+    ],
+    "fit_files_unchanged": true
+  },
+  "audit_script_sha256": "e8052f85ae9244238465c9060688a7371b03caa3fbcf553d78eb702cc22cae29",
+  "verification": {
+    "pytest_passed": 572,
+    "pytest_elapsed_s": 95.4
+  }
+}
