@@ -1,0 +1,216 @@
+{
+  "diagnostic": {
+    "partition": "calib",
+    "days": [
+      "2026-10-05",
+      "2026-10-07",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22"
+    ],
+    "n_arrivals": 57165,
+    "model_selection_changed": false,
+    "training_gain": 0.4797037128,
+    "training_two_feature_gain_fraction": 0.9053329649359345,
+    "family_contributions": {
+      "baseline": {
+        "chain": 0.34966508123170015,
+        "loop": 0.8740700969325894,
+        "segment": 1.3365702462609228
+      },
+      "fitted": {
+        "chain": 0.04408435206225823,
+        "loop": 0.7730924648976406,
+        "segment": 1.2634248944079622
+      }
+    },
+    "independent_mc": {
+      "baseline": {
+        "mean_distance": 2.906212381035242,
+        "mc_sd_distance": 0.3754186578456265,
+        "delay_quantiles_s": {
+          "0.5": 205.89946815822933,
+          "0.95": 513.046925043493
+        }
+      },
+      "fitted": {
+        "mean_distance": 2.2527598604105687,
+        "mc_sd_distance": 0.20990341017977748,
+        "delay_quantiles_s": {
+          "0.5": 215.44992308433046,
+          "0.95": 584.1735300200525
+        }
+      }
+    },
+    "paired_mc_delta": {
+      "mean": -0.6534525206246731,
+      "bootstrap_95": [
+        -0.8389791121855494,
+        -0.4836417278889105
+      ],
+      "meaning": "Monte Carlo over fixed calib days, not generalization or parameter uncertainty"
+    }
+  },
+  "new_scene": "unity/Assets/Scenes/BusReplayComparison179Calibrated.unity",
+  "scene_sha256": "8ecd93f37cd7113726c0e7a5a90e048cace9051a43945c87810a07561e8075ea",
+  "model_config_sha256": "93fab463fa983ee4343e4ad99d2b36f7a22cb51ae84370c69fb5b58f9452c917",
+  "gps": {
+    "schema_version": 1,
+    "run_id": "obs_20261026_0730_179",
+    "seed": null,
+    "source": "obs",
+    "gtfs": "GTFS_KRK_A_20261023_101324.zip",
+    "origin": {
+      "lat": 50.0617,
+      "lon": 19.9373,
+      "axes": "x=east m, z=north m"
+    },
+    "t_min": 1792996200,
+    "t_max": 1792997999,
+    "rows": 2606,
+    "vehicles": 15,
+    "routes": [
+      "179"
+    ],
+    "service_date": "2026-10-26",
+    "sha256": "f67e9635a394b90a01dabd51502cc96d3ea0086f42b114b4692f5eefcd543e47",
+    "network_sha256": "0dad390123d4ae06247f4fd8178da8ccad6068b407c344c9107bc3fb210b271f"
+  },
+  "des": {
+    "schema_version": 1,
+    "source": "sim",
+    "run_id": "2026-10-26_179_fit_20261027_simpy_s0",
+    "model_variant": "chronological-v1",
+    "min_travel_s": 1.0,
+    "scenario_pair_id": "179-fit-20261027-20261026-s0",
+    "scenario_name": "Kalibracja 27.10 - kandydat",
+    "scenario": null,
+    "seed": 0,
+    "service_date": "2026-10-26",
+    "gtfs": "GTFS_KRK_A_20261023_101324.zip",
+    "origin": {
+      "lat": 50.0617,
+      "lon": 19.9373,
+      "axes": "x=east m, z=north m"
+    },
+    "routes": [
+      "179"
+    ],
+    "t_min": 1792996195.417794,
+    "t_max": 1792998003.8175378,
+    "rows": 6467,
+    "vehicles": 15,
+    "input_trips": 246,
+    "accepted_trips": 22,
+    "step_s": 5,
+    "diagnostics": {
+      "missing_segments": 0,
+      "disconnected_transfers": 0,
+      "missing_stops": 0,
+      "endpoint_connectors": 11562,
+      "invalid_trips": 0,
+      "invalid_trip_ids": []
+    },
+    "interpolation": "constant_speed_along_network_polyline; dwell_at_stop; disconnected_hidden",
+    "network_sha256": "0dad390123d4ae06247f4fd8178da8ccad6068b407c344c9107bc3fb210b271f",
+    "events_sha256": "2b7c332d82b6155e2db2a67c7e905d32bd079aa27e3caae2fc8885932e7499fb",
+    "run_sha256": "eaf55353002fd47c401ff0589fce46300f98c43e9bfcb1bfa20e004aabaf04f5",
+    "data_file": "2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl",
+    "sha256": "5944c3e72cc4324682dd0252797f12123469ef724fd1e88b3cec7b641c350aaf",
+    "full_run_export": {
+      "rows": 213194,
+      "vehicles": 15,
+      "accepted_trips": 246,
+      "sha256": "bcfba620a2e117152eff17d6cbd311ffb32b0798686931439e79a07d9f29179d",
+      "t_min": 1792987069.4116375,
+      "t_max": 1793056580.645445
+    },
+    "display_window": {
+      "t_min": 1792996200,
+      "t_max": 1792997999
+    },
+    "window_policy": "GPS window plus nearest boundary samples per intersecting track"
+  },
+  "unity_functional": {
+    "before": {
+      "frame": 78565,
+      "time": 1792997147.7834709,
+      "ready": true
+    },
+    "seek_times": [
+      1792996200.0,
+      1792997099.5,
+      1792997999.0
+    ],
+    "map_toggle_ok": true,
+    "source_count": 2,
+    "stops": 47,
+    "buildings": 10792,
+    "layers": [
+      {
+        "Source": "obs",
+        "RunId": "obs_20261026_0730_179",
+        "ServiceDate": "2026-10-26",
+        "tracks": 15,
+        "skipped": 0
+      },
+      {
+        "Source": "sim",
+        "RunId": "2026-10-26_179_fit_20261027_simpy_s0",
+        "ServiceDate": "2026-10-26",
+        "tracks": 15,
+        "skipped": 0
+      }
+    ]
+  },
+  "city_functional": {
+    "frame": 5558,
+    "time": 1791956540.1928384,
+    "ready": true,
+    "buildings": 91257,
+    "dates": [
+      "2026-10-14"
+    ],
+    "tracks": 537
+  },
+  "control_samples": {
+    "controls-hide.json": {
+      "frame": 29283,
+      "time": 1792997099.5,
+      "Paused": true,
+      "busDisplayScale": 4.0,
+      "obs_shown": false,
+      "sim_shown": true
+    },
+    "controls-show-gps.json": {
+      "frame": 43552,
+      "time": 1792997099.5,
+      "Paused": true,
+      "busDisplayScale": 1.0,
+      "obs_shown": true,
+      "sim_shown": false
+    }
+  },
+  "unity_tests": {
+    "status": "completed",
+    "duration": 1.19,
+    "summary": {
+      "total": 183,
+      "passed": 183,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "new_console_messages": [],
+  "console_note": "No new errors/warnings since cursor12; earlier compile deprecations and rejected CLI editor status command retained. Functional smoke, not FPS benchmark.",
+  "figure_sha256": "31cdb1a0e4ddcd3facee04288190117966aacd6469aba3a8fe9fce10f12e633f",
+  "snapshot_image_sha256": "8e850e9912d311b63268cb107f6dd35be5cbd9f6e5873c5d389354d3da8f57c0",
+  "diagnostic_source_sha256": "e1abab2fdc6c51966f99bc1520b656bbe273af4cb6caa3e8bcf2f1f4fd6fc764"
+}

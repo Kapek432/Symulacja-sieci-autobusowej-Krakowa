@@ -29,6 +29,28 @@ def test_gtfs_day_start_uses_noon_minus_12h_on_dst_change() -> None:
     assert start.iloc[0] == _ts("2026-10-25 00:00") + 3600
 
 
+def test_repeated_dst_wall_hour_keeps_epoch_and_duplicate_index() -> None:
+    # Dwie lokalne godziny 02:30 mają różne epoki; data obsługi i jej początek są wspólne.
+    arrivals = pd.Series(
+        [
+            pd.Timestamp("2026-10-25T00:30:00Z").timestamp(),
+            pd.Timestamp("2026-10-25T01:30:00Z").timestamp(),
+            pd.Timestamp("2026-10-26T00:30:00Z").timestamp(),
+        ],
+        index=[40, 10, 40],
+    )
+    service_dates, refs = assign_service_date(
+        arrivals,
+        pd.Series([5400.0, 9000.0, 91800.0], index=arrivals.index),
+        pd.Series(["dst"] * 3, index=arrivals.index),
+        _cal([("dst", "20261025")]),
+    )
+    assert service_dates.index.equals(arrivals.index)
+    assert service_dates.tolist() == ["2026-10-25"] * 3
+    assert refs.tolist() == [_ts("2026-10-25 12:00") - 12 * 3600] * 3
+    assert (arrivals - refs).tolist() == [5400.0, 9000.0, 91800.0]
+
+
 def test_unknown_trip_gets_no_service_date() -> None:
     date, ref = assign_service_date(
         pd.Series([_ts("2026-10-09 08:00")]),

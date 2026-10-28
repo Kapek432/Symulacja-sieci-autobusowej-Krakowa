@@ -95,7 +95,11 @@ def actual_service_dates(ev: pd.DataFrame, tz: str) -> pd.Series:
     out = pd.Series(pd.NA, index=ev.index, dtype="string")
     ok = mid.notna()
     local = pd.to_datetime(mid[ok], unit="s", utc=True).dt.tz_convert(tz)
-    out[ok] = local.dt.strftime("%Y%m%d")
+    # Najpierw ustalamy lokalną datę, potem formatujemy tylko unikalne dni.
+    # Usunięcie strefy dopiero po konwersji zachowuje daty również przy zmianie czasu.
+    dates = local.dt.tz_localize(None).dt.normalize()
+    unique_dates = pd.Series(dates.unique())
+    out[ok] = dates.map(dict(zip(unique_dates, unique_dates.dt.strftime("%Y%m%d"))))
     return out
 
 

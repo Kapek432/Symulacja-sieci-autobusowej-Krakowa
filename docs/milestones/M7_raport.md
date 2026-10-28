@@ -82,3 +82,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Osobny [materiał dla prowadzącego na 30.10](../meetings/2026-10-30/README.md), z zachowanym wewnętrznym konspektem; bez instrukcji prezentera, z jawnymi polami wyników do uzupełnienia.
 
 - [x] Uporządkowana dokumentacja: [główny indeks](../README.md), kategorie model/wyniki/dane/Unity, osobny folder spotkania i wzorce; odwołania sprawdzone po przenosinach (25.10.2026).
+
+- [x] Materiał dla prowadzącego i wewnętrzny konspekt na 30.10 zaktualizowane po zakończeniu dopasowania, diagnozy i kontroli technicznej 28.10: daty, parametry, wykres, niepełna walidacja, mieszane wyniki i osobna scena `BusReplayComparison179Calibrated`. Próba prezentera z timerem nadal pozostaje otwarta.

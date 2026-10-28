@@ -2,7 +2,7 @@
 
 **Spotkanie: 30.10.2026. Czas pokazu: 10 minut; pytania po prezentacji.** Markdown jest głównym materiałem prezentacyjnym. Po części o modelu i dopasowaniu przechodzimy do Unity: najpierw całe miasto z rzeczywistym ruchem, potem porównanie GPS/DES na 179.
 
-> Wersja robocza uzgodnionego układu. Pola **[UZUPEŁNIĆ 28.10]** wymagają rzeczywistych wyników nowej kalibracji. Nie odczytywać ich jako gotowych rezultatów. Zadanie kalibracji: [#66](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/66); plan spotkania pozostaje w tym dokumencie i rozmowie.
+> Stan na 28.10 po kalibracji, diagnozie i kontroli Unity. [#66](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/66) obejmuje dopasowanie i ocenę; przygotowanie nowego pokazu i materiałów wykonano na osobne polecenie. Nowy fit jest kandydatem z niepełnym score valid i mieszanym wynikiem, a nie potwierdzoną ogólną poprawą modelu.
 
 ## 1. Cel i model - 0:00-1:00
 
@@ -55,10 +55,10 @@ Dopasowujemy obserwacje do właściwej wersji rozkładu i dnia obsługi, a nast�
 
 **Stan danych do przedstawienia:**
 
-- Początek zbierania: **[UZUPEŁNIĆ 28.10: faktyczna data, nie data pierwszego pliku wybranego do fitu]**.
-- Ostatni kompletny dzień i luki: **[UZUPEŁNIĆ 28.10]**.
-- Dni użyte do kalibracji 179: **[UZUPEŁNIĆ 28.10]**.
-- Osobne dni walidacyjne i liczba wykorzystanych zdarzeń: **[UZUPEŁNIĆ 28.10]**.
+- Początek zapisu loggera: **4.10.2026, 23:27 CEST**; pierwszy pełny dzień roboczy 5.10. Surowe dane są dostępne do 27.10, 21:54:58 CET.
+- Ostatni kompletny dzień: **26.10**. 23.10 wykluczony przez lukę 327,9 min; 25.10 jako specjalny ze zmianą czasu; 27.10 niekompletny. Kontrola 25.10 wykryła przyszłe znaczniki części nocnych raportów całej sieci; nie znaleziono tej anomalii w odczytanych danych 179 i partycjach 26-27.10.
+- **Calib, 11 dni:** 05/07/09/12/13/15/16/19/20/21/22.10.2026; 57 165 dobrych przyjazdów, 54 745 odcinków i 1679 par pętli.
+- **Valid, 4 dni:** 06/08/14/26.10; 20 968 dobrych przyjazdów, 20 113 odcinków i 619 par. Pierwsze trzy dni są historyczne, nowy jest tylko 26.10. Liczby dotyczą całych dni, nie 30-minutowej animacji.
 
 *Do powiedzenia: „Zbieramy dane dla sieci, ale ponowne dostrojenie prezentowanego modelu wykonujemy teraz tylko dla 179. Zakres danych nie jest tym samym co zakres skalibrowanej symulacji.”*
 
@@ -74,7 +74,69 @@ Dopasowujemy obserwacje do właściwej wersji rozkładu i dnia obsługi, a nast�
 
 Parametry opisują m.in. tempo narastania opóźnienia w różnych porach dnia, rozrzut zakłóceń i zachowanie na pętli. Dla eksperymentu 179 ustalamy, które parametry można dopasować z tych danych, a które pozostają ustalone. Na jednej linii trudno osobno zidentyfikować wszystkie źródła zmienności.
 
-**Faktycznie optymalizowane parametry, pozostawione wartości i status gamma:** **[UZUPEŁNIĆ 28.10]**.
+**Optymalizowano 8 parametrów:** trzy dryfy, eta.scale/df i trzy parametry pętli. Globalne u i efekt dnia pozostawiono z M3, gamma=0; jedna linia nie daje celu korelacji między liniami ani jednoznacznego rozdzielenia wszystkich wariancji. Wybrany dryf: rano 2,16, popołudnie 9,29, poza szczytem 11,99 s/min; ostatnia wartość blisko granicy 12. Minimum postoju 119,41 s; pełne parametry i pochodzenie w [konfiguracji](../../../configs/experiments/179_20261027/fitted.yaml).
+
+### Objaśnienia ośmiu parametrów - do pytań i własnego przygotowania
+
+Poniższe rozwinięcie służy do zrozumienia modelu i odpowiedzi na pytania; nie trzeba omawiać wszystkich szczegółów podczas dziesięciominutowego pokazu. Wartości dla 179 pochodzą z sekcji `model.routes.'179'` konfiguracji; zastępują wartości domyślne `model.drift_s_per_min`, `model.eta` i `model.loop`.
+
+Na odcinku najpierw obliczamy proponowany przyrost opóźnienia:
+
+$$
+q=a_p\frac{t_s}{60}+e_d+u+\eta.
+$$
+
+$t_s$ jest rozkładowym czasem jazdy odcinka w sekundach, a $a_p$ to dryf wybranej pory dnia w s/min. Pozostałe składniki są w sekundach. Dodatnie $q$ zwiększa opóźnienie, ujemne pozwala je odrobić. Następnie wariant chronologiczny stosuje $q_{\mathrm{chron}}=\max(q,1-t_s)$, aby czas jazdy $t_s+q_{\mathrm{chron}}$ wynosił co najmniej techniczne 1 s. Przykłady dryfu poniżej pokazują jego wkład przed dodaniem losowości i ograniczeniem.
+
+#### 1. Dryf rano: 2,1637 s/min
+
+`drift_s_per_min.szczyt_rano` działa od 07:00 włącznie do 09:00 wyłącznie, według rozkładowego odjazdu z przystanku. Na każdą minutę rozkładowej jazdy model dodaje około 2,16 s opóźnienia. Dla odcinka trwającego w rozkładzie 5 minut wkład dryfu wynosi $2{,}1637\cdot5\approx10{,}82$ s. To tempo narastania opóźnienia, nie opóźnienie całego kursu ani liczba sekund dodawana raz na przystanek niezależnie od długości odcinka.
+
+#### 2. Dryf po południu: 9,2869 s/min
+
+`drift_s_per_min.szczyt_pop` działa od 15:00 włącznie do 18:00 wyłącznie. Dla pięciominutowego odcinka dodaje około $9{,}2869\cdot5=46{,}43$ s. Wyższa wartość niż rano oznacza silniejszy systematyczny przyrost w dopasowanym modelu; nie jest bezpośrednim pomiarem korków ani dowodem ich konkretnej przyczyny.
+
+#### 3. Dryf poza szczytem: 11,9857 s/min
+
+`drift_s_per_min.poza` dotyczy wszystkich pozostałych godzin, również nocy. Dla pięciominutowego odcinka wkład wynosi około $11{,}9857\cdot5=59{,}93$ s. Wartość jest bliska górnej granicy przeszukiwania 12 s/min. To sygnał do diagnozy: funkcja celu mogłaby preferować jeszcze większy dryf albo parametr może kompensować niedoskonałości innych składników. Nie stwierdzamy na tej podstawie, że poza szczytem ruch rzeczywiście jest najtrudniejszy ani że parametr został jednoznacznie zidentyfikowany.
+
+#### 4. Skala indywidualnego szumu: `eta.scale_s = 12,4340 s`
+
+Dla pojedynczego przejazdu odcinka losujemy $\eta=\text{scale}\cdot T_{\nu}$, gdzie $T_{\nu}$ ma standardowy rozkład t-Studenta z $\nu=\text{df}$. Szum opisuje indywidualne, nieprzewidziane różnice przejazdu, np. wymianę pasażerów czy trafienie na światła; model nie rozpoznaje osobno ich fizycznych przyczyn. Dodatnie losowanie zwiększa opóźnienie, ujemne umożliwia jego odrobienie. Większa skala daje większy rozrzut. Skala 12,43 s nie jest maksimum ani odchyleniem standardowym. Przy dopasowanym df odchylenie przed ograniczeniem chronologicznym wynosi $\text{scale}\sqrt{\nu/(\nu-2)}\approx14{,}19$ s.
+
+#### 5. Stopnie swobody szumu: `eta.df = 8,6109`
+
+Parametr jest bezwymiarowy i określa kształt rozkładu t-Studenta. Mniejsze df oznacza cięższe ogony, czyli częstsze bardzo duże zakłócenia obu znaków; większe df zbliża rozkład do normalnego. `scale` ustala skalę wahań, a `df` wpływa na częstość skrajności, ale oba parametry wspólnie określają wariancję. Nie interpretujemy df jako liczby autobusów, obserwacji ani minut. Przycięcie czasu przejazdu ogranicza skutki skrajnych ujemnych losowań, więc wynikowy przyrost nie ma już dokładnie tego samego rozkładu co samo $\eta$.
+
+#### 6. Minimalny postój na pętli: `loop.l_min_s = 119,4117 s`
+
+Jest to minimalny czas postoju wymagany przez model przed kolejnym kursem tego samego pojazdu. Reguła przekazywania opóźnienia ma postać:
+
+$$
+\Delta_{\mathrm{start}}=\max\left(\Delta_{\mathrm{koniec}}+L_{\min}-L_{\mathrm{rozkład}},\delta\right).
+$$
+
+$\Delta_{\mathrm{koniec}}$ to opóźnienie na końcu poprzedniego kursu, a $L_{\mathrm{rozkład}}$ to przerwa między jego rozkładowym końcem a rozkładowym początkiem kolejnego kursu. Wszystkie wielkości są w sekundach. Jeśli autobus przyjeżdża 300 s spóźniony, a przerwa rozkładowa wynosi 600 s, ograniczenie gotowości daje $300+119{,}41-600=-180{,}59$ s. Rezerwa wystarcza na odrobienie opóźnienia, ale odjazd ogranicza jeszcze losowe $\delta$. Gdy przerwa wynosi tylko 180 s, dostajemy $300+119{,}41-180=239{,}41$ s: kolejny kurs musi rozpocząć się co najmniej tyle po rozkładzie. Dopasowane 119,41 s nie jest zmierzoną średnią przerwą ani formalnym wymogiem odpoczynku kierowcy. To inne ograniczenie niż techniczne minimum 1 s jazdy odcinka.
+
+#### 7. Średnia resztkowego opóźnienia startu: `loop.delta_mean_s = 24,3172 s`
+
+Dla każdego kursu losujemy $\delta\sim\mathcal N(24{,}3172;36{,}8259^2)$ w sekundach. Średnia około 24,32 s opisuje tendencję do niewielkiego opóźnienia rozpoczęcia kursu nawet wtedy, gdy rezerwa na pętli wystarcza na odrobienie wcześniejszego opóźnienia. Nie dodajemy tej średniej do opóźnienia odziedziczonego: reguła wybiera maksimum ograniczenia gotowości i wylosowanego $\delta$. Jeśli pierwsze wynosi 239 s, a losowanie daje 30 s, start następuje z opóźnieniem 239 s, a nie 269 s. Dla kursu bez symulowanego poprzednika silnik korzysta z dostępnego warunku brzegowego albo z $\delta$.
+
+#### 8. Zmienność resztkowego opóźnienia startu: `loop.delta_sd_s = 36,8259 s`
+
+Jest to odchylenie standardowe tego samego losowania $\delta$, a nie szum dodawany na każdym odcinku. Określa rozrzut między kursami wokół średniej 24,32 s. Rozkład normalny dopuszcza ujemne wartości, dlatego przy wystarczającej rezerwie model dopuszcza również start przed rozkładem. Nie oznacza to odjazdu przed przyjazdem pojazdu: ograniczenie gotowości nadal obowiązuje dla kursów połączonych regułą pętli. Po wybraniu maksimum rzeczywiste opóźnienie startu nie ma już prostego rozkładu normalnego, ponieważ zależy także od wcześniejszego kursu i długości przerwy.
+
+### Parametry pozostawione z M3 - co oznaczają
+
+**Wspólne zakłócenie odcinka $u$.** Autobusy przejeżdżające ten sam odcinek w tym samym oknie rozkładowego czasu dostają ten sam składnik. Wspólne są realizacje zakłócenia odcinka, nie jedna liczba dla całego miasta. `window_s = 900 s` oznacza okna 15-minutowe. `sigma_s = 26,9442 s` jest stacjonarnym odchyleniem standardowym tego składnika. `rho = 0,7329` to korelacja sąsiednich okien: zakłócenie częściowo utrzymuje się w czasie. Rekurencja to $u_k=\rho u_{k-1}+\sigma\sqrt{1-\rho^2}Z_k$, gdzie $Z_k\sim\mathcal N(0,1)$. Ustawienie `spatial: independent` oznacza niezależne szeregi różnych odcinków; nie modeluje rozchodzenia się korka między sąsiednimi odcinkami.
+
+**Efekt dnia $e_d$.** Raz na symulowaną dobę losujemy $e_d\sim\mathcal N(0;1{,}5220^2)$ s i tę samą wartość dodajemy na każdym odcinku. Dodatnia oznacza systematycznie trudniejszy dzień, ujemna łatwiejszy. Wartość 1,52 s opisuje odchylenie składnika dodawanego na każdym odcinku, nie łączne opóźnienie całej doby; jego wpływ może kumulować się w kursie.
+
+**Sprzężenie przez odstęp, `gamma = 0`.** W tym eksperymencie jest wyłączone. Przy dodatniej wartości w silniku SimPy do przyrostu dochodzi $\gamma(h_{\mathrm{rzecz}}-h_{\mathrm{rozkład}})$, czyli bezwymiarowe wzmocnienie błędu odstępu od poprzedniego autobusu tej samej linii i kierunku na danym przystanku. Większa od rozkładu luka zwiększa przyrost, mniejsza go zmniejsza. Zero nie wyłącza przekazywania opóźnień między kursami pojazdu ani wspólnych zakłóceń $u$.
+
+**Dlaczego ich nie dopasowywaliśmy?** Model 179 dopasowano warunkowo, przy ustalonym tle z M3. Jedna linia nie pozwala wyznaczyć celu korelacji między liniami, a podobny rozrzut wyników może pochodzić z różnych kombinacji efektu dnia, $u$ i $\eta$. Nie oznacza to, że z jednej linii nie można oszacować żadnej cechy $u$; oznacza ograniczoną możliwość osobnego rozpoznania wszystkich źródeł wariancji. Zachowanie części parametrów ogranicza zakres optymalizacji, ale nie usuwa niepewności ani nie gwarantuje jednoznacznego rozwiązania.
+
+**Implementacja parametrów:** [`base_increments`](../../../src/krakbus/sim/model.py#L31) składa dryf i składniki losowe; [`chronological_increment`](../../../src/krakbus/sim/model.py#L10) ogranicza czas jazdy; [`loop_departure`](../../../src/krakbus/sim/model.py#L68) przenosi opóźnienie przez pętlę. [`draw_noise`](../../../src/krakbus/sim/noise.py#L55) losuje efekt dnia, $\delta$, $\eta$ i pole $u$, a [`ar1`](../../../src/krakbus/sim/noise.py#L30) tworzy jego zależność czasową. [`run_simpy`](../../../src/krakbus/sim/engine.py#L19) realizuje sprzężenie gamma i starty kursów. Wartości lokalne i pochodzenie są w [konfiguracji kandydata](../../../configs/experiments/179_20261027/fitted.yaml).
 
 ### Pętla dopasowania
 
@@ -90,24 +152,30 @@ $$
 
 $\theta$ to parametry, $S$ - zestaw statystyk, a $D$ - miara rozbieżności. Optuna sprawdza kolejne zestawy parametrów; kandydatów oceniamy przy ustalonych seedach i protokole replikacji, aby ograniczyć wpływ przypadkowego losowania na porównanie. To schemat idei funkcji celu; jej konkretny skład, budżet i liczba replikacji muszą odpowiadać wykonanemu eksperymentowi.
 
-**Budżet optymalizacji, replikacje i krótki wynik:** **[UZUPEŁNIĆ 28.10]**.
+**Wykonano:** 2 restarty po 64 COMPLETE, seedy samplera 179/180, symulacji 101/202/303. Wybór trialu 55 restartu 179 wyłącznie na calib; d 2,5603 -> 2,0806, **18,7% poprawy celu treningowego**. Zamrożono 21 cech, po 1/3 łącznej wagi na odcinki, pętle i korelację kursów; skale z bootstrapu całych dni calib.
+
+**Wniosek z diagnozy:** 90,5% poprawy na seedach fitu pochodzi z korelacji kursów i pochłaniania opóźnienia w najdłuższym przedziale postoju. Mediana całych opóźnień przyjazdu nie jest bezpośrednim składnikiem S. Dodatkowe 10 seedów na tych samych dniach calib potwierdza spadek średniej odległości 2,9062 -> 2,2528; to odporność na losowanie Monte Carlo, nie nowe dane. Nie zmieniano celu, wag ani wybranego modelu po valid.
 
 ### Osobne sprawdzenie
 
 Parametry wybieramy na dniach kalibracyjnych. Potem oceniamy zamrożony model na odłożonych dniach, bez ponownego dopasowania. Pokazujemy osobno wynik kalibracji i walidacji, również rozbieżności oraz pokrycie danych.
 
-**Miejsce na jeden wykres obserwacje-symulacja:** **[UZUPEŁNIĆ 28.10: obraz, dzień/zbiór calib lub valid, jednostki, liczebności i 1-2 zdania interpretacji]**. Wykres ma dotyczyć nowej konfiguracji, a nie historycznego modelu. Jego rodzaj dobierzemy w rozmowie.
+![Nowy dzień valid 26.10: mediana i kwantyl 0,95 opóźnienia](../../figures/recalibration_179_valid_20261026.png)
+
+**Powiedz:** „Na nowym dniu 26.10 mamy 5217 dobrych przyjazdów. Nowy fit lepiej odtwarza duże opóźnienia, ale gorzej medianę. Spadek celu treningowego nie oznacza poprawy wszystkich własności ruchu.” Mediana: obs 162 s, punkt odniesienia 199,3 s, fit 208,2 s; q95: odpowiednio 700,2 / 499,6 / 554,1 s. Kreski: SD Monte Carlo 10 replikacji, nie CI parametrów ani między dniami.
+
+**Pełny score valid: niedostępny.** Dwie cechy pętli od 2400 s mają tylko jedną parę valid przy progu 10, wobec 16 w calib. Pozostawiono 21 zamrożonych cech i wynik null; 19 dostępnych cech daje 10 popraw i 9 pogorszeń. Nie przedstawiać częściowego wyniku jako pełnego score. Minimum 1 s: 0,682% odcinków valid dla fitu wobec 0,337% punktu odniesienia; zero naruszeń chronologii w sprawdzonych przebiegach.
 
 ### Odnośniki do kodu kalibracji
 
 - [`build_snapshot`](../../../src/krakbus/calib/prepare.py#L83) - przygotowanie wersjonowanej migawki wejść z podziałem dni.
 - [`summarize_canonical`](../../../src/krakbus/calib/summary.py#L252) - statystyki porównywane między obserwacjami i symulacją.
 - [`freeze_objective`](../../../src/krakbus/calib/objective.py#L84) - wybór aktywnych cech, skal i wag; [`FrozenObjective.distance`](../../../src/krakbus/calib/objective.py#L23) - ważona suma bezwzględnych różnic statystyk podzielonych przez skale.
-- [`fit_study`](../../../src/krakbus/calib/fit.py#L250) - pętla Optuny: propozycja parametrów, ocena symulacji i zapis wyniku próby; [`RouteSpace`](../../../src/krakbus/calib/fit.py#L114) - lokalna przestrzeń parametrów linii.
+- [`fit_study`](../../../src/krakbus/calib/fit.py#L312) - pętla Optuny: propozycja parametrów, ocena symulacji i zapis wyniku próby; [`RouteSpace`](../../../src/krakbus/calib/fit.py#L114) - lokalna przestrzeń parametrów linii.
 - [`CalibrationContext.evaluate`](../../../src/krakbus/calib/context.py#L125) - symulacje dla dni i seedów oraz agregacja statystyk; ta ścieżka używa silnika fast przy gamma=0. Referencyjny DES pokazu jest uruchamiany w SimPy.
 - [`validate_run`](../../../src/krakbus/calib/validation.py#L165) - ocena zamrożonego fitu na osobnych danych walidacyjnych.
 
-To odnośniki do istniejącego pipeline'u. Zgodność celu, cache i konfiguracji z nowym eksperymentem chronological-v1 wymaga sprawdzenia w #66; sam odnośnik nie oznacza, że ponowna kalibracja została wykonana.
+Zgodność minimum 1 s i kontraktu/cache sprawdzono w #66: wznowienie odrzuca zmienione minimum lub SHA wejść. [Raport eksperymentu](../../results/REKALIBRACJA_179_20261027.md), [protokół](../../../configs/experiments/179_20261027/protocol.yaml) i [kontrola gotowości pokazu](../../benchmarks/meeting_fit179_readiness_20261028.json) zawierają liczby oraz pochodzenie.
 
 ## 4. Unity: całe miasto na podstawie danych - 4:00-6:00
 
@@ -119,7 +187,7 @@ To odnośniki do istniejącego pipeline'u. Zgodność celu, cache i konfiguracji
 
 *Do powiedzenia: „Tutaj odtwarzamy zarejestrowany ruch rzeczywisty. To pokaz skali danych i warstwy wizualnej; nie jest to symulacja DES całego Krakowa.”*
 
-**Dzień i okno nagrania oraz liczba trajektorii do podania:** **[POTWIERDZIĆ PRZED SPOTKANIEM]**. Sprawdzona paczka z 24.10 zawierała zapis 14.10.2026 07:30-07:59:59, 537 trajektorii, 397 kafelków mapy i 91257 budynków. Liczba trajektorii nie oznacza, że wszystkie autobusy są widoczne równocześnie. Jeśli zmienimy paczkę, aktualizujemy te liczby.
+**Sprawdzone ponownie 28.10:** 14.10.2026 07:30-07:59:59, 537 trajektorii GPS, 397 kafelków i 91 257 budynków; mapa gotowa, zegar i klatki postępowały. Liczba trajektorii nie oznacza równoczesnej widoczności wszystkich autobusów. Ten pokaz zachowuje dzień 14.10; nowy fit i dane 26.10 są w osobnej scenie 179.
 
 ### Odnośniki do kodu miasta i widoku
 
@@ -130,7 +198,7 @@ To odnośniki do istniejącego pipeline'u. Zgodność celu, cache i konfiguracji
 
 ## 5. Unity: obserwacje i symulacja 179 - 6:00-9:00
 
-**Otwórz `BusReplayComparison179`, pozostaw wariant bazowy.** Użyj dnia i okna wspólnego dla GPS oraz nowego eksportu DES; dokładną godzinę i kadr dobierzemy po kalibracji. W tym pokazie pomijamy przełączanie scenariuszy zakłóceń.
+**Otwórz `BusReplayComparison179Calibrated`.** Wybór ma nazwę **„Kalibracja 27.10 - kandydat”**. Dzień 26.10, seed 0, wspólne okno 07:30-07:59:59. Okno i seed ustalono przed oglądaniem animacji. Scena historyczna `BusReplayComparison179` pozostaje bez zmian; do nowego wyniku używamy osobnej sceny. W głównym pokazie pomijamy scenariusze zakłóceń.
 
 ### Skąd bierze się symulacja
 
@@ -140,7 +208,7 @@ To odnośniki do istniejącego pipeline'u. Zgodność celu, cache i konfiguracji
 
 **Implementacja tworzenia i odtwarzania DES:** [`simulate`](../../../src/krakbus/sim/run.py#L114) wybiera silnik i przygotowuje przebieg, a [`to_events`](../../../src/krakbus/sim/run.py#L76) zapisuje czasy jako rozkład + opóźnienie. [`build_positions`](../../../src/krakbus/viz/des_replay.py#L17) przekształca zdarzenia na pozycje na trasie i kontroluje spójność eksportu. Po stronie Unity [`VehicleTrack.Sample`](../../../unity/Assets/Scripts/Core/VehicleTrack.cs#L38) odczytuje/interpoluje trajektorię na zegarze replayu, a [`BusFleet.Tick`](../../../unity/Assets/Scripts/Runtime/BusFleet.cs#L61) aktualizuje widoki floty.
 
-**Konfiguracja, run_id, seed, data oraz warunek brzegowy nowego przebiegu:** **[UZUPEŁNIĆ PO KALIBRACJI I EKSPORCIE]**. Nie przedstawiać starego eksportu jako wyniku strojenia z 28.10. Aktualizację eksportu uzgodnimy osobno; issue #66 dotyczy kalibracji i jej oceny.
+**Wykorzystany przebieg:** `2026-10-26_179_fit_20261027_simpy_s0`, [fitted.yaml](../../../configs/experiments/179_20261027/fitted.yaml), SimPy, seed 0, chronological-v1/minimum 1 s. GPS `obs_20261026_0730_179`; oba źródła mają GTFS `GTFS_KRK_A_20261023_101324.zip`, ten sam origin, dzień i zegar. Paczka: `des_179_fit_20261027/`, po 15 trajektorii GPS/DES; 2606 próbek GPS i 6467 DES, zero pominiętych wierszy w Unity. Pełny DES przyjął 246/246 kursów; do okna pokazu wycięto 22 kursy z próbkami brzegowymi, zachowując interpolację i tekstowe identyfikatory. Nowy pokaz nie zmienia rejestru M3.
 
 ### Warunek początkowy i warunek brzegowy
 
@@ -159,7 +227,7 @@ Wybrany sposób i źródło danych zapisujemy w konfiguracji przebiegu. Nie woln
 
 **Implementacja warunku brzegowego:** [`boundary_starts`](../../../src/krakbus/sim/boundary.py#L26) wykrywa kursy z poprzednikiem spoza wybranego zakresu i wyznacza ich opóźnienie wejściowe z obserwacji poprzednika oraz reguły pętli albo z `noise.delta`. W [procesie `vehicle` silnika SimPy](../../../src/krakbus/sim/engine.py#L58) kurs bez symulowanego poprzednika dostaje `starts.get(p, noise.delta[p])`; dla poprzednika obecnego w symulacji działa `loop_departure`. Różnica dotyczy źródła stanu wejściowego, a nie sposobu rysowania mapy.
 
-**Warunek zastosowany w nowym przebiegu i liczba kursów na granicy:** **[UZUPEŁNIĆ PO KALIBRACJI I EKSPORCIE]**.
+**Warunek w nowym przebiegu:** tryb `observed`, lecz **0 kursów brzegowych** dla 179 dnia 26.10. Pełny run: 246 kursów i 6027 zdarzeń. Powiązania obecnych kursów są modelowane bezpośrednio; nie twierdzić, że ten konkretny pokaz wymagał obserwowanego poprzednika spoza zakresu.
 
 *Objaśnienie ustne: „Jeśli zaczynamy śledzić autobus dopiero od 179, musimy określić, z jakim opóźnieniem przyjechał z wcześniejszego kursu poza naszym modelem.”*
 
@@ -170,7 +238,13 @@ Wybrany sposób i źródło danych zapisujemy w konfiguracji przebiegu. Nie woln
 3. Pokaż jeden przygotowany przykład zgodności i jedną widoczną rozbieżność. Odnieś je do wyniku oceny z części 3. Różnica pojedynczej pozycji losowego przebiegu nie jest samodzielnym testem jakości modelu.
 4. Zbliż się do przystanku i pokaż model słupka/wiaty oraz autobus w otoczeniu budynków. Wyposażenie sześciu modelowanych przystanków jest umowne; nie deklarujemy wiernej rekonstrukcji wszystkich przystanków.
 
-**Wybrane przykłady, godziny i objaśnienie:** **[UZUPEŁNIĆ PO NOWYM EKSPORCIE; nie wyszukiwać seeda wyłącznie dla efektownego dopasowania]**.
+**Kadr:** przybliż Jubilat; kontrolny widok miał focus x=-740/z=-600, wysokość 1700, pitch 55. Nie trzeba podawać tych współrzędnych prowadzącemu. Przy 07:44:59 oba źródła miały po 14 widocznych pojazdów; licznik jest chwilowy, bez mapowania numerów źródeł.
+
+**Przykład zgodnego kierunku odchylenia:** Jubilat, słupek 12967, plan 07:36, kurs `20261024_1_129663649_5`. GPS (pojazd `36`) 92 s, DES (blok `20261024_1|179-10`) 41,7 s; przyjazdy około 07:37:32 i 07:36:42. Oba są opóźnione, lecz różnią się o około 50 s. Nie nazywać tego dokładnym odtworzeniem.
+
+**Wyraźna rozbieżność:** Jubilat, słupek 11248, plan 07:44, kurs `20261024_1_129663484_4`. GPS (pojazd `8`) 512 s, DES (blok `20261024_1|179-01`) 140,9 s; przyjazdy około 07:52:32 i 07:46:21. Przy około 07:46:20 DES dojeżdża do przystanku wcześniej od rzeczywistego autobusu. Przykłady są ilustracyjne; wniosek ilościowy pochodzi z całej próby i replikacji.
+
+**Odbiór techniczny:** 183/183 testów Unity i 575/575 testów Python; poprawne znaki polskie, pauza, przewijanie, skale ×1/×2/×4, niezależne warstwy, zmiana stylu mapy i ponowne wczytanie kandydata. Zegar i klatki postępowały. Brak nowych błędów/ostrzeżeń od kursora kontrolnego; wcześniejsze ostrzeżenia kompilacji i błąd nieobsługiwanego polecenia CLI są zachowane w logu. To smoke funkcjonalny, nie nowy benchmark FPS.
 
 ### Odnośniki do kodu porównania i modeli
 
@@ -181,7 +255,7 @@ Wybrany sposób i źródło danych zapisujemy w konfiguracji przebiegu. Nie woln
 
 ## 6. Podsumowanie - 9:00-10:00
 
-„Mamy pipeline od danych rzeczywistych przez model i dopasowanie parametrów do porównania w Unity. Całe miasto pokazuje skalę obserwacji, a 179 pozwala przyjrzeć się modelowi. Najważniejszy wynik nowego dopasowania to **[UZUPEŁNIĆ: jedna liczba lub obserwacja z valid]**, a istotna rozbieżność/ograniczenie to **[UZUPEŁNIĆ]**. Dalszy plan obejmuje ocenę scenariuszy operacyjnych na zaktualizowanym modelu, scenariusze warunkowe przytrzymywania i priorytetu, analizę kaskad i zbijania autobusów oraz rozszerzanie kalibracji i porównania Unity na kolejne linie.”
+„Mamy pipeline od danych rzeczywistych przez model i dopasowanie do porównania w Unity. Nowe dopasowanie poprawia cel treningowy o 18,7%, lecz na nowym dniu lepiej odtwarza ogon, a gorzej medianę opóźnień. Dwie rzadkie cechy pętli uniemożliwiają pełny score valid. Kolejny krok to doprecyzowanie kryteriów dopasowania na calib i ocena na dalszych niezależnych dniach. Zachowujemy plan scenariuszy operacyjnych, warunkowych interwencji, kaskad i rozszerzania sieci.”
 
 Zakończ pokaz i przejdź do pytań. Nie deklaruj ukończenia kalibracji całej sieci ani dobrej walidacji, jeżeli wyniki jej nie potwierdzą.
 
@@ -189,7 +263,8 @@ Zakończ pokaz i przejdź do pytań. Nie deklaruj ukończenia kalibracji całej 
 
 ## Notatki organizacyjne - poza głównym pokazem
 
-- Po kalibracji 28.10 wpisać faktyczne daty, konfigurację, wyniki i ograniczenia. Nowy eksport, wykres oraz panel Unity muszą wskazywać ten sam model.
-- Zachować przygotowane materiały historyczne poza głównym przebiegiem prezentacji; obecny wykres zakłócenia nie zastępuje porównania obserwacji z nowym dopasowaniem.
+- Wykres, eksport i panel wskazują ten sam nowy kandydat; ocena liczbowa dotyczy pełnego dnia, a animacja wspólnego 30-minutowego fragmentu. Dzień całego miasta pozostaje osobno oznaczony jako 14.10.
+- Zachować przygotowane materiały historyczne poza głównym przebiegiem prezentacji. Kalibracja i ocena #66 są wykonane; nie oznacza to pełnej identyfikacji globalnych parametrów ani udowodnienia przewagi na valid.
+- Przed spotkaniem przećwiczyć przewijanie materiału i przejście do obu scen z timerem; ta próba prezentera nie jest zastępowana testami technicznymi.
 
 Dokumentacja pomocnicza: [kalibracja](../../model/KALIBRACJA.md), [wariant chronologiczny](../../model/DES_179_CHRONOLOGY.md), [porównanie GPS/DES](../../unity/UNITY_COMPARISON.md), [mapa całego miasta](../../unity/UNITY_CITY.md), [modele autobusów i przystanków](../../unity/UNITY_MODELS.md), [odbiór i ograniczenia wydajności](../../unity/UNITY_DEMO_ACCEPTANCE.md).
