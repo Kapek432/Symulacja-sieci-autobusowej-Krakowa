@@ -6,4 +6,6 @@
 
 Procedura synchronizacji danych ruchu jest w [M0](../milestones/M0_fundament.md), a przygotowanie obserwacji i podziału dni w [kalibracji](../model/KALIBRACJA.md).
 
+- [Kontrola zmiany czasu 25-26.10.2026](DST_2026-10-25.md) - rzeczywiste dane loggera, kompletność, nocne kursy i opóźnienia (#17).
+
 Powrót do [indeksu dokumentacji](../README.md).
