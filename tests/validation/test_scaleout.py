@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from krakbus.calib.registry import ModelRegistry
-from krakbus.calib.snapshot import create_snapshot, sha256
+from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
 from krakbus.validation.scaleout import build_registry, coverage, rank_routes
 
 
@@ -21,7 +21,13 @@ def training():
 
 
 def route_artifact(
-    tmp_path, registry: Path, route="A", bad_hash=False, wrong_days=False
+    tmp_path,
+    registry: Path,
+    route="A",
+    bad_hash=False,
+    wrong_days=False,
+    parameter_space="route",
+    attempt="batch",
 ):
     reg = ModelRegistry.load(registry)
     hashes = {**reg.hashes, "global.yaml": "wrong"} if bad_hash else reg.hashes
@@ -32,7 +38,7 @@ def route_artifact(
             "contract": {
                 "global_group_hashes": hashes,
                 "route": route,
-                "parameter_space": "route",
+                "parameter_space": parameter_space,
             }
         },
         {},
@@ -71,6 +77,7 @@ def route_artifact(
         {
             "model_hashes": hashes,
             "results": [{"route_id": route, "status": "ok", "best_value": 1.0}],
+            "attempt": attempt,
         },
         {},
         {
@@ -124,3 +131,50 @@ def test_route_publish_refuses_other_training_days(workspace, tmp_path):
     source = route_artifact(tmp_path, workspace[1], wrong_days=True)
     with pytest.raises(ValueError, match="danych treningowych"):
         build_registry(workspace[1], [source], tmp_path / "published")
+
+
+def test_retry_artifact_is_accepted_and_reported_as_ok_retry(workspace, tmp_path):
+    source = route_artifact(
+        tmp_path, workspace[1], parameter_space="route-retry", attempt="retry-001"
+    )
+    registry = build_registry(workspace[1], [source], tmp_path / "published")
+    origin = verify_snapshot(registry)["metadata"]["route_origins"]["A"]
+    assert origin["attempt"] == "retry-001"
+    result = coverage(training(), registry).set_index("route_id")
+    assert result.loc["A", "status"] == "ok_retry"
+    assert bool(result.loc["A", "calibrated"])
+
+
+def test_batch_artifact_records_attempt_and_stays_ok(workspace, tmp_path):
+    source = route_artifact(tmp_path, workspace[1])
+    registry = build_registry(workspace[1], [source], tmp_path / "published")
+    origin = verify_snapshot(registry)["metadata"]["route_origins"]["A"]
+    assert origin["attempt"] == "batch"
+    assert (
+        coverage(training(), registry).set_index("route_id").loc["A", "status"] == "ok"
+    )
+
+
+def test_unknown_parameter_space_is_refused(workspace, tmp_path):
+    source = route_artifact(tmp_path, workspace[1], parameter_space="corridor")
+    with pytest.raises(ValueError, match="pochodzenie"):
+        build_registry(workspace[1], [source], tmp_path / "published")
+
+
+def test_coverage_uses_last_outcome_for_unaccepted_routes(workspace):
+    outcomes = pd.DataFrame({"route_id": ["B", "B"], "status": ["crashed", "failed"]})
+    result = coverage(training(), workspace[1], outcomes).set_index("route_id")
+    assert result.loc["B", "status"] == "failed"
+    assert result.loc["A", "status"] == "group_only"
+    low = pd.DataFrame({"route_id": ["B"], "status": ["low_n"]})
+    assert (
+        coverage(training(), workspace[1], low).set_index("route_id").loc["B", "status"]
+        == "low_n"
+    )
+
+
+def test_fitted_but_unpublished_route_stays_group_only(workspace):
+    outcomes = pd.DataFrame({"route_id": ["B"], "status": ["ok"]})
+    result = coverage(training(), workspace[1], outcomes).set_index("route_id")
+    assert result.loc["B", "status"] == "group_only"
+    assert not bool(result.loc["B", "calibrated"])

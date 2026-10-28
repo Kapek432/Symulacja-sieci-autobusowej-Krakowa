@@ -1,0 +1,212 @@
+{
+  "benchmark": "profile-city",
+  "generated": "2026-10-27",
+  "hardware": {
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "cpus": 24,
+    "memory_total_gib": 30.3,
+    "os": "Linux-7.2.8-9-omarchy-x86_64-with-glibc2.44",
+    "versions": {
+      "python": "3.14.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "simpy": "4.1.2",
+      "optuna": "5.0.0"
+    },
+    "git_commit": "4e11a58f25af535c116381f2dc6e3f4ea9441d44"
+  },
+  "settings": {
+    "date": "2026-10-07",
+    "engines": [
+      "fast",
+      "simpy"
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "result": {
+    "fast": {
+      "runs": [
+        {
+          "date": "2026-10-07",
+          "engine": "fast",
+          "seed": 1,
+          "n_routes": 154,
+          "n_trips": 10279,
+          "n_events": 218758,
+          "network_s": 14.368,
+          "engine_s": 0.3102,
+          "elapsed_s": 0.691,
+          "total_s": 15.098,
+          "max_rss_mib": 2314.0
+        },
+        {
+          "date": "2026-10-07",
+          "engine": "fast",
+          "seed": 2,
+          "n_routes": 154,
+          "n_trips": 10279,
+          "n_events": 218758,
+          "network_s": 14.31,
+          "engine_s": 0.3236,
+          "elapsed_s": 0.703,
+          "total_s": 15.052,
+          "max_rss_mib": 2313.9
+        },
+        {
+          "date": "2026-10-07",
+          "engine": "fast",
+          "seed": 3,
+          "n_routes": 154,
+          "n_trips": 10279,
+          "n_events": 218758,
+          "network_s": 14.232,
+          "engine_s": 0.2992,
+          "elapsed_s": 0.667,
+          "total_s": 14.938,
+          "max_rss_mib": 2314.7
+        }
+      ],
+      "summary": {
+        "seed": {
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "n_routes": {
+          "median": 154,
+          "min": 154,
+          "max": 154
+        },
+        "n_trips": {
+          "median": 10279,
+          "min": 10279,
+          "max": 10279
+        },
+        "n_events": {
+          "median": 218758,
+          "min": 218758,
+          "max": 218758
+        },
+        "network_s": {
+          "median": 14.31,
+          "min": 14.232,
+          "max": 14.368
+        },
+        "engine_s": {
+          "median": 0.3102,
+          "min": 0.2992,
+          "max": 0.3236
+        },
+        "elapsed_s": {
+          "median": 0.691,
+          "min": 0.667,
+          "max": 0.703
+        },
+        "total_s": {
+          "median": 15.052,
+          "min": 14.938,
+          "max": 15.098
+        },
+        "max_rss_mib": {
+          "median": 2314.0,
+          "min": 2313.9,
+          "max": 2314.7
+        }
+      }
+    },
+    "simpy": {
+      "runs": [
+        {
+          "date": "2026-10-07",
+          "engine": "simpy",
+          "seed": 1,
+          "n_routes": 154,
+          "n_trips": 10279,
+          "n_events": 218758,
+          "network_s": 14.273,
+          "engine_s": 0.6175,
+          "elapsed_s": 0.981,
+          "total_s": 15.293,
+          "max_rss_mib": 2209.9
+        },
+        {
+          "date": "2026-10-07",
+          "engine": "simpy",
+          "seed": 2,
+          "n_routes": 154,
+          "n_trips": 10279,
+          "n_events": 218758,
+          "network_s": 14.298,
+          "engine_s": 0.6133,
+          "elapsed_s": 0.987,
+          "total_s": 15.324,
+          "max_rss_mib": 2315.7
+        },
+        {
+          "date": "2026-10-07",
+          "engine": "simpy",
+          "seed": 3,
+          "n_routes": 154,
+          "n_trips": 10279,
+          "n_events": 218758,
+          "network_s": 14.309,
+          "engine_s": 0.5703,
+          "elapsed_s": 0.946,
+          "total_s": 15.293,
+          "max_rss_mib": 2313.4
+        }
+      ],
+      "summary": {
+        "seed": {
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "n_routes": {
+          "median": 154,
+          "min": 154,
+          "max": 154
+        },
+        "n_trips": {
+          "median": 10279,
+          "min": 10279,
+          "max": 10279
+        },
+        "n_events": {
+          "median": 218758,
+          "min": 218758,
+          "max": 218758
+        },
+        "network_s": {
+          "median": 14.298,
+          "min": 14.273,
+          "max": 14.309
+        },
+        "engine_s": {
+          "median": 0.6133,
+          "min": 0.5703,
+          "max": 0.6175
+        },
+        "elapsed_s": {
+          "median": 0.981,
+          "min": 0.946,
+          "max": 0.987
+        },
+        "total_s": {
+          "median": 15.293,
+          "min": 15.293,
+          "max": 15.324
+        },
+        "max_rss_mib": {
+          "median": 2313.4,
+          "min": 2209.9,
+          "max": 2315.7
+        }
+      }
+    }
+  }
+}

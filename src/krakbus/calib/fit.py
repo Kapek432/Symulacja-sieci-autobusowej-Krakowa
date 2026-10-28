@@ -178,6 +178,68 @@ class RouteSpace:
         )
 
 
+class RetrySpace(RouteSpace):
+    """Uproszczona przestrzeń retry: wolne tylko wskazane parametry linii.
+
+    Pozostałe parametry lokalne zostają na wartościach konfiguracji startowej,
+    czyli warm-startu. Mniej wolnych wymiarów ułatwia dopasowanie linii, której
+    pełny fit się nie powiódł.
+
+    Attributes:
+        route: Identyfikator linii objętej dopasowaniem.
+        free: Nazwy wolnych parametrów w kolejności optymalizacji.
+        stage: Identyfikator etapu kalibracji linii.
+    """
+
+    stage = "route-retry"
+
+    def __init__(self, route, free):
+        """Ustala linię i listę wolnych parametrów.
+
+        Args:
+            route: Identyfikator linii konwertowany na tekst.
+            free: Nazwy parametrów drift.*, eta.* i loop.* zwalnianych w retry.
+        """
+        super().__init__(route)
+        self.free = list(free)
+
+    def values(self, config):
+        """Odczytuje wartości wolnych parametrów.
+
+        Args:
+            config: Konfiguracja symulacji z parametrami modelu.
+
+        Returns:
+            Słownik wolnych parametrów w kolejności `free`.
+
+        Raises:
+            ValueError: Nazwa spoza parametrów lokalnych linii.
+        """
+        full = super().values(config)
+        unknown = set(self.free) - set(full)
+        if unknown:
+            raise ValueError(f"nieznane parametry retry: {sorted(unknown)}")
+        return {name: full[name] for name in self.free}
+
+    def apply(self, config, values):
+        """Ustawia wolne parametry, zachowując ustalone z konfiguracji.
+
+        Args:
+            config: Konfiguracja startowa z ustalonymi parametrami linii.
+            values: Wartości wyłącznie wolnych parametrów.
+
+        Returns:
+            Konfiguracja z pełnym zestawem parametrów lokalnych linii.
+
+        Raises:
+            ValueError: Wartość parametru spoza listy wolnych.
+        """
+        extra = set(values) - set(self.free)
+        if extra:
+            raise ValueError(f"parametry spoza przestrzeni retry: {sorted(extra)}")
+        return super().apply(config, {**super().values(config), **values})
+
+
 @contextmanager
 def exclusive_run(path: Path):
     """Chroni katalog eksperymentu nieblokującą blokadą procesu.

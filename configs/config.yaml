@@ -189,6 +189,18 @@ calibration:
     sampler_seed: 1417
     workers: 3
     min_observed_events: 200
+  # Ustawienia maszyny, poza tożsamością eksperymentu; --route-jobs nadpisuje.
+  queue:
+    route_jobs: auto
+    # Pomiar 27.10.2026: 2,23 GiB na job (docs/benchmarks/queue_determinism_2026-10-27.json) x 1,25.
+    memory_per_job_gib: 2.8
+    memory_fraction: 0.7
+  # Jawny retry nieudanych linii (#23); granice wolnych z calibration.fit.bounds.
+  retry:
+    free_parameters: [drift.poza, drift.szczyt_rano, drift.szczyt_pop, eta.scale_s, loop.l_min_s]
+    default_trials: 48
+    sampler_seed: 1517
+    min_shared_segments: 3
   leave_line_out:
     seeds: [1501, 1502, 1503]
     min_bin_n: 10
