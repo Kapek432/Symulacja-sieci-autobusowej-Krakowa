@@ -30,6 +30,15 @@ namespace BusReplay
             Apply();
         }
 
+        /// <summary>Przycisk kadru działa również wtedy, gdy kursor nad UI blokuje gesty mapy.</summary>
+        public void SetView(Vector2 target, float viewHeight)
+        {
+            focus = target;
+            height = Mathf.Clamp(viewHeight, MinHeight, MaxHeight);
+            pitch = 55; yaw = 0;
+            Apply();
+        }
+
         void Update()
         {
             if (ReplayControls.WorldInputBlocked) return;

@@ -163,6 +163,9 @@ namespace BusReplay
             panel.Init(this);
             var controls = new GameObject("PlaybackControls").AddComponent<ReplayControls>();
             controls.Init(this, panel);
+            var presentation = new GameObject("Presentation").AddComponent<ReplayPresentation>();
+            presentation.Init(this, panel);
+            controls.Presentation = presentation;
             new GameObject("StopLabels").AddComponent<StopLabels>().Init(this, hud, panel, controls);
             Loaded?.Invoke();
         }

@@ -31,6 +31,59 @@ Zasady:
 
 ---
 
+## 2026-10-28 - usunięcie migania podświetlonej linii przy aktualizacji terenu (Unity)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/replay-presentation-controls`, baza `3116c738`.
+
+Zrobione:
+
+- Potwierdzono regresją przyczynę zgłoszenia: każde zdarzenie zmiany terenu wyłączało renderer i resetowało rozpoczętą budowę. Przy serii kafelków linia pojawiała się i znikała.
+- Poprzednia gotowa siatka pozostaje widoczna do podmiany na nową; seria zdarzeń dodaje najwyżej jedno oczekujące odświeżenie zamiast przerywania każdej budowy. Zmiana linii i usunięcie zaznaczenia nadal od razu ukrywają poprzedni przebieg.
+
+Decyzje:
+
+- Zachowano limit 32 fragmentów na aktualizację. Nie podnoszono budżetu klatki, aby ukryć objaw. Wcześniejsze pomiary A/B pozostają opisane jako wykonane przed tą poprawką, z osobnym SHA nowych źródeł w podsumowaniu.
+
+Sprawdzone:
+
+- Dwie regresje nie przechodziły przed poprawką, po zmianie pełny EditMode 192/192. Testy obejmują ciągłą widoczność, brak resetowania pracy, końcową wysokość, podmianę siatki oraz czyszczenie i zmianę linii.
+- Działająca scena BusReplayCity: 400 klatek i 40 wymuszonych zdarzeń zmiany terenu, zero wyłączeń nakładki po pierwszym pojawieniu się. Dane próby lokalnie w unity/Logs/presentation_flicker/probe.json oraz w [podsumowaniu](benchmarks/replay_presentation_2026-10-28.json). Kontrola różnic bez błędów formatowania.
+
+Otwarte / dalej:
+
+- Commit/PR na polecenie użytkownika; nie powtarzano pełnego benchmarku FPS dla tej poprawki.
+
+## 2026-10-28 - kadry kamery i czytelne zaznaczenie autobusu oraz linii (Unity)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/replay-presentation-controls`, baza `3116c738`.
+
+Zrobione:
+
+- Dodano kadry wyznaczane z danych sceny: Miasto, Linia 179, Jubilat i Pętla (Kurdwanów P+R), z pominięciem nieobecnych miejsc. Przełączenie kadru działa natychmiast także pod kursorem blokującym gesty mapy.
+- Kliknięty autobus dostaje ramkę oraz etykietę linii, GPS/DES i opóźnienia. Turkusowa nakładka oznacza całą linię; zachowano zmianę zaznaczenia, czyszczenie po ukryciu źródła i przełączeniu scenariusza, bez automatycznego parowania GPS/DES.
+- Zintegrowano prostokąty nowych elementów z blokadą wejścia i etykietami przystanków. Etykieta omija istniejący interfejs i nie przechwytuje kliknięć. Odbudowa jednej siatki odbywa się po 32 fragmenty, z wysokościami brzegów i reakcją tylko na przecinające linię zmiany terenu.
+- Dodano [instrukcję](unity/UNITY_PRESENTATION.md), [podsumowanie pomiarów](benchmarks/replay_presentation_2026-10-28.json) i skrypt A/B; odświeżono odnośniki do przesuniętych metod w notatkach spotkania.
+
+Decyzje:
+
+- Wyświetlana jest sieciowa geometria całej linii, nie dokładna trasa pojedynczego kursu. Maksymalnie jedna etykieta, ramka i siatka; bez dodatkowej pracy dla wszystkich autobusów i efektów pełnoekranowych.
+- Pracowano w katalogu otwartego Unity na osobnej gałęzi, zachowując dotychczasowe sceny, duże dane, cache, lokalne materiały szkła/fontu i odzyskiwanie. Zrzuty i pełne logi pozostały lokalnie.
+
+Sprawdzone:
+
+- 190/190 EditMode. Regresje potwierdzały przed poprawkami brak komponentów, opóźnione zastosowanie kadru, kierunek trójkątów i brak unikania UI. Testy obejmują również stok, brak miejsc i linii, rozłączne odcinki, rozróżnienie źródeł i ponowne użycie geometrii.
+- Niezależny przegląd wskazał kierunek trójkątów, wysokości brzegów oraz zasłanianie UI; poprawiono je i ponowny przegląd nie znalazł pozostałych blokad. Obejrzano zrzuty sceny 179; sprawdzono wszystkie kadry, warstwy, przewijanie, zmianę scenariusza i postęp zegara. W BusReplayCity sprawdzono 537 trajektorii oraz zaznaczenie linii 148.
+- Sześć ważnych prób z pełnym fokusem. 179: p95 bez nakładki 17,00-17,07 ms, z nakładką 16,98-17,45 ms; rysowanie 871 -> 879 wywołań. Miasto: mediana 16,90 -> 16,94 ms, p95 18,22 -> 17,93 ms; rysowanie 7372 -> 7380. Stały kadr i pauza w obu wariantach. Nie deklarujemy przyspieszenia na podstawie zmiennych median ani braku kosztu zmiany kamery/ładowania.
+- Pierwszy oddzielny pomiar sprzed zmian wykluczono: pola CameraRig nie odpowiadały rzeczywistej transformacji podczas blokady UI. Ważne porównania korzystają z natychmiastowego SetView i tego samego rzeczywistego kadru.
+
+Otwarte / dalej:
+
+- Commit i PR na polecenie użytkownika. Wydajność podczas skoków kadru zależy od istniejącego systemu ładowania kafelków; pomiar stałego widoku nie zastępuje testu wszystkich przejść. Podczas startu całego miasta, przed próbami A/B, wystąpiło pojedyncze ostrzeżenie Graphics Ring Buffer; ustawień bufora nie zmieniano.
+
 ## 2026-10-28 - scalenie main po PR #69 i #70 do PR #71
 
 **Kto:** Kacper Lipiec
