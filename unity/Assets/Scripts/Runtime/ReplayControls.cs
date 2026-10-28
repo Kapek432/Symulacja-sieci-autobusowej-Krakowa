@@ -37,6 +37,7 @@ namespace BusReplay
         readonly Color activeColor = new Color(.04f, .43f, .55f, 1);
         ReplayApp app;
         SelectionPanel selection;
+        public ReplayPresentation Presentation { get; set; }
         RectTransform panel;
         Slider timeline;
         TMP_Text pauseLabel;
@@ -300,6 +301,12 @@ namespace BusReplay
         }
 
         public void GetScreenRects(List<Rect> into)
+        {
+            Presentation?.GetScreenRects(into);
+            GetPlaybackScreenRects(into);
+        }
+
+        public void GetPlaybackScreenRects(List<Rect> into)
         {
             if (panel == null || !gameObject.activeInHierarchy) return;
             panel.GetWorldCorners(corners);

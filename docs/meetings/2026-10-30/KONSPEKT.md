@@ -193,7 +193,7 @@ Zgodność minimum 1 s i kontraktu/cache sprawdzono w #66: wznowienie odrzuca zm
 
 - [`ReplayApp.Start`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L68) - inicjalizacja danych, warstw i wspólnego zegara.
 - [`CityView.Tick`](../../../unity/Assets/Scripts/Runtime/CityView.cs#L98) - dobór kafelków i szczegółowości miasta; [`BuildingsView.ApplyCamera`](../../../unity/Assets/Scripts/Runtime/BuildingsView.cs#L102) - widoczność kafelków budynków i ich cieni.
-- [`ReplayControls.Init`](../../../unity/Assets/Scripts/Runtime/ReplayControls.cs#L54) - kontrolki odtwarzania; [`SetBusDisplayScale`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L271) - wspólne skalowanie autobusów.
+- [`ReplayControls.Init`](../../../unity/Assets/Scripts/Runtime/ReplayControls.cs#L55) - kontrolki odtwarzania; [`SetBusDisplayScale`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L274) - wspólne skalowanie autobusów.
 - [`BusView.Apply`](../../../unity/Assets/Scripts/Runtime/BusView.cs#L39) - pozycja, obrót, widoczność i kolor autobusu; [`DelayColors.For`](../../../unity/Assets/Scripts/Core/DelayColors.cs#L24) - progi kolorów opóźnień.
 
 ## 5. Unity: obserwacje i symulacja 179 - 6:00-9:00
@@ -248,7 +248,7 @@ Wybrany sposób i źródło danych zapisujemy w konfiguracji przebiegu. Nie woln
 
 ### Odnośniki do kodu porównania i modeli
 
-- [`SetSourceVisible`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L280) - niezależna widoczność GPS i DES; [`ReadLayer`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L173) - odczyt warstwy i jej metadanych.
+- [`SetSourceVisible`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L283) - niezależna widoczność GPS i DES; [`ReadLayer`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L176) - odczyt warstwy i jej metadanych.
 - [`SourceMarker.Init`](../../../unity/Assets/Scripts/Runtime/SourceMarker.cs#L14) - rozróżnienie źródła przez koło/romb.
 - [`BusAppearance.Refresh`](../../../unity/Assets/Scripts/Runtime/BusAppearance.cs#L27) - wygląd modelu autobusu i oznaczenia opóźnienia.
 - [`StopFurniture.Init`](../../../unity/Assets/Scripts/Runtime/StopFurniture.cs#L26) - umowne warianty słupków i wiat z nazwami i wysokością na terenie.

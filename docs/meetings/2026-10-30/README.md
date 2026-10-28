@@ -106,6 +106,7 @@ Wizualizacja obejmuje:
 - warstwy OpenStreetMap, w tym ulice, wodę i zieleń;
 - budynki LoD1 i modele autobusów;
 - sterowanie czasem, prędkością odtwarzania i wyborem pojazdu;
+- gotowe kadry kamery oraz etykietę wybranego autobusu i podświetlenie całej jego linii;
 - oznaczenia opóźnienia oraz regulację widocznego rozmiaru autobusów;
 - poziomy szczegółowości i ograniczenie wyświetlania dalekiej zabudowy.
 

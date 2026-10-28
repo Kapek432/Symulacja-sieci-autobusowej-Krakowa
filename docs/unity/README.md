@@ -21,4 +21,6 @@
 - [Wydajność i historia optymalizacji](UNITY_DEMO_PERFORMANCE.md).
 - [Chronologia modelu 179](../model/DES_179_CHRONOLOGY.md).
 
+- [Kadry kamery i zaznaczanie autobusu oraz linii](UNITY_PRESENTATION.md).
+
 Powrót do [indeksu dokumentacji](../README.md).
