@@ -15,10 +15,12 @@ namespace BusReplay.Tests
         GameObject root;
         ReplayApp app;
         SelectionPanel panel;
+        Material presentationMaterial;
 
         [TearDown] public void Cleanup()
         {
             if (root != null) Object.DestroyImmediate(root);
+            if (presentationMaterial != null) Object.DestroyImmediate(presentationMaterial);
         }
 
         void Setup(double start = 100, double end = 120)
@@ -48,6 +50,38 @@ namespace BusReplay.Tests
             controls.transform.SetParent(root.transform);
             controls.Init(app, panel);
             return controls;
+        }
+
+        [TestCase("Update")] [TestCase("RefreshFromReplay")]
+        public void Camera_culling_preserves_selection_panel_and_line(string refreshMethod)
+        {
+            Setup();
+            var bus = app.Fleet.Views["bus"];
+            panel.Select(bus);
+            app.route = presentationMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            typeof(ReplayApp).GetProperty("Network").SetValue(app, new NetworkData {
+                Bbox = new Rect(-100, -100, 200, 200),
+                Segments = new[] { new NetworkSegment { Routes = new[] {"179"}, Points = new[] {Vector2.zero, Vector2.one * 20} } }
+            });
+            var presentation = root.AddComponent<ReplayPresentation>();
+            presentation.Init(app, panel);
+            // Rzeczywisty culling wyłącza model, choć próbka nadal należy do replayu.
+            bus.Apply(bus.Current, new[] {new Plane(Vector3.right, new Vector3(10000, 0, 0))});
+            Assert.IsTrue(bus.Current.Visible);
+            Assert.IsFalse(bus.gameObject.activeSelf);
+            var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(ReplayPresentation).GetMethod("LateUpdate", flags).Invoke(presentation, null);
+            Assert.AreEqual("179", presentation.RouteOverlay.Route, "Wyjazd poza kadr nie może usuwać podświetlenia linii");
+            typeof(SelectionPanel).GetMethod(refreshMethod, flags).Invoke(panel, null);
+            Assert.AreSame(bus, panel.Selected);
+            Assert.IsTrue(bus.IsHighlighted);
+            Assert.IsTrue(panel.GetComponentInChildren<TMP_Text>().gameObject.activeInHierarchy);
+            bus.Apply(bus.Current);
+            Assert.IsTrue(bus.gameObject.activeSelf);
+            Assert.AreSame(bus, panel.Selected, "Powrót do kadru nie wymaga ponownego kliknięcia");
+            bus.Current = default;
+            typeof(SelectionPanel).GetMethod(refreshMethod, flags).Invoke(panel, null);
+            Assert.IsNull(panel.Selected, "Koniec dostępnej próbki nadal usuwa zaznaczenie");
         }
 
         [Test] public void Seeking_refreshes_bus_and_selected_panel_immediately()

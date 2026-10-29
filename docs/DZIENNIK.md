@@ -31,6 +31,31 @@ Zasady:
 
 ---
 
+## 2026-10-29 - zachowanie zaznaczenia autobusu poza kadrem (Unity)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiany robocze na `feature/replay-offscreen-selection`, baza `d0c321ec`.
+
+Zrobione:
+
+- Oddzielono dostępność próbki i włączenie warstwy floty od ukrycia samego modelu przez culling kamery. Wyjazd autobusu poza kadr zachowuje panel szczegółów, zaznaczenie i podświetlenie całej linii.
+- Ramka i etykieta przy modelu pozostają ukryte poza kadrem, ponieważ transformacja ukrytego modelu nie musi odpowiadać aktualnej pozycji. Po powrocie wracają bez ponownego kliknięcia. Ukrycie warstwy i koniec dostępnych danych nadal usuwają zaznaczenie.
+- Uaktualniono instrukcję prezentacji i odnośnik do `BusView.Apply` w konspekcie.
+
+Decyzje:
+
+- Zachowano wyłączanie modeli poza kadrem i dotychczasowy limit budowania linii; poprawka dotyczy warunku utrzymania zaznaczenia, bez dodatkowych renderowanych autobusów.
+
+Sprawdzone:
+
+- Dwie regresje z rzeczywistym `BusView.Apply` i płaszczyzną wykluczającą pojazd odtworzyły usuwanie wybranej linii przed poprawką. Po poprawce sprawdzają oba odświeżenia panelu, powrót modelu oraz usunięcie zaznaczenia przy braku próbki. Pełny zestaw `BusReplay.Tests`: 194/194 EditMode, w tym istniejący test wyłączania warstwy.
+- Kontrola w działającym `BusReplayCity`: po odsunięciu kamery model linii 153 był wyłączony, panel i zaznaczenie pozostały aktywne, a nakładka nadal wskazywała linię 153. Po kontroli przywrócono pozycję kamery i wcześniejsze zaznaczenie. Nie wykonywano nowego pomiaru FPS.
+
+Otwarte / dalej:
+
+- Lokalny materiał, font i pliki odzyskiwania poza zakresem poprawki. Nie wykonywano nowego pomiaru opóźnień ani FPS; ukrywanie modeli poza kadrem i limit budowania linii pozostają aktywne.
+
 ## 2026-10-28 - usunięcie migania podświetlonej linii przy aktualizacji terenu (Unity)
 
 **Kto:** Kacper Lipiec

@@ -25,6 +25,8 @@ namespace BusReplay
         Color color = Color.white;
         bool highlighted;
         public bool IsHighlighted=>highlighted;
+        /// <summary>Próbka jest dostępna, a warstwa floty włączona, niezależnie od kadru kamery.</summary>
+        public bool IsAvailableInReplay => Current.Visible && (transform.parent == null || transform.parent.gameObject.activeInHierarchy);
         float zoomScale = 1f;
         float displayScale = 1f;
 
