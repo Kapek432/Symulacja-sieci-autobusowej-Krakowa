@@ -76,7 +76,7 @@ namespace BusReplay
         {
             HandleClick();
             if (selected == null) return;
-            if (!selected.Current.Visible||!selected.gameObject.activeInHierarchy) { Select(null); return; }
+            if (!selected.IsAvailableInReplay) { Select(null); return; }
             if (Time.unscaledTime >= nextRefresh) Refresh();
         }
 
@@ -120,7 +120,7 @@ namespace BusReplay
         void RefreshFromReplay()
         {
             if (selected == null) return;
-            if (!selected.Current.Visible||!selected.gameObject.activeInHierarchy) Select(null);
+            if (!selected.IsAvailableInReplay) Select(null);
             else Refresh();
         }
 

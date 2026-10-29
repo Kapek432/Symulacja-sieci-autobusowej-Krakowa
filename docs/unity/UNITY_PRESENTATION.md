@@ -8,7 +8,7 @@ Komponenty prezentacji działają w scenach używających ReplayApp, w tym BusRe
 - Kadry powstają z dostępnej geometrii i obszaru mapy. Miasto obejmuje obszar wczytanej paczki, nie pobiera dodatkowych danych poza sceną.
 - Kliknij autobus: biała ramka i etykieta pokazują linię, GPS/DES i opóźnienie. Kliknięcie innego pojazdu przenosi zaznaczenie, a pustej mapy je usuwa.
 - Turkusowa wstęga pokazuje całą linię wybranego autobusu, z odcinkami obu kierunków i wariantów obecnych w sieci. Nie jest to dokładna trasa pojedynczego kursu ani ślad dotychczasowego przejazdu. Zaznaczenie GPS nie dobiera automatycznie odpowiednika DES.
-- Ukrycie warstwy, zmiana scenariusza lub przewinięcie poza widoczność pojazdu usuwa zaznaczenie. Etykieta omija panele sterowania; gdy autobus jest za panelem lub poza ekranem, oznaczenie ekranowe znika. Panel szczegółów zachowuje dotychczasowe działanie.
+- Ukrycie warstwy, zmiana scenariusza lub przewinięcie poza zakres dostępnych danych pojazdu usuwa zaznaczenie. Wyjazd poza kadr zachowuje panel szczegółów i podświetlenie całej linii, więc można oglądać jej dalszy przebieg. Etykieta omija panele sterowania; gdy autobus jest za panelem lub poza ekranem, znika jedynie ramka i etykieta przy modelu. Po powrocie do kadru pojawiają się ponownie bez kolejnego kliknięcia.
 
 ## Koszt i ograniczenia
 

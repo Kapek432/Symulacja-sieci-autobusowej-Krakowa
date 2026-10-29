@@ -194,7 +194,7 @@ Zgodność minimum 1 s i kontraktu/cache sprawdzono w #66: wznowienie odrzuca zm
 - [`ReplayApp.Start`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L68) - inicjalizacja danych, warstw i wspólnego zegara.
 - [`CityView.Tick`](../../../unity/Assets/Scripts/Runtime/CityView.cs#L98) - dobór kafelków i szczegółowości miasta; [`BuildingsView.ApplyCamera`](../../../unity/Assets/Scripts/Runtime/BuildingsView.cs#L102) - widoczność kafelków budynków i ich cieni.
 - [`ReplayControls.Init`](../../../unity/Assets/Scripts/Runtime/ReplayControls.cs#L55) - kontrolki odtwarzania; [`SetBusDisplayScale`](../../../unity/Assets/Scripts/Runtime/ReplayApp.cs#L274) - wspólne skalowanie autobusów.
-- [`BusView.Apply`](../../../unity/Assets/Scripts/Runtime/BusView.cs#L39) - pozycja, obrót, widoczność i kolor autobusu; [`DelayColors.For`](../../../unity/Assets/Scripts/Core/DelayColors.cs#L24) - progi kolorów opóźnień.
+- [`BusView.Apply`](../../../unity/Assets/Scripts/Runtime/BusView.cs#L41) - pozycja, obrót, widoczność i kolor autobusu; [`DelayColors.For`](../../../unity/Assets/Scripts/Core/DelayColors.cs#L24) - progi kolorów opóźnień.
 
 ## 5. Unity: obserwacje i symulacja 179 - 6:00-9:00
 

@@ -89,9 +89,12 @@ namespace BusReplay
         void LateUpdate()
         {
             var bus = selection.Selected;
-            bool visible = bus != null && bus.Current.Visible && bus.gameObject.activeInHierarchy;
+            bool visible = bus != null && bus.IsAvailableInReplay;
             routeOverlay.SelectRoute(visible ? bus.Current.RouteId : null);
             if (!visible || cameraView == null) { Hide(); previous = null; return; }
+            // Culling zatrzymuje aktualizację transformacji modelu. Zachowaj linię i panel,
+            // ale nie rysuj ramki ani etykiety przy starej pozycji poza kadrem.
+            if (!bus.gameObject.activeInHierarchy) { Hide(); return; }
             Vector3 screen = cameraView.WorldToScreenPoint(bus.transform.position);
             if (screen.z <= 0 || screen.x < 0 || screen.y < 0 || screen.x > Screen.width || screen.y > Screen.height)
             { Hide(); return; }

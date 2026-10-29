@@ -141,3 +141,5 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 - [x] Polityka widoczności i cieni całego miasta, histereza oraz zachowanie ręcznego przełącznika; nowa paczka domyślnie w BusReplayCity, starsze paczki zgodne. 183/183 EditMode, 567/567 pytest, Ruff i świeży przegląd bez uwag. Szeroki kadr mediana 33,14→12,55 ms przez ukrycie dalekich siatek; zbliżenie bez istotnej zmiany. Panning bez potwierdzonej poprawy, pamięć siatek nadal zajęta; [raport](../benchmarks/city_building_visibility_2026-10-24.json) (24.10).
 
 - [x] Kadry z danych sceny (miasto/linia/Jubilat/pętla), etykieta i ramka klikniętego autobusu oraz podświetlenie całej jego linii; 190/190 EditMode i sześć ważnych prób A/B w 179 oraz BusReplayCity. Mały koszt stałego kadru, bez deklaracji gwarantowanego FPS lub braku przycięć ładowania; [instrukcja i wyniki](../unity/UNITY_PRESENTATION.md) (28.10).
+
+- [x] Panel wybranego autobusu i podświetlenie linii pozostają po wyjeździe poza kadr; culling modelu nie usuwa zaznaczenia. Koniec danych i wyłączenie warstwy nadal je usuwają; 194/194 EditMode (29.10).
