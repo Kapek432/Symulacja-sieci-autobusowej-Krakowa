@@ -8,9 +8,9 @@
 
 Odpowiedzi na pytania badawcze z `TEMAT.md` przez kontrolowane eksperymenty: 3 scenariusze oparte na danych + 2 warunkowe, z replikacjami i CI. **S2/S3 także w wariancie sieciowym** (`scope=city` lub duży subset), nie tylko korytarz.
 
-## Stan realizacji (22.10.2026)
+## Stan realizacji (30.10.2026)
 
-Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. S4–S5 i analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
+Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. Ukończono S4/S5 (#32): 179, oba kierunki, dwa osobne modele, cztery dni, N=30/dzień, 480 par i 2160 realizacji, z CI, kosztem i kontrolami chronologii. Analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
 
 ## Wejście
 
@@ -38,8 +38,8 @@ Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29
 
 | ID | Scenariusz | Założenie | Wskaźniki |
 |----|------------|-----------|-----------|
-| S4 | Przytrzymywanie | holding do rozkładu lub wg odstępu (parametr siły) | W pasażera, czas przejazdu |
-| S5 | Priorytet / pas | mniejsza var η lub mniejszy a na odcinkach „z priorytetem” | opóźnienie, nachylenie rozrzutu |
+| S4 | Przytrzymywanie | holding według odstępu, limit 0/30/60/120 s | W z przyjazdów, rozrzut i koszt czasu pojazdu |
+| S5 | Priorytet / pas | skala podpisanego eta razy 1/0,75/0,5 na dwóch odcinkach 179 | W, rozrzut, czas jazdy i częstość minimum |
 
 Dla S4/S5: siatka 2–3 wartości założenia + wykres wrażliwości.
 
@@ -68,7 +68,7 @@ Dla S4/S5: siatka 2–3 wartości założenia + wykres wrażliwości.
 - [x] S3 na korytarzu: `m5-s3-corridor-v1`, cztery warianty, N=30 na trzy dni
 - [x] S2 na dużym subsecie 27 linii z indywidualnymi parametrami M4: `m5-s2-network27-v1`, N=30 na trzy dni; ograniczenia `u.spatial=independent` i ucięcia obiegów opisano w wynikach
 - [x] S3 na podzbiorze 27 linii: `m5-s3-network27-v1`, N=30 na trzy dni; interwencja na 179, zasoby i kontrola przebudowy opisane w wynikach
-- [ ] S4, S5 z wrażliwością (korytarz wystarczy, jeśli city za drogie — ale nie wykreślamy S2 city)
+- [x] S4/S5 z wrażliwością na 179, oba kierunki, osobne konteksty reference/candidate, cztery dni i N=30; [wyniki i ograniczenia](../results/WYNIKI_M5.md#s4s5---holding-i-selektywny-priorytet-na-179-32)
 - [x] Baseline = model bazowy bez interwencji (te same seed’y)
 
 ### E. Analizy złożoności (decyzja 9 B, A)
@@ -83,7 +83,7 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 ### D. Narracja
 
 - [ ] Uzupełnić szablon: „Pętla resetuje X% opóźnienia; najlepsza interwencja obniża rozrzut o Y% kosztem Z”
-- [ ] Oddzielić wnioski twarde (S1–S3) od warunkowych (S4–S5)
+- [x] Oddzielić scenariusze oparte na danych S1-S3 od jawnie warunkowych założeń S4-S5; wszystkie CI pozostają warunkowe na modelu
 
 ## Definition of Done
 

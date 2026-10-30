@@ -58,6 +58,14 @@ def write_metrics(run: Path, protocol) -> Path:
     """
     identity = _identity(run, protocol)
     plan = read_plan(run)
+    operational = protocol.engine == "operational"
+    if operational:
+        from krakbus.scenarios.operational_metrics import (
+            score_chronology,
+            score_operational,
+        )
+
+        regions = pd.read_parquet(run / "partitions/inputs/regions.parquet")
     frames, reserves, profiles = [], [], []
     products = {}
     for key in identity["tasks"]:
@@ -83,7 +91,19 @@ def write_metrics(run: Path, protocol) -> Path:
                 if "frequency_tables" in identity
                 else daily_plan
             )
-            frames.append(score_replication(ev, own_plan, protocol.metrics))
+            if operational:
+                decisions = pd.read_parquet(root / "holding.parquet")
+                decisions = decisions.loc[decisions.variant.eq(variant)]
+                diag = pd.read_parquet(root / "chronology.parquet")
+                diag = diag.loc[diag.variant.eq(variant)]
+                frames.append(
+                    score_operational(
+                        ev, own_plan, regions, decisions, protocol.metrics
+                    )
+                )
+                frames.append(score_chronology(diag, own_plan, protocol.metrics))
+            else:
+                frames.append(score_replication(ev, own_plan, protocol.metrics))
         impact, profile = score_impact_pair(events, daily_plan, protocol)
         if not impact.empty:
             frames.append(impact)
@@ -171,6 +191,10 @@ def render_report(run: Path, protocol) -> Path:
     reserves = pd.read_parquet(analysis / "reserve.parquet")
     output = run / "reports" / analysis.name
     output.mkdir(parents=True, exist_ok=True)
+    if protocol.engine == "operational":
+        from krakbus.scenarios.operational_report import render_operational_figures
+
+        return render_operational_figures(run, analysis, output, protocol)["report"]
     reference = (
         "reblock_control"
         if "reblock_control" in protocol.references

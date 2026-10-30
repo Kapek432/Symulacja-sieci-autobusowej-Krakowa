@@ -12,7 +12,7 @@ import pandas as pd
 from krakbus.calib.snapshot import sha256, verify_snapshot
 from krakbus.config import ROOT
 from krakbus.scenarios.inputs import load_scenario_inputs
-from krakbus.scenarios.interventions import apply_variant, simulate_pair
+from krakbus.scenarios.interventions import apply_variant, simulate_pair_artifacts
 from krakbus.scenarios.protocol import replication_seeds
 from krakbus.scenarios.shocks import shock_exposure
 from krakbus.validation.artifacts import completed_partition, open_run, write_partition
@@ -36,7 +36,12 @@ def protocol_record(protocol):
         result.pop("impact")
     if result.get("references") == ["baseline"]:
         result.pop("references")
+    if not result.get("frozen_model"):
+        result.pop("frozen_model", None)
     for variant in result["variants"]:
+        for key in ("holding", "priority"):
+            if not variant.get(key):
+                variant.pop(key, None)
         if not variant.get("frequency"):
             variant.pop("frequency", None)
         if not variant["shocks"]:
@@ -124,6 +129,47 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
         identity["crn"] = (
             "S3-v1: original draws mapped by trip_id and stop_sequence; synthetic SHA256 keyed independent streams; unchanged e_d/u; calib boundary keyed by original predecessor"
         )
+    sources = {"config.yaml": config}
+    expected_sources = {"config.yaml": inputs.fingerprints["config"]}
+    if protocol.frozen_model:
+        source = protocol.frozen_model
+        sources.update(
+            {
+                "model.yaml": source.model_path,
+                "training-origin.json": protocol.snapshot / "snapshot.json",
+                "evaluation-origin.json": source.evaluation_snapshot / "snapshot.json",
+            }
+        )
+        expected_sources.update(
+            {
+                "model.yaml": source.model_sha,
+                "training-origin.json": source.training_sha,
+                "evaluation-origin.json": source.evaluation_sha,
+            }
+        )
+        for (day, kind), table in inputs.operational_targets.items():
+            extra_tables[f"targets/{day}-{kind}.parquet"] = table
+        for day, net in inputs.networks.items():
+            for name, table in [
+                ("trips", net.trips.reset_index()),
+                ("stop_times", net.stop_times),
+                ("segments", net.segments.reset_index()),
+            ]:
+                extra_tables[f"networks/{day}/{name}.parquet"] = table
+        extra_tables["regions.parquet"] = pd.concat(
+            [
+                table
+                for (day, kind), table in inputs.operational_targets.items()
+                if kind == "regions"
+            ],
+            ignore_index=True,
+        )
+        identity["operational_tables"] = {
+            name: table_fingerprint(table) for name, table in extra_tables.items()
+        }
+        identity["crn"] = (
+            "S4/S5-v1: fixed noise/boundary per pair; masked eta scaling; event order time/departure/arrival/ready/trip/sequence"
+        )
     open_run(output, identity, resume=resume)
     if not completed_partition(output, "inputs"):
         write_partition(
@@ -135,7 +181,8 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
                 "stops.parquet": inputs.source.stops,
                 **extra_tables,
             },
-            sources={"config.yaml": config},
+            sources=sources,
+            expected_sources=expected_sources,
         )
     for day in protocol.days:
         diagnostics = pd.concat(
@@ -165,11 +212,15 @@ def run_experiment(protocol, config: Path, output: Path, *, resume=False) -> Pat
             key = f"pair-{day}-{replication:04d}"
             if completed_partition(output, key):
                 continue
-            frames = simulate_pair(inputs, protocol, day, replication)
+            pair = simulate_pair_artifacts(inputs, protocol, day, replication)
+            frames = pair.events
             tables = {
                 "events.parquet": pd.concat(frames.values(), ignore_index=True),
                 "reserve.parquet": diagnostics,
             }
+            if protocol.engine == "operational":
+                tables["holding.parquet"] = pair.decisions
+                tables["chronology.parquet"] = pair.diagnostics
             if exposures:
                 tables["exposure.parquet"] = pd.concat(exposures, ignore_index=True)
             write_partition(output, key, tables)

@@ -10,6 +10,7 @@ import yaml
 
 from krakbus.calib.split import identifier
 from krakbus.config import ROOT
+from krakbus.sim.holding import HoldingPolicy, HoldPoint
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -247,6 +248,100 @@ class FrequencyChange:
 
 
 @dataclass(frozen=True)
+class FrozenModelSource:
+    """Jawne, zamrożone źródła oceny i parametrów niezależne od rejestru M4.
+
+    Attributes:
+        evaluation_snapshot: Migawka sieci dni oceny z kopią manifestu calib.
+        model_path: Samowystarczalny YAML parametrów symulacji.
+        label: Nazwa kontekstu, np. reference lub candidate; nie ocena jego jakości.
+        training_sha: Oczekiwany SHA-256 manifestu calib.
+        evaluation_sha: Oczekiwany SHA-256 manifestu oceny.
+        model_sha: Oczekiwany SHA-256 pliku parametrów.
+    """
+
+    evaluation_snapshot: Path
+    model_path: Path
+    label: str
+    training_sha: str
+    evaluation_sha: str
+    model_sha: str
+
+    def __post_init__(self):
+        """Odrzuca niepełne tożsamości źródeł i niepoprawną nazwę kontekstu."""
+        identifier(self.label)
+        for value in (self.training_sha, self.evaluation_sha, self.model_sha):
+            if (
+                not isinstance(value, str)
+                or len(value) != 64
+                or any(c not in "0123456789abcdef" for c in value)
+            ):
+                raise ValueError("wymagany SHA-256 źródła")
+
+
+@dataclass(frozen=True)
+class PrioritySegment:
+    """Skierowany odcinek selektywnego priorytetu linii.
+
+    Attributes:
+        route_id: Linia uprawniona do priorytetu.
+        direction_id: Kierunek GTFS.
+        from_stop: Słupek odjazdu na odcinek.
+        to_stop: Słupek następnego przyjazdu.
+    """
+
+    route_id: str
+    direction_id: str
+    from_stop: str
+    to_stop: str
+
+    def __post_init__(self):
+        """Odrzuca niepełne identyfikatory i odcinek do tego samego słupka."""
+        if (
+            any(
+                not isinstance(x, str) or not x
+                for x in (
+                    self.route_id,
+                    self.direction_id,
+                    self.from_stop,
+                    self.to_stop,
+                )
+            )
+            or self.from_stop == self.to_stop
+        ):
+            raise ValueError("niepoprawny odcinek priorytetu")
+
+
+@dataclass(frozen=True)
+class PriorityPolicy:
+    """Warunkowa zmiana skali eta przy zachowanym polu u i dryfie.
+
+    Attributes:
+        segments: Unikalne skierowane odcinki i uprawnione linie/kierunki.
+        eta_factor: Mnożnik skali eta z [0,1], nie mnożnik wariancji.
+        start_s: Włączony początek okna odjazdów rozkładowych [s doby].
+        end_s: Wyłączony koniec tego okna [s doby].
+    """
+
+    segments: tuple[PrioritySegment, ...]
+    eta_factor: float
+    start_s: int = 18000
+    end_s: int = 82800
+
+    def __post_init__(self):
+        """Sprawdza geometrię, skończony mnożnik i uporządkowane okno."""
+        if not self.segments or len(set(self.segments)) != len(self.segments):
+            raise ValueError("wymagane unikalne odcinki priorytetu")
+        number(self.eta_factor, "eta_factor")
+        if self.eta_factor > 1:
+            raise ValueError("eta_factor musi należeć do [0,1]")
+        number(self.start_s, "start_s", integer=True)
+        number(self.end_s, "end_s", integer=True)
+        if self.end_s <= self.start_s:
+            raise ValueError("niepoprawne okno priorytetu")
+
+
+@dataclass(frozen=True)
 class Variant:
     """Definiuje pojedynczy wariant interwencji względem modelu bazowego.
 
@@ -256,6 +351,8 @@ class Variant:
         overrides: Ścieżka parametru -> wartość w jednostce parametru.
         shocks: Lokalne skoki wspólnego pola u.
         frequency: Opcjonalna zmiana częstotliwości wykluczająca pozostałe interwencje.
+        holding: Opcjonalne punkty kontroli i limit dodatkowego postoju [s].
+        priority: Opcjonalna maska odcinków i mnożnik podpisanego szumu eta.
 
     Raises:
         ValueError: Niepoprawna nazwa, parametr, połączenie interwencji lub zmieniony
@@ -267,6 +364,8 @@ class Variant:
     overrides: dict[str, float] = field(default_factory=dict)
     shocks: tuple[SegmentShock, ...] = ()
     frequency: FrequencyChange | None = None
+    holding: HoldingPolicy | None = None
+    priority: PriorityPolicy | None = None
 
     def __post_init__(self):
         """Sprawdza nazwę, nadpisania i zgodność rodzajów interwencji.
@@ -303,7 +402,12 @@ class Variant:
         ):
             raise ValueError("S3 bez równoczesnych innych interwencji")
         if self.name == "baseline" and (
-            self.layover_factor != 1 or self.overrides or self.shocks or self.frequency
+            self.layover_factor != 1
+            or self.overrides
+            or self.shocks
+            or self.frequency
+            or self.holding
+            or self.priority
         ):
             raise ValueError("baseline bez interwencji")
 
@@ -315,11 +419,11 @@ class ScenarioProtocol:
     Attributes:
         name: Nazwa eksperymentu.
         snapshot: Ścieżka zamrożonych danych kalibracji.
-        registry: Ścieżka rejestru modeli linii.
-        model_mode: temporal_route albo post_route_fit.
+        registry: Rejestr modeli linii lub None dla jawnego pliku modelu.
+        model_mode: temporal_route, post_route_fit albo frozen_file.
         routes: Unikalne linie zakresu.
         days: Unikalne daty obsługi ISO.
-        engine: fast albo simpy; fast wymaga gamma=0 w nadpisaniach.
+        engine: fast, simpy albo operational; fast wymaga gamma=0 w nadpisaniach.
         base_seed: Ziarno nadrzędne replikacji.
         replications: Liczba par realizacji, co najmniej 30 poza smoke.
         variants: Unikalne warianty obejmujące dokładnie jeden baseline.
@@ -330,6 +434,7 @@ class ScenarioProtocol:
         metrics: Okna i progi miar.
         impact: Progi zasięgu i powrotu po zakłóceniu.
         references: Nazwy wariantów odniesienia efektów.
+        frozen_model: Jawne źródła calib/oceny i modelu zamiast rejestru M4.
 
     Raises:
         ValueError: Niepoprawne pola, niezgodne interwencje, referencje lub horyzont
@@ -338,7 +443,7 @@ class ScenarioProtocol:
 
     name: str
     snapshot: Path
-    registry: Path
+    registry: Path | None
     model_mode: str
     routes: tuple[str, ...]
     days: tuple[str, ...]
@@ -353,6 +458,7 @@ class ScenarioProtocol:
     metrics: MetricSettings = field(default_factory=MetricSettings)
     impact: ImpactSettings = field(default_factory=ImpactSettings)
     references: tuple[str, ...] = ("baseline",)
+    frozen_model: FrozenModelSource | None = None
 
     def __post_init__(self):
         """Sprawdza spójność całego protokołu sparowanego eksperymentu.
@@ -381,8 +487,47 @@ class ScenarioProtocol:
         if self.model_mode not in {
             "temporal_route",
             "post_route_fit",
-        } or self.engine not in {"fast", "simpy"}:
+            "frozen_file",
+        } or self.engine not in {"fast", "simpy", "operational"}:
             raise ValueError("nieobsługiwany model/silnik")
+        if self.frozen_model is not None:
+            if (
+                self.registry is not None
+                or self.model_mode != "frozen_file"
+                or self.engine != "operational"
+            ):
+                raise ValueError("zamrożony plik wymaga operational bez rejestru")
+            if any(
+                v.frequency or v.shocks or v.overrides or v.layover_factor != 1
+                for v in self.variants
+            ):
+                raise ValueError("S4/S5 bez interwencji legacy")
+        elif (
+            self.model_mode == "frozen_file"
+            or self.engine == "operational"
+            or self.registry is None
+        ):
+            raise ValueError("wymagane jawne źródła zamrożonego modelu")
+        has_holding = any(v.holding for v in self.variants)
+        has_priority = any(v.priority for v in self.variants)
+        if has_holding and has_priority:
+            raise ValueError("S4 i S5 wymagają osobnych eksperymentów")
+        for attr, geometry in [("holding", "points"), ("priority", "segments")]:
+            policies = [getattr(v, attr) for v in self.variants if getattr(v, attr)]
+            if policies:
+                if (
+                    len({(getattr(p, geometry), p.start_s, p.end_s) for p in policies})
+                    != 1
+                ):
+                    raise ValueError("wymagana wspólna geometria i okno operacyjne")
+                if any(
+                    x.route_id not in self.routes
+                    for p in policies
+                    for x in getattr(p, geometry)
+                ):
+                    raise ValueError("interwencja poza zakresem linii")
+        if (has_holding or has_priority) and self.frozen_model is None:
+            raise ValueError("holding wymaga jawnego modelu operacyjnego")
         for items in (self.routes, self.days):
             if not items or len(items) != len(set(items)):
                 raise ValueError("wymagane unikalne linie/dni")
@@ -487,6 +632,34 @@ def load_protocol(path: Path, config: Path) -> ScenarioProtocol:
             **(
                 v
                 | {
+                    "priority": PriorityPolicy(
+                        **(
+                            v["priority"]
+                            | {
+                                "segments": tuple(
+                                    PrioritySegment(
+                                        **{k: str(x) for k, x in seg.items()}
+                                    )
+                                    for seg in v["priority"]["segments"]
+                                )
+                            }
+                        )
+                    )
+                    if v.get("priority")
+                    else None,
+                    "holding": HoldingPolicy(
+                        **(
+                            v["holding"]
+                            | {
+                                "points": tuple(
+                                    HoldPoint(**{k: str(x) for k, x in point.items()})
+                                    for point in v["holding"]["points"]
+                                )
+                            }
+                        )
+                    )
+                    if v.get("holding")
+                    else None,
                     "frequency": FrequencyChange(
                         **(
                             v["frequency"]
@@ -515,7 +688,15 @@ def load_protocol(path: Path, config: Path) -> ScenarioProtocol:
     values["references"] = tuple(values.get("references", ("baseline",)))
     values["routes"] = tuple(map(str, values["routes"]))
     values["days"] = tuple(map(str, values["days"]))
+    if values.get("frozen_model"):
+        source = dict(values["frozen_model"])
+        for key in ("evaluation_snapshot", "model_path"):
+            path = Path(source[key])
+            source[key] = path if path.is_absolute() else ROOT / path
+        values["frozen_model"] = FrozenModelSource(**source)
+        values.setdefault("registry", None)
     for key in ("snapshot", "registry"):
-        p = Path(values[key])
-        values[key] = p if p.is_absolute() else ROOT / p
+        if values.get(key) is not None:
+            p = Path(values[key])
+            values[key] = p if p.is_absolute() else ROOT / p
     return ScenarioProtocol(**values)

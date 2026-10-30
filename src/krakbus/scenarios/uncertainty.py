@@ -26,7 +26,8 @@ def summarize_effects(metrics, protocol):
         ValueError: Duplikaty kluczy lub niekompletny iloczyn dni, replikacji i
             wariantów.
     """
-    keys = GROUPS + ["service_date", "replication", "variant"]
+    groups = GROUPS + (["scope_id"] if "scope_id" in metrics else [])
+    keys = groups + ["service_date", "replication", "variant"]
     if metrics.duplicated(keys).any():
         raise ValueError("duplikat sparowanej replikacji")
     expected = pd.MultiIndex.from_product(
@@ -44,7 +45,7 @@ def summarize_effects(metrics, protocol):
     draws = rng.integers(
         0, protocol.replications, (protocol.bootstrap_resamples, protocol.replications)
     )
-    for key, group in metrics.groupby(GROUPS, sort=True, dropna=False):
+    for key, group in metrics.groupby(groups, sort=True, dropna=False):
         indexed = group.set_index(
             ["service_date", "replication", "variant"]
         ).sort_index()
@@ -78,7 +79,7 @@ def summarize_effects(metrics, protocol):
                 else:
                     low, high = np.nan, np.nan
                 rows.append(
-                    dict(zip(GROUPS, key))
+                    dict(zip(groups, key))
                     | {
                         **(
                             {"reference": reference}
