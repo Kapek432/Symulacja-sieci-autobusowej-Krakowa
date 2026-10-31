@@ -2,7 +2,7 @@
 
 ## Zakres ukończonego eksperymentu
 
-Ukończono infrastrukturę #27, metryki #28, pierwszy eksperyment S1 (#29) i S2 na korytarzu oraz 27 liniach (#30), a także S3 (#31) w obu zakresach. Nie oznacza to ukończenia całego M5: S4–S5 oraz analizy progu, kaskad i zbijania pozostają otwarte. Instrukcja uruchamiania i aktualizacji: [SCENARIUSZE.md](../model/SCENARIUSZE.md).
+Ukończono infrastrukturę #27, metryki #28, pierwszy eksperyment S1 (#29) i S2 na korytarzu oraz 27 liniach (#30), a także S3 (#31) w obu zakresach. Ukończono również S4/S5 (#32) na 179, w dwóch oddzielnych zamrożonych kontekstach. Nie oznacza to ukończenia całego M5: analizy progu, kaskad i zbijania pozostają otwarte. Instrukcja uruchamiania i aktualizacji: [SCENARIUSZE.md](../model/SCENARIUSZE.md).
 
 Eksperyment `m5-s1-v1` wykonano 21.10.2026 dla linii 179, 169, 174, 173, 144 i 124 na rozkładach dni 06/08/14.10.2026. Użyto zamrożonej migawki `data/processed/calib/m3-a-corridor-v2` oraz rejestru `data/processed/validation/m4-scaleout-v2/registries/batch-017` w trybie `post_route_fit`. To modele po indywidualnych fitach M4, nie pierwotne zamrożone predykcje LOO. Pomocnicza migawka scaleout-support nie jest zgodna z tożsamością wsparcia rejestru i nie zastępuje wejścia wybranego przez audyt.
 
@@ -157,3 +157,112 @@ CRN zachowuje istniejące losowania po identyfikatorach kursu/zdarzenia, a nowe 
 ### Interpretacja i ograniczenia
 
 W tym eksperymencie częstszy wariant skraca W o 18,70 s względem kontroli (CI [−20,51; −16,97] s), ale zwiększa medianę opóźnienia o 23,90 s i sigma_e o 77,72 s. Algorytm przydziela mu 17 zamiast 13 bloków linii 179. Rzadszy wariant zwiększa W o 134,00 s, mimo niższej mediany opóźnienia. Nie ma więc wspólnego polepszenia wszystkich miar. Większa liczba kursów skraca rozkładowe odstępy, lecz jej wpływ na rozrzut i opóźnienia wynika także z przyjętych obiegów i reguły pętli. Właśnie dlatego pokazujemy osobno kontrolę przebudowy. CI opisuje niepewność Monte Carlo warunkową na zamrożonym modelu i trzech dniach; nie uwzględnia błędu kalibracji, reprezentatywności dni ani niepewności algorytmu obiegów. W przybliża oczekiwanie losowo przychodzących pasażerów na kompletnych odstępach, bez popytu, pojemności i czasu wymiany pasażerów. Nie szacujemy zmian kongestii, kosztu pieniężnego ani minimalnej floty. Po nowej kalibracji cały baseline, kontrolę i oba warianty należy przeliczyć razem.
+
+## S4/S5 - holding i selektywny priorytet na 179 (#32)
+
+Ukończono cztery oddzielne eksperymenty: S4 i S5, każdy w kontekście reference i candidate. Każdy ma cztery dni oceny (06/08/14/26.10.2026), N=30 na dzień i 120 sparowanych replikacji; łącznie 480 par, 2160 realizacji i 13 018 320 zdarzeń. Bank brzegowy pochodzi tylko z 11 dni calib. Modele są zamrożone, gamma=0, minimum jazdy 1 s; kandydat nie zastępuje aktywnego modelu. Dni były wcześniej używane do oceny, więc nie jest to nowy nieoglądany hold-out. Definicje, geometria i polecenia: [SCENARIUSZE.md](../model/SCENARIUSZE.md#s4s5---holding-i-selektywny-priorytet-32).
+
+Efekt oznacza wariant minus własny baseline w danym kontekście. Przedziały poniżej to 95% CI Monte Carlo (1000 bootstrapów, seed 1421) całych sparowanych replikacji po równym uśrednieniu dni. Nie łączymy modeli. W opisuje oczekiwanie przy losowych przyjściach na podstawie kompletnych rzeczywistych odstępów, bez ważenia popytem. Ujemny efekt W lub sigma_e oznacza zmniejszenie miary. Nie jest to empiryczna ocena wdrożenia interwencji.
+
+### S4 - reference
+
+Poniżej efekty W i sigma_e w sekundach na trzech kolejnych przystankach za kontrolą, osobno dla obu kierunków; zapis: efekt [dolna; górna granica CI].
+
+- `hold30`, kierunek 0: +1: W -2.266 [-2.317; -2.217], sigma_e -13.973 [-14.184; -13.753]; +2: W -2.276 [-2.329; -2.227], sigma_e -13.727 [-13.948; -13.509]; +3: W -2.276 [-2.331; -2.225], sigma_e -13.500 [-13.720; -13.277].
+- `hold30`, kierunek 1: +1: W -2.074 [-2.140; -2.007], sigma_e -15.013 [-15.285; -14.713]; +2: W -2.084 [-2.145; -2.019], sigma_e -14.697 [-14.959; -14.409]; +3: W -2.098 [-2.163; -2.025], sigma_e -14.393 [-14.655; -14.114].
+- `hold60`, kierunek 0: +1: W -3.835 [-3.918; -3.753], sigma_e -25.366 [-25.760; -24.981]; +2: W -3.848 [-3.930; -3.763], sigma_e -24.827 [-25.213; -24.432]; +3: W -3.853 [-3.936; -3.764], sigma_e -24.366 [-24.756; -23.991].
+- `hold60`, kierunek 1: +1: W -3.339 [-3.450; -3.214], sigma_e -26.421 [-26.936; -25.852]; +2: W -3.349 [-3.458; -3.228], sigma_e -25.697 [-26.197; -25.146]; +3: W -3.363 [-3.471; -3.239], sigma_e -25.027 [-25.511; -24.492].
+- `hold120`, kierunek 0: +1: W -5.661 [-5.780; -5.524], sigma_e -41.808 [-42.467; -41.128]; +2: W -5.678 [-5.800; -5.540], sigma_e -40.645 [-41.281; -39.960]; +3: W -5.694 [-5.822; -5.553], sigma_e -39.687 [-40.339; -38.960].
+- `hold120`, kierunek 1: +1: W -4.461 [-4.622; -4.275], sigma_e -40.477 [-41.321; -39.473]; +2: W -4.479 [-4.634; -4.303], sigma_e -38.973 [-39.842; -38.014]; +3: W -4.487 [-4.655; -4.301], sigma_e -37.624 [-38.433; -36.686].
+
+Koszty i efekty na pełnych kursach: średnie po dniach statystyki dzienne, nie statystyki połączonej puli zdarzeń. Suma holdingu to sekundy pojazdu na dzień; mediana/p90 obejmują także kursy z zerowym holdingiem.
+
+- `hold30`: suma holdingu 3541.670 s, efekt/CI 3541.670 [3512.164; 3571.295] s; mediana postoju na kurs 10.588 s, efekt/CI 10.588 [9.623; 11.573] s; p90 postoju na kurs 30.000 s, efekt/CI 30.000 [30.000; 30.000] s; aktywne decyzje 134.49/dzień; mediana czasu kursu: efekt/CI 15.520 [14.649; 16.337] s; p90 czasu kursu: efekt/CI 14.359 [13.241; 15.493] s; średnie opóźnienie startów następców: efekt/CI 0.842 [0.754; 0.932] s.
+- `hold60`: suma holdingu 7072.982 s, efekt/CI 7072.982 [7018.446; 7127.734] s; mediana postoju na kurs 25.503 s, efekt/CI 25.503 [24.654; 26.385] s; p90 postoju na kurs 60.000 s, efekt/CI 60.000 [60.000; 60.000] s; aktywne decyzje 150.92/dzień; mediana czasu kursu: efekt/CI 30.586 [29.199; 31.768] s; p90 czasu kursu: efekt/CI 29.741 [28.249; 31.177] s; średnie opóźnienie startów następców: efekt/CI 1.839 [1.658; 2.023] s.
+- `hold120`: suma holdingu 14087.325 s, efekt/CI 14087.325 [13975.580; 14198.492] s; mediana postoju na kurs 55.205 s, efekt/CI 55.205 [54.024; 56.344] s; p90 postoju na kurs 120.000 s, efekt/CI 120.000 [120.000; 120.000] s; aktywne decyzje 178.62/dzień; mediana czasu kursu: efekt/CI 60.405 [58.761; 61.952] s; p90 czasu kursu: efekt/CI 60.673 [58.149; 63.194] s; średnie opóźnienie startów następców: efekt/CI 4.347 [3.953; 4.754] s.
+
+### S4 - candidate
+
+Poniżej efekty W i sigma_e w sekundach na trzech kolejnych przystankach za kontrolą, osobno dla obu kierunków; zapis: efekt [dolna; górna granica CI].
+
+- `hold30`, kierunek 0: +1: W -2.992 [-3.051; -2.930], sigma_e -14.744 [-14.941; -14.534]; +2: W -3.020 [-3.075; -2.965], sigma_e -14.400 [-14.584; -14.183]; +3: W -3.031 [-3.092; -2.968], sigma_e -14.059 [-14.259; -13.830].
+- `hold30`, kierunek 1: +1: W -2.825 [-2.946; -2.691], sigma_e -15.582 [-16.005; -15.140]; +2: W -2.840 [-2.959; -2.712], sigma_e -15.138 [-15.539; -14.745]; +3: W -2.851 [-2.964; -2.730], sigma_e -14.778 [-15.162; -14.389].
+- `hold60`, kierunek 0: +1: W -5.229 [-5.341; -5.109], sigma_e -27.338 [-27.766; -26.885]; +2: W -5.272 [-5.380; -5.167], sigma_e -26.608 [-27.003; -26.164]; +3: W -5.287 [-5.404; -5.166], sigma_e -25.869 [-26.288; -25.383].
+- `hold60`, kierunek 1: +1: W -4.678 [-4.893; -4.457], sigma_e -27.759 [-28.495; -26.965]; +2: W -4.698 [-4.912; -4.476], sigma_e -26.792 [-27.506; -26.026]; +3: W -4.706 [-4.914; -4.493], sigma_e -26.000 [-26.698; -25.253].
+- `hold120`, kierunek 0: +1: W -8.098 [-8.309; -7.882], sigma_e -46.739 [-47.662; -45.810]; +2: W -8.162 [-8.352; -7.974], sigma_e -45.219 [-45.971; -44.404]; +3: W -8.178 [-8.382; -7.979], sigma_e -43.667 [-44.474; -42.823].
+- `hold120`, kierunek 1: +1: W -6.565 [-6.887; -6.220], sigma_e -43.637 [-44.892; -42.302]; +2: W -6.613 [-6.945; -6.271], sigma_e -41.788 [-43.115; -40.493]; +3: W -6.624 [-6.953; -6.295], sigma_e -40.326 [-41.666; -39.033].
+
+Koszty i efekty na pełnych kursach: średnie po dniach statystyki dzienne, nie statystyki połączonej puli zdarzeń. Suma holdingu to sekundy pojazdu na dzień; mediana/p90 obejmują także kursy z zerowym holdingiem.
+
+- `hold30`: suma holdingu 3546.191 s, efekt/CI 3546.191 [3517.913; 3576.522] s; mediana postoju na kurs 10.271 s, efekt/CI 10.271 [9.104; 11.488] s; p90 postoju na kurs 30.000 s, efekt/CI 30.000 [30.000; 30.000] s; aktywne decyzje 131.98/dzień; mediana czasu kursu: efekt/CI 15.501 [14.505; 16.596] s; p90 czasu kursu: efekt/CI 14.347 [12.834; 15.913] s; średnie opóźnienie startów następców: efekt/CI 1.871 [1.774; 1.975] s.
+- `hold60`: suma holdingu 7091.072 s, efekt/CI 7091.072 [7023.124; 7162.047] s; mediana postoju na kurs 24.938 s, efekt/CI 24.938 [23.479; 26.455] s; p90 postoju na kurs 60.000 s, efekt/CI 60.000 [60.000; 60.000] s; aktywne decyzje 145.65/dzień; mediana czasu kursu: efekt/CI 30.911 [29.063; 32.824] s; p90 czasu kursu: efekt/CI 27.550 [25.242; 29.928] s; średnie opóźnienie startów następców: efekt/CI 3.888 [3.686; 4.100] s.
+- `hold120`: suma holdingu 14171.966 s, efekt/CI 14171.966 [14036.445; 14310.390] s; mediana postoju na kurs 54.619 s, efekt/CI 54.619 [53.202; 56.152] s; p90 postoju na kurs 120.000 s, efekt/CI 120.000 [120.000; 120.000] s; aktywne decyzje 171.08/dzień; mediana czasu kursu: efekt/CI 59.915 [57.776; 62.113] s; p90 czasu kursu: efekt/CI 56.224 [53.705; 58.854] s; średnie opóźnienie startów następców: efekt/CI 8.380 [7.930; 8.855] s.
+
+### S5 - reference
+
+Poniżej efekty W i sigma_e w sekundach na trzech kolejnych przystankach za kontrolą, osobno dla obu kierunków; zapis: efekt [dolna; górna granica CI].
+
+- `eta075`, kierunek 0: +1: W -0.027 [-0.032; -0.021], sigma_e -0.144 [-0.170; -0.118]; +2: W -0.028 [-0.034; -0.023], sigma_e -0.146 [-0.174; -0.121]; +3: W -0.028 [-0.034; -0.023], sigma_e -0.145 [-0.172; -0.121].
+- `eta075`, kierunek 1: +1: W -0.032 [-0.038; -0.026], sigma_e -0.197 [-0.230; -0.158]; +2: W -0.032 [-0.037; -0.027], sigma_e -0.194 [-0.226; -0.154]; +3: W -0.032 [-0.037; -0.027], sigma_e -0.188 [-0.220; -0.149].
+- `eta05`, kierunek 0: +1: W -0.047 [-0.058; -0.035], sigma_e -0.252 [-0.303; -0.199]; +2: W -0.050 [-0.060; -0.038], sigma_e -0.257 [-0.311; -0.207]; +3: W -0.050 [-0.061; -0.039], sigma_e -0.254 [-0.308; -0.207].
+- `eta05`, kierunek 1: +1: W -0.057 [-0.068; -0.046], sigma_e -0.350 [-0.417; -0.273]; +2: W -0.057 [-0.067; -0.046], sigma_e -0.344 [-0.407; -0.264]; +3: W -0.057 [-0.067; -0.046], sigma_e -0.333 [-0.397; -0.256].
+
+Koszty i efekty na pełnych kursach: średnie po dniach statystyki dzienne, nie statystyki połączonej puli zdarzeń.
+
+- `eta075`: mediana czasu kursu: efekt/CI -0.003 [-0.153; 0.137] s; p90 czasu kursu: efekt/CI -0.048 [-0.184; 0.090] s; średnie opóźnienie startów następców: efekt/CI -0.006 [-0.009; -0.002] s.
+- `eta05`: mediana czasu kursu: efekt/CI 0.044 [-0.229; 0.313] s; p90 czasu kursu: efekt/CI -0.062 [-0.297; 0.179] s; średnie opóźnienie startów następców: efekt/CI -0.010 [-0.018; -0.003] s.
+
+Diagnostyka odcinków: wartość wariantu oraz efekt [CI] względem baseline. Częstość minimum jest ułamkiem, czasy są w sekundach.
+
+- `priority:exposed`, `baseline`: średnia jazdy 99.35869, efekt/CI 0.00000 [0.00000; 0.00000]; p90 jazdy 158.11696, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00403, efekt/CI 0.00000 [0.00000; 0.00000].
+- `priority:exposed`, `eta075`: średnia jazdy 99.35773, efekt/CI -0.00095 [-0.01747; 0.01740]; p90 jazdy 157.88682, efekt/CI -0.23015 [-0.32580; -0.13263]; częstość minimum 0.00364, efekt/CI -0.00039 [-0.00070; -0.00011].
+- `priority:exposed`, `eta05`: średnia jazdy 99.35736, efekt/CI -0.00133 [-0.03409; 0.03539]; p90 jazdy 157.76645, efekt/CI -0.35052 [-0.54101; -0.16169]; częstość minimum 0.00368, efekt/CI -0.00035 [-0.00067; -0.00004].
+- `priority:other`, `baseline`: średnia jazdy 111.16449, efekt/CI 0.00000 [0.00000; 0.00000]; p90 jazdy 186.17285, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00331, efekt/CI 0.00000 [0.00000; 0.00000].
+- `priority:other`, `eta075`: średnia jazdy 111.16449, efekt/CI -0.00000 [-0.00000; 0.00000]; p90 jazdy 186.17285, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00331, efekt/CI 0.00000 [0.00000; 0.00000].
+- `priority:other`, `eta05`: średnia jazdy 111.16449, efekt/CI -0.00000 [-0.00000; 0.00000]; p90 jazdy 186.17285, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00331, efekt/CI 0.00000 [0.00000; 0.00000].
+
+### S5 - candidate
+
+Poniżej efekty W i sigma_e w sekundach na trzech kolejnych przystankach za kontrolą, osobno dla obu kierunków; zapis: efekt [dolna; górna granica CI].
+
+- `eta075`, kierunek 0: +1: W -0.164 [-0.188; -0.140], sigma_e -0.730 [-0.835; -0.635]; +2: W -0.166 [-0.191; -0.142], sigma_e -0.727 [-0.830; -0.632]; +3: W -0.164 [-0.190; -0.139], sigma_e -0.714 [-0.819; -0.619].
+- `eta075`, kierunek 1: +1: W -0.198 [-0.221; -0.176], sigma_e -1.006 [-1.105; -0.917]; +2: W -0.193 [-0.216; -0.170], sigma_e -0.961 [-1.064; -0.867]; +3: W -0.193 [-0.217; -0.172], sigma_e -0.944 [-1.048; -0.844].
+- `eta05`, kierunek 0: +1: W -0.280 [-0.329; -0.233], sigma_e -1.252 [-1.461; -1.061]; +2: W -0.286 [-0.336; -0.237], sigma_e -1.250 [-1.456; -1.059]; +3: W -0.289 [-0.343; -0.238], sigma_e -1.228 [-1.438; -1.036].
+- `eta05`, kierunek 1: +1: W -0.347 [-0.394; -0.305], sigma_e -1.773 [-1.965; -1.602]; +2: W -0.336 [-0.381; -0.293], sigma_e -1.691 [-1.890; -1.507]; +3: W -0.338 [-0.384; -0.296], sigma_e -1.661 [-1.861; -1.472].
+
+Koszty i efekty na pełnych kursach: średnie po dniach statystyki dzienne, nie statystyki połączonej puli zdarzeń.
+
+- `eta075`: mediana czasu kursu: efekt/CI -0.162 [-0.532; 0.247] s; p90 czasu kursu: efekt/CI -0.070 [-0.457; 0.356] s; średnie opóźnienie startów następców: efekt/CI -0.027 [-0.042; -0.013] s.
+- `eta05`: mediana czasu kursu: efekt/CI -0.368 [-1.069; 0.336] s; p90 czasu kursu: efekt/CI -0.093 [-0.923; 0.743] s; średnie opóźnienie startów następców: efekt/CI -0.046 [-0.074; -0.016] s.
+
+Diagnostyka odcinków: wartość wariantu oraz efekt [CI] względem baseline. Częstość minimum jest ułamkiem, czasy są w sekundach.
+
+- `priority:exposed`, `baseline`: średnia jazdy 99.82018, efekt/CI 0.00000 [0.00000; 0.00000]; p90 jazdy 160.91675, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00847, efekt/CI 0.00000 [0.00000; 0.00000].
+- `priority:exposed`, `eta075`: średnia jazdy 99.79569, efekt/CI -0.02449 [-0.06533; 0.01866]; p90 jazdy 159.96849, efekt/CI -0.94826 [-1.17478; -0.73129]; częstość minimum 0.00644, efekt/CI -0.00203 [-0.00259; -0.00151].
+- `priority:exposed`, `eta05`: średnia jazdy 99.78367, efekt/CI -0.03651 [-0.11728; 0.04963]; p90 jazdy 159.16853, efekt/CI -1.74822 [-2.07872; -1.41469]; częstość minimum 0.00508, efekt/CI -0.00340 [-0.00417; -0.00256].
+- `priority:other`, `baseline`: średnia jazdy 111.76901, efekt/CI 0.00000 [0.00000; 0.00000]; p90 jazdy 188.35739, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00661, efekt/CI 0.00000 [0.00000; 0.00000].
+- `priority:other`, `eta075`: średnia jazdy 111.76901, efekt/CI -0.00000 [-0.00000; 0.00000]; p90 jazdy 188.35739, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00661, efekt/CI 0.00000 [0.00000; 0.00000].
+- `priority:other`, `eta05`: średnia jazdy 111.76901, efekt/CI 0.00000 [0.00000; 0.00000]; p90 jazdy 188.35739, efekt/CI 0.00000 [0.00000; 0.00000]; częstość minimum 0.00661, efekt/CI 0.00000 [0.00000; 0.00000].
+
+### Artefakty, czas i sprawdzenia
+
+Przed pełnymi przebiegami wykonano cztery audyty i po jednej replikacji na każdy dzień/kontekst, następnie powtórzono smoke po poprawkach przeglądu w osobnych katalogach `*-smoke-v2`. Z pomiaru przygotowania, czterech par, metryk i renderowania oszacowano pełny koszt na 219-275 s na eksperyment. Zakresu ani parametrów nie wybierano według korzystniejszych efektów. Czasy pełnych poleceń poniżej dotyczą lokalnego uruchamiania po dwóch eksperymentach równolegle.
+
+- `m5-s4-reference-v1`: 120 par  600 realizacji  3 616 200 zdarzeń  248.65 s; SHA manifestu `4e7197ebedfbd0d67f47bd560b6c1aa486ecbeb6b9996e46208015015a179e9f`; analiza `metrics-72ab1c884a036f16`  SHA `693bc58bddcfef9ddf29169b748f8b7a4e6dab213120194866dff9031897fe85`.
+- `m5-s4-candidate-v1`: 120 par  600 realizacji  3 616 200 zdarzeń  248.53 s; SHA manifestu `714a400180f6cfa630479a03350a14d4a518eba081d9f3668c40bff712cf7051`; analiza `metrics-f1a31eccccee6070`  SHA `9a89fdd2f23015f458fcd3054ae941ccfa7073f06a91e30e46c96f9a0d2814a8`.
+- `m5-s5-reference-v1`: 120 par  480 realizacji  2 892 960 zdarzeń  212.20 s; SHA manifestu `1990c146e9f71e2f63c97d5bb9ecb71e235a5327eda408d4738beb64732e4b55`; analiza `metrics-4a4c32cac31eaa20`  SHA `51367f826b7d01031bb84b1b3ae636b30222687a2031f29eed59d8f4810a1eeb`.
+- `m5-s5-candidate-v1`: 120 par  480 realizacji  2 892 960 zdarzeń  213.58 s; SHA manifestu `5f5c73a40c75822f87ced4aaf7aad48995cea00c43ba9f6ed76891aa21f5a055`; analiza `metrics-4d6f0882aa0cef79`  SHA `212f445b428e4dd67d77b243b85a8cdd59ab077da07368d06071d1d6c5778dc0`.
+
+Źródła wspólne: calib SHA `71a99bdc705911f43b5b10859bd44c61395a8d32b0667537d315c1d3b9092aae`, ocena SHA `4016a6d765696a1c9c99cbf8f9f549c461dea2b18e360edc03f23ffc165034fa`. Model reference SHA `dd63e3798b13062394b68378f426ff6a9c7d52a50714ef479da7d2509dbafe01`, candidate SHA `93fab463fa983ee4343e4ad99d2b36f7a22cb51ae84370c69fb5b58f9452c917`. Każdy run jest w `data/processed/scenarios/`, z raportem `reports/<analiza>/index.html`, pełną tabelą CSV/Parquet, wykresem wrażliwości i kosztem. Dane i obrazy pozostają poza Gitem.
+
+Każdy `checks.json` potwierdza SHA wejść, analizy i wszystkich 120 partycji, kompletne unikalne klucze własnego planu dla wszystkich wariantów/replikacji, dokładną tożsamość kontroli hold0/eta1 z baseline, skończone czasy i nieujemne postoje, jazdę co najmniej 1 s, gotowość pojazdu między kursami, limity i przyczynową formułę holdingu. Wznowiono wszystkie cztery przebiegi: wszystkie mtime plików partycji pozostały identyczne. Kopia `verify_results.py` w katalogu run odtwarza kontrolę przez `uv run <run>/verify_results.py <run> <YAML>`, przy zgodnej tożsamości kodu. `execution.log` i `cost-estimate.txt` zachowują pomiary.
+
+Pełna regresja: 675 testów (43 więcej niż baza), Ruff i format produkcji oraz zmienionych testów bez uwag. Świeży niezależny przegląd wykrył trzy istotne problemy: brak kontroli pochodzenia treningu modelu, brak związania kopii archiwalnych z wcześniej sprawdzonym SHA oraz przejście między kursami z dodatnim pierwszym postojem. Odtworzono siedem porażek regresji, poprawiono wszystkie trzy przyczyny i ponowiono pełną regresję oraz rzeczywiste smoke przed pełnymi wynikami. Brak odłożonych uwag krytycznych lub drobnych z tego przeglądu.
+
+### Wnioski i ograniczenia
+
+S4 poprawia regularność za kontrolą w obu kontekstach, ale wymaga dodatkowego postoju i wydłuża kursy. Dla limitu 60 s model reference daje na pierwszym przystanku efekty W -3,835 s (kierunek 0) i -3,339 s (kierunek 1), przy wzroście mediany czasu kursu o 30,586 s. W candidate są to -5,229/-4,678 s i +30,911 s. Większy limit zwiększa efekt i koszt; nie wyznaczamy optimum bez popytu i wyceny czasu pasażerów.
+
+S5 daje znacznie mniejszy efekt od holdingu: przy q=0,5 W na pierwszym przystanku za kontrolą zmienia się o -0,047/-0,057 s (reference) i -0,280/-0,347 s (candidate) w kierunkach 0/1. Przedziały efektu średniej jazdy na masce oraz mediany czasu całego kursu obejmują zero w obu kontekstach. Niewielki efekt regularności w symulacji nie dowodzi praktycznie istotnego skrócenia podróży. Skalowanie podpisanego eta zmniejsza zarówno dodatnie, jak i ujemne wahania, dlatego nie gwarantuje skrócenia czasu jazdy. Utrzymano dryf i inne źródła zmienności. Wynik na dwóch odcinkach nie jest dowodem skuteczności konkretnego buspasa ani prognozą zysku dla całej linii.
+
+Wszystkie wyniki są warunkowe na stałych parametrach i wybranych dniach. CI nie zawiera niepewności kalibracji, reprezentatywności próby, nieznanego popytu i pojemności ani sprzężenia z kongestią. Różnica wielkości efektów między reference i candidate pokazuje wrażliwość na kontekst modelu; nie jest rankingiem jakości modeli. Po nowych danych/modelu tworzymy nową wersję protokołu i przeliczamy baseline oraz warianty razem, bez ponownego implementowania mechanizmu. Analizy progu, kaskad i zbijania z sekcji E M5 pozostają otwarte.

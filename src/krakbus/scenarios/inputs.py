@@ -6,6 +6,7 @@ from pathlib import Path
 from krakbus.calib.snapshot import sha256
 from krakbus.scenarios.frequency import FrequencyPlan, prepare_frequency
 from krakbus.scenarios.frequency_noise import validate_frequency_horizon
+from krakbus.scenarios.frozen_inputs import FrozenScenarioSource
 from krakbus.scenarios.protocol import ScenarioProtocol
 from krakbus.validation.inputs import Inputs, load_inputs
 from krakbus.validation.protocol import load_protocol
@@ -22,10 +23,11 @@ class ScenarioInputs:
         frequency: Para (dzień, nazwa wariantu) -> przygotowany FrequencyPlan.
     """
 
-    source: Inputs
+    source: Inputs | FrozenScenarioSource
     cfg: object
     origins: dict
     frequency: dict[tuple[str, str], FrequencyPlan] = field(default_factory=dict)
+    operational_targets: dict[tuple[str, str], object] = field(default_factory=dict)
 
     @property
     def networks(self):
@@ -81,6 +83,48 @@ def load_scenario_inputs(protocol: ScenarioProtocol, config: Path) -> ScenarioIn
         ValueError: Nieaktywna wymagana linia, gamma dla fast, brak ekspozycji
             lub niezgodna geometria, horyzont albo obieg wariantu.
     """
+    if protocol.frozen_model is not None:
+        from krakbus.scenarios.frozen_inputs import load_frozen_source
+
+        source, cfg, origins = load_frozen_source(
+            protocol.snapshot, protocol.frozen_model, protocol.routes, protocol.days
+        )
+        source.fingerprints["config"] = sha256(config)
+        from krakbus.scenarios.priority import prepare_priority
+        from krakbus.sim.holding import prepare_holding
+
+        result = ScenarioInputs(source, cfg, origins)
+        for day, net in result.networks.items():
+            for kind, prepare in [
+                ("holding", prepare_holding),
+                ("priority", prepare_priority),
+            ]:
+                policy = next(
+                    (getattr(v, kind) for v in protocol.variants if getattr(v, kind)),
+                    None,
+                )
+                if policy:
+                    result.operational_targets[day, kind] = prepare(net, policy)
+        from krakbus.scenarios.operational_metrics import prepare_regions
+        from krakbus.sim.holding import HoldPoint
+
+        holding_policy = next((v.holding for v in protocol.variants if v.holding), None)
+        priority_policy = next(
+            (v.priority for v in protocol.variants if v.priority), None
+        )
+        points = (
+            holding_policy.points
+            if holding_policy
+            else tuple(
+                HoldPoint(s.route_id, s.direction_id, s.to_stop)
+                for s in priority_policy.segments
+            )
+            if priority_policy
+            else ()
+        )
+        for day, net in result.networks.items():
+            result.operational_targets[day, "regions"] = prepare_regions(net, points)
+        return result
     base = load_protocol(config)
     # M4 controls the training identity and selects the empirical calib bank.
     from krakbus.calib.snapshot import verify_snapshot

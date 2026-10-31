@@ -1,0 +1,75 @@
+name: s4-holding-reference-v1
+snapshot: data/processed/recalibration179-20261027/calib/179-chronological-20261027-v1
+registry: null
+model_mode: frozen_file
+routes:
+- '179'
+days:
+- '2026-10-06'
+- '2026-10-08'
+- '2026-10-14'
+- '2026-10-26'
+engine: operational
+base_seed: 406
+replications: 30
+smoke: false
+bootstrap_seed: 1421
+bootstrap_resamples: 1000
+confidence: 0.95
+frozen_model:
+  evaluation_snapshot: data/processed/recalibration179-20261027/validation
+  model_path: configs/experiments/179_20261027/baseline.yaml
+  label: reference
+  training_sha: 71a99bdc705911f43b5b10859bd44c61395a8d32b0667537d315c1d3b9092aae
+  evaluation_sha: 4016a6d765696a1c9c99cbf8f9f549c461dea2b18e360edc03f23ffc165034fa
+  model_sha: dd63e3798b13062394b68378f426ff6a9c7d52a50714ef479da7d2509dbafe01
+variants:
+- name: baseline
+- name: hold0
+  holding:
+    points:
+    - route_id: '179'
+      direction_id: '0'
+      stop_id: '11248'
+    - route_id: '179'
+      direction_id: '1'
+      stop_id: '12967'
+    max_hold_s: 0
+    start_s: 18000
+    end_s: 82800
+- name: hold30
+  holding:
+    points:
+    - route_id: '179'
+      direction_id: '0'
+      stop_id: '11248'
+    - route_id: '179'
+      direction_id: '1'
+      stop_id: '12967'
+    max_hold_s: 30
+    start_s: 18000
+    end_s: 82800
+- name: hold60
+  holding:
+    points:
+    - route_id: '179'
+      direction_id: '0'
+      stop_id: '11248'
+    - route_id: '179'
+      direction_id: '1'
+      stop_id: '12967'
+    max_hold_s: 60
+    start_s: 18000
+    end_s: 82800
+- name: hold120
+  holding:
+    points:
+    - route_id: '179'
+      direction_id: '0'
+      stop_id: '11248'
+    - route_id: '179'
+      direction_id: '1'
+      stop_id: '12967'
+    max_hold_s: 120
+    start_s: 18000
+    end_s: 82800

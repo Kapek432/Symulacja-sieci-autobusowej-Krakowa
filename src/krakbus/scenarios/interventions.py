@@ -1,8 +1,9 @@
 """Czyste interwencje i sparowane realizacje bez obserwacji ocenianego dnia."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 import numpy as np
+import pandas as pd
 
 from krakbus.calib.context import CalibrationContext
 from krakbus.scenarios.frequency_noise import remap_frequency_noise
@@ -86,7 +87,7 @@ def apply_variant(net, cfg, variant, routes):
     return replace(net, trips=trips), replace(cfg, model=model), diag
 
 
-def simulate_pair(inputs, protocol, day, replication):
+def _simulate_legacy_pair(inputs, protocol, day, replication):
     """Symuluje wszystkie warianty jednej sparowanej replikacji dnia.
 
     Wspólne liczby losowe (CRN) i empiryczny warunek brzegowy ograniczają szum
@@ -129,3 +130,114 @@ def simulate_pair(inputs, protocol, day, replication):
             replication=replication, variant=variant.name
         )
     return frames
+
+
+@dataclass(frozen=True)
+class PairArtifacts:
+    """Komplet tabel jednej sparowanej replikacji.
+
+    Attributes:
+        events: Wariant -> zdarzenia przyjazdu i odjazdu.
+        decisions: Dziennik decyzji z etykietami dnia, wariantu i replikacji.
+        diagnostics: Audyt jazdy/postojów z tymi samymi etykietami.
+    """
+
+    events: dict[str, pd.DataFrame]
+    decisions: pd.DataFrame
+    diagnostics: pd.DataFrame
+
+
+def simulate_pair_artifacts(inputs, protocol, day, replication) -> PairArtifacts:
+    """Symuluje parę z kompletem logów operacyjnych lub dawną ścieżką M5.
+
+    Args:
+        inputs: Zweryfikowane wejścia i maski policzone przed replikacjami.
+        protocol: Zamrożony protokół pojedynczego kontekstu modelu.
+        day: Dzień ISO w sieciach oceny.
+        replication: Indeks replikacji od zera.
+
+    Returns:
+        Zdarzenia wariantów oraz połączone logi decyzji i chronologii. Każdy
+        wariant współdzieli bazowe losowania i brzeg; S5 skaluje tylko eta.
+    """
+    if protocol.engine != "operational":
+        return PairArtifacts(
+            _simulate_legacy_pair(inputs, protocol, day, replication),
+            pd.DataFrame(),
+            pd.DataFrame(),
+        )
+    from krakbus.scenarios.priority import apply_priority
+    from krakbus.sim.operational import operational_events, run_operational
+
+    net = inputs.networks[day]
+    selected = select_trips(net, list(protocol.routes))
+    seed = CalibrationContext.day_seed(
+        replication_seeds(protocol.base_seed, protocol.replications)[replication], day
+    )
+    noise = draw_noise(net, inputs.cfg.model, seed)
+    ends = inputs.boundary.draw(net, list(protocol.routes), seed)
+    frames = {}
+    decisions = []
+    diagnostics = []
+    holding = inputs.operational_targets.get((day, "holding"))
+    priority = inputs.operational_targets.get((day, "priority"))
+    for variant in protocol.variants:
+        current = (
+            apply_priority(noise, priority, variant.priority.eta_factor)
+            if variant.priority
+            else noise
+        )
+        starts = boundary_starts(net, selected, current, inputs.cfg.model, ends)
+        result = run_operational(
+            net,
+            selected,
+            current,
+            inputs.cfg.model,
+            starts,
+            targets=holding,
+            max_hold_s=variant.holding.max_hold_s if variant.holding else None,
+        )
+        labels = {
+            "service_date": day,
+            "variant": variant.name,
+            "replication": replication,
+        }
+        ev = operational_events(
+            net,
+            selected,
+            result,
+            f"{protocol.name}_{day}_{variant.name}_{replication}",
+            seed,
+        )
+        frames[variant.name] = ev.assign(**labels)
+        decisions.append(result.decisions.assign(**labels))
+        diag = result.chronology.copy()
+        if priority is not None:
+            diag = diag.merge(
+                priority[["trip_id", "stop_sequence", "eligible"]].rename(
+                    columns={"eligible": "priority_eligible"}
+                ),
+                on=["trip_id", "stop_sequence"],
+                validate="one_to_one",
+            )
+        diagnostics.append(diag.assign(**labels))
+    return PairArtifacts(
+        frames,
+        pd.concat(decisions, ignore_index=True),
+        pd.concat(diagnostics, ignore_index=True),
+    )
+
+
+def simulate_pair(inputs, protocol, day, replication):
+    """Udostępnia zgodny słownik zdarzeń bez wymuszania odczytu logów.
+
+    Args:
+        inputs: Przygotowane wejścia scenariusza.
+        protocol: Protokół realizacji wariantów.
+        day: Dzień obsługi ISO.
+        replication: Indeks wspólnego losowania.
+
+    Returns:
+        Nazwa wariantu -> ramka zdarzeń; logi udostępnia simulate_pair_artifacts.
+    """
+    return simulate_pair_artifacts(inputs, protocol, day, replication).events

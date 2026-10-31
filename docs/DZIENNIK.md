@@ -31,6 +31,33 @@ Zasady:
 
 ---
 
+## 2026-10-30 - holding i selektywny priorytet na 179 (M5, #32)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `e8e53c13` - implementacja S4/S5, testy, protokoły i wyniki; gałąź `feature/32-m5-holding-priority`, baza `6c065567`.
+
+Zrobione:
+
+- Dodano operacyjny silnik z osobnymi przyjazdami/odjazdami, holdingiem według znanej historii oraz priorytetem skalującym eta na dwóch odcinkach. Zamrożone wejścia i modele mają kontrolę pochodzenia, SHA, CRN i wznowienia.
+- Wykonano S4 i S5 dla 179 w obu kierunkach, oddzielnie reference/candidate: 06/08/14/26.10.2026, N=30/dzień, 480 par i 2160 realizacji. Wyniki, koszty, CI i instrukcje aktualizacji: [WYNIKI_M5.md](results/WYNIKI_M5.md#s4s5---holding-i-selektywny-priorytet-na-179-32), [SCENARIUSZE.md](model/SCENARIUSZE.md#s4s5---holding-i-selektywny-priorytet-32).
+
+Decyzje:
+
+- Dwa konteksty modelu mają osobne baseline i CI; nie aktywowano kandydata w rejestrze. Bank korzysta wyłącznie z calib, a dni oceny nie są przedstawiane jako nowy hold-out.
+- Holding zachowuje planowy postój, reaguje raz przy gotowości i aktualizuje historię dopiero przy rzeczywistym odjeździe; przejścia bloków nie poprzedzają dostępności pojazdu. Priorytet zmniejsza skalę podpisanego eta, bez założenia oszczędności średniego czasu ani zmiany gamma.
+- Po nowych danych zachowujemy implementację i tworzymy nowe wersje migawek/protokołów; baseline i warianty przeliczamy razem. Wyniki są warunkowe na modelu i dniach, bez popytu, pojemności i kongestii.
+
+Sprawdzone:
+
+- 675 testów, Ruff, format produkcji i zmienionych testów. Świeży niezależny przegląd: trzy istotne problemy odtworzone w siedmiu porażkach regresji, wszystkie naprawione przed pełnymi eksperymentami.
+- Audyty i ponowione smoke wszystkich czterech protokołów; SHA wszystkich 480 partycji, kompletność kluczy wszystkich realizacji, dokładne kontrole zerowe, chronologia, przyczynowość holdingu i gotowość pojazdu. Resume wszystkich run zachował wszystkie mtime partycji; `checks.json`, `execution.log` i kopia weryfikatora są lokalnie w każdym run.
+- Polecenia odtworzenia: `uv run run-scenarios --scenario configs/scenarios/s4-holding-reference.yaml --output data/processed/scenarios/m5-s4-reference-v1 --stage all` oraz odpowiedniki pozostałych trzech YAML. Źródłowe SHA i czasy są w wynikach M5.
+
+Otwarte / dalej:
+
+- Analizy progu, kaskad i zbijania z sekcji E M5; eksperyment nowej linii pozostaje osobnym zadaniem. Użytkownik zatwierdził commit, push i PR do main; dalej przegląd i scalenie PR.
+
 ## 2026-10-29 - zachowanie zaznaczenia autobusu poza kadrem (Unity)
 
 **Kto:** Kacper Lipiec
