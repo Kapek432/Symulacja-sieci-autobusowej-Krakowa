@@ -42,7 +42,7 @@ City obejmuje cały aktywny plan, lecz nie oznacza indywidualnej kalibracji wszy
 
 City i network27 różnią się nie tylko mianownikiem, ale także źródłami i ucięciem obiegów oraz bankiem brzegowym. Różnica procentów nie izoluje wpływu liczby linii. Gamma=0, brak interakcji ruchowych/popytu/pojemności i zachowane łańcuchy bloków ograniczają interpretację krytyczności. Wnioskiem jest warunkowa krzywa pochłaniania i brak uniwersalnego progu, nie prawo fazowe ruchu Krakowa.
 
-Zakres obliczeniowy #33 jest ukończony w repo: pełna siatka, N=30, sparowane CI, zakres city/network27, granice z jawnym brakiem wyniku, kontrola chronologii i odtwarzalności. Historyczny wariant z algebraicznym m*L pozostaje wstrzymany i nie jest łączony z C4. Nie wykonano refitu, promocji rejestru, commita, publikacji ani zamknięcia issue na GitHubie. Kolejne niezrealizowane analizy to #34 (kaskady) i #35 (zbijanie z gamma).
+Zakres obliczeniowy #33 jest ukończony w repo: pełna siatka, N=30, sparowane CI, zakres city/network27, granice z jawnym brakiem wyniku, kontrola chronologii i odtwarzalności. Historyczny wariant z algebraicznym m*L pozostaje wstrzymany i nie jest łączony z C4. Nie wykonano refitu ani promocji rejestru. Kod, testy i dokumentacja są przygotowane do przeglądu; zamknięcie issue #33 nastąpi po scaleniu powiązanego PR. Kolejne niezrealizowane analizy to #34 (kaskady) i #35 (zbijanie z gamma).
 
 ## Definicje i niepewność
 

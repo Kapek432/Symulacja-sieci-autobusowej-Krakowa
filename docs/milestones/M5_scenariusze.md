@@ -8,9 +8,9 @@
 
 Odpowiedzi na pytania badawcze z `TEMAT.md` przez kontrolowane eksperymenty: 3 scenariusze oparte na danych + 2 warunkowe, z replikacjami i CI. **S2/S3 także w wariancie sieciowym** (`scope=city` lub duży subset), nie tylko korytarz.
 
-## Stan realizacji (30.10.2026)
+## Stan realizacji (31.10.2026)
 
-Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. Ukończono S4/S5 (#32): 179, oba kierunki, dwa osobne modele, cztery dni, N=30/dzień, 480 par i 2160 realizacji, z CI, kosztem i kontrolami chronologii. Analizy złożoności pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
+Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. Ukończono S4/S5 (#32): 179, oba kierunki, dwa osobne modele, cztery dni, N=30/dzień, 480 par i 2160 realizacji, z CI, kosztem i kontrolami chronologii. Skan #33 ukończono warunkowo w C4: N=30, 21600 realizacji, CI i granice empirycznego wygaszenia; nie potwierdzono uniwersalnego progu. #34 (kaskady) i #35 (zbijanie) pozostają otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
 
 ## Wejście
 
@@ -73,12 +73,18 @@ Dla S4/S5: siatka 2–3 wartości założenia + wykres wrażliwości.
 
 ### E. Analizy złożoności (decyzja 9 B, A)
 
+Pełny skan #33: [wyniki C4](../results/M5_33_PELNY_C4.md), [protokół](../experiments/M5_33_PELNY_C4.md). Ukończono city/network27, trzy źródła, osiem rzeczywistych rezerw, pięć amplitud i N=30/dzień, z CI, jednoczesnymi pasmami sąsiednich różnic, granicami empirycznymi i kontrolą SHA/wznowienia. Najszybsza zmiana występuje na odcinku 0,25-0,5; nie jest to uniwersalny punkt krytyczny. Kontrola m=1 normalizuje przerwy, więc nie określamy bezpieczeństwa rzeczywistej oferty ZTP.
+
+Historia decyzji pozostaje dostępna: [audyt doboru linii](../audits/M5_DOBOR_LINII.md), [pierwotny protokół](../experiments/M5_33_PROTOKOL.md), [bramka historycznej chronologii](../results/M5_33_SMOKE.md), [baseline C1](../results/M5_33_BASELINE_CHRONO.md), [rzeczywiste plany C2](../results/M5_33_ROZKLAD_C2.md), [diagnostyczny C3](../results/M5_33_STALE_ZRODLA.md). Historyczny algebraiczny mnożnik zapasu pozostaje wstrzymany; jego wyników nie mieszamy z C4. Modele nie były ponownie kalibrowane ani promowane.
+
 Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; liczone obok S1–S5 z tymi samymi replikacjami i CI.
 
-- [ ] **Próg przejścia (rozszerzenie S1 i S2):** skan mnożnika zapasu na pętlach (np. 0,25–2,0, gęsto) i siły `u` na `scope=city` szybką ścieżką; miara zasięgu: odsetek kursów sieci z przyrostem opóźnienia powyżej progu po zaburzeniu jednego źródła vs baseline (CRN). Szukamy wartości, przy której zasięg rośnie skokowo, i podajemy, gdzie leżą dzisiejsze zapasy ZTP względem niej
+- [x] **Skan progu (#33, rozszerzenie S1/S2):** C4 N=30 dla city/network27, rezerwa 0,25-2 i A=0/60/120/300/600 s, wspólne losowania i źródła, własny baseline każdej rezerwy. Wyznaczono krzywe/CI, przedział najszybszej zmiany oraz empiryczne granice wygaszenia lub >2; brak podstaw do uniwersalnego progu i klasyfikacji rzeczywistego ZTP jest jawnym wynikiem. [Wyniki](../results/M5_33_PELNY_C4.md).
 - [ ] **Kaskady:** zaburzenia pojedynczych odcinków / kursów (losowane z sieci), rozkład wielkości kaskady (liczba kursów i linii dotkniętych), sprawdzenie ogona (log-log, porównanie z wykładniczym); zależność od zapasu z poprzedniego punktu
 - [ ] **Zbijanie się (filar A):** SimPy na korytarzu i jednej gęstej linii, γ w przedziale zgodnym z danymi z M3 E i powyżej, oba `gamma_scope`; miary: rozkład odstępów (CV_h), odsetek par autobusów jadących w odstępie < 1/4 rozkładowego, czas do pierwszej pary; wynik „od jakiego γ zbijanie pojawia się samo” niezależnie od tego, czy dane pokazują γ > 0
-- [ ] Wykresy do raportu: zasięg vs zapas, rozkład kaskad, CV_h vs γ
+- [x] Wykresy zasięgu vs rezerwa z CI i mapy m*A (#33).
+- [ ] Wykresy rozkładu kaskad (#34).
+- [ ] Wykresy CV_h vs gamma (#35).
 
 ### D. Narracja
 
@@ -99,3 +105,10 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 - Scenariusze w korytarzu z linią spoza scope w łańcuchu: warunek brzegowy z rozkładu empirycznego, nie z obserwacji konkretnego dnia (inaczej scenariusz „wie”, co się stało).
 - Jedna replikacja = nie wyniki.
 - Nie sprzedawać S4/S5 jako „empirycznie zmierzone efekty priorytetu”.
+
+### Rewizja C2 - fizyczna rezerwa (#33)
+
+- [x] Materializacja rzeczywistych przerw w stałych obiegach, osobna kontrola normalizacji i audyt 24 planów z kosztem czasu oraz zmianą godzin oferty. [Protokół C2](../experiments/M5_33_ROZKLAD_C2.md), [wyniki](../results/M5_33_ROZKLAD_C2.md).
+- [x] Sparowany smoke C2: 288 logicznych realizacji, N=1/dzień, jawna dawka, wspólny horyzont losowań i kontrola chronologii. [Protokół](../experiments/M5_33_C2_SMOKE.md), [wyniki](../results/M5_33_C2_SMOKE.md).
+- [x] C3: osobna analiza stałych źródeł i przyrostów tła, 864 logiczne realizacje, N=3/dzień, identyczna dawka między mnożnikami i zgodność kontroli z C2. [Protokół](../experiments/M5_33_STALE_ZRODLA.md), [wyniki](../results/M5_33_STALE_ZRODLA.md).
+- [x] Docelowy skan #33 C4: N=30, pięć amplitud, 21600 logicznych realizacji, 712800 wierszy metryk, sparowana niepewność, granice empiryczne i wznowienie. [Wyniki](../results/M5_33_PELNY_C4.md). Zakres obliczeniowy gotowy do PR; issue na GitHubie pozostaje otwarte do scalenia PR. Globalne mnożniki nadal zmieniają ofertę o wiele godzin.

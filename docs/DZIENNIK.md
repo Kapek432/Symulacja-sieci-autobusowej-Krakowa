@@ -31,6 +31,210 @@ Zasady:
 
 ---
 
+## 2026-10-31 - pełny skan rezerwy i amplitudy C4 (M5, #33)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `083db703` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Ukończono zakres obliczeniowy #33 w osobnym C4: N=30 na każdy z trzech dni, city/network27, trzy odcinki, osiem rzeczywistych rezerw i pięć amplitud A=0/60/120/300/600 s. Łącznie 540 jednostek, 21600 logicznych realizacji i 712800 wierszy metryk. [Protokół](experiments/M5_33_PELNY_C4.md), [wyniki](results/M5_33_PELNY_C4.md).
+- Dodano macierzową rekursję tych samych równań co C3, bramkę zgodności, pełny runner z SHA/wznowieniem i raport z punktowymi CI, jednoczesnymi pasmami sąsiednich różnic, granicami empirycznego wygaszenia oraz pochodzeniem route/group parametrów. Wykresy obu zakresów i mapy m*A obejrzane.
+- Finalny katalog data/processed/scenarios/m5-full-fixed-c4-v2, run SHA 46db5477cb5bc86d3a8fb25dcbd6a148c03804582c13353cddbdd5d2f7be769f. Techniczny v1 był samą bramką przed finalnym kodem raportu; v2 wykonał bramkę ponownie. Polecenia odtworzenia i skrypt verify_full.py w wynikach; dane poza Gitem.
+
+Decyzje:
+
+- Najszybszy spadek odsetka dotkniętych kursów w całej siatce przypada na 0,25-0,5. Nie ogłaszamy uniwersalnego punktu krytycznego. Empiryczne wygaszenie pośredniej propagacji zależy od źródła/A: dla 194 brak do 2; dla 494 m=1,5/1,75/2/>2 przy A=60/120/300/600 s; dla 179 m=1,75/2/>2/>2. W obu zakresach granice są takie same, mimo innego mianownika i ucięć.
+- Zero w próbie nie dowodzi zerowego ryzyka. Raport zachowuje 30 niezależnych bloków trzech dni, punktową górną granicę 95% 9,50% i korektę wyboru ośmiu m 15,56%. Bootstrap CI warunkowe na modelu, źródłach i znanych dniach, bez niepewności parametrów.
+- Kontrola m=1 normalizuje przerwy i przesuwa ofertę; nie klasyfikujemy rzeczywistego ZTP jako bezpiecznego ani nie rekomendujemy podwojenia rezerwy. Model bez refitu/promocji. Zakres i ograniczenia uaktualniono w planie i M5; historycznych wyników nie połączono z C4.
+
+Sprawdzone:
+
+- 720 testów zaliczonych (89,14 s), Ruff i formatowanie produkcji oraz zmienionych testów. Nowe testy: zgodność macierzy ze skalarnym C3 dla wszystkich amplitud, pierwszy postój, ograniczenie jazdy i bank poprzednika, kompletność, empiryczna granica z późniejszym odbiciem, jednoczesne pasma i odmowa raportu N<30/brakujących wejść.
+- Wszystkie realizacje bez ujemnych jazd, nałożeń i naruszeń minimum obrotu; stałe źródła, dawka i kohorta, nieujemny szok i zero poza grafem. Wszystkie zerowe kontrole zgodne.
+- Zgodność 54 jednostek i 28512 wierszy C3, maksymalna różnica 5,82e-11 s. SHA 631 partycji wykonania i osobnej analizy, 619038 kompletnych zdarzeń wybranej kontroli, wznowienie 3628 plików bez zmiany mtime. Suma czasów obliczeń jednostek przed zapisem 694,18 s, mediana 1,36 s; nie jest to pełny wall-clock.
+
+Otwarte / dalej:
+
+- Publikacja zmian i powiązanie PR z #33; issue na GitHubie nie zmieniano. Następne analizy #34 (kaskady) i #35 (zbijanie z gamma). Nie wykonano nowej kalibracji ani empirycznej oceny skuteczności nowej oferty ZTP.
+
+## 2026-10-31 - stałe źródła i przyrosty tła C3 (M5, #33)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `083db703` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Dodano kontrolowany C3 ze stałymi kluczami źródłowymi kontroli C2 m=1 i identycznymi przyrostami tła. Techniczna korekta eta zachowuje wymuszenia po przesunięciu planu; to osobny eksperyment warunkowy, bez refitu. [Protokół](experiments/M5_33_STALE_ZRODLA.md), [wyniki](results/M5_33_STALE_ZRODLA.md).
+- Wykonano 864 logiczne realizacje: trzy dni, N=3/dzień, city/network27, trzy źródła i osiem mnożników, A=0/300 s. Katalog data/processed/scenarios/m5-fixed-source-c3-v1 zawiera 64 partycje, zamrożone przyrosty i delta, metryki, ekspozycje, kontrole, 619038 zapisanych zdarzeń, dwa obejrzane wykresy i skrypty odtworzenia. Polecenie w dokumencie wynikowym.
+
+Decyzje:
+
+- C3 izoluje rezerwę od zmiany źródeł i pory wymuszeń; nie opisuje tej samej przeszkody drogowej trwającej stale 07:00-07:30. Koszt i duże przesunięcia rozkładu C2 nadal obowiązują, a bank calib pozostaje warunkową resztą względem nowego planu.
+- W city m=0,25 daje średnio 67,78/53,11/102,44 dotkniętego kursu dla kotwic 194/494/179 przy progu 30 s; m=1 daje 9,11/10,89/14,00, a m=2 daje 8,44/10,00/13,33. To opis dziewięciu realizacji każdego źródła, bez CI i bez wyznaczenia progu. Niewielkiej korzyści m=2 nie traktujemy jako rekomendacji przy wielogodzinnym przesunięciu oferty.
+
+Sprawdzone:
+
+- 713 testów zaliczonych (158,30 s), Ruff i formatowanie produkcji oraz zmienionych testów. Nowe testy obejmują stałe wymuszenia i źródła mimo nowego czasu, niemutowanie Noise, kohortę, odmowę błędnych danych, pustą ekspozycję i ograniczenie dawki przez minimum jazdy.
+- Wszystkie 864 realizacje bez ujemnej jazdy, nałożeń i naruszeń minimum obrotu. Stałe źródła, dawka nominalna i po ograniczeniu, nieujemny efekt, zero poza grafem, tożsamość A=0 i mianownik kohorty. Kontrolne 619038 zdarzeń identyczne z C2 (0 s różnicy); zgodne także 1188 wierszy metryk m=1 pierwszej replikacji wszystkich dni/źródeł. SHA 64 partycji i kodu; wznowienie 297 plików bez zmiany mtime.
+
+Otwarte / dalej:
+
+- Docelowy skan #33 z pełnym N=30, szerszą siatką amplitud, sparowaną niepewnością i jawną definicją progu. Nie wykonano refitu ani promocji; #33/#34/#35 pozostają otwarte.
+
+## 2026-10-31 - sparowany smoke C2 z zakłóceniem (M5, #33)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `acd8d9ce` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Dodano runner krakbus.scenarios.reserve_smoke z nowymi planami C2, wspólnym Noise na maksymalnym horyzoncie, własnym baseline każdego mnożnika i kontrastami rzeczywistych godzin wobec kontroli m=1. Ekspozycja jest liczona z nowego rozkładu, kohorta metryk z oryginalnego planu. [Protokół](experiments/M5_33_C2_SMOKE.md), [wyniki](results/M5_33_C2_SMOKE.md).
+- Wykonano 288 logicznych realizacji na trzech dniach, dwóch zakresach, trzech źródłach i ośmiu mnożnikach, A=0/300 s, N=1/dzień. Katalog data/processed/scenarios/m5-reserve-shock-c2-smoke-v1 zawiera wejścia, ekspozycje, metryki, diagnostykę, 619038 zapisanych zdarzeń wybranych kontroli oraz dwa obejrzane wykresy. Polecenie odtworzenia w wynikach.
+
+Decyzje:
+
+- Smoke przechodzi kontrole inżynierskie, ale nie wyznacza progu i nie uruchamia automatycznie N=30. Dla kotwicy 179 w city 06.10 przy m=1 bezpośrednio trafia 13 kursów, a przy m=2 dziewięć; dawka spada z 3900 do 2700 s. Zmiana zasięgu jest spleciona ze zmianą ekspozycji i godzin oferty.
+- Większa rezerwa nie gwarantuje monotonicznego spadku zasięgu tego fizycznego szoku: dla kotwicy 194 w network27 06.10 m=1 -> m=2 zwiększa liczbę trafionych kursów z dwóch do trzech, a dotkniętych przy progu 30 s z trzech do czterech. Kolejna interpretacja wymaga stałych źródłowych kursów albo jawnego badania dawki i zmienionej oferty; samo większe N nie izoluje pochłaniania.
+- Modele pozostają historyczne, bez refitu i promocji; minimum jazdy 1 s oraz przeniesienie bankowych reszt do nowego planu są jawnymi założeniami C2.
+
+Sprawdzone:
+
+- 706 testów zaliczonych (98,16 s), Ruff i formatowanie produkcji oraz zmienionych testów bez uwag. Pięć nowych testów obejmuje ekspozycję/zerową dawkę, stałą kohortę, kontrasty clock, uciętego poprzednika, brak wspólnego horyzontu/kolejności, jedno losowanie na najdłuższym planie, seed z N=30, wznowienie i uszkodzoną partycję.
+- Wszystkie 288 realizacji bez ujemnej jazdy, nałożeń i naruszeń minimum obrotu; nieujemny efekt szoku, zero poza grafem, tożsamość A=0, kompletna kohorta i zgodna dawka. SHA 19 partycji oraz kodu, komplet kluczy zapisanych zdarzeń, wznowienie 121 plików bez zmiany mtime. Rzeczywiste komórki mają ekspozycję; przypadek bez ekspozycji sprawdzono syntetycznie.
+
+Otwarte / dalej:
+
+- Oddzielna analiza stałych kursów źródłowych lub interpretacja infrastrukturalna z dawką, następnie pełne N=30 i #33. #34/#35 pozostają otwarte; nie ogłaszamy progu po N=1.
+
+## 2026-10-31 - materializacja fizycznej rezerwy C2 (M5, #33)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `acd8d9ce` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Dodano materializację rezerwy ponad max(minimum obrotu, pierwszy postój), z rzeczywistym przesuwaniem kursów i oddzielnym kosztem normalizacji. Nowy audyt CLI zapisuje źródłowe plany/modele, przesunięcia kursów, koszty obiegów i SHA. [Protokół](experiments/M5_33_ROZKLAD_C2.md), [wyniki](results/M5_33_ROZKLAD_C2.md).
+- Wykonano 24 deterministyczne plany na trzech dniach i ośmiu mnożnikach; nie uruchomiono losowego skanu szoku. Wyniki: data/processed/scenarios/m5-reserve-timetable-c2-v1, polecenie odtworzenia w dokumencie wynikowym.
+
+Decyzje:
+
+- Kontrola C2 m=1 normalizuje 507 za krótkich przerw i dodaje 12,34 h długości obiegów dziennie. Nie nazywamy jej niezmienionym GTFS. Efekt rezerwy trzeba oddzielić od kosztu normalizacji.
+- Globalne m=2 zmienia godziny kursów nawet o 11,92 h i dodaje około 3069-3070 h obiegów dziennie względem GTFS. Pełny skan wymaga jawnej oceny zmiany pory jazdy i dawki szoku. Stała liczba obiegów nie dowodzi wystarczalności floty kolejnej doby.
+
+Sprawdzone:
+
+- Pełna regresja: 701 testów zaliczonych (90,60 s); Ruff i kontrola formatowania produkcji oraz zmienionych testów bez uwag.
+- Osiem nowych testów: bilans rzeczywistych przerw/czasu obiegów, zachowanie kluczy i oryginału, pierwszy postój i normalizacja, zgodność z kernelem C1, niezależne korzenie, mnożnik zero, odmowa błędnych wejść, archiwizacja/wznowienie i odmowa uszkodzonej partycji.
+- Wszystkie 24 plany bez nakładań i naruszeń minimum obrotu; bilans zmiany przerw równy zmianie długości obiegów. SHA wszystkich 25 partycji i zgodność kodu/protokołu; wznowienie 141 plików bez zmiany mtime. Wykres kosztu obejrzany, dane poza Gitem.
+
+Otwarte / dalej:
+
+- Sparowany smoke C2 z szokiem oraz pełne #33, potem #34/#35. Brak refitu i promocji modelu. Wynik audytu nie jest oszacowaniem poprawy punktualności.
+
+## 2026-10-31 - chronologiczny baseline C1 dla sieci (M5, #33)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `acd8d9ce` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Dodano osobny wektorowy kernel run_chronological i dostępność pojazdu na granicy wyboru. Minimum jazdy 1 s, minimum obrotu i planowy postój są zachowane; sztuczny layover niezgodny z rozkładem jest odrzucany. Historycznych silników i rejestru nie zastąpiono.
+- Wykonano [ocenę C1](results/M5_33_BASELINE_CHRONO.md) według [osobnego protokołu](experiments/M5_33_BASELINE_CHRONO.md): trzy dni, trzy replikacje, city i network27, 18 porównań i 36 realizacji obu kontekstów. Zachowano także linie nocne bez dziennego wsparcia, z jawnymi NaN.
+
+Decyzje:
+
+- C1 jest zmianą założeń z historycznymi parametrami, bez nowej kalibracji i bez promocji do aktywnego rejestru. Fizyczna poprawność nie oznacza empirycznej przewagi; porównania median/p90 z obserwacjami mają mieszany wynik i charakter opisowy N=3.
+- Zapas x1 stanowi baseline. Pełna stara siatka mnożników pozostaje wstrzymana: przy nieruchomym rozkładzie m*L nie tworzy dodatkowego fizycznego czasu. Kolejny protokół musi ustalić rzeczywistą zmianę rozkładu/obiegów lub odmiennie interpretowaną regułę pochłaniania; nie wystarczy dodać max z granicą fizyczną.
+
+Sprawdzone:
+
+- 693 testy; Ruff i format produkcji oraz zmienionych testów. Nowe testy RED/GREEN obejmują zgodność operational, pierwszy postój, brzeg poprzednika, odmowę sztucznego zapasu, nieskończony szum poza wyborem, wspólne klucze obserwacji i pustą tabelę wsparcia nocnego.
+- Wszystkie 18 realizacji C1: zero ujemnych czasów jazdy, nałożeń kursów i naruszeń minimum obrotu. Rzeczywisty city zgodny z operational do 2,54e-9 s. SHA wszystkich partycji, kompletność 1857578 zapisanych zdarzeń replikacji 0 i wznowienie 106 plików partycji bez zmiany mtime.
+- Finalny katalog: data/processed/scenarios/m5-chronology-baseline-c1-v4; wcześniejsze próby v1/v2/v3 zachowane, finalny przebieg po poprawkach raportowania powtórzony w całości. Polecenie odtworzenia i ograniczenia w wynikach C1.
+
+Otwarte / dalej:
+
+- Fizycznie zdefiniowany skan zapasu #33 i ocena parametrów w nowym kontekście. Nie wykonano N=30, refitu ani #34/#35; #33 pozostaje otwarte.
+
+## 2026-10-31 - runner siatki i diagnostyczny smoke #33 (M5)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `c883de23` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Dodano threshold_inputs, threshold_runner, threshold_metrics i threshold_report: pełna aktywna sieć per dzień, pomocnicze network27, bank calib, CRN, siatka, dopasowany baseline, atomowy zapis, resume i bootstrap. Historyczne silniki i protokoły S1-S5 pozostały bez zmian.
+- Wykonano pełny techniczny smoke N=1: 18 jednostek parowania, 738 realizacji, 114241047 zdarzeń, około 520 s. [Wyniki diagnostyczne](results/M5_33_SMOKE.md) i [uruchomienie](experiments/M5_33_URUCHOMIENIE.md) zapisano w dokumentacji.
+
+Decyzje:
+
+- Nie uruchomiono pełnego N=30. W historycznym baseline odsetek ujemnych czasów jazdy wynosi 2,38-2,81% w city i 1,83-2,23% w network27; mniejsze efektywne zapasy powodują też nakładanie kursów pojazdu. Bramka ma status requires_protocol_revision. Nie przycinano czasów ani nie podmieniono modeli po wynikach.
+- Potrzebny jest osobny protokół chronologiczny i ponowna ocena baseline dla wspólnego kontekstu sieci. Dodanie minimum jazdy do dawnych parametrów nie jest neutralną zmianą kalibracji. Koszt kolejnych 29 replikacji oszacowano na około 3,34 h samego wykonania siatek; przyczyną wstrzymania jest chronologia, nie koszt.
+
+Sprawdzone:
+
+- 686 testów, w tym 11 nowych; Ruff, format produkcji i zmienionego testu, git diff --check. Testy obejmują dopasowany baseline, graf z uciętym poprzednikiem, monotoniczność dodatniego szoku, chronologię, CRN/identity, brakujące dni/CI, SHA i resume.
+- SHA wszystkich partycji i analizy, kompletne unikalne klucze wszystkich realizacji, dokładna identity i zerowy efekt A=0 względem własnego m, brak dotkniętych kursów poza grafem ekspozycji i potomków. Wznowienie zachowało wszystkie mtime 160 plików partycji; checks.json i kopia weryfikatora pozostają w ignorowanym katalogu run.
+
+Otwarte / dalej:
+
+- Nowy projekt chronologiczny dla #33, ocena baseline, potem dopiero powtórny smoke i pełny N=30. #33 oraz #34/#35 pozostają otwarte. Bez nowych fitów, uruchomienia S6 i publikacji zmian na tym etapie.
+
+## 2026-10-31 - protokół skanu zapasu i zakłóceń (M5, #33)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `c883de23` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Zapisano [protokół #33](experiments/M5_33_PROTOKOL.md) i maszynowo czytelną specyfikację wyborów. Zweryfikowano ekspozycję trzech odcinków we wszystkich dniach bez symulacji efektów.
+
+Decyzje:
+
+- Główny zakres to pełna aktywna sieć z jawnymi modelami grupowymi poza 27 fitami, a network27 jest porównaniem pomocniczym. Efekt szoku porównujemy z brakiem szoku przy tym samym zapasie, aby nie mieszać dwóch interwencji.
+- Siatka m=0,25-2 co 0,25 i A=0/60/120/300/600 s, trzy źródła 194/494/179, trzy dni i N=30. Kotwica 179 nie jest czystą kontrolą bez przejść międzyliniowych, ponieważ szok u obejmuje również inne linie na jej odcinku.
+- Historyczna chronologia musi mieć diagnostykę przed pełnym wykonaniem; zmiana silnika lub zakresu wymaga nowego protokołu. Nie obiecujemy ostrego progu ani pełnej indywidualnej kalibracji city.
+
+Sprawdzone:
+
+- Odcinki 17546 -> 8328, 18346 -> 8669 i 14166 -> 9916: 5/10/13 bezpośrednio eksponowanych kursów każdego z dni 06/08/14.10.2026. Reguła doboru opiera się na rozkładzie, bez odczytu efektów.
+- Liczebność projektu: 540 jednostek parowania i 22140 logicznych realizacji, z kontrolą identity. Pełne przebiegi nie zostały uruchomione.
+
+Otwarte / dalej:
+
+- Implementacja runnera siatki, wejścia city z aktywnością per dzień, testy, smoke i estymacja kosztu przed pełnym N=30. #33 pozostaje otwarte.
+
+## 2026-10-31 - audyt doboru linii do M5
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `c883de23` - implementacja, testy i dokumentacja etapu; gałąź `feature/33-m5-line-audit`.
+
+Zrobione:
+
+- Audyt 160 identyfikatorów linii, 27 modeli lokalnych i pięciu migawek; odtwarzalny skrypt oraz [wnioski doboru](audits/M5_DOBOR_LINII.md). Zapisano pokrycie dni i kierunków, częstotliwości, zapasy, parametry i przejścia bloków.
+
+Decyzje:
+
+- Kandydaci do protokołu #33/#34: 194/494 oraz 179 jako kontrast. Do rozszerzenia S4/S5: 179/304/183/123, po osobnym ujednoliceniu chronologii i audycie punktów. Dobór bez analizy efektów interwencji.
+- 27 linii zachowuje 291 z 1171 przejść między liniami; 279 to para 194/494. Podzbiór nie zastępuje city; modele grupowe i granice źródła wymagają jawnej decyzji w protokole.
+
+Sprawdzone:
+
+- SHA pięciu migawek, pochodzenie modeli, produkcyjny loader, klucze i pokrycie, dokładna zgodność dobrych przyjazdów calib z coverage M4. Skrypt wykonany na wszystkich dniach obu kontekstów; Ruff i format bez uwag. Bez fitów i symulacji.
+
+Otwarte / dalej:
+
+- Protokół #33, zakres city/subset i audyt chronologii dla rozszerzeń S4/S5. Audyt nie zamyka #33 ani #34/#35; commit i PR na osobne polecenie.
+
 ## 2026-10-30 - holding i selektywny priorytet na 179 (M5, #32)
 
 **Kto:** Kacper Lipiec
