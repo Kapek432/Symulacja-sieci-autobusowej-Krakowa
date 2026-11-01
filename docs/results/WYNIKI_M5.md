@@ -1,5 +1,9 @@
 # Wyniki M5 — scenariusze
 
+## Stan #34 po pełnym eksperymencie (01.11.2026)
+
+[Kaskady #34](M5_34_KASKADY.md) ukończone: 54000 par, N=30/dzień, 100 źródeł/panel/dzień, city/network27, rezerwy 0,25/1/2 i pojedynczy odcinek kursu +300 s. Średni rozmiar city wynosi 7,965/1,383/1,159 kursu, z CI skrzyżowanego bootstrapu. Ogon przy małej rezerwie jest silnie ograniczony długością historii, a przy m=1/2 ma zbyt małe wsparcie do fitu. Wykres log-log nie dowodzi prawa potęgowego. Protokół, rozkłady, linie, porównanie geometryczne/H, SHA i wznowienie zapisane; 729 testów. Następne zadanie to #35 z interakcjami gamma w SimPy.
+
 ## Stan #33 po pełnym C4 (31.10.2026)
 
 [Pełny C4](M5_33_PELNY_C4.md) ukończony: N=30/dzień, 21600 logicznych realizacji, 712800 wierszy metryk, city/network27, trzy odcinki, osiem rzeczywistych rezerw i pięć amplitud, z CI i sprawdzonym wznowieniem. Najszybsza zmiana zasięgu wypada na 0,25-0,5, ale nie ma jednego uniwersalnego progu. Granice empirycznego wygaszenia zależą od źródła/A, często nie mieszczą się do 2. Modele pozostają bez refitu, kontrola m=1 normalizuje przerwy, koszt oferty i fallback grupowy są jawne. Skan #33 jest gotowy obliczeniowo do PR; #34/#35 pozostają otwarte. Poniższe wpisy C1/C2/C3 opisują wcześniejsze etapy i ich ówczesny stan.

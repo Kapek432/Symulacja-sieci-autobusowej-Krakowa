@@ -31,6 +31,35 @@ Zasady:
 
 ---
 
+## 2026-11-01 - pojedyncze źródła i rozkłady kaskad (M5, #34)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `f4d111dc` - implementacja, konfiguracja, protokół i testy kaskad; gałąź `feature/34-m5-cascades`, baza `becd2e55`.
+
+Zrobione:
+
+- Zapisano [protokół #34](experiments/M5_34_PROTOKOL.md) przed odczytem efektów. Dodano dobór 100 różnych kursów na panel/dzień, następnie jednego odcinka kursu; city i network27 mają osobne populacje. Panele zachowują klucze, pochodzenie parametrów, czas kontroli i pojemność/koniec łańcucha. Progi i ustawienia w configs/config.yaml, sekcja scenarios.cascades.
+- Dodano dokładne obliczanie ścieżki pojedynczego szoku gamma=0, runner audit/smoke/full z odrębnymi tożsamościami, SHA i wznowieniem oraz raport CCDF log-log/semi-log, skrzyżowany bootstrap źródeł/tła i opisowy geometryczny odpowiednik wykładniczego z pojemnością H.
+- Smoke v3 ukończony: 180 par i 360 logicznych realizacji. Następnie pełne N=30/dzień, po 100 źródeł na panel/dzień, trzy dni i rezerwy 0,25/1/2: 54000 par, 108000 logicznych realizacji i 162000 rekordów trzech progów. [Pełne wyniki i odtworzenie](results/M5_34_KASKADY.md).
+
+Decyzje:
+
+- Źródła są losowane po kursach, aby nie zwiększać szansy długich tras przez liczbę przystanków. Przyrosty i delta reużyte z C4, źródła wspólne między rezerwami i replikacjami. Bez nowego fitu i bez wyboru źródeł po efektach.
+- S obejmuje całą dostępną ścieżkę, bez ucięcia o 23:00; koniec z nadal aktywnym efektem jest oznaczony, a nie uznany za potwierdzone wygaszenie poza historią. City przy m=0,25 ma średnio 7,965 kursu kaskady, przy m=1 1,383, przy m=2 1,159. Około 79,70% ogona S>=5 ma ograniczenie historii; brak podstaw do wnioskowania o prawie potęgowym z wykresu.
+- Ogon przy m=0,25 ma wystarczające wsparcie dla opisowego q (city 0,9684, network27 0,9495). Przy m=1/2 brak wymaganych przypadków/źródeł, więc fit pozostaje jawnie nieokreślony. Powtórzenia tych samych kursów nie są niezależnymi nowymi źródłami, dlatego CI używają skrzyżowanego bootstrapu z zachowaniem parowania rezerw.
+
+Sprawdzone:
+
+- 729 testów zaliczonych (90,66 s), Ruff i formatowanie produkcji oraz zmienionych testów. Nowe testy: pojedyncza ścieżka vs pełny silnik C4, postój początkowy, minimum jazdy, ucięcie grafu i bank, losowanie różnych kursów, odmowa rozgałęzionego grafu, geometryczna funkcja wiarygodności, powtarzane źródła, sparowany bootstrap, brakujące dane i brak naukowych CI w smoke.
+- Smoke: 12 porównań pełnych trajektorii z C4, maksimum różnicy 4,66e-10 s; zerowe kontrole, dawka i niepowiększający się efekt. Pełny przebieg zgodny z prefiksem smoke. Baseline bez ujemnych jazd/nałożeń/naruszeń minimum obrotu; zachowane klucze źródeł i dawka między rezerwami.
+- SHA 273 partycji pełnego eksperymentu i 12 smoke, wszystkie 162000 rekordów oraz panele zgodne z regułą doboru. Wznowienie 1063 plików pełnego przebiegu i 112 smoke bez zmiany mtime. Wykresy smoke i pełnego przebiegu obejrzane. Dane i duże artefakty poza Gitem.
+- Finalne katalogi data/processed/scenarios/m5-cascades-smoke-v3 i m5-cascades-full-v1. Pełny run SHA 5deae5d100ee6947e8ae7f0d313bd4e3fca0db76afa6cfb5af6af3dbbfcb5d5f. Techniczne smoke v1/v2 zachowane oddzielnie, finalny v3 powtórzony po uzupełnieniu audytu. Suma czasów jednostek przed zapisem 98,97 s, nie cały wall-clock.
+
+Otwarte / dalej:
+
+- Publikacja i powiązanie PR z #34; issue na GitHubie nie zmieniano. Następna analiza #35: interakcje gamma i zbijanie w SimPy. Bez refitu/promocji i bez rekomendacji nowej oferty ZTP; wynik jest warunkowy na modelu, dniach, źródłach i skończonym grafie.
+
 ## 2026-10-31 - pełny skan rezerwy i amplitudy C4 (M5, #33)
 
 **Kto:** Kacper Lipiec
