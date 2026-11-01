@@ -307,3 +307,20 @@ scenarios:
     position_bins: 10
     min_headway_s: 180
     max_headway_s: 3600
+  # M5 #34: dobór źródeł i progi ustalone przed odczytem efektów.
+  cascades:
+    source_window_s: [25200, 68400]
+    sources_per_day: 100
+    smoke_sources_per_day: 10
+    replications: 30
+    smoke_replications: 1
+    factors: [0.25, 1.0, 2.0]
+    amplitude_s: 300.0
+    thresholds_s: [10, 30, 60]
+    primary_threshold_s: 30
+    source_seeds: {city_active_per_day: 3401, network27: 3402}
+    bootstrap_seed: 3421
+    tail_min_size: 5
+    tail_min_cases: 50
+    tail_min_sources: 20
+    tail_bootstrap_valid_fraction: 0.95
