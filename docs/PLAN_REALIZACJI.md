@@ -206,3 +206,9 @@ Pełne checklisty: [`milestones/`](milestones/README.md).
 - Następne: M4 baseline’y, ablacje i ocena OOS oraz N batch korytarza; heldout 6 odblokowane dopiero przez lol_frozen. 704 traktowana także jako odłożona linia porównawcza, przeniesiona do batcha 3 N. Tor U pozostaje równoległy. Szczegóły i ograniczenia w WYNIKI_M3.md.
 
 Szczegóły liczb — `data/processed/week_report/report.txt`.
+
+## Decyzja wykonawcza M5 #33 - C4 (31.10.2026)
+
+Pełny skan zapasu wykonujemy jako osobny kontekst C4: rzeczywisty plan C2, stałe źródłowe kursy i przyrosty tła C3, minimum jazdy 1 s, N=30/dzień, rezerwy 0,25-2 i A=0/60/120/300/600 s. Historyczne m*L przy niezmienionym rozkładzie oraz wariant infrastrukturalnego szoku C2 pozostają oddzielne. Uzasadnienie: pierwotny smoke naruszał chronologię, a przesuwanie kursów zmieniało ekspozycję i porę wymuszeń. [Protokół](experiments/M5_33_PELNY_C4.md), [pełne wyniki](results/M5_33_PELNY_C4.md).
+
+Pytanie o próg nie wymaga pozytywnego potwierdzenia przejścia fazowego. Raport rozdziela największą zmianę na skończonej siatce od empirycznego wygaszenia, dopuszcza wynik >2 i pokazuje warunkową niepewność. Kontrola m=1 normalizuje zbyt krótkie przerwy; nie określamy na tej podstawie bezpieczeństwa rzeczywistych zapasów ZTP ani optymalnej oferty. Rejestr bez refitu/promocji, modele grupowe city jawne, koszt przesunięć planu obowiązuje. Zakres obliczeniowy #33 ukończony; #34/#35 pozostają oddzielnymi zadaniami.

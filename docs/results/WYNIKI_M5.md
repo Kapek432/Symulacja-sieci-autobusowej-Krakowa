@@ -1,5 +1,9 @@
 # Wyniki M5 — scenariusze
 
+## Stan #33 po pełnym C4 (31.10.2026)
+
+[Pełny C4](M5_33_PELNY_C4.md) ukończony: N=30/dzień, 21600 logicznych realizacji, 712800 wierszy metryk, city/network27, trzy odcinki, osiem rzeczywistych rezerw i pięć amplitud, z CI i sprawdzonym wznowieniem. Najszybsza zmiana zasięgu wypada na 0,25-0,5, ale nie ma jednego uniwersalnego progu. Granice empirycznego wygaszenia zależą od źródła/A, często nie mieszczą się do 2. Modele pozostają bez refitu, kontrola m=1 normalizuje przerwy, koszt oferty i fallback grupowy są jawne. Skan #33 jest gotowy obliczeniowo do PR; #34/#35 pozostają otwarte. Poniższe wpisy C1/C2/C3 opisują wcześniejsze etapy i ich ówczesny stan.
+
 ## Zakres ukończonego eksperymentu
 
 Ukończono infrastrukturę #27, metryki #28, pierwszy eksperyment S1 (#29) i S2 na korytarzu oraz 27 liniach (#30), a także S3 (#31) w obu zakresach. Ukończono również S4/S5 (#32) na 179, w dwóch oddzielnych zamrożonych kontekstach. Nie oznacza to ukończenia całego M5: analizy progu, kaskad i zbijania pozostają otwarte. Instrukcja uruchamiania i aktualizacji: [SCENARIUSZE.md](../model/SCENARIUSZE.md).
@@ -266,3 +270,23 @@ S4 poprawia regularność za kontrolą w obu kontekstach, ale wymaga dodatkowego
 S5 daje znacznie mniejszy efekt od holdingu: przy q=0,5 W na pierwszym przystanku za kontrolą zmienia się o -0,047/-0,057 s (reference) i -0,280/-0,347 s (candidate) w kierunkach 0/1. Przedziały efektu średniej jazdy na masce oraz mediany czasu całego kursu obejmują zero w obu kontekstach. Niewielki efekt regularności w symulacji nie dowodzi praktycznie istotnego skrócenia podróży. Skalowanie podpisanego eta zmniejsza zarówno dodatnie, jak i ujemne wahania, dlatego nie gwarantuje skrócenia czasu jazdy. Utrzymano dryf i inne źródła zmienności. Wynik na dwóch odcinkach nie jest dowodem skuteczności konkretnego buspasa ani prognozą zysku dla całej linii.
 
 Wszystkie wyniki są warunkowe na stałych parametrach i wybranych dniach. CI nie zawiera niepewności kalibracji, reprezentatywności próby, nieznanego popytu i pojemności ani sprzężenia z kongestią. Różnica wielkości efektów między reference i candidate pokazuje wrażliwość na kontekst modelu; nie jest rankingiem jakości modeli. Po nowych danych/modelu tworzymy nową wersję protokołu i przeliczamy baseline oraz warianty razem, bez ponownego implementowania mechanizmu. Analizy progu, kaskad i zbijania z sekcji E M5 pozostają otwarte.
+
+## #33 - stan implementacji skanu
+
+Dodano runner sparowanej siatki zapasu i amplitudy zakłócenia, testy oraz diagnostyczny smoke. [Szczegółowy stan i ograniczenia](M5_33_SMOKE.md) rozdzielają ukończoną infrastrukturę od pełnych wyników: N=30 nie uruchomiono z powodu naruszeń chronologii modelu historycznego. Nie wyznaczono progu ani nie zamknięto #33.
+
+## #33 - chronologiczny baseline C1
+
+[Ocena C1](M5_33_BASELINE_CHRONO.md) obejmuje city i network27, trzy dni i trzy replikacje. Zniknęły naruszenia chronologii w sprawdzonych realizacjach, ale porównania z obserwacjami nie wskazują jednolitej przewagi modelu. To nie nowa kalibracja ani pełny skan progu. Przed N=30 trzeba fizycznie zdefiniować zmianę zapasu przy uwzględnieniu rozkładu i obiegów.
+
+## #33 - fizyczny rozkład C2, etap audytu
+
+Dodano [24 deterministyczne warianty C2](M5_33_ROZKLAD_C2.md) na trzech dniach, bez skanu szoku. Zero nakładań planowych kursów; zmiany przerw zgodne z godzinami i bilansem długości obiegów. Kontrola normalizacji dodaje 12,34 h obiegów dziennie; globalne m=2 dodaje około 3069-3070 h względem GTFS i przesuwa część kursów o 11,92 h. To duża zmiana godzin oferty, a nie poprawa punktualności przy zachowaniu rozkładu. #33 pozostaje otwarte; następny etap wymaga jawnej ekspozycji szoku i kontrastu względem kontroli C2.
+
+## #33 - sparowany smoke C2 z szokiem
+
+[Smoke C2](M5_33_C2_SMOKE.md) ukończony: 288 logicznych realizacji, trzy dni, dwa zakresy, trzy odcinki i osiem mnożników, N=1/dzień. Wszystkie kontrole chronologii, dawki, kohorty, SHA i wznowienia zaliczone; 706 testów. Wynik nie wyznacza progu: nowe godziny zmieniają ekspozycję i zasięg nie musi maleć monotonicznie. Do izolacji pochłaniania potrzebny jest osobny eksperyment ze stałymi źródłowymi kursami; pełne #33 pozostaje otwarte.
+
+## #33 - C3 ze stałymi źródłami i tłem
+
+[C3 ukończony diagnostycznie](M5_33_STALE_ZRODLA.md): 864 logiczne realizacje, N=3/dzień, stałe źródła i dawka, bez naruszeń chronologii. Kontrola m=1 identyczna ze zdarzeniami C2; 713 testów zaliczonych. Przy A=300 s rezerwa m=0,25 nasila propagację, a podwojenie względem m=1 zmniejsza zasięg city średnio o mniej niż jeden kurs dla każdej z trzech kotwic. To opis warunkowy przy dużym koszcie zmiany oferty, bez CI i bez wyznaczenia progu. Pełne N=30 i szersza siatka amplitud pozostają do wykonania; #33 otwarte.

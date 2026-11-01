@@ -128,3 +128,29 @@ uv run run-scenarios --scenario configs/scenarios/s5-priority-candidate.yaml --o
 Audyt nie wykonuje symulacji. `--resume` wznawia zgodne uruchomienie i odmawia wznowienia po zmianie kodu, źródeł lub polityki. Wyniki obejmują `partitions/inputs` z kopiami modelu, manifestów, sieci i masek; każda para ma `events.parquet`, `holding.parquet` i `chronology.parquet`. `analyses/<id>/summary.parquet` i CSV zawierają pełną siatkę regionów, wsparcie i CI. `reports/<id>/index.html`, `operational-sensitivity.png` oraz `operational-cost.png` pokazują wrażliwość i koszt. Lokalne `checks.json` zapisuje kontrolę wszystkich partycji, kluczy, chronologii, kontroli zerowych i wznowienia. Dane pozostają poza Gitem.
 
 Po nowych danych lub nowej kalibracji zachowujemy kod, a tworzymy nowe niezmienne migawki calib/oceny oraz wersję protokołu z nowymi SHA i osobnym katalogiem wyników. Ponownie wykonujemy audyt, smoke i cały komplet baseline/wariantów dla obu kontekstów, bez mieszania starych replikacji z nowymi. Zmianę zestawu dni należy jawnie opisać. Nie trzeba implementować scenariuszy od początku; trzeba przeliczyć wyniki zależne od zmienionych wejść.
+
+## Siatka zapasu i amplitudy #33
+
+Dedykowany runner `uv run -m krakbus.scenarios.threshold_runner` korzysta z [protokołu](../experiments/M5_33_PROTOKOL.md) i [instrukcji uruchomienia](../experiments/M5_33_URUCHOMIENIE.md). Kontrola zakłócenia ma ten sam mnożnik zapasu co badany wariant; kontrasty reserve i total są zapisane osobno. City obejmuje aktywne linie per dzień, z jawnym pochodzeniem modeli, a network27 jest porównaniem pomocniczym. [Diagnostyczny smoke](../results/M5_33_SMOKE.md) wykazał naruszenia chronologii historycznego wariantu; przed pełnym N=30 wymagany jest nowy projekt kontekstu chronologicznego i ocena baseline. Nie zmienia to historycznych protokołów S1-S5.
+
+## Baseline chronologiczny C1 sieci
+
+`uv run -m krakbus.scenarios.chronology_baseline` wykonuje osobną ocenę bez zakłócenia i bez mnożnika zapasu. [Protokół](../experiments/M5_33_BASELINE_CHRONO.md) oraz [wyniki i odtworzenie](../results/M5_33_BASELINE_CHRONO.md) opisują minimum jazdy 1 s, dostępność pojazdu, bank calib i wspólne porównanie z historycznym modelem. `run_chronological` wymaga zgodności layover_in_s z oryginalnym rozkładem i nie służy do algebraicznego mnożenia L. Rejestr i historyczne wyniki pozostają zachowane.
+
+## Rzeczywista rezerwa C2
+
+[Protokół C2](../experiments/M5_33_ROZKLAD_C2.md) zmienia godziny kursów w stałych obiegach, skalując wyłącznie rezerwę ponad minimum obrotu i pierwszy postój. Kontrola m=1 normalizuje za krótkie przerwy; nie jest tożsama z GTFS/C1. Audyt uruchamia moduł krakbus.scenarios.reserve_audit z parametrami --design i --output, opcjonalnie --resume. Nie wykonuje skanu szoku. [Wyniki 24 planów](../results/M5_33_ROZKLAD_C2.md) pokazują koszt i silną zmianę godzin oferty, którą trzeba uwzględnić przed pełnym #33.
+
+## Sparowany smoke C2 z szokiem
+
+Moduł krakbus.scenarios.reserve_smoke przyjmuje --design i --output, opcjonalnie --resume. Uruchamia wyłącznie N=1/dzień, A=0/300 s, oba zakresy i wszystkie mnożniki, z jednym wspólnym polem losowym na maksymalnym horyzoncie. Dawka jest liczona według nowych godzin, kohorta według oryginalnych; kontrasty clock obejmują także przesunięcie planu. [Protokół](../experiments/M5_33_C2_SMOKE.md), [wyniki i odtworzenie](../results/M5_33_C2_SMOKE.md). Smoke nie przechodzi automatycznie do N=30 i nie izoluje pochłaniania przy zmiennym zbiorze źródeł.
+
+## C3 - stałe źródła i wymuszenia
+
+Moduł krakbus.scenarios.fixed_source_runner przyjmuje --design i --output, opcjonalnie --resume. Wykonuje N=3/dzień, A=0/300 s, źródła wybrane w C2 m=1 i zamrożone przyrosty na zdarzeniach. Techniczna korekta eta zachowuje przyrosty, delta i bank reszt; nie jest nową kalibracją. Wymaga utrwalonej referencji C2 opisanej w [protokole](../experiments/M5_33_STALE_ZRODLA.md). [Wyniki i odtworzenie](../results/M5_33_STALE_ZRODLA.md) zawierają osobną interpretację warunkową, koszt planu i otwarty zakres pełnego #33.
+
+## C4 - pełny skan #33
+
+Pełne N=30 wykonuje krakbus.scenarios.full_fixed_runner z --design i --output, opcjonalnie --resume. Pierwsze trzy replikacje wszystkich dni/źródeł/zakresów są bramką zgodności z utrwalonym C3; --gate-only kończy wyłącznie na niej. Pozostałe replikacje startują dopiero po bramce. Osobny krakbus.scenarios.full_fixed_report --output sprawdza kompletność i zapisuje CI, jednoczesne pasma różnic, granice empiryczne, pochodzenie parametrów i wykresy. [Protokół](../experiments/M5_33_PELNY_C4.md), [wyniki i odtworzenie](../results/M5_33_PELNY_C4.md).
+
+Skan zamraża zdarzenia źródłowe i przyrosty kontroli m=1, używając wspólnej rekursji macierzowej tych samych równań co C3. Wymaga wskazanej w protokole referencji C3 z SHA. Pełny wynik potwierdza verification.json i komplet partycji, nie gate.json. Nowe dni/model wymagają nowej tożsamości protokołu i ponowienia siatki wraz z baseline; niczego nie dopasowujemy do wyników scenariuszy.
