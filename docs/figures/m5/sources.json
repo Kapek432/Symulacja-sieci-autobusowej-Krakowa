@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "m5-bunching-full-v2": {
+      "run_sha256": "147a07dec3c110e49baaa81c8cda54db6a0b308f4c7923ad3f0fee0e0b8050e4"
+    },
+    "m5-cascades-full-v1": {
+      "run_sha256": "5deae5d100ee6947e8ae7f0d313bd4e3fca0db76afa6cfb5af6af3dbbfcb5d5f"
+    }
+  },
+  "figures": {
+    "bunching-gamma.pdf": "47b186f1fa93183d4805e4b6eacfff2b57da431fbb7c152e84cb96d590bb7245",
+    "bunching-gamma.png": "a0a0f5be6ed1cef8a4e46ab173805c41a9774f3bca05a069176325ddbe0a4ab8",
+    "bunching-marey.gif": "210fc367cef35aea67759c22c0c70835a9f04a33d8c7b99bbcd1078aa512a862",
+    "bunching-marey.png": "a7e83843e781b9e4ced13820cbcd1a1865bddadbf0ceb0b49f0931474cbef337",
+    "cascade-ccdf.png": "e631f4987b6e50032991fc609b6be74d651e36532155103f92b1216453dba3d4",
+    "reserve-city-c4.png": "f91113a103828c54c1714b306cca4f92f6452d123893e99819044aa6f2ad9747"
+  },
+  "inputs": {
+    "data/processed/scenarios/m5-bunching-full-v2/checks.json": "7a612be50ace8cfec1d40272152c172a27498209e3281c835e93acbc2668dfe8",
+    "data/processed/scenarios/m5-bunching-full-v2/partitions/analysis-v1/snapshot.json": "1a0456a07bf861ffe959141839a6832d70500d74a7438ba0c6a17d1943d0866c",
+    "data/processed/scenarios/m5-bunching-full-v2/partitions/analysis-v1/summary.parquet": "5c21a9b0826a436a627829794e8f08b59c3b99377c7f4b06ee68b31f5b5743bc",
+    "data/processed/scenarios/m5-bunching-full-v2/reports/demo-marey.gif": "210fc367cef35aea67759c22c0c70835a9f04a33d8c7b99bbcd1078aa512a862",
+    "data/processed/scenarios/m5-bunching-full-v2/reports/demo-marey.png": "a7e83843e781b9e4ced13820cbcd1a1865bddadbf0ceb0b49f0931474cbef337",
+    "data/processed/scenarios/m5-bunching-full-v2/run.json": "147a07dec3c110e49baaa81c8cda54db6a0b308f4c7923ad3f0fee0e0b8050e4",
+    "data/processed/scenarios/m5-cascades-full-v1/checks.json": "958c69bbd6ff386438afc2be4a139f4d7c2a3c12c7a58c59833235566b6c8e74",
+    "data/processed/scenarios/m5-cascades-full-v1/partitions/analysis-v1/ccdf.parquet": "b0d453b0faa1d9b0f2c5dd4c09236418576665cb7ae9978e53d5f8f9563adda9",
+    "data/processed/scenarios/m5-cascades-full-v1/partitions/analysis-v1/snapshot.json": "aebd3690272352266c882f5fe05a9b2f48d9d9318efb167cfff9656cbae0e808",
+    "data/processed/scenarios/m5-cascades-full-v1/run.json": "5deae5d100ee6947e8ae7f0d313bd4e3fca0db76afa6cfb5af6af3dbbfcb5d5f",
+    "data/processed/scenarios/m5-full-fixed-c4-v2/reports/city_active_per_day-curves.png": "f91113a103828c54c1714b306cca4f92f6452d123893e99819044aa6f2ad9747"
+  },
+  "purpose": "Presentation-only rendering from saved numeric tables; original experiments unchanged",
+  "render_code": {
+    "src/krakbus/scenarios/bunching_report.py": "c8f32e0420ec01bf2dc82ac8f51d54b1ba8638e8785bbc54a1c235850ea6d6d8",
+    "src/krakbus/scenarios/cascade_report.py": "0e84ea98decea509b6e4bd069063edef3a982af658ad9ee5fef67d15ee649c18",
+    "tools/reports/render_m5_figures.py": "f2631ba6f438899ce9a122813d166431fc2e22399973157d02f9920a4b7999fd"
+  }
+}

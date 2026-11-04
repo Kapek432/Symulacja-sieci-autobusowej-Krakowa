@@ -1,5 +1,9 @@
 # Wyniki M5 — scenariusze
 
+## Stan #35 i materiał spotkania (02.11.2026)
+
+[Analiza zbijania #35](M5_35_ZBIJANIE.md) wykonana: 2520 zaplanowanych przebiegów SimPy, korytarz/179, oba gamma_scope, trzy dni i N=30. 1077 kompletnych trajektorii, 1443 jawnie poza inżynierską domeną opóźnienia jednej doby. Na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221, bliskie pary 0,028%->0,225%; korytarz przy 0.01 ma po 2/90 przekroczenia. Silne sprzężenie najczęściej unieważnia model; brak realistycznego progu jest wynikiem. CI sparowane, bez uśredniania tylko poprawnej części nieważnych wariantów. 742 testy, kontrola fizycznych zegarów/C1 i odtwarzalności. [Zbiór punktów do późniejszego materiału na spotkanie](../materialy/PUNKTY_DO_SPOTKANIA.md) łączy #33-#35 i pokaz Mareya; #36 częściowo, Unity/koszty końcowej syntezy/nowa linia pozostają osobno. Poniższe wpisy są historią wcześniejszych etapów, z ich ówczesnym stanem.
+
 ## Stan #34 po pełnym eksperymencie (01.11.2026)
 
 [Kaskady #34](M5_34_KASKADY.md) ukończone: 54000 par, N=30/dzień, 100 źródeł/panel/dzień, city/network27, rezerwy 0,25/1/2 i pojedynczy odcinek kursu +300 s. Średni rozmiar city wynosi 7,965/1,383/1,159 kursu, z CI skrzyżowanego bootstrapu. Ogon przy małej rezerwie jest silnie ograniczony długością historii, a przy m=1/2 ma zbyt małe wsparcie do fitu. Wykres log-log nie dowodzi prawa potęgowego. Protokół, rozkłady, linie, porównanie geometryczne/H, SHA i wznowienie zapisane; 729 testów. Następne zadanie to #35 z interakcjami gamma w SimPy.

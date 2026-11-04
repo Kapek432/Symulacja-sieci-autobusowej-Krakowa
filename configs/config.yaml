@@ -328,3 +328,22 @@ scenarios:
     tail_min_cases: 50
     tail_min_sources: 20
     tail_bootstrap_valid_fraction: 0.95
+  # M5 #35: siatka i dobór paneli przed obliczeniem efektów.
+  bunching:
+    routes: ['124', '144', '169', '173', '174', '179']
+    dense_route: '179'
+    gammas: [0.0, 0.001, 0.01, 0.05, 0.1, 0.25, 0.5]
+    scopes: [route, stop]
+    m3_gamma_high: 0.1
+    min_travel_s: 1.0
+    window_s: [25200, 68400]
+    bin_s: 7200
+    min_events: 5
+    bunching_fraction: 0.25
+    replications: 30
+    smoke_replications: 1
+    base_seed: 3501
+    bootstrap_seed: 3521
+    max_delay_s: 86400.0
+    demo_gammas: [0.0, 0.01, 0.05]
+    demo_window_s: [25200, 28800]

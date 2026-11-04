@@ -17,6 +17,50 @@ from krakbus.scenarios.cascade_stats import summarize_cascades
 from krakbus.validation.artifacts import completed_partition, write_partition
 
 
+def _plot_cascades(results, settings, mode, report_dir):
+    fig, axes = plt.subplots(2, 2, figsize=(12, 9), layout="constrained")
+    for i, scope in enumerate(settings["source_seeds"]):
+        ccdf = results["ccdf"]
+        curves = ccdf.loc[
+            ccdf.scope.eq(scope) & ccdf.threshold_s.eq(settings["primary_threshold_s"])
+        ]
+        for m, rows in curves.groupby("factor"):
+            positive = rows.probability.gt(0)
+            for ax in axes[i]:
+                color = ax.plot(
+                    rows.loc[positive, "size"],
+                    rows.loc[positive, "probability"],
+                    marker=".",
+                    label=f"m={m:g}",
+                )[0].get_color()
+                reference = rows.geometric_capacity_reference.gt(0)
+                if reference.any():
+                    ax.plot(
+                        rows.loc[reference, "size"],
+                        rows.loc[reference, "geometric_capacity_reference"],
+                        color=color,
+                        ls="--",
+                        label=f"geometryczny/H, m={m:g}",
+                    )
+                ax.set_yscale("log")
+                ax.grid(alpha=0.2)
+                ax.legend(fontsize=8)
+                ax.set(xlabel="S - liczba dotkniętych kursów", ylabel="P(S >= s)")
+        axes[i, 0].set_xscale("log")
+        axes[i, 0].set_title(f"{scope}: log-log")
+        axes[i, 1].set_title(f"{scope}: semi-log")
+    ci_note = (
+        "skrzyżowany bootstrap źródeł/tła"
+        if mode == "full"
+        else "diagnostyka, brak naukowych CI"
+    )
+    fig.suptitle(
+        f"Kaskady opóźnień: pojedynczy odcinek kursu, A={settings['amplitude_s']:g} s, próg {settings['primary_threshold_s']} s\n{mode}, N={settings['replications_used']}/dzień, {settings['sources_used']} źródeł/panel/dzień; {ci_note}"
+    )
+    fig.savefig(report_dir / "cascade-ccdf.png", dpi=150)
+    plt.close(fig)
+
+
 def report_cascades(output: Path):
     """Sprawdza pełny etap #34 i zapisuje rozkłady, niepewność oraz ogon.
 
@@ -147,47 +191,7 @@ def report_cascades(output: Path):
         frame.to_csv(output / f"{name}.csv", index=False)
     report_dir = output / "reports"
     report_dir.mkdir(exist_ok=True)
-    fig, axes = plt.subplots(2, 2, figsize=(12, 9), layout="constrained")
-    for i, scope in enumerate(settings["source_seeds"]):
-        ccdf = results["ccdf"]
-        curves = ccdf.loc[
-            ccdf.scope.eq(scope) & ccdf.threshold_s.eq(settings["primary_threshold_s"])
-        ]
-        for m, rows in curves.groupby("factor"):
-            positive = rows.probability.gt(0)
-            for ax in axes[i]:
-                color = ax.plot(
-                    rows.loc[positive, "size"],
-                    rows.loc[positive, "probability"],
-                    marker=".",
-                    label=f"m={m:g}",
-                )[0].get_color()
-                reference = rows.geometric_capacity_reference.gt(0)
-                if reference.any():
-                    ax.plot(
-                        rows.loc[reference, "size"],
-                        rows.loc[reference, "geometric_capacity_reference"],
-                        color=color,
-                        ls="--",
-                        label=f"geometryczny/H, m={m:g}",
-                    )
-                ax.set_yscale("log")
-                ax.grid(alpha=0.2)
-                ax.legend(fontsize=8)
-                ax.set(xlabel="S - liczba dotkniętych kursów", ylabel="P(S >= s)")
-        axes[i, 0].set_xscale("log")
-        axes[i, 0].set_title(f"{scope}: log-log")
-        axes[i, 1].set_title(f"{scope}: semi-log")
-    ci_note = (
-        "skrzyżowany bootstrap źródeł/tła"
-        if mode == "full"
-        else "diagnostyka, brak naukowych CI"
-    )
-    fig.suptitle(
-        f"M5 #34: pojedynczy odcinek kursu, A={settings['amplitude_s']:g} s, próg {settings['primary_threshold_s']} s\n{mode}, N={settings['replications_used']}/dzień, {settings['sources_used']} źródeł/panel/dzień; {ci_note}"
-    )
-    fig.savefig(report_dir / "cascade-ccdf.png", dpi=150)
-    plt.close(fig)
+    _plot_cascades(results, settings, mode, report_dir)
     main = results["summary"].loc[
         lambda f: (
             f.threshold_s.eq(settings["primary_threshold_s"])

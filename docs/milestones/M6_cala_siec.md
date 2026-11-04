@@ -58,3 +58,7 @@ Szczegóły: [U_unity_mcp.md](U_unity_mcp.md).
 ## Przygotowanie spotkania — 24.10.2026
 
 - [x] Materiał na spotkanie 24.10: jeden wykres PNG/PDF Bazowy vs +120 s dla 179 z kontrolą SHA i pełnym dopasowaniem przyjazdów; częściowy zakres #36, [konspekt i ograniczenia](../meetings/2026-10-30/KONSPEKT.md). Nie zastępuje finalnych 5–8 figur ani walidacji sieciowej.
+
+## Materiał wynikowy po pierwszym spotkaniu - przygotowanie 02.11.2026
+
+- [x] Częściowy zakres #36: [materiał #33-#35](../materialy/PUNKTY_DO_SPOTKANIA.md), wykres rezerwy, rozkłady kaskad, CV_h/gamma i częstość wyjścia poza domenę, statyczny i animowany Marey 179. Wybrane małe assety w docs/figures/m5, pełne dane poza Gitem. Nie oznacza ukończenia finalnego zestawu M6, walidacji city-wide ani rozszerzenia Unity z #41.
