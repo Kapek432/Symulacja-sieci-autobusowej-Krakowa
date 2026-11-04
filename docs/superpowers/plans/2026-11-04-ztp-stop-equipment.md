@@ -41,8 +41,8 @@
 
 - [x] Testy RED: dwie wiaty w jednym punkcie, znane zero i nieznana liczba, osiem wiat w konfiguracji domyślnej, brak duplikacji po reinit i aktualizacja terenu dla poszczególnych elementów.
 - [x] Dodać modułowe prefaby i składanie wyposażenia z jawnym opisem pochodzenia liczników oraz umownego rozmieszczenia.
-- [ ] Pełny EditMode oraz pytest, Ruff i wymagane kontrole formatowania; sprawdzić złożenie sześciu przystanków przez MCP bez restartów i zrzutów.
-- [ ] Przegląd kodu, aktualizacja dokumentacji i milestone, wpis dziennika, commity/push i pełne przepisanie opisu PR #78 wokół końcowej implementacji.
+- [x] Pełny EditMode oraz pytest, Ruff i wymagane kontrole formatowania; sprawdzić złożenie sześciu przystanków przez MCP bez restartów i zrzutów.
+- [x] Przegląd kodu, aktualizacja dokumentacji i milestone, wpis dziennika, commity/push i pełne przepisanie opisu PR #78 wokół końcowej implementacji.
 
 ## Wyniki weryfikacji
 

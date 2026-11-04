@@ -31,6 +31,37 @@ Zasady:
 
 ---
 
+
+## 2026-11-04 - wyposażenie przystanków oparte na ZTP (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** `1b15f79` - importer, modele, runtime, testy i dokumentacja; niniejszy commit - dziennik i zamknięcie checklisty. Gałąź `feature/43-unity-model-variants`, PR #78.
+
+Zrobione:
+
+- Zastąpiono umowny podział sześciu przystanków na słupki/wiaty licznikami inwentaryzacji ZTP: 8 wiat, 10 koszy (własne i inne), 18 gablot (suma kategorii) oraz 0 ławek poza wiatami. Dodano cztery modułowe prefaby i źródło/data/hash w konfiguracji oraz na każdej części w Inspectorze.
+- Importer wymaga jawnego powiązania GTFS/BusMan, sprawdza kompletność atrybutów i geometrię względem zapisanej surowej odpowiedzi, przelicza odległość oraz odrzuca użycie jednego źródła dla dwóch punktów. Próg 5 m w `configs/config.yaml`. Nieznane liczniki pozostają -1.
+- Zachowano konfiguracje legacy, wspólne siatki, LOD i aktualizację wysokości każdej części. Reinit zastępuje modele; walidacja poprzedza ich usunięcie. Nowe menu odtwarza tylko wyposażenie z istniejącej palety materiałów.
+- Zaktualizowano [instrukcję wyposażenia](unity/UNITY_STOP_EQUIPMENT.md), dokumentację modeli i [tor U](milestones/U_unity_mcp.md). Opis PR obejmuje końcowy zakres: autobusy, mieszana flota i wyposażenie z ZTP.
+
+Decyzje:
+
+- Liczby pochodzą z inwentaryzacji; geometria, rozstaw i orientacja są umowne. Wiata nie zawiera dodatkowych koszy, gablot ani słupka. Jej wewnętrzna ławka pozostaje ilustracyjna i nie jest licznikiem ławek poza wiatą. Sześć słupków z nazwą także jest ilustracyjnych.
+- Nawierzchnia, krawężnik i uwaga o zielonym przystanku pozostają metadanymi. Pas dotykowy używa jawnego `tak` z ZTP; nie rozstrzygamy rozbieżności OSM. Import nie stanowi historycznej rekonstrukcji wyposażenia na 14.10.2026.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 748 passed; `uv run ruff check src tests tools/geodata/probe_ztp_stops.py` i `uv run ruff format --check src tests/viz/test_stop_equipment.py tools/geodata/probe_ztp_stops.py`: bez uwag. Importer 19/19; cztery regresje review potwierdzono RED/GREEN (niepełne atrybuty, zmieniona geometria, fałszywa odległość, ponowne źródło).
+- Unity 6000.6.6f1: 232/232 EditMode. Kontrola MCP na rzeczywistym `StreamingAssets/data/network.json`: 6 punktów, 42 części (8 wiat, 10 koszy, 18 gablot, 6 słupków), kompletne pochodzenie na każdej. Tymczasowy obiekt usunięto; bez restartu edytora, zapisu scen i przechwytywania obrazu.
+- Odtworzono konfigurację komendami z instrukcji. Odczyt ZTP `2026-11-04T13:58:58.110280+00:00`, SHA-256 surowej odpowiedzi `8312b829419e76cdcbf2fb638b657b64e55606a7c704677a9ec4e545394a4e87`. Surowe dane pozostają poza Git. Hashe lokalnych `Lime.mat` i `ShelterGlass.mat` nie zmieniły się; ich edycje oraz cache fontu wyłączono z commitów.
+
+Otwarte / dalej:
+
+- Aktualne zdjęcia, wymiary i dokładna orientacja konstrukcji; #43 pozostaje otwarte. Nie wykonano nowych pomiarów FPS ani eksportu całego miasta. Warunki redystrybucji surowych materiałów ZTP pozostają nieustalone; publikowana jest konfiguracja i własna geometria.
+
+---
+
 ## 2026-11-04 - audyt wyposażenia i referencji sześciu przystanków (U, #43)
 
 **Kto:** trojancoding
