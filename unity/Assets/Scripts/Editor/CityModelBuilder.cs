@@ -115,7 +115,7 @@ namespace BusReplay.Editor
                 Mat("Glass",new Color(.075f,.16f,.20f)),Mat("Graphite",new Color(.12f,.14f,.16f)),
                 Mat("Lime",new Color(.45f,.8f,.08f)),Mat("LED",new Color(1,.65f,.12f)),
                 Mat("Aluminium",new Color(.52f,.59f,.62f)),Mat("Bench",new Color(.65f,.43f,.20f)),Mat("ShelterGlass",new Color(.36f,.62f,.7f,.22f))};
-            BuildBus();BuildStandardBus();BuildStop(false);BuildStop(true);AssetDatabase.SaveAssets();
+            BuildBus();BuildStandardBus();BuildStop(false);BuildStop(true);BuildEquipmentModels();AssetDatabase.SaveAssets();
         }
 
         /// <summary>Builds only the additional bus, preserving existing models and material edits.</summary>
@@ -127,6 +127,66 @@ namespace BusReplay.Editor
             if(palette.Any(material=>material==null))
                 throw new InvalidOperationException("Brak materialow CityModels - odtworz podstawowe assety przed budowa autobusu");
             BuildStandardBus();AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Generates modular stop furniture without modifying the existing palette or prefabs.</summary>
+        [MenuItem("KrakBus/Rebuild stop equipment")]
+        public static void BuildStopEquipment()
+        {
+            string[] names={"Ivory","KrakowBlue","Glass","Graphite","Lime","LED","Aluminium","Bench","ShelterGlass"};
+            palette=names.Select(name=>Resources.Load<Material>("CityModels/"+name)).ToArray();
+            if(palette.Any(material=>material==null))throw new InvalidOperationException("Brak palety CityModels");
+            BuildEquipmentModels();
+        }
+
+        static void BuildEquipmentModels()
+        {
+            foreach(string kind in new[]{"Shelter","Bench","Bin","Timetable"})
+            {
+                var root=new GameObject("StopEquipment"+kind);var s=new Shape();
+                if(kind=="Shelter")
+                {
+                    s.Box(6,V(0,.06f,0),V(3.2f,.12f,5.8f));
+                    foreach(float z in new[]{-2.4f,0,2.4f})s.Box(6,V(-1.05f,1.4f,z),V(.07f,2.6f,.07f));
+                    foreach(float z in new[]{-2.4f,2.4f})s.Box(6,V(1.05f,1.4f,z),V(.07f,2.6f,.07f));
+                    s.Box(8,V(-1.06f,1.5f,0),V(.035f,2.1f,4.75f));
+                    foreach(float z in new[]{-2.4f,2.4f})s.Box(8,V(0,1.5f,z),V(2.1f,2.1f,.035f));
+                    s.Box(6,V(0,2.75f,0),V(2.4f,.13f,5.5f));
+                    s.Box(0,V(0,2.85f,0),V(2.3f,.06f,5.4f));
+                    // Interior seating is illustrative geometry, not the count of benches outside shelters.
+                    s.Box(7,V(-.55f,.63f,0),V(.5f,.09f,3.8f));
+                    foreach(float z in new[]{-1.5f,1.5f})s.Box(6,V(-.55f,.36f,z),V(.1f,.52f,.1f));
+                }
+                else if(kind=="Bench")
+                {
+                    s.Box(7,V(0,.5f,0),V(.55f,.1f,1.6f));s.Box(7,V(-.24f,.8f,0),V(.08f,.55f,1.6f));
+                    foreach(float z in new[]{-.6f,.6f})s.Box(6,V(0,.23f,z),V(.12f,.46f,.1f));
+                }
+                else if(kind=="Bin")
+                {
+                    s.Box(6,V(0,.42f,0),V(.48f,.84f,.48f));s.Box(3,V(0,.86f,0),V(.4f,.06f,.4f));
+                    s.Box(6,V(0,.98f,-.21f),V(.48f,.24f,.05f));s.Box(6,V(0,1.1f,0),V(.5f,.05f,.5f));
+                }
+                else
+                {
+                    s.Box(6,V(0,1.15f,0),V(.06f,2.3f,.06f));
+                    s.Box(6,V(0,1.9f,0),V(.08f,.85f,.66f));
+                    s.Box(0,V(.05f,1.9f,0),V(.025f,.74f,.56f));
+                    for(int i=0;i<8;i++)s.Box(3,V(.066f,2.16f-i*.07f,0),V(.012f,.012f,.44f));
+                }
+                var detail=new List<Renderer>{Geometry(root,"Structure",s)};
+                if(kind=="Shelter")
+                {
+                    var strip=new Shape();strip.Box(5,V(1.4f,.14f,0),V(.25f,.04f,5.4f));
+                    var tactile=Geometry(root,"TactileStrip",strip);detail.Add(tactile);tactile.gameObject.SetActive(false);
+                }
+                var marker=new Shape();marker.Box(1,V(0,.2f,0),kind=="Shelter"?V(3.2f,.12f,5.8f):V(.8f,.12f,.8f));
+                var far=Geometry(root,"Overview",marker);
+                // Save only these generated meshes; SaveAssets would also write unrelated dirty materials/fonts.
+                foreach(var filter in root.GetComponentsInChildren<MeshFilter>(true))
+                {EditorUtility.SetDirty(filter.sharedMesh);AssetDatabase.SaveAssetIfDirty(filter.sharedMesh);}
+                Save(root,detail.ToArray(),new Renderer[]{far},.012f);
+            }
         }
 
         static void BuildStandardBus()

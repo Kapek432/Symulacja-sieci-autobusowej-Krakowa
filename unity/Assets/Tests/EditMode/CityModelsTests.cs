@@ -45,6 +45,8 @@ namespace BusReplay.Tests
             finally {Object.DestroyImmediate(go);}
         }
 
+        [TestCase("StopEquipmentShelter")][TestCase("StopEquipmentBench")]
+        [TestCase("StopEquipmentBin")][TestCase("StopEquipmentTimetable")]
         [TestCase("KrakowStandardBus")]
         [TestCase("KrakowArticulatedBus")]
         [TestCase("StopPole")]
@@ -64,6 +66,8 @@ namespace BusReplay.Tests
             }
         }
 
+        [TestCase("StopEquipmentShelter")][TestCase("StopEquipmentBench")]
+        [TestCase("StopEquipmentBin")][TestCase("StopEquipmentTimetable")]
         [TestCase("KrakowStandardBus")]
         [TestCase("KrakowArticulatedBus")]
         [TestCase("StopPole")]

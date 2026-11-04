@@ -22,7 +22,8 @@ FIELDS = (
     "OBJECTID,kod_busman,Nazwa_przystanku_nr,Typ_przystanku,"
     "Geometria_przystanku,Nawierzchnia_peronu,Pasy_medialne,"
     "Krawężnik_peronowy,Wiata_liczba,Ławki_poza_wiatą,"
-    "Kosze_przystankowe,Gablota_rozkładowa,Inne_konstukcje,"
+    "Kosze_przystankowe,Kosz_inny,Ławki_inne_poza_wiatą,"
+    "Gablota_rozkładowa,Dodatkowa_gablota,Gablota_na_mapy,Skrzynka_rozkładowa,Inne_konstukcje,"
     "EditDate,validFrom,validUntil"
 )
 EARTH_R = 6_371_000

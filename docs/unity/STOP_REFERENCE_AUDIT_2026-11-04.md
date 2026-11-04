@@ -1,5 +1,7 @@
 # Audyt źródeł wyposażenia sześciu przystanków - 04.11.2026
 
+Aktualizacja po audycie: [wdrożono liczniki ZTP i modułowe modele](UNITY_STOP_EQUIPMENT.md). Poniższe ustalenia pozostają zapisem audytu; dawne warianty demonstracyjne zastąpiła inwentaryzacja, a geometria i orientacja nadal są umowne.
+
 Zakres #43: sprawdzić, czy można programowo pozyskać wyposażenie i referencje dla sześciu demonstracyjnych przystanków z `stop_models.json`. Nie zmieniono modeli, ich rozmieszczenia ani danych symulacji. Surowe odpowiedzi i zdjęcie pozostały lokalnie w `data/processed/stop_reference_audit/2026-11-04/`.
 
 ## Wynik

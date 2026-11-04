@@ -1,6 +1,6 @@
 # Warianty modeli Unity - pierwszy etap #43
 
-Status: zaimplementowano i sprawdzono dodatkowy autobus oraz jawne przypisania mieszanej floty. Powiązane zgłoszenie: [#43](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/43). Ten etap obejmuje autobusy; dokładniejsza rekonstrukcja przystanków pozostaje otwarta w #43.
+Status: zaimplementowano i sprawdzono dodatkowy autobus oraz jawne przypisania mieszanej floty. Powiązane zgłoszenie: [#43](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/43). Ten opis obejmuje autobusy; ten sam PR zawiera też [wyposażenie sześciu przystanków z ZTP](UNITY_STOP_EQUIPMENT.md). Dokładniejsza rekonstrukcja konstrukcji pozostaje otwarta w #43.
 
 ## Pierwszy etap
 
