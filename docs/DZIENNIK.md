@@ -31,6 +31,39 @@ Zasady:
 
 ---
 
+## 2026-11-04 - jawne przypisania mieszanej floty i gotowa scena demonstracyjna (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** `6db78ee` - implementacja, testy, scena i instrukcja; niniejszy commit - dziennik. Gałąź `feature/43-unity-model-variants`, PR #78, baza `7c57bff`.
+
+Zrobione:
+
+- Dodano `ReplayApp.busModels` z jawnymi parami vehicle_id/prefab. `BusFleet.Init` wybiera dokładne przypisanie, następnie wspólny `busPrefab`, następnie domyślny autobus przegubowy. Oba miejsca tworzenia flot, włącznie ze zmianą scenariusza, przekazują konfigurację.
+- Cała lista jest walidowana przed utworzeniem pojazdów: brak wpisu/identyfikatora/poprawnego prefabu oraz powtórzony identyfikator kończą inicjalizację czytelnym błędem. Wpisy dla pojazdów nieobecnych w aktualnej warstwie są dozwolone.
+- Panel wybranego autobusu pokazuje nominalną długość modelu i opis `wariant umowny`. Dodano `BusReplayMixedFleetDemo` na próbce repozytorium: 120 i 652 jako modele standardowe, reszta jako przegubowe; kamera zaczyna w pobliżu 652 i 662, tempo ×1.
+- Uzupełniono [instrukcję](unity/UNITY_MODEL_VARIANTS.md), plan i checklistę toru U.
+
+Decyzje:
+
+- Identyfikatory są porównywane dokładnie, bez heurystyk, prefiksów i losowania. Przypisania w demo są arbitralne i nie potwierdzają rzeczywistego typu taboru. Dane GPS i DES nie są automatycznie łączone między różnymi systemami identyfikacji.
+- Dodatkowy pojazd standardowy 652 w demo dobrano do prezentacji: na początku próbki jest około 32,39 m od 662 z modelem przegubowym, podczas gdy 120 znajduje się około 702 m od najbliższego innego autobusu. Jest to wybór kadru demonstracyjnego, nie estymacja typu pojazdu.
+
+Sprawdzone:
+
+- Unity 6000.6.6f1, Linux: `run_tests(mode="EditMode")` przez MCP, 213/213 (job `70552d9163614b4b868c05970a75f76b`). Przed implementacją 9/9 nowych przypadków RED: brak listy przypisań i opisu modelu. Kontrole obejmują pierwszeństwo, fallback, dokładne ID, walidację, panel i zachowanie po zmianie scenariusza.
+- `uv run pytest -q`: 729 passed w 82,84 s. `uv run ruff check src tests`, `uv run ruff format --check src` oraz kontrola białych znaków kodu i dokumentacji: bez uwag. Python nie był zmieniany.
+- Play Mode na `obs_peak30` z 14.10.2026 o 07:30: 537 trajektorii, dwa modele 12 m i 535 modeli 18 m. Pojazd 652 ma opis 12 m, 662 ma 18 m; panel zaznaczenia zajmuje 288,86 z dostępnych 306 pikseli wysokości. Podgląd pokazuje oba modele w tym samym replayu.
+- Niezależny przegląd statyczny nie znalazł błędów. Lokalne materiały Lime i ShelterGlass zachowały hashe zapisane we wcześniejszym wpisie; nie są częścią PR.
+
+Otwarte / dalej:
+
+- W trakcie odzyskiwania zawieszonej kompilacji użytkownik zgłosił awarię komputera. Nie potwierdzono jej przyczyny. Po ponownym uruchomieniu Unity i Codex przez użytkownika połączenie i kompilacja działały; dalsze prace wykonano bez kolejnego restartowania edytora ani uruchamiania drugiej instancji.
+- Próba zrzutu przez Unity MCP po kontroli runtime wywołała wewnętrzne ostrzeżenia Unity o rekurencyjnym PlayerLoop. Zatrzymano Play i nie ponawiano przechwytywania; nie deklarujemy czystej Console dla tej operacji. Nie wykonano benchmarku FPS.
+- #43 nadal obejmuje dokładniejsze przystanki i ewentualne dane o rzeczywistym taborze. Pełne eksporty city-wide nie są potrzebne do tego demo i nie były generowane. Dynamiczny cache fontu oraz tymczasowy zrzut edytora pozostają lokalne poza PR.
+
+---
+
 ## 2026-11-04 - standardowy autobus i jawny wybór modelu replayu (U, #43, etap 1)
 
 **Kto:** trojancoding
