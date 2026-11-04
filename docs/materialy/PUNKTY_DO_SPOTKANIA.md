@@ -1,12 +1,21 @@
 # Punkty do wykorzystania w materiale na kolejne spotkanie
 
-Stan zestawienia: 04.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
+Stan zestawienia: 05.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
 
 ## Postęp od poprzedniego spotkania
 
 - [Poprzedni materiał](../meetings/2026-10-30/KONSPEKT.md) obejmował model, dopasowanie kandydata 179 i pokaz Unity GPS/DES. Od tego czasu wykonano kontrolowane eksperymenty rezerwy, kaskad i interakcji autobusów, z wieloma replikacjami i niepewnością.
 - Te eksperymenty korzystają z wcześniejszego zamrożonego rejestru M4 i jawnego kontekstu chronologicznego. Nie przypisujemy ich wyników nowemu kandydatowi 179 ze spotkania październikowego.
 - Materiał można rozszerzyć o następne ukończone prace przed przygotowaniem finalnego dokumentu. Poniższe punkty są propozycjami treści opartymi na zapisanych wynikach.
+
+## Efekty interwencji i koszty - punkty z syntezy
+
+- [Synteza M5](../results/M5_SYNTEZA.md) porządkuje efekty, koszty i granice porównywalności. Nie wskazano jednej najlepszej interwencji, ponieważ modele, zakresy miar i budżety są różne.
+- Pętla: historyczny reset ilorazu median wynosi 83,6%, CI [82,7%; 84,0%]. To statystyka obserwacyjna wybranych par kursów, nie przyczynowy efekt dodania rezerwy ani procent każdego pojedynczego opóźnienia.
+- Więcej kursów na 179 w historycznym S3: W -18,70 s, ale sigma_e +77,72 s względem kontroli przebudowy; 17 zamiast 13 bloków i +60,8917 h zajęcia bloków dziennie. Mniej kursów daje niższe opóźnienia, lecz W rośnie o 134,00 s. Niższe opóźnienie samo nie oznacza lepszej oferty.
+- Holding do 60 s, reference: agregat sigma_e całej 179 spada opisowo o 12,44%, a mediana czasu kursu rośnie o 30,586 s; dodatkowy postój wynosi 1,9647 h pojazdów dziennie. Lokalny spadek W za kontrolą jest większy od spadku w agregacie linii. Limit 60 s nie jest wybranym optimum.
+- Priorytet q=0,5 na dwóch odcinkach daje mały efekt regularności, a CI zmiany mediany czasu całego kursu obejmuje zero w obu kontekstach. Zmniejszenie podpisanego szumu nie jest empirycznym testem konkretnego buspasa.
+- Wszystkie te liczby mają własne baseline, definicje i konteksty opisane w syntezie. Nie sumować ich do wspólnego zysku dla pasażera; nie oszacowano popytu, kosztów pieniężnych ani wartości czasu.
 
 ## Rezerwa na pętli i propagacja opóźnień
 
@@ -52,7 +61,7 @@ Stan zestawienia: 04.11.2026. Dokument zbiera wyniki i odnośniki, które można
 ## Tematy do uzupełnienia przed finalnym materiałem
 
 - Dopisywać wyłącznie wykonane i sprawdzone kolejne prace, z wynikiem, źródłem i ograniczeniem. Dobór punktów do finalnego dokumentu nastąpi bliżej spotkania.
-- Synteza efektów interwencji i kosztów pozostaje do domknięcia w narracji M5. Pełny zestaw wizualizacji M6 i eksport korytarza do Unity mają własne zadania.
+- Synteza efektów interwencji i kosztów jest zapisana. Pełny zestaw wizualizacji M6 i eksport korytarza do Unity mają własne zadania.
 - Hipotetyczna nowa linia jest zapisana w [zadaniu eksperymentu](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/75). Wymaga celu relacji, wykonalnych obiegów i porównania z wzmocnieniem obecnej oferty przy podobnym budżecie pojazdogodzin. Nie jest jeszcze wykonanym wynikiem; bez modelu popytu ocena dotyczy podaży i niezawodności.
 
 ## Pochodzenie ilustracji
