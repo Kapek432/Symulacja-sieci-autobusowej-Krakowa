@@ -160,3 +160,21 @@ Skan zamraża zdarzenia źródłowe i przyrosty kontroli m=1, używając wspóln
 Konfiguracja scenarios.cascades w configs/config.yaml ustala populację, źródła, rezerwy, dawkę, progi i warunki ogona. Moduł krakbus.scenarios.cascade_runner obsługuje --mode audit/smoke/full, --output i --resume; full wymaga --smoke-reference z tym samym kodem i źródłami. Audyt zapisuje pełne panele po 100 kursów, smoke korzysta z ich pierwszych 10 i N=1, full z 100 i N=30. Wymuszenia i delta są pobierane z zamrożonego C4, bez nowego fitu ani losowania tła po obejrzeniu wyników.
 
 Osobny krakbus.scenarios.cascade_report --output sprawdza kompletność, liczy skrzyżowany bootstrap źródeł i wspólnych replikacji oraz zapisuje rozkłady, ogon i wykresy. N=1 nie ma naukowych CI, a brak wsparcia ogona daje jawny status. S dotyczy całej dostępnej ścieżki; boundary_limited nie oznacza potwierdzonego wygaszenia poza historią. [Protokół](../experiments/M5_34_PROTOKOL.md), [wyniki i polecenia odtworzenia](../results/M5_34_KASKADY.md).
+
+## #35 - interakcje gamma i odstępy w SimPy
+
+Sekcja scenarios.bunching w configs/config.yaml definiuje siatkę gamma, panele, stałą kohortę odstępów, N i jawną granicę zastosowania modelu. Osobny chronologiczny silnik SimPy zachowuje zgodność zegara, pełny postój, minimum jazdy oraz dostępność poprzednika. Przy gamma=0 jest sprawdzany względem C1; nie zastępuje historycznego silnika M3 i nie promuje nowych parametrów.
+
+```bash
+uv run -m krakbus.scenarios.bunching_runner --mode audit --output data/processed/scenarios/m5-bunching-audit-v1
+uv run -m krakbus.scenarios.bunching_runner --mode smoke --output data/processed/scenarios/m5-bunching-smoke-v6
+uv run -m krakbus.scenarios.bunching_report --output data/processed/scenarios/m5-bunching-smoke-v6
+uv run -m krakbus.scenarios.bunching_runner --mode full --output data/processed/scenarios/m5-bunching-full-v2 --smoke-reference data/processed/scenarios/m5-bunching-smoke-v6
+uv run -m krakbus.scenarios.bunching_report --output data/processed/scenarios/m5-bunching-full-v2
+```
+
+Istniejący przebieg runnera wymaga --resume i identycznej tożsamości kodu, protokołu, konfiguracji i źródeł. Nowe dane lub parametry oznaczają nowy projekt i katalog oraz ponowienie baseline/smoke/pełnej siatki, nie dopisywanie dni do historycznej tabeli. Raport zapisuje summary.csv, paired.csv, coverage.csv, kontrolę checks.json oraz wykresy PNG/PDF i schematyczny pokaz Mareya GIF z jednym zegarem. Dane i trajektorie pozostają w data/.
+
+Miary są liczone w stałych grupach linia/kierunek/przystanek/przedział planowej pory dnia. scope=stop rozszerza mechanizm interakcji, nie miesza ofert linii w mianowniku odstępów. W wariancie korytarza historia obejmuje wyłącznie sześć linii, a w panelu dense wyłącznie 179. Udział bliskich par nie jest prognozą liczby pasażerów ani bezpośrednią oceną korków.
+
+Przekroczenie opóźnienia 86400 s odrzuca całą realizację bez obcinania zegara. Raport zachowuje takie komórki i podaje ich częstość; jeśli choć jedna realizacja wariantu jest nieważna, jego średnie odstępów i CI pozostają NaN. Nie liczymy ich tylko z poprawnej części próby. Granica domeny jest decyzją inżynierską, nie krytyczną wartością gamma. [Protokół z jawną historią rewizji smoke](../experiments/M5_35_PROTOKOL.md), [wyniki](../results/M5_35_ZBIJANIE.md).

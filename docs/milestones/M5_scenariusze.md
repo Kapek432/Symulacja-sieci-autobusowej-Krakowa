@@ -8,9 +8,9 @@
 
 Odpowiedzi na pytania badawcze z `TEMAT.md` przez kontrolowane eksperymenty: 3 scenariusze oparte na danych + 2 warunkowe, z replikacjami i CI. **S2/S3 także w wariancie sieciowym** (`scope=city` lub duży subset), nie tylko korytarz.
 
-## Stan realizacji (01.11.2026)
+## Stan realizacji (02.11.2026)
 
-Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. Ukończono S4/S5 (#32): 179, oba kierunki, dwa osobne modele, cztery dni, N=30/dzień, 480 par i 2160 realizacji, z CI, kosztem i kontrolami chronologii. Skan #33 ukończono warunkowo w C4: N=30, 21600 realizacji, CI i granice empirycznego wygaszenia; nie potwierdzono uniwersalnego progu. Ukończono także #34: pojedyncze źródła, 54000 par, N=30, rozkłady kaskad, skrzyżowany bootstrap i opisowy ogon ze skończoną pojemnością. #35 (zbijanie) pozostaje otwarte. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
+Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. Ukończono S4/S5 (#32): 179, oba kierunki, dwa osobne modele, cztery dni, N=30/dzień, 480 par i 2160 realizacji, z CI, kosztem i kontrolami chronologii. Skan #33 ukończono warunkowo w C4: N=30, 21600 realizacji, CI i granice empirycznego wygaszenia; nie potwierdzono uniwersalnego progu. Ukończono także #34: pojedyncze źródła, 54000 par, N=30, rozkłady kaskad, skrzyżowany bootstrap i opisowy ogon ze skończoną pojemnością. Analizę #35 wykonano na korytarzu i 179: 2520 zaplanowanych przebiegów, 1077 kompletnych i 1443 poza jawną domeną modelu, z metrykami/CI dla kompletnych wariantów i częstością odrzuceń. Nie wykazano realistycznego progu. Materiał spotkania łączy #33-#35; końcowa synteza interwencji i kosztów pozostaje osobną częścią narracji. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
 
 ## Wejście
 
@@ -81,12 +81,14 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 
 - [x] **Skan progu (#33, rozszerzenie S1/S2):** C4 N=30 dla city/network27, rezerwa 0,25-2 i A=0/60/120/300/600 s, wspólne losowania i źródła, własny baseline każdej rezerwy. Wyznaczono krzywe/CI, przedział najszybszej zmiany oraz empiryczne granice wygaszenia lub >2; brak podstaw do uniwersalnego progu i klasyfikacji rzeczywistego ZTP jest jawnym wynikiem. [Wyniki](../results/M5_33_PELNY_C4.md).
 - [x] **Kaskady (#34):** po 100 losowych kursów/odcinków na panel i dzień, city/network27, trzy dni i N=30, rezerwy 0,25/1/2, 54000 par A=300/A=0. Rozkłady kursów i linii, CCDF log-log/semi-log, opisowy geometryczny odpowiednik wykładniczego z pojemnością łańcucha i skrzyżowany bootstrap. [Protokół](../experiments/M5_34_PROTOKOL.md), [wyniki i ograniczenia](../results/M5_34_KASKADY.md). Brak wsparcia dopasowania przy większej rezerwie jest jawnym wynikiem.
-- [ ] **Zbijanie się (filar A):** SimPy na korytarzu i jednej gęstej linii, γ w przedziale zgodnym z danymi z M3 E i powyżej, oba `gamma_scope`; miary: rozkład odstępów (CV_h), odsetek par autobusów jadących w odstępie < 1/4 rozkładowego, czas do pierwszej pary; wynik „od jakiego γ zbijanie pojawia się samo” niezależnie od tego, czy dane pokazują γ > 0
+- [x] **Zbijanie się (#35, filar A):** chronologiczny SimPy, korytarz i 179, oba gamma_scope, siatka 0-0.5, N=30/dzień na trzech dniach; CV_h, bliskie pary, ograniczony czas do pierwszej pary, sparowane CI i udział przekroczeń domeny. Brak realistycznego progu jest jawnym wynikiem, a średnie nieważnych wariantów pozostają NaN. [Protokół z rewizjami](../experiments/M5_35_PROTOKOL.md), [wyniki i ograniczenia](../results/M5_35_ZBIJANIE.md).
 - [x] Wykresy zasięgu vs rezerwa z CI i mapy m*A (#33).
 - [x] Wykresy rozkładu kaskad log-log i semi-log z referencją geometryczną/H (#34).
-- [ ] Wykresy CV_h vs gamma (#35).
+- [x] Wykresy CV_h vs gamma i częstości przekroczenia domeny (#35), z CI wyłącznie kompletnych wariantów.
 
 ### D. Narracja
+
+- [x] Materiał na kolejne spotkanie: trzy wyniki #33-#35, wybrane wykresy, pokaz Mareya GIF i jawne ograniczenia. [Konspekt przygotowany 02.11](../meetings/2026-11-02/POSTEP_M5.md). Nie zastępuje syntezy kosztów i interwencji poniżej.
 
 - [ ] Uzupełnić szablon: „Pętla resetuje X% opóźnienia; najlepsza interwencja obniża rozrzut o Y% kosztem Z”
 - [x] Oddzielić scenariusze oparte na danych S1-S3 od jawnie warunkowych założeń S4-S5; wszystkie CI pozostają warunkowe na modelu
@@ -116,3 +118,7 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 ### Ukończenie #34 - pojedyncze źródła
 
 [Pełne wyniki](../results/M5_34_KASKADY.md): 108000 logicznych realizacji, 162000 rekordów trzech progów, SHA i wznowienie. 729 testów zaliczonych. Przy ćwierci rezerwy kaskady rosną, ale około 80% ogona city dochodzi do granicy historii. Przy m=1/2 brakuje wsparcia dopasowania ogona. Nie wnioskujemy o prawie potęgowym ani rzeczywistym ryzyku ruchu. Zakres gotowy do PR; issue na GitHubie nie zmieniano. #35 pozostaje otwarte.
+
+### Ukończenie analizy #35 - zakres ważności interakcji
+
+[Pełne wyniki](../results/M5_35_ZBIJANIE.md): na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221 i udział bliskich par 0,028%->0,225%. Korytarz przy 0.01 ma po 2/90 przekroczenia domeny w obu scope; od 0.05 odrzucenia dominują. Nie liczymy średnich z wybranych poprawnych replikacji nieważnego wariantu i nie ogłaszamy krytycznej gamma. Bank i modele pozostają zamrożone; 742 testy regresji, dodatkowe kontrole chronologii, SHA i wznowienia. #35 na GitHubie pozostaje otwarte do scalenia przyszłego PR. Finalny pokaz jest z Pythona, bez rozszerzenia Unity i bez wykonania #75.

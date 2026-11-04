@@ -31,6 +31,34 @@ Zasady:
 
 ---
 
+## 2026-11-02 - zbijanie i materiał na spotkanie (M5 #35, częściowo M6 #36)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `d83189f1` - implementacja, konfiguracja, protokół i testy #35; gałąź feature/35-m5-bunching, baza main 38204d16 po scaleniu PR #77.
+
+Zrobione:
+
+- Dodano osobny chronologiczny silnik interakcji SimPy, bez zmiany historycznego M3. Jeden fizyczny zegar, pełne postoje, minimum jazdy i dostępność poprzednika; gamma=0 sprawdzane względem C1. Metryki na kohorcie z rozkładu: CV_h, udział bliskich par, ograniczony czas do pierwszej pary oraz udział przesuniętych poza okno przyjazdów.
+- Zapisano [protokół z jawnymi rewizjami smoke](experiments/M5_35_PROTOKOL.md), runner audit/smoke/full z SHA i wznowieniem oraz sparowany bootstrap całych replikacji. Korytarz sześciu linii i osobna 179, oba gamma_scope, siatka 0-0.5, trzy dni i N=30. Bilans: 2520 zaplanowanych przebiegów, 1077 kompletnych trajektorii, 1443 jawnie odrzucone przez granicę domeny. [Wyniki i ograniczenia](results/M5_35_ZBIJANIE.md).
+- Przygotowano [materiał na kolejne spotkanie](meetings/2026-11-02/POSTEP_M5.md): rezerwa #33, kaskady #34, interakcje #35, wybrane małe wykresy oraz statyczny i animowany Marey 179. Aktualizacja planu i checklist M5/M6; częściowy zakres #36, nie zakończenie całego M6.
+
+Decyzje:
+
+- 179 wybrana według największej liczby kursów w planie korytarza, przed odczytem efektów. Audyt kohort zmniejszył minimum z 10 do 5 przyjazdów na dwugodzinną grupę, aby metryki obejmowały wszystkie sześć linii. Nie zmieniamy danych lub parametrów według oczekiwanego kierunku wyniku.
+- Techniczny smoke wykazał eksplozję dodatniego sprzężenia. Granica opóźnienia 86400 s odrzuca cały przebieg, bez obcinania zegara; odrzucenia pozostają w mianowniku. Nawet pojedyncze odrzucenie wyłącza średnie/CI odstępów całego wariantu. Granica domeny nie jest empirycznym progiem ruchu, a pełny poprawny numerycznie przebieg też może być nierealistyczny.
+- Na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221, bliskie pary 0,028%->0,225%. Korytarz przy 0.01 ma po 2/90 przekroczenia w obu scope, a od 0.05 dominują odrzucenia. Brak realistycznego progu jest jawnym wynikiem. Modele bez refitu/promocji; parametry z historycznego rejestru M4, nie nowego kandydata 179 ze spotkania.
+
+Sprawdzone:
+
+- 742 testy regresji zaliczone (102,37 s), Ruff i formatowanie bez uwag. Po poprawce wyłącznie prezentacji CI ponownie zaliczono 13 testów #35. Nowe przypadki obejmują fizykę, zgodność z C1/historycznym silnikiem w poprawnych przypadkach, bank brzegowy, odrzucenie domeny, krótkie odstępy, niezależne porównanie agregacji, bootstrap i odmowę niepełnego raportu.
+- Finalny smoke v6: 84 próby i 17 zweryfikowanych partycji. Full v2: 2520 prób i 278 partycji; wznowienie zachowało mtime 1342 istniejących plików. 160 hashy kodu zgodnych, źródła i wymuszenia sprawdzone, sześć prefiksów rep=0 identycznych ze smoke. Maksymalna różnica gamma=0 względem C1 2,37e-9 s; dokładna zgodność 540 tabel v1/v2 po poprawce wyłącznie prezentacji CI. Wykresy i wybraną klatkę GIF sprawdzono wizualnie, animacja ma 61 klatek. Pełne SHA i skrypty odtworzenia w wynikach #35.
+
+Otwarte / dalej:
+
+- Publikacja zatwierdzona 04.11.2026; PR do main powiązany z #35 (zamknięcie po scaleniu) i częściowym zakresem #36. Synteza kosztów i interwencji w narracji M5, pełny zestaw figur #36 i rozszerzenie Unity #41 pozostają oddzielne.
+- Hipotetyczna nowa linia #75 wymaga osobnego projektu, wykonalnych obiegów i porównania zasobów; ten pokaz jej nie realizuje. Surowe dane, pełne wyniki i techniczne starsze smoke są poza Gitem; cudzych zmian w głównym worktree nie przenoszono.
+
 ## 2026-11-01 - pojedyncze źródła i rozkłady kaskad (M5, #34)
 
 **Kto:** Kacper Lipiec
