@@ -78,7 +78,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
 - [x] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów
 - [x] Próbny fragment linii 179: autobusy GPS/DES, trzy słupki i trzy wiaty na NMT/ortofotomapie/OSM z 10792 budynkami; wysokości, LOD i przełączniki sprawdzone 24.10, [odbiór](../unity/UNITY_DEMO_ACCEPTANCE.md).
-- [ ] Po sprawdzeniu podstawy: kolejne typy autobusów i dokładniejsze modele wybranych przystanków
+- [ ] Po sprawdzeniu podstawy: kolejne typy autobusów i dokładniejsze modele wybranych przystanków. #43: [zakres pierwszego etapu](../unity/UNITY_MODEL_VARIANTS.md) - dodatkowy autobus standardowy; implementacja i rekonstrukcja przystanków pozostają otwarte.
 
 Kolejność: przygotowanie danych miasta → próbny teren i budynki → integracja jednego autobusu i dwóch wariantów przystanku → kontrola wyglądu z bliska/z daleka i wydajności → rozszerzenie obszaru. Modele i dane miasta można przygotowywać równolegle ze sterowaniem czasem i integracją DES.
 
