@@ -88,7 +88,7 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 
 ### D. Narracja
 
-- [x] Materiał na kolejne spotkanie: trzy wyniki #33-#35, wybrane wykresy, pokaz Mareya GIF i jawne ograniczenia. [Konspekt przygotowany 02.11](../meetings/2026-11-02/POSTEP_M5.md). Nie zastępuje syntezy kosztów i interwencji poniżej.
+- [x] Materiał na kolejne spotkanie: trzy wyniki #33-#35, wybrane wykresy, pokaz Mareya GIF i jawne ograniczenia. [Zbiór punktów i ilustracji](../materialy/PUNKTY_DO_SPOTKANIA.md). Nie zastępuje syntezy kosztów i interwencji poniżej.
 
 - [ ] Uzupełnić szablon: „Pętla resetuje X% opóźnienia; najlepsza interwencja obniża rozrzut o Y% kosztem Z”
 - [x] Oddzielić scenariusze oparte na danych S1-S3 od jawnie warunkowych założeń S4-S5; wszystkie CI pozostają warunkowe na modelu

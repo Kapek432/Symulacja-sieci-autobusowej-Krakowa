@@ -56,9 +56,9 @@ Czas liczony od 07:00 do pierwszego późniejszego przyjazdu bliskiej pary w rze
 
 Na 179, scope=route, odsetek realizacji ze znalezioną parą wynosi 12,22% przy gamma=0 (CI [5,56%; 18,89%]) i 67,78% przy 0.01 (CI [57,78%; 77,78%]). Średni ograniczony czas spada z 40505,00 do 28224,69 s. Dla korytarza baseline znajduje parę we wszystkich realizacjach; średni ograniczony czas wynosi 2142,04 s, przy gamma=0.001 scope=route 1876,70 s. Nie jest to czas od uruchomienia modelu bez historii.
 
-## Pokaz i postęp względem spotkania
+## Punkty i ilustracje do późniejszego wykorzystania
 
-[Gotowy materiał na kolejne spotkanie](../meetings/2026-11-02/POSTEP_M5.md) łączy wpływ rezerwy #33, kaskady #34 i interakcje #35. Zawiera wybrane wykresy, interpretację i ograniczenia oraz animację Mareya z jednym zegarem.
+[Punkty do późniejszego materiału na spotkanie](../materialy/PUNKTY_DO_SPOTKANIA.md) łączy wpływ rezerwy #33, kaskady #34 i interakcje #35. Zawiera wyniki, odnośniki, ograniczenia i ilustracje do wyboru przy późniejszym składaniu finalnego materiału, bez harmonogramu mówienia.
 
 ![Marey rozkład i symulacje 179](../figures/m5/bunching-marey.png)
 
@@ -75,3 +75,5 @@ Zakres analizy #35 wykonany z jawnymi wynikami niedostępności części wariant
 Finalny run SHA: `147a07dec3c110e49baaa81c8cda54db6a0b308f4c7923ad3f0fee0e0b8050e4`. Smoke SHA: `137b2aa84ab37584298e3c3fe93b174132434fdc7f8bc6ff7ada24c9fc1cc300`. Zweryfikowano 278 partycji finalnego pełnego przebiegu i 17 smoke; wznowienie zachowało bez zmiany mtime 1342 istniejące pliki pełnego artefaktu i 206 smoke. 160 hashy plików kodu zgodnych, integralność źródeł i wymuszeń potwierdzona, wszystkie sześć prefiksów rep=0 identyczne ze smoke. Maksymalna różnica gamma=0 względem C1: 2,37e-9 s. Animacja ma 61 klatek; PNG i wybraną klatkę GIF sprawdzono wizualnie.
 
 Po poprawce prezentacji sprawdzono dokładną identyczność 540 tabel samples/audit/groups finalnego v2 i pierwszego pełnego v1, po trzy tabele dla 180 partycji. Jedyna różnica kodu dotyczy bunching_report.py; model, siatka, dane, bank, seedy i konfiguracja nie zmieniły się. Potwierdzenie: presentation-comparison.json. Finalne katalogi zawierają skrypty verify_bunching.py i compare_bunching_versions.py oraz logi wykonania i testów.
+
+Korekta prezentacji z 04.11.2026 usuwa numery zadań z tytułów ilustracji. Aktualne figury odtwarza tools/reports/render_m5_figures.py z historycznych tabel, a docs/figures/m5/sources.json przechowuje odrębną tożsamość prezentacji. Nie zmieniono zapisanych symulacji, tabel, wcześniejszych manifestów ani ich kontroli SHA.

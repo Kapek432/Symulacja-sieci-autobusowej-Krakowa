@@ -61,4 +61,4 @@ Szczegóły: [U_unity_mcp.md](U_unity_mcp.md).
 
 ## Materiał wynikowy po pierwszym spotkaniu - przygotowanie 02.11.2026
 
-- [x] Częściowy zakres #36: [materiał #33-#35](../meetings/2026-11-02/POSTEP_M5.md), wykres rezerwy, rozkłady kaskad, CV_h/gamma i częstość wyjścia poza domenę, statyczny i animowany Marey 179. Wybrane małe assety w docs/figures/m5, pełne dane poza Gitem. Nie oznacza ukończenia finalnego zestawu M6, walidacji city-wide ani rozszerzenia Unity z #41.
+- [x] Częściowy zakres #36: [materiał #33-#35](../materialy/PUNKTY_DO_SPOTKANIA.md), wykres rezerwy, rozkłady kaskad, CV_h/gamma i częstość wyjścia poza domenę, statyczny i animowany Marey 179. Wybrane małe assety w docs/figures/m5, pełne dane poza Gitem. Nie oznacza ukończenia finalnego zestawu M6, walidacji city-wide ani rozszerzenia Unity z #41.

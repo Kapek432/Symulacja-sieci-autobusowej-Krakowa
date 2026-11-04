@@ -178,3 +178,15 @@ Istniejący przebieg runnera wymaga --resume i identycznej tożsamości kodu, pr
 Miary są liczone w stałych grupach linia/kierunek/przystanek/przedział planowej pory dnia. scope=stop rozszerza mechanizm interakcji, nie miesza ofert linii w mianowniku odstępów. W wariancie korytarza historia obejmuje wyłącznie sześć linii, a w panelu dense wyłącznie 179. Udział bliskich par nie jest prognozą liczby pasażerów ani bezpośrednią oceną korków.
 
 Przekroczenie opóźnienia 86400 s odrzuca całą realizację bez obcinania zegara. Raport zachowuje takie komórki i podaje ich częstość; jeśli choć jedna realizacja wariantu jest nieważna, jego średnie odstępów i CI pozostają NaN. Nie liczymy ich tylko z poprawnej części próby. Granica domeny jest decyzją inżynierską, nie krytyczną wartością gamma. [Protokół z jawną historią rewizji smoke](../experiments/M5_35_PROTOKOL.md), [wyniki](../results/M5_35_ZBIJANIE.md).
+
+## Ilustracje do materiałów
+
+Zbiór [punktów do późniejszego materiału na spotkanie](../materialy/PUNKTY_DO_SPOTKANIA.md) można rozszerzać wraz z kolejnymi wynikami. Nie jest konspektem wystąpienia ani ustaloną agendą. Tytuły wykresów opisują zjawisko i parametry, bez numerów zadań GitHuba.
+
+```bash
+uv run python tools/reports/render_m5_figures.py
+# Inny katalog wyjściowy:
+uv run python tools/reports/render_m5_figures.py --output /tmp/m5-figures
+```
+
+Polecenie sprawdza manifesty ukończonych eksperymentów oraz migawki tabel analiz i renderuje figury z istniejących wyników. Nie uruchamia ponownie symulacji ani nie nadpisuje historycznych run.json, checks.json i tabel. Korzysta z m5-cascades-full-v1 i m5-bunching-full-v2 oraz kopii figur rezerwy i trajektorii. Zapisuje osobny sources.json z SHA źródeł, kodu renderowania i wynikowych grafik. Zmiana tytułów z 04.11.2026 jest korektą prezentacji; historyczne hashe kodu eksperymentów pozostają zachowane i nie powinny być zastępowane nowymi hashami renderera. Pełny runner/raport nadal wymaga własnej zgodnej tożsamości i nie służy do aktualizacji samej prezentacji starych wyników.

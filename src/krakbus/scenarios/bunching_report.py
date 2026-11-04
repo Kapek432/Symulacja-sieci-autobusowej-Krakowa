@@ -63,7 +63,7 @@ def _figures(tables, target, identity):
         else "Smoke N=1: no CI"
     )
     fig.suptitle(
-        f"M5 #35 - conditional SimPy experiment | {uncertainty}\n"
+        f"Bus interactions - conditional SimPy experiment | {uncertainty}\n"
         "Left/middle: complete variants only, zoomed gamma axis. Right: domain failures. Grey: M3 search range."
     )
     fig.savefig(target / "bunching-gamma.png", dpi=160)

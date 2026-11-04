@@ -31,6 +31,31 @@ Zasady:
 
 ---
 
+## 2026-11-04 - korekta ilustracji i zbiór punktów do materiału (M5, PR #79)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `cc3b5798` - scalenie main i zachowanie obu stron konfliktu dziennika; korekta prezentacji na gałęzi feature/35-m5-bunching.
+
+Zrobione:
+
+- Rozwiązano konflikt z main w dzienniku, zachowując wpisy toru Unity i M5. Zintegrowano zmiany PR #78.
+- Usunięto numery zadań GitHuba z tytułów wykresów interakcji i kaskad, poprawiono generatory i odtworzono grafiki z zapisanych tabel. Osobny renderer i sources.json wiążą ilustracje ze źródłami, bez nadpisywania zamrożonych manifestów eksperymentów.
+- Zastąpiono konspekt z czasami i tekstem do powiedzenia [zbiorem punktów](materialy/PUNKTY_DO_SPOTKANIA.md), który można rozszerzać i później wykorzystać w finalnym dokumencie na spotkanie. Poprawiono odnośniki.
+
+Decyzje:
+
+- Data kolejnego spotkania i zakres postępu są otwarte, więc dokument zbiera wyniki, ilustracje i ograniczenia bez ustalania kolejności lub czasu wystąpienia. Numery zadań pozostają w dokumentacji technicznej, poza tytułami ilustracji.
+- Korekta dotyczy prezentacji, dlatego nie wykonuje nowego fitu ani symulacji. Historyczne wyniki, źródła i SHA pozostają zapisane; aktualna tożsamość grafik jest odrębna.
+
+Sprawdzone:
+
+- Po scaleniu main: 761 testów zaliczonych (101,14 s), Ruff i formatowanie produkcji, zmienionych testów oraz renderera bez uwag. Wykresy kaskad i interakcji sprawdzono wizualnie. Kontrola źródeł i SHA figur w sources.json przechodzi; odnośniki poprawne, wszystkie wpisy dziennika z main zachowane, brak znaczników konfliktu.
+
+Otwarte / dalej:
+
+- PR #79 pozostaje do przeglądu i scalenia. Zbiór punktów uzupełniać o kolejne zakończone zadania przed przygotowaniem finalnego materiału.
+
 
 ## 2026-11-04 - orientacja wiat względem lokalnej łamanej GTFS (U, #43)
 
@@ -198,7 +223,7 @@ Zrobione:
 
 - Dodano osobny chronologiczny silnik interakcji SimPy, bez zmiany historycznego M3. Jeden fizyczny zegar, pełne postoje, minimum jazdy i dostępność poprzednika; gamma=0 sprawdzane względem C1. Metryki na kohorcie z rozkładu: CV_h, udział bliskich par, ograniczony czas do pierwszej pary oraz udział przesuniętych poza okno przyjazdów.
 - Zapisano [protokół z jawnymi rewizjami smoke](experiments/M5_35_PROTOKOL.md), runner audit/smoke/full z SHA i wznowieniem oraz sparowany bootstrap całych replikacji. Korytarz sześciu linii i osobna 179, oba gamma_scope, siatka 0-0.5, trzy dni i N=30. Bilans: 2520 zaplanowanych przebiegów, 1077 kompletnych trajektorii, 1443 jawnie odrzucone przez granicę domeny. [Wyniki i ograniczenia](results/M5_35_ZBIJANIE.md).
-- Przygotowano [materiał na kolejne spotkanie](meetings/2026-11-02/POSTEP_M5.md): rezerwa #33, kaskady #34, interakcje #35, wybrane małe wykresy oraz statyczny i animowany Marey 179. Aktualizacja planu i checklist M5/M6; częściowy zakres #36, nie zakończenie całego M6.
+- Przygotowano [materiał na kolejne spotkanie](materialy/PUNKTY_DO_SPOTKANIA.md): rezerwa #33, kaskady #34, interakcje #35, wybrane małe wykresy oraz statyczny i animowany Marey 179. Aktualizacja planu i checklist M5/M6; częściowy zakres #36, nie zakończenie całego M6.
 
 Decyzje:
 
