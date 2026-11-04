@@ -156,6 +156,18 @@ namespace BusReplay.Tests
             view=app.GetLayer("sim").Fleet.Views["bus"];
             Assert.That(view.GetComponent<BoxCollider>().size.z,Is.EqualTo(12).Within(.01f));
         }
+
+        [Test] public void Scenario_switch_preserves_vehicle_override_over_fleet_default()
+        {
+            Setup(true);
+            app.busPrefab=Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
+            var assignments=BusModelAssignmentsTests.Assignments(("bus",Resources.Load<GameObject>("CityModels/KrakowStandardBus")));
+            app.busModels=assignments;
+            Assert.IsTrue(Switch(1));
+            Assert.AreEqual(12,app.GetLayer("sim").Fleet.Views["bus"].GetComponent<BusAppearance>().physicalLength);
+            Assert.IsTrue(Switch(0));
+            Assert.AreEqual(12,app.GetLayer("sim").Fleet.Views["bus"].GetComponent<BusAppearance>().physicalLength);
+        }
         [TestCase("missing")][TestCase("origin")][TestCase("pair")][TestCase("model")][TestCase("seed")][TestCase("gtfs")][TestCase("date")][TestCase("minimum")][TestCase("corrupt")][TestCase("truncated")][TestCase("window")]
         public void Bad_candidate_keeps_current_replay(string fault)
         {

@@ -137,6 +137,7 @@ namespace BusReplay
                 "Linia: " + s.RouteId +
                 "\nKurs: " + s.TripId +
                 "\nPojazd: " + selected.VehicleId +
+                (string.IsNullOrEmpty(selected.ModelDescription)?"":"\nModel: "+selected.ModelDescription)+
                 "\nOp\u00f3\u017anienie: " + FormatDelay(s.DelayS) +
                 "\nNa p\u0119tli: " + (s.Layover ? "tak" : "nie")+
                 (string.IsNullOrEmpty(selected.Source)?"":"\nŹródło: "+(selected.Source=="obs"?"GPS — obserwacje":"DES — symulacja")+

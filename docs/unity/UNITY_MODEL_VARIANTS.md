@@ -1,19 +1,45 @@
 # Warianty modeli Unity - pierwszy etap #43
 
-Status: zaimplementowano i sprawdzono dodatkowy autobus. Powiązane zgłoszenie: [#43](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/43). Ten etap obejmuje dodatkowy autobus; dokładniejsza rekonstrukcja przystanków pozostaje otwarta w #43.
+Status: zaimplementowano i sprawdzono dodatkowy autobus oraz jawne przypisania mieszanej floty. Powiązane zgłoszenie: [#43](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/43). Ten etap obejmuje autobusy; dokładniejsza rekonstrukcja przystanków pozostaje otwarta w #43.
 
 ## Pierwszy etap
 
 Wariant standardowy to autobus bez przegubu o długości około 12 m, uzupełniający istniejący model przegubowy około 18 m. Geometria powstaje w istniejącym generatorze `CityModelBuilder`, z wykorzystaniem wspólnych materiałów i konwencji projektu. Jest to własny model umowny, oparty na stylistyce wcześniejszego autobusu projektu, a nie rekonstrukcja konkretnej marki lub pojazdu. Nie wykorzystuje zewnętrznego modelu ani nowych zdjęć referencyjnych. Nie wymaga brakujących wyników kalibracji ani usług generowania modeli.
 
-Dobór wariantu jest jawny i opcjonalny, z dotychczasowym autobusem jako domyślnym. Bez wiarygodnego powiązania pojazdu z typem taboru nie wyprowadzamy typu z identyfikatora ani nie deklarujemy zgodności z rzeczywistą obsadą kursu. Jeden wybór dotyczy obu źródeł replayu; mapowanie poszczególnych pojazdów wymaga osobno opisanej konfiguracji i źródeł.
+Dobór wariantu jest jawny i opcjonalny, z dotychczasowym autobusem jako domyślnym. Bez wiarygodnego powiązania pojazdu z typem taboru nie wyprowadzamy typu z identyfikatora ani nie deklarujemy zgodności z rzeczywistą obsadą kursu. Ustawienia floty i jawne przypisania pojazdów dotyczą obu źródeł replayu.
 
 ## Wybór i odtworzenie
 
 1. Przy wyłączonym Play wybierz obiekt z komponentem `ReplayApp`.
 2. Do pola `Bus Prefab` przeciągnij `Assets/Resources/CityModels/KrakowStandardBus.prefab`. Puste pole zachowuje dotychczasowy `KrakowArticulatedBus`. Zmiana jest ustawieniem sceny przed uruchomieniem, nie przełącznikiem podczas odtwarzania.
-3. Uruchom scenę `BusReplay` na próbce zapisanej w repozytorium. W scenach porównania ten sam prefab jest używany w GPS i DES, także po wczytaniu innego scenariusza.
+3. Uruchom scenę `BusReplay` na próbce zapisanej w repozytorium. W scenach porównania te same ustawienia wyboru modelu są używane w GPS i DES, także po wczytaniu innego scenariusza. Jawne wpisy `Bus Models`, opisane poniżej, mają pierwszeństwo przed wspólnym prefabem.
 4. Zatrzymaj Play i wyczyść pole, aby wrócić do modelu domyślnego. Istniejące sceny w Git nie zostały zmienione.
+
+## Mieszana flota
+
+W `ReplayApp` rozwiń **Bus Models** i dodaj wpisy. Każdy wpis zawiera **Vehicle Id** zgodny dokładnie z `vehicle_id` eksportu oraz **Prefab**, do którego przeciągasz wybrany model. Ustaw listę przed Play. Nie ma automatycznego przypisania według linii, numeru pojazdu, długości identyfikatora ani losowania.
+
+Kolejność wyboru:
+
+1. Wpis **Bus Models** z identycznym identyfikatorem pojazdu.
+2. Wspólny **Bus Prefab**, jeżeli został ustawiony.
+3. Domyślny autobus przegubowy, jeżeli oba powyższe nie wskazują modelu.
+
+Przykład: puste **Bus Prefab** oraz wpis `120 → KrakowStandardBus` dają standardowy autobus dla pojazdu 120 i przegubowe dla pozostałych. `1200` nie pasuje do `120`. Można też ustawić standardowy jako model wspólny, a wybrane pojazdy przypisać do przegubowego. Zmiana numeru linii w łańcuchu nie zmienia modelu przypisanego pojazdowi.
+
+Ta sama lista obowiązuje w GPS i DES oraz po zmianie scenariusza. Identyfikatory obu eksportów muszą być identyczne, aby wskazywały ten sam wpis; nie tworzymy powiązania między odmiennymi systemami identyfikacji. Wpis dla pojazdu nieobecnego w danym eksporcie jest dozwolony i nie tworzy dodatkowego autobusu. Puste wpisy, brak identyfikatora, brak poprawnego prefabu i powtórzenia identyfikatora są odrzucane przed budową floty, także dla pojazdów nieobecnych w bieżącym eksporcie.
+
+Po zaznaczeniu autobusu panel pokazuje np. **Model: 12 m (wariant umowny)**. Jest to nominalna długość wybranego modelu wizualnego, a nie informacja o rzeczywistym taborze odczytana z GPS.
+
+### Gotowe demo obu typów
+
+Otwórz **Assets/Scenes/BusReplayMixedFleetDemo.unity** i włącz Play. Scena korzysta z próbki `obs_peak30` zapisanej w repozytorium, bez terenu i pełnych eksportów miasta. Pojazdy **120 i 652** mają jawnie przypisany model standardowy, pozostałe używają domyślnego przegubowego. To arbitralne przypisania demonstracyjne, nie odtworzenie rzeczywistego taboru.
+
+Kamera startuje w pobliżu pojazdów **652 i 662**, odległych o około 32,39 m na początku próbki z 14.10.2026 o 07:30. Pierwszy ma model 12 m, drugi 18 m. Tempo początkowe to ×1, aby ułatwić obejrzenie modeli; pauza i przewijanie działają jak w pozostałych scenach. Nowa scena nie zmienia ustawień istniejących scen.
+
+Kontrola mieszanej floty: pełny EditMode 213/213, Python 729 passed. Nowe testy początkowo dały dziewięć błędów brakującej funkcjonalności; po implementacji przechodzą wybór/fallback, walidacja całej listy, panel i zmiana scenariusza. Play Mode potwierdził 537 pojazdów: dwa standardowe i 535 przegubowych. Panel pojazdu 652 pokazuje 12 m, pojazdu 662 - 18 m. Tekst panelu zajmuje 288,86 z dostępnych 306 pikseli wysokości w konfiguracji użytej do kontroli. Przegląd statyczny nie znalazł błędów.
+
+Ograniczenie kontroli edytora: próba zrzutu przez Unity MCP po sprawdzeniu runtime wywołała wewnętrzne ostrzeżenie Unity o rekurencyjnym `PlayerLoop`; zatrzymano Play i nie powtarzano przechwytywania. To nie jest czysta kontrola Console dla tej operacji narzędzia. Nie wykonywano kolejnego benchmarku wydajności.
 
 Nowy prefab zawiera korpus 12 m, dwie osie, trzy drzwi po prawej stronie, wyświetlacz, osobny wskaźnik opóźnienia, LOD i zaznaczenie. Wystające zderzaki i światła zwiększają długość granic siatki do 12,25 m. `physicalLength` w `BusAppearance` określa podstawową długość collidera: 12 m dla standardowego i 18 m dla przegubowego; z oddaleniem collider obejmuje także powiększony znacznik.
 
