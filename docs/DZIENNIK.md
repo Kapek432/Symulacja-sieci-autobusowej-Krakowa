@@ -31,6 +31,39 @@ Zasady:
 
 ---
 
+## 2026-11-04 - standardowy autobus i jawny wybór modelu replayu (U, #43, etap 1)
+
+**Kto:** trojancoding
+
+**Commity:** `8acad27` - implementacja, prefaby, testy, zrzuty i instrukcja; niniejszy commit - plan i dziennik. Gałąź `feature/43-unity-model-variants`, PR #78, baza zakresu `df55874`, baza main `38204d1`.
+
+Zrobione:
+
+- Dodano własny umowny `KrakowStandardBus`: korpus około 12 m, dwie osie, trzy drzwi, szyby, wyświetlacz, LOD i osobne znaczniki. Istniejący autobus przegubowy pozostaje domyślny.
+- `ReplayApp.busPrefab` określa model obu źródeł przed Play; `BusFleet.Init` przyjmuje opcjonalny prefab, a zmiana scenariusza zachowuje wybór. `BusAppearance.physicalLength` utrzymuje collider 12 lub 18 m z powiększeniem pod daleki znacznik.
+- Menu `KrakBus/Rebuild standard bus` tworzy tylko dodatkowy model, odczytując wspólne materiały. Uzupełniono [instrukcję wariantów](unity/UNITY_MODEL_VARIANTS.md), checklistę toru U i skrypt `tools/unity/capture_bus_variants.csx` odtwarzający zrzuty bliskiego widoku oraz dalekich LOD.
+
+Decyzje:
+
+- Wybór jest wspólny dla floty GPS/DES i ustawiany przed Play - bez wiarygodnej tabeli vehicle_id → typ nie przypisujemy pozornej zgodności z rzeczywistym taborem. Model korzysta ze stylistyki wcześniejszej geometrii projektu; nie udaje rekonstrukcji konkretnej marki.
+- Oddzielny generator standardowego autobusu zachowuje lokalne poprawki materiałów. Ich SHA-256 przed i po kontroli są identyczne: Lime `e57bc61189193eac03a4044a768198ea2f26e2f7c129628b31f18e64db8f22de`, ShelterGlass `a13b1111d8bacbee29c293e5289210da52dec7bc73f6759bfd910da46ad9f7f8`.
+
+Sprawdzone:
+
+- Unity 6000.6.6f1, Linux, MCP `run_tests(mode="EditMode")`: bazowo 194/194, końcowo 204/204 (job `7c818d8b08784e169addc9cac2585b72`). Nowe testy najpierw wykazały brak prefabu, brak jawnego wyboru i przywracanie collidera 18 m; po implementacji przechodzą. Kontrole obejmują geometrię, referencje, LOD, kolor bez zmiany malowania, zaznaczenie, zmianę numeru linii, obs/sim i scenariusze.
+- `uv run pytest -q`: 729 passed w 74,96 s. `uv run ruff check src tests` i `uv run ruff format --check src`: bez uwag; Python i testy Pythona nie były zmieniane.
+- Play Mode na próbce repozytorium z 14.10.2026 (`BusReplay`, `network.json`, `obs_peak30.jsonl`): 537 trajektorii, 513 widocznych przy 40% czasu, pojazd 120 po przewinięciu 40% → 45% przesunął się o 488,96 m i zachował wybór; wznowienie zwiększało czas i licznik klatek. Raycast po ustawieniu kamery i odświeżeniu floty trafia `Bus 120`, collider 12 m. Console po tej kontroli: bez błędów i ostrzeżeń; późniejsze testy negatywne celowo zapisują ostrzeżenia o niepoprawnych eksportach.
+- Oba modele obejrzano z bliska i w dalekim LOD bez wymuszania poziomu; zrzuty w `docs/images/bus_variants*_2026-11-04.png`, odtwarzane skryptem powyżej. Oryginalną scenę `BusReplayTerrain` przywrócono bez zapisu zmian scen.
+- Niezależny przegląd statyczny kodu i referencji prefabów nie znalazł błędów. `git diff --check` kodu i dokumentacji przechodzi; wygenerowany YAML Unity zawiera standardowe końcowe spacje przy pustych polach.
+
+Otwarte / dalej:
+
+- #43 pozostaje otwarte: dokładniejsze przystanki wymagają wyboru miejsc i referencji; przypisanie realnych typów autobusów wymaga danych o taborze.
+- Nie wykonano nowego benchmarku FPS ani odtworzenia pełnych eksportów miasta. Obs/sim i zmiana scenariuszy są sprawdzone integracyjnie na syntetycznych eksportach testowych; rzeczywisty Play Mode dotyczy próbki GPS w repozytorium.
+- Lokalne materiały Lime i ShelterGlass oraz `.codex/` pozostają poza PR; tymczasowe zrzuty edytora i zmieniony wyłącznie podczas kontroli cache fontu nie są częścią zmian.
+
+---
+
 ## 2026-11-01 - pojedyncze źródła i rozkłady kaskad (M5, #34)
 
 **Kto:** Kacper Lipiec
