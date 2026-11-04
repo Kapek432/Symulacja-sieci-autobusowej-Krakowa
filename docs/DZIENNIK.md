@@ -31,6 +31,38 @@ Zasady:
 
 ---
 
+## 2026-11-04 - audyt wyposażenia i referencji sześciu przystanków (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** `b9ac22d` - sonda ZTP i audyt; niniejszy commit - dziennik. Gałąź `feature/43-unity-model-variants`, PR #78, baza `95d482c`.
+
+Zrobione:
+
+- Znaleziono publiczną warstwę ArcGIS ZTP `Przystanki_Komunikacji_Miejskiej_w_Krakowie/FeatureServer/0` z inwentaryzacją wiat, nawierzchni, krawężników, gablot, koszy i ławek poza wiatą. Zweryfikowano sześć punktów demonstracji z eksportu GTFS oraz odpowiadające im kody BusMan w OSM.
+- Dodano sondę `tools/geodata/probe_ztp_stops.py`, która zapisuje surową odpowiedź, kandydatów, odległości, URL zapytania i czas pobrania. Nie zmienia konfiguracji Unity i nie przypisuje automatycznie elementów wyposażenia.
+- Zapisano [audyt z wynikami i ograniczeniami](unity/STOP_REFERENCE_AUDIT_2026-11-04.md) oraz punkt postępu w torze U. Surowe odpowiedzi, ekstrakt OSM i jeden podgląd zdjęcia pozostają poza Git w `data/processed/stop_reference_audit/2026-11-04/`.
+
+Decyzje:
+
+- Źródłem liczby wiat jest oficjalny atrybut `Wiata_liczba`, a OSM służy do niezależnej kontroli kodu przystanku i obecności wiaty. Nie zliczamy wszystkich pobliskich ławek i koszy jako wyposażenia danego peronu ani nie utożsamiamy obrysu peronu z obrysem wiaty.
+- Wszystkie sześć punktów ma wiaty według obu źródeł, łącznie osiem według ZTP. Trzy umowne ustawienia `pole` oraz uproszczenie AGH do jednej wiaty wymagają dalszej pracy; nie zmieniono ich w ramach audytu bez wymiarów i referencji położenia konstrukcji.
+- Błędy API nie oznaczają zerowego pokrycia: sonda ZTP odrzuca błędy i ucięte wyniki, a odpowiedzi Commons `cirrussearch-too-busy-error` zapisano jako nieudane zapytania. Brak tokenu Mapillary oznacza niesprawdzone zdjęcia, nie brak zdjęć.
+
+Sprawdzone:
+
+- Rzeczywisty odczyt: `uv run python tools/geodata/probe_ztp_stops.py --output data/processed/stop_reference_audit/2026-11-04/official_probe`. Sześć kandydatów ZTP oddalonych o 0,155-0,647 m od punktów eksportu; kolejni kandydaci co najmniej 52,86 m dalej. Kontrola sześciu kodów względem OSM i sumy ośmiu wiat przechodzi.
+- OSM z istniejącego PBF Małopolski: timestamp `2026-10-19T20:21:11Z`, SHA `8b7ac51fa675e9092ccbf9d2299e28bd7f2d8c9e3956c55585b0cf14ab21395b`; lokalny eksport sieci wskazuje GTFS `GTFS_KRK_A_20261012_123022.zip`. `shelter=yes` na każdym z sześciu właściwych punktów, ale występują niezgodności tagów nawierzchni dotykowej między źródłami.
+- Commons: zapytania o promieniu 150 m dla trzech par; dwa błędy zajętego wyszukiwania i 15 kandydatów dla Muzeum Narodowego przy limicie 15. Pobrano i obejrzano jeden widok ulicy autorstwa Zygmunta Puta z 06.12.2020, CC BY-SA 4.0; niewystarczający do wiernego modelu wiaty z 2026 r. ZTP podaje `hasAttachments=false`; tokeny Mapillary nie są skonfigurowane.
+- `uv run ruff check src tests tools/geodata/probe_ztp_stops.py`, `uv run ruff format --check src tools/geodata/probe_ztp_stops.py` oraz `git diff --cached --check`: bez uwag. Nie zmieniano produkcyjnego Pythona ani Unity; nie powtarzano pełnych testów symulacji i nie uruchamiano edytora.
+
+Otwarte / dalej:
+
+- Dokładne wymiary, orientacje i pozycje poszczególnych wiat oraz aktualne zdjęcia. Najprostszy pierwszy kandydat: Muzeum Narodowe 04, jedna wiata i znany obrys platformy. AGH / UR 02 ma dwie wiaty i uwagę o zielonym przystanku.
+- Metadane itemu ZTP mają puste `licenseInfo` i `accessInformation`; warunki redystrybucji pobranych materiałów trzeba ustalić przed ich publikacją. Nie publikowano danych ani zdjęć. Nie potwierdzono zgodności historycznej całego wyposażenia z datą replayu 14.10.2026.
+
+---
+
 ## 2026-11-04 - jawne przypisania mieszanej floty i gotowa scena demonstracyjna (U, #43)
 
 **Kto:** trojancoding
