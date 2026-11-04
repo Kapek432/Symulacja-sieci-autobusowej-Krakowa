@@ -32,6 +32,34 @@ Zasady:
 ---
 
 
+## 2026-11-04 - orientacja wiat względem lokalnej łamanej GTFS (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** niniejszy commit - korekta konfiguracji, referencje orientacji i dokumentacja; baza `98a0564`, PR #78.
+
+Zrobione:
+
+- Poprawiono `yaw_deg` sześciu punktów: 12306 193,34°, 12307 12,90°, 12940 335,53°, 12941 157,82°, 11248 161,28°, 12967 338,08°. Stare demonstracyjne 0/180° odwracały m.in. oba punkty AGH tyłem do przebiegu autobusu.
+- Dopasowano długą oś szablonu do najbliższej krawędzi łamanej GTFS połączonej z przystankiem; normalną otwartej strony +X skierowano od przesuniętego modelu ku łamanej. W `orientation_reference` zapisano parę przystanków, indeks krawędzi i SHA-256 wersjonowanej sieci. [Metoda i ograniczenia](unity/UNITY_STOP_EQUIPMENT.md#przybliżona-orientacja).
+- Ustawiono roboczą kamerę Play przy AGH / UR 02 od otwartej strony i zatrzymano zegar replayu. Bez zapisu sceny, restartu lub przechwytywania obrazu.
+
+Decyzje:
+
+- Korekta dotyczy jawnej konfiguracji sześciu punktów; nie dodaje automatycznego pozycjonowania w runtime ani nie zmienia liczników ZTP. Łamana GTFS jest przybliżeniem przebiegu autobusu, nie pomiarem krawędzi peronu. Nie zmieniano przesunięć i rozstawu.
+
+Sprawdzone:
+
+- Kontrola numeryczna sześciu konfiguracji: składowa otwartej strony wzdłuż krawędzi poniżej 0,001 długości oraz dodatni iloczyn skalarny z kierunkiem ku łamanej. Unity MCP Play: osiem wiat ma oczekiwane kąty i wektory otwartej strony; 42 części pozostają załadowane.
+- `uv run pytest -q tests/viz/test_stop_equipment.py`: 19 passed. Ponowny rzeczywisty import do `/tmp/stop_models_reimport.json` i `cmp` z wersjonowaną konfiguracją: identyczne, łącznie z orientacją i referencjami. `git diff --check` dla zmienianych plików bez uwag. Zmieniono konfigurację i dokumentację, bez zmian kodu Python/C#; nie powtarzano pełnych zestawów testów.
+
+Otwarte / dalej:
+
+- Dokładna orientacja, położenie i rozstaw na podstawie aktualnych referencji terenowych pozostają w #43. Lokalne edycje materiałów i fontu zachowano poza commitem.
+
+---
+
+
 ## 2026-11-04 - wyposażenie przystanków oparte na ZTP (U, #43)
 
 **Kto:** trojancoding

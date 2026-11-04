@@ -21,6 +21,12 @@ Importer wymaga jawnych, zweryfikowanych kodów `source_stop_code`. Odrzuca niez
 
 Nieznane liczniki opcjonalne pozostają `-1` i nie tworzą zgadywanych obiektów; znane zero także nie tworzy obiektu. Suma jest nieznana, jeśli choć jeden składnik jest nieznany. Liczba wiat musi być znana. Nawierzchnia peronu, krawężnik i uwaga o zielonym przystanku pozostają metadanymi. Pas dotykowy pojawia się tylko przy `Pasy_medialne=tak` według ZTP; audyt wskazuje rozbieżności z OSM.
 
+## Przybliżona orientacja
+
+`yaw_deg` dopasowano do najbliższego odcinka łamanej GTFS połączonej z danym przystankiem, po uwzględnieniu przesunięcia modelu. Lokalna oś +Z biegnie wzdłuż wiaty, a otwarta strona +X wskazuje ku łamanej. Dla kierunku odcinka `(dx, dz)` wybieramy normalną `(dz, -dx)` albo przeciwną, skierowaną od modelu ku najbliższemu punktowi odcinka; kąt Unity wynosi `atan2(-normal_z, normal_x)`. W `orientation_reference` zapisano parę przystanków, indeks krawędzi (od zera) i SHA-256 wersjonowanego `StreamingAssets/data/network.json`. Import wyposażenia zachowuje te jawne ustawienia.
+
+Kąty dla 12306/12307/12940/12941/11248/12967 wynoszą odpowiednio 193,34 / 12,90 / 335,53 / 157,82 / 161,28 / 338,08 stopnia. Zastępują stare demonstracyjne 0/180 stopni, które m.in. odwracały obie wiaty AGH tyłem do łamanej. GTFS opisuje przybliżony przebieg autobusu, nie pomiar krawędzi peronu; dokładna orientacja, położenie i odstępy nadal wymagają referencji terenowej.
+
 ## Modele i ograniczenia
 
 Modułowe prefaby `StopEquipmentShelter`, `StopEquipmentBench`, `StopEquipmentBin` i `StopEquipmentTimetable` mają współdzielone siatki, materiały i LOD. Wiata nie zawiera gablot, koszy ani słupka, aby nie podwajać liczników. Ławka wewnątrz wiaty jest elementem umownego szablonu i nie odpowiada licznikowi ławek poza wiatą. Szablon nie odtwarza zielonego dachu ani konkretnego producenta.

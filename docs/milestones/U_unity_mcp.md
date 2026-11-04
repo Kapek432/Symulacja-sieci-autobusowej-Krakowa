@@ -83,6 +83,7 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] #43, mieszana flota: jawne przypisania vehicle_id do prefabów z fallbackiem, walidacja listy, opis modelu umownego w panelu i scena `BusReplayMixedFleetDemo` na próbce repozytorium; 213/213 EditMode (04.11.2026).
 - [x] #43, źródła przystanków: [audyt sześciu punktów ZTP/OSM i dostępu do zdjęć](../unity/STOP_REFERENCE_AUDIT_2026-11-04.md), publiczny interfejs wyposażenia i odtwarzalna sonda. Nie oznacza ukończenia rekonstrukcji przystanków (04.11.2026).
 - [x] #43, wyposażenie ZTP: 8 wiat, 10 koszy, 18 gablot i 0 ławek poza wiatami dla sześciu punktów; jawne powiązania, źródło/data/hash, modułowe prefaby, LOD i wysokości każdej części. Geometria i rozstaw umowne; 232/232 EditMode. [Instrukcja](../unity/UNITY_STOP_EQUIPMENT.md) (04.11.2026).
+- [x] #43, orientacja sześciu punktów: długa oś wiat równoległa do lokalnej łamanej GTFS, otwarta strona ku przebiegowi autobusu; jawne referencje odcinków i hash sieci. Nadal przybliżenie, bez pomiaru krawędzi peronu (04.11.2026).
 
 Kolejność: przygotowanie danych miasta → próbny teren i budynki → integracja jednego autobusu i dwóch wariantów przystanku → kontrola wyglądu z bliska/z daleka i wydajności → rozszerzenie obszaru. Modele i dane miasta można przygotowywać równolegle ze sterowaniem czasem i integracją DES.
 

@@ -4,7 +4,7 @@
       "stop_id": "12306",
       "source_stop_code": "826-01",
       "variant": "shelter",
-      "yaw_deg": 0,
+      "yaw_deg": 193.34,
       "offset_x": -3,
       "offset_z": 0,
       "source_object_id": 5439,
@@ -18,13 +18,20 @@
         "platform_kerb": "tak",
         "notes": null,
         "source_edit_date_ms": 1767003876846
+      },
+      "orientation_reference": {
+        "method": "nearest_connected_gtfs_path_normal",
+        "from_stop": "12306",
+        "to_stop": "11079",
+        "edge_index": 0,
+        "network_sha256": "3d437a63971326e62e61cfda50e882b9c1fd2cad4cd86beaafb11cc46b4333d4"
       }
     },
     {
       "stop_id": "12307",
       "source_stop_code": "826-02",
       "variant": "shelter",
-      "yaw_deg": 180,
+      "yaw_deg": 12.9,
       "offset_x": 3,
       "offset_z": 0,
       "source_object_id": 5440,
@@ -38,13 +45,20 @@
         "platform_kerb": "tak",
         "notes": "zielony przystanek",
         "source_edit_date_ms": 1767003877013
+      },
+      "orientation_reference": {
+        "method": "nearest_connected_gtfs_path_normal",
+        "from_stop": "9916",
+        "to_stop": "12307",
+        "edge_index": 2,
+        "network_sha256": "3d437a63971326e62e61cfda50e882b9c1fd2cad4cd86beaafb11cc46b4333d4"
       }
     },
     {
       "stop_id": "12940",
       "source_stop_code": "825-04",
       "variant": "shelter",
-      "yaw_deg": 0,
+      "yaw_deg": 335.53,
       "offset_x": -3,
       "offset_z": 0,
       "source_object_id": 5980,
@@ -58,13 +72,20 @@
         "platform_kerb": "kassel-kerb",
         "notes": null,
         "source_edit_date_ms": 1769516366931
+      },
+      "orientation_reference": {
+        "method": "nearest_connected_gtfs_path_normal",
+        "from_stop": "12307",
+        "to_stop": "12940",
+        "edge_index": 3,
+        "network_sha256": "3d437a63971326e62e61cfda50e882b9c1fd2cad4cd86beaafb11cc46b4333d4"
       }
     },
     {
       "stop_id": "12941",
       "source_stop_code": "825-05",
       "variant": "shelter",
-      "yaw_deg": 180,
+      "yaw_deg": 157.82,
       "offset_x": 3,
       "offset_z": 0,
       "source_object_id": 5972,
@@ -78,13 +99,20 @@
         "platform_kerb": "tak",
         "notes": null,
         "source_edit_date_ms": 1770026903153
+      },
+      "orientation_reference": {
+        "method": "nearest_connected_gtfs_path_normal",
+        "from_stop": "11248",
+        "to_stop": "12941",
+        "edge_index": 1,
+        "network_sha256": "3d437a63971326e62e61cfda50e882b9c1fd2cad4cd86beaafb11cc46b4333d4"
       }
     },
     {
       "stop_id": "11248",
       "source_stop_code": "823-03",
       "variant": "shelter",
-      "yaw_deg": 0,
+      "yaw_deg": 161.28,
       "offset_x": -3,
       "offset_z": 0,
       "source_object_id": 5388,
@@ -98,13 +126,20 @@
         "platform_kerb": "tak",
         "notes": null,
         "source_edit_date_ms": 1767003867945
+      },
+      "orientation_reference": {
+        "method": "nearest_connected_gtfs_path_normal",
+        "from_stop": "11248",
+        "to_stop": "10081",
+        "edge_index": 0,
+        "network_sha256": "3d437a63971326e62e61cfda50e882b9c1fd2cad4cd86beaafb11cc46b4333d4"
       }
     },
     {
       "stop_id": "12967",
       "source_stop_code": "823-04",
       "variant": "shelter",
-      "yaw_deg": 180,
+      "yaw_deg": 338.08,
       "offset_x": 3,
       "offset_z": 0,
       "source_object_id": 5387,
@@ -118,6 +153,13 @@
         "platform_kerb": "tak",
         "notes": null,
         "source_edit_date_ms": 1767003867744
+      },
+      "orientation_reference": {
+        "method": "nearest_connected_gtfs_path_normal",
+        "from_stop": "12967",
+        "to_stop": "10559",
+        "edge_index": 0,
+        "network_sha256": "3d437a63971326e62e61cfda50e882b9c1fd2cad4cd86beaafb11cc46b4333d4"
       }
     }
   ],
