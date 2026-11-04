@@ -9,6 +9,14 @@ namespace BusReplay
     {
         public const float ScaleRefHeight = 1500f;
 
+        /// <summary>Jawny wariant wizualny pojazdu, bez wnioskowania typu z identyfikatora.</summary>
+        [System.Serializable]
+        public sealed class ModelAssignment
+        {
+            public string vehicleId;
+            public GameObject prefab;
+        }
+
         readonly Dictionary<string, BusView> views = new Dictionary<string, BusView>();
         readonly List<(VehicleTrack track, BusView view)> items = new List<(VehicleTrack, BusView)>();
 
@@ -21,11 +29,24 @@ namespace BusReplay
         Material sourceMaterial,sourceOutlineMaterial;
 
         public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null,
-                         PositionsMeta metadata=null,bool showSource=false)
+                         PositionsMeta metadata=null,bool showSource=false,GameObject modelPrefab=null,
+                         ModelAssignment[] modelAssignments=null)
         {
-            currentSurface=surface;if(surface!=null)surface.Changed+=SurfaceChanged;
-            var prefab = Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
+            var prefab = modelPrefab != null ? modelPrefab : Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
             if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
+            ValidateModel(prefab,nameof(modelPrefab));
+            var models=new Dictionary<string,GameObject>(System.StringComparer.Ordinal);
+            // Validate even absent vehicles: the same settings serve other sources and scenarios.
+            foreach(var assignment in modelAssignments??System.Array.Empty<ModelAssignment>())
+            {
+                if(assignment==null||string.IsNullOrWhiteSpace(assignment.vehicleId))
+                    throw new System.ArgumentException("Przypisanie modelu wymaga identyfikatora pojazdu",nameof(modelAssignments));
+                ValidateModel(assignment.prefab,nameof(modelAssignments));
+                if(models.ContainsKey(assignment.vehicleId))
+                    throw new System.ArgumentException("Powtorzone przypisanie modelu: "+assignment.vehicleId,nameof(modelAssignments));
+                models.Add(assignment.vehicleId,assignment.prefab);
+            }
+            currentSurface=surface;if(surface!=null)surface.Changed+=SurfaceChanged;
             if(showSource)
             {
                 var shader=Resources.Load<Shader>("SourceMarker");
@@ -34,10 +55,12 @@ namespace BusReplay
             }
             foreach (var kv in data.Tracks)
             {
-                var go = Instantiate(prefab, transform, false);
+                var selectedModel=models.TryGetValue(kv.Key,out var assigned)?assigned:prefab;
+                var go = Instantiate(selectedModel, transform, false);
                 go.name = "Bus " + kv.Key;
                 var view = go.GetComponent<BusView>();
                 view.VehicleId = kv.Key;
+                view.ModelDescription=go.GetComponent<BusAppearance>().physicalLength.ToString("0",System.Globalization.CultureInfo.InvariantCulture)+" m (wariant umowny)";
                 view.Source=metadata?.Source;view.RunId=metadata?.RunId;view.ServiceDate=metadata?.ServiceDate;view.Seed=metadata?.Seed;
                 if(showSource)go.AddComponent<SourceMarker>().Init(metadata.Source,sourceMaterial,sourceOutlineMaterial);
                 view.Surface = surface;
@@ -46,6 +69,12 @@ namespace BusReplay
                 views[kv.Key] = view;
                 items.Add((kv.Value, view));
             }
+        }
+
+        static void ValidateModel(GameObject prefab,string parameter)
+        {
+            if(prefab==null||prefab.GetComponent<BusView>()==null||prefab.GetComponent<BusAppearance>()==null)
+                throw new System.ArgumentException("Prefab autobusu wymaga BusView i BusAppearance",parameter);
         }
 
         void SurfaceChanged(Rect rect)

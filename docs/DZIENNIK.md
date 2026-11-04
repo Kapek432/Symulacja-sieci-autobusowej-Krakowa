@@ -31,6 +31,163 @@ Zasady:
 
 ---
 
+
+## 2026-11-04 - orientacja wiat względem lokalnej łamanej GTFS (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** niniejszy commit - korekta konfiguracji, referencje orientacji i dokumentacja; baza `98a0564`, PR #78.
+
+Zrobione:
+
+- Poprawiono `yaw_deg` sześciu punktów: 12306 193,34°, 12307 12,90°, 12940 335,53°, 12941 157,82°, 11248 161,28°, 12967 338,08°. Stare demonstracyjne 0/180° odwracały m.in. oba punkty AGH tyłem do przebiegu autobusu.
+- Dopasowano długą oś szablonu do najbliższej krawędzi łamanej GTFS połączonej z przystankiem; normalną otwartej strony +X skierowano od przesuniętego modelu ku łamanej. W `orientation_reference` zapisano parę przystanków, indeks krawędzi i SHA-256 wersjonowanej sieci. [Metoda i ograniczenia](unity/UNITY_STOP_EQUIPMENT.md#przybliżona-orientacja).
+- Ustawiono roboczą kamerę Play przy AGH / UR 02 od otwartej strony i zatrzymano zegar replayu. Bez zapisu sceny, restartu lub przechwytywania obrazu.
+
+Decyzje:
+
+- Korekta dotyczy jawnej konfiguracji sześciu punktów; nie dodaje automatycznego pozycjonowania w runtime ani nie zmienia liczników ZTP. Łamana GTFS jest przybliżeniem przebiegu autobusu, nie pomiarem krawędzi peronu. Nie zmieniano przesunięć i rozstawu.
+
+Sprawdzone:
+
+- Kontrola numeryczna sześciu konfiguracji: składowa otwartej strony wzdłuż krawędzi poniżej 0,001 długości oraz dodatni iloczyn skalarny z kierunkiem ku łamanej. Unity MCP Play: osiem wiat ma oczekiwane kąty i wektory otwartej strony; 42 części pozostają załadowane.
+- `uv run pytest -q tests/viz/test_stop_equipment.py`: 19 passed. Ponowny rzeczywisty import do `/tmp/stop_models_reimport.json` i `cmp` z wersjonowaną konfiguracją: identyczne, łącznie z orientacją i referencjami. `git diff --check` dla zmienianych plików bez uwag. Zmieniono konfigurację i dokumentację, bez zmian kodu Python/C#; nie powtarzano pełnych zestawów testów.
+
+Otwarte / dalej:
+
+- Dokładna orientacja, położenie i rozstaw na podstawie aktualnych referencji terenowych pozostają w #43. Lokalne edycje materiałów i fontu zachowano poza commitem.
+
+---
+
+
+## 2026-11-04 - wyposażenie przystanków oparte na ZTP (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** `1b15f79` - importer, modele, runtime, testy i dokumentacja; niniejszy commit - dziennik i zamknięcie checklisty. Gałąź `feature/43-unity-model-variants`, PR #78.
+
+Zrobione:
+
+- Zastąpiono umowny podział sześciu przystanków na słupki/wiaty licznikami inwentaryzacji ZTP: 8 wiat, 10 koszy (własne i inne), 18 gablot (suma kategorii) oraz 0 ławek poza wiatami. Dodano cztery modułowe prefaby i źródło/data/hash w konfiguracji oraz na każdej części w Inspectorze.
+- Importer wymaga jawnego powiązania GTFS/BusMan, sprawdza kompletność atrybutów i geometrię względem zapisanej surowej odpowiedzi, przelicza odległość oraz odrzuca użycie jednego źródła dla dwóch punktów. Próg 5 m w `configs/config.yaml`. Nieznane liczniki pozostają -1.
+- Zachowano konfiguracje legacy, wspólne siatki, LOD i aktualizację wysokości każdej części. Reinit zastępuje modele; walidacja poprzedza ich usunięcie. Nowe menu odtwarza tylko wyposażenie z istniejącej palety materiałów.
+- Zaktualizowano [instrukcję wyposażenia](unity/UNITY_STOP_EQUIPMENT.md), dokumentację modeli i [tor U](milestones/U_unity_mcp.md). Opis PR obejmuje końcowy zakres: autobusy, mieszana flota i wyposażenie z ZTP.
+
+Decyzje:
+
+- Liczby pochodzą z inwentaryzacji; geometria, rozstaw i orientacja są umowne. Wiata nie zawiera dodatkowych koszy, gablot ani słupka. Jej wewnętrzna ławka pozostaje ilustracyjna i nie jest licznikiem ławek poza wiatą. Sześć słupków z nazwą także jest ilustracyjnych.
+- Nawierzchnia, krawężnik i uwaga o zielonym przystanku pozostają metadanymi. Pas dotykowy używa jawnego `tak` z ZTP; nie rozstrzygamy rozbieżności OSM. Import nie stanowi historycznej rekonstrukcji wyposażenia na 14.10.2026.
+
+Sprawdzone:
+
+- `uv run pytest -q`: 748 passed; `uv run ruff check src tests tools/geodata/probe_ztp_stops.py` i `uv run ruff format --check src tests/viz/test_stop_equipment.py tools/geodata/probe_ztp_stops.py`: bez uwag. Importer 19/19; cztery regresje review potwierdzono RED/GREEN (niepełne atrybuty, zmieniona geometria, fałszywa odległość, ponowne źródło).
+- Unity 6000.6.6f1: 232/232 EditMode. Kontrola MCP na rzeczywistym `StreamingAssets/data/network.json`: 6 punktów, 42 części (8 wiat, 10 koszy, 18 gablot, 6 słupków), kompletne pochodzenie na każdej. Tymczasowy obiekt usunięto; bez restartu edytora, zapisu scen i przechwytywania obrazu.
+- Odtworzono konfigurację komendami z instrukcji. Odczyt ZTP `2026-11-04T13:58:58.110280+00:00`, SHA-256 surowej odpowiedzi `8312b829419e76cdcbf2fb638b657b64e55606a7c704677a9ec4e545394a4e87`. Surowe dane pozostają poza Git. Hashe lokalnych `Lime.mat` i `ShelterGlass.mat` nie zmieniły się; ich edycje oraz cache fontu wyłączono z commitów.
+
+Otwarte / dalej:
+
+- Aktualne zdjęcia, wymiary i dokładna orientacja konstrukcji; #43 pozostaje otwarte. Nie wykonano nowych pomiarów FPS ani eksportu całego miasta. Warunki redystrybucji surowych materiałów ZTP pozostają nieustalone; publikowana jest konfiguracja i własna geometria.
+
+---
+
+## 2026-11-04 - audyt wyposażenia i referencji sześciu przystanków (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** `b9ac22d` - sonda ZTP i audyt; niniejszy commit - dziennik. Gałąź `feature/43-unity-model-variants`, PR #78, baza `95d482c`.
+
+Zrobione:
+
+- Znaleziono publiczną warstwę ArcGIS ZTP `Przystanki_Komunikacji_Miejskiej_w_Krakowie/FeatureServer/0` z inwentaryzacją wiat, nawierzchni, krawężników, gablot, koszy i ławek poza wiatą. Zweryfikowano sześć punktów demonstracji z eksportu GTFS oraz odpowiadające im kody BusMan w OSM.
+- Dodano sondę `tools/geodata/probe_ztp_stops.py`, która zapisuje surową odpowiedź, kandydatów, odległości, URL zapytania i czas pobrania. Nie zmienia konfiguracji Unity i nie przypisuje automatycznie elementów wyposażenia.
+- Zapisano [audyt z wynikami i ograniczeniami](unity/STOP_REFERENCE_AUDIT_2026-11-04.md) oraz punkt postępu w torze U. Surowe odpowiedzi, ekstrakt OSM i jeden podgląd zdjęcia pozostają poza Git w `data/processed/stop_reference_audit/2026-11-04/`.
+
+Decyzje:
+
+- Źródłem liczby wiat jest oficjalny atrybut `Wiata_liczba`, a OSM służy do niezależnej kontroli kodu przystanku i obecności wiaty. Nie zliczamy wszystkich pobliskich ławek i koszy jako wyposażenia danego peronu ani nie utożsamiamy obrysu peronu z obrysem wiaty.
+- Wszystkie sześć punktów ma wiaty według obu źródeł, łącznie osiem według ZTP. Trzy umowne ustawienia `pole` oraz uproszczenie AGH do jednej wiaty wymagają dalszej pracy; nie zmieniono ich w ramach audytu bez wymiarów i referencji położenia konstrukcji.
+- Błędy API nie oznaczają zerowego pokrycia: sonda ZTP odrzuca błędy i ucięte wyniki, a odpowiedzi Commons `cirrussearch-too-busy-error` zapisano jako nieudane zapytania. Brak tokenu Mapillary oznacza niesprawdzone zdjęcia, nie brak zdjęć.
+
+Sprawdzone:
+
+- Rzeczywisty odczyt: `uv run python tools/geodata/probe_ztp_stops.py --output data/processed/stop_reference_audit/2026-11-04/official_probe`. Sześć kandydatów ZTP oddalonych o 0,155-0,647 m od punktów eksportu; kolejni kandydaci co najmniej 52,86 m dalej. Kontrola sześciu kodów względem OSM i sumy ośmiu wiat przechodzi.
+- OSM z istniejącego PBF Małopolski: timestamp `2026-10-19T20:21:11Z`, SHA `8b7ac51fa675e9092ccbf9d2299e28bd7f2d8c9e3956c55585b0cf14ab21395b`; lokalny eksport sieci wskazuje GTFS `GTFS_KRK_A_20261012_123022.zip`. `shelter=yes` na każdym z sześciu właściwych punktów, ale występują niezgodności tagów nawierzchni dotykowej między źródłami.
+- Commons: zapytania o promieniu 150 m dla trzech par; dwa błędy zajętego wyszukiwania i 15 kandydatów dla Muzeum Narodowego przy limicie 15. Pobrano i obejrzano jeden widok ulicy autorstwa Zygmunta Puta z 06.12.2020, CC BY-SA 4.0; niewystarczający do wiernego modelu wiaty z 2026 r. ZTP podaje `hasAttachments=false`; tokeny Mapillary nie są skonfigurowane.
+- `uv run ruff check src tests tools/geodata/probe_ztp_stops.py`, `uv run ruff format --check src tools/geodata/probe_ztp_stops.py` oraz `git diff --cached --check`: bez uwag. Nie zmieniano produkcyjnego Pythona ani Unity; nie powtarzano pełnych testów symulacji i nie uruchamiano edytora.
+
+Otwarte / dalej:
+
+- Dokładne wymiary, orientacje i pozycje poszczególnych wiat oraz aktualne zdjęcia. Najprostszy pierwszy kandydat: Muzeum Narodowe 04, jedna wiata i znany obrys platformy. AGH / UR 02 ma dwie wiaty i uwagę o zielonym przystanku.
+- Metadane itemu ZTP mają puste `licenseInfo` i `accessInformation`; warunki redystrybucji pobranych materiałów trzeba ustalić przed ich publikacją. Nie publikowano danych ani zdjęć. Nie potwierdzono zgodności historycznej całego wyposażenia z datą replayu 14.10.2026.
+
+---
+
+## 2026-11-04 - jawne przypisania mieszanej floty i gotowa scena demonstracyjna (U, #43)
+
+**Kto:** trojancoding
+
+**Commity:** `6db78ee` - implementacja, testy, scena i instrukcja; niniejszy commit - dziennik. Gałąź `feature/43-unity-model-variants`, PR #78, baza `7c57bff`.
+
+Zrobione:
+
+- Dodano `ReplayApp.busModels` z jawnymi parami vehicle_id/prefab. `BusFleet.Init` wybiera dokładne przypisanie, następnie wspólny `busPrefab`, następnie domyślny autobus przegubowy. Oba miejsca tworzenia flot, włącznie ze zmianą scenariusza, przekazują konfigurację.
+- Cała lista jest walidowana przed utworzeniem pojazdów: brak wpisu/identyfikatora/poprawnego prefabu oraz powtórzony identyfikator kończą inicjalizację czytelnym błędem. Wpisy dla pojazdów nieobecnych w aktualnej warstwie są dozwolone.
+- Panel wybranego autobusu pokazuje nominalną długość modelu i opis `wariant umowny`. Dodano `BusReplayMixedFleetDemo` na próbce repozytorium: 120 i 652 jako modele standardowe, reszta jako przegubowe; kamera zaczyna w pobliżu 652 i 662, tempo ×1.
+- Uzupełniono [instrukcję](unity/UNITY_MODEL_VARIANTS.md), plan i checklistę toru U.
+
+Decyzje:
+
+- Identyfikatory są porównywane dokładnie, bez heurystyk, prefiksów i losowania. Przypisania w demo są arbitralne i nie potwierdzają rzeczywistego typu taboru. Dane GPS i DES nie są automatycznie łączone między różnymi systemami identyfikacji.
+- Dodatkowy pojazd standardowy 652 w demo dobrano do prezentacji: na początku próbki jest około 32,39 m od 662 z modelem przegubowym, podczas gdy 120 znajduje się około 702 m od najbliższego innego autobusu. Jest to wybór kadru demonstracyjnego, nie estymacja typu pojazdu.
+
+Sprawdzone:
+
+- Unity 6000.6.6f1, Linux: `run_tests(mode="EditMode")` przez MCP, 213/213 (job `70552d9163614b4b868c05970a75f76b`). Przed implementacją 9/9 nowych przypadków RED: brak listy przypisań i opisu modelu. Kontrole obejmują pierwszeństwo, fallback, dokładne ID, walidację, panel i zachowanie po zmianie scenariusza.
+- `uv run pytest -q`: 729 passed w 82,84 s. `uv run ruff check src tests`, `uv run ruff format --check src` oraz kontrola białych znaków kodu i dokumentacji: bez uwag. Python nie był zmieniany.
+- Play Mode na `obs_peak30` z 14.10.2026 o 07:30: 537 trajektorii, dwa modele 12 m i 535 modeli 18 m. Pojazd 652 ma opis 12 m, 662 ma 18 m; panel zaznaczenia zajmuje 288,86 z dostępnych 306 pikseli wysokości. Podgląd pokazuje oba modele w tym samym replayu.
+- Niezależny przegląd statyczny nie znalazł błędów. Lokalne materiały Lime i ShelterGlass zachowały hashe zapisane we wcześniejszym wpisie; nie są częścią PR.
+
+Otwarte / dalej:
+
+- W trakcie odzyskiwania zawieszonej kompilacji użytkownik zgłosił awarię komputera. Nie potwierdzono jej przyczyny. Po ponownym uruchomieniu Unity i Codex przez użytkownika połączenie i kompilacja działały; dalsze prace wykonano bez kolejnego restartowania edytora ani uruchamiania drugiej instancji.
+- Próba zrzutu przez Unity MCP po kontroli runtime wywołała wewnętrzne ostrzeżenia Unity o rekurencyjnym PlayerLoop. Zatrzymano Play i nie ponawiano przechwytywania; nie deklarujemy czystej Console dla tej operacji. Nie wykonano benchmarku FPS.
+- #43 nadal obejmuje dokładniejsze przystanki i ewentualne dane o rzeczywistym taborze. Pełne eksporty city-wide nie są potrzebne do tego demo i nie były generowane. Dynamiczny cache fontu oraz tymczasowy zrzut edytora pozostają lokalne poza PR.
+
+---
+
+## 2026-11-04 - standardowy autobus i jawny wybór modelu replayu (U, #43, etap 1)
+
+**Kto:** trojancoding
+
+**Commity:** `8acad27` - implementacja, prefaby, testy, zrzuty i instrukcja; niniejszy commit - plan i dziennik. Gałąź `feature/43-unity-model-variants`, PR #78, baza zakresu `df55874`, baza main `38204d1`.
+
+Zrobione:
+
+- Dodano własny umowny `KrakowStandardBus`: korpus około 12 m, dwie osie, trzy drzwi, szyby, wyświetlacz, LOD i osobne znaczniki. Istniejący autobus przegubowy pozostaje domyślny.
+- `ReplayApp.busPrefab` określa model obu źródeł przed Play; `BusFleet.Init` przyjmuje opcjonalny prefab, a zmiana scenariusza zachowuje wybór. `BusAppearance.physicalLength` utrzymuje collider 12 lub 18 m z powiększeniem pod daleki znacznik.
+- Menu `KrakBus/Rebuild standard bus` tworzy tylko dodatkowy model, odczytując wspólne materiały. Uzupełniono [instrukcję wariantów](unity/UNITY_MODEL_VARIANTS.md), checklistę toru U i skrypt `tools/unity/capture_bus_variants.csx` odtwarzający zrzuty bliskiego widoku oraz dalekich LOD.
+
+Decyzje:
+
+- Wybór jest wspólny dla floty GPS/DES i ustawiany przed Play - bez wiarygodnej tabeli vehicle_id → typ nie przypisujemy pozornej zgodności z rzeczywistym taborem. Model korzysta ze stylistyki wcześniejszej geometrii projektu; nie udaje rekonstrukcji konkretnej marki.
+- Oddzielny generator standardowego autobusu zachowuje lokalne poprawki materiałów. Ich SHA-256 przed i po kontroli są identyczne: Lime `e57bc61189193eac03a4044a768198ea2f26e2f7c129628b31f18e64db8f22de`, ShelterGlass `a13b1111d8bacbee29c293e5289210da52dec7bc73f6759bfd910da46ad9f7f8`.
+
+Sprawdzone:
+
+- Unity 6000.6.6f1, Linux, MCP `run_tests(mode="EditMode")`: bazowo 194/194, końcowo 204/204 (job `7c818d8b08784e169addc9cac2585b72`). Nowe testy najpierw wykazały brak prefabu, brak jawnego wyboru i przywracanie collidera 18 m; po implementacji przechodzą. Kontrole obejmują geometrię, referencje, LOD, kolor bez zmiany malowania, zaznaczenie, zmianę numeru linii, obs/sim i scenariusze.
+- `uv run pytest -q`: 729 passed w 74,96 s. `uv run ruff check src tests` i `uv run ruff format --check src`: bez uwag; Python i testy Pythona nie były zmieniane.
+- Play Mode na próbce repozytorium z 14.10.2026 (`BusReplay`, `network.json`, `obs_peak30.jsonl`): 537 trajektorii, 513 widocznych przy 40% czasu, pojazd 120 po przewinięciu 40% → 45% przesunął się o 488,96 m i zachował wybór; wznowienie zwiększało czas i licznik klatek. Raycast po ustawieniu kamery i odświeżeniu floty trafia `Bus 120`, collider 12 m. Console po tej kontroli: bez błędów i ostrzeżeń; późniejsze testy negatywne celowo zapisują ostrzeżenia o niepoprawnych eksportach.
+- Oba modele obejrzano z bliska i w dalekim LOD bez wymuszania poziomu; zrzuty w `docs/images/bus_variants*_2026-11-04.png`, odtwarzane skryptem powyżej. Oryginalną scenę `BusReplayTerrain` przywrócono bez zapisu zmian scen.
+- Niezależny przegląd statyczny kodu i referencji prefabów nie znalazł błędów. `git diff --check` kodu i dokumentacji przechodzi; wygenerowany YAML Unity zawiera standardowe końcowe spacje przy pustych polach.
+
+Otwarte / dalej:
+
+- #43 pozostaje otwarte: dokładniejsze przystanki wymagają wyboru miejsc i referencji; przypisanie realnych typów autobusów wymaga danych o taborze.
+- Nie wykonano nowego benchmarku FPS ani odtworzenia pełnych eksportów miasta. Obs/sim i zmiana scenariuszy są sprawdzone integracyjnie na syntetycznych eksportach testowych; rzeczywisty Play Mode dotyczy próbki GPS w repozytorium.
+- Lokalne materiały Lime i ShelterGlass oraz `.codex/` pozostają poza PR; tymczasowe zrzuty edytora i zmieniony wyłącznie podczas kontroli cache fontu nie są częścią zmian.
+
+---
+
 ## 2026-11-02 - zbijanie i materiał na spotkanie (M5 #35, częściowo M6 #36)
 
 **Kto:** Kacper Lipiec
@@ -58,6 +215,7 @@ Otwarte / dalej:
 
 - Publikacja zatwierdzona 04.11.2026; PR do main powiązany z #35 (zamknięcie po scaleniu) i częściowym zakresem #36. Synteza kosztów i interwencji w narracji M5, pełny zestaw figur #36 i rozszerzenie Unity #41 pozostają oddzielne.
 - Hipotetyczna nowa linia #75 wymaga osobnego projektu, wykonalnych obiegów i porównania zasobów; ten pokaz jej nie realizuje. Surowe dane, pełne wyniki i techniczne starsze smoke są poza Gitem; cudzych zmian w głównym worktree nie przenoszono.
+
 
 ## 2026-11-01 - pojedyncze źródła i rozkłady kaskad (M5, #34)
 

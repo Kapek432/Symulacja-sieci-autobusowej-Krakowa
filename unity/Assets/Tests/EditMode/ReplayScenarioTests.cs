@@ -141,6 +141,33 @@ namespace BusReplay.Tests
             Assert.IsTrue(Switch(0));Assert.AreEqual("base",app.GetLayer("sim").Metadata.RunId);
             Assert.AreEqual(comparing?2:1,root.GetComponentsInChildren<BusFleet>(true).Length);
         }
+
+        [Test] public void Scenario_switch_keeps_explicit_bus_model()
+        {
+            Setup(true);
+            app.busPrefab=Resources.Load<GameObject>("CityModels/KrakowStandardBus");
+            var gps=app.GetLayer("obs").Fleet;
+            Assert.IsTrue(Switch(1));
+            var view=app.GetLayer("sim").Fleet.Views["bus"];
+            Assert.That(view.transform.Find("Body").GetComponent<MeshFilter>().sharedMesh.bounds.size.z,Is.LessThan(12.5f));
+            Assert.AreSame(gps,app.GetLayer("obs").Fleet);
+            Assert.AreEqual(Start+30,app.Clock.T);
+            Assert.IsTrue(Switch(0));
+            view=app.GetLayer("sim").Fleet.Views["bus"];
+            Assert.That(view.GetComponent<BoxCollider>().size.z,Is.EqualTo(12).Within(.01f));
+        }
+
+        [Test] public void Scenario_switch_preserves_vehicle_override_over_fleet_default()
+        {
+            Setup(true);
+            app.busPrefab=Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
+            var assignments=BusModelAssignmentsTests.Assignments(("bus",Resources.Load<GameObject>("CityModels/KrakowStandardBus")));
+            app.busModels=assignments;
+            Assert.IsTrue(Switch(1));
+            Assert.AreEqual(12,app.GetLayer("sim").Fleet.Views["bus"].GetComponent<BusAppearance>().physicalLength);
+            Assert.IsTrue(Switch(0));
+            Assert.AreEqual(12,app.GetLayer("sim").Fleet.Views["bus"].GetComponent<BusAppearance>().physicalLength);
+        }
         [TestCase("missing")][TestCase("origin")][TestCase("pair")][TestCase("model")][TestCase("seed")][TestCase("gtfs")][TestCase("date")][TestCase("minimum")][TestCase("corrupt")][TestCase("truncated")][TestCase("window")]
         public void Bad_candidate_keeps_current_replay(string fault)
         {

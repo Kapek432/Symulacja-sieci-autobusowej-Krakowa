@@ -294,6 +294,10 @@ calibration:
     boundary_fraction: 0.05
     late_improvement_tol: 0.02
 
+# Import wyposażenia Unity: kontrola jawnego powiązania GTFS/BusMan, w metrach.
+unity_stop_equipment:
+  match_max_distance_m: 5.0
+
 # Eksperymenty M5; konkretne wejścia i interwencje w configs/scenarios/.
 scenarios:
   bootstrap_seed: 1421

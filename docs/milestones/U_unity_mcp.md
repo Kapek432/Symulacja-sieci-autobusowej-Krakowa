@@ -78,7 +78,12 @@ Wspólny schemat (Parquet lub JSON Lines), np.:
 - [x] Rozmieścić przystanki według GTFS i dopasować do terenu; brak danych o wyposażeniu oznaczać jako standardowy wariant umowny
 - [x] LOD autobusów i przystanków: szczegółowe modele z bliska, uproszczone modele/znaczniki z daleka; kontrola płynności przy setkach pojazdów
 - [x] Próbny fragment linii 179: autobusy GPS/DES, trzy słupki i trzy wiaty na NMT/ortofotomapie/OSM z 10792 budynkami; wysokości, LOD i przełączniki sprawdzone 24.10, [odbiór](../unity/UNITY_DEMO_ACCEPTANCE.md).
-- [ ] Po sprawdzeniu podstawy: kolejne typy autobusów i dokładniejsze modele wybranych przystanków
+- [ ] Po sprawdzeniu podstawy: kolejne typy autobusów i dokładniejsze modele wybranych przystanków. #43: dokładniejsza rekonstrukcja przystanków pozostaje otwarta.
+- [x] #43, etap 1: standardowy autobus około 12 m obok przegubowego; jawny wybór prefabu dla obs/sim i po zmianie scenariusza, collider dopasowany do długości. [Modele, instrukcja i wyniki kontroli](../unity/UNITY_MODEL_VARIANTS.md) (04.11.2026).
+- [x] #43, mieszana flota: jawne przypisania vehicle_id do prefabów z fallbackiem, walidacja listy, opis modelu umownego w panelu i scena `BusReplayMixedFleetDemo` na próbce repozytorium; 213/213 EditMode (04.11.2026).
+- [x] #43, źródła przystanków: [audyt sześciu punktów ZTP/OSM i dostępu do zdjęć](../unity/STOP_REFERENCE_AUDIT_2026-11-04.md), publiczny interfejs wyposażenia i odtwarzalna sonda. Nie oznacza ukończenia rekonstrukcji przystanków (04.11.2026).
+- [x] #43, wyposażenie ZTP: 8 wiat, 10 koszy, 18 gablot i 0 ławek poza wiatami dla sześciu punktów; jawne powiązania, źródło/data/hash, modułowe prefaby, LOD i wysokości każdej części. Geometria i rozstaw umowne; 232/232 EditMode. [Instrukcja](../unity/UNITY_STOP_EQUIPMENT.md) (04.11.2026).
+- [x] #43, orientacja sześciu punktów: długa oś wiat równoległa do lokalnej łamanej GTFS, otwarta strona ku przebiegowi autobusu; jawne referencje odcinków i hash sieci. Nadal przybliżenie, bez pomiaru krawędzi peronu (04.11.2026).
 
 Kolejność: przygotowanie danych miasta → próbny teren i budynki → integracja jednego autobusu i dwóch wariantów przystanku → kontrola wyglądu z bliska/z daleka i wydajności → rozszerzenie obszaru. Modele i dane miasta można przygotowywać równolegle ze sterowaniem czasem i integracją DES.
 
