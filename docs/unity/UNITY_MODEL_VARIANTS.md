@@ -74,3 +74,5 @@ Pełny `uv run pytest -q`: 729 passed. `uv run ruff check src tests` i `uv run r
 Istniejący generator, prefaby i konwencje są opisane w [UNITY_MODELS.md](UNITY_MODELS.md). Próbka `network.json`, `obs_peak30.jsonl` i `obs_peak30.meta.json` w `unity/Assets/StreamingAssets/data/` wystarcza do podstawowej kontroli replayu, bez odtwarzania pełnych eksportów miasta. Pełna kontrola obu źródeł wymaga odpowiednich lokalnych eksportów obs/sim; jeśli ich brak, trzeba oddzielić test integracji od kontroli na rzeczywistych eksportach.
 
 Dokładniejsze przystanki wymagają wyboru konkretnych miejsc i referencji. Nie oznaczamy ich jako wiernie odtworzonych na podstawie samego GTFS. Ten etap nie kończy całego #43.
+
+[Audyt źródeł sześciu przystanków](STOP_REFERENCE_AUDIT_2026-11-04.md) znalazł oficjalną inwentaryzację ZTP z liczbami wiat i wyposażeniem, powiązaną z punktami GTFS oraz OSM. Zawiera też wyniki sprawdzenia źródeł zdjęć i ograniczenia odtwarzania wiernej geometrii.
