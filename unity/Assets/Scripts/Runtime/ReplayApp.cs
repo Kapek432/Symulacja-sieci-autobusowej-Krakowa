@@ -22,6 +22,8 @@ namespace BusReplay
 
         public float speed = 10f;
         public float busDisplayScale = 1f;
+        [Tooltip("Opcjonalny model umowny dla obu zrodel. Brak = autobus przegubowy. Ustaw przed Play.")]
+        public GameObject busPrefab;
         public bool loadTerrain;
         public bool loadCity;
         public string cityFile = "city_krakow/city.json";
@@ -136,7 +138,7 @@ namespace BusReplay
                 foreach(var layer in layers)
                 {
                     layer.Fleet=new GameObject("Fleet "+layer.Source).AddComponent<BusFleet>();
-                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,ShowSourceMarkers);
+                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,ShowSourceMarkers,busPrefab);
                 }
                 SetBusDisplayScale(busDisplayScale);
                 Fleet=layers[0].Fleet;
@@ -228,7 +230,7 @@ namespace BusReplay
                 clock.Seek(Clock.T);
                 var go=new GameObject("Fleet sim");go.transform.SetParent(transform,false);go.SetActive(false);
                 next.Fleet=go.AddComponent<BusFleet>();
-                next.Fleet.Init(next.Positions,bus,Surface,City!=null?City.Bridges:null,next.Metadata,true);
+                next.Fleet.Init(next.Positions,bus,Surface,City!=null?City.Bridges:null,next.Metadata,true,busPrefab);
                 foreach(var v in next.Fleet.Views.Values)v.SetDisplayScale(busDisplayScale);
                 next.Fleet.Tick(clock.T,true);
                 next.Shown=old?.Shown??true;

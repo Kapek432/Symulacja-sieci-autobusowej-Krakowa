@@ -10,6 +10,7 @@ namespace BusReplay
         public TMP_Text routeDisplay;
         public Transform selection;
         public BoxCollider pickCollider;
+        [Min(1f)] public float physicalLength = 18f;
         MaterialPropertyBlock block;
         string lastRoute;
         bool hasRoute,hasAppearance,lastSelected;
@@ -34,7 +35,7 @@ namespace BusReplay
             if (overview != null) overview.transform.localScale = new Vector3(scale,1,scale);
             // The collider follows the marker at network zoom, preserving selection.
             if (pickCollider != null)
-                pickCollider.size = new Vector3(Mathf.Max(2.7f,5*scale),4.2f,Mathf.Max(18,9*scale));
+                pickCollider.size = new Vector3(Mathf.Max(2.7f,5*scale),4.2f,Mathf.Max(physicalLength,9*scale));
             if (selection != null)
             {
                 selection.gameObject.SetActive(selected);

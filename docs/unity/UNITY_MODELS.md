@@ -1,5 +1,7 @@
 # Modele autobusu i przystanków — issues #6 i #7
 
+Rozszerzenie #43 dodaje drugi, standardowy autobus około 12 m i jawny wybór prefabu w `ReplayApp`. Domyślnym modelem istniejących scen pozostaje autobus przegubowy. [Instrukcja, źródła i wyniki kontroli wariantów](UNITY_MODEL_VARIANTS.md).
+
 ## Uruchomienie
 
 Otwórz `BusReplayTerrain` i kliknij Play. Dane terenu przygotuj według [UNITY_TERRAIN.md](UNITY_TERRAIN.md). W zwykłej scenie `BusReplay` modele działają na płaskim podłożu. Przybliż kamerę kółkiem nad AGH / UR lub Muzeum Narodowym; minimalna wysokość kamery to teraz 12 m. Lewy przycisk/WASD przesuwa mapę, prawy obraca ją. Pauza i suwak ułatwiają obejrzenie pojazdu w wybranej chwili.

@@ -21,11 +21,13 @@ namespace BusReplay
         Material sourceMaterial,sourceOutlineMaterial;
 
         public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null,
-                         PositionsMeta metadata=null,bool showSource=false)
+                         PositionsMeta metadata=null,bool showSource=false,GameObject modelPrefab=null)
         {
-            currentSurface=surface;if(surface!=null)surface.Changed+=SurfaceChanged;
-            var prefab = Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
+            var prefab = modelPrefab != null ? modelPrefab : Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
             if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
+            if(prefab.GetComponent<BusView>()==null || prefab.GetComponent<BusAppearance>()==null)
+                throw new System.ArgumentException("Prefab autobusu wymaga BusView i BusAppearance",nameof(modelPrefab));
+            currentSurface=surface;if(surface!=null)surface.Changed+=SurfaceChanged;
             if(showSource)
             {
                 var shader=Resources.Load<Shader>("SourceMarker");

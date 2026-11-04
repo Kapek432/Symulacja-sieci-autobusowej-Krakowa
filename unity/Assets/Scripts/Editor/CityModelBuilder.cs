@@ -115,7 +115,77 @@ namespace BusReplay.Editor
                 Mat("Glass",new Color(.075f,.16f,.20f)),Mat("Graphite",new Color(.12f,.14f,.16f)),
                 Mat("Lime",new Color(.45f,.8f,.08f)),Mat("LED",new Color(1,.65f,.12f)),
                 Mat("Aluminium",new Color(.52f,.59f,.62f)),Mat("Bench",new Color(.65f,.43f,.20f)),Mat("ShelterGlass",new Color(.36f,.62f,.7f,.22f))};
-            BuildBus();BuildStop(false);BuildStop(true);AssetDatabase.SaveAssets();
+            BuildBus();BuildStandardBus();BuildStop(false);BuildStop(true);AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Builds only the additional bus, preserving existing models and material edits.</summary>
+        [MenuItem("KrakBus/Rebuild standard bus")]
+        public static void BuildStandard()
+        {
+            string[] names={"Ivory","KrakowBlue","Glass","Graphite","Lime","LED","Aluminium","Bench","ShelterGlass"};
+            palette=names.Select(name=>Resources.Load<Material>("CityModels/"+name)).ToArray();
+            if(palette.Any(material=>material==null))
+                throw new InvalidOperationException("Brak materialow CityModels - odtworz podstawowe assety przed budowa autobusu");
+            BuildStandardBus();AssetDatabase.SaveAssets();
+        }
+
+        static void BuildStandardBus()
+        {
+            var root=new GameObject("KrakowStandardBus");var s=new Shape();
+            // Separate 12 m rigid body: axle, door and window spacing are not scaled from the articulated model.
+            s.Box(1,V(0,.94f,0),V(2.55f,.78f,12));
+            s.Box(0,V(0,1.45f,0),V(2.55f,.28f,12));
+            s.Box(2,V(0,2.15f,0),V(2.56f,1.15f,11.85f));
+            s.Box(0,V(0,2.94f,0),V(2.55f,.42f,12));
+            s.Box(0,V(0,3.2f,0),V(2.4f,.15f,11.75f));
+            foreach(float side in new[]{-1f,1f})
+            {
+                s.Box(4,V(side*1.29f,1.55f,0),V(.025f,.12f,11.9f));
+                s.Box(0,V(side*1.29f,.60f,0),V(.03f,.08f,11.9f));
+                for(float z=-5.7f;z<6;z+=1.35f)
+                    s.Box(3,V(side*1.29f,2.15f,z),V(.045f,1.2f,.07f));
+            }
+            s.Box(0,V(0,3.38f,-1),V(1.9f,.26f,2.3f));
+            foreach(float z in new[]{3.8f,-2.2f})foreach(float x in new[]{-1.29f,1.29f})
+            {
+                s.Wheel(3,V(x,.54f,z),.54f,.27f);
+                s.Wheel(6,V(x+Mathf.Sign(x)*.15f,.54f,z),.31f,.035f);
+                s.Wheel(3,V(x+Mathf.Sign(x)*.175f,.54f,z),.10f,.04f);
+            }
+            s.Box(2,V(0,2.02f,6.04f),V(2.3f,1.35f,.055f));
+            s.Box(3,V(0,2.91f,6.04f),V(2.25f,.32f,.06f));
+            s.Box(0,V(0,1.14f,6.04f),V(2.55f,.43f,.14f));
+            s.Box(1,V(0,.63f,6.09f),V(2.55f,.35f,.14f));
+            s.Box(3,V(0,1.1f,-6.02f),V(2.3f,.48f,.08f));
+            foreach(float x in new[]{-.94f,.94f})
+            {
+                s.Box(5,V(x,.95f,6.13f),V(.40f,.13f,.04f));
+                s.Box(3,V(x*1.58f,2.5f,5.6f),V(.15f,.45f,.22f));
+                s.Box(6,V(x*1.48f,2.77f,5.65f),V(.4f,.045f,.045f));
+                s.Box(5,V(x,1.05f,-6.07f),V(.15f,.30f,.04f));
+            }
+            foreach(float z in new[]{4.8f,.2f,-4.8f})
+            {
+                s.Box(3,V(1.291f,1.69f,z),V(.055f,2.1f,1.1f));
+                s.Box(2,V(1.325f,1.95f,z),V(.018f,1.4f,.90f));
+                s.Box(6,V(1.34f,1.7f,z),V(.025f,2f,.035f));
+            }
+            var body=Geometry(root,"Body",s);
+            var display=Text(root,"RouteDisplay","—",V(0,2.93f,6.09f),new Vector2(2.1f,.3f),2.8f,180,new Color(1,.66f,.12f));
+            var indicatorShape=new Shape();indicatorShape.Box(0,V(0,3.7f,1),V(1.3f,.12f,2.6f));
+            var indicator=Geometry(root,"DelayIndicator",indicatorShape);
+            var farShape=new Shape();farShape.Box(0,V(0,4,0),V(5,.2f,9));
+            var far=Geometry(root,"Overview",farShape);
+            var ringShape=new Shape();
+            ringShape.Box(5,V(-2.9f,4.2f,0),V(.3f,.15f,10));ringShape.Box(5,V(2.9f,4.2f,0),V(.3f,.15f,10));
+            ringShape.Box(5,V(0,4.2f,-5),V(6,.15f,.3f));ringShape.Box(5,V(0,4.2f,5),V(6,.15f,.3f));
+            var ring=Geometry(root,"Selection",ringShape);ring.gameObject.SetActive(false);
+            var collider=root.AddComponent<BoxCollider>();collider.center=V(0,2,0);collider.size=V(2.7f,4.2f,12);
+            root.AddComponent<BusView>();var appearance=root.AddComponent<BusAppearance>();
+            appearance.physicalLength=12;
+            appearance.indicator=indicator;appearance.overview=far;appearance.routeDisplay=display;
+            appearance.selection=ring.transform;appearance.pickCollider=collider;
+            Save(root,new Renderer[]{body,indicator,display.GetComponent<Renderer>()},new Renderer[]{far},.025f);
         }
         static void BuildBus()
         {
