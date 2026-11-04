@@ -31,6 +31,34 @@ Zasady:
 
 ---
 
+## 2026-11-05 - synteza efektów i kosztów M5
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `b2f8a0f6` - synteza efektów, kosztów i ograniczeń oraz aktualizacja planu i zbioru punktów; gałąź feature/m5-synthesis, baza main e7b3eb0a po scaleniu PR #79.
+
+Zrobione:
+
+- Dodano [syntezę M5](results/M5_SYNTEZA.md): reset na pętli, rezerwa, częstotliwość, holding i priorytet, z kosztami, CI, źródłami i granicami porównań. Rozdzielono historyczne S1-S3, nowsze warianty chronologiczne i odrębne reference/candidate.
+- Uzupełniono [zbiór punktów do późniejszego materiału](materialy/PUNKTY_DO_SPOTKANIA.md) o kompromisy efekt-koszt, bez ustalania agendy lub terminu wystąpienia. Zaktualizowano plan i oznaczono wykonaną część opisową narracji M5.
+- Zapisano wymagania przenoszone do eksperymentu nowej linii: wspólny kontekst, własny baseline i kontrola przebudowy, wykonalne obiegi, porównywalny budżet, jawne przeniesienie parametrów i ograniczenie wniosków bez popytu.
+
+Decyzje:
+
+- Nie wybrano jednej najlepszej interwencji z odrębnych modeli, zakresów i kosztów. Holding60 reference zmniejsza agregat sigma_e 179 opisowo o 12,44% przy +1,9647 h dodatkowego postoju pojazdów dziennie i +30,586 s mediany czasu kursu. To przykład kompromisu, nie wyznaczone optimum; procent jest ilorazem poziomów, bez osobnego CI procentowej zmiany.
+- Historyczny reset 83,6% z M1 to redukcja ilorazu median opóźnień w wybranych parach, nie empiryczny efekt dodania rezerwy ani procent każdego kursu. Wyniki historycznego algebraicznego zapasu nie są promowane do wykonalnej interwencji.
+- Synteza korzysta z istniejących wyników. Nie wykonano nowego fitu, symulacji, promocji lub refitu po ocenie; zakończenie narracji nie oznacza pełnej walidacji city-wide ani usunięcia ograniczeń jakości predykcji.
+
+Sprawdzone:
+
+- Migawki ośmiu analiz/eksperymentów oraz historyczny report.txt resetu, SHA manifestów i tabel, klucze kontrastów i zakresów; 52 wartości liczbowe syntezy sprawdzone względem wybranych rekordów, 23 lokalne odnośniki z kotwicami i fizyczne akapity Markdown poprawne.
+- Jednostki: sekundy/3600 dla godzin postoju, osobno godziny jazdy i zajęcie bloków; opisowe procenty z wartości bazowej i wariantu. Nie odejmowano granic odrębnych CI i nie sumowano różnych jednostek kosztu.
+- Lokalny audyt w data/processed/scenarios/m5-synthesis-20261105-v1: evidence.json, checks.json, skrypty i logi. Zmiany dotyczą wyłącznie dokumentacji; nie powtarzano testów symulacji.
+
+Otwarte / dalej:
+
+- Publikacja syntezy zatwierdzona 05.11.2026, PR do main. S6 (#75) pozostaje do przedyskutowania i zaprojektowania: cel relacji, konkretna trasa, częstotliwość, budżet i wspólny kontekst modelu wymagają ustalenia przed uruchomieniem efektów. Pełne M6 i Unity pozostają oddzielne.
+
 ## 2026-11-04 - korekta ilustracji i zbiór punktów do materiału (M5, PR #79)
 
 **Kto:** Kacper Lipiec
