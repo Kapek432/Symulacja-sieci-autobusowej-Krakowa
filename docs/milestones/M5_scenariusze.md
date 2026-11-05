@@ -8,9 +8,9 @@
 
 Odpowiedzi na pytania badawcze z `TEMAT.md` przez kontrolowane eksperymenty: 3 scenariusze oparte na danych + 2 warunkowe, z replikacjami i CI. **S2/S3 także w wariancie sieciowym** (`scope=city` lub duży subset), nie tylko korytarz.
 
-## Stan realizacji (02.11.2026)
+## Stan realizacji (05.11.2026)
 
-Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. Ukończono S4/S5 (#32): 179, oba kierunki, dwa osobne modele, cztery dni, N=30/dzień, 480 par i 2160 realizacji, z CI, kosztem i kontrolami chronologii. Skan #33 ukończono warunkowo w C4: N=30, 21600 realizacji, CI i granice empirycznego wygaszenia; nie potwierdzono uniwersalnego progu. Ukończono także #34: pojedyncze źródła, 54000 par, N=30, rozkłady kaskad, skrzyżowany bootstrap i opisowy ogon ze skończoną pojemnością. Analizę #35 wykonano na korytarzu i 179: 2520 zaplanowanych przebiegów, 1077 kompletnych i 1443 poza jawną domeną modelu, z metrykami/CI dla kompletnych wariantów i częstością odrzuceń. Nie wykazano realistycznego progu. Materiał spotkania łączy #33-#35; końcowa synteza interwencji i kosztów pozostaje osobną częścią narracji. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
+Ukończono #27 (runner i CRN), #28 (metryki i sparowane CI Monte Carlo) oraz #29 (S1: zapas ×0,5/×1/×1,5, sześć linii, trzy dni, N=30). Wyniki i ograniczenia: [WYNIKI_M5.md](../results/WYNIKI_M5.md); użycie i aktualizacja: [SCENARIUSZE.md](../model/SCENARIUSZE.md). Ukończono także #30: S2 na korytarzu i 27 liniach, po 30 replikacji na trzy dni, z mapami, zasięgiem i czasem wygasania. Ukończono #31: S3 dla 179 na korytarzu i 27 liniach, osobne plany, przebudowa obiegów, kontrola jej wpływu i N=30 na trzy dni. Ukończono S4/S5 (#32): 179, oba kierunki, dwa osobne modele, cztery dni, N=30/dzień, 480 par i 2160 realizacji, z CI, kosztem i kontrolami chronologii. Skan #33 ukończono warunkowo w C4: N=30, 21600 realizacji, CI i granice empirycznego wygaszenia; nie potwierdzono uniwersalnego progu. Ukończono także #34: pojedyncze źródła, 54000 par, N=30, rozkłady kaskad, skrzyżowany bootstrap i opisowy ogon ze skończoną pojemnością. Analizę #35 wykonano na korytarzu i 179: 2520 zaplanowanych przebiegów, 1077 kompletnych i 1443 poza jawną domeną modelu, z metrykami/CI dla kompletnych wariantów i częstością odrzuceń. Nie wykazano realistycznego progu. Materiał spotkania łączy #33-#35; [Synteza efektów, kosztów i ograniczeń](../results/M5_SYNTEZA.md) zamyka część opisową, bez wspólnego rankingu odrębnych modeli. S1 zmienia efektywny zapas w modelu i nie tworzy wykonalnego nowego rozkładu.
 
 ## Wejście
 
@@ -88,9 +88,9 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 
 ### D. Narracja
 
-- [x] Materiał na kolejne spotkanie: trzy wyniki #33-#35, wybrane wykresy, pokaz Mareya GIF i jawne ograniczenia. [Zbiór punktów i ilustracji](../materialy/PUNKTY_DO_SPOTKANIA.md). Nie zastępuje syntezy kosztów i interwencji poniżej.
+- [x] Materiał na kolejne spotkanie: trzy wyniki #33-#35, wybrane wykresy, pokaz Mareya GIF i jawne ograniczenia. [Zbiór punktów i ilustracji](../materialy/PUNKTY_DO_SPOTKANIA.md). Uzupełniono o syntezę kosztów i interwencji; dokument pozostaje zbiorem punktów do późniejszego wyboru, nie konspektem wystąpienia.
 
-- [ ] Uzupełnić szablon: „Pętla resetuje X% opóźnienia; najlepsza interwencja obniża rozrzut o Y% kosztem Z”
+- [x] [Synteza M5](../results/M5_SYNTEZA.md): definicja historycznego resetu 83,6%, efekty i koszty częstotliwości/holdingu/priorytetu oraz rezerwy, CI i odrębne konteksty. Zamiast nieuzasadnionego „najlepsza interwencja” podano kompromisy: np. holding60 w reference obniża agregat sigma_e 179 opisowo o 12,44%, kosztem 1,9647 h dodatkowego postoju dziennie i +30,586 s mediany czasu kursu. Nie jest to procentowy CI, wspólny ranking ani rekomendacja wdrożenia.
 - [x] Oddzielić scenariusze oparte na danych S1-S3 od jawnie warunkowych założeń S4-S5; wszystkie CI pozostają warunkowe na modelu
 
 ## Definition of Done
@@ -122,3 +122,7 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 ### Ukończenie analizy #35 - zakres ważności interakcji
 
 [Pełne wyniki](../results/M5_35_ZBIJANIE.md): na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221 i udział bliskich par 0,028%->0,225%. Korytarz przy 0.01 ma po 2/90 przekroczenia domeny w obu scope; od 0.05 odrzucenia dominują. Nie liczymy średnich z wybranych poprawnych replikacji nieważnego wariantu i nie ogłaszamy krytycznej gamma. Bank i modele pozostają zamrożone; 742 testy regresji, dodatkowe kontrole chronologii, SHA i wznowienia. #35 na GitHubie pozostaje otwarte do scalenia przyszłego PR. Finalny pokaz jest z Pythona, bez rozszerzenia Unity i bez wykonania #75.
+
+### Synteza efektów i kosztów - 05.11.2026
+
+Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5_SYNTEZA.md), z odnośnikami do szczegółowych wyników i lokalnych tabel. Historyczne S1-S3 pozostają rozpoznawalne jako starsze konteksty; algebraiczny zapas nie stanowi wykonalnej interwencji, a C4 i nowsze modele chronologiczne mają własne ograniczenia. Nie łączymy modeli ani zakresów w ranking. Zakończenie tej checklisty oznacza opis wykonanych analiz i ich kompromisów, nie usunięcie ograniczeń jakości predykcji, pełną walidację city-wide ani realizację nowej linii. Następny odrębny eksperyment to S6 (#75), z własnym projektem przed obliczeniem efektów.
