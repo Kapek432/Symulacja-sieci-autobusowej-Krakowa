@@ -347,3 +347,19 @@ scenarios:
     max_delay_s: 86400.0
     demo_gammas: [0.0, 0.01, 0.05]
     demo_window_s: [25200, 28800]
+
+  # S6: przyjęte ustawienia przed wynikami nowych ofert.
+  new_line:
+    window_s: [25200, 68400]
+    headways_s: [900, 600, 1200]
+    min_turnaround_s: 360.0
+    bin_s: 7200
+    budget_tolerance: 0.05
+    strengthening_every: [null, 1, 2, 3, 4, 6, 8, 12]
+    replications: 30
+    smoke_replications: 1
+    base_seed: 7501
+    bootstrap_seed: 7521
+    model_bundles: [frequent, '139', '124']
+    min_travel_s: 1.0
+    gamma: 0.0
