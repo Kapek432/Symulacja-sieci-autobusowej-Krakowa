@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-05 - zamrożenie i sparowane porównanie podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj zamrozenie i sparowane porownanie podrozy.
+
+Zrobione:
+- Dodano jawny format pośredni, freeze_inputs/validate_inputs, query_grid i run_comparison z partycjami Parquet, SHA źródeł/kodu/konfiguracji i wznowieniem bez nadpisywania zgodnych plików.
+
+Decyzje:
+- Pełny tryb wymaga trzech dni, sześciu relacji, potwierdzonych A/M/T i audytów. Warianty muszą zachować identyczne oryginalne kursy, słupki i reguły. A dnia D jest weryfikowane względem zapisanych planów S6, wcześniejsze daty usług pozostają zgodne z GTFS. Jawny smoke nie jest wynikiem pełnym. Warstwa przygotowania rzeczywistych danych pozostaje do wykonania po ich uzupełnieniu.
+
+Sprawdzone:
+- RED/GREEN: 44 testy pakietu, w tym brak operatora/dnia, zmieniona oferta i słupek, błędny SHA, rozdział czasu lokalnego przy DST, 2592 unikalne zapytania, zgodność składników, przekroczony budżet bez dostrajania oraz zachowanie bajtów i mtime wyników przy resume. Polecenie: uv run pytest tests/journeys -q.
+
+Otwarte / dalej:
+- Raport/CLI, pozyskanie archiwów i rzeczywistego grafu, przygotowanie kompletnych wejść; bez pełnych wyników pasażerskich.
+
 ## 2026-11-05 - wyszukiwanie planowych podróży z przesiadkami (#83)
 
 **Kto:** Kacper Lipiec

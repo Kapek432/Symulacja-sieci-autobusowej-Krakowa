@@ -164,3 +164,5 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: skierowany graf jawnych dojść i zweryfikowane limity z konfiguracji; rzeczywiste pokrycie piesze nadal do pozyskania i sprawdzenia.
 
 - [x] #83: planowy router wieloetykietowy z limitami marszu/przesiadek, flagami i regułami GTFS, rozbiciem czasu oraz niezależnym sprawdzeniem małej sieci. Pełny przebieg nadal czeka na komplet źródeł i graf rzeczywisty.
+
+- [x] #83: manifest zamrożenia, kontrola zachowania planów A i importów M/T, siatka 2592 zapytań, jawne full/smoke, rachunek budżetu i integralne wznowienie. Sprawdzone na syntetycznych danych, nie na pełnym historycznym Krakowie.

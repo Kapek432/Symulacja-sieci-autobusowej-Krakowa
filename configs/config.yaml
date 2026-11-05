@@ -375,3 +375,9 @@ journeys:
     initial_buffer_s: 30
     transfer_buffer_s: 60
     horizon_s: 7200
+  expected_days: ['2026-10-06', '2026-10-08', '2026-10-14']
+  window_s: [25200, 68400]
+  step_s: 300
+  budget_tolerance: 0.05
+  equal_time_tolerance_s: 1
+  s6_run_sha256: f268192dc236401275117a39b6bff73c0cbad3ad7ad07f566cbd5e110e524b21

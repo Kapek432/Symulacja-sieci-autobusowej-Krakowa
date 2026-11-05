@@ -66,11 +66,11 @@
 
 ### Task 4: Zamrożenie źródeł i runner sparowanych wariantów
 
-- [ ] Napisać tests/journeys/test_inputs.py i test_runner.py: brak M/T/dnia, niezmapowany słupek i SHA mismatch blokują run; uszkodzony graf nie daje statusu no_connection; zmiana bufora wymaga nowej tożsamości; wznowienie nie zmienia zgodnych plików; identyczne zapytania i oryginalne kursy we wszystkich wariantach.
-- [ ] Potwierdzić czerwone testy, wprowadzić freeze_inputs/validate_inputs i run_comparison. Kolejność dat usług wynika z importera. Dla A użyć zapisanych planów S6 zamiast przebudowy po późniejszym GTFS, a dla M/T jawnie wybranych wersji. Przecięcie ofert sprawdzić przed zamrożeniem. Bez automatycznego usuwania pozornych duplikatów.
-- [ ] Zapisać dokładnie 2592 zapytania na wariant główny. Planować podróże bez ograniczenia jazdy do 19:00, ale do deadline start+7200 s. Dodatki nie wymuszają skorzystania z nowej linii.
-- [ ] Sprawdzić budżet jako sumę długości dodatkowych bloków/3600; przy różnicy >5% oznaczyć nieporównywalność budżetu, nie dopasowywać na podstawie wyniku podróży.
-- [ ] Uruchomić testy runnera, dziennik/M5, commit (feat) dodaj zamrozenie i sparowane porownanie podrozy.
+- [x] Napisać tests/journeys/test_inputs.py i test_runner.py: brak M/T/dnia, niezmapowany słupek i SHA mismatch blokują run; uszkodzony graf nie daje statusu no_connection; zmiana bufora wymaga nowej tożsamości; wznowienie nie zmienia zgodnych plików; identyczne zapytania i oryginalne kursy we wszystkich wariantach.
+- [x] Potwierdzić czerwone testy, wprowadzić freeze_inputs/validate_inputs i run_comparison. Kolejność dat usług wynika z importera. Dla A użyć zapisanych planów S6 zamiast przebudowy po późniejszym GTFS, a dla M/T jawnie wybranych wersji. Przecięcie ofert sprawdzić przed zamrożeniem. Bez automatycznego usuwania pozornych duplikatów.
+- [x] Zapisać dokładnie 2592 zapytania na wariant główny. Planować podróże bez ograniczenia jazdy do 19:00, ale do deadline start+7200 s. Dodatki nie wymuszają skorzystania z nowej linii.
+- [x] Sprawdzić budżet jako sumę długości dodatkowych bloków/3600; przy różnicy >5% oznaczyć nieporównywalność budżetu, nie dopasowywać na podstawie wyniku podróży.
+- [x] Uruchomić testy runnera, dziennik/M5, commit (feat) dodaj zamrozenie i sparowane porownanie podrozy.
 
 ### Task 5: Raport i CLI
 
