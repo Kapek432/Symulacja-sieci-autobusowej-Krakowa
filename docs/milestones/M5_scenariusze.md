@@ -140,3 +140,19 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 
 - [x] Implementacja S6: profile, rozkłady i obiegi osobnej floty, budżetowe wzmocnienie dawców, wspólne losowania i metryki relacji. [Protokół](../experiments/M5_S6_PROTOKOL.md). Regresje przeglądu, pełne testy oraz końcowe uruchomienia i raport odebrane w osobnych punktach poniżej.
 - [x] Ukończyć zgodny smoke po przeglądzie, full N=30/dzień, wznowienie i [końcowy raport S6](../results/M5_S6_NOWA_LINIA.md): 1170 realizacji, 807 testów, 580 plików partycji zachowanych po wznowieniu.
+
+## S6 - dalsze rozwinięcia przyjęte do planu
+
+[Uzgodniony zakres](../experiments/S6_ROZWINIECIA.md) zachowuje wykonane S6-v1 i oddziela następne zadania.
+
+- [ ] [#82](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/82): audyt przebiegu ulicznego, skrętów i terminali obu kierunków. [Raport danych i mapy](../audits/S6_ULICE_I_TERMINALE.md) gotowe; przyjęcie korekty ronda, pojemność postoju i pełna kontrola ograniczeń pozostają otwarte. Tunel i masę na Warszawskiej użytkownik zaakceptował dla projektu 05.11.2026.
+- [ ] [#83](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/83): porównanie czasu tych samych podróży z autobusami, tramwajami, dojściami i przesiadkami, bez modelu liczby pasażerów i zapełnienia.
+- [ ] [#84](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/84): odtwarzalny eksport i pokaz w Unity, z oznaczeniem hipotetycznego charakteru oraz raportem porównania.
+
+- [x] #82: audyt dostępnych danych, geometria obu kierunków, jawne konflikty i braki potwierdzenia oraz osobny kandydat korekty ronda. Nie oznacza zatwierdzenia operacyjnego linii.
+
+- [x] #82: uzupełniono źródłowe potwierdzenie trasy 124 przez tunel i lokalną kontrolę topologii poprawki ronda; wykryto konflikt słupka Dworzec Główny Wschód 82/02. Wyjaśnienie konfliktu i dopuszczenie operacyjne pozostają otwarte.
+
+- [x] #82: użytkownik zaakceptował przejazd tunelem i masę na Warszawskiej dla rozpatrywanego S6; podstawa i zakres decyzji zapisane w audycie.
+
+- [x] #82: rozszerzono porównanie geometrii na wszystkie 20 relacji via-way (80 par), zachowano screen słupka 01 i zestawiono obecność na przerwach dla ofert co 10/15/20 min. Rekomendowany eksport s6-street-v2-audit z poprawką ronda gotowy do przeglądu; potwierdzenia operacyjne i historyczny konflikt słupka nadal otwarte.

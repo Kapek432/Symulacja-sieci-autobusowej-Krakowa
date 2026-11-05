@@ -31,6 +31,122 @@ Zasady:
 
 ---
 
+## 2026-11-05 - wspólna gałąź rozwinięć S6 i roboczy PR #81
+
+**Kto:** Kacper Lipiec
+**Commity:** commit integrujący audyt i plan rozwinięć na feature/75-new-line-audit.
+
+Zrobione:
+- Na polecenie użytkownika przeniesiono lokalne zmiany audytu #82 i plan #83/#84 na gałąź istniejącego [PR #81](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/81). Obie gałęzie wskazywały cb695e73, więc przełączenie zachowało zmiany bez scalania i bez ingerencji w inne worktree.
+
+Decyzje:
+- Nie tworzymy osobnego PR dla #82. Dalsze uzgodnione prace prowadzimy na feature/75-new-line-audit; PR #81 ma być roboczy do zakończenia całego zakresu, a następnie przygotowany do końcowego odbioru. To zastępuje wcześniejsze założenie o osobnym zakresie PR dla rozwinięć.
+- Zachowujemy worktree, surowe dane poza Gitem i zamrożone wyniki bazowego S6. #83/#84 pozostają zaplanowane, bez deklarowania ich wykonania.
+
+Sprawdzone:
+- Zgodność punktu wyjścia lokalnej gałęzi i zdalnego PR, integralność źródeł i eksportów audytu, kontrole Ruff; pełne regresje przed publikacją: 807 testów przeszło.
+
+Otwarte / dalej:
+- Kontynuacja prac i rozstrzygnięć audytu oraz następnie #83/#84 na tej samej gałęzi; końcowa gotowość PR dopiero po zakończeniu uzgodnionych prac.
+
+## 2026-11-05 - rozszerzona kontrola manewrów i postojów S6 (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- Uzupełniono [audyt](audits/S6_ULICE_I_TERMINALE.md), zachowano screen użytkownika z Dworzec Główny Wschód 01 oraz przygotowano skrypt odtwarzania tools/geodata/audit_s6_street_checks.py.
+- Kontrola wszystkich 20 relacji via-way dla 14.10: 80 par z czterema fragmentami, z dodatkową interpretacją dwóch łańcuchów kończących się łącznikiem 217157711. Nie zidentyfikowano całego zakazanego manewru w źródłowej geometrii. Jeden brakujący członek pobrany historycznie; osobny eksport geometrii s6-street-v2-audit zawiera poprawkę ronda.
+- Przeliczono obecność na przerwach w 24 zestawieniach dzień/oferta/terminal dla 06/08/14.10. Wariant co 15 min: Arena szczyt 3 i 140 min ponad poziom 2; co 20 min nadal szczyt 3 na obu końcach.
+
+Decyzje:
+- Zachowujemy historyczny kod 82. Screen wspiera lokalizację przy 01, ale bez daty ważności rozkładu nie rozstrzyga równoważności oznaczeń w październiku.
+- Korekta ronda jest osobnym rekomendowanym eksportem do przeglądu, bez zmiany konfiguracji i wyników S6-v1. Obecność na terminalu nie oznacza zajęcia peronu ani znanej pojemności infrastruktury.
+- Audyt dostępnych danych jest gotowy do przeglądu; nie potwierdza operacyjnej wykonalności nowej linii i nie zamyka automatycznie issue.
+
+Sprawdzone:
+- Wspólne węzły i kierunki pełnych łańcuchów from-via-to, mapa zakazów, zgodność wyników postojów w trzech dniach, zachowanie 40 odcinków i 2 kierunków. Źródła i wyniki w data/processed/scenarios/s6-street-final-20261105-v1; manifest SHA 5665563f61c305cae592651d1b9e6c7066585f94176831fb07477f3dbf96adfe. Polecenie odtwarzania w raporcie; bez nowych wyników DES.
+
+Otwarte / dalej:
+- Miejsce postoju i ewentualna obwiednia skrętu, historyczne oznaczenie Dworca oraz kompletność ograniczeń/oznakowania. Do #83/#84 przekazać jawnie wybraną wersję geometrii i ograniczenia audytu.
+
+## 2026-11-05 - akceptacja tunelu i masy na Warszawskiej przez użytkownika (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany dokumentacyjne na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- Zaktualizowano bieżący status w [audycie](audits/S6_ULICE_I_TERMINALE.md), planie i M5: tunel i masa na Warszawskiej zaakceptowane dla rozpatrywanego S6.
+
+Decyzje:
+- Podstawą jest deklaracja użytkownika, w tym osobista znajomość przejazdu tunelem. Oba punkty nie blokują dalszej pracy projektowej. Nie przypisujemy deklaracji znaczenia pomiaru skrajni ani dokumentu o wyjątku od ograniczenia masy.
+
+Sprawdzone:
+- Zgodność statusu w raporcie, planie i kamieniu milowym; bez zmian danych i wyników symulacji.
+
+Otwarte / dalej:
+- Konflikt słupka 82/02, przyjęcie poprawki ronda, miejsce postoju i pełna kontrola ograniczeń pozostają otwarte.
+
+## 2026-11-05 - dodatkowa weryfikacja źródeł ulicznych S6 (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- Uzupełniono [audyt](audits/S6_ULICE_I_TERMINALE.md) o oficjalną trasę 124 przez tunel od 26.09.2026 i kontrolę wspólnych węzłów oraz kierunków kandydata poprawy ronda.
+- Wykryto konflikt przy Dworcu: komunikat MPK wskazuje 02 w obu kierunkach, a zamrożony GTFS powrotu używa 461-82. Lokalizacja 82 jest zgodna z inwentaryzacją 01, bez pozycji 82 w odczycie ZTP. Nie podmieniono przystanku.
+
+Decyzje:
+- Potwierdzenie trasy istniejącej 124 nie zastępuje liczbowej skrajni ani dopuszczenia taboru nowej usługi. Komunikat o rondzie z 2025 traktujemy historycznie, bez przenoszenia organizacji budowlanej na 2026.
+- Ponowny odczyt kompletu relacji OSM na 06.10 nie powiódł się (502 i timeout serwera lustrzanego); zachowano metadane błędów i dotychczasowy zakres niepewności.
+
+Sprawdzone:
+- Łączność czterech dróg korekty ronda i zgodność kierunków łuków z OSM 14.10; brak dotykających ich relacji restriction w zachowanym bbox. Kontrola lokalna nie jest pełnym audytem wszystkich ograniczeń S6.
+- ZTP: osiem pozycji Dworca, zgodność 461-02 z GTFS w 0,52 m; punkt GTFS 461-82 leży 0,20 m od ZTP 461-01. Odległości od powrotnego kształtu: odpowiednio 15,68 i 41,39 m. Zachowano odpowiedzi i skrypty w data/processed/scenarios/s6-street-followup-20261105-v1; manifest SHA c7f72705f1b5c9df555b33d834010858c6f23ed767c71ba260acfb912f8d0c29.
+
+Otwarte / dalej:
+- Wyjaśnienie słupka 82 w okresie S6, skrajnia i profil taboru, zakres ograniczenia masy, pojemność postoju, pełne ograniczenia i komplet historycznych relacji. Bez nowych obliczeń DES i bez zmiany S6-v1.
+
+## 2026-11-05 - audyt ulic i terminali hipotetycznej linii S6 (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- [Raport audytu](audits/S6_ULICE_I_TERMINALE.md), dwie mapy oraz lokalny zestaw źródeł i geometrii: 2 kierunki, 21 przystanków na kierunek i 40 odcinków. Historyczny OSM 14.10.2026 zestawiono z GTFS i inwentaryzacją ZTP odczytaną 05.11.2026.
+- Rozpoznano konflikt kształtu GTFS z kierunkiem małego ronda Pilotów/Ułanów. Osobny kandydat korekty odcinka 8296-7503 dodaje 23,42 m i zachowuje końce odcinka; nie zastosowano go do zamrożonego S6.
+
+Decyzje:
+- Audyt danych nie stanowi zatwierdzenia przejezdności ani uruchomienia. Braki obejmują pojemność postoju, profil taboru, skrajnię tunelu, zakres ograniczenia masy i pełne rozstrzygnięcie relacji wieloodcinkowych. Dla 06.10 dostępna jest kontrola wskazanych identyfikatorów, bez kompletności historycznego wycinka.
+- Zachowano źródłowe geometrie i osobną propozycję korekty, aby #83 i #84 korzystały z jawnie oznaczonej wersji trasy. Nie zmieniono kodu produkcyjnego ani wyników eksperymentu.
+
+Sprawdzone:
+- Ponownie obliczono planową obecność na przerwach między kursami dla 06/08/14.10: Arena szczyt 3 pojazdy łącznie wobec 2 w baseline, Przybyszewskiego 2 wobec 2. To obecność w rejonie terminalu, nie liczba zajętych peronów.
+- Zweryfikowano sekwencje 40 odcinków, 2 kierunki, niezmienione końce jedynej proponowanej korekty i SHA run.json S6 f268192dc236401275117a39b6bff73c0cbad3ad7ad07f566cbd5e110e524b21. Mapy obejrzano; nie uruchamiano ponownie DES ani pełnych testów dla zmian dokumentacyjnych.
+- Artefakt poza Gitem: data/processed/scenarios/s6-street-recon-20261105-v1; manifest-sha256.json SHA a2b43cfdcc7f28cd3d791ec77694298d3279c8bdab7a7a2efa470fecc9ec0473. Lokalna kontrola: `uv run python data/processed/scenarios/s6-street-recon-20261105-v1/verify-s6-audit.py` z katalogu repozytorium.
+
+Otwarte / dalej:
+- #82: ustalenia danych zapisane, potwierdzenia operacyjne pozostają otwarte. #83 wymaga osobnego protokołu porównania podróży i źródeł tramwajowych; #84 powinno pokazać jawnie hipotetyczny przebieg z ograniczeniami audytu.
+
+## 2026-11-05 - rozszerzenie zakresu S6 o podróże, ulice i Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany dokumentacyjne na gałęzi feature/s6-extensions-plan, przed commitem.
+
+Zrobione:
+- Na polecenie użytkownika dodano wszystkie trzy rozwinięcia do planu i utworzono osobne issues: #82 audyt ulic i terminali, #83 porównanie czasu podróży, #84 pokaz hipotetycznej linii w Unity. Zadania przypisane do Kapek432, bez terminów. [Zakres i zależności](experiments/S6_ROZWINIECIA.md).
+
+Decyzje:
+- Użytkownik wybrał czas podróży bez modelu liczby pasażerów i zapełnienia. Porównanie obejmie te same punkty i pory, autobusy, tramwaje, dojścia i przesiadki; szczegółowy protokół powstanie przed implementacją i wynikami.
+- Zachowujemy bazowe S6 i zakres PR #81. Najpierw rozpoznanie danych oraz ulic, potem porównanie podróży i pokaz tej samej geometrii. Rozwinięcia są otwarte, a nie wykonane.
+
+Sprawdzone:
+- W lokalnym GTFS_KRK_A_20261012_123022.zip tabela routes.txt zawiera 162 wpisy route_type=3. To archiwum nie zapewnia tramwajowego odniesienia. Loader Unity ma już metadane model_variant, scenario_pair_id i scenario_name.
+- Otwarte issues sprawdzono przed utworzeniem nowych; powiązano zakres z #75, PR #81 oraz zadaniami #36/#41. Nie zmieniono kodu produkcyjnego, danych ani wyników i nie uruchamiano nowych symulacji.
+
+Otwarte / dalej:
+- Wykonać #82 oraz audyt dostępności historycznych rozkładów tramwajów w #83, następnie uzgodnić szczegółowy projekt implementacji. Dokumentacja pozostaje robocza na osobnej gałęzi, bez zmiany PR #81.
+
 ## 2026-11-05 - przygotowanie S6 do PR
 
 **Kto:** Kacper Lipiec
