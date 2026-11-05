@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-05 - importer intermodalny do porównania podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj import rozkladow do porownania podrozy.
+
+Zrobione:
+- Użytkownik zaakceptował projekt i natywne wykonanie [planu](superpowers/plans/2026-11-05-s83-travel-times.md). Dodano odrębne kontrakty journeys i importer pojedynczej, jawnie wybranej wersji A/M/T; bez zmian starego importera lub DES.
+
+Decyzje:
+- Typ 3 w rzeczywistych archiwach wymaga jawnej polityki uzgodnienia z kierowcą, zapisywanej w metadanych. Domyślnie odrzucany, telefoniczne rezerwacje i frequencies nadal odrzucane. Czasy usług odnoszą się do lokalnego południa minus 12 h czasu rzeczywistego.
+
+Sprawdzone:
+- Cykl RED/GREEN: brak implementacji, następnie test nowej polityki, 9 nowych testów i 14 dotychczasowych kalendarzy: 23 passed. Rzeczywiste archiwa T z rozpoznania: po 3710 kursów i 355 słupków dla odpowiednio 08 i 14.10 przy jawnym allow_driver_request=True. Sprawdzono kurs poprzedniego dnia o 31:00, zmianę czasu, sekwencje 2/10, flagi i błędne dane. Polecenie: uv run pytest tests/journeys/test_gtfs.py tests/ingest/test_gtfs_versions.py -q.
+
+Otwarte / dalej:
+- Graf dojść, routing i runner; T dla 06.10 i M nadal niekompletne, brak pełnych wyników pasażerskich.
+
 ## 2026-11-05 - rozpoczęcie rozpoznania historycznych rozkładów dla #83
 
 **Kto:** Kacper Lipiec

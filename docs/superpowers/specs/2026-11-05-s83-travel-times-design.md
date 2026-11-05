@@ -1,6 +1,6 @@
 # S83 - projekt porównania czasu podróży
 
-Status: propozycja do akceptacji użytkownika, przed implementacją. Zadanie #83, wspólna gałąź feature/75-new-line-audit i roboczy PR #81. Stan źródeł: [rozpoznanie](../../audits/S83_ZRODLA_ROZKLADOW.md). Ustalenia uliczne: [audyt #82](../../audits/S6_ULICE_I_TERMINALE.md).
+Status: zaakceptowany przez użytkownika 05.11.2026, przed implementacją. Zadanie #83, wspólna gałąź feature/75-new-line-audit i roboczy PR #81. Stan źródeł: [rozpoznanie](../../audits/S83_ZRODLA_ROZKLADOW.md). Ustalenia uliczne: [audyt #82](../../audits/S6_ULICE_I_TERMINALE.md).
 
 ## Cel i uzgodniony zakres
 
@@ -67,4 +67,4 @@ Przed raportem sprawdzić wybrane ścieżki na mapie, pokrycie źródeł i zakre
 
 ## Przegląd projektu
 
-Niezależny przegląd wykonawczy nie wskazał blokującej sprzeczności. Uzupełniono zachowanie wielu etykiet routingu, dokładny rachunek i próg porównywalności budżetu oraz obsługę wcześniejszych dat usług przecinających horyzont zapytania. Projekt pozostaje do akceptacji użytkownika przed implementacją.
+Niezależny przegląd wykonawczy nie wskazał blokującej sprzeczności. Uzupełniono zachowanie wielu etykiet routingu, dokładny rachunek i próg porównywalności budżetu oraz obsługę wcześniejszych dat usług przecinających horyzont zapytania. Użytkownik zaakceptował projekt 05.11.2026; wdrożenie według osobnego planu.

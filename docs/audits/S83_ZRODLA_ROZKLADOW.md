@@ -31,3 +31,7 @@ Pobrane pliki i metadane są poza Gitem w data/processed/scenarios/s83-source-re
 Manifest lokalnego zestawu ma SHA-256 `cc5fb8a6cdc7e52ffe0ba886e419ee1658367ed75d003ab508defc6546d37181`. To częściowe rozpoznanie źródeł #83, nie zamrożenie kompletnego zestawu wejściowego i nie zakończenie zadania.
 
 Dodatkowa próba adresu archiwalnego T dla 06.10 zakończyła się HTTP 403; zachowano odpowiedź błędu w metadanych, bez uznawania adresu za istniejące lub pobrane źródło. Publiczny wykaz mkuran.pl nie wskazał źródła Krakowa; to sprawdzony katalog, nie dowód braku archiwów w całym Internecie. Dalsze pozyskiwanie T06/M pozostaje otwarte.
+
+## Pierwszy importer - sprawdzenie na rzeczywistych źródłach
+
+load_feed z pakietu krakbus.journeys odczytał po 3710 kursów i 355 słupków z obu pobranych T w odpowiadających im dniach. Oba archiwa zawierają po 8958 obsług typu pickup/dropoff=3; zgodnie z [referencją GTFS](https://gtfs.org/documentation/schedule/reference/#stop_timestxt) oznacza to uzgodnienie z kierowcą. Domyślny import odrzuca ten przypadek, a jawne allow_driver_request=True dopuszcza obsługę przy założeniu zgłoszenia kierowcy bez dodatkowego czasu i zapisuje politykę w metadanych. Telefoniczne rezerwacje typu 2 i rozkłady frequencies nadal są odrzucane. To nie jest jeszcze pełna analiza podróży.
