@@ -74,10 +74,10 @@
 
 ### Task 5: Raport i CLI
 
-- [ ] Napisać tests/journeys/test_report.py: osobne obustronne/jednostronne braki; brak zer zastępczych; delta 0,5 s uznana za remis a 2 s za zmianę; relacja główna oddzielna od kontroli; spójne jednostki minut i sekund.
-- [ ] Potwierdzić czerwone testy, wprowadzić summarize/write_report oraz CLI freeze/run/report. Raport zawiera pochodzenie wejść, wersję geometrii, budżet, parametry i ograniczenia #82; bez Monte Carlo CI dla deterministycznej siatki.
-- [ ] Uruchomić testy; wykresy bez numerów issues, zapisać dane figur i sprawdzić ich czytelność.
-- [ ] Dziennik/M5, commit (feat) dodaj raport czasu podrozy S83.
+- [x] Napisać tests/journeys/test_report.py: osobne obustronne/jednostronne braki; brak zer zastępczych; delta 0,5 s uznana za remis a 2 s za zmianę; relacja główna oddzielna od kontroli; spójne jednostki minut i sekund.
+- [x] Potwierdzić czerwone testy, wprowadzić summarize/write_report oraz CLI freeze/run/report. Raport zawiera pochodzenie wejść, wersję geometrii, budżet, parametry i ograniczenia #82; bez Monte Carlo CI dla deterministycznej siatki.
+- [x] Uruchomić testy; wykresy bez numerów issues, zapisać dane figur i sprawdzić ich czytelność.
+- [x] Dziennik/M5, commit (feat) dodaj raport czasu podrozy S83.
 
 ### Task 6: Komplet historycznych źródeł, punkty i dojścia
 
@@ -88,7 +88,7 @@
 
 ### Task 7: Pełny wynik i odbiór na wspólnym PR
 
-- [ ] Uruchomić pełną siatkę główną dopiero po zadaniu 6; sprawdzić ścieżki, monotoniczność względem dodanej oferty, liczbę zapytań i sumy składników. Następnie zaplanowane wrażliwości 10/20 min i profile 139/124.
+- [ ] Uruchomić pełną siatkę główną dopiero po zadaniu 6; sprawdzić ścieżki, monotoniczność względem dodanej oferty, liczbę zapytań i sumy składników. Następnie zaplanowane wrażliwości ofert 10/20 min. Profile frequent/139/124 nie zmieniają wspólnego planu; nie mnożyć identycznych wyników planowych przez etykiety DES.
 - [ ] Zapisać raport, figury i ograniczenia; nie interpretować siatki jako popytu. Wznowić i potwierdzić niezmienione zgodne partycje.
 - [ ] Uruchomić uv run pytest, uv run ruff check src tests, uv run ruff format --check src oraz zmienione testy; poprawić rzeczywiste usterki bez formatowania innych testów.
 - [ ] Odbiór kodu przez świeżego recenzenta, korekty i wymagane regresje. Aktualizacja dziennika, M5 i opisu roboczego PR #81; nie oznaczać PR gotowym, dopóki pozostaje uzgodnione #84.

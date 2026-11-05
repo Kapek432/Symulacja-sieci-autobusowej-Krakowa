@@ -143,6 +143,7 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
     Raises:
         ValueError: Niekompletne dane, niewykonany audyt, zmienione oryginalne
             kursy, niespójne źródła albo istniejące zamrożenie.
+        TypeError: Polityka zgłoszenia kierowcy nie jest wartością logiczną.
     """
     protocol_path, output = Path(protocol_path).resolve(), Path(output)
     if (output / "manifest.json").exists():
@@ -167,6 +168,18 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
         raise ValueError("Brak wymaganych pól protokołu")
     if raw.get("schema") != "s83-inputs-v1" or raw.get("mode") not in ["full", "smoke"]:
         raise ValueError("Niepoprawny schemat lub tryb wejść")
+    tolerance = raw.setdefault(
+        "equal_time_tolerance_s", config["equal_time_tolerance_s"]
+    )
+    if (
+        not isinstance(tolerance, (int, float))
+        or not math.isfinite(tolerance)
+        or tolerance < 0
+        or (raw["mode"] == "full" and tolerance != config["equal_time_tolerance_s"])
+    ):
+        raise ValueError("Niepoprawna tolerancja remisu")
+    if not isinstance(raw.get("allow_driver_request", False), bool):
+        raise TypeError("Polityka zgłoszenia kierowcy musi być logiczna")
     days = raw.get("days", [])
     if not days or len(set(days)) != len(days):
         raise ValueError("Niepoprawna lista dni")

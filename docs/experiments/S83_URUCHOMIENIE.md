@@ -1,0 +1,38 @@
+# S83 - uruchamianie porównania planowych podróży
+
+Stan: część programowa rozwijana w roboczym PR #81. Dostępny importer, graf jawnych dojść, router, zamrożenie, runner i raport. Pełny wynik dla Krakowa nie został jeszcze obliczony: [stan źródeł i braków](../audits/S83_ZRODLA_ROZKLADOW.md). [Projekt](../superpowers/specs/2026-11-05-s83-travel-times-design.md) i [plan](../superpowers/plans/2026-11-05-s83-travel-times.md) określają zakres odbioru.
+
+## Polecenia
+
+```bash
+uv run compare-journeys freeze --protocol /sciezka/do/protocol.yaml --output data/processed/scenarios/s83-inputs-v1
+uv run compare-journeys run --inputs data/processed/scenarios/s83-inputs-v1 --output data/processed/scenarios/s83-comparison-v1
+uv run compare-journeys run --inputs data/processed/scenarios/s83-inputs-v1 --output data/processed/scenarios/s83-comparison-v1 --resume
+uv run compare-journeys report --output data/processed/scenarios/s83-comparison-v1
+```
+
+Ścieżka protocol.yaml powyżej jest miejscem na rzeczywiście przygotowany plik, nie istniejącym zamrożeniem. Polecenie freeze wymaga nowego katalogu; nie nadpisuje wcześniejszej wersji. Zmiana źródła, punktu, limitu, kodu lub konfiguracji wymaga nowego zamrożenia i katalogu wyników. Run odrzuca uszkodzoną partycję i nie nadpisuje plików bez manifestu. Zgodne resume pozostawia bajty i czas modyfikacji partycji bez zmian. Report sprawdza SHA wyników i parametry zapisane przy obliczeniach, bez zmiany tolerancji remisu na podstawie późniejszej konfiguracji.
+
+## Format przygotowanych wejść
+
+Protocol to YAML schema=s83-inputs-v1. Wymagane pola: mode (full albo jawny smoke), days (daty ISO), limits (kontrakt Limits), points (id -> node/lat/lon), relations (id/origin/destination/role), window_s, step_s, walking (JSON grafu), audits oraz źródłowe sources i datasets według dnia. Źródła A/M/T są jawnymi ścieżkami historycznych ZIP; trzy warianty datasets to baseline/new_line/strengthening. Wszystkie względne ścieżki odnoszą się do katalogu protokołu, nie do katalogu terminala.
+
+Audits musi jawnie potwierdzać points, walking, overlap i historical. To deklaracje przeprowadzonych audytów, a nie zastępstwo fizycznego sprawdzenia grafu i dat. Nie należy ustawiać ich na true dla brakujących danych. Pełny tryb wymaga dodatkowo s6_run zgodnego z konfiguracją oraz plan_sources dnia/wariantu z oryginalnymi plikami trips i stops Parquet S6. Program porównuje czasy, listy słupków i linie A z tymi planami; wcześniejsze daty usług przecinające okno zapytań uzupełnia się niezmienioną ofertą GTFS. M/T muszą odpowiadać sprawdzonemu importowi swoich ZIP.
+
+Pośredni JSON rozkładu ma trips (trip_id, route_id, service_date i stops), stops (słownik kontraktów Stop), transfer_rules (lista TransferRule) i blocks (dodatkowy block_key -> lista dodatkowych trip_id). Każda obsługa StopTime ma stop_id, arrival_s/departure_s jako sekundy epoki UTC oraz jawne pickup/dropoff. Przykładowy kontrakt realizuje fixture w tests/journeys/test_inputs.py, wyłącznie na danych syntetycznych. Przygotowanie właściwych planów A i ich flag, połączeń M/T oraz grafu jest osobnym etapem; nie tworzymy pełnych danych, przemianowując syntetyczny przykład.
+
+JSON grafu ma nodes (unikalne identyfikatory) i links (from_node, to_node, distance_m). Krawędź jest skierowana; przejście w dwie strony wymaga obu krawędzi. Identyczny tekst nazwy, bliskie współrzędne lub parent_station nie tworzą dojścia. Parent_station służy wyłącznie do dziedziczenia reguł przesiadek. Wszystkie słupki muszą mieć reprezentację w grafie, a rzeczywista dostępność dojść wymaga audytu.
+
+Polityka allow_driver_request=True jawnie dopuszcza obsługę typu 3 po zgłoszeniu kierowcy, bez modelowanego dodatkowego czasu. Bez tej polityki importer odmawia jej przyjęcia; obsługa telefoniczna typu 2 i nieprzekształcone frequencies nie są obsługiwane. Wybór polityki należy do zamrożenia. Pojedynczy plik GTFS można sprawdzić przez krakbus.journeys.gtfs.load_feed; dla wielu zapytań należy wielokrotnie używać JourneyRouter zamiast tworzyć indeks od nowa.
+
+## Pliki wynikowe
+
+Run tworzy Parquet dla każdej daty i wariantu oraz run.json z tożsamością wejść, źródłowym manifestem, protokołem, budżetem i SHA partycji. Query_id jest wspólny między wariantami. Total_s pozostaje pusty przy no_connection; nie ma zastępczego zera ani 120 minut. Legs_json zapisuje dojścia, oczekiwania i przejazdy wraz z kursami i słupkami. Wsiadanie i wysiadanie są ograniczone flagami oraz regułami transfers.txt.
+
+Report tworzy summary.csv, report.md, input-manifest.json, report-sources.json oraz wykresy całkowitego czasu i składników. Wartości każdego wykresu pozostają w osobnym CSV. Składniki porównuje się na tym samym zbiorze zapytań osiągalnych we wszystkich trzech ofertach, bez zer dla brakujących połączeń. Delta to wariant minus baseline; wartość ujemna oznacza skrócenie czasu. Relacje główna i kontrolne są oddzielone; nie ma prognozy popytu ani Monte Carlo CI z deterministycznej siatki godzin.
+
+Odtwarzalny syntetyczny smoke jest oznaczony mode=smoke. Nie jest wynikiem dla Krakowa, nawet gdy ma te same daty i nazwy wariantów. Raport zachowuje to oznaczenie w tekście i wykresach. Rzeczywisty pełny wynik wymaga mode=full i kompletu zaakceptowanych źródeł oraz dojść.
+
+## Doprecyzowanie wariantów S6
+
+Frequent/139/124 w eksperymencie S6 są wariantami parametrów losowych opóźnień DES, a nie różnymi rozkładami. Plan S6 powstaje wcześniej, z tych samych median planowych dawców. Dlatego porównanie czysto planowe nie mnoży identycznego rozkładu przez trzy etykiety modelu i nie prezentuje tego jako dodatkowej wrażliwości czasu podróży. Analiza planowa rozróżnia rzeczywiste oferty co 10/15/20 min; analiza parametrów opóźnień wymaga osobnego rozszerzenia losowego, jak zapisano w projekcie.

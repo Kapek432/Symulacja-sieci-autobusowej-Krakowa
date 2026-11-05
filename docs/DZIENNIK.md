@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-05 - raport i CLI porównania podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj raport czasu podrozy S83.
+
+Zrobione:
+- Compare-journeys freeze/run/report, sparowane liczniki osiągalności, różnice czasów i przesiadek, samodzielne wykresy czasu i składników z CSV oraz SHA. [Instrukcja i kontrakt wejść](experiments/S83_URUCHOMIENIE.md).
+
+Decyzje:
+- Składniki czasu porównujemy na wspólnie osiągalnym zbiorze trzech ofert. Braki nie dostają zer. Tolerancja remisu jest zamrożona, zamiast odczytywana z późniejszej konfiguracji. Wykresy smoke są jawnie syntetyczne. Etykiety frequent/139/124 w S6 dotyczą opóźnień DES i współdzielą plan, więc nie tworzą trzech różnych wyników analizy planowej; wrażliwość ofert dotyczy 10/20 min.
+
+Sprawdzone:
+- RED/GREEN, 53 testy pakietu obejmują także raport i CLI, osiągalność jedno/obustronną, remisy, sekundy/minuty, sumy składników, integralność raportu i jawne smoke. Syntetyczne przebiegi CLI w data/processed/scenarios/s83-engine-smoke-v1 i v2; wykresy obejrzano. To testy techniczne, nie wyniki dla Krakowa.
+
+Otwarte / dalej:
+- Uzupełnienie T dla 06.10, przygotowanie właściwych połączeń pieszych i źródłowych planów przed pełnym porównaniem. Archiwa Mobilis odnalezione i pobrane, weryfikacja źródeł opisana w następnym wpisie.
+
 ## 2026-11-05 - zamrożenie i sparowane porównanie podróży (#83)
 
 **Kto:** Kacper Lipiec

@@ -66,6 +66,8 @@ def run_comparison(inputs: Path, output: Path, resume: bool = False) -> dict:
     else:
         result = {
             "schema": "s83-run-v1",
+            "protocol": protocol,
+            "input_manifest": frozen,
             "mode": protocol["mode"],
             "fingerprint": frozen["fingerprint"],
             "budgets": frozen["budgets"],

@@ -50,6 +50,7 @@ freeze-calibration = "krakbus.calib.freeze:main"
 validate-leave-line-out = "krakbus.calib.leave_line_out:main"
 validate-model = "krakbus.validation.cli:main"
 run-scenarios = "krakbus.scenarios.cli:main"
+compare-journeys = "krakbus.journeys.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.9.17,<0.10"]
