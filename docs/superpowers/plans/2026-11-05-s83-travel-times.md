@@ -50,11 +50,11 @@
 
 ### Task 2: Graf dojść i ograniczenia
 
-- [ ] Napisać tests/journeys/test_walking.py: skierowanie, dozwolone połączenie między poziomami tylko przez jawną krawędź, brak skrótu przy bliskich współrzędnych, ujemny/NaN dystans odrzucony, limit 600 m przyjęty a 600,1 m odrzucony.
-- [ ] Uruchomić testy i potwierdzić niepowodzenie przed implementacją.
-- [ ] Wprowadzić walking.py z Dijkstrą po jawnych metrach; rozdzielić węzły wejść, słupków i dojść, bez scalenia po nazwie. Wprowadzić Limits i walidację progów. Wprowadzić konfigurację journeys z wartościami projektu.
-- [ ] Uruchomić testy i sprawdzić sumy dystansów na małym grafie z niezależnie policzonymi ścieżkami.
-- [ ] Dziennik, M5 i commit (feat) dodaj kontrolowane dojscia do porownania podrozy.
+- [x] Napisać tests/journeys/test_walking.py: skierowanie, dozwolone połączenie między poziomami tylko przez jawną krawędź, brak skrótu przy bliskich współrzędnych, ujemny/NaN dystans odrzucony, limit 600 m przyjęty a 600,1 m odrzucony.
+- [x] Uruchomić testy i potwierdzić niepowodzenie przed implementacją.
+- [x] Wprowadzić walking.py z Dijkstrą po jawnych metrach; rozdzielić węzły wejść, słupków i dojść, bez scalenia po nazwie. Wprowadzić Limits i walidację progów. Wprowadzić konfigurację journeys z wartościami projektu.
+- [x] Uruchomić testy i sprawdzić sumy dystansów na małym grafie z niezależnie policzonymi ścieżkami.
+- [x] Dziennik, M5 i commit (feat) dodaj kontrolowane dojscia do porownania podrozy.
 
 ### Task 3: Najwcześniejszy przyjazd z ograniczeniami
 

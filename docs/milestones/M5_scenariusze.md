@@ -160,3 +160,5 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: pierwsze rozpoznanie archiwów T - 08 i 14.10 pokryte sprawdzonymi plikami ZIP i kalendarzami. [Stan danych](../audits/S83_ZRODLA_ROZKLADOW.md); komplet T dla 06.10, historyczny M, dojścia i protokół nadal otwarte.
 
 - [x] #83: ścisły importer A/M/T z przestrzeniami nazw, kalendarzami, datami usług i jawną polityką obsługi typu 3. Testy syntetyczne i rzeczywiste T przeszły; brakujące historyczne źródła i reszta porównania nadal otwarte.
+
+- [x] #83: skierowany graf jawnych dojść i zweryfikowane limity z konfiguracji; rzeczywiste pokrycie piesze nadal do pozyskania i sprawdzenia.

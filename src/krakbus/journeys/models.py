@@ -99,3 +99,66 @@ class Timetable:
     stops: dict[str, Stop]
     transfer_rules: tuple[TransferRule, ...] = ()
     sources: tuple[dict, ...] = ()
+
+
+@dataclass(frozen=True)
+class WalkLink:
+    """Reprezentuje jawne, skierowane dojście po grafie.
+
+    Attributes:
+        from_node: Początek dojścia.
+        to_node: Koniec dojścia, bez utożsamienia poziomów lub słupków.
+        distance_m: Fizyczna długość dojścia w metrach.
+    """
+
+    from_node: str
+    to_node: str
+    distance_m: float
+
+
+@dataclass(frozen=True)
+class Limits:
+    """Zawiera jawne parametry modelowe wyszukiwania jednej podróży.
+
+    Attributes:
+        walking_speed_m_s: Dodatnia prędkość marszu [m/s].
+        access_limit_m: Maksymalna długość dojścia początkowego [m].
+        egress_limit_m: Maksymalna długość dojścia końcowego [m].
+        transfer_limit_m: Maksymalna długość pojedynczego dojścia przesiadkowego [m].
+        total_walk_m: Maksymalny łączny marsz w podróży [m].
+        max_transfers: Maksymalna liczba przesiadek, bez pierwszego wsiadania.
+        initial_buffer_s: Bufor przed pierwszym odjazdem [s].
+        transfer_buffer_s: Dodatkowy bufor przesiadki poza czasem marszu [s].
+        horizon_s: Maksymalny czas podróży od początku dojścia [s].
+    """
+
+    walking_speed_m_s: float
+    access_limit_m: float
+    egress_limit_m: float
+    transfer_limit_m: float
+    total_walk_m: float
+    max_transfers: int
+    initial_buffer_s: float
+    transfer_buffer_s: float
+    horizon_s: float
+
+    def __post_init__(self):
+        """Odrzuca niepoprawne parametry zamiast korygować je po cichu."""
+        import math
+
+        if (
+            not isinstance(self.max_transfers, int)
+            or isinstance(self.max_transfers, bool)
+            or self.max_transfers < 0
+        ):
+            raise ValueError("Niepoprawna liczba przesiadek")
+        for key, value in vars(self).items():
+            if (
+                not isinstance(value, (int, float))
+                or isinstance(value, bool)
+                or not math.isfinite(value)
+                or value < 0
+            ):
+                raise ValueError(f"Niepoprawny limit {key}")
+        if self.walking_speed_m_s <= 0 or self.horizon_s <= 0:
+            raise ValueError("Prędkość i horyzont muszą być dodatnie")

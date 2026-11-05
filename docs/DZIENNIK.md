@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-05 - jawny graf dojść i limity podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj kontrolowane dojscia do porownania podrozy.
+
+Zrobione:
+- Dodano WalkingNetwork, WalkLink i Limits oraz parametry journeys.limits w configs/config.yaml, bez zmiany istniejących ustawień.
+
+Decyzje:
+- Graf jest skierowany i nie tworzy krawędzi na podstawie nazwy lub odległości przestrzennej. Węzły o różnych poziomach łączą się wyłącznie przez jawne dojście; brak węzła jest błędem wejścia.
+
+Sprawdzone:
+- RED/GREEN, 8 testów dojść: limity, kierunek, brak teleportacji, ujemne/NaN/inf długości, cykl zerowy i krótsza trasa pośrednia. Polecenie: uv run pytest tests/journeys/test_walking.py -q. Parametry konfiguracji zgodne z zaakceptowanym projektem.
+
+Otwarte / dalej:
+- Router i rzeczywisty graf pieszy; same testy grafu nie potwierdzają dojść w Krakowie.
+
 ## 2026-11-05 - importer intermodalny do porównania podróży (#83)
 
 **Kto:** Kacper Lipiec
