@@ -227,6 +227,12 @@ Smoke ujawnił eksplozję sprzężenia i brak dokładności zegara przy ogromnyc
 
 Pełna analiza daje wzrost nieregularności przy małej gamma, ale brak podstaw do realistycznej granicy spontanicznego zbijania. [Wyniki i ograniczenia](results/M5_35_ZBIJANIE.md). [Zbiór punktów do materiału na spotkanie](materialy/PUNKTY_DO_SPOTKANIA.md) łączy #33-#35 i schematyczny pokaz z Pythona, częściowo realizując #36. Nie zastępuje aktualizacji city-wide, rozszerzenia Unity ani eksperymentu nowej linii #75. M5 ma ukończone analizy #33-#35; końcowa synteza interwencji i kosztów pozostaje jawnie w narracji kamienia milowego.
 
+## Synteza M5 i przejście do S6 - 05.11.2026
+
+Ukończono [syntezę efektów, kosztów i ograniczeń](results/M5_SYNTEZA.md), zamykając opisową checklistę narracji M5. Nie wybieramy jednej „najlepszej” interwencji z odrębnych modeli i miar. Podajemy wynik względem własnej kontroli, właściwy zakres przestrzenny oraz koszt w jego rzeczywistych jednostkach; historyczna wrażliwość algebraicznego zapasu nie oznacza wykonalnego rozkładu. Kontrola przebudowy obiegów S3, osobne reference/candidate S4/S5 i domena chronologicznych analiz pozostają jawne. Nie wykonano nowego fitu, symulacji ani promocji modelu.
+
+[Zbiór punktów do późniejszego materiału](materialy/PUNKTY_DO_SPOTKANIA.md) rozszerzono o kompromisy efekt-koszt, bez ustalania czasu lub kolejności wystąpienia. Następny krok to projekt hipotetycznej nowej linii S6 (#75): cel relacji, trasa, przeniesienie parametrów i trzy warianty oferty z wykonalnymi obiegami przy podobnym budżecie. Synteza wymienia wymagania przenoszone do S6; nie ustala jeszcze konkretnej trasy, częstotliwości ani nie zastępuje osobnego protokołu tego eksperymentu.
+
 ## S6 - rozpoznanie trasy przez Miasteczko AGH i Arenę (05.11.2026)
 
 Na prośbę użytkownika audyt obejmuje dwa warianty: Bronowice Małe przez Miasteczko Studenckie AGH do TAURON Areny oraz przedłużenie do Czyżyn Dworca. Miasteczko i Arena są wymaganymi punktami obsługi, nie z góry narzuconymi końcami linii. [Audyt](audits/S6_MIASTECZKO_ARENA.md) wykorzystuje historyczne sieci 06/08/14.10 i pięć dni calib, bez fitu lub symulacji.

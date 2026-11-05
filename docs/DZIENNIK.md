@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-05 - przygotowanie S6 do PR
+
+**Kto:** Kacper Lipiec
+**Commity:** `2e273f3d` - implementacja i testy; `f79de28f` - wyniki i dokumentacja.
+
+Zrobione:
+- Na polecenie użytkownika przygotowano publikację S6 na gałęzi feature/75-new-line-audit. Scalono main po PR #80, zachowując syntezę M5 i komplet wpisów oraz wyników S6.
+
+Decyzje:
+- PR obejmuje #75, porównanie trzech ofert i pełny eksperyment z wrażliwością. Dane lokalne i duże artefakty pozostają poza Gitem. Scalenie main zmienia dokumentację, a kod i konfiguracja pozostają zgodne z SHA pełnego eksperymentu.
+
+Sprawdzone:
+- 807 testów, lint i formatowanie; zgodny smoke/full i wznowienie zachowujące 580 plików opisano w [wynikach S6](results/M5_S6_NOWA_LINIA.md). Przed wypchnięciem ponowiono kontrole na scalonym drzewie.
+
+Otwarte / dalej:
+- Przegląd PR do main. Decyzja o scaleniu pozostaje po stronie użytkownika.
+
 ## 2026-11-05 - implementacja i kontrole S6
 
 **Kto:** Kacper Lipiec
@@ -95,6 +112,34 @@ Sprawdzone:
 Otwarte / dalej:
 
 - #75 pozostaje otwarte. Przed implementacją przyjąć dokładny przebieg, terminale i przejazdy, dni i kontekst modelu, obsługę braków oraz budżet. Porównanie wymaga obecnej oferty, nowej linii i wzmocnienia istniejących połączeń, z kontrolą przebudowy i jawnymi zasobami. Audyt nie jest wynikiem poprawy oferty ani prognozą popytu.
+
+## 2026-11-05 - synteza efektów i kosztów M5
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `b2f8a0f6` - synteza efektów, kosztów i ograniczeń oraz aktualizacja planu i zbioru punktów; gałąź feature/m5-synthesis, baza main e7b3eb0a po scaleniu PR #79.
+
+Zrobione:
+
+- Dodano [syntezę M5](results/M5_SYNTEZA.md): reset na pętli, rezerwa, częstotliwość, holding i priorytet, z kosztami, CI, źródłami i granicami porównań. Rozdzielono historyczne S1-S3, nowsze warianty chronologiczne i odrębne reference/candidate.
+- Uzupełniono [zbiór punktów do późniejszego materiału](materialy/PUNKTY_DO_SPOTKANIA.md) o kompromisy efekt-koszt, bez ustalania agendy lub terminu wystąpienia. Zaktualizowano plan i oznaczono wykonaną część opisową narracji M5.
+- Zapisano wymagania przenoszone do eksperymentu nowej linii: wspólny kontekst, własny baseline i kontrola przebudowy, wykonalne obiegi, porównywalny budżet, jawne przeniesienie parametrów i ograniczenie wniosków bez popytu.
+
+Decyzje:
+
+- Nie wybrano jednej najlepszej interwencji z odrębnych modeli, zakresów i kosztów. Holding60 reference zmniejsza agregat sigma_e 179 opisowo o 12,44% przy +1,9647 h dodatkowego postoju pojazdów dziennie i +30,586 s mediany czasu kursu. To przykład kompromisu, nie wyznaczone optimum; procent jest ilorazem poziomów, bez osobnego CI procentowej zmiany.
+- Historyczny reset 83,6% z M1 to redukcja ilorazu median opóźnień w wybranych parach, nie empiryczny efekt dodania rezerwy ani procent każdego kursu. Wyniki historycznego algebraicznego zapasu nie są promowane do wykonalnej interwencji.
+- Synteza korzysta z istniejących wyników. Nie wykonano nowego fitu, symulacji, promocji lub refitu po ocenie; zakończenie narracji nie oznacza pełnej walidacji city-wide ani usunięcia ograniczeń jakości predykcji.
+
+Sprawdzone:
+
+- Migawki ośmiu analiz/eksperymentów oraz historyczny report.txt resetu, SHA manifestów i tabel, klucze kontrastów i zakresów; 52 wartości liczbowe syntezy sprawdzone względem wybranych rekordów, 23 lokalne odnośniki z kotwicami i fizyczne akapity Markdown poprawne.
+- Jednostki: sekundy/3600 dla godzin postoju, osobno godziny jazdy i zajęcie bloków; opisowe procenty z wartości bazowej i wariantu. Nie odejmowano granic odrębnych CI i nie sumowano różnych jednostek kosztu.
+- Lokalny audyt w data/processed/scenarios/m5-synthesis-20261105-v1: evidence.json, checks.json, skrypty i logi. Zmiany dotyczą wyłącznie dokumentacji; nie powtarzano testów symulacji.
+
+Otwarte / dalej:
+
+- Publikacja syntezy zatwierdzona 05.11.2026, PR do main. S6 (#75) pozostaje do przedyskutowania i zaprojektowania: cel relacji, konkretna trasa, częstotliwość, budżet i wspólny kontekst modelu wymagają ustalenia przed uruchomieniem efektów. Pełne M6 i Unity pozostają oddzielne.
 
 ## 2026-11-04 - korekta ilustracji i zbiór punktów do materiału (M5, PR #79)
 

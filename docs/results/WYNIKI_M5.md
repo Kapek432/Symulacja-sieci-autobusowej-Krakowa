@@ -1,5 +1,9 @@
 # Wyniki M5 — scenariusze
 
+## Synteza M5 - 05.11.2026
+
+[Efekty, koszty i granice wniosków](M5_SYNTEZA.md) zbierają odpowiedzi z wykonanych analiz. Zweryfikowano źródła tabel S3, obu kontekstów S4/S5 oraz C4/kaskad/interakcji i definicję historycznego resetu pętli. Holding60 w reference daje opisowo -12,44% agregatu sigma_e 179 przy +1,9647 h dodatkowego postoju dziennie i +30,586 s mediany czasu kursu; zwiększenie częstotliwości skraca W kosztem zasobów i innych miar. To odrębne eksperymenty, więc nie wyznaczono wspólnego rankingu lub optimum. S1-S3 pozostają historycznymi kontekstami z jawnymi ograniczeniami; ich dawnych wniosków nie promujemy do nowej walidacji operacyjnej. Uzupełniono [zbiór punktów](../materialy/PUNKTY_DO_SPOTKANIA.md), bez ustalania zakresu spotkania. Poniższe wpisy zachowują historyczne wyniki i ówczesny stan prac.
+
 ## Stan #35 i materiał spotkania (02.11.2026)
 
 [Analiza zbijania #35](M5_35_ZBIJANIE.md) wykonana: 2520 zaplanowanych przebiegów SimPy, korytarz/179, oba gamma_scope, trzy dni i N=30. 1077 kompletnych trajektorii, 1443 jawnie poza inżynierską domeną opóźnienia jednej doby. Na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221, bliskie pary 0,028%->0,225%; korytarz przy 0.01 ma po 2/90 przekroczenia. Silne sprzężenie najczęściej unieważnia model; brak realistycznego progu jest wynikiem. CI sparowane, bez uśredniania tylko poprawnej części nieważnych wariantów. 742 testy, kontrola fizycznych zegarów/C1 i odtwarzalności. [Zbiór punktów do późniejszego materiału na spotkanie](../materialy/PUNKTY_DO_SPOTKANIA.md) łączy #33-#35 i pokaz Mareya; #36 częściowo, Unity/koszty końcowej syntezy/nowa linia pozostają osobno. Poniższe wpisy są historią wcześniejszych etapów, z ich ówczesnym stanem.
