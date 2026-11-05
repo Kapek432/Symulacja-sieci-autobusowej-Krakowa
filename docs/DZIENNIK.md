@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-05 - wyszukiwanie planowych podróży z przesiadkami (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj planowe wyszukiwanie podrozy z przesiadkami.
+
+Zrobione:
+- JourneyRouter i earliest_journey zachowują niedominowane etykiety czasu, marszu i przejazdów oraz tożsamość poprzedniego kursu, gdy wymaga tego reguła. Wynik ma pełne składniki walk/wait/ride i jawny brak połączenia.
+
+Decyzje:
+- Indeks odjazdów i pamięć dojść są wielokrotnego użytku. Reguły przesiadek dziedziczą się ze stacji nadrzędnej, bez tworzenia dojścia; zgodnie z GTFS wybierana jest najbardziej swoista reguła, a równorzędna niejednoznaczność daje błąd. Nie wnioskujemy pozostania w pojeździe z block_id.
+
+Sprawdzone:
+- RED/GREEN, 29 testów pakietu: granica bufora i spóźnienie 1 s, maksimum przejazdów, zakazy pickup/dropoff/transfer, minima i swoistość reguł, rodzic stacji, późniejsze etykiety z mniejszym marszem lub liczbą przesiadek, niezależny przegląd małej sieci, remisy i suma składników. Polecenie: uv run pytest tests/journeys -q.
+
+Otwarte / dalej:
+- Zamrożenie wejść, runner i raport; brak realnego grafu i części archiwów blokuje pełny wynik dla Krakowa.
+
 ## 2026-11-05 - jawny graf dojść i limity podróży (#83)
 
 **Kto:** Kacper Lipiec

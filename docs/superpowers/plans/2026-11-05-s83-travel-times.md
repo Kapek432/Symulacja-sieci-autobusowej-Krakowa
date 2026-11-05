@@ -58,11 +58,11 @@
 
 ### Task 3: Najwcześniejszy przyjazd z ograniczeniami
 
-- [ ] Napisać tests/journeys/test_router.py: przesiadka dokładnie na granicy bufora i spóźniona o 1 s; do 3 przejazdów; pickup/dropoff i transfer_type=3; minimum transfers.txt większe niż 60 s; brak bezpłatnej przesiadki po block_id; dojście bez przejazdu; horyzont 120 min; deterministyczny remis i suma marsz+czekanie+jazda.
-- [ ] Dodać przypadek, w którym wcześniejszy stan zużywa 1900 m, późniejszy 100 m i tylko późniejszy może skończyć przy limicie 2000 m; późniejsza etykieta ma pozostać. Dodać analogiczny limit liczby przejazdów.
-- [ ] Potwierdzić niepowodzenie testów, następnie zaimplementować earliest_journey. Stan obejmuje węzeł, czas, wykorzystany marsz, liczbę przejazdów i informacje o poprzednim kursie/słupku niezbędne do reguł transfers. Dominacja tylko przy zgodnym stanie istotnym dla przyszłych przesiadek. Oczekiwanie zawiera bufory; pobyt w pojeździe obejmuje postoje wewnątrz kursu.
-- [ ] Porównać wyniki małych grafów z niezależnym wyliczeniem dopuszczalnych kombinacji kursów i dojść, w tym z dodatkowym kursem niepogarszającym wyniku.
-- [ ] Dziennik, M5 i commit (feat) dodaj planowe wyszukiwanie podrozy z przesiadkami.
+- [x] Napisać tests/journeys/test_router.py: przesiadka dokładnie na granicy bufora i spóźniona o 1 s; do 3 przejazdów; pickup/dropoff i transfer_type=3; minimum transfers.txt większe niż 60 s; brak bezpłatnej przesiadki po block_id; dojście bez przejazdu; horyzont 120 min; deterministyczny remis i suma marsz+czekanie+jazda.
+- [x] Dodać przypadek, w którym wcześniejszy stan zużywa 1900 m, późniejszy 100 m i tylko późniejszy może skończyć przy limicie 2000 m; późniejsza etykieta ma pozostać. Dodać analogiczny limit liczby przejazdów.
+- [x] Potwierdzić niepowodzenie testów, następnie zaimplementować earliest_journey. Stan obejmuje węzeł, czas, wykorzystany marsz, liczbę przejazdów i informacje o poprzednim kursie/słupku niezbędne do reguł transfers. Dominacja tylko przy zgodnym stanie istotnym dla przyszłych przesiadek. Oczekiwanie zawiera bufory; pobyt w pojeździe obejmuje postoje wewnątrz kursu.
+- [x] Porównać wyniki małych grafów z niezależnym wyliczeniem dopuszczalnych kombinacji kursów i dojść, w tym z dodatkowym kursem niepogarszającym wyniku.
+- [x] Dziennik, M5 i commit (feat) dodaj planowe wyszukiwanie podrozy z przesiadkami.
 
 ### Task 4: Zamrożenie źródeł i runner sparowanych wariantów
 

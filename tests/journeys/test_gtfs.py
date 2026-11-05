@@ -105,3 +105,27 @@ def test_driver_request_requires_explicit_policy(tmp_path):
     imported = load_feed(path, "T", *bounds(), allow_driver_request=True)
     assert imported.trips[0].stops[0].pickup
     assert imported.sources[0]["allow_driver_request"] is True
+
+
+def test_parent_station_is_preserved_and_minimum_transfer_is_required(tmp_path):
+    path = feed(tmp_path)
+    with zipfile.ZipFile(path) as z:
+        tables = {n: z.read(n) for n in z.namelist()}
+    tables["stops.txt"] = (
+        b"stop_id,stop_name,stop_lat,stop_lon,parent_station,location_type\np,Station,50,20,,1\na,A,50,20,p,0\nb,B,50.01,20,,0\n"
+    )
+    tables["transfers.txt"] = b"from_stop_id,to_stop_id,transfer_type\np,b,\n"
+    with zipfile.ZipFile(path, "w") as z:
+        for n, raw in tables.items():
+            z.writestr(n, raw)
+    data = load_feed(path, "T", *bounds())
+    assert data.stops["T:a"].parent_station == "T:p"
+    assert data.transfer_rules[0].kind == 0
+    with zipfile.ZipFile(path) as z:
+        tables = {n: z.read(n) for n in z.namelist()}
+    tables["transfers.txt"] = b"from_stop_id,to_stop_id,transfer_type\np,b,2\n"
+    with zipfile.ZipFile(path, "w") as z:
+        for n, raw in tables.items():
+            z.writestr(n, raw)
+    with pytest.raises(ValueError):
+        load_feed(path, "T", *bounds())

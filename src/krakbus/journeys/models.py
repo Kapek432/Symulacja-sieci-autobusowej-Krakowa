@@ -14,6 +14,7 @@ class Stop:
         lat: Szerokość geograficzna w stopniach WGS84.
         lon: Długość geograficzna w stopniach WGS84.
         code: Kod słupka ze źródła, bez domniemania równoważności.
+        parent_station: Identyfikator rodzica do dziedziczenia reguł, nie dojść.
     """
 
     stop_id: str
@@ -21,6 +22,7 @@ class Stop:
     lat: float
     lon: float
     code: str = ""
+    parent_station: str = ""
 
 
 @dataclass(frozen=True)
@@ -162,3 +164,75 @@ class Limits:
                 raise ValueError(f"Niepoprawny limit {key}")
         if self.walking_speed_m_s <= 0 or self.horizon_s <= 0:
             raise ValueError("Prędkość i horyzont muszą być dodatnie")
+
+
+@dataclass(frozen=True)
+class Leg:
+    """Zapisuje jeden składnik czasu i ścieżki podróży.
+
+    Attributes:
+        kind: walk, wait albo ride; postoje wewnątrz kursu należą do ride.
+        from_node: Początek składnika.
+        to_node: Koniec składnika.
+        start_s: Początek w sekundach epoki UTC.
+        end_s: Koniec w sekundach epoki UTC.
+        distance_m: Długość marszu [m], zero dla pozostałych składników.
+        trip_id: Źródłowy kurs dla ride.
+        route_id: Źródłowa linia dla ride.
+    """
+
+    kind: str
+    from_node: str
+    to_node: str
+    start_s: float
+    end_s: float
+    distance_m: float = 0
+    trip_id: str = ""
+    route_id: str = ""
+
+
+@dataclass(frozen=True)
+class Journey:
+    """Zapisuje połączenie lub jawny brak połączenia w ograniczeniach.
+
+    Attributes:
+        status: found albo no_connection, bez zastępczego czasu podróży.
+        departure_s: Chwila rozpoczęcia dojścia [sekundy epoki UTC].
+        arrival_s: Dotarcie do celu [sekundy epoki UTC], None dla braku połączenia.
+        legs: Kolejne dojścia, oczekiwania i przejazdy.
+    """
+
+    status: str
+    departure_s: float
+    arrival_s: float | None
+    legs: tuple[Leg, ...] = ()
+
+    @property
+    def total_s(self) -> float | None:
+        """Zwraca całkowity czas [s] lub None dla braku połączenia."""
+        return None if self.arrival_s is None else self.arrival_s - self.departure_s
+
+    @property
+    def walk_s(self) -> float:
+        """Zwraca łączny czas marszu [s]."""
+        return sum(v.end_s - v.start_s for v in self.legs if v.kind == "walk")
+
+    @property
+    def walk_m(self) -> float:
+        """Zwraca łączną długość marszu [m]."""
+        return sum(v.distance_m for v in self.legs if v.kind == "walk")
+
+    @property
+    def wait_s(self) -> float:
+        """Zwraca czas oczekiwania wraz z buforami [s]."""
+        return sum(v.end_s - v.start_s for v in self.legs if v.kind == "wait")
+
+    @property
+    def ride_s(self) -> float:
+        """Zwraca czas w pojazdach, także postoje wewnątrz kursu [s]."""
+        return sum(v.end_s - v.start_s for v in self.legs if v.kind == "ride")
+
+    @property
+    def transfers(self) -> int:
+        """Zwraca liczbę przesiadek bez pierwszego wsiadania."""
+        return max(0, sum(v.kind == "ride" for v in self.legs) - 1)

@@ -162,3 +162,5 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: ścisły importer A/M/T z przestrzeniami nazw, kalendarzami, datami usług i jawną polityką obsługi typu 3. Testy syntetyczne i rzeczywiste T przeszły; brakujące historyczne źródła i reszta porównania nadal otwarte.
 
 - [x] #83: skierowany graf jawnych dojść i zweryfikowane limity z konfiguracji; rzeczywiste pokrycie piesze nadal do pozyskania i sprawdzenia.
+
+- [x] #83: planowy router wieloetykietowy z limitami marszu/przesiadek, flagami i regułami GTFS, rozbiciem czasu oraz niezależnym sprawdzeniem małej sieci. Pełny przebieg nadal czeka na komplet źródeł i graf rzeczywisty.

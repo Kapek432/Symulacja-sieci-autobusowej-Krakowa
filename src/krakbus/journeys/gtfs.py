@@ -154,8 +154,21 @@ def load_feed(
             raise ValueError("Niepoprawne współrzędne słupka")
         sid = prefix(row.stop_id)
         result_stops[sid] = Stop(
-            sid, row.stop_name, lat, lon, getattr(row, "stop_code", "")
+            sid,
+            row.stop_name,
+            lat,
+            lon,
+            getattr(row, "stop_code", ""),
+            prefix(row.parent_station) if getattr(row, "parent_station", "") else "",
         )
+    for stop in result_stops.values():
+        seen = set()
+        node = stop.stop_id
+        while node:
+            if node in seen or node not in result_stops:
+                raise ValueError("Błędna hierarchia słupków")
+            seen.add(node)
+            node = result_stops[node].parent_station
     records = []
     trip_data = trips.set_index("trip_id")
     # Kalendarz obejmuje także wcześniejsze daty z godzinami ponad 24:00.
@@ -199,7 +212,9 @@ def load_feed(
                 "to_stop_id"
             ] not in set(stops.stop_id):
                 raise ValueError("Nieznany słupek przesiadki")
-            kind = int(row["transfer_type"])
+            kind = int(row["transfer_type"] or 0)
+            if kind == 2 and not row.get("min_transfer_time"):
+                raise ValueError("Brak wymaganego minimum przesiadki")
             minimum = float(row.get("min_transfer_time") or 0)
             if kind not in [0, 1, 2, 3] or not math.isfinite(minimum) or minimum < 0:
                 raise ValueError("Nieobsługiwana reguła przesiadki")
