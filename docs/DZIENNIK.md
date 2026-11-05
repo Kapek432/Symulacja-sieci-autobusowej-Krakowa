@@ -34,7 +34,9 @@ Zasady:
 ## 2026-11-05 - przygotowanie S6 do PR
 
 **Kto:** Kacper Lipiec
-**Commity:** `2e273f3d` - implementacja i testy; `f79de28f` - wyniki i dokumentacja.
+**Commity:** `2e273f3d` - implementacja i testy; `f79de28f` - wyniki i dokumentacja; `75aec24a` - scalenie aktualnego main.
+
+**PR:** [#81](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/81) do main, powiązany z #75.
 
 Zrobione:
 - Na polecenie użytkownika przygotowano publikację S6 na gałęzi feature/75-new-line-audit. Scalono main po PR #80, zachowując syntezę M5 i komplet wpisów oraz wyników S6.
@@ -46,7 +48,7 @@ Sprawdzone:
 - 807 testów, lint i formatowanie; zgodny smoke/full i wznowienie zachowujące 580 plików opisano w [wynikach S6](results/M5_S6_NOWA_LINIA.md). Przed wypchnięciem ponowiono kontrole na scalonym drzewie.
 
 Otwarte / dalej:
-- Przegląd PR do main. Decyzja o scaleniu pozostaje po stronie użytkownika.
+- PR #81 otwarty do main; branch wypchnięty, 807 testów zaliczonych po scaleniu main. Decyzja o scaleniu PR pozostaje po stronie użytkownika.
 
 ## 2026-11-05 - implementacja i kontrole S6
 
