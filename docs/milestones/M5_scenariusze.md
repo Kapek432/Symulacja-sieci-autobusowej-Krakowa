@@ -122,3 +122,17 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 ### Ukończenie analizy #35 - zakres ważności interakcji
 
 [Pełne wyniki](../results/M5_35_ZBIJANIE.md): na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221 i udział bliskich par 0,028%->0,225%. Korytarz przy 0.01 ma po 2/90 przekroczenia domeny w obu scope; od 0.05 odrzucenia dominują. Nie liczymy średnich z wybranych poprawnych replikacji nieważnego wariantu i nie ogłaszamy krytycznej gamma. Bank i modele pozostają zamrożone; 742 testy regresji, dodatkowe kontrole chronologii, SHA i wznowienia. #35 na GitHubie pozostaje otwarte do scalenia przyszłego PR. Finalny pokaz jest z Pythona, bez rozszerzenia Unity i bez wykonania #75.
+
+## S6 - kandydaci nowej linii, audyt 05.11.2026
+
+- [x] Audyt uzgodnionych kandydatów: Bronowice Małe przez Miasteczko AGH do Areny i z przedłużeniem do Czyżyn Dworca. [Przebiegi, czasy, pokrycie i ograniczenia](../audits/S6_MIASTECZKO_ARENA.md). Wariant do Areny ma ciągłe fragmenty dawców 199/124, lecz brak dobrych obserwacji pierwszego odcinka i zmiany historycznej trasy 124 wymagają decyzji w projekcie. Przedłużenie obejmuje odcinki z wyłącznie nocnym wsparciem, więc nie jest gotowym planem dziennym.
+- [x] Przyjąć konkretny przebieg obu kierunków i terminale, godziny, wspólny kontekst modelu i budżet oraz sposób przeniesienia parametrów; [protokół](../experiments/M5_S6_PROTOKOL.md) zapisany przed wynikami.
+- [x] Wykonać plany modelowe i trzy warianty porównania, zachowując oryginalne obiegi, N=30/dzień, niepewność i bilans zasobów. [Wyniki](../results/M5_S6_NOWA_LINIA.md). Nie zamykano #75; wynik modelu nie jest oceną popytu lub formalnym zatwierdzeniem linii.
+
+- [x] Wybór użytkownika po kontroli terminali: Przybyszewskiego - Miasteczko AGH - Arena, po 21 przystanków/kierunek, dawcy 139/124.
+- [x] Przyjąć [projekt S6](../superpowers/specs/2026-11-05-s6-agh-arena-design.md), następnie wdrożyć i zweryfikować plany, smoke oraz pełne porównanie. Ustawienia 7-19, 15 min i wrażliwość 10/20 min zaakceptowano 05.11.2026.
+
+- [x] Akceptacja projektu S6 przez użytkownika 05.11.2026: 7-19, podstawowy odstęp 15 min, wrażliwość 10/20 min, kontrola kosztów i modeli. [Plan implementacji](../superpowers/plans/2026-11-05-s6-agh-arena.md) zapisany do przeglądu; kod i eksperyment nie zostały jeszcze wykonane.
+
+- [x] Implementacja S6: profile, rozkłady i obiegi osobnej floty, budżetowe wzmocnienie dawców, wspólne losowania i metryki relacji. [Protokół](../experiments/M5_S6_PROTOKOL.md). Regresje przeglądu i pełne testy wykonane; końcowe uruchomienia i raport pozostają osobnymi punktami odbioru.
+- [x] Ukończyć zgodny smoke po przeglądzie, full N=30/dzień, wznowienie i [końcowy raport S6](../results/M5_S6_NOWA_LINIA.md): 1170 realizacji, 807 testów, 580 plików partycji zachowanych po wznowieniu.

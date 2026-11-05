@@ -1,0 +1,6 @@
+{
+  "evaluation_snapshot_sha256": "5ac134f53fa349e584dc2983774532e904a6c8ebfebb6027ddf8114f710df6ba",
+  "design_sha256": "a2ee0f51255743724cc2176e5c8508e7ad4b6f4f13cd624a82b43374d3d09388",
+  "figure_sha256": "c1abba08e7ffbab0b0e7ead8a9c7fc53adaa286b675f18b377649e90b8dcd9d9",
+  "method": "stop coordinates joined as diagram, not road geometry"
+}

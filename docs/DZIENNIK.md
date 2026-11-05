@@ -31,6 +31,71 @@ Zasady:
 
 ---
 
+## 2026-11-05 - implementacja i kontrole S6
+
+**Kto:** Kacper Lipiec
+**Commity:** `2e273f3d` - implementacja, konfiguracja, protokół i testy S6.
+
+Zrobione:
+- Wdrożono profile dawców, rozkład nowej linii, osobną flotę, dobór kosztu wzmocnienia 139/124, wspólne losowania, metryki OD, audyt/smoke/full ze wznowieniem oraz raport. [Protokół wykonawczy](experiments/M5_S6_PROTOKOL.md) i [plan](superpowers/plans/2026-11-05-s6-agh-arena.md).
+- Niezależny przegląd wskazał cztery istotne braki; wszystkie odtworzono testami przed poprawieniem: zgodność JSON bramki full, obrót z postojem początkowym, zrealizowane czasy przejazdu i pełne zestawienia raportu.
+
+Decyzje:
+- Wyszukiwanie budżetu wykonuje się na podzbiorze dawców, a wybrany plan jest dopisywany do pełnego baseline. Koszt zależy wyłącznie od oddzielnych bloków dodatków, więc ograniczenie kopii oryginalnej sieci nie zmienia celu.
+- Profile postoju wybieramy według przyjazdu, jazdy według planowego odjazdu. Bank losowań ma jawny słownik krawędzi, aby nowe segmenty nie przesuwały oryginalnego pola u. Nie deklarujemy legalności uruchomienia rzeczywistej linii.
+
+Sprawdzone:
+- Pełny zestaw po poprawkach i dodatkowej regresji bramki full: 807 testów zaliczonych; lint i format sprawdzone.
+- Audyt s6-plan-audit-v2: wariant co 15 min daje 96 kursów, 7 bloków i 82,3917 dodatkowych zajętych pojazdogodzin/dzień. Wzmocnienie 139/124 ma 69 kursów, 9 bloków i 82,8583 h; rozbieżność około 0,5664%. Wszystkie 9 planów wzmocnienia w tolerancji 5%.
+- Pierwszy smoke s6-smoke-v1 ukończył trzy dni; maksymalna różnica oryginalnych trajektorii 0 s. Po poprawkach przeglądu s6-smoke-v2 ukończył trzy dni z różnicą 0 s; ukończono zgodny full s6-full-v1 i raport. Podstawowa oferta co 15 min daje W około 7,750 / 7,559 min na pełnej relacji, przy braku bezpośrednich odjazdów baseline w badanym zbiorze. Cztery wspólne podrelacje mają większe oszacowane redukcje W niż wzmocnienie pełnych dawców, które obsługuje także inne relacje.
+
+Otwarte / dalej:
+- Pełny eksperyment i wznowienie zakończone: 90 jednostek dzień/replikacja, 1170 logicznych realizacji, zero naruszeń chronologii i zero zmiany oryginalnych trajektorii; wszystkie 580 plików partycji bez zmiany treści i mtime. [Wyniki, CI i ograniczenia](results/M5_S6_NOWA_LINIA.md). Użytkownik zlecił commit, push i PR do main. Kod i wyniki są gotowe do przeglądu; #75 zostanie powiązane z PR.
+
+## 2026-11-05 - wybór terminalu i projekt nowej linii (S6)
+
+**Kto:** Kacper Lipiec
+**Commity:** `2e273f3d` - implementacja przyjętego projektu; dokumentacja i wyniki na gałęzi feature/75-new-line-audit.
+
+Zrobione:
+- Zapisano wybór użytkownika Przybyszewskiego - Miasteczko AGH - Arena i [projekt eksperymentu](superpowers/specs/2026-11-05-s6-agh-arena-design.md) zaakceptowany następnie przez użytkownika; uzupełniono audyt, plan, kamień milowy i punkty do dokumentu.
+
+Decyzje:
+- Start na historycznym terminalu 139 zamiast przelotowych słupków Bronowic. Dwa kierunki po 21 przystanków z fragmentów 139/124. Godziny, odstępy i modele zostały zaakceptowane przez użytkownika wraz z projektem.
+
+Sprawdzone:
+- Odczyt lokalnego audytu s6-przybyszewskiego-audit-20261105-v1: 6595 dobrych par / 8089 planowych, 40/40 pozycji z niezerowym wsparciem. short-plan-times.csv: 24 kompletne i 12 niekompletnych komórek, kompletne zakresy 40-42 / 37-39 min. Nie wykonano DES ani nowych fitów.
+
+Otwarte / dalej:
+- Użytkownik zaakceptował projekt 05.11.2026; zapisano [plan implementacji](superpowers/plans/2026-11-05-s6-agh-arena.md) do przeglądu. Dalej implementacja, smoke i zamrożenie przed pełnym porównaniem. #75 pozostaje otwarte.
+
+## 2026-11-05 - audyt linii przez Miasteczko AGH i Arenę (S6, #75)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `2e273f3d` - późniejsza implementacja S6; audyt i jego ślad na gałęzi feature/75-new-line-audit, baza rozpoznania main e7b3eb0a. Synteza M5 została dostarczona osobno w PR #80.
+
+Zrobione:
+
+- Wykonano uzgodniony audyt wariantu Bronowice Małe-Miasteczko AGH-Arena i przedłużenia do Czyżyn Dworca. [Pełny audyt](audits/S6_MIASTECZKO_ARENA.md), schemat przystanków, aktualizacja planu, checklisty S6 i zbioru punktów.
+- Sprawdzono połączenie fragmentów dawców 199/124 na tych samych słupkach Placu Inwalidów i osobne przebiegi obu kierunków. Wariant do Areny ma 24/26 przystanków; planowy szacunek na kompletnych komórkach wynosi 48-50/45-47 min, bez prognozy rzeczywistego czasu jazdy.
+- Odczytano pięć dni calib przez kanoniczne normalize i sprawdzono dobry odjazd oraz przyjazd bezpośredniego następnego przystanku. Dla 48 pozycji krawędzi: 7539 dobrych par na 9784 planowe przejazdy; 47 pozycji z dodatnim wsparciem.
+
+Decyzje:
+
+- Wariant do Areny ma lepszą podstawę do dalszego projektu. Odcinek Bronowice Małe-Zarzecze dawcy 199 ma 0 dobrych par na 215 planowych przejazdów, a dodatkowa linia 164 daje tylko jedną parę. Dwie krawędzie powrotu 124 mają plan w jednym dniu calib i brak w 06/08.10; braki pozostają jawne zamiast imputacji zerem.
+- Przedłużenie do Czyżyn wymaga wyboru stanowisk przy Arenie oraz dziennego wsparcia. Pełny historyczny słownik nazw daje około 8 min wag grafu w obu kierunkach, ale kluczowe krawędzie pochodzą tylko z nocnej 662 i innych słupków niż terminal wariantu A. Nie dopisano ich jako gotowego dziennego rozkładu.
+- Najkrótszy graf był diagnostyką, nie gotową trasą uliczną. Wstępny słownik Unity zastąpiono pełnym stops.parquet właściwej migawki. Rejestr ma modele 199/124, ale brak własnej kalibracji nowej linii i reguła przeniesienia parametrów pozostają do projektu.
+
+Sprawdzone:
+
+- Integralność migawki sieci i rejestru, 48 skierowanych krawędzi dawców, zgodność punktów zszycia, liczebności pokrycia i źródła grafiki. 24 kompletne komórki czasu; 12 niekompletnych zachowano z NaN i liczbą brakujących krawędzi. 12 lokalnych odnośników poprawnych, akapity bez fizycznego zawijania, git diff --check bez uwag.
+- Lokalny katalog data/processed/scenarios/s6-route-audit-20261105-v1 zawiera skrypty, wyniki, źródłowe SHA, logi i checks.json. Schemat położeń przystanków sprawdzono wizualnie; nie jest zweryfikowanym przebiegiem po ulicach. Nie zmieniono kodu produkcyjnego, nie wykonywano fitu, DES ani regresji symulacji.
+
+Otwarte / dalej:
+
+- #75 pozostaje otwarte. Przed implementacją przyjąć dokładny przebieg, terminale i przejazdy, dni i kontekst modelu, obsługę braków oraz budżet. Porównanie wymaga obecnej oferty, nowej linii i wzmocnienia istniejących połączeń, z kontrolą przebudowy i jawnymi zasobami. Audyt nie jest wynikiem poprawy oferty ani prognozą popytu.
+
 ## 2026-11-04 - korekta ilustracji i zbiór punktów do materiału (M5, PR #79)
 
 **Kto:** Kacper Lipiec
