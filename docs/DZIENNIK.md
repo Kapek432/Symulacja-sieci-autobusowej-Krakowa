@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-05 - rozpoczęcie rozpoznania historycznych rozkładów dla #83
+
+**Kto:** Kacper Lipiec
+**Commity:** lokalne zmiany dokumentacyjne na feature/75-new-line-audit, przed commitem.
+
+Zrobione:
+- [Rozpoznanie źródeł](audits/S83_ZRODLA_ROZKLADOW.md): osiem lokalnych archiwów A, dwa pobrane historyczne T oraz lista braków do pełnego porównania podróży.
+
+Decyzje:
+- Użytkownik wybrał zachowanie 06/08/14.10 i uzupełnianie archiwów. Nie zastępujemy brakującego historycznego źródła listopadowym rozkładem. Odniesienie powinno uwzględnić również zestaw M, bez cichego pomijania części autobusów.
+
+Sprawdzone:
+- CRC obu ZIP T, typy linii (25 o route_type=900), kalendarze i wyjątki: 3710 aktywnych kursów 08.10 w wydaniu z 08.10 oraz 3710 kursów 14.10 w wydaniu pobranym 13.10. Żaden z tych plików nie daje aktywnych kursów dla 06.10.
+- Metadane i SHA w data/processed/scenarios/s83-source-recon-20261105-v1; manifest SHA cc5fb8a6cdc7e52ffe0ba886e419ee1658367ed75d003ab508defc6546d37181. Bez zmian kodu produkcyjnego, DES i zamrożonych danych S6.
+
+Otwarte / dalej:
+- T dla 06.10, historyczne M i dojścia piesze pozostają otwarte; próba adresu archiwum 06.10 zwróciła 403. Użytkownik wybrał trzy relacje w obu kierunkach. [Projekt protokołu](superpowers/specs/2026-11-05-s83-travel-times-design.md) jest po przeglądzie wykonawczym, do akceptacji przed implementacją; uzupełniono etykiety routingu, rachunek budżetu i wcześniejsze daty usług. Dane nadal nie są kompletem wejść do wyników pasażerskich.
+
 ## 2026-11-05 - wspólna gałąź rozwinięć S6 i roboczy PR #81
 
 **Kto:** Kacper Lipiec

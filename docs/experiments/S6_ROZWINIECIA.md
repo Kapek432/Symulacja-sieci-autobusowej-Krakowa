@@ -60,3 +60,7 @@ Audyt #82: uzupełniono wszystkie 20 relacji via-way dla geometrii 14.10, zachow
 ## Wspólna gałąź i PR
 
 Decyzja użytkownika z 05.11.2026: bazowy S6 oraz dalsze prace #82/#83/#84 zbieramy na gałęzi feature/75-new-line-audit w istniejącym PR #81. Nie tworzymy osobnego PR dla audytu #82. PR pozostaje roboczy w trakcie prac; końcowy opis, walidację i gotowość do scalenia aktualizujemy po zakończeniu uzgodnionego zakresu. Zamrożone wyniki S6-v1 nadal zachowują odrębną tożsamość od późniejszych wariantów.
+
+## Rozpoznanie źródeł #83
+
+Użytkownik wybrał zachowanie 06/08/14.10 i uzupełnianie archiwów. [Rozpoznanie źródeł](../audits/S83_ZRODLA_ROZKLADOW.md): pobrano i sprawdzono dwa historyczne zestawy T dla 08 i 14.10, po 25 linii i 3710 aktywnych kursów w odpowiednich dniach. Brakuje potwierdzonego T dla 06.10 i historycznego M; porównanie całej oferty jeszcze nie może być uruchomione. Bez mieszania z listopadowymi danymi i bez zmiany S6-v1.
