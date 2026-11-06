@@ -178,3 +178,5 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: pozyskano brakujące T06 i wybrano właściwsze M z 13.10 dla 14.10. CRC, SHA, kalendarze i jednolity import T/M dla wszystkich trzech dni sprawdzone; normalizacja A/M/T i rzeczywisty graf pieszy nadal otwarte.
 
 - [x] #83: przygotowano dziewięć rzeczywistych ofert A/M/T z przypiętych planów S6, źródłowymi flagami, kontrolą przecięcia i budżetu oraz jawną dodatkową definicją 17840. [Audyt normalizacji](../audits/S83_NORMALIZACJA_OFERT.md); pełny graf i wynik podróży nadal otwarte.
+
+- [x] #83: sprawdzono pokrycie wycinków OSM względem trzech ofert i ustalono kandydatów przy punktach kontrolnych. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).

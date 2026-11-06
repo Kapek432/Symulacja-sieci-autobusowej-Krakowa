@@ -46,3 +46,22 @@ uv run pytest tests/journeys/test_walk_audit.py -q
 ```
 
 Do zamknięcia etapu pozostają: rzeczywiste przyłączenia punktów/słupków, kontrola barier i poziomów (szczególnie Dworzec), model obszarów i chodników przy jezdni, pokrycie przesiadek poza obecnym bbox oraz zgodny komplet historycznych GTFS. Dopiero potem można ustawić audits.walking=true i zamrozić pełny protokół.
+
+## Kontrola pokrycia względem znormalizowanych ofert
+
+Porównano trzy historyczne wycinki OSM z ofertami 15-minutowymi z `s83-prepared-offers-20261106-v2`. Licznik obejmuje unikalne identyfikatory z przestrzenią nazw, użyte w co najmniej jednym kursie zapisanym w wariancie nowej linii. Obejmuje cały plan A dnia oraz M/T z horyzontu zapytań. Granice sprawdzono na współrzędnych słupków.
+
+- 06.10: 3259 z 4036 słupków poza wycinkiem, w tym 2543 A, 519 M i 197 T.
+- 08.10: 3263 z 4042 poza wycinkiem, w tym 2547 A, 519 M i 197 T.
+- 14.10: 3262 z 4038 poza wycinkiem, w tym 2546 A, 519 M i 197 T.
+
+Liczby mierzą zasięg danych względem całych ofert. Żeby wyznaczyć wymagane pokrycie dla eksperymentu, trzeba wskazać słupki możliwe do użycia w relacjach przy zadanych limitach czasu, marszu i przesiadek. Lokalna sonda `probe_point_coverage.py` znajduje się przy plikach audytu OSM z 06.10. Kandydatów wyszukano w promieniu 30 m od punktów, stosując lokalne przybliżenie odległości płaskiej.
+
+## Sprawdzone punkty i ograniczenia przyłączeń
+
+- Arena: wejście nr 1 (n3653156391) jest pierwszym węzłem chodnika w360765706 we wszystkich trzech zapisach OSM. Następny węzeł n3654690244 leży ok. 21,6 m od wejścia i łączy się z chodnikiem w360924306. Przyjęto go jako zewnętrzny punkt kontrolny audytu. Osiągalność w odległości do 1000 m po istniejącym grafie kandydackim wynosi odpowiednio 2082, 2082 i 2084 węzły wraz z początkiem. Samo wejście pozostaje odcięte przez ogólną regułę audytu obiektów z tagiem entrance.
+- Klub Studio: n13752891115 jest wspólnym węzłem dróg pieszych w212760101 i w1502532458. Leży ok. 7,6 m od współrzędnych ze strony klubu. Do przyjęcia go jako początku podróży potrzebne jest potwierdzenie, że odpowiada właściwemu podejściu do wejścia.
+- Przybyszewskiego 351-01: najbliższy znaleziony węzeł pieszy n8572163080 na w1361475325 dzieli od GTFS ok. 3,9 m. Dla Placu Inwalidów 7426 jest to n2427921957 na chodniku w1024822595, ok. 11,4 m. Obydwa kandydaty mają wychodzące krawędzie w grafie we wszystkich dniach. Do przyłączenia pozostaje kontrola właściwej strony jezdni i przebiegu między punktem GTFS a chodnikiem.
+- Dworzec 17840: najbliższy węzeł n2443511761, ok. 10,5 m od GTFS, należy do obszaru w603760836 na poziomie -1. W odległości ok. 11,9 m jest również węzeł n2443511763 użyty przez obszary poziomów -1 i 0. Potrzebna jest jawna trasa po właściwym poziomie oraz sprawdzenie przejścia pionowego. Odległość w rzucie nie rozstrzyga przyłączenia.
+
+Pełny protokół pozostaje otwarty. Następny krok to uzupełnienie pokrycia dla możliwych przesiadek oraz sprawdzenie łączników na mapie i według poziomów.

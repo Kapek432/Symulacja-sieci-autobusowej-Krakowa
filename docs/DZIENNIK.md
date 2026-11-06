@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-06 - kontrola pokrycia i punktów dojścia (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (docs) sprawdz pokrycie i punkty dojscia S83.
+
+Zrobione:
+- Porównano trzy wycinki historycznego OSM z rzeczywistymi ofertami. Wskazano zewnętrzny węzeł kontrolny Areny, kandydatów przy Studio i słupkach oraz konflikt poziomów przy Dworcu. [Wyniki](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+Decyzje:
+- Oparcie przyłączenia o najbliższy punkt wymaga sprawdzenia strony ulicy i poziomu. Na potrzeby audytu Arena ma punkt kontrolny na zewnętrznym chodniku.
+
+Sprawdzone:
+- Ponad 3200 słupków zapisanych w każdej ofercie znajduje się poza wycinkiem. Sprawdzono identyfikatory dróg, tagi i osiągalność po istniejących krawędziach we wszystkich dniach.
+
+Otwarte / dalej:
+- Wyznaczenie potrzebnego pokrycia dla możliwych podróży, weryfikacja łączników, zamrożenie punktów i obliczenia.
+
 ## 2026-11-06 - normalizacja rzeczywistych ofert A/M/T (#83)
 
 **Kto:** Kacper Lipiec
