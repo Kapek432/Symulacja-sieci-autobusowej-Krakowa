@@ -1,0 +1,45 @@
+# Przygotowanie ofert, bez zatwierdzenia grafu. 17840: jawna definicja hipotetycznej linii, nie dowód obsługi przed 12.10.
+schema: s83-preparation-v1
+s6_run: ../../data/processed/scenarios/s6-full-v1/run.json
+days:
+- '2026-10-06'
+- '2026-10-08'
+- '2026-10-14'
+sources:
+  '2026-10-06':
+    A:
+      path: ../../data/raw_A/static/GTFS_KRK_A_20261006_080916.zip
+      sha256: 9e9a62ed9826efe165c035e17d786ea32f76d91098ed7c68025a0da1c70d596a
+    T:
+      path: ../../data/processed/scenarios/s83-tram-oct06-20261106-v1/tram-oct06.zip
+      sha256: c70c93b71b51c5bb39c6da24c3d7518e6f9a7443027387e170d13fd6c39c1558
+    M:
+      path: ../../data/processed/scenarios/s83-archive-search-20261105-v1/M-oct05.zip
+      sha256: 300928e446d5a8f1fd04baae12a57349f335fb5c8765345faf85ae812cebb75f
+  '2026-10-08':
+    A:
+      path: ../../data/raw_A/static/GTFS_KRK_A_20261008_081112.zip
+      sha256: 23f8ee7e8fd7b527d1c7cb59185b3587b8a40e2fa7a0c860f47e4ab3276dfdc0
+    T:
+      path: ../../data/processed/scenarios/s83-source-recon-20261105-v1/tram-oct08.zip
+      sha256: be4d1553f48b9f474a3f79e2771b2b30f1c9e9aa9355b30cd6183fa34cb1ca89
+    M:
+      path: ../../data/processed/scenarios/s83-archive-search-20261105-v1/M-oct08.zip
+      sha256: 98015aa38c8f7d42b6630c5bc8f7317d931f639c632e58dd0b141df7d3de1f80
+  '2026-10-14':
+    A:
+      path: ../../data/raw_A/static/GTFS_KRK_A_20261012_123022.zip
+      sha256: 1dda9ab3ee73d929f413cc29663107af8042b891ebd6abafee38b4d6961c4c55
+    T:
+      path: ../../data/processed/scenarios/s83-source-recon-20261105-v1/tram-oct13.zip
+      sha256: bb4ed7a36e07d49cd72cc29a6ac5b1fff145c991ea0483b826799715b7ff801f
+    M:
+      path: ../../data/processed/scenarios/s83-mobilis-oct13-20261106-v1/mobilis-oct13.zip
+      sha256: 505e888d7e086433d49857dad817e45203c50e15d566710c9b8b85c0acd7b602
+additional_stop_sources:
+- namespace: A
+  path: ../../data/raw_A/static/GTFS_KRK_A_20261012_123022.zip
+  sha256: 1dda9ab3ee73d929f413cc29663107af8042b891ebd6abafee38b4d6961c4c55
+  stop_ids:
+  - '17840'
+  purpose: hypothetical_definition

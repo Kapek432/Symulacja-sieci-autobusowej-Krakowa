@@ -31,6 +31,27 @@ Zasady:
 
 ---
 
+## 2026-11-06 - normalizacja rzeczywistych ofert A/M/T (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (feat) przygotuj rzeczywiste oferty A M T dla S83.
+
+Zrobione:
+- Dodano adapter zapisanych planów S6, narzędzie przygotowania i konfigurację z przypiętymi SHA źródeł. Przygotowano dziewięć ofert JSON: trzy dni i trzy warianty. Zachowano oryginalne kursy, wspólne M/T, flagi, reguły i budżet. [Audyt z wynikami](audits/S83_NORMALIZACJA_OFERT.md).
+- Porównano 656506 obsług A z właściwymi archiwami: zero braków i różnic słupków/przyjazdów/odjazdów. Nie znaleziono wspólnych numerów linii A/M ani dokładnych kopii sekwencji. Dane i manifesty pozostały poza Gitem.
+- Dodano kontrolę jawnych dodatkowych definicji słupków w freeze; nieudokumentowany dodatkowy słupek jest odrzucany.
+
+Decyzje:
+- Definicja 17840 jest nieobecna w A06/A08 i występuje od A12. Zachowujemy zapisany ID S6 jako jawny punkt hipotetycznej linii z metadanymi A12, bez przenoszenia późniejszych kursów do baseline. Nie zmieniamy 17840 na 01/02 i nie deklarujemy potwierdzenia operacyjnego.
+- Przygotowanie ofert nie zatwierdza grafu ani punktów. Full_comparison_ready=false; nie uruchomiono siatki podróży. Wrażliwości 600/1200 s są obsługiwane przez narzędzie, ale nie zostały jeszcze wykonane.
+
+Sprawdzone:
+- uv run pytest -q: 890 passed, w tym 83 journeys. Nowe funkcje i poprawki sprawdzono testami RED/GREEN. Ruff lint src/tests/tools/journeys i kontrola formatowania zgodne.
+- Wszystkie przygotowane pliki odczytano przez kontrakt konsumenta, sprawdzono zgodność z przypiętymi planami i zachowanie oryginalnej oferty między wariantami. S6 verify-s6-audit.py nadal potwierdza 40 odcinków, oba kierunki i SHA źródeł/figur/run.
+
+Otwarte / dalej:
+- Graf pieszy, punkty i przyłączenia (w tym poziomy Dworca), rzeczywisty smoke, pełna siatka i wrażliwości ofert oraz #84 na wspólnym roboczym PR #81.
+
 ## 2026-11-06 - uzupełnienie historycznych archiwów T/M (#83)
 
 **Kto:** Kacper Lipiec

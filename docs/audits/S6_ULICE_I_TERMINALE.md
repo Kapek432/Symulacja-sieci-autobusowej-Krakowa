@@ -156,3 +156,7 @@ Zapisano route-street-v2.geojson (2 kierunki) i segments-street-v2.geojson (40 o
 Audyt dostępnych danych ma mapy, rejestr kontroli, jawne założenia użytkownika, eksport i odtwarzalne kontrole. Do oceny rzeczywistej wykonalności pozostają: potwierdzenie miejsca postoju i ewentualnej obwiedni skrętu taboru, wyjaśnienie historycznych numerów słupka Dworca oraz kompletność ograniczeń historycznych i oznakowania. W #83/#84 należy zachować te ograniczenia i świadomie wybrać wersję geometrii, zamiast utożsamiać skorygowany eksport z zamrożonym S6-v1. Issue pozostaje otwarte do przeglądu wyników.
 
 Odtwarzanie: `uv run --group geodata python tools/geodata/audit_s6_street_checks.py`. Skrypt jest w repozytorium i korzysta z zachowanych lokalnych źródeł, bez sieci i bez DES. Wejściowe SHA, wyniki 80 kontroli, ręczne rozstrzygnięcia, 24 zestawienia postoju i eksporty są w data/processed/scenarios/s6-street-final-20261105-v1; manifest SHA-256 `5665563f61c305cae592651d1b9e6c7066585f94176831fb07477f3dbf96adfe`. Surowe dane nie trafiają do Gita.
+
+## Uzupełnienie po kontroli źródeł S83 (06.11)
+
+Porównanie lokalnych archiwów wykazało brak definicji stop_id=17840 w A z 04/06/08.10 i obecność od wydania 12.10. Zapisany plan hipotetycznej linii S6 pozostaje niezmieniony; w adaptacji S83 definicja 17840 z A12 ma jawną rolę hipotetyczną dla wcześniejszych dni. Nie dowodzi to obsługi słupka 82 w bazowych kursach 06/08.10 ani nie rozstrzyga konfliktu 82/01/02. [Pochodzenie i ograniczenia adaptacji](S83_NORMALIZACJA_OFERT.md).

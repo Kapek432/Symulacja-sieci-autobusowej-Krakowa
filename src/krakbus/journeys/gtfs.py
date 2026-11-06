@@ -293,3 +293,74 @@ def load_feed(
             },
         ),
     )
+
+
+def load_stop_definitions(
+    path: Path, namespace: str, stop_ids: set[str]
+) -> dict[str, Stop]:
+    """Odczytuje jawnie wybrane definicje słupków bez importowania ich oferty.
+
+    Odczyt metadanych z późniejszego archiwum nie dowodzi obsługi słupka we
+    wcześniejszym dniu. Zastosowanie do linii hipotetycznej wymaga jawnego
+    wskazania takiej roli i pochodzenia w protokole przygotowania/zamrożenia.
+
+    Args:
+        path: ZIP zawierający stops.txt; wywołujący sprawdza jego SHA.
+        namespace: Przestrzeń nazw bez dwukropka, np. A.
+        stop_ids: Niepusty zbiór dokładnych, nieprefiksowanych identyfikatorów.
+            Jeżeli słupek ma parent_station, rodzic też musi należeć do zbioru.
+
+    Returns:
+        Wybrane definicje Stop z identyfikatorami z przestrzenią nazw, bez kursów.
+
+    Raises:
+        ValueError: Brak tabeli/kolumn/słupka, błędne klucze, współrzędne lub
+            niekompletna bądź cykliczna hierarchia wybranych słupków.
+    """
+    if (
+        not re.fullmatch(r"[A-Za-z0-9_-]+", namespace)
+        or not stop_ids
+        or any(not isinstance(v, str) or not v for v in stop_ids)
+    ):
+        raise ValueError("Niepoprawne żądanie definicji słupków")
+    with zipfile.ZipFile(path) as archive:
+        if archive.namelist().count("stops.txt") != 1:
+            raise ValueError("Brak jednoznacznej tabeli definicji słupków")
+        frame = pd.read_csv(archive.open("stops.txt"), dtype=str, keep_default_na=False)
+    if not {"stop_id", "stop_name", "stop_lat", "stop_lon"} <= set(frame):
+        raise ValueError("Brak kolumn definicji słupków")
+    _unique(frame, "stop_id")
+    selected = frame.loc[frame.stop_id.isin(stop_ids)]
+    if set(selected.stop_id) != stop_ids:
+        raise ValueError("Brak wybranej definicji słupka")
+    result = {}
+    for row in selected.itertuples(index=False):
+        lat, lon = float(row.stop_lat), float(row.stop_lon)
+        if (
+            not math.isfinite(lat)
+            or not math.isfinite(lon)
+            or not -90 <= lat <= 90
+            or not -180 <= lon <= 180
+        ):
+            raise ValueError("Błędne współrzędne definicji słupka")
+        parent = getattr(row, "parent_station", "")
+        if parent and parent not in stop_ids:
+            raise ValueError("Niekompletna hierarchia definicji słupków")
+        sid = f"{namespace}:{row.stop_id}"
+        result[sid] = Stop(
+            sid,
+            row.stop_name,
+            lat,
+            lon,
+            getattr(row, "stop_code", ""),
+            f"{namespace}:{parent}" if parent else "",
+        )
+    for sid in result:
+        seen = set()
+        node = sid
+        while node:
+            if node in seen:
+                raise ValueError("Cykliczna hierarchia definicji słupków")
+            seen.add(node)
+            node = result[node].parent_station
+    return result

@@ -14,7 +14,7 @@ import yaml
 
 from krakbus.config import DEFAULT_CONFIG
 from krakbus.journeys.codec import read_timetable, read_walking
-from krakbus.journeys.gtfs import load_feed
+from krakbus.journeys.gtfs import load_feed, load_stop_definitions
 from krakbus.journeys.models import Limits
 from krakbus.journeys.router import JourneyRouter
 
@@ -252,6 +252,23 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
         files[str(path)] = file_sha(path)
         return str(path)
 
+    additional_stops = {}
+    for item in raw.get("additional_stop_sources", []):
+        if (
+            item.get("purpose") != "hypothetical_definition"
+            or item.get("namespace") != "A"
+            or not isinstance(item.get("stop_ids"), list)
+        ):
+            raise ValueError("Niepoprawne źródło dodatkowych definicji słupków")
+        item["path"] = resolve(item["path"])
+        if file_sha(item["path"]) != item.get("sha256"):
+            raise ValueError("Niezgodny SHA dodatkowych definicji słupków")
+        for sid, stop in load_stop_definitions(
+            Path(item["path"]), "A", set(item["stop_ids"])
+        ).items():
+            if sid in additional_stops and additional_stops[sid] != stop:
+                raise ValueError("Sprzeczne dodatkowe definicje słupków")
+            additional_stops[sid] = stop
     raw["walking"] = resolve(raw["walking"])
     walking = read_walking(Path(raw["walking"]))
     if any(v["node"] not in walking.nodes for v in points.values()):
@@ -402,11 +419,15 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
         original = _trip_map(tables["baseline"])
         if any(not k[0].startswith(("A:", "M:", "T:")) for k in original):
             raise ValueError("Niezarejestrowane źródło oferty")
-        for table in source_tables.values():
-            if any(
-                tables["baseline"].stops.get(k) != v for k, v in table.stops.items()
-            ):
-                raise ValueError("Słupki niezgodne ze źródłem GTFS")
+        expected_stops = {
+            k: v for table in source_tables.values() for k, v in table.stops.items()
+        }
+        for sid, stop in additional_stops.items():
+            if sid in expected_stops and expected_stops[sid] != stop:
+                raise ValueError("Sprzeczne źródłowe i dodatkowe definicje słupków")
+            expected_stops[sid] = stop
+        if tables["baseline"].stops != expected_stops:
+            raise ValueError("Słupki niezgodne ze źródłem GTFS lub jawnymi definicjami")
         # Kursy A z poprzednich dat usług uzupełniają plan dnia D, bez zmiany S6.
         previous_actual = {
             k: v

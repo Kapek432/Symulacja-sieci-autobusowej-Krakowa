@@ -81,6 +81,8 @@
 
 ### Task 6: Komplet historycznych źródeł, punkty i dojścia
 
+Normalizacja ofert: przygotowano dziewięć rzeczywistych JSON z zachowaniem planów, flag, wspólnych M/T i budżetu. Dodatkowa definicja 17840 ma jawne pochodzenie i rolę hipotetyczną. [Wyniki i ograniczenia](../../audits/S83_NORMALIZACJA_OFERT.md). Nadal bez zatwierdzonego grafu i punktów.
+
 Postęp 06.11: historyczne OSM dla wszystkich trzech dni, wstępny audyt topologii i mapa obiektów są zapisane w [audycie dojść](../../audits/S83_DOJSCIA_I_PUNKTY.md). To przygotowanie wejść, bez zatwierdzenia pełnego grafu. Po zalogowaniu do Mobility Database pozyskano i zweryfikowano T06 oraz M z 13.10 dla 14.10; sześć kombinacji T/M przeszło wspólny import 07:00-21:00. Normalizacja A, przecięcie A/M i graf pieszy nadal otwarte.
 
 - [x] Uzupełnić T dla 06.10 i M dla wszystkich wymaganych dat usług. Zapisać sondę, URL, datę, SHA i wynik walidacji; brak dostępu pozostawić jawnie otwarty, bez zastępowania dat lub operatora. Ta praca może poprzedzać implementację innych zadań.

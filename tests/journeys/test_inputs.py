@@ -300,3 +300,54 @@ def test_review_added_trip_flags_cannot_be_enabled(tmp_path, monkeypatch, varian
     path.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="dawcy|polityką"):
         freeze_inputs(file, tmp_path / "freeze")
+
+
+def test_extra_stop_requires_explicit_hypothetical_source(tmp_path, monkeypatch):
+    import zipfile
+
+    from tests.journeys.full_fixture import full_protocol
+
+    file, p = full_protocol(tmp_path, monkeypatch)
+    extra = {
+        "stop_id": "A:historical",
+        "name": "Historyczny",
+        "lat": 50.02,
+        "lon": 20,
+        "code": "461-82",
+        "parent_station": "",
+    }
+    for variants in p["datasets"].values():
+        for value in variants.values():
+            path = Path(value)
+            data = json.loads(path.read_text())
+            data["stops"][extra["stop_id"]] = extra
+            path.write_text(json.dumps(data))
+    walking_path = Path(p["walking"])
+    walking = json.loads(walking_path.read_text())
+    walking["nodes"].append(extra["stop_id"])
+    walking_path.write_text(json.dumps(walking))
+    with pytest.raises(ValueError, match="Słupki|definicj"):
+        freeze_inputs(file, tmp_path / "undeclared")
+    auxiliary = tmp_path / "definitions.zip"
+    with zipfile.ZipFile(auxiliary, "w") as z:
+        z.writestr(
+            "stops.txt",
+            "stop_id,stop_name,stop_lat,stop_lon,stop_code\nhistorical,Historyczny,50.02,20,461-82\n",
+        )
+    from krakbus.journeys.inputs import file_sha
+
+    p["additional_stop_sources"] = [
+        {
+            "path": str(auxiliary),
+            "sha256": file_sha(auxiliary),
+            "namespace": "A",
+            "stop_ids": ["historical"],
+            "purpose": "hypothetical_definition",
+        }
+    ]
+    save(file, p)
+    result = freeze_inputs(file, tmp_path / "declared")
+    assert (
+        result["protocol"]["additional_stop_sources"][0]["purpose"]
+        == "hypothetical_definition"
+    )

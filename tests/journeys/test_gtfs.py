@@ -151,3 +151,14 @@ def test_review_calendar_corruption_fails_instead_of_dropping_trips(tmp_path, is
             z.writestr(name, data)
     with pytest.raises(ValueError):
         load_feed(path, "T", *bounds())
+
+
+def test_read_definitions_does_not_claim_active_service(tmp_path):
+    from krakbus.journeys.gtfs import load_stop_definitions
+
+    path = feed(tmp_path)
+    definitions = load_stop_definitions(path, "A", {"a"})
+    assert set(definitions) == {"A:a"}
+    assert definitions["A:a"].stop_id == "A:a"
+    with pytest.raises(ValueError):
+        load_stop_definitions(path, "A", {"unknown"})

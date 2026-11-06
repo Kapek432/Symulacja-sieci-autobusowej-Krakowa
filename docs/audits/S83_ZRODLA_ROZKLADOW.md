@@ -77,3 +77,7 @@ Pliki, URL, czasy odczytu, SHA i wyniki walidacji zapisano poza Gitem w s83-tram
 - 14.10: T z 13.10 01:06 UTC; M z 13.10 01:28 UTC.
 
 Wszystkie sześć kombinacji dzień/źródło sprawdzono przy allow_driver_request=True, z SHA oraz identycznym horyzontem 07:00-21:00 czasu lokalnego. Manifest wyboru pozostaje w data/processed/scenarios/s83-source-selection-20261106-v1/manifest.json. Nie jest manifestem freeze_inputs: full_comparison_ready=false, ponieważ nie zatwierdza jeszcze planów A, przecięcia A/M ani grafu pieszych. Liczby kursów w horyzoncie nie są liczbą wszystkich aktywnych kursów doby ani wynikiem podróży pasażerów.
+
+## Znormalizowane oferty
+
+Zapisane plany A i wybrane M/T zostały zaadaptowane do dziewięciu rzeczywistych ofert JSON. Sprawdzono wszystkie 656506 obsług bazowych A i zachowanie wariantów. Ujawniono też potrzebę jawnej definicji 17840 dla hipotetycznej linii przed 12.10. Szczegóły, liczniki, budżety i ograniczenia opisuje [audyt normalizacji](S83_NORMALIZACJA_OFERT.md). Nie jest to jeszcze pełne zamrożenie ani wynik podróży.

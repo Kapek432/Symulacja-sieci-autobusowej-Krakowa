@@ -40,3 +40,15 @@ Frequent/139/124 w eksperymencie S6 są wariantami parametrów losowych opóźni
 ## Kontrole pochodzenia i obsługi pasażerów
 
 Sam zgodny run.json nie wystarcza do przyjęcia dowolnego planu. Freeze sprawdza przypięty snapshot i SHA każdego użytego Parquet. Oryginalne kursy A zachowują flagi pickup/dropoff ze wskazanego historycznego ZIP; dodatkowe kursy wzmocnienia dziedziczą je po dawcy wskazanym w lineage. Nowa hipotetyczna linia wymaga jawnego new_line_flag_policy=regular_intermediate: pierwszy słupek tylko do wsiadania, ostatni tylko do wysiadania, pośrednie w obu rolach. Nie zmienia to ograniczeń istniejących kursów. Reguły transfers baseline muszą odpowiadać sumie reguł A/M/T. Nieznane service_id, błędne daty, flagi dni tygodnia i wyjątki kalendarza powodują błąd zamiast cichego pominięcia kursów.
+
+## Przygotowanie ofert z rzeczywistych planów S6
+
+Przed freeze można odtworzyć adaptację zapisanych planów i wskazanych archiwów:
+
+```bash
+uv run python tools/journeys/prepare_offers.py --spec configs/journeys/s83_sources.yaml --output data/processed/scenarios/s83-prepared-offers-nowa-wersja
+```
+
+Polecenie sprawdza przypięty snapshot i wejściowe SHA, zachowuje oryginalne kursy i reguły, uzupełnia flagi z właściwych źródeł, dodaje wspólne M/T i zapisuje trzy warianty dnia wraz z budżetem. Nie zatwierdza grafu i nie jest pełnym freeze. [Audyt normalizacji, wyniki liczników i ograniczenia](../audits/S83_NORMALIZACJA_OFERT.md).
+
+Pełny protokół musi przenieść także additional_stop_sources z manifestu przygotowania. Każdy wpis wskazuje path, sha256, namespace=A, stop_ids (identyfikatory bez prefiksu) i purpose=hypothetical_definition. W S6 dotyczy to historycznej definicji 17840 z A12, potrzebnej hipotetycznej linii także na 06/08.10. Wykorzystanie definicji nie oznacza aktywnej obsługi tego słupka w źródłowym rozkładzie wcześniejszego dnia. Freeze odrzuca nieudokumentowane dodatkowe definicje.
