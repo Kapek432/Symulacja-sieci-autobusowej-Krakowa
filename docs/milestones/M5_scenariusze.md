@@ -172,3 +172,5 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: po przeglądzie wzmocniono pochodzenie planów przez przypięty snapshot, zachowanie reguł transfers i flag oryginalnych kursów/dawców, walidację kalendarzy oraz rozstrzyganie remisów tras.
 
 - [x] #83: odnaleziono i zaimportowano historyczne M dla 06/08/14.10; ostateczny wybór wersji dla 14.10, T06 i rzeczywiste dojścia pozostają otwarte.
+
+- [x] #83: pobrano OSM dla 06/08/14.10 i dodano wstępny audyt topologii oraz mapę obiektów; [stan dojść i punktów](../audits/S83_DOJSCIA_I_PUNKTY.md). Graf kandydacki nie jest gotowym wejściem; pełne przyłączenia, pokrycie i T06 pozostają otwarte.

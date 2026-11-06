@@ -31,6 +31,27 @@ Zasady:
 
 ---
 
+## 2026-11-06 - historyczne dane i wstępny audyt dojść pieszych (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (feat) dodaj audyt historycznych dojsc pieszych.
+
+Zrobione:
+- Pobrano osobne historyczne OSM dla 06/08/14.10 w obszarze kampus - centrum - Arena; zapisano URL, zapytania, SHA i błędy poza Gitem. Dodano odtwarzalne narzędzia pobrania i audytu oraz moduł zachowujący topologię węzłów i zgłaszający niezamodelowane ograniczenia.
+- Przygotowano i obejrzano mapę obiektów oraz wejść. Dla Areny wskazano historyczny węzeł wejścia 1. Lokalizacja ze strony Studio leży wewnątrz obrysu budynku, więc nie została zamrożona jako początek pieszego dojścia. [Audyt i komendy](audits/S83_DOJSCIA_I_PUNKTY.md).
+- Odnaleziono konkretną wersję tramwajową z 06.10 w publicznych metadanych Transitland; ZIP nadal wymaga dostępu archiwalnego. Zapisano [stan źródeł](audits/S83_ZRODLA_ROZKLADOW.md).
+
+Decyzje:
+- Kandydacki graf pozostaje routing_ready=false. Nie łączymy geometrii przez samo przecięcie ani wejść/przystanków z najbliższym węzłem. Bariery, wejścia i windy wymagają kontroli; rozcięty graf nie może udawać prawidłowego braku komunikacji.
+- Nie traktujemy wycinka korytarza jako pełnego pokrycia dwugodzinnych podróży. Nie uruchamiamy pełnego porównania ani nie zamykamy #83. Dostęp do archiwów nie oznacza zgody na rejestrację, zakup lub wiadomości do dostawców; takich działań nie wykonano.
+
+Sprawdzone:
+- uv run pytest -q: 875 passed, w tym 68 testów journeys. Nowe 5 testów audytu sprawdza przecięcia bez wspólnego węzła, bariery, dostęp pieszy, kierunek, geometrię i sprzeczne współrzędne. Przed wdrożeniem testy nie mogły zaimportować brakującego modułu; po wdrożeniu przeszły.
+- Ruff lint src/tests/tools/journeys oraz format src/tests/journeys/tools/journeys: zgodne. Trzy rzeczywiste snapshoty przeszły audyt; źródłowe OSM, pełne JSON audytów i HTML archiwów pozostały poza Gitem.
+
+Otwarte / dalej:
+- Pobranie T06, potwierdzenie wersji GTFS, rzeczywisty punkt przed wejściem Studio, przyłączenia słupków, kontrola obszarów/chodników/barier i pokrycie poza bbox. Zadania 6-7 planu pozostają otwarte; PR #81 nadal roboczy.
+
 ## 2026-11-06 - kontrole poprawności i stan danych porównania podróży (#83)
 
 **Kto:** Kacper Lipiec

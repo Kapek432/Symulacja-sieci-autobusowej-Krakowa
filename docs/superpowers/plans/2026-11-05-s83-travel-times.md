@@ -81,6 +81,8 @@
 
 ### Task 6: Komplet historycznych źródeł, punkty i dojścia
 
+Postęp 06.11: historyczne OSM dla wszystkich trzech dni, wstępny audyt topologii i mapa obiektów są zapisane w [audycie dojść](../../audits/S83_DOJSCIA_I_PUNKTY.md). To przygotowanie wejść, bez zatwierdzenia pełnego grafu. T06 odnaleziono w metadanych Transitland, lecz ZIP nadal nie został pozyskany.
+
 - [ ] Uzupełnić T dla 06.10 i M dla wszystkich wymaganych dat usług. Zapisać sondę, URL, datę, SHA i wynik walidacji; brak dostępu pozostawić jawnie otwarty, bez zastępowania dat lub operatora. Ta praca może poprzedzać implementację innych zadań.
 - [ ] Sprawdzić dokładny punkt kampusu i wejście Areny na źródłowych mapach; zapisać współrzędne przed wynikami. Kontrole wykorzystują Przybyszewskiego 351-01 i Plac 7426. Zweryfikować dojścia do wszystkich potencjalnie używanych słupków i transferów, w tym Dworca 17840/82; nie ograniczyć baseline przez brak pokrycia grafu poza korytarzem.
 - [ ] Zamrozić źródła i protokół; przeprowadzić mały realny smoke bez deklarowania pełnych wyników przy brakach. Obejrzeć reprezentatywne ścieżki na mapie i ręcznie sprawdzić składniki czasu.

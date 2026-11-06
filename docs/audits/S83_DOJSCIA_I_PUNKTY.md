@@ -1,0 +1,48 @@
+# S83 - audyt źródeł pieszych i punktów podróży
+
+Stan: 06.11.2026. To przygotowanie zadania 6 planu #83, nie zamrożenie pełnego grafu. Żaden opisany niżej wynik nie potwierdza jeszcze czasu podróży dla Krakowa. Audyt i kandydacki graf mają routing_ready=false.
+
+## Historyczne źródła OSM
+
+Pobrano osobne odpowiedzi Overpass dla 06, 08 i 14.10.2026 o 12:00 UTC. Wspólny bbox S W N E wynosi 50.045, 19.885, 50.095, 20.005. Obejmuje kampus, centrum i Arenę, lecz nie całe potencjalne otoczenie przesiadek w horyzoncie dwóch godzin. Zapytanie zwraca drogi highway oraz osobne węzły barier, wejść i wind. Każde pobranie zapisuje query.ql, URL, datę odczytu, rozmiar i SHA; częściowa odpowiedź z remark jest odrzucana. Surowe dane pozostają poza Gitem.
+
+- 06.10: 38176039 bajtów, 72731 obiektów, SHA-256 a67c799373d6c79bcdd0bbff8ff6e5c97f26cd4a67b5ee05b7396ac0fec46955. Lokalny katalog s83-walking-recon-20261106-v1, plik osm-oct06.json.
+- 08.10: 38216575 bajtów, 72801 obiektów, SHA-256 79176051a893156e57417244c9cebc74a180b8d826c71de770ffd9886552b48b. Katalog s83-walking-oct08-20261106-v1, plik osm.json.
+- 14.10: 38297716 bajtów, 72854 obiekty, SHA-256 a59e9457a8be5e5f16bdfc7ab959d159419b83038e2c0714338776eb426f8aae. Katalog s83-walking-oct14-20261106-v1, plik osm.json.
+
+Daty dotyczą stanu bazy OSM, nie pomiaru dostępności terenu w danej godzinie. Zapytanie nie obejmuje wszystkich rodzajów ograniczeń na samodzielnych węzłach, np. każdego access/foot bez barrier/entrance. Przed pełnym grafem trzeba rozszerzyć kontrolę tych obiektów i pokrycia; obecność krawędzi kandydackiej nie potwierdza jej dostępności.
+
+## Reguły i wynik wstępnego audytu
+
+Audyt scala wyłącznie te same identyfikatory węzłów OSM. Geometryczne przecięcie albo identyczne współrzędne dwóch różnych węzłów nie tworzą przejścia. Flagi foot mają pierwszeństwo przed ogólnym access; niejasne ograniczenia, obszary, warunki czasowe i nietypowe kierunki trafiają do sprawdzenia. Domyślnymi kandydatami są footway/pedestrian/steps; pozostałe drogi wymagają jawnego dopuszczenia pieszego. To konserwatywny filtr audytu, a nie pełna implementacja wszystkich prawnie dostępnych tras. [Wytyczne piesze OSM](https://wiki.openstreetmap.org/wiki/Guidelines_for_pedestrian_navigation) opisują także chodniki mapowane jako atrybut jezdni i obszary otwarte - wymagają dalszego modelowania.
+
+Węzły barier, wejść i wind rozcinają krawędzie do osobnego sprawdzenia; nie traktujemy ich automatycznie jako przejścia. Nie wyprowadzamy też z tego wniosku, że rzeczywiste przejście nie istnieje. Nie dodano żadnego przyłączenia GTFS ani punktu podróży.
+
+- 06.10: 32868 dróg kandydackich, 111304 węzły, 213938 skierowanych krawędzi i 11349 słabych składowych.
+- 08.10: 32912 dróg, 111428 węzłów, 214174 krawędzie i 11362 składowe.
+- 14.10: 32939 dróg, 111449 węzłów, 214180 krawędzi i 11378 składowych.
+
+Duża liczba składowych nie jest wynikiem braku komunikacji między punktami. Obejmuje odizolowane fragmenty oraz skutki konserwatywnego filtra, brakującego modelowania chodników/obszarów i rozcięć przy obiektach do kontroli. Użycie takiego grafu jako gotowego baseline mogłoby sztucznie odbierać istniejące połączenia.
+
+## Punkty i mapa kontrolna
+
+[Klub Studio](https://www.klubstudio.pl/kontakt) podaje Budryka 4 oraz lokalizację 50°04′05,20″N, 19°54′28,89″E (50.0681111, 19.908025). Na historycznym obrysie OSM w231815725 ten punkt leży w budynku. Nie jest jeszcze poprawnym punktem startu pieszego. [Opis dostępności klubu](https://www.klubstudio.pl/o-klubie/obecnie) wskazuje dojście przy głównym wejściu od północnego zachodu, ale trzeba wybrać i sprawdzić konkretny punkt na zewnątrz; najbliższe oznaczone wejście w otoczeniu może należeć do sąsiedniego obiektu.
+
+Dla Areny odnaleziono wejście 1: OSM n3653156391, 50.067687, 19.9905823, na obrysie budynku w292867512. [Oficjalny opis Areny](https://www.tauronarenakrakow.pl/dla-osob-z-niepelnosprawnosciami/) identyfikuje nr 1 jako wejście główne. To kandydat celu, bez deklarowania dostępności wnętrza lub wejść podczas dowolnego wydarzenia. W porównaniu trzeba ustalić zewnętrzny punkt i zweryfikować dojścia oraz poziomy.
+
+![Mapa kontrolna lokalizacji Studio i wejścia 1 Areny](../figures/s83-inputs/wejscia-osm.png)
+
+Mapa pokazuje geometrię i źródłowe lokalizacje, nie zweryfikowaną trasę pieszą. Obrysy budynków pobrano osobno dla 06.10: 49262 bajty, SHA-256 d17a33050f8b245d02f743b6e77c8e26890765519469c56b0c0d5eb839ebdd48. Katalog danych: s83-points-recon-20261106-v1. OSM © OpenStreetMap contributors, ODbL 1.0.
+
+## Odtworzenie
+
+Poniższe polecenia działają z katalogu repozytorium. Fetch i audit wymagają nowego katalogu wyjścia, bez nadpisywania wcześniejszej wersji. Zestaw geodata zapewnia certifi dla pobrania HTTPS.
+
+```bash
+uv run --group geodata python tools/journeys/fetch_walk_source.py --date 2026-10-06 --bbox 50.045 19.885 50.095 20.005 --output data/processed/scenarios/s83-walking-source-nowa-wersja
+uv run python tools/journeys/audit_walks.py --source data/processed/scenarios/s83-walking-recon-20261106-v1/osm-oct06.json --output data/processed/scenarios/s83-walking-audit-nowa-wersja
+uv run python tools/journeys/render_walk_points.py --walking data/processed/scenarios/s83-walking-recon-20261106-v1/osm-oct06.json --buildings data/processed/scenarios/s83-points-recon-20261106-v1/buildings.json --output docs/figures/s83-inputs/wejscia-osm.png
+uv run pytest tests/journeys/test_walk_audit.py -q
+```
+
+Do zamknięcia etapu pozostają: rzeczywiste przyłączenia punktów/słupków, kontrola barier i poziomów (szczególnie Dworzec), model obszarów i chodników przy jezdni, pokrycie przesiadek poza obecnym bbox oraz zgodny komplet historycznych GTFS. Dopiero potem można ustawić audits.walking=true i zamrozić pełny protokół.

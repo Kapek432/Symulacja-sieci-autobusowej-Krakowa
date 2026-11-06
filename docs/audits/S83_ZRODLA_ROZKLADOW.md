@@ -48,3 +48,11 @@ Pliki, metadane odpowiedzi oraz odczyt katalogu są poza Gitem w data/processed/
 Po poprawkach kontroli kalendarzy importer ponownie sprawdzono na rzeczywistych T i M. Nadal nie ma zamrożenia pełnego wejścia: do przygotowania pozostają poprawny dobór historycznych wersji A/M/T, normalizacja planów z flagami źródłowymi, punkty podróży i zweryfikowany graf dojść. Nie wolno użyć syntetycznego grafu testowego do wyniku Krakowa ani potwierdzić audytu dojść bez jego wykonania.
 
 Liczby powyżej dotyczą jawnego horyzontu UTC, nie tylko liczby trip_id z service_date=D. Kontrolny import M dla lokalnej doby 06.10 od północy do następnej północy zwrócił 2594 realizacje przecinające ten zakres, także z sąsiednich dat usług. Pełne porównanie będzie używać horyzontu zapytań i dat usług z zamrożonego protokołu.
+
+## Kolejne rozpoznanie 06.11
+
+Odczyt publicznych stron przez curl zadziałał i zachowano ich treść oraz SHA w s83-archive-followup-20261106-v1. Publiczny wykaz Transitland wskazuje konkretną wersję T pobraną 06.10: SHA-1 88fc9e4f29d3c226c86269327ca5e43682465912, okno kalendarza 05.10.2026-02.01.2027. [Strona wersji](https://www.transit.land/data/feeds/f-ztp~krakow~tram/versions/88fc9e4f29d3c226c86269327ca5e43682465912). To potwierdzenie metadanych archiwum, a nie pobrany lub zwalidowany ZIP. Sam zakres kalendarza nie potwierdza jeszcze konkretnej liczby aktywnych kursów 06.10.
+
+[Pobieranie archiwów Transitland](https://www.transit.land/data/feeds/archive) jest powiązane z uprawnieniem planu Hobbyist/Academic lub Enterprise; samo bezpłatne konto Explorer nie zapewnia pobierania historycznych plików. Mobility Database wymaga zalogowanego dostępu do dalszej historii po pierwszych dziesięciu wydaniach. Nie zakładano konta, nie kupowano planu i nie wysyłano wiadomości do dostawców. Pobranie T06 pozostaje otwarte.
+
+Pozyskano też trzy historyczne snapshoty OSM i wykonano [wstępny audyt dojść oraz punktów](S83_DOJSCIA_I_PUNKTY.md). To osobny postęp przygotowania wejść; kandydacki graf nadal nie jest zatwierdzonym źródłem pełnego porównania.
