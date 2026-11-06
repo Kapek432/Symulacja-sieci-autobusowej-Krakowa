@@ -2,7 +2,11 @@
 
 Stan: 06.11.2026. Dotyczy #83 i wspólnego roboczego PR #81. Użytkownik wybrał zachowanie okresu S6: 06, 08 i 14.10.2026. Brakujących źródeł nie zastępujemy listopadowymi rozkładami. To rozpoznanie danych. Część programowa porównania jest zaimplementowana i sprawdzona syntetycznie; pełnych wyników korzyści pasażerskich jeszcze nie ma.
 
-## Sprawdzone źródła
+## Aktualny stan po zalogowanym odczycie historii
+
+Brak T dla 06.10 został usunięty: ZIP pobrano i sprawdzono. Dla M na 14.10 wybrano nowsze wydanie z 13.10, zamiast wcześniejszego kandydata z 08.10. T/M są dostępne dla wszystkich trzech dni S6 i przeszły jednolity import horyzontu 07:00-21:00 Europe/Warsaw. Do pełnego zamrożenia pozostają zgodność planów A i flag, przecięcie A/M, normalizacja ofert oraz zweryfikowany graf pieszy i punkty. Poniższe wcześniejsze sekcje zachowują historię rozpoznania; końcowe uzupełnienie opisuje bieżący wybór.
+
+## Pierwsze rozpoznanie źródeł (05.11)
 
 Lokalne osiem archiwów autobusowych GTFS_KRK_A znajduje się w data/raw_A/static (w tym worktree jest to dowiązanie do głównego katalogu danych). Zbiór użyty przez S6 zawiera autobusy route_type=3, a nie tramwaje. Nie znaleziono lokalnych archiwów T ani M w katalogu danych głównego repozytorium. Zwykłe rekurencyjne wyszukiwanie w worktree nie przechodzi automatycznie przez dowiązanie data/raw_A; sprawdzono także katalog docelowy.
 
@@ -56,3 +60,20 @@ Odczyt publicznych stron przez curl zadziałał i zachowano ich treść oraz SHA
 [Pobieranie archiwów Transitland](https://www.transit.land/data/feeds/archive) jest powiązane z uprawnieniem planu Hobbyist/Academic lub Enterprise; samo bezpłatne konto Explorer nie zapewnia pobierania historycznych plików. Mobility Database wymaga zalogowanego dostępu do dalszej historii po pierwszych dziesięciu wydaniach. Nie zakładano konta, nie kupowano planu i nie wysyłano wiadomości do dostawców. Pobranie T06 pozostaje otwarte.
 
 Pozyskano też trzy historyczne snapshoty OSM i wykonano [wstępny audyt dojść oraz punktów](S83_DOJSCIA_I_PUNKTY.md). To osobny postęp przygotowania wejść; kandydacki graf nadal nie jest zatwierdzonym źródłem pełnego porównania.
+
+## Pozyskane T06 i właściwa wersja M dla 14.10
+
+Po utworzeniu przez użytkownika bezpłatnego konta w Mobility Database udało się przewinąć dalszą historię wydań w zalogowanej przeglądarce. Nie było potrzeby pobierania ani zapisywania tokenów konta. Kliknięcie pobrania zakończyło się komunikatem Done, a archiwa pobrano również pod ustalonymi publicznymi adresami do lokalnych danych projektu i sprawdzono programowo.
+
+- [T z 06.10](https://files.mobilitydatabase.org/mdb-1270/mdb-1270-202610060118/mdb-1270-202610060118.zip): 4931176 bajtów, SHA-256 c70c93b71b51c5bb39c6da24c3d7518e6f9a7443027387e170d13fd6c39c1558. SHA-1 88fc9e4f29d3c226c86269327ca5e43682465912 jest identyczny z metadanymi wersji Transitland. CRC poprawne, calendar 05.10.2026-02.01.2027, 25 linii typu 900, 3710 aktywnych trip_id dla service_date=06.10. Import horyzontu 07:00-21:00 tego dnia zwrócił 3206 realizacji, 355 słupków i 0 reguł transfers.
+- [M z 13.10](https://files.mobilitydatabase.org/mdb-2598/mdb-2598-202610130128/mdb-2598-202610130128.zip): 2702722 bajty, SHA-256 505e888d7e086433d49857dad817e45203c50e15d566710c9b8b85c0acd7b602. CRC poprawne, calendar 12.10.2026-31.01.2027, 33 linie typu 3, 2590 aktywnych trip_id dla service_date=14.10. Import 14.10 07:00-21:00 zwrócił 2064 realizacje, 767 słupków i 0 reguł transfers. Zalogowana historia wskazywała kolejno wydania 17, 13, 12, 10, 08 i 05.10; dla 14.10 właściwym wybranym kandydatem jest 13.10, nie 08.10.
+
+Pliki, URL, czasy odczytu, SHA i wyniki walidacji zapisano poza Gitem w s83-tram-oct06-20261106-v1 oraz s83-mobilis-oct13-20261106-v1. Poprzednich pobrań ani metadanych błędnych adresów nie nadpisano. Wcześniejszy HTTP 403 dotyczył zgadywanego sufiksu 202610060000; rzeczywiste wydanie ma sufiks 202610060118.
+
+### Wspólny wybór T/M dla okresu S6
+
+- 06.10: T pobrane przez archiwistę 06.10 01:18 UTC; M z 05.10 00:02 UTC.
+- 08.10: T z 08.10 00:00 UTC; M z 08.10 00:05 UTC.
+- 14.10: T z 13.10 01:06 UTC; M z 13.10 01:28 UTC.
+
+Wszystkie sześć kombinacji dzień/źródło sprawdzono przy allow_driver_request=True, z SHA oraz identycznym horyzontem 07:00-21:00 czasu lokalnego. Manifest wyboru pozostaje w data/processed/scenarios/s83-source-selection-20261106-v1/manifest.json. Nie jest manifestem freeze_inputs: full_comparison_ready=false, ponieważ nie zatwierdza jeszcze planów A, przecięcia A/M ani grafu pieszych. Liczby kursów w horyzoncie nie są liczbą wszystkich aktywnych kursów doby ani wynikiem podróży pasażerów.

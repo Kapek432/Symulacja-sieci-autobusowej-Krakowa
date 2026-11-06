@@ -31,6 +31,26 @@ Zasady:
 
 ---
 
+## 2026-11-06 - uzupełnienie historycznych archiwów T/M (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (docs) potwierdz historyczne archiwa T i Mobilis.
+
+Zrobione:
+- Dzięki zalogowanej historii Mobility Database pobrano T z 06.10 oraz nowsze M z 13.10 dla analizy 14.10. Zapisano publiczne URL, czas odczytu, SHA, CRC i wyniki importu poza Gitem. [Aktualny wybór źródeł](audits/S83_ZRODLA_ROZKLADOW.md).
+- Zweryfikowano sześć kombinacji dzień/źródło T/M w jednolitym horyzoncie 07:00-21:00 Europe/Warsaw. Pierwszy punkt zadania 6 planu oznaczono jako wykonany; cały etap pozostaje otwarty.
+
+Decyzje:
+- M z 08.10 nie jest źródłem dla 14.10 po odnalezieniu wydania 13.10. Dostępność długiego kalendarza nie zastępuje doboru właściwej historycznej wersji.
+- Manifest wyboru źródeł nie jest pełnym zamrożeniem wejść. Nie potwierdza jeszcze zgodności planów A, nakładania A/M ani kompletnego grafu pieszych. Nie pobierano tokenów konta użytkownika.
+
+Sprawdzone:
+- T06: 3710 aktywnych trip_id dnia, 3206 realizacji przecinających horyzont, 355 słupków; SHA-1 identyczny z odnalezioną wersją Transitland. M13 dla 14.10: 2590 aktywnych trip_id, 2064 realizacje w horyzoncie, 767 słupków. Oba ZIP z poprawnym CRC.
+- uv run pytest tests/journeys/test_gtfs.py tests/journeys/test_inputs.py -q: 30 passed. Kod produkcyjny nie był zmieniany.
+
+Otwarte / dalej:
+- Normalizacja rzeczywistych planów A z zachowaniem flag i pochodzenia, audyt przecięcia A/M oraz przyłączenia, punkty i pokrycie grafu pieszych. Pełny wynik #83 i pokaz #84 pozostają otwarte w roboczym PR #81.
+
 ## 2026-11-06 - historyczne dane i wstępny audyt dojść pieszych (#83)
 
 **Kto:** Kacper Lipiec
