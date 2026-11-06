@@ -31,6 +31,16 @@ Zasady:
 
 ---
 
+## 2026-11-06 - zakres uzupełnienia sieci pieszej (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) wyznacz zakres audytu pieszych dojsc.
+
+- Dla wszystkich ofert i sześciu kierunków obliczono 1978 potencjalnych słupków. Do uzupełnienia pokrycia wskazano otoczenie 1620 słupków i wyznaczono prostokąty do pobrania OSM.
+- Przesiew grupuje starty i używa dolnego ograniczenia odległości, żeby zachować możliwe przesiadki do weryfikacji. Sprawdzono przebieg na rzeczywistych ofertach oraz przypadek z dwiema przesiadkami, kierunkiem i zakazem wsiadania.
+- Do wykonania pozostaje pobranie dodatkowych wycinków i weryfikacja grafu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
 ## 2026-11-06 - kontrola pokrycia i punktów dojścia (#83)
 
 **Kto:** Kacper Lipiec

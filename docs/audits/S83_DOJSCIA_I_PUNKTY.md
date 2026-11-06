@@ -65,3 +65,15 @@ Liczby mierzą zasięg danych względem całych ofert. Żeby wyznaczyć wymagane
 - Dworzec 17840: najbliższy węzeł n2443511761, ok. 10,5 m od GTFS, należy do obszaru w603760836 na poziomie -1. W odległości ok. 11,9 m jest również węzeł n2443511763 użyty przez obszary poziomów -1 i 0. Potrzebna jest jawna trasa po właściwym poziomie oraz sprawdzenie przejścia pionowego. Odległość w rzucie nie rozstrzyga przyłączenia.
 
 Pełny protokół pozostaje otwarty. Następny krok to uzupełnienie pokrycia dla możliwych przesiadek oraz sprawdzenie łączników na mapie i według poziomów.
+
+## Zakres rozszerzenia wycinków OSM
+
+Dla dziewięciu znormalizowanych ofert wyznaczono nadzbiór słupków wsiadania i wysiadania dla sześciu kierunków podróży. Przejścia między słupkami są dopuszczone, gdy dolne ograniczenie odległości mieści się w limicie marszu. Uwzględniono kolejność obsług kursu, czasy, flagi wsiadania i wysiadania oraz najwyżej dwie przesiadki. Dla każdej grupy sześciu startów użyto okna od pierwszego startu do ostatniego startu plus 120 min. Przy tym przesiewie pominięto czas marszu, bufory, łączny limit marszu i zakazy przesiadek, więc wynik może obejmować więcej słupków niż późniejszy routing.
+
+Łącznie wyszło 1978 identyfikatorów z przestrzenią nazw, z czego 1283 leżą poza dotychczasowym wycinkiem. Kolejne 337 leży w wycinku, ale ich otoczenie wykracza poza granice. Przy planowaniu pobrań przyjęto konserwatywny bufor 1 km, odpowiadający największemu limitowi pojedynczego dojścia. W sumie rozszerzenia danych wymaga otoczenie 1620 słupków. Prostokąt obejmujący analizowane słupki z buforem ma przybliżone granice S/W/N/E 49.97145 / 19.73292 / 50.19894 / 20.23791.
+
+`scope.json` zawiera listy słupków w podziale na dzień, wariant i kierunek oraz identyfikatory wymagające rozszerzenia pokrycia. `tiles.json` zawiera prostokąty 0,025° × 0,025° pokrywające otoczenie tych słupków, posortowane według liczby słupków w zasięgu kafelka. Pliki są w katalogu danych `s83-walk-scope-20261106-v2`. Późniejsze sprawdzanie dojść wymaga rzeczywistego grafu oraz potwierdzonych przyłączeń.
+
+```bash
+uv run python tools/journeys/audit_walk_scope.py --prepared data/processed/scenarios/s83-prepared-offers-20261106-v2 --output data/processed/scenarios/s83-walk-scope-nowa-wersja
+```

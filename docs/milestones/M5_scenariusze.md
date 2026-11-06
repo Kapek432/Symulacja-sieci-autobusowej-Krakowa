@@ -180,3 +180,5 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: przygotowano dziewięć rzeczywistych ofert A/M/T z przypiętych planów S6, źródłowymi flagami, kontrolą przecięcia i budżetu oraz jawną dodatkową definicją 17840. [Audyt normalizacji](../audits/S83_NORMALIZACJA_OFERT.md); pełny graf i wynik podróży nadal otwarte.
 
 - [x] #83: sprawdzono pokrycie wycinków OSM względem trzech ofert i ustalono kandydatów przy punktach kontrolnych. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
+
+- [x] #83: wyznaczono słupki potencjalnych podróży i kafelki do rozszerzenia OSM. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
