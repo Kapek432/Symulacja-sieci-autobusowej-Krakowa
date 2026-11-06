@@ -129,3 +129,25 @@ def test_parent_station_is_preserved_and_minimum_transfer_is_required(tmp_path):
             z.writestr(n, raw)
     with pytest.raises(ValueError):
         load_feed(path, "T", *bounds())
+
+
+@pytest.mark.parametrize("issue", ["unknown_service", "bad_exception", "bad_weekday"])
+def test_review_calendar_corruption_fails_instead_of_dropping_trips(tmp_path, issue):
+    path = feed(tmp_path)
+    with zipfile.ZipFile(path) as z:
+        tables = {n: z.read(n) for n in z.namelist()}
+    if issue == "unknown_service":
+        tables["trips.txt"] = tables["trips.txt"].replace(b"r,s,t", b"r,unknown,t")
+    elif issue == "bad_exception":
+        tables["calendar_dates.txt"] = tables["calendar_dates.txt"].replace(
+            b",1\n", b",9\n"
+        )
+    else:
+        tables["calendar.txt"] = (
+            b"service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\ns,0,0,9,0,0,0,0,20261001,20261031\n"
+        )
+    with zipfile.ZipFile(path, "w") as z:
+        for name, data in tables.items():
+            z.writestr(name, data)
+    with pytest.raises(ValueError):
+        load_feed(path, "T", *bounds())

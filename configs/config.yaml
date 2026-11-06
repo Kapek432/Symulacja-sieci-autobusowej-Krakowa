@@ -381,3 +381,5 @@ journeys:
   budget_tolerance: 0.05
   equal_time_tolerance_s: 1
   s6_run_sha256: f268192dc236401275117a39b6bff73c0cbad3ad7ad07f566cbd5e110e524b21
+  s6_plans_sha256: 75c34c9d8f638be0a999ced5b14c1649899a6e3e82f80cb89e63a91f346a9e44
+  primary_headway_s: 900

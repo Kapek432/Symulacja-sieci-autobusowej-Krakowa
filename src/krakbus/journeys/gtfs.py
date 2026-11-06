@@ -139,9 +139,46 @@ def load_feed(
         by_trip[tid] = tuple(group.itertuples(index=False))
     if set(trips.trip_id) - set(by_trip):
         raise ValueError("Kurs bez pełnej listy obsług")
-    calendar = active_services(cal, dates)
     if cal is None and dates is None:
         raise ValueError("Brak kalendarza usług")
+    known_services = set()
+    weekdays = [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday",
+    ]
+    for frame, columns in [
+        (cal, ["service_id", "start_date", "end_date", *weekdays]),
+        (dates, ["service_id", "date", "exception_type"]),
+    ]:
+        if frame is None:
+            continue
+        if not set(columns) <= set(frame.columns) or frame.service_id.eq("").any():
+            raise ValueError("Niepoprawny schemat kalendarza")
+        known_services.update(frame.service_id)
+        for column in [c for c in columns if c.endswith("date")]:
+            for value in frame[column]:
+                if not re.fullmatch(r"\d{8}", value):
+                    raise ValueError("Niepoprawna data kalendarza")
+                datetime.strptime(value, "%Y%m%d")
+    if cal is not None:
+        _unique(cal, "service_id")
+        if (cal.start_date > cal.end_date).any() or any(
+            not set(cal[c]) <= {"0", "1"} for c in weekdays
+        ):
+            raise ValueError("Niepoprawny zakres lub dni tygodnia kalendarza")
+    if dates is not None and (
+        not set(dates.exception_type) <= {"1", "2"}
+        or dates.duplicated(["service_id", "date"]).any()
+    ):
+        raise ValueError("Niepoprawne wyjątki kalendarza")
+    if not set(trips.service_id) <= known_services:
+        raise ValueError("Nieznana usługa kalendarza kursu")
+    calendar = active_services(cal, dates)
     result_stops = {}
     for row in stops.itertuples(index=False):
         lat, lon = float(row.stop_lat), float(row.stop_lon)

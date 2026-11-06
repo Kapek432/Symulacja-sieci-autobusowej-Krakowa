@@ -215,3 +215,88 @@ def test_source_plan_route_cannot_change(tmp_path):
     changed = replace(table, trips=(replace(table.trips[0], route_id="A:wrong"),))
     with pytest.raises(ValueError):
         _verify_plans(changed, {"trips": trips, "stops": stops}, "2026-10-07")
+
+
+def test_review_plan_provenance_rejects_consistent_but_changed_parquet(
+    tmp_path, monkeypatch
+):
+    import pandas as pd
+
+    from tests.journeys.full_fixture import full_protocol
+
+    file, p = full_protocol(tmp_path, monkeypatch)
+    for variant in ["baseline", "new_line", "strengthening"]:
+        path = Path(p["datasets"]["2026-10-06"][variant])
+        data = json.loads(path.read_text())
+        for trip in data["trips"]:
+            if trip["trip_id"] == "A:t":
+                for stop in trip["stops"]:
+                    stop["arrival_s"] += 60
+                    stop["departure_s"] += 60
+        path.write_text(json.dumps(data))
+        for kind in ["trips", "stops"]:
+            path = Path(p["plan_sources"]["2026-10-06"][variant][kind])
+            frame = pd.read_parquet(path)
+            mask = frame.trip_id.eq("t")
+            for column in (
+                ["start_s", "end_s"] if kind == "trips" else ["arr_s", "dep_s"]
+            ):
+                frame.loc[mask, column] += 60
+            frame.to_parquet(path, index=False)
+    with pytest.raises(ValueError):
+        freeze_inputs(file, tmp_path / "freeze")
+
+
+def test_review_original_A_and_donor_flags_cannot_be_enabled(tmp_path, monkeypatch):
+    from tests.journeys.full_fixture import full_protocol
+
+    file, p = full_protocol(tmp_path, monkeypatch)
+    for variant in ["baseline", "new_line", "strengthening"]:
+        path = Path(p["datasets"]["2026-10-06"][variant])
+        data = json.loads(path.read_text())
+        for trip in data["trips"]:
+            if trip["trip_id"] == "A:t":
+                for stop in trip["stops"]:
+                    stop["pickup"] = True
+                    stop["dropoff"] = True
+        path.write_text(json.dumps(data))
+    save(file, p)
+    with pytest.raises(ValueError):
+        freeze_inputs(file, tmp_path / "freeze")
+
+
+def test_review_source_transfer_prohibition_cannot_disappear(tmp_path):
+    import zipfile
+
+    file, p = protocol(tmp_path)
+    source = Path(p["sources"]["2026-10-08"]["T"])
+    with zipfile.ZipFile(source, "a") as z:
+        z.writestr("transfers.txt", "from_stop_id,to_stop_id,transfer_type\na,b,3\n")
+    with pytest.raises(ValueError):
+        freeze_inputs(file, tmp_path / "freeze")
+
+
+def test_review_valid_full_contract_remains_accepted(tmp_path, monkeypatch):
+    from tests.journeys.full_fixture import full_protocol
+
+    file, _ = full_protocol(tmp_path, monkeypatch)
+    result = freeze_inputs(file, tmp_path / "freeze")
+    assert result["protocol"]["mode"] == "full"
+    assert len(result["budgets"]) == 3
+
+
+@pytest.mark.parametrize("variant", ["new_line", "strengthening"])
+def test_review_added_trip_flags_cannot_be_enabled(tmp_path, monkeypatch, variant):
+    from tests.journeys.full_fixture import full_protocol
+
+    file, p = full_protocol(tmp_path, monkeypatch)
+    path = Path(p["datasets"]["2026-10-06"][variant])
+    data = json.loads(path.read_text())
+    for trip in data["trips"]:
+        if trip["trip_id"].startswith("A:extra"):
+            for stop in trip["stops"]:
+                stop["pickup"] = True
+                stop["dropoff"] = True
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="dawcy|polityką"):
+        freeze_inputs(file, tmp_path / "freeze")

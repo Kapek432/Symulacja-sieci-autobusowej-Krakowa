@@ -1,6 +1,6 @@
 # S83 - rozpoznanie historycznych źródeł rozkładów
 
-Stan: 05.11.2026. Dotyczy #83 i wspólnego roboczego PR #81. Użytkownik wybrał zachowanie okresu S6: 06, 08 i 14.10.2026. Brakujących źródeł nie zastępujemy listopadowymi rozkładami. To rozpoznanie danych, bez implementacji wyszukiwania podróży i bez wyników korzyści pasażerskich.
+Stan: 06.11.2026. Dotyczy #83 i wspólnego roboczego PR #81. Użytkownik wybrał zachowanie okresu S6: 06, 08 i 14.10.2026. Brakujących źródeł nie zastępujemy listopadowymi rozkładami. To rozpoznanie danych. Część programowa porównania jest zaimplementowana i sprawdzona syntetycznie; pełnych wyników korzyści pasażerskich jeszcze nie ma.
 
 ## Sprawdzone źródła
 
@@ -35,3 +35,16 @@ Dodatkowa próba adresu archiwalnego T dla 06.10 zakończyła się HTTP 403; zac
 ## Pierwszy importer - sprawdzenie na rzeczywistych źródłach
 
 load_feed z pakietu krakbus.journeys odczytał po 3710 kursów i 355 słupków z obu pobranych T w odpowiadających im dniach. Oba archiwa zawierają po 8958 obsług typu pickup/dropoff=3; zgodnie z [referencją GTFS](https://gtfs.org/documentation/schedule/reference/#stop_timestxt) oznacza to uzgodnienie z kierowcą. Domyślny import odrzuca ten przypadek, a jawne allow_driver_request=True dopuszcza obsługę przy założeniu zgłoszenia kierowcy bez dodatkowego czasu i zapisuje politykę w metadanych. Telefoniczne rezerwacje typu 2 i rozkłady frequencies nadal są odrzucane. To nie jest jeszcze pełna analiza podróży.
+
+## Uzupełnienie Mobilis i stan po wdrożeniu silnika
+
+W katalogu Mobility Database odnaleziono osobny zestaw Mobilis [mdb-2598](https://mobilitydatabase.org/feeds/gtfs/mdb-2598). Pobrano dwa archiwa z udokumentowanymi odpowiedziami HTTP 200:
+
+- [Wydanie pobrane 05.10](https://files.mobilitydatabase.org/mdb-2598/mdb-2598-202610050002/mdb-2598-202610050002.zip): 2844421 bajtów, SHA-256 300928e446d5a8f1fd04baae12a57349f335fb5c8765345faf85ae812cebb75f. Import przecinający horyzont 06.10 00:00-23:00 UTC: 2588 kursów, 771 słupków, 0 reguł transfers.
+- [Wydanie pobrane 08.10](https://files.mobilitydatabase.org/mdb-2598/mdb-2598-202610080005/mdb-2598-202610080005.zip): 2843435 bajtów, SHA-256 98015aa38c8f7d42b6630c5bc8f7317d931f639c632e58dd0b141df7d3de1f80. Import przecinający horyzont 00:00-23:00 UTC dla 08 i 14.10: po 2588 kursów, 771 słupków, 0 reguł transfers. Pokrycie 14.10 nie dowodzi, że było to najnowsze wydanie opublikowane przed tym dniem; wybór wersji wymaga jeszcze potwierdzenia historii.
+
+Pliki, metadane odpowiedzi oraz odczyt katalogu są poza Gitem w data/processed/scenarios/s83-archive-search-20261105-v1. Wcześniejsze wzmianki o braku lokalnego M opisują stan przed tym pobraniem. Aktualnym brakiem archiwalnym pozostaje przede wszystkim T obejmujący 06.10. Publiczna specyfikacja API Mobility Database przewiduje listę historycznych datasets, ale wymaga uwierzytelnienia; próba odczytu bez niego nie dostarczyła listy. Nie uznano nieudanego dostępu za dowód nieistnienia archiwum.
+
+Po poprawkach kontroli kalendarzy importer ponownie sprawdzono na rzeczywistych T i M. Nadal nie ma zamrożenia pełnego wejścia: do przygotowania pozostają poprawny dobór historycznych wersji A/M/T, normalizacja planów z flagami źródłowymi, punkty podróży i zweryfikowany graf dojść. Nie wolno użyć syntetycznego grafu testowego do wyniku Krakowa ani potwierdzić audytu dojść bez jego wykonania.
+
+Liczby powyżej dotyczą jawnego horyzontu UTC, nie tylko liczby trip_id z service_date=D. Kontrolny import M dla lokalnej doby 06.10 od północy do następnej północy zwrócił 2594 realizacje przecinające ten zakres, także z sąsiednich dat usług. Pełne porównanie będzie używać horyzontu zapytań i dat usług z zamrożonego protokołu.

@@ -204,3 +204,11 @@ def test_parent_station_transfer_applies_to_child_platform():
         earliest_journey(data, walking, "a", "z", 0, load_limits()).status
         == "no_connection"
     )
+
+
+def test_review_intermediate_earlier_arrival_does_not_erase_final_path_tie():
+    earlier = trip("z", ("a", 30, 30), ("b", 100, 100))
+    later = trip("a", ("a", 30, 30), ("b", 110, 110))
+    last = trip("last", ("b", 200, 200), ("z", 300, 300))
+    journey = run([earlier, later, last])
+    assert [leg.trip_id for leg in journey.legs if leg.kind == "ride"] == ["a", "last"]

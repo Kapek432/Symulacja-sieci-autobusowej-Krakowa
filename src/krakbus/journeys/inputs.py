@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+from collections import Counter
 from dataclasses import asdict
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
@@ -259,6 +260,24 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
         raw["s6_run"] = resolve(raw["s6_run"])
         if file_sha(raw["s6_run"]) != config["s6_run_sha256"]:
             raise ValueError("Inna tożsamość zamrożonego S6")
+    plan_snapshot = None
+    if raw["mode"] == "full":
+        snapshot_path = (
+            Path(raw["s6_run"]).parent / "partitions" / "plans" / "snapshot.json"
+        )
+        raw["s6_plans_snapshot"] = resolve(str(snapshot_path))
+        if file_sha(snapshot_path) != config["s6_plans_sha256"]:
+            raise ValueError("Inna tożsamość snapshotu planów S6")
+        plan_snapshot = json.loads(snapshot_path.read_text())["files"]
+        kind = raw.setdefault("analysis_kind", "primary")
+        headway = raw.setdefault("headway_s", config["primary_headway_s"])
+        if (
+            kind not in ["primary", "sensitivity"]
+            or not isinstance(headway, int)
+            or headway <= 0
+            or (kind == "primary" and headway != config["primary_headway_s"])
+        ):
+            raise ValueError("Niepoprawna oferta analizy S6")
     budgets = {}
     for day in days:
         sources = raw.get("sources", {}).get(day, {})
@@ -294,11 +313,92 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
             JourneyRouter(tables[variant], walking)
             if raw["mode"] == "full":
                 plan = raw.get("plan_sources", {}).get(day, {}).get(variant, {})
-                if set(plan) != {"trips", "stops"}:
+                if set(plan) not in [{"trips", "stops"}, {"trips", "stops", "lineage"}]:
                     raise ValueError("Brak źródłowego planu S6")
+                tag = f"{day}-{variant}" + (
+                    "" if variant == "baseline" else f"-{raw['headway_s']}"
+                )
                 for key in plan:
                     plan[key] = resolve(plan[key])
+                    name = f"{tag}-{key}.parquet"
+                    if Path(plan[key]).name != name or file_sha(
+                        plan[key]
+                    ) != plan_snapshot.get(name):
+                        raise ValueError(
+                            "Plan nie pochodzi z przypiętego snapshotu S6 lub ma inny dzień/odstęp"
+                        )
                 _verify_plans(tables[variant], plan, day)
+        expected_rules = Counter(
+            rule for table in source_tables.values() for rule in table.transfer_rules
+        )
+        if Counter(tables["baseline"].transfer_rules) != expected_rules:
+            raise ValueError("Reguły przesiadek różnią się od źródeł GTFS")
+        if raw["mode"] == "full":
+            # Plan S6 obejmuje całą dobę, więc flagi wymagają także kursów
+            # poza oknem zapytań. Czasy nadal pochodzą z przypiętych planów.
+            a_trips = [
+                t
+                for t in tables["baseline"].trips
+                if t.trip_id.startswith("A:") and t.service_date.isoformat() == day
+            ]
+            source_a = load_feed(
+                Path(sources["A"]),
+                "A",
+                datetime.fromtimestamp(
+                    min(t.stops[0].departure_s for t in a_trips) - 1, UTC
+                ),
+                datetime.fromtimestamp(
+                    max(t.stops[-1].arrival_s for t in a_trips) + 1, UTC
+                ),
+                allow_driver_request=raw.get("allow_driver_request", False),
+            )
+            raw_a = {(t.trip_id, t.service_date): t for t in source_a.trips}
+
+            def flags(trip):
+                return [(v.stop_id, v.pickup, v.dropoff) for v in trip.stops]
+
+            original_a = {(t.trip_id, t.service_date) for t in a_trips}
+            for trip in a_trips:
+                source_trip = raw_a.get((trip.trip_id, trip.service_date))
+                if source_trip is None or flags(trip) != flags(source_trip):
+                    raise ValueError("Obsługa pasażerów A różni się od źródła GTFS")
+            for variant in ["new_line", "strengthening"]:
+                plan = raw["plan_sources"][day][variant]
+                if "lineage" not in plan:
+                    raise ValueError("Brak pochodzenia dodatkowych kursów")
+                lineage = pd.read_parquet(plan["lineage"])
+                if lineage.trip_id.astype(str).duplicated().any():
+                    raise ValueError("Powtórzone pochodzenie kursu")
+                donors = lineage.set_index(lineage.trip_id.astype(str))
+                for trip in tables[variant].trips:
+                    if (
+                        not trip.trip_id.startswith("A:")
+                        or (trip.trip_id, trip.service_date) in original_a
+                        or trip.service_date.isoformat() != day
+                    ):
+                        continue
+                    tid = trip.trip_id.removeprefix("A:")
+                    if tid not in donors.index:
+                        raise ValueError("Brak pochodzenia dodatkowego kursu")
+                    if variant == "strengthening":
+                        donor = raw_a.get(
+                            (
+                                "A:" + str(donors.loc[tid, "source_trip_id"]),
+                                trip.service_date,
+                            )
+                        )
+                        if donor is None or flags(trip) != flags(donor):
+                            raise ValueError(
+                                "Obsługa dodatkowego kursu różni się od dawcy"
+                            )
+                    elif raw.get("new_line_flag_policy") != "regular_intermediate" or [
+                        (v.pickup, v.dropoff) for v in trip.stops
+                    ] != [
+                        (i < len(trip.stops) - 1, i > 0) for i in range(len(trip.stops))
+                    ]:
+                        raise ValueError(
+                            "Brak zgodności z jawną polityką obsługi nowej linii"
+                        )
         original = _trip_map(tables["baseline"])
         if any(not k[0].startswith(("A:", "M:", "T:")) for k in original):
             raise ValueError("Niezarejestrowane źródło oferty")

@@ -168,3 +168,7 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: manifest zamrożenia, kontrola zachowania planów A i importów M/T, siatka 2592 zapytań, jawne full/smoke, rachunek budżetu i integralne wznowienie. Sprawdzone na syntetycznych danych, nie na pełnym historycznym Krakowie.
 
 - [x] #83: CLI i raport sparowanych czasów, braków połączeń i składników wraz z CSV, SHA i oznaczeniem smoke; bez pełnych historycznych wyników dla Krakowa.
+
+- [x] #83: po przeglądzie wzmocniono pochodzenie planów przez przypięty snapshot, zachowanie reguł transfers i flag oryginalnych kursów/dawców, walidację kalendarzy oraz rozstrzyganie remisów tras.
+
+- [x] #83: odnaleziono i zaimportowano historyczne M dla 06/08/14.10; ostateczny wybór wersji dla 14.10, T06 i rzeczywiste dojścia pozostają otwarte.

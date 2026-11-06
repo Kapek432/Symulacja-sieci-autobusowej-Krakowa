@@ -31,6 +31,27 @@ Zasady:
 
 ---
 
+## 2026-11-06 - kontrole poprawności i stan danych porównania podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** f4c6bd99, 859f9dc1, 04a5add2, 05c8bbb9, c766b9b2; poprawki: (fix) zabezpiecz pochodzenie i ograniczenia podrozy S83.
+
+Zrobione:
+- Domknięto pięć uwag z niezależnego przeglądu części programowej: przypięty snapshot planów, zachowanie źródłowych reguł przesiadek, flagi obsługi oryginalnych kursów i dawców, ścisłe kalendarze oraz remis ścieżek po wspólnym oczekiwaniu. Dodano dodatni test pełnego kontraktu na małych danych syntetycznych oraz regresje błędnych wejść.
+- Odnaleziono historyczne archiwa Mobilis, zapisano ich URL/SHA i wyniki importu w [audycie źródeł](audits/S83_ZRODLA_ROZKLADOW.md). Uzupełniono [instrukcję](experiments/S83_URUCHOMIENIE.md) o snapshot, lineage i politykę nowej linii.
+
+Decyzje:
+- Sam run.json nie dowodzi pochodzenia planów; każdy plan i lineage muszą zgadzać się z przypiętym snapshotem S6. Nowa hipotetyczna linia jawnie definiuje obsługę przystanków, natomiast wzmocnienia dziedziczą ograniczenia dawców.
+- Nie zamykamy #83 ani nie oznaczamy PR #81 jako gotowego. Pokrycie dnia przez kalendarz Mobilis nie zastępuje potwierdzenia właściwej historycznej wersji; brak T06 i rzeczywistych dojść blokuje pełny wynik.
+
+Sprawdzone:
+- uv run pytest -q: 870 passed, w tym 63 testy journeys. uv run ruff check src tests i uv run ruff format --check src tests/journeys: zgodne. Nie formatowano pozostałych testów.
+- Syntetyczny s83-engine-smoke-v3: freeze/run/report i resume bez zmiany treści lub mtime partycji. Obejrzano oba wykresy; pokazują dane testowe, nie wynik Krakowa.
+- Ponowny import rzeczywistych T/M po kontroli kalendarzy. Skrypt verify-s6-audit.py potwierdził 40 odcinków, oba kierunki, liczniki terminali, SHA źródeł/figur oraz niezmieniony run S6.
+
+Otwarte / dalej:
+- Plan zadanie 6: T obejmujący 06.10, wybór historycznych wersji, normalizacja rzeczywistych planów i flag, punkty oraz audyt grafu pieszych. Zadanie 7: pełna siatka i wrażliwości ofert dopiero po komplecie wejść. #84 pozostaje osobnym dalszym etapem na wspólnym branchu.
+
 ## 2026-11-05 - raport i CLI porównania podróży (#83)
 
 **Kto:** Kacper Lipiec

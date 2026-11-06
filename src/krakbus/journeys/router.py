@@ -31,9 +31,11 @@ class _Label:
 def _dominates(a, b):
     if not (a.time <= b.time and a.walk <= b.walk and a.rides <= b.rides):
         return False
-    return (a.time, a.walk, a.rides) != (b.time, b.walk, b.rides) or _path_key(
-        a.legs
-    ) <= _path_key(b.legs)
+    # Przewagę czasu może zniwelować oczekiwanie na wspólny kurs. Przy tych
+    # samych kosztach zachowujemy także późniejszą, lepszą ścieżkę remisu.
+    return (
+        a.walk < b.walk or a.rides < b.rides or _path_key(a.legs) <= _path_key(b.legs)
+    )
 
 
 def _specificity(rule: TransferRule):
