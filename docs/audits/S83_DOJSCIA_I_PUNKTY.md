@@ -77,3 +77,19 @@ Dla dziewięciu znormalizowanych ofert wyznaczono nadzbiór słupków wsiadania 
 ```bash
 uv run python tools/journeys/audit_walk_scope.py --prepared data/processed/scenarios/s83-prepared-offers-20261106-v2 --output data/processed/scenarios/s83-walk-scope-nowa-wersja
 ```
+
+## Pobieranie dodatkowych kafelków
+
+Narzędzie `fetch_walk_tiles.py` pobiera historyczny stan OSM z godziny 12:00 UTC. Zapisuje treść zapytania i SHA każdej partii. Wznowienie sprawdza SHA i używa już zapisanych odpowiedzi. Przy HTTP 502 lub 504 dzieli wielokafelkową partię na pół i zapisuje informację o podziale. Scalenie odrzuca sprzeczne wersje tego samego elementu. Osobne źródła bazowe zachowują pokrycie wnętrza pierwotnego wycinka.
+
+```bash
+uv run --group geodata python tools/journeys/fetch_walk_tiles.py \
+  --tiles data/processed/scenarios/s83-walk-scope-20261106-v2/tiles.json \
+  --output data/processed/scenarios/s83-walk-tiles-20261106-v1 \
+  --dates 2026-10-06 2026-10-08 2026-10-14 \
+  --base 2026-10-06=data/processed/scenarios/s83-walking-recon-20261106-v1/osm-oct06.json \
+  --base 2026-10-08=data/processed/scenarios/s83-walking-oct08-20261106-v1/osm.json \
+  --base 2026-10-14=data/processed/scenarios/s83-walking-oct14-20261106-v1/osm.json
+```
+
+Pierwszą partię 8 kafelków z 06.10 zweryfikowano razem z wcześniejszym wycinkiem. Audyt zwrócił 87 596 elementów źródłowych po deduplikacji, 119 023 węzły i 228 032 skierowane krawędzie. Kolejna pełna partia napotkała HTTP 502, a zapytanie do drugiego serwera HTTP 504. Dalsze pobieranie może korzystać z mniejszych partii. Po uzyskaniu manifestu całego pobrania należy ponowić audyt oddzielnie dla każdego dnia.

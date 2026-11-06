@@ -31,6 +31,15 @@ Zasady:
 
 ---
 
+## 2026-11-06 - pobieranie partii historycznego OSM (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) dodaj wznawianie pobran OSM dla S83.
+
+- Dodano pobieranie i scalanie kafelków z kontrolą SHA oraz podział partii po HTTP 502 lub 504. Zweryfikowano wznowienie bez sieci, odrzucenie błędnego SHA i deduplikację.
+- Audyt pierwszych 8 kafelków i bazowego wycinka dla 06.10 zwrócił 119 023 węzły i 228 032 skierowane krawędzie. Zestaw dla trzech dni wymaga dalszego pobierania. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
 ## 2026-11-06 - zakres uzupełnienia sieci pieszej (#83)
 
 **Kto:** Kacper Lipiec
