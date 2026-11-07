@@ -151,4 +151,6 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 
 ## S6 - pokaz hipotetycznej nowej linii
 
-- [ ] [#84](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/84): wariant nowej linii w istniejącym replayu, odtworzenie zgodnej replikacji, geometria według audytu #82, sprawdzone pokrycie miasta, oznaczenie „linia hipotetyczna”, sterowanie czasem i instrukcja. Powiązanie z wynikami podróży #83; nie zastępuje zadania city-wide #41. [Zakres](../experiments/S6_ROZWINIECIA.md).
+- [x] [#84](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/84): wariant nowej linii w istniejącym replayu, odtworzenie zgodnej replikacji, geometria według audytu #82, sprawdzone pokrycie miasta, oznaczenie „linia hipotetyczna”, sterowanie czasem i instrukcja. Powiązanie z wynikami podróży #83; nie zastępuje zadania city-wide #41. [Zakres](../experiments/S6_ROZWINIECIA.md).
+
+[Instrukcja, weryfikacja i zrzuty sceny S6](../unity/UNITY_S6.md).

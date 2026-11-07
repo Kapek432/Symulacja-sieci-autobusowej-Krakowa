@@ -46,7 +46,7 @@ namespace BusReplay
             var rt = panelRt = bg.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
             rt.anchoredPosition = new Vector2(-20f, -20f);
-            rt.sizeDelta = new Vector2(760f, 330f);
+            rt.sizeDelta = app.presentationMode ? new Vector2(500f, 112f) : new Vector2(760f, 330f);
 
             body = HudView.MakeText(panel.transform, "Body", 28, TextAlignmentOptions.TopLeft);
             var brt = body.rectTransform;
@@ -133,6 +133,13 @@ namespace BusReplay
         {
             nextRefresh = Time.unscaledTime + 0.1f;
             var s = selected.Current;
+            if (app.presentationMode)
+            {
+                body.text = "Autobus na linii hipotetycznej\n" +
+                    (s.Layover ? "Postój na pętli" : "Opóźnienie: " + FormatDelay(s.DelayS));
+                return;
+            }
+
             body.text =
                 "Linia: " + s.RouteId +
                 "\nKurs: " + s.TripId +

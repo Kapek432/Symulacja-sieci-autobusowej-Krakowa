@@ -92,9 +92,9 @@ namespace BusReplay
             {
                 panel.sizeDelta=new Vector2(980,420);
                 var heading=HudView.MakeText(panel,"ScenarioHeading",18,TextAlignmentOptions.MidlineLeft);
-                Place(heading.rectTransform,24,388,932,24);heading.text="Scenariusz do wczytania";
+                Place(heading.rectTransform,24,388,932,24);heading.text=app.presentationMode?"Częstotliwość kursów":"Scenariusz do wczytania";
                 scenarioDropdown=MakeScenarioDropdown();
-                scenarioLoad=MakeButton("ScenarioLoad","Wczytaj",756,200,340);
+                scenarioLoad=MakeButton("ScenarioLoad",app.presentationMode?"Zmień":"Wczytaj",756,200,340);
                 scenarioLoad.onClick.AddListener(()=>
                 {
                     scenarioDropdown.Hide();
@@ -105,8 +105,11 @@ namespace BusReplay
                 Place(scenarioDescription.rectTransform,24,264,932,66);
                 scenarioActive=HudView.MakeText(panel,"ScenarioActive",20,TextAlignmentOptions.MidlineLeft);
                 Place(scenarioActive.rectTransform,24,236,932,24);
-                scenarioRunLabel=HudView.MakeText(panel,"ScenarioRun",17,TextAlignmentOptions.MidlineLeft);
-                Place(scenarioRunLabel.rectTransform,24,208,932,24);
+                if (!app.presentationMode)
+                {
+                    scenarioRunLabel=HudView.MakeText(panel,"ScenarioRun",17,TextAlignmentOptions.MidlineLeft);
+                    Place(scenarioRunLabel.rectTransform,24,208,932,24);
+                }
             }
 
             var pause = MakeButton("Pause", "Pauza", 24, 130);
@@ -260,7 +263,7 @@ namespace BusReplay
         {
             if (app == null || app.Clock == null || timeline == null) return;
             timeline.SetValueWithoutNotify((float)app.Clock.NormalizedTime);
-            RefreshSource(gpsButton,"obs","GPS — koło");RefreshSource(desButton,"sim","DES — romb");
+            RefreshSource(gpsButton,"obs","GPS — koło");RefreshSource(desButton,"sim",app.presentationMode?"Autobusy na trasie":"DES — romb");
             if(rangeStart!=null)rangeStart.text=PlaybackClock.LocalHms(app.Clock.TMin,app.Positions.LocalOffsetS);
             if(rangeEnd!=null)rangeEnd.text=PlaybackClock.LocalHms(app.Clock.TMax,app.Positions.LocalOffsetS);
             if(scenarioDropdown!=null)
@@ -275,7 +278,7 @@ namespace BusReplay
                 bool valid=selected>=0&&selected<app.scenarios.Length;
                 scenarioLoad.interactable=valid&&selected!=active;
                 scenarioDescription.text=valid?app.scenarios[selected].description??"Brak opisu scenariusza.":"Wybierz scenariusz z listy.";
-                scenarioActive.text="Aktywny: "+(active>=0?app.scenarios[active].name:string.IsNullOrEmpty(app.ActiveScenario)?"bieżący eksport":app.ActiveScenario);
+                scenarioActive.text="Aktywny: "+(active>=0?app.scenarios[active].name:app.presentationMode || string.IsNullOrEmpty(app.ActiveScenario)?"bieżący wariant":app.ActiveScenario);
             }
             if(scenarioRunLabel!=null)scenarioRunLabel.text="DES · "+(app.GetLayer("sim")?.Metadata.RunId??"brak danych");
             if(busSizeLabel!=null)busSizeLabel.text="Autobusy ×"+app.busDisplayScale;

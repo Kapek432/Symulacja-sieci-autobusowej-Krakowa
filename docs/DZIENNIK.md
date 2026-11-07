@@ -31,6 +31,97 @@ Zasady:
 
 ---
 
+## 2026-11-07 - plan, obiegi i materiał spotkaniowy pokazu Unity (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Eksport obu wariantów zawiera trajektorie, plan przystankowy i kolejność kursów w obiegach. Instrukcja opisuje wymagane paczki oraz odsyła do wyników podróży i kosztów.
+- Uzupełniono [punkty do spotkania](materialy/PUNKTY_DO_SPOTKANIA.md) o porównanie podróży, pojazdogodziny, zrzuty i ograniczenia pokazu.
+
+Decyzje:
+- Identyfikator obiegu w CSV odpowiada pojazdowi w replayu. Zachowano czasy planowe w sekundach doby GTFS. Eksporter wymaga zgodności kodu i wersji bibliotek zapisanych w manifeście S6.
+
+Sprawdzone:
+- Odtworzono oba przebiegi. Sprawdzono SHA trajektorii i planów, kolejność w obiegach, liczbę 96 i 72 kursów oraz odpowiednio 7 i 6 obiegów. Wyliczony czas zajęcia wynosi 82,3917 oraz 69,95 pojazdogodziny dziennie. Ruff i kontrola formatowania przeszły.
+
+Otwarte / dalej:
+- Potwierdzenie warunków przejazdu i postoju pozostaje w audycie ulic.
+
+## 2026-11-07 - zamiana kolorów w scenie nowej linii (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Zamieniono kolory przebiegu trasy i odcinków audytu. Zaktualizowano legendę, instrukcję i zrzuty.
+
+Decyzje:
+- Zgodnie z wyborem użytkownika pomarańczowy pokazuje przebieg trasy, a niebieski odcinki do sprawdzenia.
+
+Sprawdzone:
+- W Play potwierdzono 31 pomarańczowych i 9 niebieskich odcinków oraz zachowanie palety po zmianie podkładu.
+
+Otwarte / dalej:
+- Kontrole ulic opisane w [instrukcji sceny](unity/UNITY_S6.md).
+
+## 2026-11-07 - rozróżnienie odcinków audytu na mapie (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Rozdzielono niebieski kolor przebiegu i pomarańczowy kolor odcinków do sprawdzenia. Zaktualizowano legendę i zrzuty sceny.
+
+Decyzje:
+- Oznaczenia audytu pozostają widoczne także przy nałożeniu kierunków i po wybraniu autobusu.
+
+Sprawdzone:
+- Kompilacja Unity bez błędów i ostrzeżeń. W Play potwierdzono 31 odcinków niebieskich i 9 pomarańczowych, tę samą paletę na mapie OSM i na ortofotomapie oraz widoczność oznaczeń po wybraniu autobusu.
+
+Otwarte / dalej:
+- Zakres dalszej weryfikacji ulic opisano w [instrukcji sceny](unity/UNITY_S6.md).
+
+## 2026-11-07 - widok prezentacyjny nowej linii w Unity (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Zapisano scenę jako `BusReplayNowaLinia`. Napisy, przełączanie częstotliwości i panel autobusu używają nazw czytelnych dla odbiorcy prezentacji. Dopisano wyjaśnienie pomarańczowych odcinków. [Instrukcja](unity/UNITY_S6.md).
+
+Decyzje:
+- Identyfikatory przebiegów i parametry pozostają w metadanych danych replayu. Widok prezentacyjny nie pokazuje ich na ekranie.
+
+Sprawdzone:
+- Kompilacja C# w Unity, zmiana 15 → 20 → 15 min z zachowaniem pauzy i godziny, napisy po wybraniu autobusu oraz jego tablica kierunkowa. Zaktualizowano zrzuty.
+
+Otwarte / dalej:
+- Weryfikacja przejazdu i miejsca postoju zgodnie z audytem ulicznym.
+
+## 2026-11-07 - pokaz hipotetycznej linii S6 w Unity (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Dodano scenę dla linii Przybyszewskiego - Miasteczko AGH - Arena z przełączaniem 15 i 20 min, umownymi słupkami, terenem miasta i oznaczeniami audytu. [Instrukcja i zrzuty](unity/UNITY_S6.md).
+
+Decyzje:
+- Odtworzono replikację 0 z 14.10.2026 i wiązkę `frequent`. Geometria v2 służy do odtwarzania pozycji, a czas przejazdu nadal pochodzi z zamrożonego S6. Wyniki #83 pozostają osobnym porównaniem pasażerskim.
+
+Sprawdzone:
+- W eksporcie zgodność z zamrożonymi statystykami i kompletność 96 oraz 72 kursów, pokrycie 15 kafelkami miasta oraz 892 testy Python i 232 testy Unity EditMode. W Play przełączono i ponownie załadowano scenariusz z zachowaniem godziny i pauzy oraz sprawdzono mapę i oznaczenia.
+
+Otwarte / dalej:
+- Oznaczenia odcinków odsyłają do otwartych spraw operacyjnych z audytu #82.
+
 ## 2026-11-07 - zamknięcie porównania pasażerskiego S6 (#83)
 
 **Kto:** Kacper Lipiec

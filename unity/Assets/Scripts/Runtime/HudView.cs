@@ -12,7 +12,7 @@ namespace BusReplay
     {
         ReplayApp app;
         TextMeshProUGUI clockText;
-        RectTransform legendBg;
+        RectTransform legendBg, noticeRect;
         int lastSec = -1;
         float lastSpeed = -1f;
         bool lastPaused;
@@ -53,6 +53,24 @@ namespace BusReplay
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(20f, -15f);
             rt.sizeDelta = new Vector2(500f, 120f);
+
+            if (!string.IsNullOrWhiteSpace(app.sceneNotice))
+            {
+                var panel = new GameObject("SceneNoticeBackground").AddComponent<Image>();
+                panel.transform.SetParent(canvas.transform, false);
+                panel.color = new Color(0f, 0f, 0f, .82f);
+                panel.raycastTarget = false;
+                noticeRect = panel.rectTransform;
+                noticeRect.anchorMin = noticeRect.anchorMax = noticeRect.pivot = new Vector2(.5f, 1f);
+                noticeRect.anchoredPosition = new Vector2(0f, -12f);
+                noticeRect.sizeDelta = new Vector2(760f, 88f);
+                var notice = MakeText(panel.transform, "SceneNotice", 24, TextAlignmentOptions.Center);
+                notice.text = app.sceneNotice;
+                notice.rectTransform.anchorMin = Vector2.zero;
+                notice.rectTransform.anchorMax = Vector2.one;
+                notice.rectTransform.offsetMin = new Vector2(14f, 4f);
+                notice.rectTransform.offsetMax = new Vector2(-14f, -4f);
+            }
 
             // legenda: wiersze od dolu, z ciemnym tlem
             var legend = DelayColors.Legend;
@@ -105,6 +123,7 @@ namespace BusReplay
             if (clockText == null) return;
             into.Add(ScreenRect(clockText.rectTransform));
             into.Add(ScreenRect(legendBg));
+            if (noticeRect != null) into.Add(ScreenRect(noticeRect));
         }
 
         Rect ScreenRect(RectTransform rt)

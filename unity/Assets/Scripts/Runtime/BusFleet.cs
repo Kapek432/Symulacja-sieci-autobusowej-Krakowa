@@ -30,7 +30,7 @@ namespace BusReplay
 
         public void Init(PositionsData data, Material bus, IReplaySurface surface = null, BridgeProfiles bridges = null,
                          PositionsMeta metadata=null,bool showSource=false,GameObject modelPrefab=null,
-                         ModelAssignment[] modelAssignments=null)
+                         ModelAssignment[] modelAssignments=null, string destinationDisplay=null)
         {
             var prefab = modelPrefab != null ? modelPrefab : Resources.Load<GameObject>("CityModels/KrakowArticulatedBus");
             if (prefab == null) throw new System.InvalidOperationException("Brak prefabu KrakowArticulatedBus");
@@ -60,6 +60,7 @@ namespace BusReplay
                 go.name = "Bus " + kv.Key;
                 var view = go.GetComponent<BusView>();
                 view.VehicleId = kv.Key;
+                view.DestinationDisplay = destinationDisplay;
                 view.ModelDescription=go.GetComponent<BusAppearance>().physicalLength.ToString("0",System.Globalization.CultureInfo.InvariantCulture)+" m (wariant umowny)";
                 view.Source=metadata?.Source;view.RunId=metadata?.RunId;view.ServiceDate=metadata?.ServiceDate;view.Seed=metadata?.Seed;
                 if(showSource)go.AddComponent<SourceMarker>().Init(metadata.Source,sourceMaterial,sourceOutlineMaterial);

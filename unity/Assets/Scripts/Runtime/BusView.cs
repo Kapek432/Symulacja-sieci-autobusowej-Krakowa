@@ -28,6 +28,7 @@ namespace BusReplay
         public bool IsHighlighted=>highlighted;
         /// <summary>Próbka jest dostępna, a warstwa floty włączona, niezależnie od kadru kamery.</summary>
         public bool IsAvailableInReplay => Current.Visible && (transform.parent == null || transform.parent.gameObject.activeInHierarchy);
+        public string DestinationDisplay { get; set; }
         float zoomScale = 1f;
         float displayScale = 1f;
 
@@ -94,7 +95,7 @@ namespace BusReplay
             sourceMarker?.SetDelayColour(color);
             if (appearance != null)
             {
-                appearance.Refresh(color, highlighted, zoomScale, Current.RouteId);
+                appearance.Refresh(color, highlighted, zoomScale, DestinationDisplay ?? Current.RouteId);
                 return;
             }
             if (rend == null) return;

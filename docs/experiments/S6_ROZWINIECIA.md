@@ -34,12 +34,14 @@ Podstawą będzie porównanie planowe; wariant losowy wymaga osobnego uzasadnien
 
 Zadanie: [#84](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/84). Powiązania: istniejące zadania [#36](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/36) i [#41](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/41).
 
-- [ ] Odtworzyć i wyeksportować trajektorie wybranej replikacji S6 z potwierdzonymi źródłami, modelem, dniem, seed i SHA.
-- [ ] Dodać wariant do istniejącego przełączania scenariuszy; zachować dotychczasowe sceny i kontrakt danych.
-- [ ] Pokazać oba kierunki, przystanki, postoje i tabor na geometrii wynikającej z audytu, z jawnymi oznaczeniami odcinków niepotwierdzonych.
-- [ ] Sprawdzić pokrycie całego nowego korytarza terenem, ortofotomapą i warstwami miasta oraz zgodność współrzędnych i wysokości.
-- [ ] Stale oznaczać linię jako hipotetyczną; udostępnić sterowanie czasem, pauzę, wybór pojazdu i oznaczenia opóźnień.
-- [ ] Sprawdzić zmianę i ponowne wczytanie scenariusza, eksport Pythona, testy Unity i wygląd w poprawnie wskazanym projekcie edytora; zapisać instrukcję i zrzuty.
+- [x] Odtworzyć i wyeksportować trajektorie wybranej replikacji S6 z potwierdzonymi źródłami, modelem, dniem, seed i SHA.
+- [x] Dodać wariant do istniejącego przełączania scenariuszy; zachować dotychczasowe sceny i kontrakt danych.
+- [x] Pokazać oba kierunki, przystanki, postoje i tabor na geometrii wynikającej z audytu, z jawnymi oznaczeniami odcinków niepotwierdzonych.
+- [x] Sprawdzić pokrycie całego nowego korytarza terenem, ortofotomapą i warstwami miasta oraz zgodność współrzędnych i wysokości.
+- [x] Stale oznaczać linię jako hipotetyczną; udostępnić sterowanie czasem, pauzę, wybór pojazdu i oznaczenia opóźnień.
+- [x] Sprawdzić zmianę i ponowne wczytanie scenariusza, eksport Pythona, testy Unity i wygląd w poprawnie wskazanym projekcie edytora; zapisać instrukcję i zrzuty.
+
+[Instrukcja i weryfikacja sceny](../unity/UNITY_S6.md).
 
 S6-v1 zapisuje statystyki realizacji, więc eksport wymaga odtworzenia zdarzeń i sprawdzenia ich zgodności, a nie wczytania nieistniejącego pełnego pliku pozycji. Loader Unity już ma metadane model_variant, scenario_pair_id i scenario_name; rozwinięcie powinno wykorzystać istniejącą obsługę scenariuszy. Python pozostaje silnikiem, Unity odtwarza eksport.
 

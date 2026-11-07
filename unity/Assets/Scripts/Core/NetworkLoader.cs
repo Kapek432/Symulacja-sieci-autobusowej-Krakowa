@@ -33,6 +33,7 @@ namespace BusReplay.Core
             [JsonProperty("from_stop")] public string From;
             [JsonProperty("to_stop")] public string To;
             [JsonProperty("routes")] public string[] Routes;
+            [JsonProperty("requires_review")] public bool RequiresReview;
             [JsonProperty("points")] public float[] Points;
         }
         class RootDto
@@ -79,6 +80,7 @@ namespace BusReplay.Core
                     FromStop = segs[i].From,
                     ToStop = segs[i].To,
                     Routes = segs[i].Routes ?? new string[0],
+                    RequiresReview = segs[i].RequiresReview,
                     Points = pts
                 };
             }
