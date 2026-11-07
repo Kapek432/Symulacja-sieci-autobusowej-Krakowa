@@ -134,7 +134,9 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
         protocol_path: YAML s83-inputs-v1: mode full/smoke, days, limits, points,
             relations, window_s, step_s, walking, audits, sources i datasets.
             Sources mapuje dzień i A/M/T na ZIP, datasets dzień i trzy warianty
-            na JSON formatu read_timetable. Ścieżki są względem protokołu.
+            na JSON formatu read_timetable. Walking jest ścieżką wspólnego grafu
+            albo słownikiem dzień -> ścieżka grafu z danej daty. Ścieżki są
+            względem protokołu.
             Full wymaga również s6_run oraz plan_sources dnia/wariantu.
         output: Nowy katalog zamrożenia; istniejący manifest nie jest nadpisywany.
 
@@ -269,10 +271,17 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
             if sid in additional_stops and additional_stops[sid] != stop:
                 raise ValueError("Sprzeczne dodatkowe definicje słupków")
             additional_stops[sid] = stop
-    raw["walking"] = resolve(raw["walking"])
-    walking = read_walking(Path(raw["walking"]))
-    if any(v["node"] not in walking.nodes for v in points.values()):
-        raise ValueError("Punkt bez przyłączenia do grafu")
+    if isinstance(raw["walking"], dict):
+        if set(raw["walking"]) != set(days):
+            raise ValueError("Brak grafu dojść dla dnia")
+        raw["walking"] = {day: resolve(raw["walking"][day]) for day in days}
+    else:
+        raw["walking"] = resolve(raw["walking"])
+    walking_paths = (
+        raw["walking"]
+        if isinstance(raw["walking"], dict)
+        else dict.fromkeys(days, raw["walking"])
+    )
     if raw["mode"] == "full":
         raw["s6_run"] = resolve(raw["s6_run"])
         if file_sha(raw["s6_run"]) != config["s6_run_sha256"]:
@@ -297,6 +306,11 @@ def freeze_inputs(protocol_path: Path, output: Path) -> dict:
             raise ValueError("Niepoprawna oferta analizy S6")
     budgets = {}
     for day in days:
+        walking = read_walking(
+            Path(walking_paths[day]), reject_trial=raw["mode"] == "full"
+        )
+        if any(v["node"] not in walking.nodes for v in points.values()):
+            raise ValueError(f"Punkt bez przyłączenia do grafu dnia {day}")
         sources = raw.get("sources", {}).get(day, {})
         if set(sources) != {"A", "M", "T"}:
             raise ValueError("Brak źródła A/M/T dla dnia")

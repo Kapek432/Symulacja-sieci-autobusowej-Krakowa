@@ -3,16 +3,17 @@
 import argparse
 import json
 import math
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 import yaml
 
-from krakbus.journeys.inputs import query_departure
+from krakbus.journeys.inputs import file_sha, query_departure
 from krakbus.journeys.models import Limits
 
 
-def analyze(offer, points, start, end, step, limits):
+def analyze(offer, points, start, end, step, limits, arrival_bounds=None, group_size=6):
     """Zwraca nadzbiór słupków wsiadania i wysiadania dla danej relacji."""
     ids = sorted({s["stop_id"] for trip in offer["trips"] for s in trip["stops"]})
     index = {sid: i for i, sid in enumerate(ids)}
@@ -29,9 +30,22 @@ def analyze(offer, points, start, end, step, limits):
         # Cięciwa z zachowawczym promieniem jest dolnym ograniczeniem marszu.
         return 2 * 6_330_000 * np.sqrt(h)
 
-    neighbors = [np.flatnonzero(distance(p) <= limits.transfer_limit_m) for p in coords]
+    neighbors, walk_distances = [], []
+    for point in coords:
+        values = distance(point)
+        indices = np.flatnonzero(values <= limits.transfer_limit_m)
+        neighbors.append(indices)
+        if arrival_bounds is not None:
+            walk_distances.append(values[indices])
     dest = np.concatenate(neighbors)
     source = np.repeat(np.arange(len(ids)), list(map(len, neighbors)))
+    walk_s = 0
+    if arrival_bounds is not None:
+        # Zapas na niedokładne punkty słupków. Przesiew zachowuje ścieżki,
+        # które mogłyby skrócić próbną podróż, bez uznawania ich za wykonalne.
+        transfer_m = np.concatenate(walk_distances)
+        walk_s = np.maximum(0, transfer_m - 30) / limits.walking_speed_m_s
+        walk_s += limits.transfer_buffer_s
     trips = offer["trips"]
     width = max(len(t["stops"]) for t in trips)
     shape = (len(trips), width)
@@ -56,7 +70,8 @@ def analyze(offer, points, start, end, step, limits):
 
     def walk(values, reducer, empty):
         result = np.full(len(ids), empty)
-        reducer.at(result, dest, values[source])
+        adjustment = walk_s if reducer is np.minimum else -walk_s
+        reducer.at(result, dest, values[source] + adjustment)
         return result
 
     found = {}
@@ -65,11 +80,21 @@ def analyze(offer, points, start, end, step, limits):
             access = distance(np.radians(points[a]))
             egress = distance(np.radians(points[b]))
             relevant = set()
-            # Grupujemy po sześć kolejnych startów, zachowując granice siatki.
-            for first in range(start, end, 6 * step):
-                last = min(first + 5 * step, end - step) + limits.horizon_s
+            # Grupujemy kolejne starty, zachowując granice siatki.
+            for first in range(start, end, group_size * step):
+                last = (
+                    min(first + (group_size - 1) * step, end - step) + limits.horizon_s
+                )
+                if arrival_bounds is not None:
+                    last = min(last, arrival_bounds.get((a, b, first), last))
                 early = np.where(access <= limits.access_limit_m, first, np.inf)
                 late = np.where(egress <= limits.egress_limit_m, last, -np.inf)
+                if arrival_bounds is not None:
+                    early += (
+                        np.maximum(0, access - 150) / limits.walking_speed_m_s
+                        + limits.initial_buffer_s
+                    )
+                    late -= np.maximum(0, egress - 150) / limits.walking_speed_m_s
                 forward, backward = [], []
                 for _ in range(limits.max_transfers + 1):
                     board = pickup & (early[stops] <= dep) & (dep <= last)
@@ -102,15 +127,60 @@ def analyze(offer, points, start, end, step, limits):
     return found
 
 
+def grid_arrival_bounds(grid, day, variant, start, end, step, group_size):
+    """Wyznacz najpóźniejsze przyjazdy w grupach próbnej siatki."""
+    rows = grid["rows"]
+    if grid["day"] != day or len(rows) != 6 * len(range(start, end, step)):
+        raise ValueError("Niezgodny rozmiar lub dzień próbnej siatki")
+    arrivals, seen, incomplete = {}, set(), set()
+    for row in rows:
+        clock = int(row["journey"]["departure_s"])
+        relation = row["relation"].replace("plac_inwalidow", "plac")
+        a, b = (
+            ("arena", relation)
+            if row["origin"] == "osm:3653156391"
+            else (relation, "arena")
+        )
+        key = a, b, clock
+        if (
+            relation not in {"studio", "przybyszewskiego", "plac"}
+            or row["variant"] != variant
+            or key in seen
+            or clock not in range(start, end, step)
+        ):
+            raise ValueError("Niespójny wiersz próbnej siatki")
+        seen.add(key)
+        group = a, b, start + (clock - start) // (group_size * step) * group_size * step
+        arrival = row["journey"]["arrival_s"]
+        if arrival is None:
+            incomplete.add(group)
+        else:
+            arrivals[group] = max(arrivals.get(group, 0), arrival)
+    return {key: value for key, value in arrivals.items() if key not in incomplete}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepared", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--bound-by-grid", type=Path)
+    parser.add_argument("--group-size", type=int, default=6)
     args = parser.parse_args()
+    if not 1 <= args.group_size <= 6:
+        parser.error("Rozmiar grupy musi należeć do zakresu 1–6")
     prepared = args.prepared
     cfg = yaml.safe_load(Path("configs/config.yaml").read_text())["journeys"]
     limits = Limits(**cfg["limits"])
     result = {}
+    if args.bound_by_grid:
+        # Dłuższy zasięg kompensuje przybliżenie współrzędnych i szacunek
+        # czasu Studio. Wynik jest listą do kontroli, a nie certyfikatem.
+        limits = replace(
+            limits,
+            access_limit_m=limits.access_limit_m + 150,
+            egress_limit_m=limits.egress_limit_m + 150,
+            transfer_limit_m=limits.transfer_limit_m + 30,
+        )
     for day in cfg["expected_days"]:
         for variant in ("baseline", "new_line", "strengthening"):
             path = prepared / f"{day}-{variant}.json"
@@ -123,7 +193,26 @@ def main():
                 s = offer["stops"][sid]
                 points[point] = (s["lat"], s["lon"])
             start, end = (int(query_departure(day, t)) for t in cfg["window_s"])
-            relations = analyze(offer, points, start, end, cfg["step_s"], limits)
+            bounds_by_grid = None
+            if args.bound_by_grid:
+                grid_path = args.bound_by_grid / f"grid-{day}-{variant}.json"
+                grid = json.loads(grid_path.read_text())
+                if grid["offer_sha256"][variant] != file_sha(path):
+                    raise ValueError("Siatka pochodzi z innej oferty")
+                bounds_by_grid = grid_arrival_bounds(
+                    grid, day, variant, start, end, cfg["step_s"], args.group_size
+                )
+                points["arena"] = (50.067687, 19.9905823)
+            relations = analyze(
+                offer,
+                points,
+                start,
+                end,
+                cfg["step_s"],
+                limits,
+                bounds_by_grid,
+                args.group_size,
+            )
             union = set().union(*map(set, relations.values()))
             # Bufor obejmuje możliwy przebieg odcinka pieszego poza granicą wycinka.
             pad_lat = math.degrees(1000 / 6_330_000)
@@ -149,6 +238,8 @@ def main():
                 "needs_osm": outside,
                 "bounds_swne": bounds,
             }
+            if args.bound_by_grid:
+                result[path.stem]["trial_grid_sha256"] = file_sha(grid_path)
             print(path.stem, len(union), len(outside), bounds, flush=True)
     # Kafelki obejmują otoczenia słupków wymagających rozszerzenia wycinka.
     tiles = {}

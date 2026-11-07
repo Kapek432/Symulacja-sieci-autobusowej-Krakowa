@@ -53,11 +53,12 @@ def read_timetable(path: Path) -> tuple[Timetable, dict[str, list[str]]]:
         raise ValueError("Niepoprawny format pośredni rozkładu") from error
 
 
-def read_walking(path: Path) -> WalkingNetwork:
+def read_walking(path: Path, *, reject_trial: bool = False) -> WalkingNetwork:
     """Odczytuje graf z jawnymi węzłami i skierowanymi długościami w metrach.
 
     Args:
         path: JSON z nodes (lista identyfikatorów) i links (pola WalkLink).
+        reject_trial: Odrzuca graf jawnie oznaczony jako niegotowy do routingu.
 
     Returns:
         Sprawdzony graf, bez domyślnych krawędzi między słupkami.
@@ -67,6 +68,8 @@ def read_walking(path: Path) -> WalkingNetwork:
     """
     try:
         data = json.loads(Path(path).read_text())
+        if reject_trial and data.get("routing_ready") is False:
+            raise ValueError("Graf próbny wymaga audytu przed pełnym przebiegiem")
         if len(data["nodes"]) != len(set(data["nodes"])):
             raise ValueError("Powtórzony węzeł grafu")
         return WalkingNetwork(

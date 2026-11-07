@@ -351,3 +351,15 @@ def test_extra_stop_requires_explicit_hypothetical_source(tmp_path, monkeypatch)
         result["protocol"]["additional_stop_sources"][0]["purpose"]
         == "hypothetical_definition"
     )
+
+
+def test_full_mode_rejects_trial_graph(tmp_path, monkeypatch):
+    from tests.journeys.full_fixture import full_protocol
+
+    file, config = full_protocol(tmp_path, monkeypatch)
+    path = Path(config["walking"])
+    graph = json.loads(path.read_text())
+    graph["routing_ready"] = False
+    path.write_text(json.dumps(graph))
+    with pytest.raises(ValueError, match="Graf próbny"):
+        freeze_inputs(file, tmp_path / "freeze")

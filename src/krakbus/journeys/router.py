@@ -81,6 +81,7 @@ class JourneyRouter:
                 node = timetable.stops[node].parent_station
             self._parents[sid] = tuple(chain)
         self._walk_cache = {}
+        self._boarding_walk_cache = {}
         self._boarding = defaultdict(list)
         seen = set()
         for ti, trip in enumerate(timetable.trips):
@@ -127,6 +128,18 @@ class JourneyRouter:
         if key not in self._walk_cache:
             self._walk_cache[key] = self.walking.distances(node, limit)
         return self._walk_cache[key]
+
+    def _boarding_walks(self, node, limit):
+        key = (node, limit)
+        if key not in self._boarding_walk_cache:
+            # Sortowanie jest potrzebne dla stabilnych remisów. Chodniki po drodze
+            # nie są miejscami wsiadania, więc nie kopiujemy ich do tego indeksu.
+            self._boarding_walk_cache[key] = sorted(
+                (stop, distance)
+                for stop, distance in self._walks(node, limit).items()
+                if stop in self._boarding
+            )
+        return self._boarding_walk_cache[key]
 
     def _rule(self, label, boarding_node, trip):
         matches = []
@@ -206,40 +219,34 @@ class JourneyRouter:
         def journey_key(j):
             return j.arrival_s, j.transfers, j.walk_m, _path_key(j.legs)
 
-        put(_Label(origin, departure_s, 0, 0, None, ()))
-        while queue:
-            _, _, label = heapq.heappop(queue)
-            if label not in labels[bucket(label)]:
-                continue
-            if best is not None and label.time > best.arrival_s:
-                continue
+        def consider_goal(label):
+            nonlocal best
             goal_limit = (
                 limits.total_walk_m if label.previous is None else limits.egress_limit_m
             )
             distance = self._walks(label.node, goal_limit).get(destination)
-            if distance is not None and label.walk + distance <= limits.total_walk_m:
-                arrival = label.time + distance / speed
-                if arrival <= deadline:
-                    tail = (
-                        (
-                            Leg(
-                                "walk",
-                                label.node,
-                                destination,
-                                label.time,
-                                arrival,
-                                distance,
-                            ),
-                        )
-                        if distance
-                        else ()
-                    )
-                    candidate = Journey(
-                        "found", departure_s, arrival, label.legs + tail
-                    )
-                    if best is None or journey_key(candidate) < journey_key(best):
-                        best = candidate
-            if label.rides >= limits.max_transfers + 1:
+            if distance is None or label.walk + distance > limits.total_walk_m:
+                return
+            arrival = label.time + distance / speed
+            if arrival > deadline or (best is not None and arrival > best.arrival_s):
+                return
+            tail = (
+                (Leg("walk", label.node, destination, label.time, arrival, distance),)
+                if distance
+                else ()
+            )
+            candidate = Journey("found", departure_s, arrival, label.legs + tail)
+            if best is None or journey_key(candidate) < journey_key(best):
+                best = candidate
+
+        initial = _Label(origin, departure_s, 0, 0, None, ())
+        consider_goal(initial)
+        put(initial)
+        while queue:
+            _, _, label = heapq.heappop(queue)
+            if best is not None and label.time > best.arrival_s:
+                break
+            if label not in labels[bucket(label)]:
                 continue
             walk_limit = (
                 limits.access_limit_m
@@ -251,11 +258,8 @@ class JourneyRouter:
                 if label.previous is None
                 else limits.transfer_buffer_s
             )
-            for node, distance in sorted(self._walks(label.node, walk_limit).items()):
-                if (
-                    node not in self._boarding
-                    or label.walk + distance > limits.total_walk_m
-                ):
+            for node, distance in self._boarding_walks(label.node, walk_limit):
+                if label.walk + distance > limits.total_walk_m:
                     continue
                 walk_end = label.time + distance / speed
                 ready = walk_end + buffer
@@ -282,7 +286,9 @@ class JourneyRouter:
                     )
                     prefix = label.legs + walk_legs + wait_legs
                     for visit in trip.stops[board_seq + 1 :]:
-                        if visit.arrival_s > upper:
+                        if visit.arrival_s > upper or (
+                            best is not None and visit.arrival_s > best.arrival_s
+                        ):
                             break
                         if visit.dropoff:
                             ride = Leg(
@@ -295,16 +301,17 @@ class JourneyRouter:
                                 trip.trip_id,
                                 trip.route_id,
                             )
-                            put(
-                                _Label(
-                                    visit.stop_id,
-                                    visit.arrival_s,
-                                    label.walk + distance,
-                                    label.rides + 1,
-                                    trip,
-                                    prefix + (ride,),
-                                )
+                            child = _Label(
+                                visit.stop_id,
+                                visit.arrival_s,
+                                label.walk + distance,
+                                label.rides + 1,
+                                trip,
+                                prefix + (ride,),
                             )
+                            consider_goal(child)
+                            if child.rides <= limits.max_transfers:
+                                put(child)
         return best if best is not None else Journey("no_connection", departure_s, None)
 
 

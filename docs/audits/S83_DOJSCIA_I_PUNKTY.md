@@ -92,4 +92,181 @@ uv run --group geodata python tools/journeys/fetch_walk_tiles.py \
   --base 2026-10-14=data/processed/scenarios/s83-walking-oct14-20261106-v1/osm.json
 ```
 
-Pierwszą partię 8 kafelków z 06.10 zweryfikowano razem z wcześniejszym wycinkiem. Audyt zwrócił 87 596 elementów źródłowych po deduplikacji, 119 023 węzły i 228 032 skierowane krawędzie. Kolejna pełna partia napotkała HTTP 502, a zapytanie do drugiego serwera HTTP 504. Dalsze pobieranie może korzystać z mniejszych partii. Po uzyskaniu manifestu całego pobrania należy ponowić audyt oddzielnie dla każdego dnia.
+Przy przejściowym błędzie pojedynczego kafelka skrypt może wykonać dwie kolejne próby z przerwami 10 i 30 sekund, zmieniając serwer Overpass. Metadane zapisują adres serwera, który zwrócił odpowiedź. Podział partii obejmuje także przekroczenie limitu czasu odpowiedzi.
+
+Pobrano 114 kafelków dla każdej z trzech dat. Zweryfikowano zgodność SHA i pokrycie buforów 1 km dla 1974, 1974 i 1975 słupków. Audyty grafu zwróciły odpowiednio 300 394, 300 625 i 301 014 węzłów oraz 577 570, 578 036 i 578 752 skierowanych krawędzi. Wyniki znajdują się lokalnie w `s83-walk-tiles-20261106-v1/coverage-verification.json`.
+
+## Kandydaci do przyłączenia
+
+`audit_walk_connections.py` zapisuje do pięciu pobliskich odcinków grafu dla każdego słupka. Odległość jest liczona od całego odcinka w lokalnym przybliżeniu płaskim. Promień 30 m ogranicza listę do ręcznego sprawdzenia i nie wyznacza dopuszczalnego dojścia. Wynik zapisuje sumy SHA zakresu i audytu grafu.
+
+```bash
+day=2026-10-06
+run=data/processed/scenarios/s83-walk-tiles-20261106-v1
+uv run --group geodata python tools/journeys/audit_walk_connections.py \
+  --scope data/processed/scenarios/s83-walk-scope-20261106-v2/scope.json \
+  --graph-audit "$run/audit-$day/audit.json" --day "$day" \
+  --output "$run/connections-$day.json"
+```
+
+W promieniu 30 m co najmniej jeden odcinek znaleziono dla 1868, 1868 i 1869 słupków. Każdego dnia 106 słupków nie ma kandydata w tym promieniu. Przy Przybyszewskiego 351-01 najbliższy odcinek leży 3,66 m od słupka i należy do w923505503. Przy Placu Inwalidów 7426 jest to 1,98 m do chodnika w1024822595. Dla 17840 najbliższy odcinek w236284075 leży 12,50 m od słupka i ma `level=-1`. Przyłączenie Dworca wymaga potwierdzenia poziomu peronu i przebiegu przejścia pionowego.
+
+Sprawdzono osiągalność po grafie w limicie 1 km. Od punktu przy Klubie Studio można dojść do 401 węzłów w każdym dniu, a od zewnętrznego punktu Areny do 2081, 2081 i 2083 węzłów. Liczby obejmują węzeł startowy. Do próby porównania podróży pozostają jawne dojścia do wejścia Areny, słupków i przesiadek oraz kontrola strony jezdni i poziomów.
+
+## Próba Klub Studio - Arena dla 06.10
+
+Uruchomiono 18 zapytań: trzy warianty oferty, dwa kierunki i godziny 08:00, 12:00 oraz 17:00. Skrypt `tools/journeys/smoke_walk_comparison.py` przyłączył wejście nr 1 Areny po chodniku w360765706 i testowo dodał 1557 słupków do najbliższych odcinków w granicy 5 m. Takie przyłączenia wymagają osobnego sprawdzenia poziomu, strony ulicy i przejść. Słupek Dworca 17840 pozostawiono bez łącznika. Wynik z identyfikatorami i SHA wejść zapisano lokalnie w `s83-walk-tiles-20261106-v1/smoke-studio-arena.json`.
+
+Wszystkie 18 zapytań zwróciło `no_connection` na próbnym grafie. W limicie 1 km wejście Areny ma sześć osiągalnych słupków w obu kierunkach, w tym A:11515 i A:11516. Punkt przy Studio nie ma żadnego w obu kierunkach, mimo że słupki Miasteczka Studenckiego i Kawiorów mają pobliskie odcinki. W pierwszej kolejności trzeba sprawdzić ciągłość dojścia od wejścia Studio do chodników obsługujących te słupki. Próba lokalizuje brak w grafie i nie dostarcza czasów podróży.
+
+Po potwierdzeniu przez użytkownika przyjęto szacunkowo 120 s w każdym kierunku między Studio a dwoma słupkami Miasteczka Studenckiego obsługiwanymi przez projektowaną linię (A:10064 i A:10065). Te same współrzędne w rozkładzie Mobilis mają M:2235 i M:2234. Wspólne założenie we wszystkich wariantach odpowiada 156 m przy prędkości 1,3 m/s. Pełne rozbicie czasów zapisano lokalnie w `s83-walk-tiles-20261106-v1/smoke-studio-arena-2min.json`.
+
+Router zwrócił trasy dla wszystkich 18 zapytań. Nowa linia skróciła podróż w trzech z sześciu porównań z wariantem bazowym: o 60 s w obu kierunkach przy wyjściu o 12:00 oraz o 62,23 s w kierunku Areny o 17:00. W pozostałych porównaniach czasy były równe. Wzmocnienie dało te same czasy co wariant bazowy we wszystkich sześciu przypadkach. Wynik dotyczy próbnego grafu i trzech godzin jednego dnia.
+
+## Próba trzech relacji i trzech dat
+
+Skrypt próbny uruchomiono z `--controls` dla 06, 08 i 14.10. Relacje Studio, Przybyszewskiego A:7423 i Plac Inwalidów A:7426 z Areną sprawdzono w obu kierunkach przy wyjściu o 08:00, 12:00 i 17:00. Każdy dzień korzystał ze swojego audytu grafu i swojej oferty. Wszystkie 162 zapytania zwróciły trasy, a suma marszu, oczekiwania i jazdy zgadzała się z czasem całej podróży.
+
+Nowa linia skróciła czas w 9 z 18 przypadków dla Studio i w 6 z 18 dla Przybyszewskiego. Największa różnica w próbie wyniosła 231,17 s. Dla Placu Inwalidów wszystkie czasy były równe bazowym. Wzmocnienie istniejących linii dało czasy równe bazowym w całej próbie. To wyniki dla trzech godzin i próbnych przyłączeń.
+
+Wyniki są w lokalnych plikach `smoke-controls-2026-10-DD.json` przy audycie kafelków. Lista `smoke-controls-attachment-review.json` wskazuje 35 kombinacji słupka i odcinka przy końcach dojść użytych w znalezionych trasach. Dla pierwszej próby Studio - Arena odtworzono po grafie długość wszystkich 10 różnych skierowanych dojść. Kontrola listy służy sprawdzeniu znalezionych tras. Pełny przebieg nadal wymaga sprawdzenia również dojść, które mogłyby udostępnić szybszą trasę, oraz jawnego rozstrzygnięcia słupka Dworca 17840.
+
+## Kontrola geometrii użytych przyłączeń
+
+`tools/journeys/review_walk_connections.py` odtworzył 35 krótkich łączników w każdym historycznym wycinku. Każdy kończy się na odcinku `footway` lub `path`. Żaden nie przecina osi innej jezdni z badanego zestawu ani nie trafia na odcinek z jawnym tagiem poziomu, mostu, tunelu lub wnętrza. Raporty `attachment-geometry-2026-10-DD.json` zawierają końce łączników, identyfikatory dróg i ich tagi. Wynik jest kontrolą geometrii OSM. Przyłączenia zachowują status do sprawdzenia, ponieważ osie jezdni nie opisują krawężników, barierek, torów ani pełnego obrysu peronu.
+
+Te same 106 słupków nie mają kandydata w promieniu 30 m we wszystkich dniach. Zestawiono je według wystąpień w przesiewie relacji i ofert w pliku `missing-connection-priority.json`. 26 słupków występuje we wszystkich sześciu kierunkach. W przesiewie dla Studio pojawia się 52 w stronę Areny i 49 w stronę Studia. Obecność w tym przesiewie wskazuje potencjalne użycie. Przesiew korzysta z dolnych ograniczeń odległości i pomija część ograniczeń czasowych, więc nie potwierdza, że którykolwiek z tych słupków skróci podróż.
+
+## Dworzec Główny Wschód 17840
+
+W trzech historycznych wycinkach punkt GTFS 50.068480, 19.949430 jest wewnątrz peronu OSM w236284070, nazwanego Dworzec Główny Wschód 01, ze stanowiskami 1–2. Peron nie ma wspólnego węzła z drogami pieszymi. Jego obrys leży około 5,2 m od chodnika w236284075 na poziomie -1 i około 6,2 m od obszaru pieszego w236310978 na poziomie 0. Zapis OSM nie pokazuje, gdzie pasażer opuszcza tę wyspę. W pierwotnym audycie pozostawiono odcinek w236284075 bez łącznika. Kontrola obrysu i pobliskich dróg jest w `dworzec-platform-17840-review.json`.
+
+Znormalizowana oferta bazowa z 14.10 zawiera 61 kursów linii 124 przez A:17840 i 61 przez A:12070. Dla 06 i 08.10 przez A:12070 przechodzi 61 kursów, a w drugim kierunku nie ma żadnego z tych dwóch identyfikatorów. To uzasadnia oddzielne zachowanie słupka 17840 w grafie. Lokalizację pętli 01 przy Wita Stwosza potwierdza [wykaz ZTP](https://ztp.krakow.pl/wp-content/uploads/2025/09/zarzadzenie_512025_przystanki_dostepne_tylko_dla_operatorow.pdf).
+
+Użytkownik potwierdził bezpośrednie przejście z północnej strony wyspy 01 na sąsiedni chodnik. W grafie próbnym dodano dwukierunkowe przyłączenie A:17840 do odcinka n282679849–n3070903677 na w236284075. Długość modelowa 12,501 m wynika z rzutu punktu GTFS na odcinek. Potwierdzenie dotyczy możliwości przejścia, a odległość jest oszacowaniem z mapy. Zachowano źródłowy identyfikator słupka.
+
+Po dodaniu dojścia powtórzono 162 zapytania próbne. Liczba zmian czasu podróży wyniosła 0, a liczba tras z etapem zaczynającym się lub kończącym przy A:17840 wyniosła 0. Wyniki znajdują się w lokalnych plikach `smoke-dworzec-2026-10-DD.json`.
+
+## Siatka pięciominutowa na grafie próbnym
+
+Skrypt porównania przyjmuje `--grid` i odczytuje okno wyjścia oraz krok z konfiguracji projektu. Z opcją `--controls` obejmuje sześć kierunków podróży, a `--variant` umożliwia uruchomienie oddzielnej partii. Dla jednej daty i wariantu powstają 864 zapytania, łącznie 2592 na wariant. Partia zapisuje SHA audytu grafu, dopasowań słupków i oferty oraz zachowuje status próbny. Pełna siatka na tym grafie mierzy wrażliwość na godzinę wyjścia. Do zatwierdzenia porównania nadal potrzebna jest kontrola przyłączeń i braków sieci.
+
+```bash
+date=2026-10-06
+variant=baseline
+data=data/processed/scenarios
+run="$data/s83-walk-tiles-20261106-v1"
+uv run python tools/journeys/smoke_walk_comparison.py --grid --controls \
+  --day "$date" --variant "$variant" --audit "$run/audit-$date/audit.json" \
+  --candidates "$run/connections-$date.json" --offers "$data/s83-prepared-offers-20261106-v2" \
+  --output "$run/grid-$date-$variant.json"
+```
+
+Dla 06.10 każdy ze 106 słupków bez kandydata ma w promieniu 30 m co najmniej jeden odcinek wykluczony przez obecną politykę grafu. Najbliższy wykluczony odcinek to droga klasy tertiary dla 59 słupków, residential dla 34, service dla 9, unclassified dla 3 i path dla 1. Przy 15 słupkach najbliższa droga ma jawnie opisany chodnik przyległy. Osi drogi nie można użyć jako wspólnego chodnika dla obu stron, bo zniknęłoby ograniczenie przekraczania jezdni. Lista odcinków i tagów jest w `missing-connection-excluded-ways-2026-10-06.json`.
+
+Dla 12 z 15 słupków z tagiem `sidewalk=left/right/both` prostopadły rzut na wnętrze odcinka wskazuje stronę zgodną z tagiem. Trzy wymagają osobnej kontroli geometrii. Zgodność strony wyznacza kolejność dalszej kontroli, ponieważ sam tag nie wskazuje połączenia chodnika z resztą grafu. Szczegóły zapisano w `missing-connection-sidewalk-side-2026-10-06.json`.
+
+## Kontrola po przeliczeniu siatki pięciominutowej
+
+Wszystkie dziewięć partii przeszło kontrolę sparowania. Znaleziono trasę w 7776 zapytaniach. W relacji Studio - Arena nowa linia poprawiła czas w 393 z 864 przypadków, a wzmocnienie w 90 z 864, przy tolerancji remisu 1 s. Wynik pochodzi z grafu próbnego.
+
+W wybranych trasach użyto 68 automatycznych przyłączeń. W 393 porównaniach z poprawą w relacji Studio - Arena pojawia się 36 z nich po stronie bazowej lub po stronie nowej linii. Najczęściej są to A:11515 przy Arenie oraz A:10064 i M:2235 przy Miasteczku Studenckim. Kontrola geometrii wszystkich 68 przyłączeń w trzech datach nie wykryła przecięcia osi innej jezdni ani jawnego konfliktu poziomów. Raporty `grid-attachment-geometry-2026-10-DD.json` nie weryfikują fizycznej dostępności peronów ani przejść przez tory.
+
+Dla 12 brakujących słupków ze zgodną stroną chodnika sprawdzono wspólne węzły dróg z aktywnym grafem. Tylko dwie z pięciu dróg mają takie węzły: Ojcowska w288574413 i Władysława Jagiełły w795748784. Wspólny węzeł leży na osi jezdni. Do dodania chodnika trzeba ustalić, po której stronie kończy się dojście do tego węzła i gdzie dopuszczone jest przejście przez jezdnię.
+
+Uruchomiono analizę wrażliwości z `--max-offset-m 3`. Z 68 użytych wcześniej automatycznych przyłączeń 14 ma długość ponad 3 m. Eksperyment zachowuje ręcznie ustalone dojścia przy Studio, Arenie i Dworcu. Przy Przybyszewskiego punkt kontrolny A:7423 ma próbny łącznik 3,656 m, więc traci go w tym przebiegu. W przeliczeniu wszystkie trasy nadal znaleziono. Przy starcie z A:7423 router może wsiąść bezpośrednio na tym słupku, ale próg zmienia wybór dostępnych dojść do sąsiednich słupków. Wnioski o stabilności należy oprzeć na relacji Studio - Arena.
+
+### Co zmienia próg 3 m
+
+Dla Studio - Arena zachowały się wszystkie 393 przypadki poprawy z progu 5 m. Doszło 36 porównań, wszystkie w kierunku od Studia do Areny. W każdym z tych 36 przypadków trasa bazowa i trasa w wariancie nowej linii były przy 3 m dłuższe niż przy 5 m. Czas bazowy wzrósł mocniej. Próg 3 m zawsze usuwał z pierwotnych tras przyłączenie tramwajowe TAURON Arena Kraków Al. Pokoju T:stop_425_287119, a w 27 przypadkach także Rondo Grunwaldzkie T:stop_957_333829. Szczegóły zapisano w `grid-offset-extra-studio-gains.json`. Większa liczba popraw oznacza wrażliwość porównania na te dwa dojścia.
+
+### Częstotliwość 10 i 20 min
+
+Uruchomiono przygotowanie ofert z przypiętych planów S6 dla odstępów 600 i 1200 s. Każde przeliczenie używa tego samego grafu próbnego z progiem 5 m i tej samej siatki co przebieg 15 min. Przed użyciem wspólnego wyniku bazowego proces porównuje bajtowo ofertę bazową z wcześniej użytym plikiem. Zestawienia planowego czasu będą zapisane oddzielnie dla każdego odstępu. Ich interpretacja wymaga sprawdzenia budżetów zajętości w manifestach ofert.
+
+Dla T:stop_957_333829 we wszystkich trzech wycinkach bliższy obrys należy do peronu Rondo Grunwaldzkie 02 (w216211345, 1,69 m od punktu GTFS). Przeciwległy peron 01 (w216211346) leży 5,23 m od punktu. Odcinek pieszy w548220353 użyty przez łącznik ma dwa wspólne węzły z peronem 02, n2255635794 i n2255635802. To potwierdza powiązanie odcinka z właściwym obrysem i przemawia za zachowaniem połączenia przy kontroli grafu. W promieniu 30 m od T:stop_425_287119 nie ma w pobranych wycinkach obrysu z tagiem `highway=platform`. Połączenie tego słupka z chodnikiem w418676443 wymaga innego źródła.
+
+## Wynik porównania częstotliwości na grafie próbnym
+
+Dla każdego odstępu 10, 15 i 20 min porównano 2592 identyczne godziny wyjścia i kierunki w każdym wariancie. Wszystkie zapytania zwróciły trasy. W relacji głównej Studio - Arena przypadek oznacza jedną z 864 kombinacji daty, kierunku i godziny. Poprawa oznacza skrócenie podróży o więcej niż 1 s względem obecnej siatki.
+
+- Co 10 min. Nowa linia skraca podróż w 399 z 864 przypadków (46,2%), a wzmocnienie w 261 (30,2%). Mediany skrócenia w przypadkach poprawy wynoszą odpowiednio 4 i 7 min. Budżety dzienne to 118,25 i 117,43 godziny zajęcia pojazdów.
+- Co 15 min. Nowa linia skraca podróż w 393 z 864 przypadków (45,5%), a wzmocnienie w 90 (10,4%). Mediany skrócenia w przypadkach poprawy wynoszą odpowiednio 3 i 7 min. Budżety dzienne to 82,39 i 82,86 godziny zajęcia pojazdów.
+- Co 20 min. Nowa linia skraca podróż w 186 z 864 przypadków (21,5%), a wzmocnienie w 102 (11,8%). Mediany skrócenia w przypadkach poprawy wynoszą odpowiednio 2 min 46 s i 7 min. Budżety dzienne to 69,95 i 71,06 godziny zajęcia pojazdów.
+
+Dla każdego odstępu różnica budżetów nowej linii i wzmocnienia mieści się w tolerancji 5%. Przy wszystkich częstotliwościach mediana zmiany dla całej siatki relacji głównej wynosi zero w obu wariantach. Większa liczba popraw przy nowej linii współwystępuje z mniejszą medianą skrócenia w grupie przypadków poprawy. Te grupy obejmują różne zapytania. Porównanie różnych odstępów zmienia również nakład godzin pracy pojazdów i fazę odjazdów.
+
+Zestawienia i sumy kontrolne są w lokalnych plikach `grid-headway-600-summary.csv/json`, `grid-summary.csv/json` i `grid-headway-1200-summary.csv/json` w katalogu wyników audytu. Raport dotyczy zaplanowanych czasów na grafie próbnym. Kontrola dojść, które mogłyby udostępnić szybsze trasy, nadal warunkuje oznaczenie grafu jako gotowego.
+
+### Korekta peronu 01 przy al. Pokoju
+
+Węższe zapytania historyczne Overpass przekroczyły limit czasu, a jedna odpowiedź miała status 429. W bezpośrednim API OSM znaleziono peron 112-01 jako w158256303 v14 (`railway=platform`, `public_transport=platform`), zapisany 24.09.2026. Poprzednie zapytanie pobierało obrysy peronów tylko wtedy, gdy miały tag `highway`. Bieżące wersje obrysu i jego węzłów są starsze niż badane daty. Wspólny węzeł n4190339232 łączy obrys z chodnikiem w418676443. W każdym z trzech archiwów GTFS słupek T:stop_425_287119 ma kod 112-01. [Peron w OpenStreetMap](https://www.openstreetmap.org/way/158256303/history).
+
+Punkt GTFS leży poza obrysem. Odcinek z punktu GTFS do rzutu na chodnik ma 3,981 m i przecina oś toru w459842438. Jego koniec znajduje się wewnątrz właściwego peronu 01. W skrypcie położenie punktu wsiadania utożsamiono z tym rzutem na peron, z zerową długością technicznego połączenia. Router korzysta z rzeczywistych krawędzi chodnika i nie traktuje przesunięcia punktu GTFS jako marszu przez tory. Peron pozostaje dostępny w próbach z oboma progami automatycznego przyłączenia.
+
+Źródło geometrii zapisano lokalnie w `s83-arena-platform-20261107-v1/current-osm.json`, SHA256 `e856cafdb6e60d9a06c58a30ed0a0dd774c0cb9e8f26305b3f08e437c4c11669`. Zestawienie częstotliwości powyżej pochodzi z grafu sprzed tej korekty. Powtórzenie obliczeń zapisuje wyniki w podkatalogu `arena-platform-corrected`.
+
+### Kontrola torów przy pozostałych peronach
+
+W bezpośrednim API OSM sprawdzono 18 tramwajowych słupków użytych w siatce przed korektą. Dla każdego zapisano lokalny wycinek obejmujący tory i obrysy peronów. Sześć prostych przyłączeń między punktem GTFS a rzutem na chodnik przecinało oś toru. We wszystkich sześciu przypadkach rzut leży we właściwym obrysie peronu według kodu i nazwy. Wersje obrysów i ich węzłów poprzedzają badane dni. Dotyczy to Areny al. Pokoju 01, Ronda Grunwaldzkiego 02, Jubilata 02, Gałczyńskiego 01 i 02 oraz Uniwersytetu Ekonomicznego 02. W wersji próbnej v2 punkty wsiadania umieszczono na peronach, a przesunięć z GTFS nie dolicza się do marszu.
+
+Dla Politechniki T:stop_189_7349 kod GTFS 839-04 wskazuje numer 04. Najbliższy kandydat leży w obrysie naziemnego peronu 02, a w OSM peron 04 jest w tunelu na warstwie -2. Do ustalenia pozostaje, czy kod w archiwum dotyczył naziemnego stanowiska po zmianie numeracji. W wersji v2 zachowano kursy i identyfikator GTFS, ale odłączono niepotwierdzone dojście. Wynik nie może służyć do wniosku o braku dojazdu przez Politechnikę.
+
+Wycinki, adresy i decyzje geometryczne zapisano w lokalnym katalogu `tram-attachment-rail-check`. Wyniki grafu próbnego z sześcioma poprawkami mają osobny katalog `platforms-v2`. Przebieg z samą poprawką Areny przerwano, żeby jego kolejne partie nie mieszały wersji grafu.
+
+### Politechnika 04 i przesiew brakujących słupków
+
+Archiwalne kursy przy T:stop_189_7349 prowadzą od Dworca Towarowego do Dworca Głównego Tunel. W trzech archiwach odcinki kształtów tras przechodzą przy długości około 19,944796. Kod 839-04 i przebieg kursów identyfikują podziemny peron w365611993. Punkt GTFS przy peronie naziemnym traktujemy jako błąd położenia punktu. Pozycję wsiadania przeniesiono do wnętrza podziemnego obrysu. Dodano dojścia 11,635 m i 11,375 m w całości wewnątrz peronu, do węzłów n3696160154 i n3696160148. Węzły łączą się z chodnikami w365611986 i w365611988 na warstwie -2, a te ze schodami. W każdym historycznym grafie sprawdzono osiągalność obu połączeń w obu kierunkach. Z tym przyłączeniem i sześcioma korektami peronowymi 162 próbne zapytania zwróciły trasy. Wyniki zapisano oddzielnie w `platforms-v3`.
+
+Do ustalenia kolejności kontroli użyto przesiewu ograniczonego najpóźniejszym przyjazdem w każdej grupie sześciu startów na wcześniejszym grafie. Uwzględniono dolne ograniczenie czasu marszu i bufory. Przy obliczaniu dolnych ograniczeń zastosowano zapas 150 m dla dojść do punktów podróży i 30 m przy przesiadkach. Przesiew wskazał 24 z 106 brakujących słupków. To wynik dla wcześniejszego grafu i oferty 15 min. Nie stanowi dowodu kompletności poprawionego grafu.
+
+```bash
+data=data/processed/scenarios
+uv run python tools/journeys/audit_walk_scope.py \
+  --prepared "$data/s83-prepared-offers-20261106-v2" \
+  --bound-by-grid "$data/s83-walk-tiles-20261106-v1" \
+  --output "$data/s83-walk-bounded-scope-20261107-v1"
+```
+
+Bezpośrednie API OSM zwróciło obiekty przystankowe w pobliżu wszystkich 24 punktów. W promieniu 30 m samodzielne ścieżki są przy Nowolipkach, Leśmianej 01 i Węgrzcach Pętli. Ścieżki przy Leśmianej pojawiły się w bazie 20.10, po badanych dniach. Dla pozostałych stanowisk sama obecność punktu przystanku nie rozstrzyga dostępu z chodnika. Wycinki i daty są w `competitive-platform-check`.
+
+Rozdzielenie przesiewu na pojedyncze zapytania (`--group-size 1`) usunęło z listy konkurencyjnych czasowo tras wszystkie 106 słupków bez żadnego odcinka w promieniu 30 m na wcześniejszym grafie 15 min. Pozostało 168 identyfikatorów z odcinkiem poza automatycznym progiem 5 m. Do sprawdzenia wpływu tej drugiej grupy uruchomiono osobny wariant audytu, w którym brakujące dojścia zastępuje wyłącznie optymistyczne dolne ograniczenie odległości. Wynik tej próby wskazuje możliwy wpływ braku danych i nie jest porównaniem na rzeczywistych dojściach.
+
+Router skraca przeszukiwanie po znalezieniu pierwszego wykonalnego przyjazdu i od razu ocenia dojście do celu po ostatnim przejeździe. W porównaniu na 18 zapytaniach dla 06.10 uzyskano identyczne czasy i sekwencje etapów. W tym pomiarze czas wyszukiwania spadł z 18,88 s do 4,78 s. Pełny zestaw 890 testów przeszedł.
+
+### Wynik po korekcie siedmiu peronów
+
+W przebiegu `platforms-v3` ponownie policzono wszystkie trzy częstotliwości, zachowując wspólną bazę w obrębie wersji grafu. We wszystkich wariantach znaleziono trasy dla 2592 zapytań. Dla relacji Studio - Arena liczba popraw przy nowej linii i wzmocnieniu wyniosła odpowiednio 369 i 249 przy 10 min, 393 i 90 przy 15 min oraz 168 i 102 przy 20 min, na 864 zapytania. Po ponownym sprawdzeniu tras dla 15 min pozostało 61 automatycznych łączników. Wśród nich nie pojawił się żaden nowy względem siatki sprzed korekt.
+
+Dla oferty bazowej 15 min policzono także celowo optymistyczny wariant, dopuszczając dojścia do odłączonych słupków i od nich według dolnego oszacowania odległości w linii prostej. Tych połączeń nie włączono do grafu próbnego. W relacji Studio - Arena poluzowanie może skrócić wariant bazowy w 315 z 864 zapytań. Porównanie trasy nowej linii z grafu próbnego z tym korzystnym dla bazy wariantem zachowuje 204 przypadki skrócenia. Dla wzmocnienia utrzymuje się 21 przypadków. Wynik sprawdza wrażliwość na brakujące przyłączenia przy pozostałej topologii bez zmian. Nie ogranicza wpływu ewentualnych luk między już przyłączonymi słupkami.
+
+W optymistycznych trasach bazowych dla wszystkich relacji wystąpiło 25 odłączonych słupków. Sprawdzono ich sąsiedztwo w API OSM. Cztery tramwajowe perony mają historyczne węzły wspólne z grafem i dojście w całości w obrysie: Teatr Bagatela 02, Poczta Główna 01, Stary Kleparz 02 i Teatr Słowackiego 01. Zapisano je jako jawne dojścia i uruchomiono kolejną siatkę 15 min w `platforms-v4`. Pozostałe kandydatury zachowano w `impacted-platform-check`; w części miejsc prosta linia z punktu GTFS przecinałaby tor lub jezdnię.
+
+### Uzupełnienie dojść dla 25 słupków z testu wpływu
+
+Wszystkie 25 słupków występujących w szybszych trasach optymistycznych dla bazy zostało rozpatrzonych. Cztery perony dodano w `platforms-v4`. Dla 13 słupków autobusowych znaleziono fizyczne obiekty OSM opisujące wsiadanie, odrębne od punktów zatrzymania pojazdu na osi jezdni. Wybrano odcinki aktywne we wszystkich trzech historycznych grafach. W wycinkach kontrolnych łączniki od obiektów przystankowych nie przecinają osi jezdni, torów, zmapowanych barierek ani budynków. W dwóch przypadkach Bronowice SKA 06 ma tę samą nazwę i numer stanowiska, ale odmienny numer zespołu OSM i GTFS (359 i 388). Dopasowano te identyfikatory według nazwy, numeru stanowiska i współrzędnych. Ustalenia zapisano w `anchor-versions/s83_bus_anchors.yaml`.
+
+Dla ośmiu pozostałych słupków tramwajowych zapisano jawne dojścia od wnętrza właściwego peronu w `anchor-versions/s83_platform_anchors.yaml`. Dla Teatru Bagatela 01 odtworzono wersję 17 obrysu i współrzędnych węzłów na 06 oraz 08.10 i wersję 18 na 14.10. W sześciu lokalizacjach krótki fragment poza obrysem sprawdzono na ortofotomapie i względem przeszkód OSM. Przy Dąbiu najkrótszy rzut przeciąłby ogrodzenie w1228798213, więc dojście poprowadzono do końca peronu i po oznaczonej strefie przejścia. Ortofotomapa potwierdza położenie widocznego przejścia, a data pobrania rastra nie określa daty wykonania zdjęcia. Wycinki i odczyty wersji są w `impacted-platform-check`.
+
+```bash
+date=2026-10-06
+variant=baseline
+data=data/processed/scenarios
+run="$data/s83-walk-tiles-20261106-v1"
+uv run python tools/journeys/smoke_walk_comparison.py --grid --controls \
+  --day "$date" --variant "$variant" --audit "$run/audit-$date/audit.json" \
+  --candidates "$run/connections-$date.json" --offers "$data/s83-prepared-offers-20261106-v2" \
+  --bus-anchors "$run/anchor-versions/s83_bus_anchors.yaml" \
+  --platform-anchors "$run/anchor-versions/s83_platform_anchors.yaml" \
+  --output "$run/platforms-v5/grid-$date-$variant.json"
+```
+
+W teście skrajnie optymistycznym, zastępującym wszystkie epizody marszu dolnym oszacowaniem odległości, wariant bazowy i wzmocnienie poprawiły czasy dla wszystkich 864 zapytań Studio - Arena. Żaden z wyników nowej linii na grafie v4 nie był szybszy od tych oszacowań. Ten test nie rozstrzyga realnej przewagi, bo pomija topologię, jezdnie i tory. Wskazuje, dlaczego przyjęcie wspólnego modelu dojść jest istotne.
+
+## Odbiór grafu użytego w porównaniu
+
+Wersja `platforms-v10` zachowuje osobne sieci dla 06, 08 i 14.10. W końcowej rundzie uzupełniono Dąbie 02 i właściwy peron Politechnika 03 w tunelu, dopasowano punkt wsiadania na Lubiczu 01 do obrysu peronu i podłączono dodatkowe słupki autobusowe. Przy Życzkowskiego 02 użyto dojścia po wschodniej stronie drogi i zmapowanego przejścia w1270938245, z podniesionymi krawężnikami. Conrada 02 przypięto do chodnika od rzeczywistego punktu OSM. Na Dworcu Głównym Wschód podłączono fizyczny słupek 02 na poziomie 0. Historyczne 01 (A:8906) i 82 (A:17840) zachowują źródłowe identyfikatory i wspólną pozycję na peronie potwierdzonym przez użytkownika. Końcowe założenia są w `configs/journeys/s83_bus_anchors_v4.yaml` i `configs/journeys/s83_platform_anchors_v5.yaml`.
+
+Sprawdzono geometrię 68 automatycznych łączników użytych w końcowej siatce. Jedyny przypadek wymagający dodatkowego rozstrzygnięcia poziomu to Rondo Młyńskie 01 w dwóch dniach. Odcinek w1558582424 i właściwy peron w1558582426 leżą na poziomie -1, a koniec przyłączenia wypada wewnątrz peronu. Brakujące przyłączenia przetestowano na wszystkich 21 unikalnych partiach po 864 zapytania. Dopuszczenie optymistycznych dojść do odłączonych słupków i od nich nie poprawiło żadnego wyniku o więcej niż 1 s. Test zachowuje pozostałą topologię i rozkłady. Stanowi odbiór grafu dla badanych relacji, dat i limitów marszu.
+
+Surowy graf zachowuje `routing_ready=false`. Kopie przeznaczone do zamrożenia mają osobne nazwy i sumy kontrolne raportów audytu. Wspólne zapytania, godziny wsiadania oraz sekwencje etapów są sprawdzane w pełnym przebiegu. [Wyniki i zakres interpretacji](S83_WYNIKI.md)

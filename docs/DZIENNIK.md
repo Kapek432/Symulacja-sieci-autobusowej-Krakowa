@@ -31,6 +31,140 @@ Zasady:
 
 ---
 
+## 2026-11-07 - zamknięcie porównania pasażerskiego S6 (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) domknij porownanie czasu podrozy S83.
+
+Zrobione:
+- Zweryfikowano dojścia i zamrożono osobne grafy dla 06, 08 i 14.10. Ukończono pełne porównania dla 10, 15 i 20 min oraz zapisano raport i przykład podróży. [Wyniki](audits/S83_WYNIKI.md).
+
+Decyzje:
+- Przyjęto wspólny graf dla wariantów danej daty. Jawne przyłączenia peronów mają pierwszeństwo przed rzutem współrzędnych GTFS, żeby zachować poprawną stronę jezdni i poziom.
+
+Sprawdzone:
+- 23 328 wyników, sekwencje etapów, sparowanie, budżet i wznowienie trzech przebiegów. 892 testy oraz Ruff. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+Otwarte / dalej:
+- Recenzja wspólnego PR i pokaz Unity w #84.
+
+## 2026-11-07 - wynik po korekcie peronów i kontrola braków (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Przeliczono 10, 15 i 20 min po korekcie peronów, w tym po rozstrzygnięciu dojścia do tunelu Politechniki. Osobno sprawdzono wpływ optymistycznych przyłączeń. Do grafu dodano cztery kolejne udokumentowane dojścia wewnątrz peronów. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+- Przeszło 890 testów. Dla 18 zapytań na historycznych danych porównano czasy i pełne sekwencje podróży sprzed i po optymalizacji routera.
+
+## 2026-11-07 - kontrola torów i peronów tramwajowych (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Sprawdzono 18 tramwajowych przyłączeń z pełnej siatki. Sześć punktów wsiadania przeniesiono na perony. Odłączono nierozstrzygnięty punkt Politechnika 839-04. Router ponownie używa uporządkowanej listy dojść do punktów wsiadania między zapytaniami. Przeszły 83 testy. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - korekta wsiadania na peronie Areny (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Zidentyfikowano peron tramwajowy 112-01 na al. Pokoju i jego połączenie z chodnikiem. Punkt wsiadania przesunięto z GTFS na peron, żeby model nie liczył przejścia przez oś toru. Uruchomiono ponowne porównanie trzech częstotliwości. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - wyniki częstotliwości na grafie próbnym (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Zestawiono wyniki pełnej siatki i budżety zajęcia pojazdów dla odstępów 10, 15 i 20 min. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - wrażliwość na dojścia i częstotliwość (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Przeanalizowano 36 dodatkowych przypadków poprawy przy progu 3 m. W każdym wzrósł czas obu ofert, mocniej w bazowej. Uruchomiono przygotowanie ofert 10 i 20 min i porównanie na wspólnym grafie próbnym 5 m. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - przegląd przyłączeń użytych w pełnej siatce (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Sprawdzono 68 przyłączeń z 7776 tras i wskazano 36 występujących w porównaniach z poprawą dla Studio. Przy 12 brakujących słupkach sprawdzono powiązania dróg z grafem. Uruchomiono siatkę z progiem 3 m dla automatycznych przyłączeń. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - uruchomienie próbnej siatki godzin (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Dodano uruchamianie siatki pięciominutowej na grafie próbnym z podziałem na datę i wariant. Użyto grafu po dodaniu potwierdzonego dojścia przy Dworcu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - przyłączenie peronu przy Dworcu Głównym Wschód (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Na podstawie potwierdzenia użytkownika dodano dwukierunkowe dojście między słupkiem A:17840 i północnym chodnikiem w236284075. Długość modelowa wynosi 12,501 m. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - kontrola geometrii przyłączeń i peronu 17840 (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Sprawdzono geometrię 35 łączników na trzech historycznych mapach i zestawiono 106 brakujących słupków według relacji. Punkt 17840 leży wewnątrz peronu 01, stanowiska 1–2. W OSM brakuje jawnego połączenia peronu z chodnikiem. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - rozszerzona próba podróży do Areny (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Rozszerzono skrypt próbny na trzy daty i relacje kontrolne. Wszystkie 162 zapytania zwróciły trasy. Sprawdzono składniki czasu i zestawiono 35 przyłączeń do kontroli. Pełne porównanie czeka na odbiór grafu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - ponowienie próby po dodaniu dojść przy Studio (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Przyjęto potwierdzone przez użytkownika około 2 min dojścia do obu słupków przy Miasteczku Studenckim. Powtórzono próbę dla 06.10. Znaleziono trasę we wszystkich 18 zapytaniach i sprawdzono sumy składników czasu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - próba podróży Klub Studio - Arena (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Podłączono wejście nr 1 Areny i uruchomiono 18 zapytań dla 06.10. Próg 5 m posłużył do zbudowania próbnych przyłączeń słupków. Arena ma sześć osiągalnych słupków, a Studio zero. Wyniki wskazują na brak ciągłości dojścia od Studio.
+- Przeszły 83 testy modułu journeys oraz Ruff. Do wykonania pozostaje sprawdzenie dojścia od Studio do Miasteczka Studenckiego i Kawiorów. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - kandydaci przyłączeń pieszych (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Zweryfikowano komplet kafelków i pokrycie buforów dla trzech dat. Wyszukano pobliskie odcinki grafu dla słupków i sprawdzono osiągalność punktów kontrolnych. Każdego dnia 106 słupków nie ma odcinka w promieniu 30 m.
+- Najbliższy odcinek dla Dworca 17840 leży na poziomie -1. Do wykonania pozostaje kontrola poziomu i łączników, a potem próbne porównanie. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - ponawianie pobrania kafelków OSM (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Po przejściowym błędzie pobrania pojedynczego kafelka skrypt czeka, próbuje drugiego serwera Overpass i w razie potrzeby wraca na pierwszy. Większe partie dzieli również po przekroczeniu limitu czasu odpowiedzi.
+- Sprawdzono symulację HTTP 502 i przekroczenia limitu czasu zakończoną udanym pobraniem. Wznowiono pobieranie od kafelka 61 dla 14.10. Pełny audyt tego dnia czeka na komplet odpowiedzi.
+
 ## 2026-11-06 - pobieranie partii historycznego OSM (#83)
 
 **Kto:** Kacper Lipiec

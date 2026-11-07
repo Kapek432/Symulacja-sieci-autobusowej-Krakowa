@@ -146,7 +146,7 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 [Uzgodniony zakres](../experiments/S6_ROZWINIECIA.md) zachowuje wykonane S6-v1 i oddziela następne zadania.
 
 - [ ] [#82](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/82): audyt przebiegu ulicznego, skrętów i terminali obu kierunków. [Raport danych i mapy](../audits/S6_ULICE_I_TERMINALE.md) gotowe; przyjęcie korekty ronda, pojemność postoju i pełna kontrola ograniczeń pozostają otwarte. Tunel i masę na Warszawskiej użytkownik zaakceptował dla projektu 05.11.2026.
-- [ ] [#83](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/83): porównanie czasu tych samych podróży z autobusami, tramwajami, dojściami i przesiadkami, bez modelu liczby pasażerów i zapełnienia.
+- [x] [#83](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/83): porównanie czasu tych samych podróży z autobusami, tramwajami, dojściami i przesiadkami, bez modelu liczby pasażerów i zapełnienia. [Wyniki i odbiór](../audits/S83_WYNIKI.md).
 - [ ] [#84](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/84): odtwarzalny eksport i pokaz w Unity, z oznaczeniem hipotetycznego charakteru oraz raportem porównania.
 
 - [x] #82: audyt dostępnych danych, geometria obu kierunków, jawne konflikty i braki potwierdzenia oraz osobny kandydat korekty ronda. Nie oznacza zatwierdzenia operacyjnego linii.
@@ -182,3 +182,11 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: sprawdzono pokrycie wycinków OSM względem trzech ofert i ustalono kandydatów przy punktach kontrolnych. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
 
 - [x] #83: wyznaczono słupki potencjalnych podróży i kafelki do rozszerzenia OSM. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
+
+- [x] #83: zweryfikowano komplet kafelków OSM dla trzech dni i przygotowano listę kandydatów przyłączeń. Sprawdzenie przebiegu łączników pozostaje otwarte. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
+
+- [x] #83: wykonano próbę Studio - Arena dla 06.10. Wykryto brak dojścia od Studio do słupków w próbnym grafie. Odbiór grafu i porównanie czasów pozostają otwarte.
+
+- [x] #83: rozszerzono próbę na trzy daty i wszystkie relacje. Odtworzono 162 trasy, a 35 przyłączeń użytych w dojściach zestawiono do sprawdzenia.
+
+- [x] #83: policzono pełną siatkę godzin na grafie próbnym dla 10, 15 i 20 min. Sprawdzono sparowanie i zestawiono budżety. [Wyniki](../audits/S83_DOJSCIA_I_PUNKTY.md#wynik-porównania-częstotliwości-na-grafie-próbnym).

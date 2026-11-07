@@ -2,14 +2,19 @@ import json
 
 import pandas as pd
 import pytest
+import yaml
 
 from krakbus.journeys.inputs import freeze_inputs
 from krakbus.journeys.runner import run_comparison
 from tests.journeys.test_inputs import protocol
 
 
-def test_paired_queries_paths_cost_and_resume_are_preserved(tmp_path):
-    file, _ = protocol(tmp_path)
+@pytest.mark.parametrize("walking_by_day", [False, True])
+def test_paired_queries_paths_cost_and_resume_are_preserved(tmp_path, walking_by_day):
+    file, config = protocol(tmp_path)
+    if walking_by_day:
+        config["walking"] = {config["days"][0]: config["walking"]}
+        file.write_text(yaml.safe_dump(config))
     frozen = tmp_path / "frozen"
     freeze_inputs(file, frozen)
     out = tmp_path / "run"

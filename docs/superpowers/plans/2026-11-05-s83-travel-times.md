@@ -81,20 +81,20 @@
 
 ### Task 6: Komplet historycznych źródeł, punkty i dojścia
 
-Normalizacja ofert: przygotowano dziewięć rzeczywistych JSON z zachowaniem planów, flag, wspólnych M/T i budżetu. Dodatkowa definicja 17840 ma jawne pochodzenie i rolę hipotetyczną. [Wyniki i ograniczenia](../../audits/S83_NORMALIZACJA_OFERT.md). Nadal bez zatwierdzonego grafu i punktów.
+Normalizacja ofert: przygotowano dziewięć rzeczywistych JSON z zachowaniem planów, flag, wspólnych M/T i budżetu. Dodatkowa definicja 17840 ma jawne pochodzenie i rolę hipotetyczną. [Wyniki i ograniczenia](../../audits/S83_NORMALIZACJA_OFERT.md). Późniejszy odbiór grafu i wynik pełnego porównania opisano w [raporcie](../../audits/S83_WYNIKI.md).
 
 Postęp 06.11: historyczne OSM dla wszystkich trzech dni, wstępny audyt topologii i mapa obiektów są zapisane w [audycie dojść](../../audits/S83_DOJSCIA_I_PUNKTY.md). To przygotowanie wejść, bez zatwierdzenia pełnego grafu. Po zalogowaniu do Mobility Database pozyskano i zweryfikowano T06 oraz M z 13.10 dla 14.10; sześć kombinacji T/M przeszło wspólny import 07:00-21:00. Normalizacja A, przecięcie A/M i graf pieszy nadal otwarte.
 
 - [x] Uzupełnić T dla 06.10 i M dla wszystkich wymaganych dat usług. Zapisać sondę, URL, datę, SHA i wynik walidacji; brak dostępu pozostawić jawnie otwarty, bez zastępowania dat lub operatora. Ta praca może poprzedzać implementację innych zadań.
-- [ ] Sprawdzić dokładny punkt kampusu i wejście Areny na źródłowych mapach; zapisać współrzędne przed wynikami. Kontrole wykorzystują Przybyszewskiego 351-01 i Plac 7426. Zweryfikować dojścia do wszystkich potencjalnie używanych słupków i transferów, w tym Dworca 17840/82; nie ograniczyć baseline przez brak pokrycia grafu poza korytarzem.
-- [ ] Zamrozić źródła i protokół; przeprowadzić mały realny smoke bez deklarowania pełnych wyników przy brakach. Obejrzeć reprezentatywne ścieżki na mapie i ręcznie sprawdzić składniki czasu.
-- [ ] Dziennik/M5 oraz commit dokumentujący zamrożenie dopiero po rzeczywistym uzyskaniu kompletu; danych nie commitować.
+- [x] Sprawdzić dokładny punkt kampusu i wejście Areny na źródłowych mapach; zapisać współrzędne przed wynikami. Kontrole wykorzystują Przybyszewskiego 351-01 i Plac 7426. Zweryfikować dojścia do wszystkich potencjalnie używanych słupków i transferów, w tym Dworca 17840/82; nie ograniczyć baseline przez brak pokrycia grafu poza korytarzem.
+- [x] Zamrozić źródła i protokół; przeprowadzić mały realny smoke bez deklarowania pełnych wyników przy brakach. Obejrzeć reprezentatywne ścieżki na mapie i ręcznie sprawdzić składniki czasu.
+- [x] Dziennik/M5 oraz commit dokumentujący zamrożenie dopiero po rzeczywistym uzyskaniu kompletu; danych nie commitować.
 
 ### Task 7: Pełny wynik i odbiór na wspólnym PR
 
-- [ ] Uruchomić pełną siatkę główną dopiero po zadaniu 6; sprawdzić ścieżki, monotoniczność względem dodanej oferty, liczbę zapytań i sumy składników. Następnie zaplanowane wrażliwości ofert 10/20 min. Profile frequent/139/124 nie zmieniają wspólnego planu; nie mnożyć identycznych wyników planowych przez etykiety DES.
-- [ ] Zapisać raport, figury i ograniczenia; nie interpretować siatki jako popytu. Wznowić i potwierdzić niezmienione zgodne partycje.
-- [ ] Uruchomić uv run pytest, uv run ruff check src tests, uv run ruff format --check src oraz zmienione testy; poprawić rzeczywiste usterki bez formatowania innych testów.
+- [x] Uruchomić pełną siatkę główną dopiero po zadaniu 6; sprawdzić ścieżki, monotoniczność względem dodanej oferty, liczbę zapytań i sumy składników. Następnie zaplanowane wrażliwości ofert 10/20 min. Profile frequent/139/124 nie zmieniają wspólnego planu; nie mnożyć identycznych wyników planowych przez etykiety DES.
+- [x] Zapisać raport, figury i ograniczenia; nie interpretować siatki jako popytu. Wznowić i potwierdzić niezmienione zgodne partycje.
+- [x] Uruchomić uv run pytest, uv run ruff check src tests, uv run ruff format --check src oraz zmienione testy; poprawić rzeczywiste usterki bez formatowania innych testów.
 - [ ] Odbiór kodu przez świeżego recenzenta, korekty i wymagane regresje. Aktualizacja dziennika, M5 i opisu roboczego PR #81; nie oznaczać PR gotowym, dopóki pozostaje uzgodnione #84.
 
 ## Przegląd własny planu

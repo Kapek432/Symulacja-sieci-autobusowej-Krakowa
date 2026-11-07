@@ -75,9 +75,13 @@ def run_comparison(inputs: Path, output: Path, resume: bool = False) -> dict:
         }
     output.mkdir(parents=True, exist_ok=True)
     limits = Limits(**protocol["limits"])
-    walking = read_walking(Path(protocol["walking"]))
+    walking_paths = protocol["walking"]
     queries = query_grid(protocol)
     for day in protocol["days"]:
+        walking_path = (
+            walking_paths[day] if isinstance(walking_paths, dict) else walking_paths
+        )
+        walking = read_walking(Path(walking_path))
         for variant in VARIANTS:
             key = f"{day}-{variant}"
             if key in result["partitions"]:

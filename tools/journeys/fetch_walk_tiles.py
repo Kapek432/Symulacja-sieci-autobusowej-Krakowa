@@ -7,6 +7,7 @@ import logging
 import ssl
 from datetime import UTC, date, datetime
 from pathlib import Path
+from time import sleep
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -15,6 +16,8 @@ import certifi
 
 log = logging.getLogger(__name__)
 ENDPOINT = "https://overpass-api.de/api/interpreter"
+MIRROR = "https://overpass.kumi.systems/api/interpreter"
+TRANSIENT_STATUS = {429, 502, 503, 504}
 
 
 def download(url):
@@ -25,6 +28,24 @@ def download(url):
         request, timeout=120, context=ssl.create_default_context(cafile=certifi.where())
     ) as response:
         return response.read()
+
+
+def download_tile(endpoint, query):
+    """Ponów pobranie pojedynczego kafelka po błędzie przejściowym."""
+    alternate = MIRROR if endpoint == ENDPOINT else ENDPOINT
+    attempts = ((endpoint, 0), (alternate, 10), (endpoint, 30))
+    for index, (server, delay) in enumerate(attempts, start=1):
+        if delay:
+            sleep(delay)
+        url = server + "?" + urlencode({"data": query})
+        try:
+            return download(url), url
+        except (HTTPError, TimeoutError) as error:
+            if isinstance(error, HTTPError) and error.code not in TRANSIENT_STATUS:
+                raise
+            if index == len(attempts):
+                raise
+            log.warning("Próba %d pobrania kafelka: %s. Ponawiam.", index, error)
 
 
 def main():
@@ -120,14 +141,21 @@ def main():
                     raise ValueError(f"Niezgodny SHA pobrania: {target}")
             else:
                 try:
-                    raw = download(url)
-                except HTTPError as error:
-                    if error.code not in {502, 504} or len(boxes) == 1:
+                    if len(boxes) == 1:
+                        raw, url = download_tile(args.endpoint, query)
+                    else:
+                        raw = download(url)
+                except (HTTPError, TimeoutError) as error:
+                    if len(boxes) == 1:
+                        raise
+                    if isinstance(error, HTTPError) and error.code not in {
+                        502,
+                        503,
+                        504,
+                    }:
                         raise
                     middle = len(boxes) // 2
-                    log.warning(
-                        "HTTP %d. Dzielę partię od kafelka %d.", error.code, first + 1
-                    )
+                    log.warning("%s. Dzielę partię od kafelka %d.", error, first + 1)
                     batches[:0] = [
                         (first, boxes[:middle]),
                         (first + middle, boxes[middle:]),

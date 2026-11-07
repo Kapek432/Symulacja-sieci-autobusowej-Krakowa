@@ -1,6 +1,6 @@
 # S83 - uruchamianie porównania planowych podróży
 
-Stan: część programowa rozwijana w roboczym PR #81. Dostępny importer, graf jawnych dojść, router, zamrożenie, runner i raport. Pełny wynik dla Krakowa nie został jeszcze obliczony: [stan źródeł i braków](../audits/S83_ZRODLA_ROZKLADOW.md). [Projekt](../superpowers/specs/2026-11-05-s83-travel-times-design.md) i [plan](../superpowers/plans/2026-11-05-s83-travel-times.md) określają zakres odbioru.
+Porównanie obejmuje trzy daty historyczne oraz oferty co 10, 15 i 20 min. [Wyniki](../audits/S83_WYNIKI.md) · [Audyt grafu](../audits/S83_DOJSCIA_I_PUNKTY.md) · [Źródła](../audits/S83_ZRODLA_ROZKLADOW.md). Projekt i plan opisują zakres zaakceptowany przed implementacją.
 
 ## Polecenia
 
@@ -15,13 +15,13 @@ uv run compare-journeys report --output data/processed/scenarios/s83-comparison-
 
 ## Format przygotowanych wejść
 
-Protocol to YAML schema=s83-inputs-v1. Wymagane pola: mode (full albo jawny smoke), days (daty ISO), limits (kontrakt Limits), points (id -> node/lat/lon), relations (id/origin/destination/role), window_s, step_s, walking (JSON grafu), audits oraz źródłowe sources i datasets według dnia. Źródła A/M/T są jawnymi ścieżkami historycznych ZIP; trzy warianty datasets to baseline/new_line/strengthening. Wszystkie względne ścieżki odnoszą się do katalogu protokołu, nie do katalogu terminala.
+Protocol to YAML schema=s83-inputs-v1. Wymagane pola: mode (full albo jawny smoke), days (daty ISO), limits (kontrakt Limits), points (id -> node/lat/lon), relations (id/origin/destination/role), window_s, step_s, walking (ścieżka do JSON grafu wspólnego lub mapa dat do osobnych JSON), audits oraz źródłowe sources i datasets według dnia. Źródła A/M/T są jawnymi ścieżkami historycznych ZIP; trzy warianty datasets to baseline/new_line/strengthening. Wszystkie względne ścieżki odnoszą się do katalogu protokołu, nie do katalogu terminala.
 
 Audits musi jawnie potwierdzać points, walking, overlap i historical. To deklaracje przeprowadzonych audytów, a nie zastępstwo fizycznego sprawdzenia grafu i dat. Nie należy ustawiać ich na true dla brakujących danych. Pełny tryb wymaga dodatkowo s6_run zgodnego z konfiguracją oraz plan_sources dnia/wariantu z oryginalnymi plikami trips i stops Parquet S6. Snapshot planów S6 ma osobny przypięty SHA w konfiguracji; każdy Parquet musi zgadzać się z jego listą plików, dniem i odstępem. Analysis_kind=primary wymaga headway_s=900, a sensitivity jawnie wskazuje inny zapisany odstęp. Dodatkowe warianty wymagają także oryginalnego lineage Parquet. Program porównuje czasy, listy słupków i linie A z tymi planami; wcześniejsze daty usług przecinające okno zapytań uzupełnia się niezmienioną ofertą GTFS. M/T muszą odpowiadać sprawdzonemu importowi swoich ZIP.
 
 Pośredni JSON rozkładu ma trips (trip_id, route_id, service_date i stops), stops (słownik kontraktów Stop), transfer_rules (lista TransferRule) i blocks (dodatkowy block_key -> lista dodatkowych trip_id). Każda obsługa StopTime ma stop_id, arrival_s/departure_s jako sekundy epoki UTC oraz jawne pickup/dropoff. Przykładowy kontrakt realizuje fixture w tests/journeys/test_inputs.py, wyłącznie na danych syntetycznych. Przygotowanie właściwych planów A i ich flag, połączeń M/T oraz grafu jest osobnym etapem; nie tworzymy pełnych danych, przemianowując syntetyczny przykład.
 
-JSON grafu ma nodes (unikalne identyfikatory) i links (from_node, to_node, distance_m). Krawędź jest skierowana; przejście w dwie strony wymaga obu krawędzi. Identyczny tekst nazwy, bliskie współrzędne lub parent_station nie tworzą dojścia. Parent_station służy wyłącznie do dziedziczenia reguł przesiadek. Wszystkie słupki muszą mieć reprezentację w grafie, a rzeczywista dostępność dojść wymaga audytu.
+JSON grafu ma nodes (unikalne identyfikatory) i links (from_node, to_node, distance_m). Krawędź jest skierowana; przejście w dwie strony wymaga obu krawędzi. Identyczny tekst nazwy, bliskie współrzędne lub parent_station nie tworzą dojścia. Parent_station służy wyłącznie do dziedziczenia reguł przesiadek. Wszystkie słupki muszą mieć reprezentację w grafie, a rzeczywista dostępność dojść wymaga audytu. Graf z jawnym routing_ready=false jest odrzucany w trybie full.
 
 Polityka allow_driver_request=True jawnie dopuszcza obsługę typu 3 po zgłoszeniu kierowcy, bez modelowanego dodatkowego czasu. Bez tej polityki importer odmawia jej przyjęcia; obsługa telefoniczna typu 2 i nieprzekształcone frequencies nie są obsługiwane. Wybór polityki należy do zamrożenia. Pojedynczy plik GTFS można sprawdzić przez krakbus.journeys.gtfs.load_feed; dla wielu zapytań należy wielokrotnie używać JourneyRouter zamiast tworzyć indeks od nowa.
 
@@ -52,3 +52,7 @@ uv run python tools/journeys/prepare_offers.py --spec configs/journeys/s83_sourc
 Polecenie sprawdza przypięty snapshot i wejściowe SHA, zachowuje oryginalne kursy i reguły, uzupełnia flagi z właściwych źródeł, dodaje wspólne M/T i zapisuje trzy warianty dnia wraz z budżetem. Nie zatwierdza grafu i nie jest pełnym freeze. [Audyt normalizacji, wyniki liczników i ograniczenia](../audits/S83_NORMALIZACJA_OFERT.md).
 
 Pełny protokół musi przenieść także additional_stop_sources z manifestu przygotowania. Każdy wpis wskazuje path, sha256, namespace=A, stop_ids (identyfikatory bez prefiksu) i purpose=hypothetical_definition. W S6 dotyczy to historycznej definicji 17840 z A12, potrzebnej hipotetycznej linii także na 06/08.10. Wykorzystanie definicji nie oznacza aktywnej obsługi tego słupka w źródłowym rozkładzie wcześniejszego dnia. Freeze odrzuca nieudokumentowane dodatkowe definicje.
+
+## Wykonany przebieg historyczny
+
+Wersja `platforms-v10` znajduje się lokalnie w `data/processed/scenarios/s83-walk-tiles-20261106-v1/`. Pliki `protocol-900.yaml`, `protocol-600.yaml` i `protocol-1200.yaml` odsyłają do przypiętych ofert oraz trzech audytowanych grafów w odpowiedniej wersji. Katalogi `frozen-*` i `run-*` zawierają zamrożenia, wyniki oraz manifesty. Do ponownego przeliczenia należy użyć nowych katalogów wyjściowych albo wznowić zachowany przebieg. Surowe ZIP, grafy, partycje i duże figury są przechowywane poza Gitem.
