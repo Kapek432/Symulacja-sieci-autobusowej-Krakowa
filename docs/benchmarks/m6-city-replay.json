@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source": "sim",
+  "run_id": "2026-11-06_city_m6_preview_simpy_s0",
+  "model_variant": "chronological-v1",
+  "min_travel_s": 1.0,
+  "scenario_pair_id": null,
+  "scenario_name": null,
+  "scenario": null,
+  "seed": 0,
+  "service_date": "2026-11-06",
+  "gtfs": "GTFS_KRK_A_20261106_155300.zip",
+  "origin": {
+    "lat": 50.0617,
+    "lon": 19.9373,
+    "axes": "x=east m, z=north m"
+  },
+  "t_min": 1793930357.8622189,
+  "t_max": 1794026291.9459944,
+  "rows": 1376610,
+  "vehicles": 572,
+  "input_trips": 10292,
+  "accepted_trips": 10292,
+  "step_s": 90,
+  "interpolation": "constant_speed_along_network_polyline; dwell_at_stop; disconnected_hidden",
+  "network_sha256": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+  "events_sha256": "aca7d0fdc42ec3eb7af6bfd6e0c3019c97c64cd78ce4cdb34b36b7ef1906c7c1",
+  "run_sha256": "38419519847a609ce835dc571c6c238fc1c24099c78470b7af850019cd747232",
+  "parameter_fit_variant": "legacy",
+  "preview_geometry_tolerance_m": 10.0,
+  "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af",
+  "visible_routes": 158,
+  "routes_without_visible_samples": [],
+  "stop_events_file": "city-m6-stop-events.parquet",
+  "stop_events_sha256": "3c6c06fd4c0d01efdf553fd282a363aa62ecae7e779f12de720aa8195b51a149",
+  "diagnostics": {
+    "missing_segments": 0,
+    "disconnected_transfers": 36,
+    "missing_stops": 0,
+    "endpoint_connectors": 411265,
+    "invalid_trips": 0
+  }
+}

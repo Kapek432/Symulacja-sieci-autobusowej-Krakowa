@@ -1,0 +1,42 @@
+{
+  "days": [
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-03",
+    "2026-11-04"
+  ],
+  "seeds": [
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010,
+    1111,
+    1212,
+    1313
+  ],
+  "observed_arrivals": 704844,
+  "city_daily_means": {
+    "obs_median_abs_s": 135.4,
+    "sim_median_abs_s_base": 137.22697877929573,
+    "obs_p90_abs_s": 633.4,
+    "sim_p90_abs_s_base": 452.1218738492644,
+    "paired_mae_s_base": 319.4355032472298,
+    "sim_median_abs_s_new": 126.08962595593418,
+    "sim_p90_abs_s_new": 418.6313920361032,
+    "paired_mae_s_new": 324.05038847558814,
+    "median_gap_base_s": 15.045106774505262,
+    "median_gap_new_s": 15.760240711595893,
+    "p90_gap_base_s": 182.1410116880101,
+    "p90_gap_new_s": 214.76860796389684
+  },
+  "shared_pairs": 4,
+  "shared_paired_rows": 190,
+  "mean_abs_correlation_gap": {
+    "baseline": 0.5191511491746109,
+    "expanded": 0.5411580732062798
+  }
+}

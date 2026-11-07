@@ -1,0 +1,72 @@
+{
+  "kind": "retrospective_supplement",
+  "routes": [
+    "195",
+    "301",
+    "610"
+  ],
+  "training_days": [
+    "2026-10-05",
+    "2026-10-07",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13"
+  ],
+  "seeds": [
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010,
+    1111,
+    1212,
+    1313
+  ],
+  "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af",
+  "fit_report_sha256": "5dbf96da6f3c109f6ed8e7992aa330037b4fde945451649b911b01b2cc157031",
+  "min_travel_s": 1.0,
+  "held_out": {
+    "2026-10-17": {
+      "events_sha256": "56fa0c19ec374c90dfc24e731459336cdf4e9e408d63481bd06cc0b459af789d",
+      "calendar_stamp": "20261019_100910"
+    },
+    "2026-10-18": {
+      "events_sha256": "2148a93df7ec7f42d367317346fb9fdb534bc8ef0a68d585d0138a631ac10861",
+      "calendar_stamp": "20261019_100910"
+    },
+    "2026-10-24": {
+      "events_sha256": "81c75a5a01b5ce6fdd8b9e5f288040a5e9622cb486a1da4f06d05c807a30892a",
+      "calendar_stamp": "20261030_094409"
+    },
+    "2026-10-27": {
+      "events_sha256": "53b980b7f6bd3339eabf3b46c6f355a90c3b95386b8803dff0a2ae60626d62f4",
+      "calendar_stamp": "20261030_094409"
+    }
+  },
+  "static_feeds": {
+    "GTFS_KRK_A_20261004_212709.zip": "ad37a5cfca38bb919cf5aa8b152217332a78e6a7c69d78cc7dfea2a0ad44cad7",
+    "GTFS_KRK_A_20261006_080916.zip": "9e9a62ed9826efe165c035e17d786ea32f76d91098ed7c68025a0da1c70d596a",
+    "GTFS_KRK_A_20261008_081112.zip": "23f8ee7e8fd7b527d1c7cb59185b3587b8a40e2fa7a0c860f47e4ab3276dfdc0",
+    "GTFS_KRK_A_20261012_123022.zip": "1dda9ab3ee73d929f413cc29663107af8042b891ebd6abafee38b4d6961c4c55",
+    "GTFS_KRK_A_20261016_100757.zip": "01a62bb9a835753b6ad508caafac799c68021f8487fd4bc8bb768bd79c48b11a",
+    "GTFS_KRK_A_20261019_100910.zip": "68319bc265ab97b9a76c7638089aaeecc06927ddc77ee52f42df2f6a9c19a84b",
+    "GTFS_KRK_A_20261020_101046.zip": "986071d33634a1bf369d0a7550c8cd452f3ea39fad80050ecc5a3e93b206d5ed",
+    "GTFS_KRK_A_20261023_101324.zip": "a20ddf52be5c22f97e7e61bbfba11921861e641f98820ab9f746d6faf2b4fd1e",
+    "GTFS_KRK_A_20261030_094409.zip": "350b04a50f0f74853606614b2a972af94968daea3ee2a930cfc558f075f4dec9",
+    "GTFS_KRK_A_20261102_154713.zip": "5b0ebcc99c79e2f73d551c5d869efcb162fb71d86d960bc2b3c1f67088b7102d",
+    "GTFS_KRK_A_20261103_094757.zip": "4a3056f32001a4f715dd1016d4bc834a118ef1d5612136b39a83a263bf817cad",
+    "GTFS_KRK_A_20261105_095135.zip": "935ee803eea9f7afa112a6e2651992a16a0d56a841358322d590db5358de4afd",
+    "GTFS_KRK_A_20261106_155300.zip": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef"
+  },
+  "period_bins_hour": [
+    0,
+    6,
+    10,
+    15,
+    19,
+    24
+  ],
+  "min_arrivals_per_slice": 30
+}

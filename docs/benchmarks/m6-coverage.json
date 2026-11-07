@@ -1,0 +1,9 @@
+{
+  "active_status": {
+    "ok": 146,
+    "below_threshold": 10,
+    "no_good_arrivals": 2
+  },
+  "training_arrival_coverage": 0.9970528613304308,
+  "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af"
+}

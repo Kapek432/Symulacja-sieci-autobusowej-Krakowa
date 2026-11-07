@@ -1,5 +1,6 @@
 # Model i eksperymenty
 
+- [Matematyka projektu od podstaw](MATEMATYKA_PROJEKTU.md) - pełne wyjaśnienie metod, symboli, jednostek, wzorów i przykładów, od obserwacji do scenariuszy oraz Unity.
 - [Kalibracja](KALIBRACJA.md) - przygotowanie danych, zamrożone eksperymenty i dopasowanie parametrów.
 - [Walidacja](WALIDACJA.md) - ocena modelu, baseline'y, ablacje i odtwarzanie raportów.
 - [Scenariusze](SCENARIUSZE.md) - kontrolowane eksperymenty i porównywanie replikacji.

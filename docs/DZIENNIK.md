@@ -31,6 +31,156 @@ Zasady:
 
 ---
 
+## 2026-11-08 - dodatkowa ocena pilotażu chronologicznego (M6)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** brak. Kod przebiegu `6c065567`.
+
+Zrobione:
+
+- Zweryfikowano skróty obu zestawów parametrów z pilotażu i zapisano protokół oceny na czterech kompletnych dobach 17, 18, 24 i 27.10. Daty są rozłączne z treningiem i pierwszą oceną tych parametrów. W obu wariantach użyto całej sieci, minimum 1 s na odcinek i tych samych 10 ziaren na dobę.
+
+Sprawdzone:
+
+- Dopasowano wszystkie 8 800 obserwacji przyjazdu, w tym 983 z 39 kursów linii 610. Średni błąd bezwzględny po ponownej kalibracji zmienił się dla 195 z 199,6 na 184,8 s, dla 301 z 369,0 na 390,5 s, a dla 610 z 716,7 na 707,4 s. Dla 301 błąd wzrósł we wszystkich czterech dobach. Dla wszystkich trzech linii wzrosła średnia różnica względem obserwowanego 90. percentyla bezwzględnego opóźnienia, odpowiednio o 16,1 s, 23,7 s i 7,9 s.
+- W rozbiciu według pory błąd dla 301 wzrósł we wszystkich pięciu przedziałach, najsilniej 06:00-10:00 (+29,9 s) i 19:00-24:00 (+30,1 s). Największe wzrosty według par przystanków odnotowano na kolejnych odcinkach Muzeum Narodowe - AGH / UR - Plac Inwalidów - Nowy Kleparz (+32,9 do +36,8 s błędu przyjazdu, przy co najmniej 30 obserwacjach na odcinek). Dla 195 największy spadek błędu przypadł na 15:00-19:00 (-68,8 s).
+
+Decyzje:
+
+- Rozszerzenie kalibracji na kolejne linie wymaga świeżej oceny. Wynik retrospektywny potwierdził pogorszenie średniego błędu dla 301 i nie potwierdził poprawy 90. percentyla z pierwszego pilotażu.
+
+Otwarte / dalej:
+
+- Dane lokalne kończą się 07.11 o 20:42. Protokół oceny po zamrożeniu parametrów przewiduje pierwszych pięć kompletnych zwykłych dni roboczych i dwie kompletne zwykłe doby weekendowe od 09.11. Dla 610 interpretację uzależniono od zebrania co najmniej 30 obserwowanych kursów w co najmniej trzech dobach.
+- Protokół, wyniki po dniach i diagnostyka odcinków są lokalnie w `data/processed/m6-20261107-v1/chronological-retro-v1`. [Odtworzenie oceny](results/WYNIKI_M6.md#odtworzenie).
+
+## 2026-11-08 - replay całego miasta w Unity i pilotaż kalibracji chronologicznej (M6)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** brak. Kod przebiegów `6c065567`.
+
+Zrobione:
+
+- Uruchomiono pełną dobę DES z 06.11 w `BusReplayCity` (Unity 6000.6.6f1). Unity wczytało 572 trajektorie bez pominiętych wierszy. Zmierzono przejścia suwaka po całej dobie i postęp czasu przez 180 klatek aktywnego okna z włączoną zabudową.
+- Przygotowano cztery okna czasu (22-185 MiB) i sprawdzono największe w tej samej scenie. Zachowano wszystkie 1 376 610 oryginalnych próbek i dodano po jednej sąsiedniej próbce z obu stron granicy tam, gdzie oryginalny replay interpoluje ruch. Każde okno ma własny plik metadanych i SHA-256.
+- Dopasowano parametry wariantu `chronological-v1` z minimalnym czasem odcinka 1 s dla linii 195, 301 i 610, po 64 próby na linię. Użyto tego samego zamrożonego treningu co dla rejestru M6. W pełnej sieci porównano chronologiczny model z odziedziczonymi parametrami indywidualnymi z tym samym modelem po dopasowaniu tych trzech linii.
+
+Sprawdzone:
+
+- Jedna próba startu w otwartym edytorze dla pełnego pliku 524 MiB i jedna dla największego okna 185 MiB. Czas raportowany przez `ReplayApp` wyniósł odpowiednio 25,53 s i 12,73 s. Po ustabilizowaniu mapy mediana czasu klatki wyniosła 5,33 i 4,88 ms, a 95. percentyl 6,21 i 5,32 ms. Sześć skoków do zadanej pozycji suwaka trafiło w czas z dokładnością poniżej 1 ms czasu symulacji w każdej próbie. Czas startu dotyczy inicjalizacji aplikacji, a pomiar klatek dotyczy kadru użytego w próbie.
+- Ocena pilotażu obejmuje 19 092 przyjazdy z pięciu odłożonych wcześniej dni i 10 sparowanych ziaren. Średni błąd bezwzględny przyjazdu zmienił się dla 195 z 465,7 na 421,6 s, dla 301 z 386,6 na 397,7 s, dla 610 z 313,5 na 296,2 s. Różnica względem obserwowanego 90. percentyla bezwzględnego opóźnienia zmalała dla wszystkich trzech. Dla linii 195 różnica mediany wzrosła z 29,0 do 70,0 s. Sprawdzono chronologię przystanków i zgodność kluczy porównania.
+
+Decyzje:
+
+- Pełny plik umożliwia ciągłe przewijanie doby. Okna służą do szybszego uruchamiania fragmentów. Unity wczytuje wybrane okno jako oddzielną sesję.
+- Wynik pilotażu jest mieszany i obejmuje dni, które posłużyły już do diagnozy poprzedniego rejestru. Dalszy wybór parametrów wymaga oceny na świeżych dniach.
+
+Otwarte / dalej:
+
+- Artefakty są w `data/processed/m6-20261107-v1`: `replay-v1/windows/manifest.json`, pomiary `unity-probe-*.json` i `chronological-pilot-v1/summary.json`. Instrukcja podłączenia plików znajduje się w [opisie sceny miasta](unity/UNITY_CITY.md).
+
+## 2026-11-07 - kalibracja i walidacja całej sieci autobusowej (M6, #24 i #25)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** brak. Kod przebiegów `6c065567`.
+
+Zrobione:
+
+- Zakończono 39 pozostałych partii i zweryfikowano 116 dopasowań po 64 próby. Dla dnia 06.11 rejestr kandydujący rozstrzyga pochodzenie parametrów wszystkich 158 aktywnych linii. Zawiera 146 modeli indywidualnych. Spośród 12 linii korzystających z parametrów grupowych 10 ma mniej niż 200 dobrych przyjazdów treningowych, a 223 i 293 nie mają takich przyjazdów w migawce. Modele indywidualne obejmują 99,71% poprawnych przyjazdów treningowych w całej migawce.
+- Porównano dotychczasowy rejestr 27 modeli i kandydata na pięciu zamrożonych dniach (28-30.10 oraz 03-04.11), po 10 tych samych ziaren na rejestr i dzień. Wszystkie 704 844 poprawne obserwacje przyjazdu dopasowano po kluczach. Średni błąd bezwzględny przyjazdu, liczony z jednakową wagą dni i ziaren, wzrósł z 319,4 s do 324,1 s i wzrósł na każdym z pięciu dni. Średnia z dobowych wartości 90. percentyla bezwzględnego opóźnienia wyniosła 633,4 s w obserwacjach, 452,1 s dla rejestru bazowego i 418,6 s dla kandydata. Na czterech parach linii ze wspólnych odcinków średnia bezwzględna różnica względem obserwowanej korelacji wzrosła z 0,519 do 0,541. To porównanie w czasie, osobne od historycznej walidacji przestrzennej leave-line-out.
+- Wyeksportowano dla 06.11 439 020 przyjazdów i odjazdów z modelu używanego w kalibracji oraz replay demonstracyjny z 1 376 610 próbkami pozycji, 572 blokami pojazdów, 158 widocznymi liniami i 10 292 przyjętymi kursami.
+
+Decyzje:
+
+- Dotychczasowy rejestr pozostaje punktem odniesienia. Rozszerzony rejestr zapisano jako kandydata, ponieważ poza treningiem nie poprawił średniego błędu i mocniej zaniżył duże opóźnienia. Do ewentualnego wyboru następnego wariantu potrzebne będą kolejne dni odłożone do oceny.
+- W przebiegu bazowym doby 06.11 starszy wariant DES zapisał 3 828 kursów z przyjazdem przed odjazdem z poprzedniego przystanku. Do animacji użyto istniejącego wariantu chronologicznego z minimum 1 s jazdy na odcinku, krokiem próbkowania do 90 s i uproszczeniem geometrii z tolerancją 10 m. Parametry replayu pochodzą z kalibracji starszego wariantu. Metryki walidacji dotyczą starszego wariantu.
+
+Sprawdzone:
+
+- Przeszło 269 testów walidacji i eksportu. Zweryfikowano manifesty rejestrów, zgodność zamrożonych obserwacji i GTFS oraz skróty plików replayu. Replay nie odrzucił kursów, a na 36 przejściach pomiędzy różnymi przystankami końcowymi ukrywa pojazd w czasie przejazdu technicznego.
+- Artefakty lokalne są w `data/processed/m6-20261107-v1`: `scaleout-remaining-v1/active-coverage.csv` i `registry/snapshot.json`, `evaluation-v1/summary.json` i tabele po dniach, liniach oraz ziarnach, `replay-v1/city-m6-replay.meta.json` i warstwa zdarzeń przystankowych. [Odtworzenie i wznowienie](results/WYNIKI_M6.md#odtworzenie).
+
+Otwarte / dalej:
+
+- Osobny eksperyment z kalibracją wariantu chronologicznego w skali miasta i pomiar odtwarzania paczki w Unity. Eksport JSONL ma około 524 MiB.
+
+## 2026-11-07 - pierwsza partia kalibracji całej sieci (M6, #24)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** brak. Kod przebiegu `6c065567`.
+
+Zrobione:
+
+- Zapisano protokół oceny z dniami 28-30.10 i 03-04.11 oraz skrótami plików obserwacji i rozkładów. Dzień 06.11 służy do porównania diagnostycznego, a kalibrację oparto na zamrożonych dniach 05, 07, 09, 12 i 13.10.
+- Ukończono po 64 próby dla linii 195, 513 i 301. Nowy rejestr kandydujący zawiera 30 modeli indywidualnych. Wśród 158 aktywnych linii z 06.11 pozostało 116 linii spełniających próg, 10 poniżej progu i 2 bez dobrych przyjazdów w migawce treningowej.
+
+Decyzje:
+
+- Pierwszą partię wybrano według liczby poprawnych przyjazdów treningowych wśród aktywnych linii na parametrach grupowych. Pokrycie przyjazdów treningowych modelami indywidualnymi wzrosło z 50,36% do 54,11%.
+
+Sprawdzone:
+
+- Zweryfikowano manifest raportu, rejestru i zgodność skrótów wszystkich dotychczasowych modeli. Wartość funkcji celu na danych treningowych spadła względem parametrów grupowych na każdej z trzech linii. Przeszło 38 testów kolejki i rejestru.
+- Ponowny przebieg diagnostyczny SimPy dla 06.11 z nowym rejestrem zachował te same 158 linii, 10 292 kursy i 219 510 zdarzeń. Przy tym samym ziarnie zmieniły się opóźnienia 7 895 zdarzeń na trzech dopasowanych liniach.
+- Wyniki lokalne są w `data/processed/m6-20261107-v1/scaleout-batch-01`. Polecenie odtworzenia partii: `uv run calibrate-batch --snapshot data/processed/validation/m4-scaleout-support-v1 --registry data/processed/validation/m4-scaleout-v2/registries/batch-017 --routes 195 513 301 --output <nowy-katalog>`.
+
+Otwarte / dalej:
+
+- #24: kolejne partie dla 116 linii. #25: porównanie z rejestrem bazowym na zamrożonych dniach oceny i eksport do wizualizacji.
+
+## 2026-11-07 - pełna doba bazowa DES całej sieci autobusowej (M6, #25)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** brak; kod przebiegu `6c065567`.
+
+Zrobione:
+
+- Przeliczono obserwacje z nowej dostawy do 07.11 godz. 20:42 w osobnym katalogu `data/processed/m6-20261107-v1` (manifest `5f5acf3f0d1ea37d`). Zapisano zdarzenia DES, metadane i tabelę pokrycia dla wszystkich aktywnych linii z 06.11.
+
+Decyzje:
+
+- Użyto najnowszego kompletnego dnia roboczego, 06.11. Dzień 05.11 odpadł przez przerwy w rejestracji, a 07.11 ze względu na niepełną dobę. Przebieg diagnostyczny używa dotychczasowego rejestru `m4-scaleout-v2/registries/batch-017` i jednego seedu.
+
+Sprawdzone:
+
+- SimPy objął 158 linii, 10 292 kursy, 219 510 zdarzeń i 391 przejść kursów między liniami. Każdy kurs i każdy zaplanowany postój pojawił się w wyniku. Własne parametry miało 27 linii, grupowe 131. Wszystkie 143 777 dobrych obserwacji przyjazdu dopasowano po kluczach do symulacji. Mediana bezwzględnego opóźnienia na dopasowanych obserwacjach wyniosła 114 s w danych i 138,6 s w DES. Przeszły 34 testy dotyczące rejestru dni, sieci, przebiegu i pokrycia.
+- [Odtworzenie na lokalnej migawce](results/WYNIKI_M6.md#odtworzenie). Wynik i skróty wejść są w `data/processed/m6-20261107-v1/2026-11-06_city_simpy_s0/run.json`. Powtórne uruchomienie wymaga pustego katalogu wynikowego.
+
+Otwarte / dalej:
+
+- #24: partie kalibracji i jawny status linii z parametrami grupowymi. Wśród linii grupowych 119 ma co najmniej 200 dobrych przyjazdów w dotychczasowej zamrożonej migawce treningowej. #25: walidacja na odłożonych dniach, korelacje na wspólnych odcinkach i eksport do wizualizacji.
+
+## 2026-10-29 - przewodnik matematyczny projektu od podstaw
+
+**Kto:** Kacper Lipiec
+
+**Commity:** dodatek dokumentacyjny w PR M6. Baza opisu `6c065567`.
+
+Zrobione:
+
+- Dodano [Matematykę projektu](model/MATEMATYKA_PROJEKTU.md): 35 rozdziałów z podstawami statystyki, rekonstrukcją danych, modelem opóźnień, chronologią, pętlami, brzegami, silnikami, kalibracją, Morrisem i Sobolem, walidacją, scenariuszami oraz matematyką eksportu i Unity.
+- Opisano symbole, jednostki, wyprowadzenia i przykłady liczbowe; odróżniono obserwowane zdarzenia przystankowe od przybliżenia opóźnienia w samodzielnym eksporcie GPS. Uwzględniono wyniki historyczne, kandydat 179 i niepełną walidację oraz status planowanych S4-S5.
+- Dodano odnośniki w indeksach dokumentacji i oznaczono gotowy materiał pomocniczy w M7, bez zamykania zakresu raportu końcowego.
+
+Decyzje:
+
+- Jeden obszerny plik Markdown z odnośnikami do konkretnych funkcji, zamiast zmiany skróconego materiału dla prowadzącego. Dodatkowe wyprowadzenia oznaczono jako objaśnienia, a nie nowe zaimplementowane algorytmy.
+- Zachowano historyczną tożsamość wyników M3-M5 i osobne ograniczenia nowego dopasowania 179; nie wykonywano nowych symulacji ani nie zmieniano parametrów i progów.
+
+Sprawdzone:
+
+- Odczyt implementacji i konfiguracji w trzech niezależnych obszarach oraz osobny przegląd matematyki modelu, celu, terenu i budynków. Dwie uwagi o indeksach przyrostu i interpretacji różnicy odstępów uwzględniono w dokumencie.
+- Kontrola 224 lokalnych odnośników, w tym 162 kotwic linii kodu i źródeł oraz 35 kotwic spisu treści; 20 niezależnych kontroli rachunków przykładów, w tym SD t-Studenta, wagi celu, pętla, minimum jazdy, oczekiwanie i wyniki procentowe. Sprawdzono domknięcie zapisów matematycznych oraz białe znaki. Zmiana wyłącznie dokumentacyjna, bez ponownego uruchamiania testów obliczeń i Unity.
+
+Otwarte / dalej:
+
+- Materiał do uzupełniania wraz ze zmianami modelu.
+
 ## 2026-11-07 - plan, obiegi i materiał spotkaniowy pokazu Unity (#84)
 
 **Kto:** Kacper Lipiec

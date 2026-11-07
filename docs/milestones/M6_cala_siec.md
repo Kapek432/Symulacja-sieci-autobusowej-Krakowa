@@ -12,15 +12,17 @@
 
 ### A. Sieć city-wide (tor N — obowiązkowe)
 
-- [ ] `scope=city`: pełna doba, wszystkie aktywne linie
-- [ ] Rejestr parametrów per `route_id` (coverage 100% wg [N](N_siec_krakow.md))
-- [ ] Raport coverage + metryki per linia (obs vs sim)
-- [ ] Walidacja sieciowa: agregaty + próbka per-route OOS (dzień hold-out); w raporcie oddzielnie: leave-line-out (walidacja przestrzenna) i fit per linia (dopasowanie)
-- [ ] Wspólne `u` na współdzielonych odcinkach w skali miasta (sanity korelacji)
+- [x] `scope=city`: pełna doba, wszystkie aktywne linie
+- [x] Rejestr parametrów per `route_id`: 158 jawnych statusów, w tym 146 dopasowań indywidualnych i 12 linii z parametrami grupowymi (patrz [N](N_siec_krakow.md))
+- [x] Raport coverage + metryki per linia (obs vs sim)
+- [x] Walidacja sieciowa na pięciu odłożonych dniach, osobno od historycznej oceny przestrzennej leave-line-out
+- [x] Sprawdzenie korelacji wspólnego `u` na czterech parach linii współdzielących odcinki
+
+Wynik (07.11.2026, #24 i #25): rozszerzony rejestr objął całą dobę 06.11 i poprawił dopasowanie treningowe. Na odłożonych dniach zwiększył średni błąd przyjazdu z 319,4 s do 324,1 s, dlatego ma status kandydata. Wyeksportowano zdarzenia przystankowe oraz osobny replay wariantu chronologicznego z kompletem 10 292 kursów. Szczegóły w [dzienniku](../DZIENNIK.md#2026-11-07---kalibracja-i-walidacja-całej-sieci-autobusowej-m6-24-i-25).
 
 ### B. Unity MCP — pokaz
 
-- [ ] Replay dnia (przyspieszenie, kolor = opóźnienie)
+- [x] Replay dnia z przewijaniem, pauzą i przyspieszeniem sprawdzony w `BusReplayCity`; osobne okna do szybszego ładowania
 - [ ] Rzeczywistość ‖ symulacja (fragment lub downsamplowana sieć)
 - [ ] README: jak odpalić demo
 - [ ] Budynki w bbox (korytarz lub centrum) — po działającym replayu

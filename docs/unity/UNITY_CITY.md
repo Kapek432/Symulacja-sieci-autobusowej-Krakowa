@@ -21,6 +21,14 @@ Dane replayu `network.json`, plik pozycji i jego `.meta.json` przygotowuje się 
 
 Po zakończeniu eksportu otwórz `BusReplayCity` w Unity 6000.6.6f1 i kliknij Play. Kamera zaczyna nad miastem; kółko przybliża, przeciąganie lewym przyciskiem i WASD przesuwają widok, prawy przycisk obraca. Przełącznik stylu pokazuje ortofotomapę albo mapę z OSM. Suwak czasu, pauza, prędkość i wybór autobusu działają jak w [replayu podstawowym](UNITY_MCP.md). Pierwsze budowanie geometrii jest widoczne stopniowo; do pokazu warto uruchomić scenę wcześniej.
 
+### Replay DES całej doby
+
+Aby odtworzyć paczkę od strony symulacji i eksportu, użyj [procedury M6](../results/WYNIKI_M6.md#odtworzenie).
+
+Lokalna paczka z 06.11.2026 znajduje się w `data/processed/m6-20261107-v1/replay-v1`. W scenie `BusReplayCity` ustaw w komponencie `ReplayApp` pole `Network File` na pełną ścieżkę do `network.json`, pole `Positions File` na pełną ścieżkę do `city-m6-replay.jsonl` albo jednego z plików `windows/city-m6-part-1.jsonl` do `windows/city-m6-part-4.jsonl`. Pole `Comparison File` zostaw puste. Kliknij Play. Plik `.meta.json` musi leżeć obok wybranego JSONL. Możesz też skopiować pakiet do osobnego podkatalogu w `unity/Assets/StreamingAssets/data` i użyć ścieżek względnych.
+
+Pełny plik pokazuje wszystkie 158 linii i pozwala przewijać całą dobę. Każde z czterech okien przewija się oddzielnie. Ich granice i rozmiary są zapisane w `windows/manifest.json`. W próbie w edytorze największe okno skróciło inicjalizację `ReplayApp` z 25,53 s do 12,73 s. Replay pokazuje wariant chronologiczny z parametrami z rejestru M6.
+
 `--stage fetch` pobiera tylko rastry; `--stage export --resume` wykorzystuje istniejące źródła. `--tile 0_0` można podać wielokrotnie do prób częściowych: ich wynik pozostaje w katalogu roboczym, bez zastępowania pełnego `city.json`. `--stage check` sprawdza SHA plików i pokrycie już opublikowanej paczki, bez połączenia z WCS. `--resume` porównuje konfigurację, snapshot PBF, treść sieci, źródeł, kod eksportera i wersje bibliotek; zmiana zależności nie może po cichu zachować starych profili mostów. Źródłowy PBF jest potrzebny do ponownego eksportu, ale nie do odtwarzania gotowej paczki.
 
 Dla istniejącej pełnej paczki można wykonać `uv run --group geodata export-city --stage overview`, a następnie `--stage check`. Migracja wypala gotowe warstwy mapy bez ponownego pobierania rastrów i bez źródłowego PBF. Wymaga zatrzymania Play; zachowuje poprzednią generację.
