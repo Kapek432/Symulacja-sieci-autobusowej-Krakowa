@@ -29,11 +29,16 @@ namespace BusReplay
                 {
                     Vector2 min = points[0], max = min;
                     foreach (var point in points) { min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
-                    result.Add(Frame("Linia " + route, Rect.MinMaxRect(min.x, min.y, max.x, max.y)));
+                    result.Add(Frame(route == "S6-AGH-ARENA" ? "Cała trasa" : "Linia " + route, Rect.MinMaxRect(min.x, min.y, max.x, max.y)));
                 }
             }
             var stops = net.Stops ?? Array.Empty<NetworkStop>();
-            Place(result, stops, "Jubilat", "Jubilat");
+            if (route == "S6-AGH-ARENA")
+            {
+                Place(result, stops, "Miasteczko AGH", "Miasteczko Studenckie AGH");
+                Place(result, stops, "Arena", "TAURON Arena Kraków Al. Pokoju");
+            }
+            else Place(result, stops, "Jubilat", "Jubilat");
             // Konkretna pętla 179, a nie dowolny przystanek o podobnej nazwie.
             if (route == "179") Place(result, stops, "Pętla", "Kurdwanów P+R");
             return result.ToArray();

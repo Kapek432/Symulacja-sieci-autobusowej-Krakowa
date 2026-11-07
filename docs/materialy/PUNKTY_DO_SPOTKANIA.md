@@ -1,6 +1,6 @@
 # Punkty do wykorzystania w materiale na kolejne spotkanie
 
-Stan zestawienia: 05.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
+Stan zestawienia: 07.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
 
 ## Postęp od poprzedniego spotkania
 
@@ -58,11 +58,38 @@ Stan zestawienia: 05.11.2026. Dokument zbiera wyniki i odnośniki, które można
 
 ![Animacja trajektorii 179](../figures/m5/bunching-marey.gif)
 
+## Nowa linia - jak wybrano przebieg
+
+- [Audyt relacji przez Miasteczko AGH i Arenę](../audits/S6_MIASTECZKO_ARENA.md) porównuje kandydata Bronowice Małe-Arena z przedłużeniem do Czyżyn Dworca. Wariant do Areny można złożyć z fragmentów 199/124; planowe szacunki wynoszą 48-50 min w jedną stronę i 45-47 min z powrotem na kompletnych komórkach audytu.
+- Audyt ujawnił brak dobrych par odjazd-przyjazd na pierwszym odcinku dawcy 199, zmiany przebiegu 124 między dniami oraz odcinki z wyłącznie nocnymi dawcami na przedłużeniu do Czyżyn. Braki nie zostały zamienione w zerowe czasy lub udokumentowaną przewagę nowej oferty.
+- Po kontroli terminali wybrano Przybyszewskiego - Miasteczko AGH - TAURON Arena, po 21 przystanków w obu kierunkach. Wszystkie 40 skierowanych odcinków ma wsparcie obserwacyjne u linii-dawców, choć dwa odcinki powrotu mają plan tylko w jednym dniu kalibracji. [Projekt eksperymentu](../superpowers/specs/2026-11-05-s6-agh-arena-design.md) · [Audyt ulic i terminali](../audits/S6_ULICE_I_TERMINALE.md).
+
+## Wyniki eksperymentu nowej linii
+
+- [Pełne wyniki](../results/M5_S6_NOWA_LINIA.md): Przybyszewskiego - Miasteczko AGH - Arena, dwa kierunki, trzy częstotliwości i trzy zestawy parametrów. 90 sparowanych jednostek i 1170 realizacji; źródła i kod zamrożone.
+- Przy ofercie co 15 min: 96 kursów, 7 bloków i około 82,4 dodatkowej pojazdogodziny/dzień. Wzmocnienie pełnych 139/124 ma podobny koszt, z rozbieżnością około 0,57%.
+- Nowa bezpośrednia oferta daje wskaźnik W około 7,75 min do Areny i 7,56 min powrotu. Baseline nie ma bezpośrednich kursów między tymi słupkami w badanym zbiorze, dlatego jego W pozostaje nieokreślone. W opisuje pokrycie pełnych odstępów.
+- Na czterech wspólnych podrelacjach nowa linia ma większe oszacowane spadki W niż dobrane kosztowo wzmocnienie. Dodatkowe kursy dawców obsługują także inne relacje, więc potrzebna jest szersza ocena popytu i przesiadek przed oceną globalną.
+- Ograniczenia: przeniesione parametry nowej linii, gamma=0, brak modelu popytu, przesiadek i wpływu dodatkowych autobusów na korki. Wynik nie jest formalnym zatwierdzeniem przejezdności lub dostępności pętli.
+
+## Czas podróży pasażera do TAURON Areny
+
+- Przy odjazdach co 15 min nowa linia skróciła planowy czas podróży Klub Studio - wejście nr 1 Areny w 339 z 864 porównań (39,2%), a wzmocnienie istniejących linii w 72 (8,3%). Zapytania obejmują oba kierunki. Mediana sparowanej zmiany względem obecnej siatki wyniosła zero dla całej relacji. [Porównanie i przykład z przesiadką](../audits/S83_WYNIKI.md).
+- Przy częstotliwości 15 min nowa linia kosztuje 82,39 pojazdogodziny dziennie, a wzmocnienie 82,86. Przy 20 min odpowiednio 69,95 i 71,06. To planowe godziny zajęcia pojazdów wraz z przerwami w obiegach. [Koszt nowej oferty i wzmocnienia](../results/M5_S6_NOWA_LINIA.md#koszt-nowej-oferty-i-kontroli).
+- Porównanie uwzględnia marsz, oczekiwanie, autobusy, tramwaje i przesiadki. Dotyczy planowego rozkładu. Rozkład popytu, opóźnienia i zapełnienie pojazdów nie są w nim modelowane.
+
+## Pokaz nowej linii w Unity
+
+- Scena `BusReplayNowaLinia` pokazuje oba kierunki, przystanki, postoje i opóźnienia autobusów. W widoku prezentacyjnym są takty 15 i 20 min, oznaczenie „hipotetyczna linia autobusowa” oraz przyciski kadru całej trasy, Miasteczka AGH i Areny. [Instrukcja uruchomienia](../unity/UNITY_S6.md).
+- Pomarańczowy pokazuje przebieg trasy, a niebieski odcinki do sprawdzenia. Przykłady to tor skrętu przy Pilotów/Ułanów oraz rozbieżność położenia słupka przy Dworcu Głównym Wschód. [Znaczenie oznaczeń](../unity/UNITY_S6.md#co-oznacza-kolor-niebieski).
+- Pokaz odtwarza jedną replikację z 14.10.2026. Porównanie pasażerskie obejmuje trzy dni i ma osobne wyniki. Geometria, model pojazdu i oznaczenia służą demonstracji scenariusza, a rzeczywisty przejazd i dostępność miejsca postoju wymagają potwierdzenia.
+
+[Zrzut całej trasy](../figures/s84/s6-widok-trasy.jpg) · [Ortofotomapa przy Miasteczku AGH](../figures/s84/s6-miasteczko-ortofoto.jpg).
+
 ## Tematy do uzupełnienia przed finalnym materiałem
 
 - Dopisywać wyłącznie wykonane i sprawdzone kolejne prace, z wynikiem, źródłem i ograniczeniem. Dobór punktów do finalnego dokumentu nastąpi bliżej spotkania.
 - Synteza efektów interwencji i kosztów jest zapisana. Pełny zestaw wizualizacji M6 i eksport korytarza do Unity mają własne zadania.
-- Hipotetyczna nowa linia jest zapisana w [zadaniu eksperymentu](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/75). Wymaga celu relacji, wykonalnych obiegów i porównania z wzmocnieniem obecnej oferty przy podobnym budżecie pojazdogodzin. Nie jest jeszcze wykonanym wynikiem; bez modelu popytu ocena dotyczy podaży i niezawodności.
 
 ## Pochodzenie ilustracji
 

@@ -16,6 +16,7 @@ namespace BusReplay.Core
         public string FromStop;
         public string ToStop;
         public string[] Routes;
+        public bool RequiresReview;
         public Vector2[] Points;
     }
 

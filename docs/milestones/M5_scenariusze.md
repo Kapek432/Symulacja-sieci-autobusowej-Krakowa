@@ -126,3 +126,67 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 ### Synteza efektów i kosztów - 05.11.2026
 
 Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5_SYNTEZA.md), z odnośnikami do szczegółowych wyników i lokalnych tabel. Historyczne S1-S3 pozostają rozpoznawalne jako starsze konteksty; algebraiczny zapas nie stanowi wykonalnej interwencji, a C4 i nowsze modele chronologiczne mają własne ograniczenia. Nie łączymy modeli ani zakresów w ranking. Zakończenie tej checklisty oznacza opis wykonanych analiz i ich kompromisów, nie usunięcie ograniczeń jakości predykcji, pełną walidację city-wide ani realizację nowej linii. Następny odrębny eksperyment to S6 (#75), z własnym projektem przed obliczeniem efektów.
+
+## S6 - kandydaci nowej linii, audyt 05.11.2026
+
+- [x] Audyt uzgodnionych kandydatów: Bronowice Małe przez Miasteczko AGH do Areny i z przedłużeniem do Czyżyn Dworca. [Przebiegi, czasy, pokrycie i ograniczenia](../audits/S6_MIASTECZKO_ARENA.md). Wariant do Areny ma ciągłe fragmenty dawców 199/124, lecz brak dobrych obserwacji pierwszego odcinka i zmiany historycznej trasy 124 wymagają decyzji w projekcie. Przedłużenie obejmuje odcinki z wyłącznie nocnym wsparciem, więc nie jest gotowym planem dziennym.
+- [x] Przyjąć konkretny przebieg obu kierunków i terminale, godziny, wspólny kontekst modelu i budżet oraz sposób przeniesienia parametrów; [protokół](../experiments/M5_S6_PROTOKOL.md) zapisany przed wynikami.
+- [x] Wykonać plany modelowe i trzy warianty porównania, zachowując oryginalne obiegi, N=30/dzień, niepewność i bilans zasobów. [Wyniki](../results/M5_S6_NOWA_LINIA.md). Nie zamykano #75; wynik modelu nie jest oceną popytu lub formalnym zatwierdzeniem linii.
+
+- [x] Wybór użytkownika po kontroli terminali: Przybyszewskiego - Miasteczko AGH - Arena, po 21 przystanków/kierunek, dawcy 139/124.
+- [x] Przyjąć [projekt S6](../superpowers/specs/2026-11-05-s6-agh-arena-design.md), następnie wdrożyć i zweryfikować plany, smoke oraz pełne porównanie. Ustawienia 7-19, 15 min i wrażliwość 10/20 min zaakceptowano 05.11.2026.
+
+- [x] Akceptacja projektu S6 przez użytkownika 05.11.2026: 7-19, podstawowy odstęp 15 min, wrażliwość 10/20 min, kontrola kosztów i modeli. [Plan implementacji](../superpowers/plans/2026-11-05-s6-agh-arena.md) zrealizowano; kod i pełny eksperyment odebrane zgodnie z poniższymi punktami.
+
+- [x] Implementacja S6: profile, rozkłady i obiegi osobnej floty, budżetowe wzmocnienie dawców, wspólne losowania i metryki relacji. [Protokół](../experiments/M5_S6_PROTOKOL.md). Regresje przeglądu, pełne testy oraz końcowe uruchomienia i raport odebrane w osobnych punktach poniżej.
+- [x] Ukończyć zgodny smoke po przeglądzie, full N=30/dzień, wznowienie i [końcowy raport S6](../results/M5_S6_NOWA_LINIA.md): 1170 realizacji, 807 testów, 580 plików partycji zachowanych po wznowieniu.
+
+## S6 - dalsze rozwinięcia przyjęte do planu
+
+[Uzgodniony zakres](../experiments/S6_ROZWINIECIA.md) zachowuje wykonane S6-v1 i oddziela następne zadania.
+
+- [ ] [#82](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/82): audyt przebiegu ulicznego, skrętów i terminali obu kierunków. [Raport danych i mapy](../audits/S6_ULICE_I_TERMINALE.md) gotowe; przyjęcie korekty ronda, pojemność postoju i pełna kontrola ograniczeń pozostają otwarte. Tunel i masę na Warszawskiej użytkownik zaakceptował dla projektu 05.11.2026.
+- [x] [#83](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/83): porównanie czasu tych samych podróży z autobusami, tramwajami, dojściami i przesiadkami, bez modelu liczby pasażerów i zapełnienia. [Wyniki i odbiór](../audits/S83_WYNIKI.md).
+- [ ] [#84](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/84): odtwarzalny eksport i pokaz w Unity, z oznaczeniem hipotetycznego charakteru oraz raportem porównania.
+
+- [x] #82: audyt dostępnych danych, geometria obu kierunków, jawne konflikty i braki potwierdzenia oraz osobny kandydat korekty ronda. Nie oznacza zatwierdzenia operacyjnego linii.
+
+- [x] #82: uzupełniono źródłowe potwierdzenie trasy 124 przez tunel i lokalną kontrolę topologii poprawki ronda; wykryto konflikt słupka Dworzec Główny Wschód 82/02. Wyjaśnienie konfliktu i dopuszczenie operacyjne pozostają otwarte.
+
+- [x] #82: użytkownik zaakceptował przejazd tunelem i masę na Warszawskiej dla rozpatrywanego S6; podstawa i zakres decyzji zapisane w audycie.
+
+- [x] #82: rozszerzono porównanie geometrii na wszystkie 20 relacji via-way (80 par), zachowano screen słupka 01 i zestawiono obecność na przerwach dla ofert co 10/15/20 min. Rekomendowany eksport s6-street-v2-audit z poprawką ronda gotowy do przeglądu; potwierdzenia operacyjne i historyczny konflikt słupka nadal otwarte.
+
+- [x] #83: pierwsze rozpoznanie archiwów T - 08 i 14.10 pokryte sprawdzonymi plikami ZIP i kalendarzami. [Stan danych](../audits/S83_ZRODLA_ROZKLADOW.md); komplet T dla 06.10, historyczny M, dojścia i protokół nadal otwarte.
+
+- [x] #83: ścisły importer A/M/T z przestrzeniami nazw, kalendarzami, datami usług i jawną polityką obsługi typu 3. Testy syntetyczne i rzeczywiste T przeszły; brakujące historyczne źródła i reszta porównania nadal otwarte.
+
+- [x] #83: skierowany graf jawnych dojść i zweryfikowane limity z konfiguracji; rzeczywiste pokrycie piesze nadal do pozyskania i sprawdzenia.
+
+- [x] #83: planowy router wieloetykietowy z limitami marszu/przesiadek, flagami i regułami GTFS, rozbiciem czasu oraz niezależnym sprawdzeniem małej sieci. Pełny przebieg nadal czeka na komplet źródeł i graf rzeczywisty.
+
+- [x] #83: manifest zamrożenia, kontrola zachowania planów A i importów M/T, siatka 2592 zapytań, jawne full/smoke, rachunek budżetu i integralne wznowienie. Sprawdzone na syntetycznych danych, nie na pełnym historycznym Krakowie.
+
+- [x] #83: CLI i raport sparowanych czasów, braków połączeń i składników wraz z CSV, SHA i oznaczeniem smoke; bez pełnych historycznych wyników dla Krakowa.
+
+- [x] #83: po przeglądzie wzmocniono pochodzenie planów przez przypięty snapshot, zachowanie reguł transfers i flag oryginalnych kursów/dawców, walidację kalendarzy oraz rozstrzyganie remisów tras.
+
+- [x] #83: odnaleziono i zaimportowano historyczne M dla 06/08/14.10; ostateczny wybór wersji dla 14.10, T06 i rzeczywiste dojścia pozostają otwarte.
+
+- [x] #83: pobrano OSM dla 06/08/14.10 i dodano wstępny audyt topologii oraz mapę obiektów; [stan dojść i punktów](../audits/S83_DOJSCIA_I_PUNKTY.md). Graf kandydacki nie jest gotowym wejściem; pełne przyłączenia, pokrycie i T06 pozostają otwarte.
+
+- [x] #83: pozyskano brakujące T06 i wybrano właściwsze M z 13.10 dla 14.10. CRC, SHA, kalendarze i jednolity import T/M dla wszystkich trzech dni sprawdzone; normalizacja A/M/T i rzeczywisty graf pieszy nadal otwarte.
+
+- [x] #83: przygotowano dziewięć rzeczywistych ofert A/M/T z przypiętych planów S6, źródłowymi flagami, kontrolą przecięcia i budżetu oraz jawną dodatkową definicją 17840. [Audyt normalizacji](../audits/S83_NORMALIZACJA_OFERT.md); pełny graf i wynik podróży nadal otwarte.
+
+- [x] #83: sprawdzono pokrycie wycinków OSM względem trzech ofert i ustalono kandydatów przy punktach kontrolnych. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
+
+- [x] #83: wyznaczono słupki potencjalnych podróży i kafelki do rozszerzenia OSM. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
+
+- [x] #83: zweryfikowano komplet kafelków OSM dla trzech dni i przygotowano listę kandydatów przyłączeń. Sprawdzenie przebiegu łączników pozostaje otwarte. [Audyt dojść](../audits/S83_DOJSCIA_I_PUNKTY.md).
+
+- [x] #83: wykonano próbę Studio - Arena dla 06.10. Wykryto brak dojścia od Studio do słupków w próbnym grafie. Odbiór grafu i porównanie czasów pozostają otwarte.
+
+- [x] #83: rozszerzono próbę na trzy daty i wszystkie relacje. Odtworzono 162 trasy, a 35 przyłączeń użytych w dojściach zestawiono do sprawdzenia.
+
+- [x] #83: policzono pełną siatkę godzin na grafie próbnym dla 10, 15 i 20 min. Sprawdzono sparowanie i zestawiono budżety. [Wyniki](../audits/S83_DOJSCIA_I_PUNKTY.md#wynik-porównania-częstotliwości-na-grafie-próbnym).

@@ -31,6 +31,653 @@ Zasady:
 
 ---
 
+## 2026-11-07 - plan, obiegi i materiał spotkaniowy pokazu Unity (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Eksport obu wariantów zawiera trajektorie, plan przystankowy i kolejność kursów w obiegach. Instrukcja opisuje wymagane paczki oraz odsyła do wyników podróży i kosztów.
+- Uzupełniono [punkty do spotkania](materialy/PUNKTY_DO_SPOTKANIA.md) o porównanie podróży, pojazdogodziny, zrzuty i ograniczenia pokazu.
+
+Decyzje:
+- Identyfikator obiegu w CSV odpowiada pojazdowi w replayu. Zachowano czasy planowe w sekundach doby GTFS. Eksporter wymaga zgodności kodu i wersji bibliotek zapisanych w manifeście S6.
+
+Sprawdzone:
+- Odtworzono oba przebiegi. Sprawdzono SHA trajektorii i planów, kolejność w obiegach, liczbę 96 i 72 kursów oraz odpowiednio 7 i 6 obiegów. Wyliczony czas zajęcia wynosi 82,3917 oraz 69,95 pojazdogodziny dziennie. Ruff i kontrola formatowania przeszły.
+
+Otwarte / dalej:
+- Potwierdzenie warunków przejazdu i postoju pozostaje w audycie ulic.
+
+## 2026-11-07 - zamiana kolorów w scenie nowej linii (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Zamieniono kolory przebiegu trasy i odcinków audytu. Zaktualizowano legendę, instrukcję i zrzuty.
+
+Decyzje:
+- Zgodnie z wyborem użytkownika pomarańczowy pokazuje przebieg trasy, a niebieski odcinki do sprawdzenia.
+
+Sprawdzone:
+- W Play potwierdzono 31 pomarańczowych i 9 niebieskich odcinków oraz zachowanie palety po zmianie podkładu.
+
+Otwarte / dalej:
+- Kontrole ulic opisane w [instrukcji sceny](unity/UNITY_S6.md).
+
+## 2026-11-07 - rozróżnienie odcinków audytu na mapie (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Rozdzielono niebieski kolor przebiegu i pomarańczowy kolor odcinków do sprawdzenia. Zaktualizowano legendę i zrzuty sceny.
+
+Decyzje:
+- Oznaczenia audytu pozostają widoczne także przy nałożeniu kierunków i po wybraniu autobusu.
+
+Sprawdzone:
+- Kompilacja Unity bez błędów i ostrzeżeń. W Play potwierdzono 31 odcinków niebieskich i 9 pomarańczowych, tę samą paletę na mapie OSM i na ortofotomapie oraz widoczność oznaczeń po wybraniu autobusu.
+
+Otwarte / dalej:
+- Zakres dalszej weryfikacji ulic opisano w [instrukcji sceny](unity/UNITY_S6.md).
+
+## 2026-11-07 - widok prezentacyjny nowej linii w Unity (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Zapisano scenę jako `BusReplayNowaLinia`. Napisy, przełączanie częstotliwości i panel autobusu używają nazw czytelnych dla odbiorcy prezentacji. Dopisano wyjaśnienie pomarańczowych odcinków. [Instrukcja](unity/UNITY_S6.md).
+
+Decyzje:
+- Identyfikatory przebiegów i parametry pozostają w metadanych danych replayu. Widok prezentacyjny nie pokazuje ich na ekranie.
+
+Sprawdzone:
+- Kompilacja C# w Unity, zmiana 15 → 20 → 15 min z zachowaniem pauzy i godziny, napisy po wybraniu autobusu oraz jego tablica kierunkowa. Zaktualizowano zrzuty.
+
+Otwarte / dalej:
+- Weryfikacja przejazdu i miejsca postoju zgodnie z audytem ulicznym.
+
+## 2026-11-07 - pokaz hipotetycznej linii S6 w Unity (#84)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj pokaz hipotetycznej linii w Unity`.
+
+Zrobione:
+- Dodano scenę dla linii Przybyszewskiego - Miasteczko AGH - Arena z przełączaniem 15 i 20 min, umownymi słupkami, terenem miasta i oznaczeniami audytu. [Instrukcja i zrzuty](unity/UNITY_S6.md).
+
+Decyzje:
+- Odtworzono replikację 0 z 14.10.2026 i wiązkę `frequent`. Geometria v2 służy do odtwarzania pozycji, a czas przejazdu nadal pochodzi z zamrożonego S6. Wyniki #83 pozostają osobnym porównaniem pasażerskim.
+
+Sprawdzone:
+- W eksporcie zgodność z zamrożonymi statystykami i kompletność 96 oraz 72 kursów, pokrycie 15 kafelkami miasta oraz 892 testy Python i 232 testy Unity EditMode. W Play przełączono i ponownie załadowano scenariusz z zachowaniem godziny i pauzy oraz sprawdzono mapę i oznaczenia.
+
+Otwarte / dalej:
+- Oznaczenia odcinków odsyłają do otwartych spraw operacyjnych z audytu #82.
+
+## 2026-11-07 - zamknięcie porównania pasażerskiego S6 (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) domknij porownanie czasu podrozy S83.
+
+Zrobione:
+- Zweryfikowano dojścia i zamrożono osobne grafy dla 06, 08 i 14.10. Ukończono pełne porównania dla 10, 15 i 20 min oraz zapisano raport i przykład podróży. [Wyniki](audits/S83_WYNIKI.md).
+
+Decyzje:
+- Przyjęto wspólny graf dla wariantów danej daty. Jawne przyłączenia peronów mają pierwszeństwo przed rzutem współrzędnych GTFS, żeby zachować poprawną stronę jezdni i poziom.
+
+Sprawdzone:
+- 23 328 wyników, sekwencje etapów, sparowanie, budżet i wznowienie trzech przebiegów. 892 testy oraz Ruff. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+Otwarte / dalej:
+- Recenzja wspólnego PR i pokaz Unity w #84.
+
+## 2026-11-07 - wynik po korekcie peronów i kontrola braków (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Przeliczono 10, 15 i 20 min po korekcie peronów, w tym po rozstrzygnięciu dojścia do tunelu Politechniki. Osobno sprawdzono wpływ optymistycznych przyłączeń. Do grafu dodano cztery kolejne udokumentowane dojścia wewnątrz peronów. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+- Przeszło 890 testów. Dla 18 zapytań na historycznych danych porównano czasy i pełne sekwencje podróży sprzed i po optymalizacji routera.
+
+## 2026-11-07 - kontrola torów i peronów tramwajowych (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Sprawdzono 18 tramwajowych przyłączeń z pełnej siatki. Sześć punktów wsiadania przeniesiono na perony. Odłączono nierozstrzygnięty punkt Politechnika 839-04. Router ponownie używa uporządkowanej listy dojść do punktów wsiadania między zapytaniami. Przeszły 83 testy. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - korekta wsiadania na peronie Areny (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Zidentyfikowano peron tramwajowy 112-01 na al. Pokoju i jego połączenie z chodnikiem. Punkt wsiadania przesunięto z GTFS na peron, żeby model nie liczył przejścia przez oś toru. Uruchomiono ponowne porównanie trzech częstotliwości. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - wyniki częstotliwości na grafie próbnym (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Zestawiono wyniki pełnej siatki i budżety zajęcia pojazdów dla odstępów 10, 15 i 20 min. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - wrażliwość na dojścia i częstotliwość (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Przeanalizowano 36 dodatkowych przypadków poprawy przy progu 3 m. W każdym wzrósł czas obu ofert, mocniej w bazowej. Uruchomiono przygotowanie ofert 10 i 20 min i porównanie na wspólnym grafie próbnym 5 m. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - przegląd przyłączeń użytych w pełnej siatce (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Sprawdzono 68 przyłączeń z 7776 tras i wskazano 36 występujących w porównaniach z poprawą dla Studio. Przy 12 brakujących słupkach sprawdzono powiązania dróg z grafem. Uruchomiono siatkę z progiem 3 m dla automatycznych przyłączeń. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - uruchomienie próbnej siatki godzin (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Dodano uruchamianie siatki pięciominutowej na grafie próbnym z podziałem na datę i wariant. Użyto grafu po dodaniu potwierdzonego dojścia przy Dworcu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - przyłączenie peronu przy Dworcu Głównym Wschód (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Na podstawie potwierdzenia użytkownika dodano dwukierunkowe dojście między słupkiem A:17840 i północnym chodnikiem w236284075. Długość modelowa wynosi 12,501 m. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - kontrola geometrii przyłączeń i peronu 17840 (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Sprawdzono geometrię 35 łączników na trzech historycznych mapach i zestawiono 106 brakujących słupków według relacji. Punkt 17840 leży wewnątrz peronu 01, stanowiska 1–2. W OSM brakuje jawnego połączenia peronu z chodnikiem. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-07 - rozszerzona próba podróży do Areny (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Rozszerzono skrypt próbny na trzy daty i relacje kontrolne. Wszystkie 162 zapytania zwróciły trasy. Sprawdzono składniki czasu i zestawiono 35 przyłączeń do kontroli. Pełne porównanie czeka na odbiór grafu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - ponowienie próby po dodaniu dojść przy Studio (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Przyjęto potwierdzone przez użytkownika około 2 min dojścia do obu słupków przy Miasteczku Studenckim. Powtórzono próbę dla 06.10. Znaleziono trasę we wszystkich 18 zapytaniach i sprawdzono sumy składników czasu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - próba podróży Klub Studio - Arena (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Podłączono wejście nr 1 Areny i uruchomiono 18 zapytań dla 06.10. Próg 5 m posłużył do zbudowania próbnych przyłączeń słupków. Arena ma sześć osiągalnych słupków, a Studio zero. Wyniki wskazują na brak ciągłości dojścia od Studio.
+- Przeszły 83 testy modułu journeys oraz Ruff. Do wykonania pozostaje sprawdzenie dojścia od Studio do Miasteczka Studenckiego i Kawiorów. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - kandydaci przyłączeń pieszych (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Zweryfikowano komplet kafelków i pokrycie buforów dla trzech dat. Wyszukano pobliskie odcinki grafu dla słupków i sprawdzono osiągalność punktów kontrolnych. Każdego dnia 106 słupków nie ma odcinka w promieniu 30 m.
+- Najbliższy odcinek dla Dworca 17840 leży na poziomie -1. Do wykonania pozostaje kontrola poziomu i łączników, a potem próbne porównanie. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - ponawianie pobrania kafelków OSM (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** zmiana lokalna.
+
+- Po przejściowym błędzie pobrania pojedynczego kafelka skrypt czeka, próbuje drugiego serwera Overpass i w razie potrzeby wraca na pierwszy. Większe partie dzieli również po przekroczeniu limitu czasu odpowiedzi.
+- Sprawdzono symulację HTTP 502 i przekroczenia limitu czasu zakończoną udanym pobraniem. Wznowiono pobieranie od kafelka 61 dla 14.10. Pełny audyt tego dnia czeka na komplet odpowiedzi.
+
+## 2026-11-06 - pobieranie partii historycznego OSM (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) dodaj wznawianie pobran OSM dla S83.
+
+- Dodano pobieranie i scalanie kafelków z kontrolą SHA oraz podział partii po HTTP 502 lub 504. Zweryfikowano wznowienie bez sieci, odrzucenie błędnego SHA i deduplikację.
+- Audyt pierwszych 8 kafelków i bazowego wycinka dla 06.10 zwrócił 119 023 węzły i 228 032 skierowane krawędzie. Zestaw dla trzech dni wymaga dalszego pobierania. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - zakres uzupełnienia sieci pieszej (#83)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) wyznacz zakres audytu pieszych dojsc.
+
+- Dla wszystkich ofert i sześciu kierunków obliczono 1978 potencjalnych słupków. Do uzupełnienia pokrycia wskazano otoczenie 1620 słupków i wyznaczono prostokąty do pobrania OSM.
+- Przesiew grupuje starty i używa dolnego ograniczenia odległości, żeby zachować możliwe przesiadki do weryfikacji. Sprawdzono przebieg na rzeczywistych ofertach oraz przypadek z dwiema przesiadkami, kierunkiem i zakazem wsiadania.
+- Do wykonania pozostaje pobranie dodatkowych wycinków i weryfikacja grafu. [Audyt dojść](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+## 2026-11-06 - kontrola pokrycia i punktów dojścia (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (docs) sprawdz pokrycie i punkty dojscia S83.
+
+Zrobione:
+- Porównano trzy wycinki historycznego OSM z rzeczywistymi ofertami. Wskazano zewnętrzny węzeł kontrolny Areny, kandydatów przy Studio i słupkach oraz konflikt poziomów przy Dworcu. [Wyniki](audits/S83_DOJSCIA_I_PUNKTY.md).
+
+Decyzje:
+- Oparcie przyłączenia o najbliższy punkt wymaga sprawdzenia strony ulicy i poziomu. Na potrzeby audytu Arena ma punkt kontrolny na zewnętrznym chodniku.
+
+Sprawdzone:
+- Ponad 3200 słupków zapisanych w każdej ofercie znajduje się poza wycinkiem. Sprawdzono identyfikatory dróg, tagi i osiągalność po istniejących krawędziach we wszystkich dniach.
+
+Otwarte / dalej:
+- Wyznaczenie potrzebnego pokrycia dla możliwych podróży, weryfikacja łączników, zamrożenie punktów i obliczenia.
+
+## 2026-11-06 - normalizacja rzeczywistych ofert A/M/T (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (feat) przygotuj rzeczywiste oferty A M T dla S83.
+
+Zrobione:
+- Dodano adapter zapisanych planów S6, narzędzie przygotowania i konfigurację z przypiętymi SHA źródeł. Przygotowano dziewięć ofert JSON: trzy dni i trzy warianty. Zachowano oryginalne kursy, wspólne M/T, flagi, reguły i budżet. [Audyt z wynikami](audits/S83_NORMALIZACJA_OFERT.md).
+- Porównano 656506 obsług A z właściwymi archiwami: zero braków i różnic słupków/przyjazdów/odjazdów. Nie znaleziono wspólnych numerów linii A/M ani dokładnych kopii sekwencji. Dane i manifesty pozostały poza Gitem.
+- Dodano kontrolę jawnych dodatkowych definicji słupków w freeze; nieudokumentowany dodatkowy słupek jest odrzucany.
+
+Decyzje:
+- Definicja 17840 jest nieobecna w A06/A08 i występuje od A12. Zachowujemy zapisany ID S6 jako jawny punkt hipotetycznej linii z metadanymi A12, bez przenoszenia późniejszych kursów do baseline. Nie zmieniamy 17840 na 01/02 i nie deklarujemy potwierdzenia operacyjnego.
+- Przygotowanie ofert nie zatwierdza grafu ani punktów. Full_comparison_ready=false; nie uruchomiono siatki podróży. Wrażliwości 600/1200 s są obsługiwane przez narzędzie, ale nie zostały jeszcze wykonane.
+
+Sprawdzone:
+- uv run pytest -q: 890 passed, w tym 83 journeys. Nowe funkcje i poprawki sprawdzono testami RED/GREEN. Ruff lint src/tests/tools/journeys i kontrola formatowania zgodne.
+- Wszystkie przygotowane pliki odczytano przez kontrakt konsumenta, sprawdzono zgodność z przypiętymi planami i zachowanie oryginalnej oferty między wariantami. S6 verify-s6-audit.py nadal potwierdza 40 odcinków, oba kierunki i SHA źródeł/figur/run.
+
+Otwarte / dalej:
+- Graf pieszy, punkty i przyłączenia (w tym poziomy Dworca), rzeczywisty smoke, pełna siatka i wrażliwości ofert oraz #84 na wspólnym roboczym PR #81.
+
+## 2026-11-06 - uzupełnienie historycznych archiwów T/M (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (docs) potwierdz historyczne archiwa T i Mobilis.
+
+Zrobione:
+- Dzięki zalogowanej historii Mobility Database pobrano T z 06.10 oraz nowsze M z 13.10 dla analizy 14.10. Zapisano publiczne URL, czas odczytu, SHA, CRC i wyniki importu poza Gitem. [Aktualny wybór źródeł](audits/S83_ZRODLA_ROZKLADOW.md).
+- Zweryfikowano sześć kombinacji dzień/źródło T/M w jednolitym horyzoncie 07:00-21:00 Europe/Warsaw. Pierwszy punkt zadania 6 planu oznaczono jako wykonany; cały etap pozostaje otwarty.
+
+Decyzje:
+- M z 08.10 nie jest źródłem dla 14.10 po odnalezieniu wydania 13.10. Dostępność długiego kalendarza nie zastępuje doboru właściwej historycznej wersji.
+- Manifest wyboru źródeł nie jest pełnym zamrożeniem wejść. Nie potwierdza jeszcze zgodności planów A, nakładania A/M ani kompletnego grafu pieszych. Nie pobierano tokenów konta użytkownika.
+
+Sprawdzone:
+- T06: 3710 aktywnych trip_id dnia, 3206 realizacji przecinających horyzont, 355 słupków; SHA-1 identyczny z odnalezioną wersją Transitland. M13 dla 14.10: 2590 aktywnych trip_id, 2064 realizacje w horyzoncie, 767 słupków. Oba ZIP z poprawnym CRC.
+- uv run pytest tests/journeys/test_gtfs.py tests/journeys/test_inputs.py -q: 30 passed. Kod produkcyjny nie był zmieniany.
+
+Otwarte / dalej:
+- Normalizacja rzeczywistych planów A z zachowaniem flag i pochodzenia, audyt przecięcia A/M oraz przyłączenia, punkty i pokrycie grafu pieszych. Pełny wynik #83 i pokaz #84 pozostają otwarte w roboczym PR #81.
+
+## 2026-11-06 - historyczne dane i wstępny audyt dojść pieszych (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** (feat) dodaj audyt historycznych dojsc pieszych.
+
+Zrobione:
+- Pobrano osobne historyczne OSM dla 06/08/14.10 w obszarze kampus - centrum - Arena; zapisano URL, zapytania, SHA i błędy poza Gitem. Dodano odtwarzalne narzędzia pobrania i audytu oraz moduł zachowujący topologię węzłów i zgłaszający niezamodelowane ograniczenia.
+- Przygotowano i obejrzano mapę obiektów oraz wejść. Dla Areny wskazano historyczny węzeł wejścia 1. Lokalizacja ze strony Studio leży wewnątrz obrysu budynku, więc nie została zamrożona jako początek pieszego dojścia. [Audyt i komendy](audits/S83_DOJSCIA_I_PUNKTY.md).
+- Odnaleziono konkretną wersję tramwajową z 06.10 w publicznych metadanych Transitland; ZIP nadal wymaga dostępu archiwalnego. Zapisano [stan źródeł](audits/S83_ZRODLA_ROZKLADOW.md).
+
+Decyzje:
+- Kandydacki graf pozostaje routing_ready=false. Nie łączymy geometrii przez samo przecięcie ani wejść/przystanków z najbliższym węzłem. Bariery, wejścia i windy wymagają kontroli; rozcięty graf nie może udawać prawidłowego braku komunikacji.
+- Nie traktujemy wycinka korytarza jako pełnego pokrycia dwugodzinnych podróży. Nie uruchamiamy pełnego porównania ani nie zamykamy #83. Dostęp do archiwów nie oznacza zgody na rejestrację, zakup lub wiadomości do dostawców; takich działań nie wykonano.
+
+Sprawdzone:
+- uv run pytest -q: 875 passed, w tym 68 testów journeys. Nowe 5 testów audytu sprawdza przecięcia bez wspólnego węzła, bariery, dostęp pieszy, kierunek, geometrię i sprzeczne współrzędne. Przed wdrożeniem testy nie mogły zaimportować brakującego modułu; po wdrożeniu przeszły.
+- Ruff lint src/tests/tools/journeys oraz format src/tests/journeys/tools/journeys: zgodne. Trzy rzeczywiste snapshoty przeszły audyt; źródłowe OSM, pełne JSON audytów i HTML archiwów pozostały poza Gitem.
+
+Otwarte / dalej:
+- Pobranie T06, potwierdzenie wersji GTFS, rzeczywisty punkt przed wejściem Studio, przyłączenia słupków, kontrola obszarów/chodników/barier i pokrycie poza bbox. Zadania 6-7 planu pozostają otwarte; PR #81 nadal roboczy.
+
+## 2026-11-06 - kontrole poprawności i stan danych porównania podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** f4c6bd99, 859f9dc1, 04a5add2, 05c8bbb9, c766b9b2; poprawki: (fix) zabezpiecz pochodzenie i ograniczenia podrozy S83.
+
+Zrobione:
+- Domknięto pięć uwag z niezależnego przeglądu części programowej: przypięty snapshot planów, zachowanie źródłowych reguł przesiadek, flagi obsługi oryginalnych kursów i dawców, ścisłe kalendarze oraz remis ścieżek po wspólnym oczekiwaniu. Dodano dodatni test pełnego kontraktu na małych danych syntetycznych oraz regresje błędnych wejść.
+- Odnaleziono historyczne archiwa Mobilis, zapisano ich URL/SHA i wyniki importu w [audycie źródeł](audits/S83_ZRODLA_ROZKLADOW.md). Uzupełniono [instrukcję](experiments/S83_URUCHOMIENIE.md) o snapshot, lineage i politykę nowej linii.
+
+Decyzje:
+- Sam run.json nie dowodzi pochodzenia planów; każdy plan i lineage muszą zgadzać się z przypiętym snapshotem S6. Nowa hipotetyczna linia jawnie definiuje obsługę przystanków, natomiast wzmocnienia dziedziczą ograniczenia dawców.
+- Nie zamykamy #83 ani nie oznaczamy PR #81 jako gotowego. Pokrycie dnia przez kalendarz Mobilis nie zastępuje potwierdzenia właściwej historycznej wersji; brak T06 i rzeczywistych dojść blokuje pełny wynik.
+
+Sprawdzone:
+- uv run pytest -q: 870 passed, w tym 63 testy journeys. uv run ruff check src tests i uv run ruff format --check src tests/journeys: zgodne. Nie formatowano pozostałych testów.
+- Syntetyczny s83-engine-smoke-v3: freeze/run/report i resume bez zmiany treści lub mtime partycji. Obejrzano oba wykresy; pokazują dane testowe, nie wynik Krakowa.
+- Ponowny import rzeczywistych T/M po kontroli kalendarzy. Skrypt verify-s6-audit.py potwierdził 40 odcinków, oba kierunki, liczniki terminali, SHA źródeł/figur oraz niezmieniony run S6.
+
+Otwarte / dalej:
+- Plan zadanie 6: T obejmujący 06.10, wybór historycznych wersji, normalizacja rzeczywistych planów i flag, punkty oraz audyt grafu pieszych. Zadanie 7: pełna siatka i wrażliwości ofert dopiero po komplecie wejść. #84 pozostaje osobnym dalszym etapem na wspólnym branchu.
+
+## 2026-11-05 - raport i CLI porównania podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj raport czasu podrozy S83.
+
+Zrobione:
+- Compare-journeys freeze/run/report, sparowane liczniki osiągalności, różnice czasów i przesiadek, samodzielne wykresy czasu i składników z CSV oraz SHA. [Instrukcja i kontrakt wejść](experiments/S83_URUCHOMIENIE.md).
+
+Decyzje:
+- Składniki czasu porównujemy na wspólnie osiągalnym zbiorze trzech ofert. Braki nie dostają zer. Tolerancja remisu jest zamrożona, zamiast odczytywana z późniejszej konfiguracji. Wykresy smoke są jawnie syntetyczne. Etykiety frequent/139/124 w S6 dotyczą opóźnień DES i współdzielą plan, więc nie tworzą trzech różnych wyników analizy planowej; wrażliwość ofert dotyczy 10/20 min.
+
+Sprawdzone:
+- RED/GREEN, 53 testy pakietu obejmują także raport i CLI, osiągalność jedno/obustronną, remisy, sekundy/minuty, sumy składników, integralność raportu i jawne smoke. Syntetyczne przebiegi CLI w data/processed/scenarios/s83-engine-smoke-v1 i v2; wykresy obejrzano. To testy techniczne, nie wyniki dla Krakowa.
+
+Otwarte / dalej:
+- Uzupełnienie T dla 06.10, przygotowanie właściwych połączeń pieszych i źródłowych planów przed pełnym porównaniem. Archiwa Mobilis odnalezione i pobrane, weryfikacja źródeł opisana w następnym wpisie.
+
+## 2026-11-05 - zamrożenie i sparowane porównanie podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj zamrozenie i sparowane porownanie podrozy.
+
+Zrobione:
+- Dodano jawny format pośredni, freeze_inputs/validate_inputs, query_grid i run_comparison z partycjami Parquet, SHA źródeł/kodu/konfiguracji i wznowieniem bez nadpisywania zgodnych plików.
+
+Decyzje:
+- Pełny tryb wymaga trzech dni, sześciu relacji, potwierdzonych A/M/T i audytów. Warianty muszą zachować identyczne oryginalne kursy, słupki i reguły. A dnia D jest weryfikowane względem zapisanych planów S6, wcześniejsze daty usług pozostają zgodne z GTFS. Jawny smoke nie jest wynikiem pełnym. Warstwa przygotowania rzeczywistych danych pozostaje do wykonania po ich uzupełnieniu.
+
+Sprawdzone:
+- RED/GREEN: 44 testy pakietu, w tym brak operatora/dnia, zmieniona oferta i słupek, błędny SHA, rozdział czasu lokalnego przy DST, 2592 unikalne zapytania, zgodność składników, przekroczony budżet bez dostrajania oraz zachowanie bajtów i mtime wyników przy resume. Polecenie: uv run pytest tests/journeys -q.
+
+Otwarte / dalej:
+- Raport/CLI, pozyskanie archiwów i rzeczywistego grafu, przygotowanie kompletnych wejść; bez pełnych wyników pasażerskich.
+
+## 2026-11-05 - wyszukiwanie planowych podróży z przesiadkami (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj planowe wyszukiwanie podrozy z przesiadkami.
+
+Zrobione:
+- JourneyRouter i earliest_journey zachowują niedominowane etykiety czasu, marszu i przejazdów oraz tożsamość poprzedniego kursu, gdy wymaga tego reguła. Wynik ma pełne składniki walk/wait/ride i jawny brak połączenia.
+
+Decyzje:
+- Indeks odjazdów i pamięć dojść są wielokrotnego użytku. Reguły przesiadek dziedziczą się ze stacji nadrzędnej, bez tworzenia dojścia; zgodnie z GTFS wybierana jest najbardziej swoista reguła, a równorzędna niejednoznaczność daje błąd. Nie wnioskujemy pozostania w pojeździe z block_id.
+
+Sprawdzone:
+- RED/GREEN, 29 testów pakietu: granica bufora i spóźnienie 1 s, maksimum przejazdów, zakazy pickup/dropoff/transfer, minima i swoistość reguł, rodzic stacji, późniejsze etykiety z mniejszym marszem lub liczbą przesiadek, niezależny przegląd małej sieci, remisy i suma składników. Polecenie: uv run pytest tests/journeys -q.
+
+Otwarte / dalej:
+- Zamrożenie wejść, runner i raport; brak realnego grafu i części archiwów blokuje pełny wynik dla Krakowa.
+
+## 2026-11-05 - jawny graf dojść i limity podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj kontrolowane dojscia do porownania podrozy.
+
+Zrobione:
+- Dodano WalkingNetwork, WalkLink i Limits oraz parametry journeys.limits w configs/config.yaml, bez zmiany istniejących ustawień.
+
+Decyzje:
+- Graf jest skierowany i nie tworzy krawędzi na podstawie nazwy lub odległości przestrzennej. Węzły o różnych poziomach łączą się wyłącznie przez jawne dojście; brak węzła jest błędem wejścia.
+
+Sprawdzone:
+- RED/GREEN, 8 testów dojść: limity, kierunek, brak teleportacji, ujemne/NaN/inf długości, cykl zerowy i krótsza trasa pośrednia. Polecenie: uv run pytest tests/journeys/test_walking.py -q. Parametry konfiguracji zgodne z zaakceptowanym projektem.
+
+Otwarte / dalej:
+- Router i rzeczywisty graf pieszy; same testy grafu nie potwierdzają dojść w Krakowie.
+
+## 2026-11-05 - importer intermodalny do porównania podróży (#83)
+
+**Kto:** Kacper Lipiec
+**Commity:** commit (feat) dodaj import rozkladow do porownania podrozy.
+
+Zrobione:
+- Użytkownik zaakceptował projekt i natywne wykonanie [planu](superpowers/plans/2026-11-05-s83-travel-times.md). Dodano odrębne kontrakty journeys i importer pojedynczej, jawnie wybranej wersji A/M/T; bez zmian starego importera lub DES.
+
+Decyzje:
+- Typ 3 w rzeczywistych archiwach wymaga jawnej polityki uzgodnienia z kierowcą, zapisywanej w metadanych. Domyślnie odrzucany, telefoniczne rezerwacje i frequencies nadal odrzucane. Czasy usług odnoszą się do lokalnego południa minus 12 h czasu rzeczywistego.
+
+Sprawdzone:
+- Cykl RED/GREEN: brak implementacji, następnie test nowej polityki, 9 nowych testów i 14 dotychczasowych kalendarzy: 23 passed. Rzeczywiste archiwa T z rozpoznania: po 3710 kursów i 355 słupków dla odpowiednio 08 i 14.10 przy jawnym allow_driver_request=True. Sprawdzono kurs poprzedniego dnia o 31:00, zmianę czasu, sekwencje 2/10, flagi i błędne dane. Polecenie: uv run pytest tests/journeys/test_gtfs.py tests/ingest/test_gtfs_versions.py -q.
+
+Otwarte / dalej:
+- Graf dojść, routing i runner; T dla 06.10 i M nadal niekompletne, brak pełnych wyników pasażerskich.
+
+## 2026-11-05 - rozpoczęcie rozpoznania historycznych rozkładów dla #83
+
+**Kto:** Kacper Lipiec
+**Commity:** lokalne zmiany dokumentacyjne na feature/75-new-line-audit, przed commitem.
+
+Zrobione:
+- [Rozpoznanie źródeł](audits/S83_ZRODLA_ROZKLADOW.md): osiem lokalnych archiwów A, dwa pobrane historyczne T oraz lista braków do pełnego porównania podróży.
+
+Decyzje:
+- Użytkownik wybrał zachowanie 06/08/14.10 i uzupełnianie archiwów. Nie zastępujemy brakującego historycznego źródła listopadowym rozkładem. Odniesienie powinno uwzględnić również zestaw M, bez cichego pomijania części autobusów.
+
+Sprawdzone:
+- CRC obu ZIP T, typy linii (25 o route_type=900), kalendarze i wyjątki: 3710 aktywnych kursów 08.10 w wydaniu z 08.10 oraz 3710 kursów 14.10 w wydaniu pobranym 13.10. Żaden z tych plików nie daje aktywnych kursów dla 06.10.
+- Metadane i SHA w data/processed/scenarios/s83-source-recon-20261105-v1; manifest SHA cc5fb8a6cdc7e52ffe0ba886e419ee1658367ed75d003ab508defc6546d37181. Bez zmian kodu produkcyjnego, DES i zamrożonych danych S6.
+
+Otwarte / dalej:
+- T dla 06.10, historyczne M i dojścia piesze pozostają otwarte; próba adresu archiwum 06.10 zwróciła 403. Użytkownik wybrał trzy relacje w obu kierunkach. [Projekt protokołu](superpowers/specs/2026-11-05-s83-travel-times-design.md) jest po przeglądzie wykonawczym, do akceptacji przed implementacją; uzupełniono etykiety routingu, rachunek budżetu i wcześniejsze daty usług. Dane nadal nie są kompletem wejść do wyników pasażerskich.
+
+## 2026-11-05 - wspólna gałąź rozwinięć S6 i roboczy PR #81
+
+**Kto:** Kacper Lipiec
+**Commity:** commit integrujący audyt i plan rozwinięć na feature/75-new-line-audit.
+
+Zrobione:
+- Na polecenie użytkownika przeniesiono lokalne zmiany audytu #82 i plan #83/#84 na gałąź istniejącego [PR #81](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/81). Obie gałęzie wskazywały cb695e73, więc przełączenie zachowało zmiany bez scalania i bez ingerencji w inne worktree.
+
+Decyzje:
+- Nie tworzymy osobnego PR dla #82. Dalsze uzgodnione prace prowadzimy na feature/75-new-line-audit; PR #81 ma być roboczy do zakończenia całego zakresu, a następnie przygotowany do końcowego odbioru. To zastępuje wcześniejsze założenie o osobnym zakresie PR dla rozwinięć.
+- Zachowujemy worktree, surowe dane poza Gitem i zamrożone wyniki bazowego S6. #83/#84 pozostają zaplanowane, bez deklarowania ich wykonania.
+
+Sprawdzone:
+- Zgodność punktu wyjścia lokalnej gałęzi i zdalnego PR, integralność źródeł i eksportów audytu, kontrole Ruff; pełne regresje przed publikacją: 807 testów przeszło.
+
+Otwarte / dalej:
+- Kontynuacja prac i rozstrzygnięć audytu oraz następnie #83/#84 na tej samej gałęzi; końcowa gotowość PR dopiero po zakończeniu uzgodnionych prac.
+
+## 2026-11-05 - rozszerzona kontrola manewrów i postojów S6 (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- Uzupełniono [audyt](audits/S6_ULICE_I_TERMINALE.md), zachowano screen użytkownika z Dworzec Główny Wschód 01 oraz przygotowano skrypt odtwarzania tools/geodata/audit_s6_street_checks.py.
+- Kontrola wszystkich 20 relacji via-way dla 14.10: 80 par z czterema fragmentami, z dodatkową interpretacją dwóch łańcuchów kończących się łącznikiem 217157711. Nie zidentyfikowano całego zakazanego manewru w źródłowej geometrii. Jeden brakujący członek pobrany historycznie; osobny eksport geometrii s6-street-v2-audit zawiera poprawkę ronda.
+- Przeliczono obecność na przerwach w 24 zestawieniach dzień/oferta/terminal dla 06/08/14.10. Wariant co 15 min: Arena szczyt 3 i 140 min ponad poziom 2; co 20 min nadal szczyt 3 na obu końcach.
+
+Decyzje:
+- Zachowujemy historyczny kod 82. Screen wspiera lokalizację przy 01, ale bez daty ważności rozkładu nie rozstrzyga równoważności oznaczeń w październiku.
+- Korekta ronda jest osobnym rekomendowanym eksportem do przeglądu, bez zmiany konfiguracji i wyników S6-v1. Obecność na terminalu nie oznacza zajęcia peronu ani znanej pojemności infrastruktury.
+- Audyt dostępnych danych jest gotowy do przeglądu; nie potwierdza operacyjnej wykonalności nowej linii i nie zamyka automatycznie issue.
+
+Sprawdzone:
+- Wspólne węzły i kierunki pełnych łańcuchów from-via-to, mapa zakazów, zgodność wyników postojów w trzech dniach, zachowanie 40 odcinków i 2 kierunków. Źródła i wyniki w data/processed/scenarios/s6-street-final-20261105-v1; manifest SHA 5665563f61c305cae592651d1b9e6c7066585f94176831fb07477f3dbf96adfe. Polecenie odtwarzania w raporcie; bez nowych wyników DES.
+
+Otwarte / dalej:
+- Miejsce postoju i ewentualna obwiednia skrętu, historyczne oznaczenie Dworca oraz kompletność ograniczeń/oznakowania. Do #83/#84 przekazać jawnie wybraną wersję geometrii i ograniczenia audytu.
+
+## 2026-11-05 - akceptacja tunelu i masy na Warszawskiej przez użytkownika (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany dokumentacyjne na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- Zaktualizowano bieżący status w [audycie](audits/S6_ULICE_I_TERMINALE.md), planie i M5: tunel i masa na Warszawskiej zaakceptowane dla rozpatrywanego S6.
+
+Decyzje:
+- Podstawą jest deklaracja użytkownika, w tym osobista znajomość przejazdu tunelem. Oba punkty nie blokują dalszej pracy projektowej. Nie przypisujemy deklaracji znaczenia pomiaru skrajni ani dokumentu o wyjątku od ograniczenia masy.
+
+Sprawdzone:
+- Zgodność statusu w raporcie, planie i kamieniu milowym; bez zmian danych i wyników symulacji.
+
+Otwarte / dalej:
+- Konflikt słupka 82/02, przyjęcie poprawki ronda, miejsce postoju i pełna kontrola ograniczeń pozostają otwarte.
+
+## 2026-11-05 - dodatkowa weryfikacja źródeł ulicznych S6 (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- Uzupełniono [audyt](audits/S6_ULICE_I_TERMINALE.md) o oficjalną trasę 124 przez tunel od 26.09.2026 i kontrolę wspólnych węzłów oraz kierunków kandydata poprawy ronda.
+- Wykryto konflikt przy Dworcu: komunikat MPK wskazuje 02 w obu kierunkach, a zamrożony GTFS powrotu używa 461-82. Lokalizacja 82 jest zgodna z inwentaryzacją 01, bez pozycji 82 w odczycie ZTP. Nie podmieniono przystanku.
+
+Decyzje:
+- Potwierdzenie trasy istniejącej 124 nie zastępuje liczbowej skrajni ani dopuszczenia taboru nowej usługi. Komunikat o rondzie z 2025 traktujemy historycznie, bez przenoszenia organizacji budowlanej na 2026.
+- Ponowny odczyt kompletu relacji OSM na 06.10 nie powiódł się (502 i timeout serwera lustrzanego); zachowano metadane błędów i dotychczasowy zakres niepewności.
+
+Sprawdzone:
+- Łączność czterech dróg korekty ronda i zgodność kierunków łuków z OSM 14.10; brak dotykających ich relacji restriction w zachowanym bbox. Kontrola lokalna nie jest pełnym audytem wszystkich ograniczeń S6.
+- ZTP: osiem pozycji Dworca, zgodność 461-02 z GTFS w 0,52 m; punkt GTFS 461-82 leży 0,20 m od ZTP 461-01. Odległości od powrotnego kształtu: odpowiednio 15,68 i 41,39 m. Zachowano odpowiedzi i skrypty w data/processed/scenarios/s6-street-followup-20261105-v1; manifest SHA c7f72705f1b5c9df555b33d834010858c6f23ed767c71ba260acfb912f8d0c29.
+
+Otwarte / dalej:
+- Wyjaśnienie słupka 82 w okresie S6, skrajnia i profil taboru, zakres ograniczenia masy, pojemność postoju, pełne ograniczenia i komplet historycznych relacji. Bez nowych obliczeń DES i bez zmiany S6-v1.
+
+## 2026-11-05 - audyt ulic i terminali hipotetycznej linii S6 (#82)
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany na gałęzi feature/82-s6-street-audit, przed commitem.
+
+Zrobione:
+- [Raport audytu](audits/S6_ULICE_I_TERMINALE.md), dwie mapy oraz lokalny zestaw źródeł i geometrii: 2 kierunki, 21 przystanków na kierunek i 40 odcinków. Historyczny OSM 14.10.2026 zestawiono z GTFS i inwentaryzacją ZTP odczytaną 05.11.2026.
+- Rozpoznano konflikt kształtu GTFS z kierunkiem małego ronda Pilotów/Ułanów. Osobny kandydat korekty odcinka 8296-7503 dodaje 23,42 m i zachowuje końce odcinka; nie zastosowano go do zamrożonego S6.
+
+Decyzje:
+- Audyt danych nie stanowi zatwierdzenia przejezdności ani uruchomienia. Braki obejmują pojemność postoju, profil taboru, skrajnię tunelu, zakres ograniczenia masy i pełne rozstrzygnięcie relacji wieloodcinkowych. Dla 06.10 dostępna jest kontrola wskazanych identyfikatorów, bez kompletności historycznego wycinka.
+- Zachowano źródłowe geometrie i osobną propozycję korekty, aby #83 i #84 korzystały z jawnie oznaczonej wersji trasy. Nie zmieniono kodu produkcyjnego ani wyników eksperymentu.
+
+Sprawdzone:
+- Ponownie obliczono planową obecność na przerwach między kursami dla 06/08/14.10: Arena szczyt 3 pojazdy łącznie wobec 2 w baseline, Przybyszewskiego 2 wobec 2. To obecność w rejonie terminalu, nie liczba zajętych peronów.
+- Zweryfikowano sekwencje 40 odcinków, 2 kierunki, niezmienione końce jedynej proponowanej korekty i SHA run.json S6 f268192dc236401275117a39b6bff73c0cbad3ad7ad07f566cbd5e110e524b21. Mapy obejrzano; nie uruchamiano ponownie DES ani pełnych testów dla zmian dokumentacyjnych.
+- Artefakt poza Gitem: data/processed/scenarios/s6-street-recon-20261105-v1; manifest-sha256.json SHA a2b43cfdcc7f28cd3d791ec77694298d3279c8bdab7a7a2efa470fecc9ec0473. Lokalna kontrola: `uv run python data/processed/scenarios/s6-street-recon-20261105-v1/verify-s6-audit.py` z katalogu repozytorium.
+
+Otwarte / dalej:
+- #82: ustalenia danych zapisane, potwierdzenia operacyjne pozostają otwarte. #83 wymaga osobnego protokołu porównania podróży i źródeł tramwajowych; #84 powinno pokazać jawnie hipotetyczny przebieg z ograniczeniami audytu.
+
+## 2026-11-05 - rozszerzenie zakresu S6 o podróże, ulice i Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** zmiany dokumentacyjne na gałęzi feature/s6-extensions-plan, przed commitem.
+
+Zrobione:
+- Na polecenie użytkownika dodano wszystkie trzy rozwinięcia do planu i utworzono osobne issues: #82 audyt ulic i terminali, #83 porównanie czasu podróży, #84 pokaz hipotetycznej linii w Unity. Zadania przypisane do Kapek432, bez terminów. [Zakres i zależności](experiments/S6_ROZWINIECIA.md).
+
+Decyzje:
+- Użytkownik wybrał czas podróży bez modelu liczby pasażerów i zapełnienia. Porównanie obejmie te same punkty i pory, autobusy, tramwaje, dojścia i przesiadki; szczegółowy protokół powstanie przed implementacją i wynikami.
+- Zachowujemy bazowe S6 i zakres PR #81. Najpierw rozpoznanie danych oraz ulic, potem porównanie podróży i pokaz tej samej geometrii. Rozwinięcia są otwarte, a nie wykonane.
+
+Sprawdzone:
+- W lokalnym GTFS_KRK_A_20261012_123022.zip tabela routes.txt zawiera 162 wpisy route_type=3. To archiwum nie zapewnia tramwajowego odniesienia. Loader Unity ma już metadane model_variant, scenario_pair_id i scenario_name.
+- Otwarte issues sprawdzono przed utworzeniem nowych; powiązano zakres z #75, PR #81 oraz zadaniami #36/#41. Nie zmieniono kodu produkcyjnego, danych ani wyników i nie uruchamiano nowych symulacji.
+
+Otwarte / dalej:
+- Wykonać #82 oraz audyt dostępności historycznych rozkładów tramwajów w #83, następnie uzgodnić szczegółowy projekt implementacji. Dokumentacja pozostaje robocza na osobnej gałęzi, bez zmiany PR #81.
+
+## 2026-11-05 - przygotowanie S6 do PR
+
+**Kto:** Kacper Lipiec
+**Commity:** `2e273f3d` - implementacja i testy; `f79de28f` - wyniki i dokumentacja; `75aec24a` - scalenie aktualnego main.
+
+**PR:** [#81](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/pull/81) do main, powiązany z #75.
+
+Zrobione:
+- Na polecenie użytkownika przygotowano publikację S6 na gałęzi feature/75-new-line-audit. Scalono main po PR #80, zachowując syntezę M5 i komplet wpisów oraz wyników S6.
+
+Decyzje:
+- PR obejmuje #75, porównanie trzech ofert i pełny eksperyment z wrażliwością. Dane lokalne i duże artefakty pozostają poza Gitem. Scalenie main zmienia dokumentację, a kod i konfiguracja pozostają zgodne z SHA pełnego eksperymentu.
+
+Sprawdzone:
+- 807 testów, lint i formatowanie; zgodny smoke/full i wznowienie zachowujące 580 plików opisano w [wynikach S6](results/M5_S6_NOWA_LINIA.md). Przed wypchnięciem ponowiono kontrole na scalonym drzewie.
+
+Otwarte / dalej:
+- PR #81 otwarty do main; branch wypchnięty, 807 testów zaliczonych po scaleniu main. Decyzja o scaleniu PR pozostaje po stronie użytkownika.
+
+## 2026-11-05 - implementacja i kontrole S6
+
+**Kto:** Kacper Lipiec
+**Commity:** `2e273f3d` - implementacja, konfiguracja, protokół i testy S6.
+
+Zrobione:
+- Wdrożono profile dawców, rozkład nowej linii, osobną flotę, dobór kosztu wzmocnienia 139/124, wspólne losowania, metryki OD, audyt/smoke/full ze wznowieniem oraz raport. [Protokół wykonawczy](experiments/M5_S6_PROTOKOL.md) i [plan](superpowers/plans/2026-11-05-s6-agh-arena.md).
+- Niezależny przegląd wskazał cztery istotne braki; wszystkie odtworzono testami przed poprawieniem: zgodność JSON bramki full, obrót z postojem początkowym, zrealizowane czasy przejazdu i pełne zestawienia raportu.
+
+Decyzje:
+- Wyszukiwanie budżetu wykonuje się na podzbiorze dawców, a wybrany plan jest dopisywany do pełnego baseline. Koszt zależy wyłącznie od oddzielnych bloków dodatków, więc ograniczenie kopii oryginalnej sieci nie zmienia celu.
+- Profile postoju wybieramy według przyjazdu, jazdy według planowego odjazdu. Bank losowań ma jawny słownik krawędzi, aby nowe segmenty nie przesuwały oryginalnego pola u. Nie deklarujemy legalności uruchomienia rzeczywistej linii.
+
+Sprawdzone:
+- Pełny zestaw po poprawkach i dodatkowej regresji bramki full: 807 testów zaliczonych; lint i format sprawdzone.
+- Audyt s6-plan-audit-v2: wariant co 15 min daje 96 kursów, 7 bloków i 82,3917 dodatkowych zajętych pojazdogodzin/dzień. Wzmocnienie 139/124 ma 69 kursów, 9 bloków i 82,8583 h; rozbieżność około 0,5664%. Wszystkie 9 planów wzmocnienia w tolerancji 5%.
+- Pierwszy smoke s6-smoke-v1 ukończył trzy dni; maksymalna różnica oryginalnych trajektorii 0 s. Po poprawkach przeglądu s6-smoke-v2 ukończył trzy dni z różnicą 0 s; ukończono zgodny full s6-full-v1 i raport. Podstawowa oferta co 15 min daje W około 7,750 / 7,559 min na pełnej relacji, przy braku bezpośrednich odjazdów baseline w badanym zbiorze. Cztery wspólne podrelacje mają większe oszacowane redukcje W niż wzmocnienie pełnych dawców, które obsługuje także inne relacje.
+
+Otwarte / dalej:
+- Pełny eksperyment i wznowienie zakończone: 90 jednostek dzień/replikacja, 1170 logicznych realizacji, zero naruszeń chronologii i zero zmiany oryginalnych trajektorii; wszystkie 580 plików partycji bez zmiany treści i mtime. [Wyniki, CI i ograniczenia](results/M5_S6_NOWA_LINIA.md). Użytkownik zlecił commit, push i PR do main. Kod i wyniki są gotowe do przeglądu; #75 zostanie powiązane z PR.
+
+## 2026-11-05 - wybór terminalu i projekt nowej linii (S6)
+
+**Kto:** Kacper Lipiec
+**Commity:** `2e273f3d` - implementacja przyjętego projektu; dokumentacja i wyniki na gałęzi feature/75-new-line-audit.
+
+Zrobione:
+- Zapisano wybór użytkownika Przybyszewskiego - Miasteczko AGH - Arena i [projekt eksperymentu](superpowers/specs/2026-11-05-s6-agh-arena-design.md) zaakceptowany następnie przez użytkownika; uzupełniono audyt, plan, kamień milowy i punkty do dokumentu.
+
+Decyzje:
+- Start na historycznym terminalu 139 zamiast przelotowych słupków Bronowic. Dwa kierunki po 21 przystanków z fragmentów 139/124. Godziny, odstępy i modele zostały zaakceptowane przez użytkownika wraz z projektem.
+
+Sprawdzone:
+- Odczyt lokalnego audytu s6-przybyszewskiego-audit-20261105-v1: 6595 dobrych par / 8089 planowych, 40/40 pozycji z niezerowym wsparciem. short-plan-times.csv: 24 kompletne i 12 niekompletnych komórek, kompletne zakresy 40-42 / 37-39 min. Nie wykonano DES ani nowych fitów.
+
+Otwarte / dalej:
+- Użytkownik zaakceptował projekt 05.11.2026; zapisano [plan implementacji](superpowers/plans/2026-11-05-s6-agh-arena.md) do przeglądu. Dalej implementacja, smoke i zamrożenie przed pełnym porównaniem. #75 pozostaje otwarte.
+
+## 2026-11-05 - audyt linii przez Miasteczko AGH i Arenę (S6, #75)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `2e273f3d` - późniejsza implementacja S6; audyt i jego ślad na gałęzi feature/75-new-line-audit, baza rozpoznania main e7b3eb0a. Synteza M5 została dostarczona osobno w PR #80.
+
+Zrobione:
+
+- Wykonano uzgodniony audyt wariantu Bronowice Małe-Miasteczko AGH-Arena i przedłużenia do Czyżyn Dworca. [Pełny audyt](audits/S6_MIASTECZKO_ARENA.md), schemat przystanków, aktualizacja planu, checklisty S6 i zbioru punktów.
+- Sprawdzono połączenie fragmentów dawców 199/124 na tych samych słupkach Placu Inwalidów i osobne przebiegi obu kierunków. Wariant do Areny ma 24/26 przystanków; planowy szacunek na kompletnych komórkach wynosi 48-50/45-47 min, bez prognozy rzeczywistego czasu jazdy.
+- Odczytano pięć dni calib przez kanoniczne normalize i sprawdzono dobry odjazd oraz przyjazd bezpośredniego następnego przystanku. Dla 48 pozycji krawędzi: 7539 dobrych par na 9784 planowe przejazdy; 47 pozycji z dodatnim wsparciem.
+
+Decyzje:
+
+- Wariant do Areny ma lepszą podstawę do dalszego projektu. Odcinek Bronowice Małe-Zarzecze dawcy 199 ma 0 dobrych par na 215 planowych przejazdów, a dodatkowa linia 164 daje tylko jedną parę. Dwie krawędzie powrotu 124 mają plan w jednym dniu calib i brak w 06/08.10; braki pozostają jawne zamiast imputacji zerem.
+- Przedłużenie do Czyżyn wymaga wyboru stanowisk przy Arenie oraz dziennego wsparcia. Pełny historyczny słownik nazw daje około 8 min wag grafu w obu kierunkach, ale kluczowe krawędzie pochodzą tylko z nocnej 662 i innych słupków niż terminal wariantu A. Nie dopisano ich jako gotowego dziennego rozkładu.
+- Najkrótszy graf był diagnostyką, nie gotową trasą uliczną. Wstępny słownik Unity zastąpiono pełnym stops.parquet właściwej migawki. Rejestr ma modele 199/124, ale brak własnej kalibracji nowej linii i reguła przeniesienia parametrów pozostają do projektu.
+
+Sprawdzone:
+
+- Integralność migawki sieci i rejestru, 48 skierowanych krawędzi dawców, zgodność punktów zszycia, liczebności pokrycia i źródła grafiki. 24 kompletne komórki czasu; 12 niekompletnych zachowano z NaN i liczbą brakujących krawędzi. 12 lokalnych odnośników poprawnych, akapity bez fizycznego zawijania, git diff --check bez uwag.
+- Lokalny katalog data/processed/scenarios/s6-route-audit-20261105-v1 zawiera skrypty, wyniki, źródłowe SHA, logi i checks.json. Schemat położeń przystanków sprawdzono wizualnie; nie jest zweryfikowanym przebiegiem po ulicach. Nie zmieniono kodu produkcyjnego, nie wykonywano fitu, DES ani regresji symulacji.
+
+Otwarte / dalej:
+
+- #75 pozostaje otwarte. Przed implementacją przyjąć dokładny przebieg, terminale i przejazdy, dni i kontekst modelu, obsługę braków oraz budżet. Porównanie wymaga obecnej oferty, nowej linii i wzmocnienia istniejących połączeń, z kontrolą przebudowy i jawnymi zasobami. Audyt nie jest wynikiem poprawy oferty ani prognozą popytu.
+
 ## 2026-11-05 - synteza efektów i kosztów M5
 
 **Kto:** Kacper Lipiec

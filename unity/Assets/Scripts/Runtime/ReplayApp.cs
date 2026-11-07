@@ -20,6 +20,12 @@ namespace BusReplay
         public int ScenarioIndex => Array.FindIndex(scenarios, s=>s.file==(Comparing?comparisonFile:positionsFile));
         public string ScenarioError {get;private set;}
 
+        [TextArea] public string sceneNotice;
+        public bool presentationMode;
+        string DestinationDisplay => presentationMode ? "LINIA PRÓBNA" : null;
+        public bool focusNetworkOnStart;
+        public bool useGenericStopPoles;
+        public Material reviewRoute;
         public float speed = 10f;
         public float busDisplayScale = 1f;
         [Tooltip("Opcjonalny model umowny dla obu zrodel. Brak = autobus przegubowy. Ustaw przed Play.")]
@@ -98,7 +104,7 @@ namespace BusReplay
                 if(loadCity)
                 {
                     CityManifest.Parse(File.ReadAllText(Path.Combine(dir,cityFile))).CheckNetworkOrigin(Network);
-                    routeMaterial=new Material(route){name="Route (mapa Krakowa)",color=OsmStyle.RouteColor};
+                    routeMaterial=new Material(route){name="Route (mapa Krakowa)",color=CityRouteColor(true)};
                     City=CityView.Load(Path.Combine(dir,cityFile),ground,route);
                     Surface=City.Surface;
                     if(loadBuildings)LoadBuildings(Path.Combine(dir,buildingsFile));
@@ -126,21 +132,21 @@ namespace BusReplay
                 {
                     City.ReadyChanged+=()=>
                     {
-                        furniture.InitDefault(Network,Surface);
+                        InitStopFurniture(furniture);
                         var roads=new GameObject("CityNetwork").AddComponent<CityNetworkView>();
                         roads.Bridges=City.Bridges;
-                        roads.Bind(Network,Surface,City.Manifest.TileSize,ground,routeMaterial,stop,furniture.PlacedStopIds);
+                        roads.Bind(Network,Surface,City.Manifest.TileSize,ground,routeMaterial,stop,furniture.PlacedStopIds,reviewRoute);
                     };
                 }
                 else
                 {
-                    furniture.InitDefault(Network, Surface);
-                    NetworkRenderer.Build(Network, ground, routeMaterial != null ? routeMaterial : route, stop, Surface, furniture.PlacedStopIds);
+                    InitStopFurniture(furniture);
+                    NetworkRenderer.Build(Network, ground, routeMaterial != null ? routeMaterial : route, stop, Surface, furniture.PlacedStopIds, reviewRoute: reviewRoute);
                 }
                 foreach(var layer in layers)
                 {
                     layer.Fleet=new GameObject("Fleet "+layer.Source).AddComponent<BusFleet>();
-                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,ShowSourceMarkers,busPrefab,busModels);
+                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,ShowSourceMarkers,busPrefab,busModels,DestinationDisplay);
                 }
                 SetBusDisplayScale(busDisplayScale);
                 Fleet=layers[0].Fleet;
@@ -232,7 +238,7 @@ namespace BusReplay
                 clock.Seek(Clock.T);
                 var go=new GameObject("Fleet sim");go.transform.SetParent(transform,false);go.SetActive(false);
                 next.Fleet=go.AddComponent<BusFleet>();
-                next.Fleet.Init(next.Positions,bus,Surface,City!=null?City.Bridges:null,next.Metadata,true,busPrefab,busModels);
+                next.Fleet.Init(next.Positions,bus,Surface,City!=null?City.Bridges:null,next.Metadata,true,busPrefab,busModels,DestinationDisplay);
                 foreach(var v in next.Fleet.Views.Values)v.SetDisplayScale(busDisplayScale);
                 next.Fleet.Tick(clock.T,true);
                 next.Shown=old?.Shown??true;
@@ -263,9 +269,30 @@ namespace BusReplay
         }
 
         public ReplayLayer GetLayer(string source)=>layers.Find(layer=>layer.Source==source);
+        void InitStopFurniture(StopFurniture furniture)
+        {
+            if (!useGenericStopPoles)
+            {
+                furniture.InitDefault(Network, Surface);
+                return;
+            }
+
+            var settings = new StopModelSettings
+            {
+                stops = Array.ConvertAll(Network.Stops, stop => new StopModelSetting { stop_id = stop.StopId })
+            };
+            furniture.Init(Network, Surface, settings);
+        }
+
         void FocusStandaloneDes(CameraRig rig)
         {
             if(rig==null||Comparing||ReplayMetadata?.Source!="sim")return;
+            if (focusNetworkOnStart)
+            {
+                Rect bounds = Network.Bbox;
+                rig.SetView(bounds.center, Mathf.Max(bounds.width, bounds.height) * .8f);
+                return;
+            }
             foreach(var track in Positions.Tracks.Values)
             {
                 var sample=track.Sample(Clock.T);
@@ -345,12 +372,18 @@ namespace BusReplay
             if (Buildings != null) Buildings.Visible = !Buildings.Visible;
         }
 
+        Color CityRouteColor(bool mapStyle)
+        {
+            if (reviewRoute != null) return new Color(1f, .46f, .06f);
+            return mapStyle ? (Color)OsmStyle.RouteColor : route.color;
+        }
+
         public void ToggleOsm()
         {
             if(City!=null)
             {
                 City.SetMapStyle(!City.MapStyle);
-                routeMaterial.color=City.MapStyle?(Color)OsmStyle.RouteColor:route.color;
+                routeMaterial.color = CityRouteColor(City.MapStyle);
                 return;
             }
             if (Osm == null) return;

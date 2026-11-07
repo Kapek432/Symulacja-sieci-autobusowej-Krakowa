@@ -11,7 +11,7 @@ namespace BusReplay
     {
         IReplaySurface surface;
         float tileSize;
-        Material ground,route,stop;
+        Material ground,route,stop,reviewRoute;
         ISet<string> modeled;
         readonly Dictionary<string,NetworkData> chunks=new Dictionary<string,NetworkData>();
         readonly Dictionary<string,GameObject> roots=new Dictionary<string,GameObject>();
@@ -31,9 +31,9 @@ namespace BusReplay
         Task retired;
         public bool HasPendingBuild => pending!=null||dirty.Count>0||(retired!=null&&!retired.IsCompleted);
 
-        public void Bind(NetworkData net,IReplaySurface source,float size,Material groundMaterial,Material routeMaterial,Material stopMaterial,ISet<string> modeledStops)
+        public void Bind(NetworkData net,IReplaySurface source,float size,Material groundMaterial,Material routeMaterial,Material stopMaterial,ISet<string> modeledStops,Material reviewMaterial=null)
         {
-            surface=source;tileSize=size;ground=groundMaterial;route=routeMaterial;stop=stopMaterial;modeled=modeledStops==null?null:new HashSet<string>(modeledStops);
+            surface=source;tileSize=size;ground=groundMaterial;route=routeMaterial;stop=stopMaterial;reviewRoute=reviewMaterial;modeled=modeledStops==null?null:new HashSet<string>(modeledStops);
             foreach(var seg in net.Segments) for(int i=0;i+1<seg.Points.Length;i++)
             {
                 Vector2 a=seg.Points[i],b=seg.Points[i+1];
@@ -45,7 +45,7 @@ namespace BusReplay
                     if(!source.Bounds.Overlaps(rect)||!Clip(a,b,rect,out Vector2 start,out Vector2 end)) continue;
                     string key=$"{x}_{z}";
                     if(!segments.TryGetValue(key,out var list)) segments[key]=list=new List<NetworkSegment>();
-                    list.Add(new NetworkSegment{FromStop=seg.FromStop,ToStop=seg.ToStop,Routes=seg.Routes,Points=new[]{start,end}});
+                    list.Add(new NetworkSegment{FromStop=seg.FromStop,ToStop=seg.ToStop,Routes=seg.Routes,RequiresReview=seg.RequiresReview,Points=new[]{start,end}});
                 }
             }
             foreach(var st in net.Stops)
@@ -94,7 +94,7 @@ namespace BusReplay
                     old.SetActive(false);
                     if(Application.isPlaying) Destroy(old);else DestroyImmediate(old);
                 }
-                var go=NetworkRenderer.Build(chunks[id],ground,route,stop,surface,modeled,Bridges);
+                var go=NetworkRenderer.Build(chunks[id],ground,route,stop,surface,modeled,Bridges,reviewRoute);
                 go.name="Network "+id;go.transform.SetParent(transform,false);
                 go.AddComponent<CityMeshOwner>();roots[id]=go;dirty.Remove(id);
                 if(timer.Elapsed.TotalMilliseconds>=budgetMs) break;
@@ -110,8 +110,8 @@ namespace BusReplay
                 string id=dirty.First();
                 var snapshot=surface is CitySurface city?city.Snapshot():surface;
                 var bridges=Bridges?.SnapshotForSampling();
-                var chunk=chunks[id];var modeledStops=modeled;
-                pending=new BuildJob{Id=id,Revision=revisions[id],Task=Task.Run(()=>NetworkRenderer.Prepare(chunk,snapshot,modeledStops,bridges))};
+                var chunk=chunks[id];var modeledStops=modeled;bool highlightReview=reviewRoute!=null;
+                pending=new BuildJob{Id=id,Revision=revisions[id],Task=Task.Run(()=>NetworkRenderer.Prepare(chunk,snapshot,modeledStops,bridges,highlightReview))};
                 return;
             }
             if(!pending.Task.IsCompleted) return;
@@ -130,7 +130,7 @@ namespace BusReplay
             var timer=System.Diagnostics.Stopwatch.StartNew();
             do
             {
-                NetworkRenderer.UploadPart(pending.Root,pending.Part,data[pending.Part],ground,route,stop);
+                NetworkRenderer.UploadPart(pending.Root,pending.Part,data[pending.Part],ground,route,stop,reviewRoute);
                 pending.Part++;
             } while(pending.Part<data.Length&&timer.Elapsed.TotalMilliseconds<budgetMs);
             if(pending.Part<data.Length) return;

@@ -1,0 +1,9 @@
+{
+  "purpose": "Geographic schematic of candidate stops, not a verified road alignment or timetable",
+  "inputs": {
+    "data/processed/scenarios/s6-route-audit-20261105-v1/donor-pieces.json": "2e0aebf2ced487c5be9376fdb4b3b2fd99f2eb70eb1e3dc2a1ab3f7df77632de",
+    "data/processed/validation/m4-evaluation-inputs-v1/stops.parquet": "9c9b9f656865dd852c2b766d840e3ea836b344a004f9d7c48673e01818d3a634"
+  },
+  "renderer_sha256": "91e400265cd53b7d161d2faddce752c4596d3061978c13124e1afbcd975f2df9",
+  "figure_sha256": "079a507e737822b2cf1bdb2d9b5d6f28bee24a36db539d2c0aa96e95dde9b962"
+}

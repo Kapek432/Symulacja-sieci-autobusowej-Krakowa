@@ -1,0 +1,203 @@
+'2026-10-06':
+  T:stop_1556_381029: &id001
+    way: w158256274
+    exits:
+      osm:8738705857: 25.608
+    source: osm_and_orthophoto
+  T:stop_204_12629: &id002
+    way: w1239995673
+    exits:
+      osm:2503646247: 28.666
+    source: osm_and_orthophoto
+  T:stop_214_31319: &id003
+    way: w234300114
+    exits:
+      osm:7685117671: 7.262
+    source: osm_and_orthophoto
+  T:stop_222_35739: &id004
+    way: w233981243
+    exits:
+      osm:2987863634: 10.3
+    source: osm_and_orthophoto
+  T:stop_223_35829: &id005
+    way: w233991665
+    exits:
+      osm:3718868121: 12.777
+    source: osm_and_orthophoto
+  T:stop_234_37019: &id006
+    way: w158256238
+    exits:
+      osm:8738686904: 24.113
+    source: osm_and_orthophoto
+  T:stop_386_285929: &id007
+    way: w158256231
+    exits:
+      osm:5384577592: 26.91
+    source: osm_and_orthophoto
+  T:stop_191_7719:
+    way: w234039653
+    exits:
+      osm:2423437233: 12.154
+      osm:4059030442: 10.206
+      osm:2104477070: 23.074
+    source: osm_v17
+  T:stop_234_37029:
+    way: w158256239
+    exits:
+      osm:8738686903: 23.769
+    source: osm_and_orthophoto
+  A:12717:
+    way: w234046619
+    exits:
+      osm:3021379391: 21.873
+      osm:3021379398: 21.866
+    source: osm_shared_801-01
+  M:3319:
+    way: w234046619
+    exits:
+      osm:3021379391: 21.873
+      osm:3021379398: 21.866
+    source: osm_shared_801-01
+  A:18418:
+    way: w1270938245
+    exits:
+      osm:11802512602: 38.553
+    source: osm_sidewalk_and_raised_kerb_crossing
+    via:
+    - osm:11802512567
+    - osm:11802512568
+    - osm:11802512566
+  T:stop_189_7339:
+    way: w365611994
+    exits:
+      osm:3696160156: 11.403
+      osm:3696160149: 11.662
+    source: osm_tunnel_platform_839-03
+  T:stop_204_12619:
+    way: w234100234
+    exits:
+      osm:4104758991: 20.513
+      osm:2503646262: 28.613
+    source: osm_platform_851-01
+  A:8906:
+    way: w236284070
+    exits:
+      A:17840: 0
+    source: same_gtfs_location_and_confirmed_platform_01
+'2026-10-08':
+  T:stop_1556_381029: *id001
+  T:stop_204_12629: *id002
+  T:stop_214_31319: *id003
+  T:stop_222_35739: *id004
+  T:stop_223_35829: *id005
+  T:stop_234_37019: *id006
+  T:stop_386_285929: *id007
+  T:stop_191_7719:
+    way: w234039653
+    exits:
+      osm:2423437233: 12.154
+      osm:4059030442: 10.206
+      osm:2104477070: 23.074
+    source: osm_v17
+  T:stop_234_37029:
+    way: w158256239
+    exits:
+      osm:8738686903: 23.769
+    source: osm_and_orthophoto
+  A:12717:
+    way: w234046619
+    exits:
+      osm:3021379391: 21.873
+      osm:3021379398: 21.866
+    source: osm_shared_801-01
+  M:3319:
+    way: w234046619
+    exits:
+      osm:3021379391: 21.873
+      osm:3021379398: 21.866
+    source: osm_shared_801-01
+  A:18418:
+    way: w1270938245
+    exits:
+      osm:11802512602: 38.553
+    source: osm_sidewalk_and_raised_kerb_crossing
+    via:
+    - osm:11802512567
+    - osm:11802512568
+    - osm:11802512566
+  T:stop_189_7339:
+    way: w365611994
+    exits:
+      osm:3696160156: 11.403
+      osm:3696160149: 11.662
+    source: osm_tunnel_platform_839-03
+  T:stop_204_12619:
+    way: w234100234
+    exits:
+      osm:4104758991: 20.513
+      osm:2503646262: 28.613
+    source: osm_platform_851-01
+  A:8906:
+    way: w236284070
+    exits:
+      A:17840: 0
+    source: same_gtfs_location_and_confirmed_platform_01
+'2026-10-14':
+  T:stop_1556_381029: *id001
+  T:stop_204_12629: *id002
+  T:stop_214_31319: *id003
+  T:stop_222_35739: *id004
+  T:stop_223_35829: *id005
+  T:stop_234_37019: *id006
+  T:stop_386_285929: *id007
+  T:stop_191_7719:
+    way: w234039653
+    exits:
+      osm:2423437233: 8.768
+      osm:4059030442: 7.1
+      osm:14274110969: 14.709
+      osm:2104477070: 22.334
+    source: osm_v18
+  T:stop_234_37029:
+    way: w158256239
+    exits:
+      osm:8738686903: 23.769
+    source: osm_and_orthophoto
+  A:12717:
+    way: w234046619
+    exits:
+      osm:3021379391: 21.873
+      osm:3021379398: 21.866
+    source: osm_shared_801-01
+  M:3319:
+    way: w234046619
+    exits:
+      osm:3021379391: 21.873
+      osm:3021379398: 21.866
+    source: osm_shared_801-01
+  A:18418:
+    way: w1270938245
+    exits:
+      osm:11802512602: 38.553
+    source: osm_sidewalk_and_raised_kerb_crossing
+    via:
+    - osm:11802512567
+    - osm:11802512568
+    - osm:11802512566
+  T:stop_189_7339:
+    way: w365611994
+    exits:
+      osm:3696160156: 11.403
+      osm:3696160149: 11.662
+    source: osm_tunnel_platform_839-03
+  T:stop_204_12619:
+    way: w234100234
+    exits:
+      osm:4104758991: 20.513
+      osm:2503646262: 28.613
+    source: osm_platform_851-01
+  A:8906:
+    way: w236284070
+    exits:
+      A:17840: 0
+    source: same_gtfs_location_and_confirmed_platform_01

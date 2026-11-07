@@ -90,7 +90,7 @@ namespace BusReplay
         {
             var bus = selection.Selected;
             bool visible = bus != null && bus.IsAvailableInReplay;
-            routeOverlay.SelectRoute(visible ? bus.Current.RouteId : null);
+            routeOverlay.SelectRoute(visible && app.reviewRoute == null ? bus.Current.RouteId : null);
             if (!visible || cameraView == null) { Hide(); previous = null; return; }
             // Culling zatrzymuje aktualizację transformacji modelu. Zachowaj linię i panel,
             // ale nie rysuj ramki ani etykiety przy starej pozycji poza kadrem.
@@ -117,7 +117,9 @@ namespace BusReplay
                 if (!hasText || lastRoute != bus.Current.RouteId || lastSource != bus.Source || !lastDelay.Equals(rounded))
                 {
                     hasText = true; lastRoute = bus.Current.RouteId; lastSource = bus.Source; lastDelay = rounded;
-                    string text = Label(lastRoute, lastSource, bus.Current.DelayS) + "\nPodświetlona cała linia";
+                    string text = app.presentationMode
+                        ? "Autobus · " + (bus.Current.Layover ? "postój na pętli" : "opóźnienie " + SelectionPanel.FormatDelay(rounded))
+                        : Label(lastRoute, lastSource, bus.Current.DelayS) + "\nPodświetlona cała linia";
                     if (lastText != text) { caption.text = text; lastText = text; }
                 }
             }

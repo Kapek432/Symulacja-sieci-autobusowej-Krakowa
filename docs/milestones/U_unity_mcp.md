@@ -148,3 +148,9 @@ Kolejność: przygotowanie danych miasta → próbny teren i budynki → integra
 - [x] Kadry z danych sceny (miasto/linia/Jubilat/pętla), etykieta i ramka klikniętego autobusu oraz podświetlenie całej jego linii; 190/190 EditMode i sześć ważnych prób A/B w 179 oraz BusReplayCity. Mały koszt stałego kadru, bez deklaracji gwarantowanego FPS lub braku przycięć ładowania; [instrukcja i wyniki](../unity/UNITY_PRESENTATION.md) (28.10).
 
 - [x] Panel wybranego autobusu i podświetlenie linii pozostają po wyjeździe poza kadr; culling modelu nie usuwa zaznaczenia. Koniec danych i wyłączenie warstwy nadal je usuwają; 194/194 EditMode (29.10).
+
+## S6 - pokaz hipotetycznej nowej linii
+
+- [x] [#84](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/84): wariant nowej linii w istniejącym replayu, odtworzenie zgodnej replikacji, geometria według audytu #82, sprawdzone pokrycie miasta, oznaczenie „linia hipotetyczna”, sterowanie czasem i instrukcja. Powiązanie z wynikami podróży #83; nie zastępuje zadania city-wide #41. [Zakres](../experiments/S6_ROZWINIECIA.md).
+
+[Instrukcja, weryfikacja i zrzuty sceny S6](../unity/UNITY_S6.md).

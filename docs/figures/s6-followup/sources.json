@@ -1,0 +1,13 @@
+{
+  "screen": {
+    "source": "user attachment, received 2026-11-05",
+    "visible": "124 towards Os. Podwawelskie; Dworzec Główny Wschód 01",
+    "unknown": "URL and timetable validity date not visible",
+    "status": "supports current stop label, not historical equivalence 82=01"
+  },
+  "figures": {
+    "dworzec-124-screen.png": "99a89b1c75078bf06612c8e9d6497d979d43495e46570fe497343d7071fbc680",
+    "zakazy-wieloodcinkowe.png": "646dd3b01ee077a2759a3bcc4aa5006c68488c199a29caa64b9f615967e1cf0c"
+  },
+  "attribution": "GTFS MPK/KMK; OSM © OpenStreetMap contributors, ODbL 1.0; screenshot supplied by user"
+}

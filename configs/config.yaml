@@ -347,3 +347,39 @@ scenarios:
     max_delay_s: 86400.0
     demo_gammas: [0.0, 0.01, 0.05]
     demo_window_s: [25200, 28800]
+
+  # S6: przyjęte ustawienia przed wynikami nowych ofert.
+  new_line:
+    window_s: [25200, 68400]
+    headways_s: [900, 600, 1200]
+    min_turnaround_s: 360.0
+    bin_s: 7200
+    budget_tolerance: 0.05
+    strengthening_every: [null, 1, 2, 3, 4, 6, 8, 12]
+    replications: 30
+    smoke_replications: 1
+    base_seed: 7501
+    bootstrap_seed: 7521
+    model_bundles: [frequent, '139', '124']
+    min_travel_s: 1.0
+    gamma: 0.0
+
+journeys:
+  limits:
+    walking_speed_m_s: 1.3
+    access_limit_m: 1000
+    egress_limit_m: 1000
+    transfer_limit_m: 600
+    total_walk_m: 2000
+    max_transfers: 2
+    initial_buffer_s: 30
+    transfer_buffer_s: 60
+    horizon_s: 7200
+  expected_days: ['2026-10-06', '2026-10-08', '2026-10-14']
+  window_s: [25200, 68400]
+  step_s: 300
+  budget_tolerance: 0.05
+  equal_time_tolerance_s: 1
+  s6_run_sha256: f268192dc236401275117a39b6bff73c0cbad3ad7ad07f566cbd5e110e524b21
+  s6_plans_sha256: 75c34c9d8f638be0a999ced5b14c1649899a6e3e82f80cb89e63a91f346a9e44
+  primary_headway_s: 900
