@@ -1,6 +1,17 @@
-\chapter{Charakterystyka problemu}
+\chapter{CHARAKTERYSTYKA PROBLEMU}
+\section{Mechanizmy propagacji opóźnień}
 Opóźnienie kursu może pochodzić zarówno z bieżącego przejazdu, jak i z poprzedniego kursu tego samego pojazdu. Zaplanowany postój na pętli pozwala pochłonąć część opóźnienia. Linie korzystające ze wspólnych odcinków mogą jednocześnie doświadczać podobnych zakłóceń, nawet jeśli nie współdzielą pojazdów.
 
-GTFS Schedule opisuje ofertę rozkładową, w tym kursy, przystanki i ich kolejność; GTFS Realtime dostarcza aktualizacji dotyczących rzeczywistego ruchu \cite{gtfs}. W projekcie standardy te służą do powiązania obserwowanych zdarzeń z właściwą wersją rozkładu. Nie utożsamiamy kolejnego komunikatu GTFS-RT z niezależną obserwacją przyjazdu: kolejne komunikaty dotyczące tego samego zdarzenia są agregowane i oceniane pod względem jakości.
+\section{Obserwacja ruchu i odtworzenie przyjazdów}
+Z GTFS Schedule pobieramy kursy, kolejność przystanków i planowane godziny. Komunikaty GTFS Realtime opisują przebieg ruchu \cite{gtfs}. Obserwacje przypisujemy do właściwej wersji rozkładu. Komunikaty dotyczące tego samego przyjazdu łączymy w jedną obserwację i sprawdzamy jej jakość.
 
-Opis modelu przedstawia jego obiekty, procesy, dane wejściowe i składniki losowe. Punktem odniesienia jest ODD (ang. \emph{Overview, Design concepts, Details}), czyli schemat dokumentowania modeli symulacyjnych: ogólny opis, założenia projektowe i szczegóły odtworzenia modelu \cite{odd}. ODD porządkuje opis modelu, lecz nie określa algorytmu symulacji. Raport zachowuje wymaganą strukturę AGH SSD; nie deklarujemy pełnej zgodności jego układu z ODD. Silnik referencyjny wykorzystuje SimPy, środowisko procesowej symulacji zdarzeń dyskretnych \cite{simpy}.
+\section{Stan badań}
+
+\subsection{Obiegi pojazdów, zapas na pętli i zbijanie się autobusów}
+\emph{Do uzupełnienia.}
+
+\subsection{Podatność sieci na zakłócenia}
+\emph{Do uzupełnienia.}
+
+\subsection{Opis i walidacja modeli symulacyjnych}
+Opis modelu korzysta ze schematu ODD (ang. \emph{Overview, Design concepts, Details}) \cite{odd}. Schemat pomaga uporządkować informacje o obiektach, procesach, danych wejściowych i składnikach losowych potrzebnych do odtworzenia symulacji. Silnik referencyjny korzysta z biblioteki SimPy do symulacji zdarzeń dyskretnych \cite{simpy}.

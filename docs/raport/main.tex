@@ -1,18 +1,27 @@
 \documentclass[12pt,a4paper,oneside]{report}
 \usepackage{agh_ssd}
-\title{{\large Akademia Górniczo-Hutnicza im. Stanisława Staszica w Krakowie}\\[1em]
-Symulacja propagacji opóźnień w sieci autobusowej Krakowa}
-\author{Kacper Lipiec \and Bartosz Lech}
-\date{Wersja robocza M4, 20 października 2026}
+\title{Symulacja propagacji opóźnień w sieci autobusowej Krakowa}
+\author{Kacper Lipiec\\Bartosz Lech\\Kamil Trojan}
+\date{} % Wpisać uzgodnioną datę oddania.
 \begin{document}
 \hypersetup{pageanchor=false}
-\maketitle
+\ssdtitlepage
 \clearpage
 \pagenumbering{roman}
+\setcounter{page}{2}
 \hypersetup{pageanchor=true}
 \tableofcontents
 \clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{center}
+  {\Huge\bfseries Abstract\par}
+\end{center}
+\vspace{60pt}
+\emph{Do uzupełnienia.}
+\clearpage
 \pagenumbering{arabic}
+\pagestyle{ssd}
 \input{chapters/01-cel}
 \input{chapters/02-problem}
 \input{chapters/03-dane}
@@ -21,6 +30,23 @@ Symulacja propagacji opóźnień w sieci autobusowej Krakowa}
 \input{chapters/06-rezultaty}
 \input{chapters/07-dyskusja}
 \input{chapters/08-podsumowanie}
-\bibliographystyle{plain}
+\bibliographystyle{IEEEtran}
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografia}
 \bibliography{references}
+\appendix
+\chapter{Odtwarzalność wyników}
+
+\section{Źródła danych i wersje rozkładów}
+\emph{Do uzupełnienia.}
+
+\section{Wersje kodu, konfiguracje i ziarna losowe}
+\emph{Do uzupełnienia.}
+
+\section{Polecenia odtworzenia tabel i wykresów}
+\emph{Do uzupełnienia.}
+
+\section{Uzupełniające wyprowadzenia i wyniki}
+\emph{Do uzupełnienia.}
 \end{document}

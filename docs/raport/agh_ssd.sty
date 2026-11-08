@@ -24,8 +24,53 @@
 \setlength{\parskip}{2.5mm}
 \setlength{\emergencystretch}{2em}
 \RequirePackage{graphicx}
+\RequirePackage{float}
 \RequirePackage{amsmath,amssymb,booktabs}
 \RequirePackage[final,colorlinks,linkcolor=black,citecolor=blue,urlcolor=black]{hyperref}
 \RequirePackage{url}
 \setcounter{secnumdepth}{2}
 \AtBeginDocument{\renewcommand{\bibname}{Bibliografia}}
+
+% Okładka i układ rozdziałów zgodne z referencyjnym PDF AGH SSD.
+\RequirePackage{tocloft}
+\hypersetup{linkcolor=blue,urlcolor=blue,filecolor=magenta}
+\makeatletter
+\newcommand{\ssdtitlepage}{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{\stretch{4}}
+    {\Large\bfseries\scshape Projekt: \@title\par}
+    {\Large\bfseries\scshape Kod kursu: 120-ISI-1S-777\\
+      Przedmiot: Symulacja systemów dyskretnych\\
+      (SSD)\par}
+    \vspace*{\stretch{2}}
+    {\large Autorzy projektu\par}
+    \vspace*{\stretch{1}}
+    {\large \@author\par}
+    \vspace*{\stretch{2}}
+    {\large Opiekun projektu\par}
+    \vspace*{\stretch{1}}
+    {\large prof. dr hab. inż. Jarosław Wąs\\
+      mgr Filip Kamiński\par}
+    \vspace*{\stretch{6}}
+    % Znak AGH z okładki wzorca, wyeksportowany w rozdzielczości 600 dpi.
+    \includegraphics[height=40mm]{agh_logo.png}\par
+    \medskip
+    {\large EAIiIB / Katedra Informatyki Stosowanej\par}
+    {\Large Akademia Górniczo-Hutnicza im. Stanisława Staszica w Krakowie\par}
+    {\large Kraków, Polska\par}
+    \vspace*{\stretch{2}}
+    {\large \@date\par}
+  \end{center}%
+}
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{50pt}%
+  {\setlength{\parindent}{0pt}\raggedright\normalfont\bfseries\Large
+    \thechapter.\ #1\par\nobreak\vspace{36pt}}%
+}
+\newcommand{\ps@ssd}{%
+  \let\@oddfoot\@empty
+  \def\@oddhead{\normalfont\leftmark\hfil\thepage}%
+  \renewcommand{\chaptermark}[1]{\markboth{##1}{}}%
+}
+\makeatother

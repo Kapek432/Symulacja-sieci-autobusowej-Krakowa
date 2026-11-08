@@ -31,6 +31,29 @@ Zasady:
 
 ---
 
+## 2026-11-08 - sprawozdanie i eksport wyników do LaTeX
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) rozbuduj sprawozdanie i eksport wyników`.
+
+Zrobione:
+
+- Dopasowano okładkę i układ dokumentu do wzorca AGH SSD. Zapisano plan badawczy i uzupełniono opis zbierania i rekonstrukcji danych GPS, studium linii do Areny, eksperyment z zakłóceniem oraz ocenę dokładności w całej sieci.
+- Eksport tabel i wykresów korzysta z nazw wariantów użytych w raporcie. Tabele i wykresy mają pozycję `[H]`, która zachowuje ich kolejność w tekście.
+
+Decyzje:
+
+- Wyniki przedstawiono w granicach poszczególnych eksperymentów. Miejsca wymagające końcowego doboru danych, ponownego przeliczenia lub nowych analiz oznaczono w tekście.
+
+Sprawdzone:
+
+- Kompilacja przez Tectonic, kontrola położenia tabel i rysunków w źródle oraz test eksportu LaTeX.
+
+Otwarte / dalej:
+
+- Końcowa walidacja na nowych dobach, porównanie różnych wielkości zakłóceń i rankingów podatności oraz uzupełnienie abstraktu.
+
 ## 2026-11-08 - mapa podatności sieci na zakłócenia (M6, #87)
 
 **Kto:** Kacper Lipiec

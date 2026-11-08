@@ -23,7 +23,8 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 ### A. Raport — szkielet treści
 
 - [x] Zachowany wzorzec AGH SSD: źródła, styl, parametry i referencyjny PDF. Docelowy raport zachowuje osiem rozdziałów: cel i zakres, charakterystyka problemu, dane porównawcze, model formalny, realizacja praktyczna, rezultaty symulacji, dyskusja wyników, podsumowanie; poniższe tematy umieszczamy jako podrozdziały tej struktury.
-- [ ] Cel i pytania badawcze (z TEMAT, bez rozdmuchiwania)
+- [x] Cel i cztery pytania badawcze w [sprawozdaniu](../raport/main.tex) i [planie badawczym](../raport/PLAN_BADAWCZY.md).
+- [x] Wpisano wyniki studium linii do Areny, eksperymentu na sześciu odcinkach i oceny dokładności całej sieci dla pięciu wskazanych dób. Dalsze analizy pozostają oznaczone w sprawozdaniu.
 - [ ] Dane: GTFS + GTFS-RT, okres, luki, match wersji rozkładu (feed kroczący, reguła z `gtfs_versions.py`), dni specjalne
 - [ ] Model: opis ODD-like (encje, procesy, skala, wejścia/wyjścia, stochastyka), struktura przestrzenna `u`
 - [ ] Weryfikacja (testy M2, test równoważności szybkiej ścieżki z SimPy)

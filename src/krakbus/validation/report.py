@@ -22,7 +22,8 @@ from krakbus.validation.report_map import map_cells, render_maps
 from krakbus.validation.report_marey import render_marey
 
 
-def _metric_plots(summary, root, prefix):
+def _metric_plots(summary, root, prefix, *, variant_labels=None):
+    variant_labels = variant_labels or {}
     selected = summary.loc[summary.comparison.eq("absolute")]
     plots = []
     for (cohort, metric), group in selected.groupby(["cohort", "metric"], sort=True):
@@ -41,7 +42,7 @@ def _metric_plots(summary, root, prefix):
                 ],
                 fmt="o",
                 capsize=2,
-                label=variant,
+                label=variant_labels.get(variant, variant),
             )
         ax.set_xticks(
             range(len(routes)), routes, rotation=45 if len(routes) > 10 else 0
@@ -59,7 +60,8 @@ def _metric_plots(summary, root, prefix):
     return plots
 
 
-def _profile_plots(frame, column, root):
+def _profile_plots(frame, column, root, *, variant_labels=None):
+    variant_labels = variant_labels or {}
     plots = []
     for (cohort, route), group in frame.groupby(["cohort", "route_id"], sort=True):
         fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
@@ -82,7 +84,9 @@ def _profile_plots(frame, column, root):
                 part[column],
                 part.sigma_e_s,
                 marker=".",
-                label="obs" if source == "observed" else variant,
+                label="obs"
+                if source == "observed"
+                else variant_labels.get(variant, variant),
             )
         ax.set_title(f"{cohort}, linia {route}")
         ax.set_xlabel(column)
