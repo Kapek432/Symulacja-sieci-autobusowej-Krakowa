@@ -1,14 +1,56 @@
-\chapter{Dane porównawcze}
+\chapter{DANE PORÓWNAWCZE}
 \section{Źródła i zgodność rozkładu}
-Wejściem są lokalnie zapisane wersje statycznego GTFS oraz komunikaty GTFS-RT. Zbiór danych GTFS (ang. \emph{feed}) to publikowany pakiet plików z rozkładem jazdy; w GTFS-RT ten sam termin odnosi się do aktualizowanego zestawu komunikatów o ruchu. Dalej używamy określeń ,,pakiet rozkładowy'' i ,,komunikaty GTFS-RT''.
+\subsection{Rozkłady GTFS i obserwacje GPS}
+Z pakietów GTFS pobieramy rozkłady jazdy. Dane o ruchu autobusów zbieramy sami na bieżąco. Nasz program regularnie pobiera komunikaty GTFS-RT publikowane przez ZTP w Krakowie i zapisuje je w archiwum projektu. Pozycje pojazdów pobieramy w zaplanowanych odstępach około 5 sekund. Z zapisanych raportów odtwarzamy przyjazdy i odjazdy na przystankach.
 
+\subsection{Dobór wersji rozkładu i granice doby obsługi}
 Kolejne pakiety rozkładowe obejmują przesuwający się zakres dat i mogą zawierać różne wersje usług. Dla danego identyfikatora kursu wybieramy najnowszą dostępną wersję jego rozkładu. Kalendarz dnia pochodzi z najnowszej wersji zawierającej wpis na ten dzień. Przed porównaniem sprawdzamy zgodność identyfikatorów, kolejności przystanków i zaplanowanych czasów.
 
-Dobę obsługi przetwarzamy z komunikatów UTC obejmujących dni poprzedni, bieżący i następny. Czasy po północy pozostają częścią właściwej doby GTFS. Braki, niepewne przypisania pojazdów i niepoprawne opóźnienia nie stają się zerowymi opóźnieniami. Początek kursu może mieć dobry odjazd bez dobrego przyjazdu; taki wiersz pozostaje użyteczny dla przyrostów i pętli.
+Dla każdej doby obsługi odczytujemy komunikaty z trzech dat UTC: poprzedniej, bieżącej i następnej. Zdarzenia po północy przypisujemy do doby obsługi właściwej dla kursu. Braki danych, niepewne przypisania pojazdów i błędne pomiary pomijamy w obliczeniach, które wymagają tych informacji. Na początku kursu wystarczy wiarygodny czas odjazdu, by obliczyć zmianę opóźnienia na pierwszym odcinku lub przeanalizować przejście między kursami.
+
+\section{Przygotowanie i jakość danych}
+
+\subsection{Rekonstrukcja przyjazdów i odjazdów}
+Z raportów pozycji pojazdów GTFS-RT odrzucamy rekordy bez znacznika czasu, identyfikatora kursu, pozycji przystanku w kursie lub statusu pojazdu. Dla tego samego pojazdu i znacznika czasu zachowujemy jeden raport. Kolejne raporty ze statusem postoju grupujemy według pojazdu, kursu i pozycji przystanku. Dłuższa przerwa między raportami rozdziela epizody postoju.
+
+Za przybliżony czas przyjazdu przyjmujemy pierwszy raport postoju, a za czas odjazdu ostatni raport tego samego epizodu. Czas od poprzedniego raportu do pierwszego raportu postoju wyznacza szerokość przedziału niepewności przyjazdu. Analogicznie dla odjazdu korzystamy z czasu do następnego raportu. Opóźnienie liczymy jako różnicę między odtworzonym czasem zdarzenia i odpowiadającym mu czasem w rozkładzie.
+
+\subsection{Pokrycie, luki i kryteria włączenia obserwacji}
+Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do oceny, jeśli oszacowana niepewność mieści się w przyjętym progu i udało się dopasować je do rozkładu. Postój przed pierwszym odjazdem z pętli może dać wiarygodny czas odjazdu. Ocena przyjazdów zaczyna się od następnego przystanku.
+
+\emph{Do uzupełnienia: progi jakości i liczebności dla końcowego zestawu danych.}
+
+\subsection{Parowanie przyjazdów i kolejnych kursów}
+W ocenie dokładności porównujemy przyjazdy dla tej samej doby obsługi, kursu i pozycji przystanku. Do analizy przenoszenia opóźnień najpierw ustalamy kolejność kursów z planowanego obiegu. Następnie łączymy przyjazd na koniec pierwszego kursu z odjazdem następnego i sprawdzamy, czy w obu obserwacjach występuje ten sam pojazd.
 
 \section{Podział eksperymentu}
-Zamrożone dni kalibracji to 5, 7, 9, 12 i 13 października 2026 r. Dni walidacji czasowej to 6, 8 i 14 października. Migawka bazowa ma identyfikator \texttt{m3-a-corridor-v2}; split: \texttt{s-2a3c21f60441e1b2}. Ocena korytarza obejmuje 61\,710 poprawnych przyjazdów na sześciu liniach. Bank warunków brzegowych obejmuje 3216 końców kursów wyłącznie z kalibracji.
+\subsection{Kalibracja i walidacja czasowa}
+\emph{Do uzupełnienia: daty kalibracji i walidacji czasowej, liczba ocenianych linii i przyjazdów po kontroli jakości oraz liczba obserwacji końca kursu użytych do wyznaczenia warunków brzegowych.}
 
-Weekendy 10 i 11 października stanowią osobną kohortę. Nowe kompletne dni po zamrożonym okresie przypisujemy do osobnej oceny out-of-time. Dni specjalne również pozostają oddzielne. Dzień 15 października ma status provisional; nie jest pełnym dniem oceny. W obecnej migawce brak dostępnych kohort out-of-time i dni specjalnych.
+\subsection{Weekendy i ocena na późniejszych danych}
+\emph{Do uzupełnienia: daty i liczba dób weekendowych oraz późniejszych dób objętych oceną, z osobnym wskazaniem dni specjalnych i wykluczeń z powodu braków danych.}
 
-Walidacja przestrzenna obejmuje linie 123, 138, 139, 194, 494 i 704. Ocenia pierwotne zamrożone prognozy warstw globalnej i grupowej, bez lokalnego fitu tych linii. Ich późniejsza kalibracja nie zmienia tej oceny.
+\subsection{Linie spoza kalibracji}
+\emph{Do aktualizacji: lista linii i wersja prognoz użytych w końcowej walidacji przestrzennej.}
+
+Na liniach 123, 138, 139, 194, 494 i 704 sprawdzamy, jak model radzi sobie bez parametrów dopasowanych do konkretnej linii. Do porównania wykorzystujemy prognozy zapisane przed kalibracją tych linii, przygotowane z parametrów wspólnych i grupowych.
+
+\section{Dane do studium nowej linii}
+
+\subsection{Rozkłady autobusów i tramwajów}
+Porównanie obejmuje rozkłady autobusów i tramwajów obowiązujące 6, 8 i 14 października 2026 r. Hipotetyczna linia prowadzi z pętli przy Przybyszewskiego przez Miasteczko Studenckie AGH do TAURON Areny przy al. Pokoju. Przebieg obu kierunków przedstawia rys.~\ref{fig:arena-trasa}.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{../figures/s6/wybrana-trasa.png}
+\caption{Przebieg hipotetycznej linii i przystanki w obu kierunkach.}
+\label{fig:arena-trasa}
+\end{figure}
+
+\subsection{Graf pieszy i punkty rozpoczęcia podróży}
+Graf pieszy to sieć połączonych chodników, ścieżek i przejść z OpenStreetMap. Dołączyliśmy do niego wejścia do budynków, słupki autobusowe i perony tramwajowe. Główna relacja łączy drzwi Klubu Studio z wejściem nr 1 Areny (rys.~\ref{fig:arena-wejscia}). Dwie relacje kontrolne łączą Arenę ze słupkami Przybyszewskiego i Plac Inwalidów. Każdą relację sprawdziliśmy w obu kierunkach. Na podstawie lokalnego sprawdzenia dla dwóch słupków przy Miasteczku Studenckim przyjęliśmy po około 120 s marszu do Klubu Studio. W każdym wariancie użyliśmy tych samych dojść.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/s83-inputs/wejscia-osm.png}
+\caption{Punkty początku i końca podróży w relacji głównej: drzwi Klubu Studio oraz wejście nr 1 do TAURON Areny.}
+\label{fig:arena-wejscia}
+\end{figure}

@@ -1,20 +1,48 @@
-\chapter{Realizacja praktyczna}
-\section{Założenia}
-Eksperymenty zachowują rozdzielenie danych treningowych i oceny. Zbiór statystyk $S$, ich skale i wagi są wyznaczane na kalibracji. Optymalizacja minimalizuje ważoną odległość bezwzględną znormalizowanych statystyk. Nie dostrajamy parametrów po obejrzeniu wyniku valid. Zamrożenie LOO jest warunkiem uruchomienia fitów lokalnych linii walidacyjnych.
+\chapter{REALIZACJA PRAKTYCZNA}
+\section{Założenia projektowe}
+Statystyki $S$, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważone różnice między znormalizowanymi statystykami symulacji i obserwacji. Następnie oceniamy ustalony model na dniach walidacyjnych. Dla linii odłożonych do walidacji przestrzennej zapisujemy prognozy przed rozpoczęciem ich indywidualnej kalibracji.
 
 \section{Komponenty sprzętowe}
-Przebiegi wykonano lokalnie. Joby kalibracji wykorzystują trzy procesy do równoległych replikacji. Nie wykonano niezależnego benchmarku sprzętowego; czasy w logach opisują konkretne uruchomienie i nie stanowią gwarancji wydajności na innym komputerze.
+\emph{Do aktualizacji: sprzęt i ustawienia użyte w końcowych obliczeniach.}
+
+Obliczenia wykonaliśmy lokalnie. Przy kalibracji trzy procesy równolegle wykonywały powtórzenia symulacji. Czasy w logach dotyczą tego środowiska i tych uruchomień.
 
 \section{Oprogramowanie}
-Implementacja obliczeniowa jest pakietem Python zarządzanym przez \texttt{uv}. NumPy i pandas obsługują sieci i tabele, SimPy silnik referencyjny, Optuna kalibrację, Matplotlib wykresy, a pydeck mapy. Wersje bibliotek i sumy SHA zapisują manifesty eksperymentów. Unity przedstawia wyniki symulacji; renderowanie miasta i pojazdów nie zmienia procesu kalibracji.
+Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta.
 
 \section{Szczegóły implementacji}
 \subsection{Kalibracja i odtwarzalność}
-Budżet lokalnego fitu wynosi 64 próby na linię. Ranking kolejnych linii opiera się na liczbie dobrych przyjazdów calib. Pokrycie oznacza udział zdarzeń linii z ukończonym, zweryfikowanym fitem lokalnym; fallbacki grupowe nie zwiększają tego wskaźnika. Cel M4 wynosi co najmniej 50\%. Nowe modele trafiają do osobnego rejestru artefaktu, bez nadpisywania zamrożonych warstw globalnej i grupowej.
+\emph{Ustawienia wstępne. Liczbę prób i próg pokrycia trzeba sprawdzić po ustaleniu końcowej konfiguracji.}
 
-Każdy przebieg zapisuje protokół, podział dni, źródła modeli, wersje bibliotek i sumy plików. Kopia kodu procesu kalibracji pozwala wznowić checkpoint również wtedy, gdy równolegle rozwijany jest raport. Wyniki dobowe są zapisywane atomowo i nie są nadpisywane pod tym samym identyfikatorem.
+Dla każdej linii sprawdzamy 64 zestawy parametrów. Kolejność kalibracji ustalamy na podstawie liczby wiarygodnych przyjazdów w dniach kalibracyjnych. Pokrycie to udział zdarzeń kalibracyjnych z linii, dla których ukończono i sprawdzono indywidualne dopasowanie. Przyjęty próg pokrycia wynosi 50\%. Parametry lokalne zapisujemy osobno, aby można było powtórzyć porównanie z wcześniejszym modelem grupowym.
 
-\subsection{Weryfikacja i ocena}
-Testy sprawdzają następstwo kursów, zachowanie losowań po zmianie kolejności wierszy, równoważność szybkiej ścieżki i SimPy przy $\gamma=0$, warunki brzegowe oraz ochronę przed użyciem valid do treningu. Brak predykcji na wymaganym wsparciu przerywa ocenę.
+Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików. Zachowujemy wersję kodu używaną do kalibracji, żeby móc wznowić przerwane obliczenia. Wyniki za dobę publikujemy dopiero po zakończeniu zapisu. Każdy ukończony przebieg zachowuje własny identyfikator.
 
-Raport obejmuje RMSE średniej prognozy po replikacjach, odległość KS, kwantyle i ogony, korelacje kolejnych kursów, profile odchylenia standardowego błędu odstępu między kursami oraz pochłanianie na pętlach. Miary są liczone po dniu i linii, a następnie uśredniane z równą wagą dni. Bootstrap losuje sparowane całe dni; replikacje Monte Carlo nie są traktowane jako niezależne doby.
+\subsection{Weryfikacja implementacji}
+Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolejności danych, warunki brzegowe oraz rozdział danych kalibracyjnych i walidacyjnych. Przy $\gamma=0$ sprawdzamy też zgodność wyników szybszej metody obliczeń z wynikami silnika SimPy. Do oceny wymagamy prognozy dla każdej obserwacji objętej porównaniem.
+
+\subsection{Metryki i protokół walidacji}
+\emph{Do aktualizacji: zestaw miar i sposób podsumowania wyników w końcowej walidacji.}
+
+Porównujemy błędy przyjazdu, rozkłady opóźnień (odległość KS, kwantyle i ogony), korelacje między kolejnymi kursami, zmienność odstępów i zmniejszanie opóźnień na pętlach. RMSE obliczamy po uśrednieniu prognoz z powtórzeń symulacji. Miary liczymy dla każdej doby i linii, a przy podsumowaniu każda doba ma tę samą wagę. W bootstrapie jednostką losowania jest cała doba z wynikami wszystkich porównywanych wariantów.
+
+\subsection{Wizualizacja i odtwarzanie przebiegów w Unity}
+\emph{Do uzupełnienia.}
+
+\section{Projekt eksperymentów}
+
+\subsection{Porównanie pełnego modelu z wariantami uproszczonymi}
+\emph{Do uzupełnienia.}
+
+\subsection{Zakłócenia i przebiegi kontrolne}
+Dla doby 6 listopada 2026 r. wybraliśmy sześć skierowanych odcinków. Każdy obsługiwały co najmniej dwie linie w oknie 16:30--17:00. Odcinki wybieraliśmy według liczby planowych przejazdów, a ich środki musiały być oddalone od siebie o co najmniej 750 m. W każdym wariancie dodaliśmy 300 s do składnika czasu jazdy na jednym odcinku. Zmiana dotyczyła kursów z planowym odjazdem z pierwszego przystanku odcinka w wyznaczonym oknie.
+
+Dla każdej lokalizacji przeprowadziliśmy 30 porównań z przebiegiem kontrolnym. W każdej parze zachowaliśmy rozkład, obiegi i te same losowania. Użyliśmy wariantu z minimalnym czasem jazdy 1 s na odcinek i wyłączonym sprzężeniem między pojazdami ($\gamma=0$). Kurs liczyliśmy jako dotknięty zakłóceniem, jeśli na dowolnym przystanku przyjechał co najmniej 60 s później niż w kontroli. Osobno liczyliśmy kursy zaplanowane na badanym odcinku w tym oknie oraz pozostałe kursy, na które opóźnienie przeszło przez obiegi.
+
+\subsection{Rankingi podatności odcinków}
+\emph{Do uzupełnienia.}
+
+\subsection{Nowa linia i wariant dodatkowych kursów 139 i 124}
+Porównaliśmy trzy oferty: obowiązujący rozkład, rozkład z hipotetyczną linią i rozkład z dodatkowymi kursami 139 i 124. Sprawdziliśmy warianty nowej linii z odjazdami co 10, 15 i 20 min. Dla każdej częstotliwości koszt obu rozszerzeń różnił się o mniej niż 2\% w godzinach zajęcia pojazdów, z uwzględnieniem przerw w obiegach.
+
+Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.

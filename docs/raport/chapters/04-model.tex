@@ -1,21 +1,43 @@
-\chapter{Model formalny}
-Encjami są kursy, pojazdy reprezentowane przez planowane bloki, przystanki i skierowane odcinki pomiędzy kolejnymi przystankami. Sieć dla każdej doby powstaje z aktywnego rozkładu. Stan kursu opisuje opóźnienie względem jego zaplanowanego czasu. Identyfikator zdarzenia zawiera datę obsługi, kurs i numer przystanku.
+\chapter{MODEL FORMALNY}
+\section{Sieć, obiekty i zdarzenia}
+Model obejmuje kursy, pojazdy, przystanki i skierowane odcinki między kolejnymi przystankami. Zaplanowany obieg określa, które kursy wykonuje dany pojazd. Sieć dla każdej doby tworzymy z obowiązującego rozkładu. Stan kursu opisujemy opóźnieniem względem rozkładu. Zdarzenie identyfikujemy przez dobę obsługi, kurs i pozycję przystanku w kursie.
+
+\subsection{Zdarzenia i skala czasowa}
+\emph{Do uzupełnienia.}
+
+\subsection{Wejścia i wyniki symulacji}
+\emph{Do uzupełnienia.}
 
 \section{Przyrosty opóźnienia}
+\subsection{Dryf, efekt dnia i składniki losowe}
+\emph{Do aktualizacji: wskazać, które wyniki dotyczą podstawowej wersji modelu, a które wersji z ograniczeniami chronologii.}
+
 Na odcinku opóźnienie zmienia się o dryf zależny od linii, okresu doby i zaplanowanego czasu jazdy, efekt dnia $e_d$, wspólne zakłócenie $u_{s,w}$ oraz szum indywidualny $\eta$. Efekt dnia jest losowany raz na dobę, a pole $u$ jest wspólne dla pojazdów przejeżdżających ten sam skierowany odcinek w danym oknie. Jego zależność czasowa ma postać stacjonarnego AR(1). Szum indywidualny ma rozkład Studenta ze skalą i liczbą stopni swobody określonymi przez parametry lokalne. Przy bazowym $\gamma=0$ przyrost ma postać
 \[
  D_{i+1}-D_i=a_{r,p}\,t_i/60+e_d+u_{s,w}+\eta_i,
 \]
-gdzie $t_i$ jest zaplanowanym czasem jazdy w sekundach, a $a_{r,p}$ dryfem w sekundach na minutę. Na ostatnim przystanku nie dodajemy kolejnego przyrostu.
+gdzie $t_i$ jest zaplanowanym czasem jazdy w sekundach, a $a_{r,p}$ dryfem w sekundach na minutę. Przyrost obliczamy wyłącznie dla przystanków, z których kurs jedzie dalej.
+
+\subsection{Zakłócenia wspólne dla linii}
+\emph{Do uzupełnienia.}
 
 \section{Łańcuchy i pętle}
+\subsection{Reguła przenoszenia opóźnienia}
 Dla opóźnienia końca poprzedniego kursu $D$, zaplanowanego postoju $L$, minimalnego postoju $L_{\min}$ oraz losowej reszty $\delta$ stosujemy
 \[
  D_{\mathrm{odj}}=\max(D+L_{\min}-L,\delta).
 \]
-Zapasu nie zastępujemy różnicą pomiędzy przypadkowymi kolejnymi dostępnymi obserwacjami: następstwo kursów wynika z pełnego rozkładu.
+Kolejność kursów i zaplanowany postój między nimi odczytujemy z pełnego rozkładu jazdy.
 
-Poprzednik spoza symulowanego zakresu wymaga warunku brzegowego. W ocenie bezwarunkowej pochodzi on z empirycznego banku końców kursów treningowych, bez odczytywania opóźnień ocenianego dnia. Losowania całej sieci poprzedzają wybór zakresu, aby porównania ablacyjne używały tych samych realizacji szumu.
+\subsection{Warunki brzegowe}
+Jeśli poprzedni kurs leży poza zakresem symulacji, potrzebujemy opóźnienia na jego końcu. W ocenie bezwarunkowej losujemy je z obserwacji z dni kalibracyjnych. Składniki losowe generujemy dla całej sieci przed wyborem symulowanego zakresu, dzięki czemu porównywane warianty korzystają z tych samych losowań.
 
 \section{Interakcje i hierarchia parametrów}
-Parametr $\gamma$ opisuje interakcje na przystanku. Dla $\gamma=0$ używamy szybkiej rekursji po łańcuchach; dla dodatnich interakcji silnika zdarzeniowego. Nie rozszerzamy szybkiej ścieżki na dodatnie $\gamma$ bez dowodu równoważności. Parametry są rozwiązywane w kolejności: globalne, grupowe, lokalne linii. Brak fitu lokalnego oznacza jawny fallback grupowy.
+\subsection{Sprzężenie od odstępu między pojazdami}
+Parametr $\gamma$ opisuje wpływ odchylenia od planowanego odstępu między autobusami na zmianę opóźnienia. Dla $\gamma=0$ obliczamy opóźnienia bezpośrednio wzdłuż obiegów. Gdy $\gamma>0$, korzystamy z silnika zdarzeniowego. Parametry lokalne mają pierwszeństwo przed grupowymi, a grupowe przed wspólnymi dla całej sieci. Dla linii bez własnego dopasowania stosujemy parametry jej grupy.
+
+\subsection{Parametry wspólne, grupowe i lokalne}
+\emph{Do uzupełnienia.}
+
+\section{Modele odniesienia i warianty uproszczone}
+\emph{Do uzupełnienia.}

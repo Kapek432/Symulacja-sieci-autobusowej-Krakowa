@@ -1,6 +1,6 @@
 # Draft sprawozdania AGH SSD
 
-Osiem rozdziałów odpowiada dostarczonemu wzorcowi [`../templates/agh-ssd/`](<../templates/agh-ssd>). Oryginalne pliki pozostają niezmienione. `agh_ssd.sty` zachowuje format A4, marginesy, krój Times i interlinię 1,5; usuwa przykładowe metadane i nieużywane dodatki. Dla Unicode używa fontspec, dla pdfLaTeX kodowania T1.
+Strona tytułowa, kolejność stron wstępnych, osiem rozdziałów i styl bibliografii odpowiadają [wzorcowi AGH SSD](../templates/agh-ssd/AGH____SSD____dokumentacja_projektu.pdf). Znak AGH na okładce pochodzi z pierwszej strony wzorca. Dodatkowe podsekcje i dodatek odpowiadają [planowi badawczemu](PLAN_BADAWCZY.md).
 
 Liczby i figury odtwarzamy ze zweryfikowanego raportu:
 
@@ -19,4 +19,4 @@ cd docs/raport
 tectonic --keep-logs main.tex
 ```
 
-Draft obejmuje dane, model, realizację, kalibrację, weryfikację i aktualne ograniczenia. Wyniki M5, końcowa redakcja oraz kompletna ocena nowych dni out-of-time pozostają do uzupełnienia na podstawie rzeczywistych eksperymentów.
+Draft obejmuje dane, model, realizację, kalibrację, weryfikację i aktualne ograniczenia. Do uzupełnienia pozostają wyniki scenariuszy, ocena na nowych dniach spoza kalibracji i końcowa redakcja.

@@ -1,6 +1,19 @@
-\chapter{Cel i zakres}
-Celem projektu jest zbadanie propagacji opóźnień autobusów w krakowskiej sieci transportowej z uwzględnieniem następstwa kursów wykonywanych przez ten sam pojazd, zapasu czasu na pętli oraz wspólnych zakłóceń odcinków. Model ma odtwarzać rozkłady opóźnień i zależności między kursami, a nie tylko czasy wynikające z rozkładu jazdy.
+\chapter{CEL I ZAKRES PROJEKTU}
+\section{Cel projektu}
+Celem projektu jest zbadanie, jak opóźnienia autobusów rozchodzą się w sieci Krakowa, oraz ocena, z jaką dokładnością symulacja zdarzeń dyskretnych odtwarza rzeczywiste przyjazdy, rozkłady opóźnień i zależności między kursami. Model uwzględnia następstwo kursów tego samego pojazdu, zapas czasu na pętli i zakłócenia wspólne dla linii korzystających z tych samych odcinków.
 
-Pytania badawcze dotyczą zdolności przenoszenia opóźnień pomiędzy kursami, odtwarzania zmienności wzdłuż trasy i pory dnia oraz generalizacji na dni i linie spoza kalibracji. Oddzielnie sprawdzamy, czy zależności między liniami połączonymi wyłącznie blokami pojazdów są widoczne w danych i symulacji.
+Parametry modelu dopasowujemy do przyjazdów i odjazdów odtworzonych z danych GPS. Dokładność oceniamy na osobnych dniach, porównując symulowane i obserwowane przyjazdy dla tych samych kursów i przystanków. Punktem odniesienia jest rozkład jazdy.
 
-Zakres obejmuje przygotowanie danych GTFS i GTFS-RT, symulację zdarzeń, kalibrację hierarchiczną, walidację i wizualizację. Dokument przedstawia wersję roboczą wyników M4. Eksperymenty scenariuszowe M5 i końcowa ocena całej sieci wymagają dalszych prac i nie są tutaj deklarowane jako wykonane.
+\subsection{Zakres projektu}
+Zakres obejmuje przygotowanie danych GTFS i GTFS-RT, symulację zdarzeń dyskretnych, kalibrację, walidację i wizualizację. Osobne studium przypadku dotyczy hipotetycznej linii przez Miasteczko Studenckie AGH do TAURON Areny.
+
+\subsection{Pytania badawcze}
+\begin{enumerate}
+  \item Ile opóźnienia przechodzi na następny kurs tego samego pojazdu przy różnym zapasie na pętli?
+  \item Z jaką dokładnością symulacja odtwarza rzeczywiste przyjazdy i rozkład opóźnień w dniach spoza kalibracji?
+  \item Co do modelu wnoszą obiegi pojazdów i wspólne zakłócenia na odcinkach?
+  \item Jak lokalizacja i wielkość zakłócenia wpływają na liczbę pośrednio opóźnionych kursów i czas utrzymywania się skutków? Czy planowane obiegi pozwalają wskazać podatne odcinki lepiej niż sama liczba przejazdów?
+\end{enumerate}
+
+\section{Oczekiwane rezultaty}
+\emph{Do uzupełnienia.}

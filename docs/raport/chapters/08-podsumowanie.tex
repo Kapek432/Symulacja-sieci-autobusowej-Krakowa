@@ -1,6 +1,25 @@
-\chapter{Podsumowanie}
-Powstał przepływ przygotowania danych, symulacji, kalibracji i oceny, który zachowuje podział trening--walidacja, oryginalne prognozy LOO oraz pochodzenie wszystkich wyników. Symulacja obejmuje korytarz i pełną sieć rozkładową, z jawnym wskazaniem użytych modeli lokalnych i grupowych.
+\chapter{PODSUMOWANIE}
+\section{Zrealizowany zakres projektu}
+Opracowaliśmy metodę przygotowania danych, symulacji, kalibracji i oceny. Zachowaliśmy osobne zbiory do kalibracji i walidacji oraz prognozy dla linii ocenianych przed ich indywidualną kalibracją. Symulacja obejmuje korytarz i pełną sieć rozkładową. Dla każdej linii zapisujemy, z których parametrów korzysta model.
 
-Dotychczasowe wyniki pokazują ograniczenia przewagi modelu: prosty AR jest mocnym punktem odniesienia dla RMSE, a efekt bloków międzyliniowych wymaga większej liczby dni i lepszego wsparcia okien. Model pozostaje narzędziem do badania rozkładów i mechanizmów propagacji; nie wykazano uniwersalnej przewagi predykcyjnej ani przyczynowego efektu bloków.
+\section{Odpowiedzi na pytania badawcze}
 
-Dalsze prace obejmują zamknięcie oceny modeli po fitach lokalnych, uzupełnianie nowych kompletnych dni, analizę scenariuszy i końcową redakcję sprawozdania. Niniejszy dokument jest draftem obejmującym dane, model, weryfikację, kalibrację i dostępne wyniki walidacji.
+\subsection{Przenoszenie opóźnienia na kolejny kurs}
+\emph{Do uzupełnienia.}
+
+\subsection{Dokładność DES}
+\emph{Wnioski wstępne. Podsumowanie trzeba zaktualizować po końcowym porównaniu modeli.}
+
+W porównaniu na sześciu liniach model autoregresyjny uzyskał niższy RMSE na pięciu z nich. Wpływ wspólnych obiegów na zależności między liniami wymaga sprawdzenia na większej liczbie dni z wystarczającą liczbą wspólnych okien.
+
+\subsection{Znaczenie obiegów i wspólnych zakłóceń}
+\emph{Do uzupełnienia.}
+
+\subsection{Podatność sieci i zasięg zakłóceń}
+W eksperymencie dla doby 6 listopada dwa odcinki z taką samą liczbą bezpośrednio objętych kursów dały różną liczbę opóźnionych kursów w dalszej części obiegów. Porównanie kolejnych dób i wielkości zakłócenia pozwoli sprawdzić, czy różnice między lokalizacjami się utrzymują.
+
+\section{Wnioski ze studium przypadku}
+W badanej relacji Klub Studio - Arena nowa linia co 15 min skracała planową podróż częściej niż dodatkowe kursy 139 i 124 przy podobnym wykorzystaniu pojazdów. Dla obu ofert mediana zmiany względem obowiązującego rozkładu wyniosła zero. O korzyści z nowej linii decydowały miejsce i godzina rozpoczęcia podróży.
+
+\section{Dalsze prace}
+Do uzupełnienia pozostają ocena po indywidualnej kalibracji kolejnych linii, walidacja na nowych pełnych dobach oraz wyniki scenariuszy.

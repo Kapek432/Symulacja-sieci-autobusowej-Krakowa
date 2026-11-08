@@ -1,26 +1,110 @@
-\chapter{Rezultaty symulacji}
-Wyniki tabeli i figur są eksportowane programowo ze zweryfikowanego raportu. Plik \texttt{generated/sources.json} identyfikuje źródłowy manifest i sumy figur. Nie są to ręcznie przepisywane wyniki eksperymentów.
+\chapter{REZULTATY SYMULACJI}
+\section{Przenoszenie opóźnień między kursami w danych GPS}
+
+\subsection{Zależność od zapasu na pętli}
+\emph{Do uzupełnienia.}
+
+\subsection{Wynik po wyłączeniu linii 704}
+\emph{Do uzupełnienia.}
+
+\section{Dokładność DES poza kalibracją}
+
+\subsection{Błąd przyjazdów na korytarzu}
+\emph{Wyniki wstępne. Wartości w tabelach trzeba zaktualizować po przeliczeniu końcowego zestawu danych.}
+
+Tabele i wykresy powstają z tego samego zestawu wyników walidacji. Źródło danych i sumy kontrolne wykresów zapisujemy przy plikach wynikowych.
 
 \input{generated/results.tex}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{generated/rmse.png}
-\caption{RMSE średniej prognozy po replikacjach, uśrednione po dniach valid. Przedziały bootstrapu trzech dni mają charakter opisowy.}
+\caption{Wyniki wstępne do aktualizacji. RMSE po uśrednieniu prognoz z powtórzeń symulacji. Punkty pokazują średnie z trzech dni walidacyjnych, a przedziały opisują zmienność w tej próbie.}
 \end{figure}
 
-\begin{figure}[htbp]
+\subsection{Zmienność odstępów między kursami}
+\begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{generated/position-179.png}
-\caption{Profil odchylenia standardowego błędu odstępu między kursami wzdłuż trasy 179 na wspólnym wsparciu obserwacji. Kierunki są uśrednione w obrębie dnia; szczegółowe tabele pozostają w raporcie HTML.}
+\caption{Wyniki wstępne do aktualizacji. Odchylenie standardowe błędu odstępu między kursami w kolejnych częściach trasy linii 179. Wszystkie warianty porównano na tym samym zbiorze obserwacji, a wyniki dla obu kierunków uśredniono w obrębie każdej doby.}
 \end{figure}
 
-\section{Porównania i pełna sieć}
-W ocenie sześciu linii AR uzyskuje niższe punktowe RMSE na pięciu liniach; na linii 179 lepszy jest M3. Odpowiedź na pytanie o użyteczność modelu wymaga również porównania rozkładów, ogonów i zależności, a nie tylko jednego błędu punktowego. Wariant bez interakcji jest dla bazowego $\gamma=0$ kontrolą tożsamości. Historyczne kandydaty z dodatnimi interakcjami są porównaniem osobnych zamrożonych modeli, a nie ablacją zagnieżdżoną najnowszego fitu.
+\subsection{Porównanie z prostszymi modelami}
+\emph{Wynik wstępny. Przewaga jednego modelu może się zmienić po porównaniu na nowych dniach i liniach.}
 
-Przebieg \texttt{m4-city-v1} objął 60 realizacji dobowych i ponad 13 mln zdarzeń. Graf treningowy wskazał 16 par linii powiązanych tylko blokami; dla jednej nie znaleziono odpowiednich kontroli. Przy wymaganiu pięciu wspólnych okien dwugodzinnych tylko para 229--310 daje skończoną sparowaną różnicę korelacji na wszystkich trzech dniach. Różnica M3 minus rozcięte bloki wynosi około $-0{,}004$, z opisowym przedziałem obejmującym zero. Nie potwierdza to przekonującego zaniku korelacji po rozcięciu bloków.
+Model autoregresyjny (AR) uzyskał niższy RMSE na pięciu z sześciu badanych linii. Na linii 179 niższy RMSE uzyskał pełny model DES. Rozkłady opóźnień, duże odchylenia i zależności między kursami oceniamy osobnymi miarami. Przy bazowym $\gamma=0$ wyłączenie interakcji daje ten sam model. Warianty z dodatnimi interakcjami porównano jako osobno skalibrowane modele.
+
+\subsection{Dokładność i duże odchylenia w całej sieci}
+\emph{Wynik dla pięciu wskazanych dób. Ocenę na kolejnych danych uzupełnimy osobno.}
+
+W dobach 28--30 października i 3--4 listopada 2026 r. porównaliśmy 704\,844 obserwowane przyjazdy z symulacją. Dla obu zestawów parametrów wykonaliśmy po 10 powtórzeń na dobę z tymi samymi losowaniami. Średni błąd bezwzględny przyjazdu wyniósł 319,4 s dla modelu bazowego oraz 324,1 s po rozszerzeniu kalibracji.
+
+Skalę dużych odchyleń od rozkładu opisaliśmy osobną miarą. Średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu wyniosła 633,4 s w obserwacjach, 452,1 s dla modelu bazowego i 418,6 s po rozszerzeniu kalibracji. W obu konfiguracjach symulacja zaniżała skalę dużych odchyleń, a różnica wzrosła po rozszerzeniu kalibracji. W kolejnych porównaniach zachowaliśmy dotychczasowy zestaw parametrów jako punkt odniesienia.
+
+\subsection{Walidacja na późniejszych danych}
+\emph{Do uzupełnienia.}
+
+\section{Wpływ obiegów i wspólnych zakłóceń}
+
+\subsection{Porównanie z wariantem z rozciętymi obiegami}
+\emph{Wynik wstępny. Po rozszerzeniu próby trzeba sprawdzić liczebności oraz różnicę korelacji między wariantami.}
+
+Porównanie w całej sieci objęło 60 symulowanych dób i ponad 13 mln zdarzeń. W danych kalibracyjnych znaleźliśmy 16 par linii powiązanych wyłącznie wspólnymi obiegami. Dla 15 par udało się dobrać grupę porównawczą. Przy wymaganiu pięciu wspólnych okien dwugodzinnych wynik dla wszystkich trzech dób uzyskaliśmy tylko dla pary 229--310. Różnica korelacji między pełnym modelem a wariantem z rozciętymi obiegami wyniosła około $-0{,}004$, a przedział opisowy obejmował zero.
+
+\subsection{Porównanie z wariantem bez wspólnych zakłóceń}
+\emph{Do uzupełnienia.}
 
 \section{Rozszerzona kalibracja per linia}
-Ukończono 27 zweryfikowanych fitów lokalnych, obejmujących 50,36\% z 694\,572 dobrych przyjazdów treningowych. Osiąga to cel pokrycia M4, lecz nie oznacza kalibracji całej sieci ani gwarancji poprawy predykcji. Wynik identyfikuje artefakt \texttt{m4-scaleout-v2/result.json}.
+\emph{Wyniki wcześniejszej kalibracji. Liczbę modeli, pokrycie i wyniki walidacji trzeba zaktualizować dla końcowego rejestru.}
 
-Ocena czasowa \texttt{m4-post-route-fit-v1} obejmuje 209\,588 przyjazdów valid na 27 liniach. Dla sześciu dawnych linii LOO błąd RMSE jest po lokalnym ficie mniejszy na 194 i 494, a większy na 123, 138, 139 i 704. Zespoły mają różne ustalone liczby seedów (3 w oryginalnym LOO i 10 w ocenie po fitach), więc jest to opisowy kontrast prognoz, bez interpretacji jako kontrolowana ablacja. Nie dostrajano modelu ponownie na podstawie tego wyniku.
+Indywidualną kalibrację ukończono i sprawdzono dla 27 linii. Linie te odpowiadały za 50,36\% z 694\,572 przyjazdów treningowych po kontroli jakości.
 
-Pełnodobowy smoke z rozszerzonym rejestrem ukończył 218\,758 zdarzeń na wariant, z 27 modelami lokalnymi i 133 grupowymi. Pozostała część sieci nadal wymaga indywidualnej kalibracji.
+Po indywidualnej kalibracji oceniliśmy 209\,588 przyjazdów na 27 liniach. Spośród sześciu linii pierwotnie odłożonych do walidacji przestrzennej RMSE zmalał dla 194 i 494, a wzrósł dla 123, 138, 139 i 704. Pierwotną ocenę oparto na trzech losowaniach, a ocenę po kalibracji na dziesięciu. Różnice podajemy jako opis tych dwóch zestawów prognoz.
+
+\emph{Wynik próbnego uruchomienia. Liczebności zależą od wybranej doby i zestawu parametrów.}
+
+W próbnym przebiegu pełnej doby model przetworzył 218\,758 zdarzeń na wariant. Parametry indywidualne wykorzystano na 27 liniach, a grupowe na 133 liniach.
+
+\section{Podatność sieci na zakłócenia}
+
+\subsection{Liczba pośrednio opóźnionych kursów i czas utrzymywania się skutków}
+W symulacji doby 6 listopada 2026 r. największy skutek pośredni wśród sześciu lokalizacji wystąpił po zakłóceniu na odcinku Muzeum Narodowe - Jubilat. Średnio na jedno powtórzenie próg 60 s przekroczyło 13,8 kursu poza grupą bezpośrednio objętą zakłóceniem. Opisowy 95-procentowy przedział bootstrapowy dla średniej wyniósł od 12,9 do 14,8 kursu. Ostatni przyjazd przekraczający próg, z uwzględnieniem wszystkich dotkniętych kursów, występował średnio 156,3 min po 17:00.
+
+Odcinki Rondo Grunwaldzkie - Konopnickiej oraz Plac Inwalidów - AGH / UR miały po 24 bezpośrednio objęte kursy. Średnia liczba pośrednio dotkniętych kursów wyniosła odpowiednio 10,3 i 4,3 na powtórzenie. Rysunek~\ref{fig:zaklocenia} pokazuje wszystkie porównywane lokalizacje. Ranking może się zmienić przy innym rozkładzie lub innej wielkości zakłócenia.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/m6/disruption-map.png}
+\caption{Lokalizacje zakłóceń i średnia liczba pośrednio dotkniętych kursów w symulacji doby 6 listopada 2026 r.}
+\label{fig:zaklocenia}
+\end{figure}
+
+\subsection{Wrażliwość na wielkość zakłócenia i dobę obsługi}
+\emph{Do uzupełnienia.}
+
+\subsection{Porównanie rankingów podatności}
+\emph{Do uzupełnienia.}
+
+\section{Studium przypadku linii AGH - Arena}
+
+\subsection{Czas podróży i składowe podróży}
+Dla relacji Klub Studio - Arena porównaliśmy po 864 planowe podróże w każdym wariancie: 144 godziny wyjścia, dwa kierunki i trzy dni. Przy odjazdach nowej linii co 15 min podróż względem obowiązującego rozkładu skróciła się w 339 przypadkach (39,2\%). Dodatkowe kursy 139 i 124 skróciły podróż w 72 przypadkach (8,3\%). Mediana zmiany wyniosła 0 min dla obu rozszerzeń. W bezpośrednim porównaniu nowa linia dała krótszą podróż w 303 przypadkach, dodatkowe kursy w 57, a w 504 różnica mieściła się w granicy 1 s.
+
+Na rys.~\ref{fig:arena-czas} pokazano jeden dzień i jeden kierunek. Tego dnia w ofercie z nową linią krótsze dojście i oczekiwanie częściowo równoważyły dłuższy czas jazdy. Przykładowo 6 października o 17:00 planowy czas podróży z Klubu Studio wyniósł 42 min 27 s w obowiązującym rozkładzie i 41 min 24 s w ofercie z nową linią.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/s83/studio-arena-czas-podrozy.png}
+\caption{Planowy czas podróży z Klubu Studio do wejścia nr 1 Areny w zależności od godziny wyjścia, 6 października 2026 r.}
+\label{fig:arena-czas}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/s83/studio-arena-skladniki-czasu.png}
+\caption{Średni czas marszu, oczekiwania i jazdy dla tych samych 144 godzin wyjścia z Klubu Studio, 6 października 2026 r.}
+\end{figure}
+
+\subsection{Koszt oferty i porównanie z dodatkowymi kursami 139 i 124}
+Przy częstotliwości 15 min obsługa nowej linii zajmowała 82,39 godziny pojazdów na dobę, a dodatkowe kursy 139 i 124 zajmowały 82,86 godziny. Jest to miara czasu wykorzystania taboru, obejmująca również przerwy w obiegach. Rysunek~\ref{fig:arena-koszt} pokazuje koszt porównywanych ofert dla trzech częstotliwości.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/s6/koszt-oferty.png}
+\caption{Godziny zajęcia pojazdów na dobę dla nowej linii i dodatkowych kursów 139 i 124 przy porównywalnym budżecie.}
+\label{fig:arena-koszt}
+\end{figure}

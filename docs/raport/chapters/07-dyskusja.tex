@@ -1,10 +1,39 @@
-\chapter{Dyskusja wyników}
-Trzy doby valid nie wystarczają do silnych wniosków o stabilności sezonowej. Przedziały bootstrapowe opisują dostępne dni i nie zastępują dłuższego okresu obserwacji. Weekendów i dni specjalnych nie mieszamy ze zwykłymi dniami roboczymi. Ocena przyszłych dni out-of-time pozostaje zależna od dopływu kompletnych danych.
+\chapter{DYSKUSJA WYNIKÓW}
+\section{Interpretacja obserwacji GPS i porównanie z literaturą}
+\emph{Do uzupełnienia.}
 
-Warstwy dryfu, efektu dnia i wspólnego zakłócenia mogą częściowo kompensować się podczas dopasowania. Wartości parametrów nie są automatycznie identyfikowalne przyczynowo. Korelacja linii na wspólnym odcinku, użyta w kalibracji, nie jest niezależną walidacją tego samego zjawiska. Transfer na odcinki spoza korytarza i zależności blokowe są osobnymi kontrolami.
+\section{Dokładność modelu i zakres generalizacji}
 
-Wariant A szacuje efekt ocenianego dnia z jego obserwowanych przyrostów. Jest diagnostyką warunkową z użyciem informacji z dnia testowego, nie prognozą bezwarunkową i nie obserwacją prawdziwej zmiennej ukrytej. Podstawą porównania predykcyjnego jest wariant B, losujący efekt dnia z zamrożonego rozkładu.
+\subsection{Dni robocze, weekendy i późniejsze doby}
+\emph{Do aktualizacji: liczba dób, przedziały i wnioski po zakończeniu walidacji na docelowej próbie.}
 
-Modele po indywidualnej kalibracji linii LOO mają etykietę \texttt{post\_route\_fit}. Ich ocena czasowa nadal może korzystać z dni nieużytych w treningu, ale nie stanowi już generalizacji przestrzennej. Pierwotna walidacja przestrzenna pozostaje oparta na zamrożonych prognozach.
+Walidacja obejmowała trzy dni robocze. Przedziały bootstrapowe opisują wyniki w tej próbie. Ocena stabilności sezonowej wymaga dłuższego okresu obserwacji. Weekendy i dni specjalne analizujemy oddzielnie, a ocenę późniejszych dni opieramy na kompletnych dobach.
 
-Pokrycie zdarzeń fitami lokalnymi jest miarą wykonania kalibracji, a nie trafności modelu. Ubogie wsparcie, nieokreślona korelacja oraz brak kwalifikujących kontroli są raportowane jawnie. Brak estymaty nie oznacza zerowego efektu. Podobnie dodatnie interakcje mogą być słabo identyfikowalne przy obecnym okresie danych i jakości rekonstrukcji zdarzeń.
+\subsection{Rozdzielenie mechanizmów modelu}
+\emph{Do aktualizacji: sprawdzić, które zależności wykorzystano przy końcowej kalibracji i które oceniono na osobnych danych.}
+
+Podczas dopasowania zmianę dryfu można częściowo skompensować zmianą efektu dnia lub wspólnego zakłócenia. Dlatego kilka zestawów parametrów może podobnie odtwarzać obserwacje. Korelację linii na wspólnym odcinku wykorzystaliśmy przy kalibracji. Niezależnie sprawdzamy odcinki spoza korytarza i zależności między kursami wykonywanymi przez ten sam pojazd.
+
+\subsection{Ocena warunkowa i bezwarunkowa}
+W wariancie A efekt dnia szacujemy na podstawie zaobserwowanych zmian opóźnienia w ocenianej dobie. Ten wariant pokazuje, jak działa model, gdy może skorzystać z pomiarów tego dnia. W wariancie B losujemy efekt dnia z rozkładu ustalonego podczas kalibracji. Wyniki wariantu B służą do oceny prognoz dla nowych dni.
+
+\subsection{Generalizacja na inne linie}
+Aby sprawdzić, czy model przenosi się na inne linie, wykorzystujemy prognozy zapisane przed indywidualną kalibracją tych linii. Prognozy po kalibracji lokalnej odpowiadają na osobne pytanie: jak dopasowany model sprawdza się w innych dniach na tej samej linii?
+
+\section{Ograniczenia danych i modelu}
+\emph{Wnioski wstępne. Po aktualizacji próby trzeba sprawdzić, dla których porównań można już oszacować efekt.}
+
+Pokrycie pokazuje udział przyjazdów z linii, dla których dopasowano własne parametry. Trafność tego dopasowania oceniamy osobno na dniach walidacyjnych. Wynik dla części porównań pozostaje nieokreślony z powodu małej liczby obserwacji, braku grupy porównawczej lub niemożności wyznaczenia korelacji. Krótki okres pomiarów i niepewność odtworzonych czasów przyjazdu utrudniają też oszacowanie siły interakcji między autobusami.
+
+\subsection{Hipoteza zbijania się autobusów}
+\emph{Do uzupełnienia.}
+
+\section{Interpretacja scenariuszy i ich koszty}
+
+\subsection{Zakłócenia symulowane i możliwość porównania z incydentem}
+Skutki zakłócenia w tym eksperymencie przechodzą na następne kursy tego samego pojazdu. Trasy i obiegi są ustalone, a pojazdy poruszają się według zadanych czasów przejazdu. Przedziały z 30 powtórzeń opisują zmienność symulacji dla tej samej doby i tej samej wielkości zakłócenia.
+
+\emph{Do uzupełnienia: porównanie z udokumentowanym incydentem, jeśli dostępne będą jego miejsce, czas i wystarczające dane GPS.}
+
+\subsection{Zakres wniosków dla nowej linii}
+Korzyść zależy od punktu startu i godziny wyjścia. Przy odjazdach co 15 min nowa linia skróciła 465 z 864 podróży w relacji z Przybyszewskiego do Areny i z powrotem, a w relacji z Placu Inwalidów i z powrotem 75 z 864. Dodatkowe kursy 139 i 124 poprawiły odpowiednio 111 i 57 podróży. Każda godzina wyjścia ma w porównaniu taką samą wagę. Wnioski dotyczą planowych czasów podróży w badanych rozkładach. Osobnej oceny wymagałyby rzeczywiste opóźnienia, popyt, zapełnienie pojazdów i wykonalność trasy w warunkach eksploatacji.

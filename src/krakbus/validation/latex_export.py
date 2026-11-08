@@ -3,12 +3,21 @@
 import argparse
 import json
 import shutil
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from krakbus.calib.snapshot import sha256, verify_snapshot
+from krakbus.validation.report import _metric_plots, _profile_plots
+
+VARIANT_LABELS = {
+    "m3": "Pełny DES",
+    "schedule": "Rozkład",
+    "ar": "AR",
+    "empirical": "Empiryczny",
+}
 
 
 def export_latex(report: Path, output: Path):
@@ -27,17 +36,21 @@ def export_latex(report: Path, output: Path):
     if frame.empty:
         raise ValueError("brak RMSE w raporcie")
     output.mkdir(parents=True, exist_ok=True)
-    text = "% Generated from verified M4 report; do not edit.\n"
+    text = "% Wygenerowano ze zweryfikowanego raportu walidacji.\n"
     if "model_mode" not in frame:
         frame = frame.assign(model_mode="unspecified")
     for (cohort, mode), group in frame.groupby(["cohort", "model_mode"], sort=True):
         title = str(cohort).replace("_", r"\_")
-        text += r"\paragraph{Kohorta: " + title + "} Jednostka: sekundy.\n"
-        variants = [
-            v for v in ("m3", "schedule", "ar", "empirical") if v in set(group.variant)
-        ]
-        text += r"\begin{center}\begin{tabular}{l" + "r" * len(variants) + "}\n"
-        text += "Linia & " + " & ".join(variants) + r" \\ \hline" + "\n"
+        text += "\\begin{table}[H]\n\\centering\n"
+        text += r"\caption{Kohorta: " + title + ". Jednostka: sekundy.}\n"
+        variants = [v for v in VARIANT_LABELS if v in set(group.variant)]
+        text += r"\begin{tabular}{l" + "r" * len(variants) + "}\n"
+        text += (
+            "Linia & "
+            + " & ".join(VARIANT_LABELS[v] for v in variants)
+            + r" \\ \hline"
+            + "\n"
+        )
         for route, part in group.groupby("route_id"):
             values = part.set_index("variant").value
             formatted = [
@@ -53,18 +66,38 @@ def export_latex(report: Path, output: Path):
                 + r" \\"
                 + "\n"
             )
-        text += "\\end{tabular}\\end{center}\n"
+        text += "\\end{tabular}\n\\end{table}\n"
     (output / "results.tex").write_text(text)
-    exports = {
-        "figures/compare-valid-rmse_s.png": "rmse.png",
-        "figures/valid-179-position_bin.png": "position-179.png",
-        "figures/compare-valid-179-loops.png": "loops-179.png",
-    }
     used = {}
-    for source, name in exports.items():
-        if source in record["files"]:
-            shutil.copyfile(report / source, output / name)
-            used[name] = record["files"][source]
+    with tempfile.TemporaryDirectory() as folder:
+        staging = Path(folder)
+        figures = {
+            name: "rmse.png"
+            for name in _metric_plots(
+                frame.loc[frame.cohort.eq("valid")],
+                staging,
+                "compare",
+                variant_labels=VARIANT_LABELS,
+            )
+        }
+        if "compare/positions.parquet" in record["files"]:
+            positions = pd.read_parquet(report / "compare/positions.parquet")
+            selected = positions.loc[
+                positions.cohort.eq("valid") & positions.route_id.astype(str).eq("179")
+            ]
+            figures.update(
+                (name, "position-179.png")
+                for name in _profile_plots(
+                    selected, "position_bin", staging, variant_labels=VARIANT_LABELS
+                )
+            )
+        for source, name in figures.items():
+            shutil.copyfile(staging / source, output / name)
+            used[name] = sha256(output / name)
+    loop_source = "figures/compare-valid-179-loops.png"
+    if loop_source in record["files"]:
+        shutil.copyfile(report / loop_source, output / "loops-179.png")
+        used["loops-179.png"] = record["files"][loop_source]
     (output / "sources.json").write_text(
         json.dumps(
             {"report_sha256": sha256(report / "snapshot.json"), "figures": used},
