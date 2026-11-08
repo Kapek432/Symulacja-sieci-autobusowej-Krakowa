@@ -251,9 +251,9 @@ def build(vp, st):
     sim_time = np.where(np.isnan(sched), np.nan, ts - mid)
 
     x, z = to_xz(vp["lat"].to_numpy(), vp["lon"].to_numpy())
-    service_date = np.where(
-        use0, d0.dt.strftime("%Y-%m-%d"), d1.dt.strftime("%Y-%m-%d")
-    )
+    # Pełna doba ma wiele raportów, ale tylko kilka różnych dat lokalnych.
+    date_labels = {day: day.date().isoformat() for day in pd.concat([d0, d1]).unique()}
+    service_date = np.where(use0, d0.map(date_labels), d1.map(date_labels))
     out = pd.DataFrame(
         {
             "t": ts,

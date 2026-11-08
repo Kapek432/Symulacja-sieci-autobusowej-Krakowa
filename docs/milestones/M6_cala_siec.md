@@ -23,8 +23,8 @@ Wynik (07.11.2026, #24 i #25): rozszerzony rejestr objął całą dobę 06.11 i 
 ### B. Unity MCP — pokaz
 
 - [x] Replay dnia z przewijaniem, pauzą i przyspieszeniem sprawdzony w `BusReplayCity`; osobne okna do szybszego ładowania
-- [ ] Rzeczywistość ‖ symulacja (fragment lub downsamplowana sieć)
-- [ ] README: jak odpalić demo
+- [x] Porównanie GPS i DES całej sieci w osobnej scenie `BusReplayComparisonCity`
+- [x] [Instrukcja uruchomienia scen DES i porównawczej](../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
 - [ ] Budynki w bbox (korytarz lub centrum) — po działającym replayu
 - [ ] Opcjonalnie: przełączanie `run_id` scenariusza
 

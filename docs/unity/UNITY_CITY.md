@@ -21,13 +21,21 @@ Dane replayu `network.json`, plik pozycji i jego `.meta.json` przygotowuje się 
 
 Po zakończeniu eksportu otwórz `BusReplayCity` w Unity 6000.6.6f1 i kliknij Play. Kamera zaczyna nad miastem; kółko przybliża, przeciąganie lewym przyciskiem i WASD przesuwają widok, prawy przycisk obraca. Przełącznik stylu pokazuje ortofotomapę albo mapę z OSM. Suwak czasu, pauza, prędkość i wybór autobusu działają jak w [replayu podstawowym](UNITY_MCP.md). Pierwsze budowanie geometrii jest widoczne stopniowo; do pokazu warto uruchomić scenę wcześniej.
 
-### Replay DES całej doby
+### DES i porównanie GPS z DES dla całego miasta
 
-Aby odtworzyć paczkę od strony symulacji i eksportu, użyj [procedury M6](../results/WYNIKI_M6.md#odtworzenie).
+- `BusReplayDesCity` odtwarza całą dobę DES na mapie Krakowa.
+- `BusReplayComparisonCity` używa tego samego zegara dla obserwacji GPS i symulacji. Przełączniki warstw działają jak w scenie porównawczej linii 179. Koła oznaczają GPS, a romby DES.
 
-Lokalna paczka z 06.11.2026 znajduje się w `data/processed/m6-20261107-v1/replay-v1`. W scenie `BusReplayCity` ustaw w komponencie `ReplayApp` pole `Network File` na pełną ścieżkę do `network.json`, pole `Positions File` na pełną ścieżkę do `city-m6-replay.jsonl` albo jednego z plików `windows/city-m6-part-1.jsonl` do `windows/city-m6-part-4.jsonl`. Pole `Comparison File` zostaw puste. Kliknij Play. Plik `.meta.json` musi leżeć obok wybranego JSONL. Możesz też skopiować pakiet do osobnego podkatalogu w `unity/Assets/StreamingAssets/data` i użyć ścieżek względnych.
+Obie sceny mają ustawione domyślne ścieżki. Po przygotowaniu mapy Krakowa z powyższej instrukcji zbuduj lokalną paczkę jednym poleceniem i kliknij Play w wybranej scenie. Jeśli brakuje wyeksportowanej doby DES, odtwórz ją według [procedury M6](../results/WYNIKI_M6.md#odtworzenie).
 
-Pełny plik pokazuje wszystkie 158 linii i pozwala przewijać całą dobę. Każde z czterech okien przewija się oddzielnie. Ich granice i rozmiary są zapisane w `windows/manifest.json`. W próbie w edytorze największe okno skróciło inicjalizację `ReplayApp` z 25,53 s do 12,73 s. Replay pokazuje wariant chronologiczny z parametrami z rejestru M6.
+```bash
+uv run python tools/m6/prepare_unity_city.py \
+  --replay data/processed/m6-20261107-v1/replay-v1
+```
+
+Paczka powstaje w `unity/Assets/StreamingAssets/data/m6_city` i wymaga GPS z archiwum `data/raw_A`. Skrypt używa tego samego rozkładu GTFS co DES, zachowuje rzeczywiste czasy raportów GPS i wybiera po jednej próbce na pojazd na 30 s oraz próbki przy zmianach kursu i dłuższych przerwach. Warstwy pokazują dobę obsługi 06.11.2026 i wspólne współrzędne. GPS zawiera obserwacje ze 155 linii. Suwak sceny porównawczej obejmuje zakres zarejestrowanych obserwacji GPS. Wspólny czas pozwala porównać ruch na mapie, a pojazdy pozostają niezależne w obu warstwach.
+
+Pełny replay DES obejmuje 158 linii. Do szybszego pokazu można wskazać w polu `Positions File` sceny `BusReplayDesCity` jedno z czterech osobnych okien z katalogu `replay-v1/windows`. Plik `.meta.json` musi leżeć obok wybranego JSONL. [Raport pomiarów](../benchmarks/m6-unity-startup.json).
 
 `--stage fetch` pobiera tylko rastry; `--stage export --resume` wykorzystuje istniejące źródła. `--tile 0_0` można podać wielokrotnie do prób częściowych: ich wynik pozostaje w katalogu roboczym, bez zastępowania pełnego `city.json`. `--stage check` sprawdza SHA plików i pokrycie już opublikowanej paczki, bez połączenia z WCS. `--resume` porównuje konfigurację, snapshot PBF, treść sieci, źródeł, kod eksportera i wersje bibliotek; zmiana zależności nie może po cichu zachować starych profili mostów. Źródłowy PBF jest potrzebny do ponownego eksportu, ale nie do odtwarzania gotowej paczki.
 

@@ -31,6 +31,26 @@ Zasady:
 
 ---
 
+## 2026-11-08 - osobne sceny DES i GPS z DES dla całego Krakowa (M6, #85)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj miejskie sceny DES i porównanie GPS`.
+
+Zrobione:
+
+- Dodano `BusReplayDesCity` i `BusReplayComparisonCity` z domyślną lokalną paczką `m6_city`. Skrypt przygotowania paczki sprawdza zgodność skrótów DES, sieci i rozkładu, a GPS eksportuje dla tej samej doby i osi czasu.
+- GPS ma 965 678 próbek dla 596 pojazdów ze 155 linii. DES ma 572 trajektorie bloków dla 158 linii. W porównaniu suwak korzysta z zakresu GPS, tak jak w scenie dla linii 179.
+
+Sprawdzone:
+
+- Obie sceny uruchomiono w Play w lokalnym edytorze 6000.6.6f1. DES wczytał 572 trajektorie w 25,98 s. Scena porównawcza wczytała obie floty bez pominiętych wierszy w 40,47 s. Obie sceny przesuwały czas, a w porównaniu każdą warstwę dało się ukryć niezależnie, z zachowaniem pozycji zegara.
+- Przeszło 20 testów eksportu obserwacji i replayu DES oraz kontrola Ruff. [Instrukcja scen](unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta).
+
+Otwarte / dalej:
+
+- Pomiar startu dotyczy jednego uruchomienia każdej sceny w otwartym edytorze. Pliki źródłowe i paczka replayu są lokalne.
+
 ## 2026-11-08 - dodatkowa ocena pilotażu chronologicznego (M6)
 
 **Kto:** Kacper Lipiec
