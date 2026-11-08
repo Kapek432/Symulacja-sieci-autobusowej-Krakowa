@@ -1,0 +1,49 @@
+{
+  "training_snapshot": "data/processed/validation/m4-scaleout-support-v1",
+  "training_snapshot_sha256": "ab4e16332ac92a3c9d4fe02b65d7b8516fe0b26b25abcbee89c234af067ec2ec",
+  "training_days": [
+    "2026-10-05",
+    "2026-10-07",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13"
+  ],
+  "registry": "data/processed/validation/m4-scaleout-v2/registries/batch-017",
+  "registry_sha256": "6804a220a712dee4261f3b268056075dab28ea50a7a693c4998bf7f43efc7954",
+  "observed_manifest_hash": "5f5acf3f0d1ea37d",
+  "code_commit": "6c065567d8cffbef568d7fa46aa01af038c8f2e7",
+  "config_sha256": "db90dc15981ae37cec6757ba67988746a1dda62dcf10eb30ce31a9ceadc116e4",
+  "final_evaluation": {
+    "2026-10-28": {
+      "events_sha256": "484a1754e262f49e87ba50d14c55311d1dbb9d21c1ff6f618be77a389f4c48c5",
+      "gtfs": "GTFS_KRK_A_20261030_094409.zip",
+      "gtfs_sha256": "350b04a50f0f74853606614b2a972af94968daea3ee2a930cfc558f075f4dec9"
+    },
+    "2026-10-29": {
+      "events_sha256": "7a242074aae90270e28efb18ae82afff1cc8cd416f802db26f84647cfbceb3bb",
+      "gtfs": "GTFS_KRK_A_20261030_094409.zip",
+      "gtfs_sha256": "350b04a50f0f74853606614b2a972af94968daea3ee2a930cfc558f075f4dec9"
+    },
+    "2026-10-30": {
+      "events_sha256": "9212673e4bcb832cf8b176895b2cdd24a2b616a3bfcd6cd8e6f3b7e75f1fa27d",
+      "gtfs": "GTFS_KRK_A_20261030_094409.zip",
+      "gtfs_sha256": "350b04a50f0f74853606614b2a972af94968daea3ee2a930cfc558f075f4dec9"
+    },
+    "2026-11-03": {
+      "events_sha256": "c2f828ea4d4e15a1978bd6b7a174d44b6cebd7d0778f373bd2a59f745bb0ffbd",
+      "gtfs": "GTFS_KRK_A_20261103_094757.zip",
+      "gtfs_sha256": "4a3056f32001a4f715dd1016d4bc834a118ef1d5612136b39a83a263bf817cad"
+    },
+    "2026-11-04": {
+      "events_sha256": "70e0e5aa0e0dca7d639d4c860568ebe3e1f8aac5eb9e31d47046c6b215fb7a34",
+      "gtfs": "GTFS_KRK_A_20261106_155300.zip",
+      "gtfs_sha256": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef"
+    }
+  },
+  "baseline_diagnostic_only": "2026-11-06",
+  "routes": [
+    "195",
+    "513",
+    "301"
+  ]
+}

@@ -10,7 +10,8 @@
 ## Instrukcje i wyniki
 
 - [Model i eksperymenty](model/README.md) - kalibracja, walidacja, scenariusze i wariant chronologiczny.
-- [Wyniki badań](results/README.md) - podsumowania M3, M4 i M5.
+- [Matematyka projektu od podstaw](model/MATEMATYKA_PROJEKTU.md) - obszerny przewodnik po danych, równaniach, kalibracji, walidacji, scenariuszach i geometrii wizualizacji, z przykładami oraz odnośnikami do kodu.
+- [Wyniki badań](results/README.md) - podsumowania M3-M6.
 - [Dane przestrzenne](data/README.md) - pozyskiwanie NMT i ortofotomapy.
 - [Unity](unity/README.md) - eksport, sceny, modele, budynki, odtwarzanie i wydajność.
 - [Raport](raport/README.md) - robocze źródła LaTeX i generowanie wyników.

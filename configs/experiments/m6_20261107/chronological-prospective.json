@@ -1,0 +1,52 @@
+{
+  "routes": [
+    "195",
+    "301",
+    "610"
+  ],
+  "training_days": [
+    "2026-10-05",
+    "2026-10-07",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13"
+  ],
+  "seeds": [
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010,
+    1111,
+    1212,
+    1313
+  ],
+  "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af",
+  "fit_report_sha256": "5dbf96da6f3c109f6ed8e7992aa330037b4fde945451649b911b01b2cc157031",
+  "min_travel_s": 1.0,
+  "period_bins_hour": [
+    0,
+    6,
+    10,
+    15,
+    19,
+    24
+  ],
+  "min_arrivals_per_slice": 30,
+  "kind": "prospective_out_of_time",
+  "eligible_from_service_date": "2026-11-09",
+  "cohort": "First five complete ordinary weekdays and first two complete ordinary weekend days, determined by the quality ledger before scoring.",
+  "sample_unit": "service day; equal weight across days and paired seeds, by line",
+  "metrics": [
+    "MAE in seconds",
+    "absolute error of the 90th percentile of absolute delay",
+    "absolute error of the median absolute delay"
+  ],
+  "line_610_min_observed_trips": 30,
+  "line_610_min_observed_service_days": 3,
+  "line_610_below_minimum": "Report as exploratory; wait for additional complete eligible days before interpreting results.",
+  "code_commit": "6c065567d8cffbef568d7fa46aa01af038c8f2e7",
+  "evaluator_sha256": "4bc44397db3fd74a54480b8a4b3967b248e86ab7b09009f7af9fe362c0af6d67"
+}

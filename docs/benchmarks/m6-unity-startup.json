@@ -1,0 +1,121 @@
+{
+  "unity_version": "6000.6.6f1",
+  "scene": "BusReplayCity",
+  "scope": "Jedna próba startu w otwartym edytorze na paczkę. Klatki mierzone po ustabilizowaniu mapy.",
+  "full": {
+    "startup_ms": 25530,
+    "run_id": "2026-11-06_city_m6_preview_simpy_s0",
+    "tracks": 572,
+    "skipped": 0,
+    "frame_count": 180,
+    "focused_frames": 180,
+    "frame_median_ms": 5.333538632839918,
+    "frame_p95_ms": 6.208163220435381,
+    "frame_max_ms": 29.16296012699604,
+    "width": 3456,
+    "height": 1826,
+    "buildings_visible": true,
+    "seeks": [
+      {
+        "fraction": 0.15,
+        "actual": 0.1499999999990059,
+        "ms": 6.322900000000001,
+        "visible": 425,
+        "rendered": 30
+      },
+      {
+        "fraction": 0.3,
+        "actual": 0.30000000000049704,
+        "ms": 3.7229,
+        "visible": 479,
+        "rendered": 43
+      },
+      {
+        "fraction": 0.5,
+        "actual": 0.5,
+        "ms": 4.2497,
+        "visible": 458,
+        "rendered": 39
+      },
+      {
+        "fraction": 0.75,
+        "actual": 0.75,
+        "ms": 2.4723,
+        "visible": 214,
+        "rendered": 14
+      },
+      {
+        "fraction": 0.95,
+        "actual": 0.9499999999995029,
+        "ms": 0.7425,
+        "visible": 14,
+        "rendered": 3
+      },
+      {
+        "fraction": 0.35,
+        "actual": 0.35000000000099407,
+        "ms": 2.21,
+        "visible": 471,
+        "rendered": 39
+      }
+    ]
+  },
+  "largest_window": {
+    "startup_ms": 12727,
+    "run_id": "2026-11-06_city_m6_preview_simpy_s0_part_2",
+    "tracks": 542,
+    "skipped": 0,
+    "frame_count": 180,
+    "focused_frames": 180,
+    "frame_median_ms": 4.884084686636925,
+    "frame_p95_ms": 5.320960655808449,
+    "frame_max_ms": 5.893622525036335,
+    "width": 3456,
+    "height": 1826,
+    "buildings_visible": true,
+    "seeks": [
+      {
+        "fraction": 0.15,
+        "actual": 0.14999999999654634,
+        "ms": 2.5633,
+        "visible": 473,
+        "rendered": 25
+      },
+      {
+        "fraction": 0.3,
+        "actual": 0.3000000000029603,
+        "ms": 2.3262,
+        "visible": 472,
+        "rendered": 25
+      },
+      {
+        "fraction": 0.5,
+        "actual": 0.4999999999950662,
+        "ms": 1.6796,
+        "visible": 482,
+        "rendered": 25
+      },
+      {
+        "fraction": 0.75,
+        "actual": 0.7500000000024669,
+        "ms": 1.857,
+        "visible": 468,
+        "rendered": 18
+      },
+      {
+        "fraction": 0.95,
+        "actual": 0.9500000000044404,
+        "ms": 1.9906000000000001,
+        "visible": 459,
+        "rendered": 15
+      },
+      {
+        "fraction": 0.35,
+        "actual": 0.3499999999985199,
+        "ms": 1.8647,
+        "visible": 482,
+        "rendered": 25
+      }
+    ]
+  }
+}

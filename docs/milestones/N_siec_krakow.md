@@ -20,14 +20,18 @@ Linie z `n` poniżej progu: nadal mają rekord; część parametrów z grupy (np
 1. [x] Pilot **179** (oba kierunki) — zweryfikowany indywidualny fit 64 prób.
 2. [x] Korytarz: **169, 174, 173, 144, 124 i 608** — batch M4 ukończony.
 3. [x] Walidacyjne: **194, 494, 139, 138, 123 i 704** — ukończone po freeze M3 F.
-4. [ ] Pozostałe linie malejąco po liczbie zdarzeń w dniach roboczych
-5. [ ] Domknięcie: coverage **100%** aktywnych `route_id` z GTFS dnia
+4. [x] Pozostałe linie spełniające próg, malejąco po liczbie zdarzeń w dniach roboczych
+5. [x] Jawny status **100%** aktywnych `route_id` z GTFS dnia, w tym przyczyny zastosowania parametrów grupowych
 
 Decyzja M3 F (18.10.2026): zachowujemy linię 704 jako odłożony przypadek porównawczy i przesuwamy ją do batcha 3. Wszystkie sześć linii ma zamrożone prognozy oraz flagę `lol_frozen` w `configs/calib/loo_freeze.yaml`. Publiczne polecenia odmawiają kalibracji bez zgodnego zamrożenia. Testowe uruchomienie dla linii 179 jest ukończone; następny etap toru N to pełny batch korytarza.
 
 Stan M4 (20.10.2026): `m4-scaleout-v2` ukończył korytarz, batch 3 i ranking do 27 indywidualnych modeli, pokrywających 50,36% dobrych przyjazdów calib. Rejestr: `data/processed/validation/m4-scaleout-v2/registries/batch-017`; `coverage.csv`, `outcomes.csv` i `result.json` zachowują wynik. Global/groups i oryginalne LOO pozostają bez zmian. Pełna doba smoke obejmuje 27 lokalnych i 133 grupowe modele; 100% kalibracji nadal należy do M6.
 
 Stan 27.10.2026 (#22, #23): kolejka `scaleout_run` uruchamia partie równolegle (`--route-jobs N|auto`) z wynikiem niezależnym od liczby jobów, zapisuje awarie w `failures.jsonl` i ponawia nieudane linie przez `--resume --retry-failed` w uproszczonej przestrzeni z warm-startem. Pomiary maszyny referencyjnej: `docs/benchmarks/city_profile_2026-10-27.json`, `docs/benchmarks/queue_determinism_2026-10-27.json`; instrukcja w `docs/model/WALIDACJA.md`. Migawkę zgodną z rejestrem można odtworzyć lokalnie (tamże). Faktyczny batch pozostałych linii należy do #24.
+
+Pierwsza partia M6 (07.11.2026, #24): ukończono dopasowania linii 195, 513 i 301. Rejestr kandydujący ma 30 modeli indywidualnych i pokrywa 54,11% dobrych przyjazdów treningowych. Wśród aktywnych linii z 06.11 kolejne 116 spełnia próg kalibracji. Do końcowej oceny odłożono 28-30.10 i 03-04.11. Szczegóły w [dzienniku](../DZIENNIK.md#2026-11-07---pierwsza-partia-kalibracji-całej-sieci-m6-24).
+
+Wynik M6 (07.11.2026, #24 i #25): następne 39 partii zakończyło 116 dopasowań. Dzień 06.11 ma 146 linii z własnym modelem, 10 poniżej progu i 2 bez dobrych przyjazdów treningowych. Indywidualne modele obejmują 99,71% dobrych przyjazdów treningowych. Ocena na odłożonych dniach wskazuje większy błąd przyjazdów, więc rozszerzony rejestr pozostaje kandydatem. Szczegóły w [dzienniku](../DZIENNIK.md#2026-11-07---kalibracja-i-walidacja-całej-sieci-autobusowej-m6-24-i-25).
 
 ## Backlog
 
@@ -63,7 +67,7 @@ Stan 27.10.2026 (#22, #23): kolejka `scaleout_run` uruchamia partie równolegle 
 
 - [x] Pełna doba city z rozszerzonym rejestrem, zdarzenia i diagnostyka zapisane
 - [ ] Sanity: liczba kursów / pojazdów w sim vs rząd wielkości z observed
-- [ ] Eksport downsamplowany pod Unity/pydeck (nie pełny dump wszystkich pozycji co 1 s, jeśli zabija dysk)
+- [x] Eksport zdarzeń przystankowych i replay z próbkami do 90 s oraz uproszczoną geometrią. Replay demonstracyjny używa wariantu chronologicznego.
 
 ### E. Jakość coverage (przed Done M6)
 
