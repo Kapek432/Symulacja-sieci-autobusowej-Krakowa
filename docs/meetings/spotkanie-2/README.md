@@ -1,0 +1,76 @@
+# Symulacja sieci autobusowej Krakowa
+
+## Drugie spotkanie projektowe
+
+Na poprzednim spotkaniu pokazaliśmy model propagacji opóźnień i porównanie obserwacji z symulacją na linii 179. Od tego czasu uruchomiliśmy model dla całej sieci autobusowej, porównaliśmy skutki incydentów w sześciu lokalizacjach i sprawdziliśmy pomysł nowej linii przez Miasteczko Studenckie AGH do TAURON Areny. [Materiał z poprzedniego spotkania](../2026-10-30/README.md)
+
+## 1. Od linii 179 do całej sieci
+
+Symulacja zdarzeń dyskretnych (DES) objęła dobę obsługi 6 listopada 2026 r., **158 linii i 10 292 kursy** w 572 obiegach pojazdów. Obieg łączy kolejne kursy zaplanowane dla tego samego pojazdu. Dzięki temu model może przenieść opóźnienie z końca jednego kursu na początek następnego. W scenie miejskiej koła oznaczają obserwacje GPS, a romby pozycje z symulacji. Obie warstwy mają wspólny zegar. [Wyniki całej sieci](../../results/WYNIKI_M6.md)
+
+O 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 481 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 252 w DES**.
+
+Sprawdziliśmy też, czy wiele autobusów odpada przy dopasowaniu GPS do rozkładu. Raporty GPS z dwóch minut przed pomiarem dotyczyły **374 pojazdów**, z których **372** udało się przypisać do kursów w rozkładzie na ten dzień.
+
+Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+14,1 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach. [Audyt GPS i DES](../../results/M6_AUDYT_LICZNIKOW.md)
+
+## 2. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
+
+Wzięliśmy rozkład autobusów z **6 listopada 2026 r.** i wybraliśmy sześć ruchliwych odcinków między kolejnymi przystankami. Każdy odcinek badaliśmy osobno, tylko w kierunku wskazanym strzałką. Na przykład między **Muzeum Narodowym a Jubilatem** w badanym oknie rozkład przewidywał 35 kursów 16 linii, w tym 179.
+
+Poniżej są linie z przejazdem zaplanowanym na danym odcinku między 16:30 a 17:00.
+
+- **Muzeum Narodowe -> Jubilat** (35 kursów). Linie 124, 144, 164, 169, 173, 179, 194, 300, 301, 304, 310, 469, 494, 503, 513, 708.
+- **Rondo Grunwaldzkie -> Konopnickiej** (24 kursy). Linie 124, 144, 164, 169, 173, 179, 194, 300, 494, 708.
+- **Plac Inwalidów -> AGH / UR** (24 kursy). Linie 124, 169, 179, 192, 301, 304, 307, 469, 503, 513, 708.
+- **Góra Borkowska -> Borek Fałęcki** (14 kursów). Linie 121, 175, 191, 204, 214, 215, 225, 235, 245, 254, 265, 275, 293, 475.
+- **Nowy Kleparz -> Radio Kraków** (14 kursów). Linie 124, 139, 169, 179, 192, 199, 469.
+- **Rondo Ofiar Katynia -> Bronowice SKA** (13 kursów). Linie 120, 173, 210, 230, 238, 248, 278, 288, 310, 572.
+
+Na jednym odcinku naraz symulowaliśmy utrudnienie. Dla autobusów, które według rozkładu miały wjechać na ten odcinek między 16:30 a 17:00, dodaliśmy w modelu pięć minut jazdy. Dla każdego odcinka zrobiliśmy 30 prób. W każdej porównaliśmy wersję z utrudnieniem i bez niego, przy tym samym rozkładzie i tych samych losowo wygenerowanych warunkach. Kurs uznawaliśmy za dotknięty, jeśli autobus na choć jednym przystanku przyjechał co najmniej minutę później niż w wersji bez utrudnienia.
+
+![Mapa sześciu lokalizacji oraz ranking według liczby kursów dotkniętych pośrednio](../../figures/m6/disruption-map.png)
+
+Na odcinkach **Rondo Grunwaldzkie -> Konopnickiej** i **Plac Inwalidów -> AGH / UR** utrudnienie objęło po 24 kursy. Różnica pojawiła się później. Gdy autobus kończy kurs spóźniony, może też później zacząć następny. W każdej próbie policzyliśmy, ile takich dalszych kursów miało co najmniej minutę dodatkowego opóźnienia. Średnia z 30 prób wyniosła **10,3 kursu na próbę** po utrudnieniu na pierwszym odcinku i **4,3 kursu na próbę** po utrudnieniu na drugim.
+
+Najwięcej dalszych kursów ucierpiało po utrudnieniu na odcinku **Muzeum Narodowe -> Jubilat**, średnio **13,8 kursu na próbę**. W Unity pokazujemy ten sam moment w dwóch wersjach, z utrudnieniem i bez niego. Wynik dotyczy rozkładu z 6 listopada i utrudnienia między 16:30 a 17:00. W obu wersjach autobusy miały te same trasy i kolejność kursów. [Pełny ranking i założenia](../../results/M6_MAPA_ZAKLOCEN.md)
+
+## 3. Czy nowa linia ułatwiłaby dojazd do Areny?
+
+Po poprzednim spotkaniu sprawdziliśmy pomysł uruchomienia nowej linii. Wybraliśmy trasę z pętli przy Przybyszewskiego przez **Miasteczko Studenckie AGH do TAURON Areny Kraków**. Chcieliśmy zobaczyć, czy pasażer dotarłby szybciej po dodaniu tej linii, czy po dołożeniu kursów na istniejących liniach **139 i 124**. W Unity można prześledzić trasę w obu kierunkach i zobaczyć przejazdy przy odjazdach co 15 lub 20 minut. Niebieski kolor wskazuje miejsca, w których trzeba jeszcze sprawdzić przebieg trasy lub możliwość przejazdu. [Scena Unity i opis trasy](../../unity/UNITY_S6.md)
+
+![Przebieg hipotetycznej linii w Unity](../../figures/s84/s6-widok-trasy.jpg)
+
+[Schemat przystanków i obu kierunków](../../figures/s6/wybrana-trasa.png)
+
+### Jak liczyliśmy dojście i przesiadki?
+
+Czas podróży liczyliśmy od drzwi Klubu Studio do wejścia nr 1 Areny, a w drugą stronę od Areny do Klubu Studio. Żeby sprawdzić, ile zajmuje marsz, z danych OpenStreetMap zbudowaliśmy graf pieszy, czyli sieć połączonych chodników, ścieżek i przejść. Do tej sieci podłączyliśmy wejścia do obu budynków, przystanki autobusowe i perony tramwajowe. Dzięki temu program liczył marsz po ścieżkach zamiast mierzyć odległość w linii prostej. Przy sprawdzaniu dojść ważne było, po której stronie ulicy jest przystanek i na którym poziomie leży peron.
+
+Z dwóch przystanków przy Miasteczku do Klubu Studio przyjęliśmy po około dwie minuty marszu na podstawie lokalnego sprawdzenia. Z wejścia nr 1 Areny dojście prowadziliśmy chodnikiem zapisanym w OpenStreetMap. Ten sam graf pieszy i te same punkty startu i celu stosowaliśmy we wszystkich porównywanych ofertach danego dnia. [Jak sprawdziliśmy graf pieszy](../../audits/S83_DOJSCIA_I_PUNKTY.md#odbiór-grafu-użytego-w-porównaniu)
+
+![Mapa kontrolna położenia Klubu Studio i wejścia nr 1 do Areny](../../figures/s83-inputs/wejscia-osm.png)
+
+### Co wyszło?
+
+Sprawdziliśmy **864 podróże** w obu kierunkach przez trzy dni, rozpoczynając je co pięć minut. Dla tej samej godziny porównywaliśmy dotychczasowy rozkład, rozkład z nową linią co 15 minut i rozkład z dodatkowymi kursami 139 i 124. Do czasu podróży wliczaliśmy marsz, czekanie, jazdę autobusem lub tramwajem i przesiadki. [Zakres porównania](../../audits/S83_WYNIKI.md#zakres)
+
+- **Nowa linia** skróciła podróż względem dotychczasowej oferty w **339 z 864 przypadków (39,2%)**.
+- **Dodatkowe kursy 139 i 124** skróciły podróż w **72 z 864 przypadków (8,3%)**.
+- W obu wariantach środkowy wynik po uporządkowaniu zmian czasu podróży wyniósł **0 min**. Zysk zależał od godziny wyjścia.
+
+Porównaliśmy warianty o podobnym koszcie obsługi. Nowa linia zajmowała **82,39 godziny pracy pojazdów dziennie**, a dodatkowe kursy 139 i 124 **82,86 godziny**. W obu liczbach uwzględniliśmy przerwy w obiegach.
+
+![Koszt obsługi nowej linii i dodatkowych kursów 139 i 124 dla odjazdów co 10, 15 i 20 minut](../../figures/s6/koszt-oferty.png)
+
+### Jak godzina wyjścia zmienia czas podróży?
+
+Poniższe wykresy pokazują jeden dzień, **6 października 2026 r.**, i jeden kierunek, z Klubu Studio do wejścia nr 1 Areny. Obejmują 144 momenty wyjścia, od 07:00 do 18:55 co pięć minut, identyczne w każdym z trzech wariantów. Pierwszy wykres pokazuje całkowity czas podróży, a drugi średni czas marszu, czekania i jazdy. Tego dnia w wariancie nowej linii pasażerowie spędzali średnio mniej czasu na marszu i czekaniu, ale więcej w pojazdach.
+
+![Porównanie całkowitego czasu podróży w zależności od godziny wyjścia](../../figures/s83/studio-arena-czas-podrozy.png)
+
+![Średni czas marszu, czekania i jazdy w każdym wariancie](../../figures/s83/studio-arena-skladniki-czasu.png)
+
+**Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu. [Przebieg podróży i rozbicie czasu](../../audits/S83_WYNIKI.md#przykład-podróży)
+
+Dodatkowe wykresy pokazują [czas oczekiwania przy różnej częstotliwości nowej linii](../../figures/s6/oczekiwanie-nowej-linii.png) oraz [zmianę czasu oczekiwania na wspólnych fragmentach tras](../../figures/s6/wspolne-relacje.png).

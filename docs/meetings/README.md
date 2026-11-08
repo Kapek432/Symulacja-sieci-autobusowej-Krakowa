@@ -5,4 +5,9 @@
 - [Materiał dla prowadzącego](2026-10-30/README.md).
 - [Wewnętrzny konspekt prezentującego](2026-10-30/KONSPEKT.md).
 
+## Drugie spotkanie projektowe
+
+- [Materiał dla prowadzącego](spotkanie-2/README.md).
+- [Konspekt prezentującego na 10 minut](spotkanie-2/KONSPEKT.md).
+
 Powrót do [indeksu dokumentacji](../README.md).
