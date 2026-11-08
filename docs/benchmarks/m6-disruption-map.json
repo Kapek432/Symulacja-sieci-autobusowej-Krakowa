@@ -1,0 +1,342 @@
+{
+  "protocol_sha256": "f4a7024b8a268ac0266f1345e378fd67d6f7665703198f2e14d5584ab646ad7a",
+  "ranking": [
+    {
+      "id": "P1",
+      "from_stop": "12940",
+      "to_stop": "12967",
+      "from_name": "Muzeum Narodowe",
+      "to_name": "Jubilat",
+      "passages": 35,
+      "routes": 16,
+      "x": -809.45,
+      "z": -482.04999999999995,
+      "metrics": {
+        "direct_trips": [
+          35.0,
+          35.0,
+          35.0
+        ],
+        "downstream_trips": [
+          13.833333333333334,
+          12.933333333333334,
+          14.766666666666667
+        ],
+        "affected_routes": [
+          16.0,
+          16.0,
+          16.0
+        ],
+        "downstream_routes": [
+          7.0,
+          6.666666666666667,
+          7.333333333333333
+        ],
+        "terminal_extra_s": [
+          13742.961831599801,
+          13447.937091937547,
+          14039.71465748652
+        ],
+        "last_impact_after_end_s": [
+          9375.310416317527,
+          8907.79068403572,
+          9947.89188908702
+        ],
+        "affected_block_ends": [
+          3.1666666666666665,
+          2.9,
+          3.433333333333333
+        ],
+        "impact_after_midnight": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "P3",
+      "from_stop": "13178",
+      "to_stop": "10560",
+      "from_name": "Rondo Grunwaldzkie",
+      "to_name": "Konopnickiej",
+      "passages": 24,
+      "routes": 10,
+      "x": -456.15,
+      "z": -1167.55,
+      "metrics": {
+        "direct_trips": [
+          24.0,
+          24.0,
+          24.0
+        ],
+        "downstream_trips": [
+          10.266666666666667,
+          9.033333333333333,
+          11.633333333333333
+        ],
+        "affected_routes": [
+          10.133333333333333,
+          10.033333333333333,
+          10.266666666666667
+        ],
+        "downstream_routes": [
+          5.0,
+          4.466666666666667,
+          5.6
+        ],
+        "terminal_extra_s": [
+          9439.01437561523,
+          9124.103103760988,
+          9782.316784246035
+        ],
+        "last_impact_after_end_s": [
+          8588.82555167098,
+          8033.472985582252,
+          9166.018328726934
+        ],
+        "affected_block_ends": [
+          1.1,
+          0.8,
+          1.4333333333333333
+        ],
+        "impact_after_midnight": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "P6",
+      "from_stop": "7360",
+      "to_stop": "13534",
+      "from_name": "Rondo Ofiar Katynia",
+      "to_name": "Bronowice SKA",
+      "passages": 13,
+      "routes": 10,
+      "x": -3318.95,
+      "z": 2489.1,
+      "metrics": {
+        "direct_trips": [
+          13.0,
+          13.0,
+          13.0
+        ],
+        "downstream_trips": [
+          6.433333333333334,
+          5.7,
+          7.2
+        ],
+        "affected_routes": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "downstream_routes": [
+          3.566666666666667,
+          3.299166666666667,
+          3.8
+        ],
+        "terminal_extra_s": [
+          5465.885036220902,
+          5267.4146030454185,
+          5685.138153194302
+        ],
+        "last_impact_after_end_s": [
+          8040.760577734668,
+          6801.714656415296,
+          9609.427997277564
+        ],
+        "affected_block_ends": [
+          0.5333333333333333,
+          0.36666666666666664,
+          0.7
+        ],
+        "impact_after_midnight": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "P2",
+      "from_stop": "9916",
+      "to_stop": "12307",
+      "from_name": "Plac Inwalidów",
+      "to_name": "AGH / UR",
+      "passages": 24,
+      "routes": 11,
+      "x": -912.3,
+      "z": 458.15000000000003,
+      "metrics": {
+        "direct_trips": [
+          24.0,
+          24.0,
+          24.0
+        ],
+        "downstream_trips": [
+          4.333333333333333,
+          3.9,
+          4.766666666666667
+        ],
+        "affected_routes": [
+          11.0,
+          11.0,
+          11.0
+        ],
+        "downstream_routes": [
+          2.6333333333333333,
+          2.3666666666666667,
+          2.933333333333333
+        ],
+        "terminal_extra_s": [
+          8216.586396574095,
+          8096.614875970794,
+          8340.31494626598
+        ],
+        "last_impact_after_end_s": [
+          8690.494890687114,
+          8522.001299034433,
+          8851.235334528066
+        ],
+        "affected_block_ends": [
+          2.7,
+          2.5,
+          2.8666666666666667
+        ],
+        "impact_after_midnight": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "P5",
+      "from_stop": "7430",
+      "to_stop": "14166",
+      "from_name": "Nowy Kleparz",
+      "to_name": "Radio Kraków",
+      "passages": 14,
+      "routes": 7,
+      "x": -366.9,
+      "z": 1230.9,
+      "metrics": {
+        "direct_trips": [
+          14.0,
+          14.0,
+          14.0
+        ],
+        "downstream_trips": [
+          2.6666666666666665,
+          2.433333333333333,
+          2.9
+        ],
+        "affected_routes": [
+          7.0,
+          7.0,
+          7.0
+        ],
+        "downstream_routes": [
+          1.4666666666666666,
+          1.3,
+          1.6333333333333333
+        ],
+        "terminal_extra_s": [
+          4912.140031457838,
+          4863.828794033695,
+          4962.851902530396
+        ],
+        "last_impact_after_end_s": [
+          6247.5231584503545,
+          5764.068036131537,
+          6811.801835105537
+        ],
+        "affected_block_ends": [
+          1.6666666666666667,
+          1.4333333333333333,
+          1.9
+        ],
+        "impact_after_midnight": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "P4",
+      "from_stop": "8523",
+      "to_stop": "13062",
+      "from_name": "Góra Borkowska",
+      "to_name": "Borek Fałęcki",
+      "passages": 14,
+      "routes": 14,
+      "x": -806.6,
+      "z": -5821.05,
+      "metrics": {
+        "direct_trips": [
+          14.0,
+          14.0,
+          14.0
+        ],
+        "downstream_trips": [
+          1.2666666666666666,
+          1.0666666666666667,
+          1.5
+        ],
+        "affected_routes": [
+          14.0,
+          14.0,
+          14.0
+        ],
+        "downstream_routes": [
+          1.1666666666666667,
+          1.0333333333333334,
+          1.3
+        ],
+        "terminal_extra_s": [
+          4526.203826294056,
+          4498.8340024362915,
+          4558.451084366763
+        ],
+        "last_impact_after_end_s": [
+          7557.954886507404,
+          7397.77955404221,
+          7719.393345597084
+        ],
+        "affected_block_ends": [
+          0.1,
+          0.0,
+          0.23333333333333334
+        ],
+        "impact_after_midnight": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "demo": {
+    "location": "P1",
+    "blocks": 35,
+    "seed": 0,
+    "control": {
+      "rows": 80448,
+      "vehicles": 35,
+      "accepted_trips": 556,
+      "t_min": 1793932187.849974,
+      "t_max": 1794009390.5586555
+    },
+    "incident": {
+      "rows": 80454,
+      "vehicles": 35,
+      "accepted_trips": 556,
+      "t_min": 1793932187.849974,
+      "t_max": 1794009390.5586555
+    }
+  }
+}

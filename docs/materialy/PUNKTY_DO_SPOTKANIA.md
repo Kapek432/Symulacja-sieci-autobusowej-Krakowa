@@ -1,6 +1,6 @@
 # Punkty do wykorzystania w materiale na kolejne spotkanie
 
-Stan zestawienia: 07.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
+Stan zestawienia: 08.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
 
 ## Postęp od poprzedniego spotkania
 
@@ -85,6 +85,17 @@ Stan zestawienia: 07.11.2026. Dokument zbiera wyniki i odnośniki, które można
 - Pokaz odtwarza jedną replikację z 14.10.2026. Porównanie pasażerskie obejmuje trzy dni i ma osobne wyniki. Geometria, model pojazdu i oznaczenia służą demonstracji scenariusza, a rzeczywisty przejazd i dostępność miejsca postoju wymagają potwierdzenia.
 
 [Zrzut całej trasy](../figures/s84/s6-widok-trasy.jpg) · [Ortofotomapa przy Miasteczku AGH](../figures/s84/s6-miasteczko-ortofoto.jpg).
+
+## Cała sieć autobusowa w Unity i porównanie GPS z DES
+
+- [Symulacja całej sieci](../results/WYNIKI_M6.md) obejmuje 158 linii i 10 292 kursy. Osobne sceny `BusReplayDesCity` i `BusReplayComparisonCity` pokazują pełny DES albo jego zestawienie z GPS na wspólnym zegarze. [Instrukcja scen](../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta).
+- Przykład o 11:58:04: w scenie 322 GPS i 481 DES, z czego bez flagi postoju 250 i 252. Spośród 374 raportujących ID GPS do rozkładu i doby dopasowano 372. Różnica liczników wynikała w tej chwili głównie z pozycji oznaczonych jako postoje, które źródła wyznaczają inaczej. [Wykres całej doby i metodyka](../results/M6_AUDYT_LICZNIKOW.md).
+- Osobne porównanie na tych samych kursach: dla 123 450 sparowanych odcinków mediana różnicy DES minus GPS wyniosła +14,1 s. Wynik dotyczy jednej doby, demonstracyjnego przebiegu DES i podzbioru odcinków z dobrymi obserwacjami.
+
+## Gdzie zakłócenie najbardziej rozchodzi się po obiegach
+
+- [Mapa i ranking sześciu lokalizacji](../results/M6_MAPA_ZAKLOCEN.md) porównują po 30 sparowanych symulacji z dawką +5 min w oknie 16:30-17:00. W badanym zestawie najwięcej kursów pośrednio dotknął odcinek Muzeum Narodowe → Jubilat, średnio 13,8 na replikację przy progu 60 s.
+- W scenie `BusReplayCityIncident` można przełączyć kontrolę i incydent o 16:42 na wspólnym zegarze. Pokaz używa 35 bloków z jednego przebiegu. Ranking obejmuje całą sieć modelową.
 
 ## Tematy do uzupełnienia przed finalnym materiałem
 
