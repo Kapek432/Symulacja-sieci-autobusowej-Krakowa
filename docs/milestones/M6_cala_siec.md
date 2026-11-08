@@ -25,6 +25,7 @@ Wynik (07.11.2026, #24 i #25): rozszerzony rejestr objął całą dobę 06.11 i 
 - [x] Replay dnia z przewijaniem, pauzą i przyspieszeniem sprawdzony w `BusReplayCity`; osobne okna do szybszego ładowania
 - [x] Porównanie GPS i DES całej sieci w osobnej scenie `BusReplayComparisonCity`
 - [x] [Instrukcja uruchomienia scen DES i porównawczej](../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
+- [x] [Audyt liczników GPS i DES dla doby 06.11.2026](../results/M6_AUDYT_LICZNIKOW.md) (#86): raporty GPS, trajektorie, filtr terenu, postoje i czasy na wspólnych kursach.
 - [ ] Budynki w bbox (korytarz lub centrum) — po działającym replayu
 - [ ] Opcjonalnie: przełączanie `run_id` scenariusza
 
@@ -32,6 +33,7 @@ Szczegóły: [U_unity_mcp.md](U_unity_mcp.md).
 
 ### C. Wizualizacje podstawowe
 
+- [x] [Mapa podatności sieci na zakłócenia](../results/M6_MAPA_ZAKLOCEN.md) (#87), ranking sześciu odcinków z niepewnością i osobny pokaz sparowanych wariantów w Unity.
 - [ ] Mapa sieci (city lub gęsty subset) — kolor opóźnienia
 - [ ] Marey obs vs sim (pilot + 1–2 inne linie)
 - [ ] Heatmapa kontagionu (korytarz; opcjonalnie hotspoty city)

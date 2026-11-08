@@ -31,6 +31,52 @@ Zasady:
 
 ---
 
+## 2026-11-08 - mapa podatności sieci na zakłócenia (M6, #87)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj audyt GPS i mapę zakłóceń sieci`.
+
+Zrobione:
+
+- Zamrożono wybór sześciu skierowanych odcinków z planu GTFS, policzono 180 sparowanych porównań, zapisano [mapę, ranking i ograniczenia](results/M6_MAPA_ZAKLOCEN.md) i dodano pokaz w Unity.
+
+Decyzje:
+
+- Ranking porządkuje średnią liczbę dalszych kursów z opóźnieniem co najmniej 60 s. Najwyższy wynik w tej dobie i oknie dał Muzeum Narodowe → Jubilat, średnio 13,8 kursów pośrednich.
+
+Sprawdzone:
+
+- Kontrola z ziarnem 0 odtworzyła opóźnienia replayu M6. Dla wszystkich par zweryfikowano dawkę na zaplanowanych odcinkach i brak efektu poza osiągalnymi obiegami. Unity przełączyło oba warianty i zachowało 16:42.
+- Ruff i pełna seria pytest przeszły (887 zaliczonych, 5 pominiętych).
+
+Otwarte / dalej:
+
+- Wynik ogranicza się do jednej doby, sześciu lokalizacji i jednego okna. Model nie obejmuje objazdów ani wpływu zakłócenia na ruch uliczny.
+
+## 2026-11-08 - audyt liczników GPS i DES w miejskim replayu (M6, #86)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) dodaj audyt GPS i mapę zakłóceń sieci`.
+
+Zrobione:
+
+- Dodano odtwarzalny [audyt liczników GPS i DES](results/M6_AUDYT_LICZNIKOW.md) dla doby 06.11.2026, wykres, rozbicie filtrów oraz porównanie czasów na wspólnych kursach. Uzupełniono listę punktów na spotkanie.
+
+Decyzje:
+
+- Rozdzielono pomiar surowych raportów z ostatnich 120 s od dostępności trajektorii w Unity. Oddzielono postoje oznaczane w replayu od postojów mierzonych na przystankach w trakcie kursu.
+
+Sprawdzone:
+
+- Niezależne próbkowanie plików JSONL było zgodne z Unity na całej siatce 1585 minut i w oknie sekundowym. Pięć kontroli potwierdziło zgodność z licznikiem floty w Play.
+- O 11:58:04 liczniki wyniosły 322 GPS i 481 DES. Różnica w pozycji z flagą postoju wyniosła 157, a w pozycji bez niej 2. Z 374 raportujących ID GPS dopasowano 372. Sparowano także 123 450 odcinków i 136 512 postojów wewnątrz kursów.
+
+Otwarte / dalej:
+
+- Wynik dotyczy jednej doby i nie ustala rzeczywistej liczby pojazdów w ruchu. Godzina zrzutu 326/481 pozostaje nieustalona.
+
 ## 2026-11-08 - osobne sceny DES i GPS z DES dla całego Krakowa (M6, #85)
 
 **Kto:** Kacper Lipiec

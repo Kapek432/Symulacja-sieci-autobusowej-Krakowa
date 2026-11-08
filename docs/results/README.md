@@ -5,6 +5,8 @@
 - [M4: walidacja i rozszerzanie modelu](WYNIKI_M4.md).
 - [M5: scenariusze](WYNIKI_M5.md).
 - [M6: pełna sieć, walidacja i replay](WYNIKI_M6.md) - wyniki, ograniczenia oraz odtworzenie.
+- [M6: audyt liczników GPS i DES](M6_AUDYT_LICZNIKOW.md) - źródła rozbieżności w Unity oraz porównanie czasów na wspólnych kursach.
+- [M6: mapa podatności sieci na zakłócenia](M6_MAPA_ZAKLOCEN.md) - lokalne incydenty i skutki przenoszone przez obiegi.
 
 Każdy dokument określa zakres eksperymentu i ograniczenia wyników. Instrukcje wykonania znajdują się w [model/](../model/README.md), a raporty pomiarów Unity w [dokumentacji Unity](../unity/UNITY_DEMO_PERFORMANCE.md).
 

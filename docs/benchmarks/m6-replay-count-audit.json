@@ -1,0 +1,38 @@
+{
+  "service_date": "2026-11-06",
+  "timezone": "Europe/Warsaw",
+  "minute_points": 1585,
+  "unity_fleet_checks": 5,
+  "inputs_sha256": {
+    "gps": "f487efbb697d4888a34c54c7fe877b03f28d869ba8a8e9cac7b57eddee2921fb",
+    "des": "e439d78fd98e17e985aff804ba4c7cfabb085cd1df30c485affa4c3c77890755",
+    "unity_counts": "2eabe7402e397f8e0a233abbbce38e5c2d03f2c29b7ac16a65056b739d52fceb",
+    "observed_events": "082a8867a66f541c53c0c63914a3532c9c7fc2cc3f868c1b6d8ae8d04a9cbb2e",
+    "simulated_events": "aca7d0fdc42ec3eb7af6bfd6e0c3019c97c64cd78ce4cdb34b36b7ef1906c7c1",
+    "gtfs": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef"
+  },
+  "paired_stop_events": {
+    "travel": {
+      "eligible": 209218,
+      "paired": 123450,
+      "trips": 8830,
+      "gps_median_s": 79.0,
+      "des_median_s": 99.32530808448792,
+      "signed_median_s": 14.050753235816956,
+      "mae_s": 48.197796962970955,
+      "p90_abs_s": 95.20452165603639
+    },
+    "dwell": {
+      "eligible": 198926,
+      "paired": 136512,
+      "trips": 8955,
+      "gps_median_s": 11.0,
+      "des_median_s": 0.0,
+      "signed_median_s": -11.0,
+      "mae_s": 17.676885548523206,
+      "p90_abs_s": 31.0
+    },
+    "simulated_trips": 10292,
+    "ambiguous_observed_stop_keys": 349
+  }
+}
