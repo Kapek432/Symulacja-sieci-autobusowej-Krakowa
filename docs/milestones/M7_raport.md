@@ -25,6 +25,10 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Zachowany wzorzec AGH SSD: źródła, styl, parametry i referencyjny PDF. Docelowy raport zachowuje osiem rozdziałów: cel i zakres, charakterystyka problemu, dane porównawcze, model formalny, realizacja praktyczna, rezultaty symulacji, dyskusja wyników, podsumowanie; poniższe tematy umieszczamy jako podrozdziały tej struktury.
 - [x] Cel i cztery pytania badawcze w [sprawozdaniu](../raport/main.tex) i [planie badawczym](../raport/PLAN_BADAWCZY.md).
 - [x] Wpisano wyniki studium linii do Areny, eksperymentu na sześciu odcinkach i oceny dokładności całej sieci dla pięciu wskazanych dób. Dalsze analizy pozostają oznaczone w sprawozdaniu.
+- [x] Analiza zapasu na pętli na trzech dobach GPS, czułość na wyłączenie linii 704 oraz porównanie GPS z pełnym DES i wariantem z rozciętymi obiegami na sześciu liniach. Wyniki i oba wykresy w sprawozdaniu. [Metoda i odtworzenie](../results/ZAPAS_NA_PETLI.md).
+- [x] Zbadano skutki zakłóceń o 2, 5 i 10 min na sześciu odcinkach w trzech dobach oraz sprawdzono dwa rankingi podatności. Wyniki i ograniczenia wpisano do sprawozdania. [Metoda i odtworzenie](../results/WRAZLIWOSC_NA_ZAKLOCENIA.md).
+- [x] Porównano pełny DES i wariant bez wspólnego składnika na pięciu odłożonych dobach. Osobno oceniono korelacje czterech par linii i błędy przyjazdów w sieci. [Metoda i odtworzenie](../results/WSPOLNE_ZAKLOCENIA_DES.md).
+- [x] Porównano czasy przyjazdów w rozkładzie i dwóch wariantach DES na pięciu odłożonych dobach. W sprawozdaniu zestawiono MAE, błąd ze znakiem i duże odchylenia od planu. [Wyniki](../results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md).
 - [ ] Dane: GTFS + GTFS-RT, okres, luki, match wersji rozkładu (feed kroczący, reguła z `gtfs_versions.py`), dni specjalne
 - [ ] Model: opis ODD-like (encje, procesy, skala, wejścia/wyjścia, stochastyka), struktura przestrzenna `u`
 - [ ] Weryfikacja (testy M2, test równoważności szybkiej ścieżki z SimPy)

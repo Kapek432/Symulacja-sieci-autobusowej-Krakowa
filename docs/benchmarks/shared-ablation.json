@@ -1,0 +1,698 @@
+{
+  "arrival_metrics_version": 2,
+  "evaluation_sha256": "3553a71d5eadfc04d2474891cdaea792b6b986b2a0a2602dba5f7eef57ef25fa",
+  "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af",
+  "n_arrivals": 704844,
+  "n_pair_days": 19,
+  "n_shared_cells": 1232,
+  "correlation_error": {
+    "full": 0.5439129784301414,
+    "no_u": 0.47353830998052027
+  },
+  "correlation_error_full_minus_no_u_ci95": [
+    0.07037466844962104,
+    0.05782574697069397,
+    0.0829421321179298
+  ],
+  "arrival_mae_s": {
+    "full": 320.8221501218333,
+    "no_u": 308.73485469885543
+  },
+  "arrival_mae_full_minus_no_u_ci95_s": [
+    12.087295422977865,
+    11.228847547791963,
+    13.056094218297106
+  ],
+  "pair_days": [
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "126",
+      "full": 0.46265701893090283,
+      "no_u": 0.13237262770141953,
+      "correlation_gps": -0.5468949821914714,
+      "n_gps": 11,
+      "error_full": 1.0095520011223742,
+      "error_no_u": 0.6792676098928909
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "134",
+      "full": 0.6272324800799598,
+      "no_u": 0.5116880843800321,
+      "correlation_gps": 0.014084659385200694,
+      "n_gps": 57,
+      "error_full": 0.6131478206947591,
+      "error_no_u": 0.49760342499483146
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "192",
+      "full": 0.894091016607151,
+      "no_u": 0.9298549777169474,
+      "correlation_gps": 0.2738824625474058,
+      "n_gps": 141,
+      "error_full": 0.6202085540597451,
+      "error_no_u": 0.6559725151695416
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "194",
+      "full": 0.8569878194809617,
+      "no_u": 0.7915425890112324,
+      "correlation_gps": 0.02848297548182068,
+      "n_gps": 31,
+      "error_full": 0.828504843999141,
+      "error_no_u": 0.7630596135294118
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "126",
+      "full": 0.5271317118029161,
+      "no_u": 0.31190974753837175,
+      "correlation_gps": 0.16997114310464878,
+      "n_gps": 17,
+      "error_full": 0.35716056869826723,
+      "error_no_u": 0.19005278041966184
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "134",
+      "full": 0.40349702335444465,
+      "no_u": 0.27884304912254404,
+      "correlation_gps": 0.1367948632890823,
+      "n_gps": 62,
+      "error_full": 0.26670216006536235,
+      "error_no_u": 0.14204818583346174
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "192",
+      "full": 0.8768359139617775,
+      "no_u": 0.9017318960718338,
+      "correlation_gps": 0.5029505178306323,
+      "n_gps": 147,
+      "error_full": 0.3738853961311452,
+      "error_no_u": 0.39878137824120163
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "194",
+      "full": 0.8329870823591407,
+      "no_u": 0.7911139436095751,
+      "correlation_gps": 0.8347599104385885,
+      "n_gps": 30,
+      "error_full": 0.06754628032298524,
+      "error_no_u": 0.0648614422854902
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "126",
+      "full": 0.48427107492066296,
+      "no_u": 0.3272971513552548,
+      "correlation_gps": -0.06581512657641868,
+      "n_gps": 23,
+      "error_full": 0.5500862014970817,
+      "error_no_u": 0.39311227793167347
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "134",
+      "full": 0.5464565236159886,
+      "no_u": 0.41001601069225213,
+      "correlation_gps": 0.14580841226477326,
+      "n_gps": 62,
+      "error_full": 0.4006481113512154,
+      "error_no_u": 0.2642075984274789
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "192",
+      "full": 0.8886865558845951,
+      "no_u": 0.9063470081651056,
+      "correlation_gps": 0.3251263804104278,
+      "n_gps": 135,
+      "error_full": 0.5635601754741673,
+      "error_no_u": 0.5812206277546779
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "194",
+      "full": 0.8490911908549095,
+      "no_u": 0.7795611740149078,
+      "correlation_gps": 0.20812203568463827,
+      "n_gps": 28,
+      "error_full": 0.6409691551702712,
+      "error_no_u": 0.5714391383302695
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "126",
+      "full": 0.5212079460714335,
+      "no_u": 0.365487252157515,
+      "correlation_gps": -0.06294537213375247,
+      "n_gps": 22,
+      "error_full": 0.5841533182051861,
+      "error_no_u": 0.4284326242912675
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "134",
+      "full": 0.822844807895366,
+      "no_u": 0.8839317899441539,
+      "correlation_gps": 0.15634454752008192,
+      "n_gps": 62,
+      "error_full": 0.666500260375284,
+      "error_no_u": 0.7275872424240719
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "192",
+      "full": 0.8781899744994854,
+      "no_u": 0.9067416885324988,
+      "correlation_gps": 0.07146919752041596,
+      "n_gps": 140,
+      "error_full": 0.8067207769790695,
+      "error_no_u": 0.835272491012083
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "194",
+      "full": 0.8521219855474589,
+      "no_u": 0.7959591546850547,
+      "correlation_gps": 0.816542811488236,
+      "n_gps": 30,
+      "error_full": 0.06313779738444139,
+      "error_no_u": 0.0547092526094452
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "134",
+      "full": 0.5394709415794908,
+      "no_u": 0.39567797776516694,
+      "correlation_gps": 0.07257524746517423,
+      "n_gps": 55,
+      "error_full": 0.46689569411431664,
+      "error_no_u": 0.3231027302999927
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "192",
+      "full": 0.8857379733340917,
+      "no_u": 0.918790289375143,
+      "correlation_gps": 0.27285311245837957,
+      "n_gps": 148,
+      "error_full": 0.612884860875712,
+      "error_no_u": 0.6459371769167633
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "194",
+      "full": 0.8607897369189474,
+      "no_u": 0.7992669025324572,
+      "correlation_gps": 0.018707123266785676,
+      "n_gps": 31,
+      "error_full": 0.8420826136521617,
+      "error_no_u": 0.7805597792656715
+    }
+  ],
+  "gps_support": [
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "126",
+      "n_gps": 11,
+      "correlation_gps": -0.5468949822,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "134",
+      "n_gps": 57,
+      "correlation_gps": 0.0140846594,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "137",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "168",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "192",
+      "n_gps": 141,
+      "correlation_gps": 0.2738824625,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "194",
+      "n_gps": 31,
+      "correlation_gps": 0.0284829755,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "207",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "220",
+      "n_gps": 1,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "240",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-28",
+      "route_a": "102",
+      "route_b": "290",
+      "n_gps": 1,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "126",
+      "n_gps": 17,
+      "correlation_gps": 0.1699711431,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "134",
+      "n_gps": 62,
+      "correlation_gps": 0.1367948633,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "137",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "168",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "192",
+      "n_gps": 147,
+      "correlation_gps": 0.5029505178,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "194",
+      "n_gps": 30,
+      "correlation_gps": 0.8347599104,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "207",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "220",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "240",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-29",
+      "route_a": "102",
+      "route_b": "290",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "126",
+      "n_gps": 23,
+      "correlation_gps": -0.0658151266,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "134",
+      "n_gps": 62,
+      "correlation_gps": 0.1458084123,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "137",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "168",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "192",
+      "n_gps": 135,
+      "correlation_gps": 0.3251263804,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "194",
+      "n_gps": 28,
+      "correlation_gps": 0.2081220357,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "207",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "220",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "240",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-10-30",
+      "route_a": "102",
+      "route_b": "290",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "126",
+      "n_gps": 22,
+      "correlation_gps": -0.0629453721,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "134",
+      "n_gps": 62,
+      "correlation_gps": 0.1563445475,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "137",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "168",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "192",
+      "n_gps": 140,
+      "correlation_gps": 0.0714691975,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "194",
+      "n_gps": 30,
+      "correlation_gps": 0.8165428115,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "207",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "220",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "240",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-03",
+      "route_a": "102",
+      "route_b": "290",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "126",
+      "n_gps": 8,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "134",
+      "n_gps": 55,
+      "correlation_gps": 0.0725752475,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "137",
+      "n_gps": 1,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "168",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "192",
+      "n_gps": 148,
+      "correlation_gps": 0.2728531125,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "194",
+      "n_gps": 31,
+      "correlation_gps": 0.0187071233,
+      "status_gps": "ok"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "207",
+      "n_gps": 1,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "220",
+      "n_gps": 1,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "240",
+      "n_gps": 1,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    },
+    {
+      "service_date": "2026-11-04",
+      "route_a": "102",
+      "route_b": "290",
+      "n_gps": 0,
+      "correlation_gps": null,
+      "status_gps": "insufficient_cells"
+    }
+  ],
+  "daily_mae": [
+    {
+      "day": "2026-10-28",
+      "full": 303.6196456890936,
+      "no_u": 293.4185712474803,
+      "n": 141671
+    },
+    {
+      "day": "2026-10-29",
+      "full": 315.4817700004419,
+      "no_u": 304.75592615283665,
+      "n": 143889
+    },
+    {
+      "day": "2026-10-30",
+      "full": 251.59550872473284,
+      "no_u": 238.76862008879488,
+      "n": 141335
+    },
+    {
+      "day": "2026-11-03",
+      "full": 336.93562098477696,
+      "no_u": 323.769050515553,
+      "n": 135855
+    },
+    {
+      "day": "2026-11-04",
+      "full": 396.832183892095,
+      "no_u": 383.25316186406536,
+      "n": 142094
+    }
+  ],
+  "daily_correlation_error": [
+    {
+      "service_date": "2026-10-28",
+      "full": 0.7678533049690048,
+      "no_u": 0.6489757908966689
+    },
+    {
+      "service_date": "2026-10-29",
+      "full": 0.26632360130444,
+      "no_u": 0.19893594669495385
+    },
+    {
+      "service_date": "2026-10-30",
+      "full": 0.5388159108731838,
+      "no_u": 0.45249491061102487
+    },
+    {
+      "service_date": "2026-11-03",
+      "full": 0.5301280382359953,
+      "no_u": 0.5115004025842169
+    },
+    {
+      "service_date": "2026-11-04",
+      "full": 0.6406210562140635,
+      "no_u": 0.5831998954941425
+    }
+  ]
+}

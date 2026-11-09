@@ -1,6 +1,10 @@
 \chapter{DYSKUSJA WYNIKÓW}
 \section{Interpretacja obserwacji GPS i porównanie z literaturą}
-\emph{Do uzupełnienia.}
+W badanych dobach kolejne odjazdy były rzadziej opóźnione, gdy rozkład przewidywał dłuższą przerwę po spóźnionym przyjeździe. Na wielkość różnic może wpływać skład grup, między innymi udział poszczególnych linii i pór dnia. Są to obserwacje z istniejącego rozkładu. Skutek wydłużenia konkretnej przerwy wymaga osobnego porównania scenariuszy.
+
+Na sześciu liniach korytarza DES z obiegami był bliżej GPS niż wariant z rozciętymi obiegami, szczególnie przy krótszych przerwach. Pełny DES nadal zaniżał częstość spóźnionych odjazdów. Porównanie obejmuje zarówno trafność symulowanych przyjazdów na koniec pierwszego kursu, jak i odtworzenie zależności między kursami.
+
+\emph{Do uzupełnienia: porównanie wyników z literaturą.}
 
 \section{Dokładność modelu i zakres generalizacji}
 
@@ -9,10 +13,14 @@
 
 Walidacja obejmowała trzy dni robocze. Przedziały bootstrapowe opisują wyniki w tej próbie. Ocena stabilności sezonowej wymaga dłuższego okresu obserwacji. Weekendy i dni specjalne analizujemy oddzielnie, a ocenę późniejszych dni opieramy na kompletnych dobach.
 
+W pięciu odłożonych dobach pełny DES zmniejszył przeciętne wyprzedzenie czasu GPS, a jednocześnie podniósł MAE względem rozkładu. Wyłączenie wspólnego składnika dało niewielką poprawę MAE w całej próbie, lecz w obu dobach listopadowych rozkład był bliżej obserwacji. Pełny DES odtwarzał skalę dużych odchyleń od rozkładu lepiej niż wariant uproszczony, a oba warianty zaniżały ją względem GPS.
+
 \subsection{Rozdzielenie mechanizmów modelu}
 \emph{Do aktualizacji: sprawdzić, które zależności wykorzystano przy końcowej kalibracji i które oceniono na osobnych danych.}
 
 Podczas dopasowania zmianę dryfu można częściowo skompensować zmianą efektu dnia lub wspólnego zakłócenia. Dlatego kilka zestawów parametrów może podobnie odtwarzać obserwacje. Korelację linii na wspólnym odcinku wykorzystaliśmy przy kalibracji. Niezależnie sprawdzamy odcinki spoza korytarza i zależności między kursami wykonywanymi przez ten sam pojazd.
+
+Przy obecnych parametrach wyłączenie wspólnego składnika poprawiło średnią zgodność z obserwowanymi korelacjami i zmniejszyło błąd czasów przyjazdu. Wynik różnił się między parami linii. Wszystkie cztery pary o dostatecznej liczbie wspólnych komórek obejmowały linię 102, więc ocena ma ograniczony zasięg przestrzenny. Korelacja łączy wspólne okna z różnych odcinków, a jej wartość może częściowo wynikać z utrzymujących się różnic między odcinkami.
 
 \subsection{Ocena warunkowa i bezwarunkowa}
 W wariancie A efekt dnia szacujemy na podstawie zaobserwowanych zmian opóźnienia w ocenianej dobie. Ten wariant pokazuje, jak działa model, gdy może skorzystać z pomiarów tego dnia. W wariancie B losujemy efekt dnia z rozkładu ustalonego podczas kalibracji. Wyniki wariantu B służą do oceny prognoz dla nowych dni.
@@ -32,6 +40,8 @@ Pokrycie pokazuje udział przyjazdów z linii, dla których dopasowano własne p
 
 \subsection{Zakłócenia symulowane i możliwość porównania z incydentem}
 Skutki zakłócenia w tym eksperymencie przechodzą na następne kursy tego samego pojazdu. Trasy i obiegi są ustalone, a pojazdy poruszają się według zadanych czasów przejazdu. Przedziały z 30 powtórzeń opisują zmienność symulacji dla tej samej doby i tej samej wielkości zakłócenia.
+
+Dwie lokalizacje o tej samej liczbie przejazdów nadal różniły się liczbą pośrednio dotkniętych kursów po rozszerzeniu eksperymentu. Dla największego zakłócenia wskaźnik oparty na obiegach lepiej porządkował badane odcinki. Przy mniejszych zakłóceniach prosty rachunek przypisywał im jednakową ocenę, ponieważ przyjmował dostępność całej zaplanowanej przerwy. W DES dostępny zapas zależy też od odchyleń obecnych przed zakłóceniem i minimalnego czasu obrotu pojazdu. Zgodność rankingów oceniliśmy na sześciu odcinkach i dwóch różnych układach czasów oraz obiegów.
 
 \emph{Do uzupełnienia: porównanie z udokumentowanym incydentem, jeśli dostępne będą jego miejsce, czas i wystarczające dane GPS.}
 

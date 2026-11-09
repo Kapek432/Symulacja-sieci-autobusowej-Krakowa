@@ -16,6 +16,8 @@ Na dniach spoza kalibracji porównamy przyjazdy wyznaczone z GPS, symulację i s
 
 **Punkt wyjścia.** W pięciu odłożonych dobach sparowano 704 844 przyjazdy. MAE wyniósł 319,4 s (ok. 5 min 19 s) dla bazowej konfiguracji i 324,1 s (ok. 5 min 24 s) po rozszerzeniu kalibracji. Średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu wyniosła 633,4 s (ok. 10 min 33 s) w GPS i 452,1 s (ok. 7 min 32 s) w bazowym DES. MAE porównuje przyjazd symulowany z obserwowanym, a percentyl opisuje skalę odchyleń od rozkładu w każdym źródle osobno. [Wyniki walidacji sieci](../results/WYNIKI_M6.md).
 
+**Porównanie z rozkładem.** Na tych samych 704 844 obserwacjach MAE wyniósł 312,4 s dla rozkładu, 320,8 s dla pełnego chronologicznego DES i 308,7 s po wyłączeniu wspólnego składnika. Oba warianty zaniżały 90. percentyl bezwzględnego odchylenia od planu. [Wyniki i metoda](../results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md).
+
 **Świeża walidacja.** Dla linii 195, 301 i 610 użyjemy zamrożonego protokołu bez ponownego dopasowania. Obejmuje on pierwszych pięć kompletnych zwykłych dni roboczych i pierwsze dwie kompletne doby weekendowe od 9 listopada 2026 r., wybrane na podstawie jakości danych przed obliczeniem wyników. Zachowamy warunki minimalnej próby dla linii 610 i pokażemy osobno dni robocze i weekendy. [Zamrożony protokół](../../configs/experiments/m6_20261107/chronological-prospective.json).
 
 ### 3. Co do modelu wnoszą obiegi pojazdów i wspólne zakłócenia na odcinkach?
