@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from city_disruptions import SEEDS, load_inputs, prepare_cases
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
 
 from krakbus.scenarios.shocks import apply_shocks
 from krakbus.sim.chronological import run_chronological
@@ -241,6 +243,58 @@ def _summary(values):
     return summary
 
 
+def _plot_example(example, path):
+    fig = Figure(figsize=(8.4, 3.4), layout="constrained")
+    ax = fig.subplots()
+    labels = {
+        "delay": "Rezerwa: największe opóźnienie",
+        "gap": "Rezerwa: najdłuższa przerwa",
+    }
+    colors = {"delay": "#c15a28", "gap": "#137c79"}
+    for y, (route, departures) in enumerate(example["departures_s"].items()):
+        times = (np.asarray(departures) - DECISION) / 60
+        before, after = times[times <= 0], times[times > 0]
+        ax.hlines(y, before[-1], after[0], color="#c8d5e2", linewidth=5, zorder=1)
+        ax.scatter(times, np.full(len(times), y), color="#263b54", s=33, zorder=2)
+        for policy, color in colors.items():
+            if example["choices"][policy] == route:
+                ax.scatter(
+                    (LAUNCH - DECISION) / 60, y, marker="D", color=color, s=64, zorder=3
+                )
+    ax.axvline(0, color="#748394", linestyle="--", linewidth=1)
+    ax.set(
+        xlim=(-10, 15),
+        ylim=(-0.6, 2.6),
+        xticks=[-10, -5, 0, 2, 5, 10, 15],
+        xticklabels=["16:50", "16:55", "17:00", "17:02", "17:05", "17:10", "17:15"],
+        yticks=range(len(SERVICES)),
+        yticklabels=list(SERVICES),
+        xlabel="Godzina odjazdu z Os. Podwawelskiego",
+        ylabel="Linia",
+        title="Dwie decyzje o wysłaniu tego samego autobusu rezerwowego",
+    )
+    ax.invert_yaxis()
+    ax.spines[["top", "right"]].set_visible(False)
+    handles = [
+        Line2D(
+            [], [], marker="o", linestyle="", color="#263b54", label="Zwykły odjazd"
+        ),
+        *[
+            Line2D([], [], marker="D", linestyle="", color=color, label=labels[policy])
+            for policy, color in colors.items()
+        ],
+    ]
+    ax.legend(
+        handles=handles,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.23),
+        ncols=3,
+        frameon=False,
+        fontsize=8.5,
+    )
+    fig.savefig(path, dpi=180)
+
+
 def main():
     """Uruchamia pilotaż z lokalnych artefaktów scenariusza miejskiego."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -272,6 +326,8 @@ def main():
         "example": example,
     }
     (args.out / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
+    if example is not None:
+        _plot_example(example, args.out / "example.png")
 
 
 if __name__ == "__main__":

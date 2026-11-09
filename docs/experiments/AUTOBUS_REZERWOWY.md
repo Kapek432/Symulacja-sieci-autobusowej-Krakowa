@@ -9,3 +9,31 @@ Dyspozytor zna plan, odjazdy już wykonane i ostatnie zdarzenie poprzedniego kur
 Porównujemy brak interwencji i dwie reguły. Pierwsza wybiera linię z największym prognozowanym opóźnieniem jej najbliższego odjazdu względem planu, druga wybiera linię z najdłuższą prognozowaną przerwą od ostatniego rzeczywistego odjazdu. Remisy rozstrzyga numer linii. Rezerwa jedzie po wzorcu najbliższego przewidywanego kursu. W modelu dodatkowy odjazd nie zmienia przebiegów pozostałych autobusów. Koszt podajemy jako rozkładowy czas od odjazdu rezerwy do końca tego kursu. Przyjmujemy gotowość rezerwy na słupku i nie modelujemy dojazdu, powrotu, załogi ani pojemności pojazdu.
 
 Główna miara to najdłuższa z trzech przerw między odjazdami, które trwają w chwili decyzji. Jeśli rezerwa ruszy w tej przerwie, używamy dłuższej z dwóch powstałych części. Dodatkowo mierzymy średni czas do następnego odjazdu dla osób pojawiających się równomiernie od 17:00 do 18:00, z taką samą wagą dla każdej linii. To miara oferty na słupku przy założonym rozkładzie przyjść. Liczymy ją z rzeczywistych czasów odjazdów w symulacji, łącznie z rezerwą. Porównania współdzielą 30 miejskich replikacji DES (ziarna 0-29). Podamy średnie różnice i opisowe przedziały bootstrapowe sparowanych replikacji. Osobno podamy liczbę różnych decyzji, przypadków faktycznego wypełnienia przerwy i czasu zajęcia rezerwy. Pilotaż dotyczy jednej doby, jednego miejsca i jednego zakłócenia.
+
+Porównywane relacje z Os. Podwawelskiego kończą się przy TAURON Arenie przy al. Pokoju (124), na Kraków Airport (300) i na Bronowicach Małych (708). Do porównania używamy odjazdów w tych relacjach z tego samego słupka.
+
+## Wyniki
+
+| Wariant | Najdłuższa przerwa w chwili decyzji | Średnie oczekiwanie od 17:00 do 18:00 | Średni czas dodatkowego kursu |
+| --- | ---: | ---: | ---: |
+| Bez rezerwy | 15 min 10 s | 6 min 03 s | 0 |
+| Rezerwa na linię z największym opóźnieniem | 11 min 29 s | 5 min 59 s | 41 min 24 s |
+| Rezerwa na linię z najdłuższą przerwą | 11 min 01 s | 5 min 58 s | 44 min 24 s |
+
+Wysłanie w najdłuższą prognozowaną przerwę skróciło najgorszą z trzech przerw średnio o 4 min 09 s względem braku rezerwy (opisowy 95-procentowy przedział bootstrapowy skrócenia od 3 min 43 s do 4 min 33 s). Różnica względem wyboru według opóźnienia wyniosła 28 s (od 6 do 53 s). W ciągu pełnej godziny średnie oczekiwanie spadło odpowiednio o 4,4 s i 0,4 s. Jednorazowy kurs zmienia przede wszystkim sytuację osób, które pojawiły się tuż przed jego odjazdem.
+
+Reguły wybrały różne linie w 5 z 30 powtórzeń. Reguła opóźnienia wybrała 124 w 24 powtórzeniach i 300 w 6. Reguła przerwy wybrała je odpowiednio 29 i 1 raz. Żadna nie wybrała 708. Obie reguły wysłały autobus i rzeczywiście podzieliły trwającą przerwę we wszystkich 30 powtórzeniach.
+
+![Przykładowe odjazdy trzech linii i dwie alternatywne decyzje o wysłaniu rezerwy](../figures/m6/reserve-bus-example.png)
+
+Na wykresie pokazano pierwsze powtórzenie, w którym reguły się różniły (ziarno 5). O 17:00 prognoza wskazała, że najbliższy odjazd 300 będzie o minutę opóźniony, a odjazd 124 odbędzie się o czasie. Mimo to przerwa na 124 zapowiadała się na prawie 14 min, wobec 11 min na 300. Wysłanie rezerwy na 300 nie skróciło najdłuższej przerwy, która przypadła na 124. Wysłanie jej na 124 zmniejszyło największą z trzech przerw z 14 min 09 s do 11 min 33 s. Koszt dodatkowego kursu w tym powtórzeniu wyniósł odpowiednio 27 i 45 min.
+
+Wariant z najdłuższą przerwą częściej wybierał 124, którego dodatkowy kurs zajmował rezerwę dłużej. Przy średnim koszcie 44 min 24 s zamiast 41 min 24 s zyskiwał 28 s na najgorszej przerwie. Pilotaż dotyczy jednego terminala i jednego scenariusza. Przedziały opisują zmienność replikacji w tym scenariuszu.
+
+## Odtworzenie
+
+```sh
+uv run python tools/m6/reserve_bus.py --out data/processed/scenarios/reserve-bus-v2
+```
+
+Skrypt odczytuje lokalną migawkę GTFS i parametry modelu ze zweryfikowanych wejść scenariusza miejskiego. Zapisuje decyzje i miary w `pairs.csv`, prognozy dostępne w chwili decyzji w `forecasts.csv`, agregaty i sumy kontrolne w `summary.json` oraz wykres w `example.png`. Wybierz nową nazwę katalogu przy kolejnym uruchomieniu.

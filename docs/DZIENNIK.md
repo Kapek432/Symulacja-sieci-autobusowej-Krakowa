@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-09 - pilotaż autobusu rezerwowego na Os. Podwawelskim
+
+**Kto:** Kacper Lipiec
+**Commity:** `0412b061`, `9207b44a`, `(docs) zapisz wyniki pilotażu autobusu rezerwowego`.
+
+Zrobione:
+- Porównano brak interwencji, wysłanie rezerwy według prognozowanego opóźnienia i według prognozowanej długości przerwy. W 5 z 30 replikacji reguły wybrały różne linie. Dobór według przerwy skrócił najdłuższą lukę średnio o 249 s względem braku rezerwy i o 28 s względem reguły opóźnienia.
+- Zapisano miary oczekiwania, czas zajęcia rezerwy i wykres pierwszego powtórzenia z różnymi decyzjami. [Protokół, wyniki i odtworzenie](experiments/AUTOBUS_REZERWOWY.md).
+
+Decyzje:
+- Użyto jednego kierunku każdej z linii 124, 300 i 708 ze wspólnego słupka. Rezerwa jest gotowa na miejscu, a prognoza korzysta wyłącznie ze zdarzeń znanych o 17:00.
+
+Sprawdzone:
+- 13 testów dotyczących prognozy, zakłóceń i chronologii zaliczonych. Ruff bez uwag. Dwa uruchomienia dały identyczne tabele i podsumowanie.
+
+Otwarte / dalej:
+- Ocena dotyczy jednego miejsca i jednej doby. Osobna analiza może sprawdzić wpływ czasu dojazdu rezerwy i powrotu po kursie.
+
 ## 2026-11-09 - opis metody w sprawozdaniu i porządek scen Unity
 
 **Kto:** Kacper Lipiec
