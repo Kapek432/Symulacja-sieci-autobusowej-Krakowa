@@ -16,7 +16,7 @@ from krakbus.sim.model import trip_l_min
 from krakbus.sim.noise import draw_noise
 
 DECISION = 17 * 3600
-LAUNCH = DECISION + 120
+DEFAULT_REACTION_MIN = 2
 END = DECISION + 3600
 ORIGIN = "11321"
 # Jeden kierunek i docelowy słupek dla każdej porównywanej oferty.
@@ -98,7 +98,7 @@ def _mean_wait(departures):
     return float(area.sum() / (END - DECISION))
 
 
-def _measure(departures, selected_route):
+def _measure(departures, selected_route, launch):
     gaps, waits = [], []
     useful = False
     for route, regular in departures.items():
@@ -109,10 +109,10 @@ def _measure(departures, selected_route):
         gap = right - left
         offered = regular
         if route == selected_route:
-            offered = np.sort(np.r_[regular, LAUNCH])
-            useful = left < LAUNCH < right
+            offered = np.sort(np.r_[regular, launch])
+            useful = left < launch < right
             if useful:
-                gap = max(LAUNCH - left, right - LAUNCH)
+                gap = max(launch - left, right - launch)
         gaps.append(gap)
         waits.append(_mean_wait(offered))
     return {
@@ -122,7 +122,23 @@ def _measure(departures, selected_route):
     }
 
 
-def _run(net, model, location):
+def _choose(snapshot, launch):
+    allowed = [
+        route
+        for route, pred in snapshot.items()
+        if pred["previous_s"] <= launch - 60 and pred["next_s"] >= launch + 60
+    ]
+    choices = {"control": None}
+    for policy, metric in (("delay", "delay_s"), ("gap", "gap_s")):
+        choices[policy] = min(
+            allowed,
+            key=lambda route: (-snapshot[route][metric], int(route)),
+            default=None,
+        )
+    return choices
+
+
+def _run(net, model, location, launches):
     loc, shock, direct, _, _ = next(prepare_cases(net, [location]))
     if loc["id"] != "P1":
         raise ValueError("Nieprawidłowa lokalizacja zakłócenia")
@@ -134,8 +150,8 @@ def _run(net, model, location):
     arr, dep = st.arr_s.to_numpy(), st.dep_s.to_numpy()
     services = _services(net, direct)
     all_trips = np.arange(len(trips))
-    values, forecasts = [], []
-    example = None
+    values = {launch: [] for launch in launches}
+    forecasts, examples = [], {}
     for seed in SEEDS:
         noise = draw_noise(net, model, seed)
         shock_noise = apply_shocks(noise, net, model, (shock,))
@@ -161,18 +177,6 @@ def _run(net, model, location):
             route: np.sort(departures[first[positions]])
             for route, positions in services.items()
         }
-        choices = {"control": None}
-        for policy, metric in (("delay", "delay_s"), ("gap", "gap_s")):
-            allowed = [
-                route
-                for route, pred in snapshot.items()
-                if pred["previous_s"] <= LAUNCH - 60 and pred["next_s"] >= LAUNCH + 60
-            ]
-            choices[policy] = min(
-                allowed,
-                key=lambda route: (-snapshot[route][metric], int(route)),
-                default=None,
-            )
         for route, pred in snapshot.items():
             forecasts.append(
                 {
@@ -182,29 +186,35 @@ def _run(net, model, location):
                     "trip": trips.index[pred["trip"]],
                 }
             )
-        for policy, route in choices.items():
-            p = snapshot[route]["trip"] if route is not None else None
-            values.append(
-                {
+        for launch in launches:
+            choices = _choose(snapshot, launch)
+            for policy, route in choices.items():
+                p = snapshot[route]["trip"] if route is not None else None
+                values[launch].append(
+                    {
+                        "seed": seed,
+                        "policy": policy,
+                        "route": route,
+                        "reserve_trip": trips.index[p] if p is not None else None,
+                        "reserve_s": float(arr[last[p]] - dep[first[p]])
+                        if p is not None
+                        else 0,
+                        **_measure(actual, route, launch),
+                    }
+                )
+            if launch not in examples and choices["delay"] != choices["gap"]:
+                examples[launch] = {
                     "seed": seed,
-                    "policy": policy,
-                    "route": route,
-                    "reserve_trip": trips.index[p] if p is not None else None,
-                    "reserve_s": float(arr[last[p]] - dep[first[p]])
-                    if p is not None
-                    else 0,
-                    **_measure(actual, route),
+                    "choices": choices,
+                    "forecast": snapshot,
+                    "departures_s": {
+                        route: times[
+                            (times >= DECISION - 1800) & (times <= DECISION + 1800)
+                        ].tolist()
+                        for route, times in actual.items()
+                    },
                 }
-            )
-        if example is None and choices["delay"] != choices["gap"]:
-            example = {"seed": seed, "choices": choices, "forecast": snapshot}
-            example["departures_s"] = {
-                route: times[
-                    (times >= DECISION - 1800) & (times <= DECISION + 1800)
-                ].tolist()
-                for route, times in actual.items()
-            }
-    return pd.DataFrame(values), pd.DataFrame(forecasts), example
+    return values, pd.DataFrame(forecasts), examples
 
 
 def _summary(values):
@@ -238,12 +248,12 @@ def _summary(values):
             )
             if rows.route.notna().any()
             else None,
-            "routes": rows.route.value_counts(dropna=False).to_dict(),
+            "routes": rows.route.value_counts().to_dict(),
         }
     return summary
 
 
-def _plot_example(example, path):
+def _plot_example(example, launch, path):
     fig = Figure(figsize=(8.4, 3.4), layout="constrained")
     ax = fig.subplots()
     labels = {
@@ -259,7 +269,7 @@ def _plot_example(example, path):
         for policy, color in colors.items():
             if example["choices"][policy] == route:
                 ax.scatter(
-                    (LAUNCH - DECISION) / 60, y, marker="D", color=color, s=64, zorder=3
+                    (launch - DECISION) / 60, y, marker="D", color=color, s=64, zorder=3
                 )
     ax.axvline(0, color="#748394", linestyle="--", linewidth=1)
     ax.set(
@@ -303,7 +313,15 @@ def main():
     )
     parser.add_argument("--static", type=Path, default=Path("data/raw_A/static"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--reaction-minutes", type=int, nargs="+", default=[DEFAULT_REACTION_MIN]
+    )
     args = parser.parse_args()
+    minutes = args.reaction_minutes
+    if len(set(minutes)) != len(minutes) or any(
+        not 0 < value < 60 for value in minutes
+    ):
+        parser.error("Czasy reakcji muszą być różnymi liczbami od 1 do 59 minut.")
     protocol = json.loads(
         Path("configs/experiments/m6_20261107/disruptions.json").read_text()
     )
@@ -314,20 +332,30 @@ def main():
     ):
         raise ValueError("Wejścia różnią się od protokołu miejskiego")
     location = next(loc for loc in protocol["locations"] if loc["id"] == "P1")
-    values, forecasts, example = _run(net, model, location)
+    launches = [DECISION + 60 * value for value in minutes]
+    results, forecasts, examples = _run(net, model, location, launches)
     args.out.mkdir(parents=True, exist_ok=False)
-    values.to_csv(args.out / "pairs.csv", index=False)
-    forecasts.to_csv(args.out / "forecasts.csv", index=False)
-    result = {
-        "day": net.service_date,
-        "seeds": list(SEEDS),
-        "inputs": hashes,
-        "metrics": _summary(values),
-        "example": example,
-    }
-    (args.out / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
-    if example is not None:
-        _plot_example(example, args.out / "example.png")
+    for reaction, launch in zip(minutes, launches, strict=True):
+        output = args.out
+        if len(minutes) > 1:
+            output /= f"reaction-{reaction}m"
+            output.mkdir()
+        values = pd.DataFrame(results[launch])
+        example = examples.get(launch)
+        values.to_csv(output / "pairs.csv", index=False)
+        forecasts.to_csv(output / "forecasts.csv", index=False)
+        result = {
+            "day": net.service_date,
+            "seeds": list(SEEDS),
+            "inputs": hashes,
+            "metrics": _summary(values),
+            "example": example,
+        }
+        if reaction != DEFAULT_REACTION_MIN:
+            result["reaction_minutes"] = reaction
+        (output / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
+        if example is not None:
+            _plot_example(example, launch, output / "example.png")
 
 
 if __name__ == "__main__":

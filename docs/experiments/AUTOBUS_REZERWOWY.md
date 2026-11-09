@@ -30,6 +30,10 @@ Na wykresie pokazano pierwsze powtórzenie, w którym reguły się różniły (z
 
 Wariant z najdłuższą przerwą częściej wybierał 124, którego dodatkowy kurs zajmował rezerwę dłużej. Przy średnim koszcie 44 min 24 s zamiast 41 min 24 s zyskiwał 28 s na najgorszej przerwie. Pilotaż dotyczy jednego terminala i jednego scenariusza. Przedziały opisują zmienność replikacji w tym scenariuszu.
 
+## Czas reakcji rezerwy
+
+Na tych samych 30 przebiegach porównujemy gotowość do odjazdu po 2, 5 i 10 min. W każdej wersji decyzję podejmujemy o 17:00 z tego samego zestawu informacji. Dla odjazdów o 17:02, 17:05 i 17:10 oceniamy, czy któraś z prognozowanych przerw nadal pozwala wysłać rezerwę z co najmniej minutą odstępu po obu stronach. Gdy warunek nie jest spełniony, rezerwa pozostaje na pętli. Gdy rzeczywisty autobus odjedzie wcześniej, dodatkowy kurs może pomóc w kolejnym odstępie, ale nie skraca przerwy, która trwała o 17:00. Efekt liczymy we wszystkich 30 powtórzeniach, wliczając przypadki bez wysłania rezerwy.
+
 ## Odtworzenie
 
 ```sh
