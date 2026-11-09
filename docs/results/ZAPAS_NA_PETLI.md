@@ -4,11 +4,13 @@ Próba obejmuje 6, 8 i 14 października 2026 r. Parę tworzą sąsiednie kursy z
 
 ## Obserwacje w sieci
 
+Nad słupkami podajemy odsetek następnych odjazdów opóźnionych o co najmniej 2 min, z dokładnością do 0,1 punktu procentowego. Tabela pod wykresem podaje całkowitą liczbę par w każdej grupie. Kolory rozróżniają opóźnienie poprzedniego przyjazdu.
+
 ![Opóźnienia odjazdu według przerwy i opóźnienia poprzedniego przyjazdu](../figures/loop-propagation/zapas-gps.png)
 
 W 16 289 parach kolejny kurs należał do jednej ze 152 linii. Liczebności dla poszczególnych dób wyniosły 5329, 5468 i 5492 pary. Gdy autobus przyjechał od 5 do mniej niż 10 min po czasie, kolejny odjazd był spóźniony w 26,2% par z przerwą od 5 do mniej niż 10 min (158/603), a w 3,9% par z przerwą co najmniej 15 min (79/2023). Różnica wyniosła 22,3 punktu procentowego. Dobowe odsetki w tych grupach mieściły się odpowiednio w zakresach 21,2-30,7% i 2,7-5,2%. Zakresy pokazują zmienność w trzech obserwowanych dobach.
 
-Po usunięciu 549 par z linią 704 na którymkolwiek końcu zostało 15 740 par. W obu grupach użytych do porównania 26,2% i 3,9% liczebności i wyniki się utrzymały. Linia 704 wpływała głównie na wynik dla przerw poniżej 5 min. Wśród par z tak krótką przerwą i opóźnieniem przyjazdu poniżej 5 min odsetek spóźnionych odjazdów spadł z 50,3% (465/925) do 31,1% (177/570).
+Linia 704 występowała w 3,4% wszystkich par, ale w 527 z 1129 par z planowaną przerwą poniżej 5 min. Dlatego sprawdziliśmy osobno, jak silnie ta linia wpływa na odsetki dla najkrótszych przerw. Po usunięciu 549 par z linią 704 na którymkolwiek końcu zostało 15 740 par. W obu grupach użytych do porównania 26,2% i 3,9% liczebności i wyniki się utrzymały. Linia 704 wpływała głównie na wynik dla przerw poniżej 5 min. Wśród par z tak krótką przerwą i opóźnieniem przyjazdu poniżej 5 min odsetek spóźnionych odjazdów spadł z 50,3% (465/925) do 31,1% (177/570).
 
 ## Porównanie z DES na korytarzu
 

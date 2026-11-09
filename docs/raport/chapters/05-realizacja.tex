@@ -1,6 +1,6 @@
 \chapter{REALIZACJA PRAKTYCZNA}
 \section{Założenia projektowe}
-Statystyki $S$, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważone różnice między znormalizowanymi statystykami symulacji i obserwacji. Następnie oceniamy ustalony model na dniach walidacyjnych. Dla linii odłożonych do walidacji przestrzennej zapisujemy prognozy przed rozpoczęciem ich indywidualnej kalibracji.
+Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane cechy ruchu. Zestaw statystyk używanych do tego porównania oznaczamy przez $S$. Statystyki odniesienia, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważone różnice między znormalizowanymi statystykami symulacji i obserwacji. Następnie oceniamy ustalony model na dniach walidacyjnych. Dla linii odłożonych do walidacji przestrzennej zapisujemy prognozy przed rozpoczęciem ich indywidualnej kalibracji.
 
 \section{Komponenty sprzętowe}
 \emph{Do aktualizacji: sprzęt i ustawienia użyte w końcowych obliczeniach.}
@@ -14,7 +14,7 @@ Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}
 \subsection{Kalibracja i odtwarzalność}
 \emph{Ustawienia wstępne. Liczbę prób i próg pokrycia trzeba sprawdzić po ustaleniu końcowej konfiguracji.}
 
-Dla każdej linii sprawdzamy 64 zestawy parametrów. Kolejność kalibracji ustalamy na podstawie liczby wiarygodnych przyjazdów w dniach kalibracyjnych. Pokrycie to udział zdarzeń kalibracyjnych z linii, dla których ukończono i sprawdzono indywidualne dopasowanie. Przyjęty próg pokrycia wynosi 50\%. Parametry lokalne zapisujemy osobno, aby można było powtórzyć porównanie z wcześniejszym modelem grupowym.
+Dla każdej linii sprawdzamy 64 zestawy parametrów. Kolejność kalibracji ustalamy na podstawie liczby wiarygodnych przyjazdów w dniach kalibracyjnych. Pokrycie to udział zdarzeń kalibracyjnych z linii, dla których ukończono i sprawdzono indywidualne dopasowanie. Na pierwszym etapie kalibracji celem było objęcie indywidualnym dopasowaniem linii odpowiadających za co najmniej 50\% przyjazdów w próbie kalibracyjnej. Parametry lokalne zapisujemy osobno, aby można było powtórzyć porównanie z wcześniejszym modelem grupowym.
 
 Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików. Zachowujemy wersję kodu używaną do kalibracji, żeby móc wznowić przerwane obliczenia. Wyniki za dobę publikujemy dopiero po zakończeniu zapisu. Każdy ukończony przebieg zachowuje własny identyfikator.
 
@@ -32,7 +32,7 @@ Porównujemy błędy przyjazdu, rozkłady opóźnień (odległość KS, kwantyle
 \section{Projekt eksperymentów}
 
 \subsection{Porównanie pełnego modelu z wariantami uproszczonymi}
-\emph{Do uzupełnienia.}
+Aby sprawdzić rolę obiegów, porównujemy pełny DES z przebiegiem, w którym każdy kurs rozpoczyna nowy łańcuch. W osobnym eksperymencie pozostawiamy obiegi i wyłączamy wspólny składnik czasu jazdy. W obu porównaniach korzystamy z tych samych obserwacji GPS dla pełnego i uproszczonego wariantu.
 
 \subsection{Zakłócenia i przebiegi kontrolne}
 Dla doby 6 listopada 2026 r. wybraliśmy sześć skierowanych odcinków. Każdy obsługiwały co najmniej dwie linie w oknie 16:30--17:00. Odcinki wybieraliśmy według liczby planowych przejazdów, a ich środki musiały być oddalone od siebie o co najmniej 750 m. W każdym wariancie dodaliśmy 300 s do składnika czasu jazdy na jednym odcinku. Zmiana dotyczyła kursów z planowym odjazdem z pierwszego przystanku odcinka w wyznaczonym oknie.

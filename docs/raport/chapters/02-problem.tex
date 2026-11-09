@@ -1,6 +1,6 @@
 \chapter{CHARAKTERYSTYKA PROBLEMU}
 \section{Mechanizmy propagacji opóźnień}
-Opóźnienie kursu może pochodzić zarówno z bieżącego przejazdu, jak i z poprzedniego kursu tego samego pojazdu. Zaplanowany postój na pętli pozwala pochłonąć część opóźnienia. Linie korzystające ze wspólnych odcinków mogą jednocześnie doświadczać podobnych zakłóceń, nawet jeśli nie współdzielą pojazdów.
+Opóźnienie kursu może pochodzić zarówno z bieżącego przejazdu, jak i z poprzedniego kursu tego samego pojazdu. Zaplanowany postój na pętli pozwala pochłonąć część opóźnienia. Linie korzystające ze wspólnych odcinków mogą jednocześnie doświadczać podobnych zakłóceń, nawet jeśli nie współdzielą pojazdów. Zmienność opóźnień wpływa też na odstępy między autobusami tej samej linii. Gdy jeden pojazd opóźnia się bardziej niż następny, ten drugi może go dogonić. Takie zmniejszenie odstępu nazywamy zbijaniem się autobusów.
 
 \section{Obserwacja ruchu i odtworzenie przyjazdów}
 Z GTFS Schedule pobieramy kursy, kolejność przystanków i planowane godziny. Komunikaty GTFS Realtime opisują przebieg ruchu \cite{gtfs}. Obserwacje przypisujemy do właściwej wersji rozkładu. Komunikaty dotyczące tego samego przyjazdu łączymy w jedną obserwację i sprawdzamy jej jakość.

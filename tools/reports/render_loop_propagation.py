@@ -11,8 +11,8 @@ from krakbus.validation.artifacts import completed_partition
 
 PAIR = ["service_date", "trip_id", "prev_trip"]
 DAYS = ("2026-10-06", "2026-10-08", "2026-10-14")
-RESERVE_LABELS = ("<5", "5–<10", "10–<15", "≥15")
-ARRIVAL_LABELS = ("<5 min", "5–<10 min", "≥10 min")
+RESERVE_LABELS = ("<5", "5-<10", "10-<15", "≥15")
+ARRIVAL_LABELS = ("<5 min", "5-<10 min", "≥10 min")
 LATE_S = 120
 
 
@@ -54,7 +54,9 @@ def _gps_plot(city, output):
     print(_frequency(without_704, ["arrival", "reserve"]).round(2))
     print(_frequency(gps, ["service_date", "arrival", "reserve"]).round(2))
 
-    fig, ax = plt.subplots(figsize=(8.5, 3.9), layout="constrained")
+    fig, (ax, counts_ax) = plt.subplots(
+        2, 1, figsize=(8.5, 5.1), height_ratios=[3.5, 1], layout="constrained"
+    )
     x = np.arange(len(RESERVE_LABELS))
     width = 0.25
     summary = _frequency(gps, ["arrival", "reserve"])
@@ -63,21 +65,47 @@ def _gps_plot(city, output):
         bars = ax.bar(x + (idx - 1) * width, rates.pct, width, label=label)
         ax.bar_label(
             bars,
-            labels=[f"{n:.0f}" if pd.notna(n) else "" for n in rates.n],
+            labels=[
+                f"{pct:.1f}%".replace(".", ",") if pd.notna(pct) else ""
+                for pct in rates.pct
+            ],
             padding=3,
             fontsize=8,
         )
     print(summary.round(2))
     ax.set(xticks=x, xticklabels=RESERVE_LABELS, xlabel="Planowana przerwa [min]")
     ax.set(
-        ylabel="Odjazdy opóźnione o ≥2 min [%]",
+        ylabel="Następne odjazdy opóźnione o ≥2 min [%]",
         ylim=(0, 108),
         yticks=np.arange(0, 101, 20),
     )
-    ax.legend(title="Opóźnienie przyjazdu", loc="upper right", ncols=3)
-    ax.set_title(
-        "GPS: opóźnienie następnego kursu (liczby nad słupkami to liczebności par)"
+    ax.legend(
+        title="Opóźnienie przyjazdu poprzedniego kursu",
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncols=3,
     )
+    counts = summary.n.unstack("reserve").reindex(
+        index=ARRIVAL_LABELS, columns=RESERVE_LABELS
+    )
+    counts_ax.set_axis_off()
+    counts_ax.set_title(
+        "Liczba par w grupie według opóźnienia przyjazdu i planowanej przerwy",
+        fontsize=9,
+    )
+    table = counts_ax.table(
+        cellText=counts.fillna(0).astype(int).to_numpy(),
+        rowLabels=ARRIVAL_LABELS,
+        colLabels=[f"{label} min" for label in RESERVE_LABELS],
+        cellLoc="center",
+        bbox=(0.15, 0.03, 0.82, 0.88),
+    )
+    table.auto_set_font_size(False)
+    table.set_fontsize(9)
+    for (row, col), cell in table.get_celld().items():
+        cell.set_edgecolor("#c6c6c6")
+        if row == 0 or col == -1:
+            cell.set_facecolor("#f0f0f0")
     ax.set_axisbelow(True)
     ax.grid(axis="y", alpha=0.25)
     fig.savefig(output / "zapas-gps.png", dpi=180)

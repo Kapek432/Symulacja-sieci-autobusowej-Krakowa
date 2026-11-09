@@ -31,6 +31,58 @@ Zasady:
 
 ---
 
+## 2026-11-09 - plan zamrożenia danych i końcowych przeliczeń (#92)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) doprecyzuj wyniki i plan końcowej walidacji`.
+
+Zrobione:
+- Otwarto #92, zapisano końcową serię w planie badawczym i dodano na początku sprawozdania informację o roboczym statusie wyników, tabel i wykresów.
+
+Decyzje:
+- Główne porównania powtórzymy na wspólnej migawce. Studium Areny i świeża walidacja linii 195, 301 i 610 zachowują własne protokoły.
+
+Sprawdzone:
+- Sprawdzono kompilację PDF i obecność informacji na początku rozdziału o celu i zakresie.
+
+Otwarte / dalej:
+- Ustalić szczegółowy podział dób i reguły ich kwalifikacji przed końcową oceną.
+
+## 2026-11-09 - kontekst porównań w sprawozdaniu (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) doprecyzuj wyniki i plan końcowej walidacji`.
+
+Zrobione:
+- Wyjaśniono dobór rejestrów, próbę dni i sposób liczenia MAE oraz 90. percentyla dla całej sieci. Oddzielono porównanie kalibracji od porównania chronologicznego DES z rozkładem.
+- Dodano kontekst do opisu danych i modelu, wykresu odstępów linii 179, wariantów uproszczonych, scenariuszy zakłóceń i studium linii do Areny.
+
+Decyzje:
+- Zachowano strukturę raportu i pola wymagające nowych danych. Rozdzielono opis próby korytarza od próby całej sieci.
+
+Sprawdzone:
+- Opisy sprawdzono względem protokołów i skryptów podsumowujących wyniki. Skompilowano PDF.
+
+Otwarte / dalej:
+- Świeża walidacja oraz uzupełnienie literatury i odtwarzalności.
+
+## 2026-11-09 - czytelność wykresu zapasu na pętli i tabel RMSE (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) doprecyzuj wyniki i plan końcowej walidacji`.
+
+Zrobione:
+- Dodano odsetki nad słupkami, liczebności przeniesiono do tabeli pod wykresem i objaśniono sposób odczytu rysunku w sprawozdaniu. Uzasadniono osobne przeliczenie bez linii 704 i opisano tabele błędów przyjazdu dla dni roboczych i weekendu.
+
+Decyzje:
+- Odsetki zapisano z dokładnością do 0,1 punktu procentowego, a liczebności pozostawiono jako całkowitą liczbę par w grupie.
+
+Sprawdzone:
+- Wykres odtworzono z tych samych zweryfikowanych partycji. Drugi wykres, porównujący GPS i DES, jest identyczny z poprzednią wersją. Sprawozdanie skompilowano i sprawdzono układ rysunku w PDF.
+
+Otwarte / dalej:
+- Bez zmian w zakresie analizy.
+
 ## 2026-11-09 - podsumowanie czterech analiz w sprawozdaniu (#37)
 
 **Kto:** Kacper Lipiec

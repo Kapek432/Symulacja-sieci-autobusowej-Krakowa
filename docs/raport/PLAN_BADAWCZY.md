@@ -39,6 +39,10 @@ Rozszerzymy eksperyment na kilka dób i trzy wielkości zakłócenia (2, 5 i 10 
 - **Nowa linia Przybyszewskiego - Miasteczko Studenckie AGH - TAURON Arena.** Pytanie brzmi, kiedy nowa linia skraca podróż bardziej niż dodatkowe kursy 139 i 124 przy porównywalnym koszcie. Porównanie obejmuje dojście, oczekiwanie, przejazd i przesiadki dla tych samych punktów i godzin rozpoczęcia podróży. W głównej relacji nowa linia skróciła podróż względem dotychczasowej oferty w 339 z 864 przypadków (39,2%), a dodatkowe kursy w 72 z 864 (8,3%). Popyt i zapełnienie są poza zakresem. [Porównanie podróży](../meetings/spotkanie-2/README.md).
 - **Zbijanie się autobusów.** Zostaje hipotezą pomocniczą omawianą w dyskusji z uwzględnieniem ograniczeń pomiaru. Interwencje porównamy w ramach ich celów, efektów i kosztów. [Analiza zbijania](../results/M5_35_ZBIJANIE.md) i [synteza scenariuszy](../results/M5_SYNTEZA.md).
 
+## Końcowa seria wyników
+
+Główne analizy przeliczymy po zamrożeniu migawki danych zebranych do końca listopada. Przed oceną ustalimy chronologiczny podział dób i kryteria kompletności. Na wspólnej próbie porównamy kalibracje, dokładność przyjazdów, przenoszenie opóźnień i warianty DES. Scenariusze zakłóceń powtórzymy na rozkładach z tego okresu. Studium linii do Areny i świeża walidacja linii 195, 301 i 610 zachowują własne protokoły. [Zakres i kryteria ukończenia #92](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/92).
+
 ## Kolejność prac i materiał do raportu
 
 1. **Na obecnych danych** zaczniemy od wykresu przejścia opóźnienia między kursami w zależności od zapasu na pętli. Następnie uporządkujemy dotychczasowe wyniki walidacji, porównania z prostszymi modelami i warianty z wyłączonymi mechanizmami. Przed rozszerzeniem eksperymentu z zakłóceniami ustalimy dobór dób, odcinków, miar i zasady obu rankingów.

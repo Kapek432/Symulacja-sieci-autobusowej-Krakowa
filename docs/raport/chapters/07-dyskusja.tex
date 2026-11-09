@@ -11,7 +11,7 @@ Na sześciu liniach korytarza DES z obiegami był bliżej GPS niż wariant z roz
 \subsection{Dni robocze, weekendy i późniejsze doby}
 \emph{Do aktualizacji: liczba dób, przedziały i wnioski po zakończeniu walidacji na docelowej próbie.}
 
-Walidacja obejmowała trzy dni robocze. Przedziały bootstrapowe opisują wyniki w tej próbie. Ocena stabilności sezonowej wymaga dłuższego okresu obserwacji. Weekendy i dni specjalne analizujemy oddzielnie, a ocenę późniejszych dni opieramy na kompletnych dobach.
+Ocena na sześciu liniach korytarza obejmowała trzy dni robocze i osobno dwa dni weekendowe. Porównania całej sieci z podrozdziałów~\ref{sec:porownanie-rejestrow} i~\ref{sec:porownanie-z-rozkladem} obejmują pięć późniejszych dni roboczych. Przedziały bootstrapowe odnoszą się do konkretnego eksperymentu. W analizie korytarza losujemy doby, a w porównaniu chronologicznego DES z rozkładem losujemy powtórzenia przy ustalonych dobach. Ocena stabilności sezonowej wymaga dłuższego okresu obserwacji.
 
 W pięciu odłożonych dobach pełny DES zmniejszył przeciętne wyprzedzenie czasu GPS, a jednocześnie podniósł MAE względem rozkładu. Wyłączenie wspólnego składnika dało niewielką poprawę MAE w całej próbie, lecz w obu dobach listopadowych rozkład był bliżej obserwacji. Pełny DES odtwarzał skalę dużych odchyleń od rozkładu lepiej niż wariant uproszczony, a oba warianty zaniżały ją względem GPS.
 
@@ -23,7 +23,7 @@ Podczas dopasowania zmianę dryfu można częściowo skompensować zmianą efekt
 Przy obecnych parametrach wyłączenie wspólnego składnika poprawiło średnią zgodność z obserwowanymi korelacjami i zmniejszyło błąd czasów przyjazdu. Wynik różnił się między parami linii. Wszystkie cztery pary o dostatecznej liczbie wspólnych komórek obejmowały linię 102, więc ocena ma ograniczony zasięg przestrzenny. Korelacja łączy wspólne okna z różnych odcinków, a jej wartość może częściowo wynikać z utrzymujących się różnic między odcinkami.
 
 \subsection{Ocena warunkowa i bezwarunkowa}
-W wariancie A efekt dnia szacujemy na podstawie zaobserwowanych zmian opóźnienia w ocenianej dobie. Ten wariant pokazuje, jak działa model, gdy może skorzystać z pomiarów tego dnia. W wariancie B losujemy efekt dnia z rozkładu ustalonego podczas kalibracji. Wyniki wariantu B służą do oceny prognoz dla nowych dni.
+Efekt dnia to wspólna poprawka do przyrostów opóźnienia w danej dobie. W ocenie warunkowej szacujemy ją z obserwacji ocenianego dnia. Pozwala to sprawdzić, jak działa model, gdy znamy już część warunków ruchu. W ocenie bezwarunkowej losujemy efekt dnia z rozkładu ustalonego podczas kalibracji. Ten wariant pokazuje, jak model radzi sobie na nowej dobie bez jej pomiarów.
 
 \subsection{Generalizacja na inne linie}
 Aby sprawdzić, czy model przenosi się na inne linie, wykorzystujemy prognozy zapisane przed indywidualną kalibracją tych linii. Prognozy po kalibracji lokalnej odpowiadają na osobne pytanie: jak dopasowany model sprawdza się w innych dniach na tej samej linii?
