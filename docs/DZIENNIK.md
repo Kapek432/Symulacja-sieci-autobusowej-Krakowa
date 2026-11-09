@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-11-09 - opis metody w sprawozdaniu i porządek scen Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) doprecyzuj metodykę sprawozdania`, `(feat) uporządkuj sceny i objaśnij liczniki Unity`.
+
+Zrobione:
+- Doprecyzowano zbieranie i dopasowanie danych GPS, miary błędu przyjazdu, zasady obu rankingów podatności oraz odtwarzanie w Unity.
+- Podlinkowano z README listę scen do pokazu i scen pomocniczych. W porównaniach GPS i DES dodano opis liczników.
+
+Decyzje:
+- Usunięto szablonową scenę `SampleScene` i jej wpisy w konfiguracji Unity. Sceny używane w demonstracjach, procedurach lub wcześniejszych pomiarach zachowano pod dotychczasowymi ścieżkami.
+
+Sprawdzone:
+- Lokalny Tectonic skompilował sprawozdanie do 44-stronicowego PDF bez ostrzeżeń. Sprawdzono odwołania do sceny szablonowej i zachowano profil renderowania współdzielony przez konfiguracje URP.
+- Testy Unity EditMode: 232/232. Lista demonstracji i scen pomocniczych obejmuje wszystkie 11 zachowanych scen.
+
+Otwarte / dalej:
+- Końcowe daty, konfiguracja i liczebności zostaną uzupełnione po zamrożeniu danych w #92.
+
 ## 2026-11-09 - plan zamrożenia danych i końcowych przeliczeń (#92)
 
 **Kto:** Kacper Lipiec
