@@ -31,6 +31,20 @@ Zasady:
 
 ---
 
+## 2026-11-09 - pokaz autobusu rezerwowego w Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) dodaj pokaz autobusu rezerwowego w Unity`.
+
+Zrobione:
+- Dodano scenę z trzema wariantami, wspólnym zegarem, licznikami czasu od odjazdu oraz etykietą rezerwy. Eksporter przygotowuje paczkę lokalnie na podstawie przebiegu z ziarnem 5. [Uruchomienie](experiments/AUTOBUS_REZERWOWY.md#pokaz-w-unity).
+
+Decyzje:
+- Zachowano identyczne przebiegi zwykłych kursów. Dodatkowy autobus jedzie według rozkładowych czasów kursu wzorcowego i rusza o 17:02.
+
+Sprawdzone:
+- Zweryfikowano sumy kontrolne replayów, wspólne granice zegara i identyczne próbki zwykłych kursów. Przeszło 14 testów Pythona, 232 testy Unity EditMode i dodatkowa lokalna próba sceny w Play Mode, w tym zmiana wariantu przy zachowaniu czasu i pauzy.
+
 ## 2026-11-09 - czas reakcji autobusu rezerwowego
 
 **Kto:** Kacper Lipiec

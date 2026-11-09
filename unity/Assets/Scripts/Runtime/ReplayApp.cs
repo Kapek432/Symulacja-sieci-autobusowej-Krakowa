@@ -21,6 +21,7 @@ namespace BusReplay
         public string ScenarioError {get;private set;}
 
         [TextArea] public string sceneNotice;
+        public string reserveDemoFile;
         public bool presentationMode;
         string DestinationDisplay => presentationMode ? "LINIA PRÓBNA" : null;
         public bool focusNetworkOnStart;
@@ -177,6 +178,9 @@ namespace BusReplay
             presentation.Init(this, panel);
             controls.Presentation = presentation;
             new GameObject("StopLabels").AddComponent<StopLabels>().Init(this, hud, panel, controls);
+            if (!string.IsNullOrEmpty(reserveDemoFile))
+                new GameObject("ReserveDemoHud").AddComponent<ReserveDemoHud>()
+                    .Init(this, Path.Combine(Application.streamingAssetsPath, "data", reserveDemoFile));
             Loaded?.Invoke();
         }
 

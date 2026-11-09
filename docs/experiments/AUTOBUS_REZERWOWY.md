@@ -57,3 +57,17 @@ uv run python tools/m6/reserve_bus.py --reaction-minutes 2 5 10 --out data/proce
 ```
 
 Przy kilku czasach reakcji skrypt zapisuje wyniki w podkatalogach `reaction-2m`, `reaction-5m` i `reaction-10m`. Wszystkie korzystają z tych samych przebiegów DES i prognoz.
+
+## Pokaz w Unity
+
+Po obliczeniu wariantu 2 min i przygotowaniu paczki mapy Krakowa wyeksportuj dane sceny. [Przygotowanie mapy](../unity/UNITY_CITY.md)
+
+```sh
+uv run python tools/m6/export_reserve_bus_demo.py \
+  --pilot data/processed/scenarios/reserve-bus-reaction-v1/reaction-2m \
+  --out unity/Assets/StreamingAssets/data/m6_reserve_bus
+```
+
+Otwórz `Assets/Scenes/BusReplayReserveBus.unity` i uruchom Play. Kamera zaczyna nad Os. Podwawelskim, a zegar około 16:50. Zatrzymaj odtwarzanie w okolicach 17:02 i zmieniaj wariant z listy przyciskiem **Wczytaj**. Zmiana zachowuje czas, pauzę i kadr. Panel po lewej pokazuje, ile czasu minęło od ostatniego odjazdu każdej linii, i podświetla świeże odjazdy. Autobus dodatkowy ma etykietę **REZERWA**. Na dole panelu podano najdłuższą przerwę spośród tych, które obejmowały chwilę decyzji o 17:00.
+
+Pokaz używa ziarna 5 i trzech identycznych przebiegów zwykłych kursów. W wariantach z rezerwą dochodzi jeden odjazd o 17:02 i przejazd według planowych czasów kursu wzorcowego. Zegar obejmuje około 16:50-17:55. Po wyjeździe poza obszar mapy kamera może przestać pokazywać pojazd, a licznik odjazdów na Os. Podwawelskim korzysta z tego samego przebiegu.
