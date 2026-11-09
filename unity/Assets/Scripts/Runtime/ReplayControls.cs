@@ -79,6 +79,9 @@ namespace BusReplay
                         gpsButton=MakeButton("GpsToggle","GPS — koło",24,310,158);
                         desButton=MakeButton("DesToggle","DES — romb",346,310,158);
                         gpsButton.onClick.AddListener(()=>{var layer=app.GetLayer("obs");if(layer!=null)app.SetSourceVisible("obs",!layer.Shown);});
+                        var countNote = HudView.MakeText(panel, "ReplayCountNote", 16, TextAlignmentOptions.MidlineLeft);
+                        Place(countNote.rectTransform, 24, 138, 932, 20);
+                        countNote.text = "Liczniki obejmują pojazdy z pozycją na mapie, także na postoju.";
                     }
                     else desButton=MakeButton("DesToggle","DES — romb",24,632,158);
                     desButton.onClick.AddListener(()=>{var layer=app.GetLayer("sim");if(layer!=null)app.SetSourceVisible("sim",!layer.Shown);});

@@ -35,7 +35,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [ ] Kalibracja (S, metoda, γ, hierarchia global → grupa → linia, `u` z korytarza, **per linia / coverage całej sieci**)
 - [ ] Walidacja (OOS dni, leave-line-out, ablacje, baseline’y) — „z konstrukcji” vs nietrywialne; metryki sieciowe; jawnie: fit per linia ≠ walidacja
 - [ ] Scenariusze (korytarz + warianty city) + wrażliwość warunkowych
-- [ ] Unity / viz
+- [x] Opis odtwarzania GPS i DES w Unity w rozdziale „Realizacja praktyczna”, z wyjaśnieniem liczników i [listą scen do pokazu](../unity/UNITY_PRESENTATION.md#sceny-do-pokazu).
 - [ ] Ograniczenia (γ≈0, okres danych i liczba wersji rozkładu, S4/S5, low_n pooling, perf city-wide, warunek brzegowy łańcuchów międzyliniowych, założona struktura przestrzenna `u`)
 - [ ] Wnioski — odpowiedzi 1:1 na pytania badawcze
 

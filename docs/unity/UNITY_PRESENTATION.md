@@ -1,8 +1,26 @@
-# Kadry i zaznaczenie autobusu
+# Sceny Unity, kadry i zaznaczenie autobusu
 
-Komponenty prezentacji działają w scenach używających ReplayApp, w tym BusReplayCity i BusReplayComparison179Calibrated. Nie zmieniają symulacji, danych ani zegara replayu.
+## Sceny do pokazu
+
+W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki odtwarzania i mapy przygotuj zgodnie z podlinkowanymi instrukcjami.
+
+- `BusReplayComparisonCity` - GPS i DES dla całego Krakowa na wspólnym zegarze. Koła oznaczają GPS, a romby DES. Liczniki pokazują pozycje dostępne na mapie w bieżącej chwili, także na postoju, bez względu na kadr. GPS liczy identyfikatory pojazdów, a DES symulowane obiegi. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta) · [Audyt liczników](../results/M6_AUDYT_LICZNIKOW.md)
+- `BusReplayDesCity` - osobna scena do odtworzenia całej doby DES. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
+- `BusReplayComparison179` - zbliżenie na linię 179, porównanie GPS i DES oraz wybór scenariusza. [Uruchomienie](UNITY_COMPARISON.md)
+- `BusReplayCityIncident` - porównanie przebiegu kontrolnego z zakłóceniem na odcinku Muzeum Narodowe - Jubilat. [Uruchomienie](../results/M6_MAPA_ZAKLOCEN.md)
+- `BusReplayNowaLinia` - hipotetyczna linia przez Miasteczko Studenckie AGH do TAURON Areny, z wyborem częstotliwości. [Uruchomienie](UNITY_S6.md)
+
+## Sceny pomocnicze i wcześniejsze porównania
+
+- `BusReplay` - podstawowe odtwarzanie bez terenu. [Dane replayu](EXPORT_UNITY.md)
+- `BusReplayTerrain` i `BusReplayCity` - odtwarzanie GPS z terenem i warstwami mapy na małym wycinku albo w całym Krakowie. [Wycinek](UNITY_TERRAIN.md) · [Całe miasto](UNITY_CITY.md)
+- `BusReplayDes179` - sam DES linii 179. [Dane replayu](EXPORT_UNITY.md)
+- `BusReplayComparison179Calibrated` - wcześniejsze porównanie kandydata po kalibracji 179 z modelem odniesienia i GPS. [Warunki i wyniki próby](../results/REKALIBRACJA_179_20261027.md)
+- `BusReplayMixedFleetDemo` - demonstracja wariantów autobusów i wyposażenia przystanków. [Modele i uruchomienie](UNITY_MODEL_VARIANTS.md)
 
 ## Sterowanie
+
+Komponenty prezentacji działają w scenach korzystających z `ReplayApp`.
 
 - Przyciski pod zegarem ustawiają kadr: Miasto, Linia 179, Jubilat i Pętla. Ostatni oznacza Kurdwanów P+R. Punkty nieobecne w sieci sceny nie dostają przycisku; dla sieci jednej innej linii dostępny jest kadr tej linii.
 - Kadry powstają z dostępnej geometrii i obszaru mapy. Miasto obejmuje obszar wczytanej paczki, nie pobiera dodatkowych danych poza sceną.
