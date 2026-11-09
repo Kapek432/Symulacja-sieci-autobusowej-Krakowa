@@ -31,6 +31,20 @@ Zasady:
 
 ---
 
+## 2026-11-09 - czas reakcji autobusu rezerwowego
+
+**Kto:** Kacper Lipiec
+**Commity:** `636b971e`, `(docs) zapisz wyniki próby czasów reakcji rezerwy`.
+
+Zrobione:
+- Porównano odjazd rezerwy po 2, 5 i 10 min na tych samych 30 przebiegach doby 06.11.2026. Po 5 min obie reguły wysłały rezerwę we wszystkich powtórzeniach i skróciły najdłuższą przerwę o 204 s. Po 10 min żadna z przerw przewidywanych o 17:00 nie kwalifikowała się do interwencji. [Wyniki i polecenie](experiments/AUTOBUS_REZERWOWY.md#czas-reakcji-rezerwy).
+
+Decyzje:
+- Zachowano jedną decyzję o 17:00 i co najmniej minutę przewidywanego odstępu po obu stronach odjazdu rezerwy.
+
+Sprawdzone:
+- 14 testów dotyczących prognozy, zakłóceń i chronologii zaliczonych. Ruff bez uwag. Wyniki wariantu 2 min są identyczne z pilotażem, a tabele prognoz są identyczne dla wszystkich trzech czasów reakcji.
+
 ## 2026-11-09 - pilotaż autobusu rezerwowego na Os. Podwawelskim
 
 **Kto:** Kacper Lipiec

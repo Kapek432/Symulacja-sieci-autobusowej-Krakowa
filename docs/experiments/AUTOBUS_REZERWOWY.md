@@ -34,6 +34,16 @@ Wariant z najdłuższą przerwą częściej wybierał 124, którego dodatkowy ku
 
 Na tych samych 30 przebiegach porównujemy gotowość do odjazdu po 2, 5 i 10 min. W każdej wersji decyzję podejmujemy o 17:00 z tego samego zestawu informacji. Dla odjazdów o 17:02, 17:05 i 17:10 oceniamy, czy któraś z prognozowanych przerw nadal pozwala wysłać rezerwę z co najmniej minutą odstępu po obu stronach. Gdy warunek nie jest spełniony, rezerwa pozostaje na pętli. Gdy rzeczywisty autobus odjedzie wcześniej, dodatkowy kurs może pomóc w kolejnym odstępie, ale nie skraca przerwy, która trwała o 17:00. Efekt liczymy we wszystkich 30 powtórzeniach, wliczając przypadki bez wysłania rezerwy.
 
+| Czas reakcji | Wysłania na 30 powtórzeń, każda reguła | Najdłuższa przerwa, reguła opóźnienia | Najdłuższa przerwa, reguła przerwy |
+| --- | ---: | ---: | ---: |
+| 2 min | 30 | 11 min 29 s | 11 min 01 s |
+| 5 min | 30 | 11 min 46 s | 11 min 46 s |
+| 10 min | 0 | 15 min 10 s | 15 min 10 s |
+
+Po 5 min obie reguły podjęły te same decyzje. Wybrały linię 124 w 29 powtórzeniach i linię 300 w jednym. We wszystkich powtórzeniach rezerwa wjechała w przerwę trwającą o 17:00. Względem braku interwencji skróciła najdłuższą przerwę średnio o 3 min 24 s (opisowy 95-procentowy przedział bootstrapowy od 3 min 10 s do 3 min 37 s), a średnie oczekiwanie w godzinie 17:00-18:00 o 6,1 s. Dla reguły najdłuższej przerwy odjazd po 2 min lepiej ograniczał najgorszą lukę, podczas gdy odjazd po 5 min bardziej skrócił średnie oczekiwanie w tej godzinie.
+
+Po 10 min żadna przerwa prognozowana o 17:00 nie spełniła warunku wysłania rezerwy. Wynik dotyczy jednej decyzji o 17:00 i przerw trwających w jej chwili. Próg przydatności rezerwy zależy od rozkładu, zakłócenia i momentu podjęcia decyzji.
+
 ## Odtworzenie
 
 ```sh
@@ -41,3 +51,9 @@ uv run python tools/m6/reserve_bus.py --out data/processed/scenarios/reserve-bus
 ```
 
 Skrypt odczytuje lokalną migawkę GTFS i parametry modelu ze zweryfikowanych wejść scenariusza miejskiego. Zapisuje decyzje i miary w `pairs.csv`, prognozy dostępne w chwili decyzji w `forecasts.csv`, agregaty i sumy kontrolne w `summary.json` oraz wykres w `example.png`. Wybierz nową nazwę katalogu przy kolejnym uruchomieniu.
+
+```sh
+uv run python tools/m6/reserve_bus.py --reaction-minutes 2 5 10 --out data/processed/scenarios/reserve-bus-reaction-v1
+```
+
+Przy kilku czasach reakcji skrypt zapisuje wyniki w podkatalogach `reaction-2m`, `reaction-5m` i `reaction-10m`. Wszystkie korzystają z tych samych przebiegów DES i prognoz.
