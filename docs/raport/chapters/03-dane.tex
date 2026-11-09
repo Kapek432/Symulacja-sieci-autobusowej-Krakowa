@@ -3,6 +3,8 @@
 \subsection{Rozkłady GTFS i obserwacje GPS}
 Z pakietów GTFS pobieramy rozkłady jazdy. Dane o ruchu autobusów zbieramy sami na bieżąco. Nasz program regularnie pobiera komunikaty GTFS-RT publikowane przez ZTP w Krakowie i zapisuje je w archiwum projektu. Pozycje pojazdów pobieramy w zaplanowanych odstępach około 5 sekund. Z zapisanych raportów odtwarzamy przyjazdy i odjazdy na przystankach.
 
+Archiwum pozwala odtworzyć ruch z wcześniejszych dni. Zapisujemy zarówno czas pobrania komunikatu, jak i czas pomiaru podany w raporcie pojazdu. Ten sam raport może pojawić się przy kilku kolejnych pobraniach. Do odtworzenia zdarzeń używamy czasu z raportu pojazdu, a ciągłość zbierania danych sprawdzamy na podstawie czasów pobrania.
+
 \subsection{Dobór wersji rozkładu i granice doby obsługi}
 Kolejne pakiety rozkładowe obejmują przesuwający się zakres dat i mogą zawierać różne wersje usług. Dla danego identyfikatora kursu wybieramy najnowszą dostępną wersję jego rozkładu. Kalendarz dnia pochodzi z najnowszej wersji zawierającej wpis na ten dzień. Przed porównaniem sprawdzamy zgodność identyfikatorów, kolejności przystanków i zaplanowanych czasów.
 
@@ -22,6 +24,8 @@ Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do 
 
 \subsection{Parowanie przyjazdów i kolejnych kursów}
 W ocenie dokładności porównujemy przyjazdy dla tej samej doby obsługi, kursu i pozycji przystanku. Do analizy przenoszenia opóźnień najpierw ustalamy kolejność kursów z planowanego obiegu. Następnie łączymy przyjazd na koniec pierwszego kursu z odjazdem następnego i sprawdzamy, czy w obu obserwacjach występuje ten sam pojazd.
+
+Identyfikator kursu z raportu GPS wskazuje kurs w GTFS, a numer pozycji przystanku pozwala odnaleźć jego planowy czas. Ten numer rozróżnia także kolejne wizyty na tym samym przystanku w obrębie jednego kursu. Identyfikator pojazdu pozwala śledzić raporty tego samego autobusu podczas odtwarzania postoju i sprawdzić zgodność pojazdu w parze kolejnych kursów.
 
 \section{Podział eksperymentu}
 Dni kalibracyjne służą do doboru parametrów. Na osobnych dobach oceniamy błędy symulacji bez dalszego dopasowania. Badanie korytarza obejmuje linie 124, 144, 169, 173, 174 i 179, a porównanie całej sieci wykorzystuje pięć późniejszych dni roboczych. Oddzielnie sprawdzamy, jak model radzi sobie na liniach, dla których w momencie sporządzania prognozy miał wyłącznie parametry wspólne i grupowe.

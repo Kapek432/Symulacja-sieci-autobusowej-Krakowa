@@ -24,10 +24,14 @@ Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolej
 \subsection{Metryki i protokół walidacji}
 \emph{Do aktualizacji: zestaw miar i sposób podsumowania wyników w końcowej walidacji.}
 
-Porównujemy błędy przyjazdu, rozkłady opóźnień (odległość KS, kwantyle i ogony), korelacje między kolejnymi kursami, zmienność odstępów i zmniejszanie opóźnień na pętlach. RMSE obliczamy po uśrednieniu prognoz z powtórzeń symulacji. Miary liczymy dla każdej doby i linii, a przy podsumowaniu każda doba ma tę samą wagę. W bootstrapie jednostką losowania jest cała doba z wynikami wszystkich porównywanych wariantów.
+Błąd przyjazdu to czas przewidywany pomniejszony o czas odtworzony z GPS, w sekundach. Ujemny średni błąd oznacza, że model przewiduje średnio wcześniejszy przyjazd. Średni błąd bezwzględny (MAE) pokazuje przeciętną wielkość pomyłki bez względu na jej kierunek. Pierwiastek ze średniego błędu kwadratowego (RMSE) silniej uwzględnia duże pomyłki.
+
+W analizie korytarza najpierw uśredniliśmy prognozy z powtórzeń dla każdego przyjazdu, następnie policzyliśmy dobowy RMSE i uśredniliśmy wyniki dób z równymi wagami. W porównaniu rozkładu i chronologicznego DES dla całej sieci liczyliśmy MAE dla każdej replikacji i uśrednialiśmy błędy, a przy łączeniu dób uwzględnialiśmy liczbę ocenianych przyjazdów w każdej dobie.
+
+Medianę i 90. percentyl bezwzględnego odchylenia od rozkładu liczymy oddzielnie dla GPS i DES. Przykładowo 90. percentyl równy 600 s oznacza, że około 90\% przyjazdów odbiegało od rozkładu o najwyżej 10 min. Zestawienie tych wartości pokazuje, czy model odtwarza skalę odchyleń od planu. MAE opisuje zgodność czasów tych samych przyjazdów.
 
 \subsection{Wizualizacja i odtwarzanie przebiegów w Unity}
-\emph{Do uzupełnienia.}
+Unity odtwarza wcześniej zapisane trajektorie. W scenie porównawczej warstwy GPS i DES używają tego samego zegara i tej samej mapy. Koła oznaczają obserwacje GPS, a romby pojazdy symulowane. W obu warstwach licznik obejmuje dostępne w danej chwili pozycje na mapie, w tym pojazdy na postoju. Porównanie na mapie pomaga obejrzeć przebieg ruchu. Do oceny dokładności używamy czasów przyjazdów dla tych samych kursów i przystanków.
 
 \section{Projekt eksperymentów}
 
@@ -40,7 +44,9 @@ Dla doby 6 listopada 2026 r. wybraliśmy sześć skierowanych odcinków. Każdy 
 Dla każdej lokalizacji przeprowadziliśmy 30 porównań z przebiegiem kontrolnym. W każdej parze zachowaliśmy rozkład, obiegi i te same losowania. Użyliśmy wariantu z minimalnym czasem jazdy 1 s na odcinek i wyłączonym sprzężeniem między pojazdami ($\gamma=0$). Kurs liczyliśmy jako dotknięty zakłóceniem, jeśli na dowolnym przystanku przyjechał co najmniej 60 s później niż w kontroli. Osobno liczyliśmy kursy zaplanowane na badanym odcinku w tym oknie oraz pozostałe kursy, na które opóźnienie przeszło przez obiegi.
 
 \subsection{Rankingi podatności odcinków}
-\emph{Do uzupełnienia.}
+Porównaliśmy dwa sposoby wskazywania odcinków, na których zakłócenie może opóźnić dalsze kursy. Pierwszy porządkuje odcinki według liczby planowych przejazdów w czasie zakłócenia. Drugi uwzględnia planowane przerwy między kursami tego samego pojazdu. Z opóźnienia na końcu kursu odejmujemy czas przerwy. Jeżeli opóźnienie przekracza zapas, pozostałe sekundy przechodzą na następny kurs. W rankingu liczymy kursy spoza grupy bezpośrednio dotkniętej, do których w ten sposób przechodzi co najmniej 60 s opóźnienia.
+
+Dla każdej doby i dawki zakłócenia porównujemy oba rankingi z kolejnością odcinków według średniej liczby pośrednio dotkniętych kursów w DES. Zgodność kolejności mierzymy korelacją rang Spearmana. Jeżeli wszystkie odcinki dostały ten sam wynik, korelacja dla takiego rankingu jest nieokreślona.
 
 \subsection{Nowa linia i wariant dodatkowych kursów 139 i 124}
 Porównaliśmy trzy oferty: obowiązujący rozkład, rozkład z hipotetyczną linią i rozkład z dodatkowymi kursami 139 i 124. Sprawdziliśmy warianty nowej linii z odjazdami co 10, 15 i 20 min. Dla każdej częstotliwości koszt obu rozszerzeń różnił się o mniej niż 2\% w godzinach zajęcia pojazdów, z uwzględnieniem przerw w obiegach.
