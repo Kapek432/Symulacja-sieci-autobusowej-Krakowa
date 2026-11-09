@@ -16,6 +16,8 @@ Na dniach spoza kalibracji porównamy przyjazdy wyznaczone z GPS, symulację i s
 
 **Punkt wyjścia.** W pięciu odłożonych dobach sparowano 704 844 przyjazdy. MAE wyniósł 319,4 s (ok. 5 min 19 s) dla bazowej konfiguracji i 324,1 s (ok. 5 min 24 s) po rozszerzeniu kalibracji. Średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu wyniosła 633,4 s (ok. 10 min 33 s) w GPS i 452,1 s (ok. 7 min 32 s) w bazowym DES. MAE porównuje przyjazd symulowany z obserwowanym, a percentyl opisuje skalę odchyleń od rozkładu w każdym źródle osobno. [Wyniki walidacji sieci](../results/WYNIKI_M6.md).
 
+**Porównanie z rozkładem.** Na tych samych 704 844 obserwacjach MAE wyniósł 312,4 s dla rozkładu, 320,8 s dla pełnego chronologicznego DES i 308,7 s po wyłączeniu wspólnego składnika. Oba warianty zaniżały 90. percentyl bezwzględnego odchylenia od planu. [Wyniki i metoda](../results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md).
+
 **Świeża walidacja.** Dla linii 195, 301 i 610 użyjemy zamrożonego protokołu bez ponownego dopasowania. Obejmuje on pierwszych pięć kompletnych zwykłych dni roboczych i pierwsze dwie kompletne doby weekendowe od 9 listopada 2026 r., wybrane na podstawie jakości danych przed obliczeniem wyników. Zachowamy warunki minimalnej próby dla linii 610 i pokażemy osobno dni robocze i weekendy. [Zamrożony protokół](../../configs/experiments/m6_20261107/chronological-prospective.json).
 
 ### 3. Co do modelu wnoszą obiegi pojazdów i wspólne zakłócenia na odcinkach?
@@ -36,6 +38,10 @@ Rozszerzymy eksperyment na kilka dób i trzy wielkości zakłócenia (2, 5 i 10 
 
 - **Nowa linia Przybyszewskiego - Miasteczko Studenckie AGH - TAURON Arena.** Pytanie brzmi, kiedy nowa linia skraca podróż bardziej niż dodatkowe kursy 139 i 124 przy porównywalnym koszcie. Porównanie obejmuje dojście, oczekiwanie, przejazd i przesiadki dla tych samych punktów i godzin rozpoczęcia podróży. W głównej relacji nowa linia skróciła podróż względem dotychczasowej oferty w 339 z 864 przypadków (39,2%), a dodatkowe kursy w 72 z 864 (8,3%). Popyt i zapełnienie są poza zakresem. [Porównanie podróży](../meetings/spotkanie-2/README.md).
 - **Zbijanie się autobusów.** Zostaje hipotezą pomocniczą omawianą w dyskusji z uwzględnieniem ograniczeń pomiaru. Interwencje porównamy w ramach ich celów, efektów i kosztów. [Analiza zbijania](../results/M5_35_ZBIJANIE.md) i [synteza scenariuszy](../results/M5_SYNTEZA.md).
+
+## Końcowa seria wyników
+
+Główne analizy przeliczymy po zamrożeniu migawki danych zebranych do końca listopada. Przed oceną ustalimy chronologiczny podział dób i kryteria kompletności. Na wspólnej próbie porównamy kalibracje, dokładność przyjazdów, przenoszenie opóźnień i warianty DES. Scenariusze zakłóceń powtórzymy na rozkładach z tego okresu. Studium linii do Areny i świeża walidacja linii 195, 301 i 610 zachowują własne protokoły. [Zakres i kryteria ukończenia #92](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/92).
 
 ## Kolejność prac i materiał do raportu
 

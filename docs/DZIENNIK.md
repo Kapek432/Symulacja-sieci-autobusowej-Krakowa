@@ -31,6 +31,143 @@ Zasady:
 
 ---
 
+## 2026-11-09 - plan zamrożenia danych i końcowych przeliczeń (#92)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) doprecyzuj wyniki i plan końcowej walidacji`.
+
+Zrobione:
+- Otwarto #92, zapisano końcową serię w planie badawczym i dodano na początku sprawozdania informację o roboczym statusie wyników, tabel i wykresów.
+
+Decyzje:
+- Główne porównania powtórzymy na wspólnej migawce. Studium Areny i świeża walidacja linii 195, 301 i 610 zachowują własne protokoły.
+
+Sprawdzone:
+- Sprawdzono kompilację PDF i obecność informacji na początku rozdziału o celu i zakresie.
+
+Otwarte / dalej:
+- Ustalić szczegółowy podział dób i reguły ich kwalifikacji przed końcową oceną.
+
+## 2026-11-09 - kontekst porównań w sprawozdaniu (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) doprecyzuj wyniki i plan końcowej walidacji`.
+
+Zrobione:
+- Wyjaśniono dobór rejestrów, próbę dni i sposób liczenia MAE oraz 90. percentyla dla całej sieci. Oddzielono porównanie kalibracji od porównania chronologicznego DES z rozkładem.
+- Dodano kontekst do opisu danych i modelu, wykresu odstępów linii 179, wariantów uproszczonych, scenariuszy zakłóceń i studium linii do Areny.
+
+Decyzje:
+- Zachowano strukturę raportu i pola wymagające nowych danych. Rozdzielono opis próby korytarza od próby całej sieci.
+
+Sprawdzone:
+- Opisy sprawdzono względem protokołów i skryptów podsumowujących wyniki. Skompilowano PDF.
+
+Otwarte / dalej:
+- Świeża walidacja oraz uzupełnienie literatury i odtwarzalności.
+
+## 2026-11-09 - czytelność wykresu zapasu na pętli i tabel RMSE (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) doprecyzuj wyniki i plan końcowej walidacji`.
+
+Zrobione:
+- Dodano odsetki nad słupkami, liczebności przeniesiono do tabeli pod wykresem i objaśniono sposób odczytu rysunku w sprawozdaniu. Uzasadniono osobne przeliczenie bez linii 704 i opisano tabele błędów przyjazdu dla dni roboczych i weekendu.
+
+Decyzje:
+- Odsetki zapisano z dokładnością do 0,1 punktu procentowego, a liczebności pozostawiono jako całkowitą liczbę par w grupie.
+
+Sprawdzone:
+- Wykres odtworzono z tych samych zweryfikowanych partycji. Drugi wykres, porównujący GPS i DES, jest identyczny z poprzednią wersją. Sprawozdanie skompilowano i sprawdzono układ rysunku w PDF.
+
+Otwarte / dalej:
+- Bez zmian w zakresie analizy.
+
+## 2026-11-09 - podsumowanie czterech analiz w sprawozdaniu (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) dodaj wyniki analiz DES do sprawozdania`.
+
+Zrobione:
+- Uzupełniono odpowiedź o zapasie między kursami oraz rozdzielono wyniki bieżących analiz od pozostałej walidacji. Do wspólnego PR zebrano cztery analizy, dane zbiorcze i polecenia odtworzenia.
+
+Decyzje:
+- W podsumowaniu wynik dla zapasu opisano jako zależność w badanym rozkładzie. Raport zachowuje osobny etap oceny na nowych dobach.
+
+Sprawdzone:
+- Sprawdzono zgodność wniosków z wynikami oraz kompilację PDF.
+
+Otwarte / dalej:
+- Świeża walidacja, porównanie z literaturą i weryfikacja na rzeczywistym incydencie, jeśli będą dostępne dane.
+
+## 2026-11-08 - błąd DES względem rozkładu jazdy (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) dodaj wyniki analiz DES do sprawozdania`.
+
+Zrobione:
+- Porównano rozkład, pełny DES i DES bez wspólnego składnika na tych samych 704 844 obserwacjach z pięciu dób. Wyniki, wykres i sposób odtworzenia zapisano w [opisie analizy](results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md) i w sprawozdaniu.
+
+Decyzje:
+- Średnie błędy ważono liczbą przyjazdów w każdej dobie. Skalę odchyleń od rozkładu opisano średnią z dobowych kwantyli. Ponownie wykorzystano protokół wspólnego składnika i rozszerzono zapis metryk w osobnej migawce.
+
+Sprawdzone:
+- Zweryfikowano 50 partycji, wspólne liczebności, wartości rozkładu bezpośrednio z GPS i zgodność wcześniejszych wyników ablacji z nową migawką. Ruff i kompilacja Tectonic przeszły.
+
+Otwarte / dalej:
+- Ocena świeżych dób według odrębnego protokołu.
+
+## 2026-11-08 - ocena wspólnego składnika opóźnień na odcinkach (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) dodaj wyniki analiz DES do sprawozdania`.
+
+Zrobione:
+- Porównano pełny DES i DES bez wspólnego składnika w 50 sparowanych replikacjach dla pięciu odłożonych dób. Oceniono 19 zestawień pary linii i doby oraz 704 844 obserwacje przyjazdu. Wyniki i wykres dodano do sprawozdania. [Metoda i odtworzenie](results/WSPOLNE_ZAKLOCENIA_DES.md).
+
+Decyzje:
+- Zachowano chronologiczny model, rozszerzony rejestr i wspólne losowania. Korelacje obu wariantów policzono na tych samych kluczach co GPS. Błąd korelacji i MAE przyjazdu raportowano osobno.
+
+Sprawdzone:
+- Zweryfikowano migawki wejść i 50 partycji, zgodność planu z poprawnymi zdarzeniami GPS i liczebności wspólnych komórek. Ruff oraz 36 testów dotyczących odcinków, ablacji i chronologii przeszły. Tectonic skompilował sprawozdanie.
+
+Otwarte / dalej:
+- Wnioski przestrzenne dotyczą czterech par obejmujących linię 102. Świeża walidacja czeka na komplet dób według osobnego protokołu.
+
+## 2026-11-08 - wrażliwość sieci na zakłócenia i porównanie rankingów (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) dodaj wyniki analiz DES do sprawozdania`.
+
+Zrobione:
+- Wykonano 1620 porównań z kontrolą dla sześciu odcinków, trzech wielkości zakłócenia i trzech dób: 30.10, 03.11 oraz 04.11. Wyniki liczbowe, wykres i opis dodano do sprawozdania oraz [dokumentacji eksperymentu](results/WRAZLIWOSC_NA_ZAKLOCENIA.md).
+
+Decyzje:
+- Przed przebiegiem zamrożono dobór odcinków, wersje GTFS, dawki i miarę zgodności rankingów. Zgodność z DES oceniono oddzielnie dla każdej doby i dawki. Dwie doby listopadowe dały identyczne wyniki przy wspólnych losowaniach.
+
+Sprawdzone:
+- Zweryfikowano 90 partycji wynikowych, monotoniczność dwóch głównych miar względem dawki i zgodność godzin rozkładowych z obserwacjami. Ruff i 27 testów dotyczących zakłóceń oraz chronologii przeszły. Tectonic skompilował sprawozdanie.
+
+Otwarte / dalej:
+- Porównanie z udokumentowanym rzeczywistym incydentem zależy od dostępności danych o zdarzeniu.
+
+## 2026-11-08 - zapas na pętli i opóźnienie kolejnego kursu (#37)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) dodaj wyniki analiz DES do sprawozdania`.
+
+Zrobione:
+- Porównano 16 289 par kolejnych kursów z danych GPS z 6, 8 i 14 października. Na 1074 parach z sześciu linii zestawiono GPS z DES z zachowanymi i rozciętymi obiegami. Dwa wykresy dodano do sprawozdania.
+
+Decyzje:
+- Dwa warianty DES porównano na tych samych parach wybranych według opóźnienia przyjazdu w GPS. W analizie czułości wyłączono parę, jeśli którykolwiek z jej kursów należał do linii 704.
+
+Sprawdzone:
+- Zweryfikowano manifesty wejść, liczebności par oraz pokrycie obu wariantów w dziesięciu replikacjach. Polecenie i wyniki według długości przerwy zapisano w [opisie analizy](results/ZAPAS_NA_PETLI.md). Ruff i 20 testów dotyczących par i ablacji przeszły, Tectonic skompilował PDF.
+
+Otwarte / dalej:
+- Porównanie z literaturą, eksperyment zakłóceń dla kilku dób i wielkości zakłócenia oraz świeża walidacja po zebraniu wymaganych dób.
+
 ## 2026-11-08 - sprawozdanie i eksport wyników do LaTeX
 
 **Kto:** Kacper Lipiec

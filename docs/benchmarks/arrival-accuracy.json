@@ -1,0 +1,212 @@
+{
+  "arrival_metrics_version": 2,
+  "evaluation_sha256": "3553a71d5eadfc04d2474891cdaea792b6b986b2a0a2602dba5f7eef57ef25fa",
+  "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af",
+  "n_arrivals": 704844,
+  "overall": [
+    {
+      "variant": "full",
+      "mae_s": 320.8221501218333,
+      "bias_s": -82.9495130274264,
+      "median_abs_schedule_s": 126.12696368264838,
+      "p90_abs_schedule_s": 422.8934597447509
+    },
+    {
+      "variant": "no_u",
+      "mae_s": 308.73485469885543,
+      "bias_s": -91.30398504874753,
+      "median_abs_schedule_s": 109.37654006903497,
+      "p90_abs_schedule_s": 382.73926303906876
+    },
+    {
+      "variant": "schedule",
+      "mae_s": 312.4154195822054,
+      "bias_s": -195.2505831077515,
+      "median_abs_schedule_s": 0.0,
+      "p90_abs_schedule_s": 0.0
+    }
+  ],
+  "gps_mean_daily_quantiles_s": {
+    "gps_median_abs_schedule_s": 135.4,
+    "gps_p90_abs_schedule_s": 633.4
+  },
+  "mae_minus_schedule_ci95_s": {
+    "full": [
+      8.40673053962792,
+      6.1073147250438895,
+      10.77286507266172
+    ],
+    "no_u": [
+      -3.6805648833499447,
+      -6.359682751241853,
+      -0.7727615777154094
+    ]
+  },
+  "daily": [
+    {
+      "day": "2026-10-28",
+      "variant": "full",
+      "n": 141671.0,
+      "mae_s": 303.6196456890936,
+      "bias_s": -178.20849340967118,
+      "median_abs_schedule_s": 126.05102877739446,
+      "p90_abs_schedule_s": 421.7288753388768,
+      "gps_median_abs_schedule_s": 147.0,
+      "gps_p90_abs_schedule_s": 749.0
+    },
+    {
+      "day": "2026-10-28",
+      "variant": "no_u",
+      "n": 141671.0,
+      "mae_s": 293.4185712474803,
+      "bias_s": -186.17372211670465,
+      "median_abs_schedule_s": 109.49284549299678,
+      "p90_abs_schedule_s": 383.8303306559004,
+      "gps_median_abs_schedule_s": 147.0,
+      "gps_p90_abs_schedule_s": 749.0
+    },
+    {
+      "day": "2026-10-28",
+      "variant": "schedule",
+      "n": 141671.0,
+      "mae_s": 300.83511092601873,
+      "bias_s": -287.4441981774675,
+      "median_abs_schedule_s": 0.0,
+      "p90_abs_schedule_s": 0.0,
+      "gps_median_abs_schedule_s": 147.0,
+      "gps_p90_abs_schedule_s": 749.0
+    },
+    {
+      "day": "2026-10-29",
+      "variant": "full",
+      "n": 143889.0,
+      "mae_s": 315.4817700004419,
+      "bias_s": -185.7031400732531,
+      "median_abs_schedule_s": 127.86156442172549,
+      "p90_abs_schedule_s": 428.9747854053303,
+      "gps_median_abs_schedule_s": 155.0,
+      "gps_p90_abs_schedule_s": 785.0
+    },
+    {
+      "day": "2026-10-29",
+      "variant": "no_u",
+      "n": 143889.0,
+      "mae_s": 304.75592615283665,
+      "bias_s": -194.81406740617373,
+      "median_abs_schedule_s": 111.96777188942409,
+      "p90_abs_schedule_s": 388.88823964105825,
+      "gps_median_abs_schedule_s": 155.0,
+      "gps_p90_abs_schedule_s": 785.0
+    },
+    {
+      "day": "2026-10-29",
+      "variant": "schedule",
+      "n": 143889.0,
+      "mae_s": 318.76121176740406,
+      "bias_s": -298.39738965452534,
+      "median_abs_schedule_s": 0.0,
+      "p90_abs_schedule_s": 0.0,
+      "gps_median_abs_schedule_s": 155.0,
+      "gps_p90_abs_schedule_s": 785.0
+    },
+    {
+      "day": "2026-10-30",
+      "variant": "full",
+      "n": 141335.0,
+      "mae_s": 251.59550872473284,
+      "bias_s": -131.24027433757317,
+      "median_abs_schedule_s": 124.98858553428352,
+      "p90_abs_schedule_s": 417.71444481812586,
+      "gps_median_abs_schedule_s": 139.0,
+      "gps_p90_abs_schedule_s": 616.0
+    },
+    {
+      "day": "2026-10-30",
+      "variant": "no_u",
+      "n": 141335.0,
+      "mae_s": 238.76862008879488,
+      "bias_s": -139.28901322534864,
+      "median_abs_schedule_s": 107.78048001885857,
+      "p90_abs_schedule_s": 376.1359744155583,
+      "gps_median_abs_schedule_s": 139.0,
+      "gps_p90_abs_schedule_s": 616.0
+    },
+    {
+      "day": "2026-10-30",
+      "variant": "schedule",
+      "n": 141335.0,
+      "mae_s": 253.85583896416315,
+      "bias_s": -245.91189018997414,
+      "median_abs_schedule_s": 0.0,
+      "p90_abs_schedule_s": 0.0,
+      "gps_median_abs_schedule_s": 139.0,
+      "gps_p90_abs_schedule_s": 616.0
+    },
+    {
+      "day": "2026-11-03",
+      "variant": "full",
+      "n": 135855.0,
+      "mae_s": 336.93562098477696,
+      "bias_s": -11.130402437419264,
+      "median_abs_schedule_s": 125.3603074735141,
+      "p90_abs_schedule_s": 421.65244442650936,
+      "gps_median_abs_schedule_s": 120.0,
+      "gps_p90_abs_schedule_s": 525.0
+    },
+    {
+      "day": "2026-11-03",
+      "variant": "no_u",
+      "n": 135855.0,
+      "mae_s": 323.769050515553,
+      "bias_s": -19.379131865682613,
+      "median_abs_schedule_s": 108.35563223801998,
+      "p90_abs_schedule_s": 381.3475061094931,
+      "gps_median_abs_schedule_s": 120.0,
+      "gps_p90_abs_schedule_s": 525.0
+    },
+    {
+      "day": "2026-11-03",
+      "variant": "schedule",
+      "n": 135855.0,
+      "mae_s": 318.0945419748997,
+      "bias_s": -122.77005631003644,
+      "median_abs_schedule_s": 0.0,
+      "p90_abs_schedule_s": 0.0,
+      "gps_median_abs_schedule_s": 120.0,
+      "gps_p90_abs_schedule_s": 525.0
+    },
+    {
+      "day": "2026-11-04",
+      "variant": "full",
+      "n": 142094.0,
+      "mae_s": 396.832183892095,
+      "bias_s": 95.44465655252863,
+      "median_abs_schedule_s": 126.37333220632436,
+      "p90_abs_schedule_s": 424.3967487349124,
+      "gps_median_abs_schedule_s": 116.0,
+      "gps_p90_abs_schedule_s": 492.0
+    },
+    {
+      "day": "2026-11-04",
+      "variant": "no_u",
+      "n": 142094.0,
+      "mae_s": 383.25316186406536,
+      "bias_s": 87.06291143271463,
+      "median_abs_schedule_s": 109.28597070587543,
+      "p90_abs_schedule_s": 383.49426437333375,
+      "gps_median_abs_schedule_s": 116.0,
+      "gps_p90_abs_schedule_s": 492.0
+    },
+    {
+      "day": "2026-11-04",
+      "variant": "schedule",
+      "n": 142094.0,
+      "mae_s": 370.3523160724591,
+      "bias_s": -17.788998831759258,
+      "median_abs_schedule_s": 0.0,
+      "p90_abs_schedule_s": 0.0,
+      "gps_median_abs_schedule_s": 116.0,
+      "gps_p90_abs_schedule_s": 492.0
+    }
+  ]
+}

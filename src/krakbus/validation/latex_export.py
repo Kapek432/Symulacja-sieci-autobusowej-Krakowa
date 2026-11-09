@@ -39,10 +39,11 @@ def export_latex(report: Path, output: Path):
     text = "% Wygenerowano ze zweryfikowanego raportu walidacji.\n"
     if "model_mode" not in frame:
         frame = frame.assign(model_mode="unspecified")
-    for (cohort, mode), group in frame.groupby(["cohort", "model_mode"], sort=True):
-        title = str(cohort).replace("_", r"\_")
+    cohort_labels = {"valid": "dni robocze", "weekend": "weekend"}
+    for (cohort, _), group in frame.groupby(["cohort", "model_mode"], sort=True):
+        title = cohort_labels.get(cohort, str(cohort).replace("_", r"\_"))
         text += "\\begin{table}[H]\n\\centering\n"
-        text += r"\caption{Kohorta: " + title + ". Jednostka: sekundy.}\n"
+        text += f"\\caption{{Średni dobowy RMSE czasu przyjazdu według linii [s] ({title}).}}\n"
         variants = [v for v in VARIANT_LABELS if v in set(group.variant)]
         text += r"\begin{tabular}{l" + "r" * len(variants) + "}\n"
         text += (

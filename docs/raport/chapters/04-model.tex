@@ -6,7 +6,7 @@ Model obejmuje kursy, pojazdy, przystanki i skierowane odcinki między kolejnymi
 \emph{Do uzupełnienia.}
 
 \subsection{Wejścia i wyniki symulacji}
-\emph{Do uzupełnienia.}
+Wejściem jest plan jednej doby obsługi, parametry modelu i ziarno losowania. Plan wskazuje czasy, kolejność przystanków i następstwo kursów w obiegu. Z symulacji otrzymujemy czasy przyjazdu i odjazdu dla kolejnych przystanków. Zestawiamy je z GPS przy walidacji lub z innym przebiegiem symulacji przy ocenie zakłóceń.
 
 \section{Przyrosty opóźnienia}
 \subsection{Dryf, efekt dnia i składniki losowe}
@@ -19,7 +19,7 @@ Na odcinku opóźnienie zmienia się o dryf zależny od linii, okresu doby i zap
 gdzie $t_i$ jest zaplanowanym czasem jazdy w sekundach, a $a_{r,p}$ dryfem w sekundach na minutę. Przyrost obliczamy wyłącznie dla przystanków, z których kurs jedzie dalej.
 
 \subsection{Zakłócenia wspólne dla linii}
-\emph{Do uzupełnienia.}
+Jeśli dwa autobusy jadą tym samym odcinkiem w tym samym kierunku i w tym samym oknie rozkładowym, oba otrzymują tę samą wartość $u_{s,w}$. Współdzielenie tego składnika pozwala symulować podobne zmiany czasu jazdy na różnych liniach. Aby sprawdzić jego znaczenie, w jednym z porównań podstawiamy $u_{s,w}=0$ i zachowujemy pozostałe losowania.
 
 \section{Łańcuchy i pętle}
 \subsection{Reguła przenoszenia opóźnienia}
@@ -34,10 +34,10 @@ Jeśli poprzedni kurs leży poza zakresem symulacji, potrzebujemy opóźnienia n
 
 \section{Interakcje i hierarchia parametrów}
 \subsection{Sprzężenie od odstępu między pojazdami}
-Parametr $\gamma$ opisuje wpływ odchylenia od planowanego odstępu między autobusami na zmianę opóźnienia. Dla $\gamma=0$ obliczamy opóźnienia bezpośrednio wzdłuż obiegów. Gdy $\gamma>0$, korzystamy z silnika zdarzeniowego. Parametry lokalne mają pierwszeństwo przed grupowymi, a grupowe przed wspólnymi dla całej sieci. Dla linii bez własnego dopasowania stosujemy parametry jej grupy.
+Parametr $\gamma$ opisuje wpływ odchylenia od planowanego odstępu między autobusami na zmianę opóźnienia. Dla $\gamma=0$ obliczamy opóźnienia bezpośrednio wzdłuż obiegów. Gdy $\gamma>0$, korzystamy z silnika zdarzeniowego.
 
 \subsection{Parametry wspólne, grupowe i lokalne}
-\emph{Do uzupełnienia.}
+Zestaw parametrów zapisujemy w rejestrze. Przy uruchomieniu symulacji rejestr określa, które wartości są wspólne dla sieci, które dotyczą grupy linii, a które dopasowano do konkretnej linii. Rozszerzenie kalibracji polega na dodawaniu takich indywidualnych dopasowań. Parametry lokalne mają pierwszeństwo przed grupowymi, a grupowe przed wspólnymi dla całej sieci. Dla linii bez własnego dopasowania stosujemy parametry jej grupy.
 
 \section{Modele odniesienia i warianty uproszczone}
-\emph{Do uzupełnienia.}
+Sam rozkład przewiduje przyjazd o planowanej godzinie. Model autoregresyjny (AR) uzależnia opóźnienie na następnym przystanku od opóźnienia na poprzednim. Model empiryczny losuje przyrosty opóźnienia z danych kalibracyjnych. Te warianty służą jako punkty odniesienia przy ocenie dokładności przyjazdów. Porównujemy też warianty DES, w których osobno wyłączamy przekazywanie opóźnienia między kursami lub wspólne zakłócenia na odcinkach.

@@ -5,21 +5,23 @@ Opracowaliśmy metodę przygotowania danych, symulacji, kalibracji i oceny. Zach
 \section{Odpowiedzi na pytania badawcze}
 
 \subsection{Przenoszenie opóźnienia na kolejny kurs}
-\emph{Do uzupełnienia.}
+W trzech dobach GPS, gdy autobus przyjechał od 5 do mniej niż 10 min po czasie, następny kurs ruszał co najmniej 2 min po czasie w 26,2\% par z planowaną przerwą od 5 do mniej niż 10 min i w 3,9\% par z przerwą co najmniej 15 min. Po wyłączeniu linii 704 oba odsetki się utrzymały. Wynik opisuje zależność w istniejącym rozkładzie. Skutek wydłużenia konkretnej przerwy wymaga osobnego porównania scenariuszy.
 
 \subsection{Dokładność DES}
 \emph{Wnioski wstępne. Podsumowanie trzeba zaktualizować po końcowym porównaniu modeli.}
 
-W porównaniu na sześciu liniach model autoregresyjny uzyskał niższy RMSE na pięciu z nich. Wpływ wspólnych obiegów na zależności między liniami wymaga sprawdzenia na większej liczbie dni z wystarczającą liczbą wspólnych okien.
+W porównaniu całej sieci z rozkładem (podrozdział~\ref{sec:porownanie-z-rozkladem}) pełny chronologiczny DES miał MAE o 8,4 s wyższy od samego rozkładu, a wariant bez wspólnych zakłóceń o 3,7 s niższy. Oba warianty zaniżały skalę dużych odchyleń od rozkładu względem GPS.
+
+Na sześciu liniach korytarza pełny DES miał niższy RMSE niż rozkład na czterech liniach. Spośród wszystkich wariantów model autoregresyjny wypadał najlepiej na pięciu liniach, a pełny DES na linii 179.
 
 \subsection{Znaczenie obiegów i wspólnych zakłóceń}
-\emph{Do uzupełnienia.}
+Zachowanie obiegów przybliżyło częstość opóźnionych odjazdów do GPS, szczególnie przy krótkiej przerwie między kursami. W osobnym porównaniu wyłączenie wspólnego składnika czasu jazdy obniżyło średni błąd korelacji względem GPS w zestawieniu czterech par linii i zmniejszyło błąd czasów przyjazdu w całej sieci. Dla pary 102 i 192 korelacje lepiej odtwarzał pełny model.
 
 \subsection{Podatność sieci i zasięg zakłóceń}
-W eksperymencie dla doby 6 listopada dwa odcinki z taką samą liczbą bezpośrednio objętych kursów dały różną liczbę opóźnionych kursów w dalszej części obiegów. Porównanie kolejnych dób i wielkości zakłócenia pozwoli sprawdzić, czy różnice między lokalizacjami się utrzymują.
+Skutki pośrednie rosły wraz z dodatkowym czasem jazdy, a ich skala zależała od odcinka i rozkładu. Dwa odcinki z jednakową liczbą bezpośrednio objętych kursów nadal różniły się liczbą pośrednio opóźnionych kursów w rozszerzonym eksperymencie. Wskaźnik z obiegów był bliżej rankingu DES dla zakłócenia o 10 min. Przy 2 i 5 min przypisał wszystkim odcinkom tę samą ocenę.
 
 \section{Wnioski ze studium przypadku}
 W badanej relacji Klub Studio - Arena nowa linia co 15 min skracała planową podróż częściej niż dodatkowe kursy 139 i 124 przy podobnym wykorzystaniu pojazdów. Dla obu ofert mediana zmiany względem obowiązującego rozkładu wyniosła zero. O korzyści z nowej linii decydowały miejsce i godzina rozpoczęcia podróży.
 
 \section{Dalsze prace}
-Do uzupełnienia pozostają ocena po indywidualnej kalibracji kolejnych linii, walidacja na nowych pełnych dobach oraz wyniki scenariuszy.
+Pozostaje walidacja linii 195, 301 i 610 na nowych pełnych dobach oraz zestawienie wyników z literaturą. Porównanie symulowanych skutków z rzeczywistym zakłóceniem wymaga udokumentowanego incydentu i odpowiedniego pokrycia GPS.
