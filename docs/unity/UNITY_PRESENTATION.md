@@ -8,6 +8,7 @@ W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki
 - `BusReplayDesCity` - osobna scena do odtworzenia całej doby DES. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
 - `BusReplayComparison179` - zbliżenie na linię 179, porównanie GPS i DES oraz wybór scenariusza. [Uruchomienie](UNITY_COMPARISON.md)
 - `BusReplayCityIncident` - porównanie przebiegu kontrolnego z zakłóceniem na odcinku Muzeum Narodowe - Jubilat. [Uruchomienie](../results/M6_MAPA_ZAKLOCEN.md)
+- `BusReplayReserveBus` - porównanie trzech decyzji o wysłaniu rezerwy z Os. Podwawelskiego z licznikiem czasu od odjazdu. [Uruchomienie](../experiments/AUTOBUS_REZERWOWY.md#pokaz-w-unity)
 - `BusReplayNowaLinia` - hipotetyczna linia przez Miasteczko Studenckie AGH do TAURON Areny, z wyborem częstotliwości. [Uruchomienie](UNITY_S6.md)
 
 ## Sceny pomocnicze i wcześniejsze porównania

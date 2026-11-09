@@ -31,6 +31,52 @@ Zasady:
 
 ---
 
+## 2026-11-09 - pokaz autobusu rezerwowego w Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) dodaj pokaz autobusu rezerwowego w Unity`.
+
+Zrobione:
+- Dodano scenę z trzema wariantami, wspólnym zegarem, licznikami czasu od odjazdu oraz etykietą rezerwy. Eksporter przygotowuje paczkę lokalnie na podstawie przebiegu z ziarnem 5. [Uruchomienie](experiments/AUTOBUS_REZERWOWY.md#pokaz-w-unity).
+
+Decyzje:
+- Zachowano identyczne przebiegi zwykłych kursów. Dodatkowy autobus jedzie według rozkładowych czasów kursu wzorcowego i rusza o 17:02.
+
+Sprawdzone:
+- Zweryfikowano sumy kontrolne replayów, wspólne granice zegara i identyczne próbki zwykłych kursów. Przeszło 14 testów Pythona, 232 testy Unity EditMode i dodatkowa lokalna próba sceny w Play Mode, w tym zmiana wariantu przy zachowaniu czasu i pauzy.
+
+## 2026-11-09 - czas reakcji autobusu rezerwowego
+
+**Kto:** Kacper Lipiec
+**Commity:** `636b971e`, `(docs) zapisz wyniki próby czasów reakcji rezerwy`.
+
+Zrobione:
+- Porównano odjazd rezerwy po 2, 5 i 10 min na tych samych 30 przebiegach doby 06.11.2026. Po 5 min obie reguły wysłały rezerwę we wszystkich powtórzeniach i skróciły najdłuższą przerwę o 204 s. Po 10 min żadna z przerw przewidywanych o 17:00 nie kwalifikowała się do interwencji. [Wyniki i polecenie](experiments/AUTOBUS_REZERWOWY.md#czas-reakcji-rezerwy).
+
+Decyzje:
+- Zachowano jedną decyzję o 17:00 i co najmniej minutę przewidywanego odstępu po obu stronach odjazdu rezerwy.
+
+Sprawdzone:
+- 14 testów dotyczących prognozy, zakłóceń i chronologii zaliczonych. Ruff bez uwag. Wyniki wariantu 2 min są identyczne z pilotażem, a tabele prognoz są identyczne dla wszystkich trzech czasów reakcji.
+
+## 2026-11-09 - pilotaż autobusu rezerwowego na Os. Podwawelskim
+
+**Kto:** Kacper Lipiec
+**Commity:** `0412b061`, `9207b44a`, `(docs) zapisz wyniki pilotażu autobusu rezerwowego`.
+
+Zrobione:
+- Porównano brak interwencji, wysłanie rezerwy według prognozowanego opóźnienia i według prognozowanej długości przerwy. W 5 z 30 replikacji reguły wybrały różne linie. Dobór według przerwy skrócił najdłuższą lukę średnio o 249 s względem braku rezerwy i o 28 s względem reguły opóźnienia.
+- Zapisano miary oczekiwania, czas zajęcia rezerwy i wykres pierwszego powtórzenia z różnymi decyzjami. [Protokół, wyniki i odtworzenie](experiments/AUTOBUS_REZERWOWY.md).
+
+Decyzje:
+- Użyto jednego kierunku każdej z linii 124, 300 i 708 ze wspólnego słupka. Rezerwa jest gotowa na miejscu, a prognoza korzysta wyłącznie ze zdarzeń znanych o 17:00.
+
+Sprawdzone:
+- 13 testów dotyczących prognozy, zakłóceń i chronologii zaliczonych. Ruff bez uwag. Dwa uruchomienia dały identyczne tabele i podsumowanie.
+
+Otwarte / dalej:
+- Ocena dotyczy jednego miejsca i jednej doby. Osobna analiza może sprawdzić wpływ czasu dojazdu rezerwy i powrotu po kursie.
+
 ## 2026-11-09 - opis metody w sprawozdaniu i porządek scen Unity
 
 **Kto:** Kacper Lipiec
