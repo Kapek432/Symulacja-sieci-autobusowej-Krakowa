@@ -6,6 +6,8 @@ Na poprzednim spotkaniu pokazaliśmy model propagacji opóźnień i porównanie 
 
 ## 1. Od linii 179 do całej sieci
 
+Po próbie na linii 179 chcieliśmy sprawdzić, jak model odtwarza ruch autobusów w całym Krakowie. Z rozkładu odtworzyliśmy plan przejazdów na jedną dobę, uwzględniając też pojazdy, które w ciągu dnia zmieniają linię. Następnie zestawiliśmy pozycje autobusów z symulacji i z GPS o tej samej porze.
+
 Symulacja zdarzeń dyskretnych (DES) objęła dobę obsługi 6 listopada 2026 r., **158 linii i 10 292 kursy** w 572 obiegach pojazdów. Obieg łączy kolejne kursy zaplanowane dla tego samego pojazdu. Dzięki temu model może przenieść opóźnienie z końca jednego kursu na początek następnego. W scenie miejskiej koła oznaczają obserwacje GPS, a romby pozycje z symulacji. Obie warstwy mają wspólny zegar. [Wyniki całej sieci](../../results/WYNIKI_M6.md)
 
 O 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 481 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 252 w DES**.
