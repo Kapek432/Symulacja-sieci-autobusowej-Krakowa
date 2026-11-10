@@ -35,21 +35,20 @@ Na korytarzu pełny DES miał mniejszy błąd niż rozkład na czterech z sześc
 
 ### Porównanie całej sieci
 
-Na 151 liniach porównaliśmy te same warianty na **704 844 przyjazdach z GPS** z 28-30 października i 3-4 listopada 2026 r. Pełny DES uruchomiliśmy ze starszym rejestrem 27 indywidualnych dopasowań i z rozszerzonym rejestrem 146 dopasowań. W ostatnim wariancie wyłączyliśmy wspólne zakłócenia, czyli losowe zmiany czasu jazdy, które dzielą autobusy na tym samym odcinku i w tym samym oknie rozkładowym.
+Porównaliśmy modele na **704 844 przyjazdach z GPS** na 151 liniach z 28-30 października i 3-4 listopada 2026 r. Sprawdziliśmy też, jak zmienia się wynik DES po wyłączeniu zakłóceń wspólnych dla autobusów na tym samym odcinku.
 
 | Wariant | MAE względem GPS [s] | RMSE względem GPS [s] | 90. percentyl odchylenia od planu [s] |
 | --- | ---: | ---: | ---: |
 | Rozkład | 312,4 | 1355,4 | 0,0 |
 | AR | 324,4 | 1366,0 | 599,9 |
 | Model empiryczny | 389,6 | 1387,7 | 481,3 |
-| Pełny DES, 27 dopasowań | 316,6 | 1354,1 | 460,6 |
-| Pełny DES, rozszerzony rejestr | 320,8 | 1355,0 | 422,9 |
+| Pełny DES | 320,8 | 1355,0 | 422,9 |
 | DES bez wspólnych zakłóceń | 308,7 | 1352,3 | 382,7 |
 | Obserwacje GPS | - | - | 633,4 |
 
 MAE to średnia bezwzględna różnica względem GPS. RMSE daje większą wagę dużym pomyłkom. Ostatnia kolumna podaje średnią z pięciu dobowych progów, których nie przekracza około 90% bezwzględnych odchyleń od rozkładu.
 
-Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (308,7 s)**, o **3,7 s mniej** niż rozkład. Pełny DES z rozszerzonym rejestrem miał błąd o **8,4 s większy** niż rozkład i o **4,2 s większy** niż DES z rejestrem 27 dopasowań. W obu dobach listopadowych rozkład wypadł lepiej od wszystkich modeli. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS). Wyniki przeliczymy po zamrożeniu końcowego zestawu danych. [Metoda i wyniki według dób](../../results/POROWNANIE_MODELI_CALEJ_SIECI.md)
+Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (308,7 s)**, o **3,7 s mniej** niż rozkład. Pełny DES miał błąd o **8,4 s większy** niż rozkład. W obu dobach listopadowych rozkład wypadł lepiej od wszystkich modeli. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS). Wyniki przeliczymy po zamrożeniu końcowego zestawu danych. [Metoda i wyniki według dób](../../results/POROWNANIE_MODELI_CALEJ_SIECI.md)
 
 ![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/model-comparison.png)
 

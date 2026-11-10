@@ -16,7 +16,6 @@ LABELS = {
     "schedule": "Rozkład",
     "ar": "AR",
     "empirical": "Empiryczny",
-    "base": "DES (27 dopasowań)",
     "full": "Pełny DES",
     "no_u": "DES bez wspólnych zakłóceń",
     "gps": "GPS",
@@ -32,10 +31,15 @@ def _plot(results, path):
 
     fig, (errors, tails) = plt.subplots(1, 2, figsize=(10.6, 4), layout="constrained")
     for axis, variants, metric, title in (
-        (errors, VARIANTS[:-1], "mae_s", "Błąd przyjazdu względem GPS"),
+        (
+            errors,
+            tuple(name for name in LABELS if name != "gps"),
+            "mae_s",
+            "Błąd przyjazdu względem GPS",
+        ),
         (
             tails,
-            VARIANTS,
+            tuple(LABELS),
             "mean_daily_p90_abs_schedule_s",
             "Duże odchylenia od rozkładu",
         ),
