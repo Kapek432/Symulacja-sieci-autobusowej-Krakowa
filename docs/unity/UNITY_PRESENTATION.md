@@ -23,6 +23,7 @@ W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki
 
 Komponenty prezentacji działają w scenach korzystających z `ReplayApp`.
 
+- W polu **Szukaj przystanku** wpisz nazwę, jej fragment lub ID słupka. Możesz pisać bez polskich znaków. Wyniki pokazują ID przed nazwą, a strzałki przewijają kolejne strony. Kliknięcie wyniku lub Enter przenosi kamerę do słupka i oznacza go na mapie. Wyszukiwarka korzysta z sieci wczytanej w danej scenie.
 - Przyciski pod zegarem ustawiają kadr: Miasto, Linia 179, Jubilat i Pętla. Ostatni oznacza Kurdwanów P+R. Punkty nieobecne w sieci sceny nie dostają przycisku; dla sieci jednej innej linii dostępny jest kadr tej linii.
 - Kadry powstają z dostępnej geometrii i obszaru mapy. Miasto obejmuje obszar wczytanej paczki, nie pobiera dodatkowych danych poza sceną.
 - Kliknij autobus: biała ramka i etykieta pokazują linię, GPS/DES i opóźnienie. Kliknięcie innego pojazdu przenosi zaznaczenie, a pustej mapy je usuwa.

@@ -51,6 +51,7 @@ namespace BusReplay
         float lastSpeed = -1;
 
         public static bool WorldInputBlocked => current != null && current.pointerGate.BlocksWorldInput;
+        public static bool TextInputFocused => current?.Presentation?.IsEditingStopSearch == true;
 
         public void Init(ReplayApp replay, SelectionPanel selectionPanel)
         {
@@ -244,9 +245,9 @@ namespace BusReplay
         void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.mKey.wasPressedThisFrame && app != null && app.HasOsm)
+            if (!TextInputFocused && keyboard != null && keyboard.mKey.wasPressedThisFrame && app != null && app.HasOsm)
                 app.ToggleOsm();
-            if (keyboard != null && keyboard.bKey.wasPressedThisFrame && app != null && app.HasBuildings)
+            if (!TextInputFocused && keyboard != null && keyboard.bKey.wasPressedThisFrame && app != null && app.HasBuildings)
                 app.ToggleBuildings();
             var mouse = Mouse.current;
             if (mouse == null) { pointerGate.Update(false, false, false); return; }

@@ -31,6 +31,20 @@ Zasady:
 
 ---
 
+## 2026-11-10 - wyszukiwarka przystanków w Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) dodaj wyszukiwarkę przystanków w Unity`.
+
+Zrobione:
+- Dodano wspólne pole wyszukiwania w 12 scenach Unity. Wyniki można filtrować po nazwie bez polskich znaków lub po ID słupka. Wybór ustawia kamerę i zaznacza słupek na mapie.
+
+Decyzje:
+- Wyszukiwanie korzysta z sieci wczytanej przez bieżącą scenę. Wyniki o tej samej nazwie mają osobne wiersze z identyfikatorem słupka.
+
+Sprawdzone:
+- Zaliczone 233 testy EditMode oraz dwie próby w Play Mode na kopii projektu, dla całego miasta i linii 179. Sprawdzono ustawienie kamery, znacznik i zachowanie czasu odtwarzania.
+
 ## 2026-11-09 - pokaz autobusu rezerwowego w Unity
 
 **Kto:** Kacper Lipiec

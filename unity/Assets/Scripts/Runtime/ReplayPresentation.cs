@@ -18,6 +18,7 @@ namespace BusReplay
         SelectedRouteOverlay routeOverlay;
         HudView hud;
         ReplayControls controls;
+        ReplayStopSearch stopSearch;
         readonly List<Rect> blocked = new List<Rect>(8);
         readonly Vector3[] corners = new Vector3[4];
         float nextText;
@@ -28,6 +29,7 @@ namespace BusReplay
         BusView previous;
         public ReplayCameraPresets.Preset[] Presets { get; private set; }
         public SelectedRouteOverlay RouteOverlay => routeOverlay;
+        public bool IsEditingStopSearch => stopSearch != null && stopSearch.IsEditing;
 
         public static string Label(string route, string source, float delay)
         {
@@ -59,6 +61,9 @@ namespace BusReplay
                 var label = HudView.MakeText(rect, "Nazwa", 21, TextAlignmentOptions.Center);
                 Stretch(label.rectTransform); label.text = Presets[i].Label;
             }
+            stopSearch = gameObject.AddComponent<ReplayStopSearch>();
+            stopSearch.Init(canvas, app.Network.Stops, cameraView, rig,
+                Mathf.Max(430, toolbar.sizeDelta.x + 32));
             badge = Rect(canvas.transform, "Wybrany autobus", new Color(.025f, .035f, .05f, .98f));
             badge.sizeDelta = new Vector2(400, 68);
             badge.GetComponent<Image>().raycastTarget = false;
@@ -103,6 +108,7 @@ namespace BusReplay
             frame.anchoredPosition = new Vector2(screen.x, screen.y) / canvas.scaleFactor;
             blocked.Clear(); selection.GetScreenRects(blocked); hud?.GetScreenRects(blocked);
             controls?.GetPlaybackScreenRects(blocked); Add(toolbar, blocked);
+            stopSearch?.GetScreenRects(blocked);
             Vector2 anchor = new Vector2(screen.x, screen.y);
             bool underUi = false;
             for (int i = 0; i < blocked.Count; i++) underUi |= blocked[i].Contains(anchor);
@@ -154,6 +160,7 @@ namespace BusReplay
         {
             if (!isActiveAndEnabled) return;
             if (toolbar != null) Add(toolbar, into);
+            stopSearch?.GetScreenRects(into);
             if (badge != null && badge.gameObject.activeSelf) Add(badge, into);
         }
 
