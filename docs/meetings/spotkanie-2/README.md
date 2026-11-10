@@ -24,6 +24,8 @@ Dla całej sieci zrobiliśmy osobne porównanie na pięciu innych dobach. Średn
 
 ![Błąd przyjazdów względem rozkładu i skala dużych odchyleń od planu w całej sieci](../../figures/m6/arrival-accuracy.png)
 
+Wybór modelu zależy od tego, co chcemy odtworzyć. Na poziomie całej sieci uproszczony DES był średnio bliżej godzin przyjazdu z GPS, a pełny DES lepiej oddawał skalę dużych odchyleń od rozkładu. Dlatego przy ocenie symulacji warto sprawdzać obie miary.
+
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 
 Wzięliśmy rozkład autobusów z **6 listopada 2026 r.** i wybraliśmy sześć ruchliwych odcinków między kolejnymi przystankami. Każdy odcinek badaliśmy osobno, tylko w kierunku wskazanym strzałką. Na przykład między **Muzeum Narodowym a Jubilatem** w badanym oknie rozkład przewidywał 35 kursów 16 linii, w tym 179.
