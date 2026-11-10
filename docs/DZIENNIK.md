@@ -34,10 +34,10 @@ Zasady:
 ## 2026-11-10 - porównanie modeli w materiałach na spotkanie
 
 **Kto:** Kacper Lipiec
-**Commity:** `(docs) dodaj porównanie modeli do materiałów na spotkanie`.
+**Commity:** `1821d52a`, `(docs) przenieś porównanie modeli do pliku spotkania`.
 
 Zrobione:
-- Dodano porównanie DES, rozkładu, AR i modelu empirycznego na korytarzu oraz wykres porównania rozkładu z dwoma wariantami DES dla całej sieci.
+- Do materiału dla prowadzącego na drugie spotkanie dodano porównanie DES, rozkładu, AR i modelu empirycznego na korytarzu oraz wykres porównania rozkładu z dwoma wariantami DES dla całej sieci.
 
 Decyzje:
 - Pokazujemy osobno błąd przyjazdów i skalę dużych odchyleń. Próby korytarza i sieci mają różne dni i miary.

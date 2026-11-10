@@ -1,6 +1,6 @@
 # Punkty do wykorzystania w materiale na kolejne spotkanie
 
-Stan zestawienia: 10.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
+Stan zestawienia: 08.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
 
 ## Postęp od poprzedniego spotkania
 
@@ -85,14 +85,6 @@ Stan zestawienia: 10.11.2026. Dokument zbiera wyniki i odnośniki, które można
 - Pokaz odtwarza jedną replikację z 14.10.2026. Porównanie pasażerskie obejmuje trzy dni i ma osobne wyniki. Geometria, model pojazdu i oznaczenia służą demonstracji scenariusza, a rzeczywisty przejazd i dostępność miejsca postoju wymagają potwierdzenia.
 
 [Zrzut całej trasy](../figures/s84/s6-widok-trasy.jpg) · [Ortofotomapa przy Miasteczku AGH](../figures/s84/s6-miasteczko-ortofoto.jpg).
-
-## Jak dobrze DES i prostsze modele odtwarzają przyjazdy?
-
-- **Korytarz sześciu linii.** Na spotkaniu można pokazać tabelę dni roboczych z rozdziału „Rezultaty symulacji” w [sprawozdaniu](../raport/chapters/06-rezultaty.tex). Na tych samych przyjazdach z GPS porównaliśmy pełny DES, godziny z rozkładu, model autoregresyjny (AR) i model losujący zmiany opóźnień z danych kalibracyjnych. Dla trzech dni roboczych (6, 8 i 14 października) AR miał najniższy RMSE na pięciu z sześciu linii. Na 179 najniższy błąd dał pełny DES (195 s), dalej były AR (222 s), rozkład (272 s) i model empiryczny (326 s). RMSE mocniej uwzględnia duże pomyłki i ocenia tu średnie prognozy z powtórzeń. [Dane i metoda porównania](../results/WYNIKI_M4.md).
-- **Cała sieć.** Na pięciu innych dobach i 704 844 przyjazdach średni błąd bezwzględny (MAE) wyniósł 312,4 s dla rozkładu, 320,8 s dla pełnego DES i 308,7 s dla DES bez wspólnego składnika zakłóceń. Pełny DES miał więc błąd średnio o 8,4 s większy od rozkładu, a uproszczony o 3,7 s mniejszy. Na prawym panelu wykresu widać, że oba warianty zaniżały duże odchylenia od planu, choć pełny DES lepiej odtwarzał ich skalę. To osobne porównanie na innych dniach i z inną miarą. [Wyniki według dób i metodyka](../results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md).
-- **Pokaz w Unity.** Po tabeli i wykresie można pokazać GPS i DES na wspólnym zegarze w `BusReplayComparison179` albo `BusReplayComparisonCity`. Rozkład, AR i model empiryczny pokazujemy w tabeli sprawozdania. Wyniki są wstępne i wrócą do przeliczenia po zamrożeniu danych.
-
-![Różnica błędu przyjazdów względem rozkładu i skala dużych odchyleń od planu w całej sieci](../figures/m6/arrival-accuracy.png)
 
 ## Cała sieć autobusowa w Unity i porównanie GPS z DES
 
