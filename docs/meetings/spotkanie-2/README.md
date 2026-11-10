@@ -18,13 +18,24 @@ Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi 
 
 Na sześciu liniach porównaliśmy cztery sposoby wyznaczania czasów przyjazdu: pełny DES, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Wszystkie cztery oceniliśmy na tych samych przyjazdach z GPS z 6, 8 i 14 października 2026 r.
 
+**Błąd czasu przyjazdu względem GPS (RMSE w sekundach).** Pogrubiono najniższy wynik dla każdej linii.
+
+| Linia | Rozkład | Pełny DES | AR | Model empiryczny |
+| --- | ---: | ---: | ---: | ---: |
+| 124 | 240,70 | 213,33 | **193,80** | 324,88 |
+| 144 | 325,93 | 301,08 | **228,83** | 399,74 |
+| 169 | 309,18 | 326,89 | **188,79** | 337,12 |
+| 173 | 437,38 | 506,55 | **294,46** | 446,46 |
+| 174 | 347,08 | 345,40 | **287,78** | 307,34 |
+| 179 | 272,20 | **195,08** | 221,88 | 326,13 |
+
 Na pięciu z sześciu linii najmniejszy błąd miał AR. Na linii **179** wygrał pełny DES z wynikiem **195 s**, przed AR (**222 s**), rozkładem (**272 s**) i modelem empirycznym (**326 s**). To wartości RMSE, czyli miary, która daje większą wagę dużym pomyłkom. Zestawienie dla wszystkich sześciu linii znajduje się w rozdziale „Rezultaty symulacji”. [Sprawozdanie](../../raport/chapters/06-rezultaty.tex) · [Metoda porównania](../../results/WYNIKI_M4.md)
 
 Dla całej sieci zrobiliśmy osobne porównanie na pięciu innych dobach. Średni błąd bezwzględny przyjazdu wyniósł **312,4 s dla rozkładu**, **320,8 s dla pełnego DES** i **308,7 s dla DES bez wspólnego składnika zakłóceń**. Na lewym panelu dodatnia wartość oznacza większy błąd niż w rozkładzie. Prawy panel pokazuje, że pełny DES był bliżej GPS pod względem skali dużych odchyleń od planu niż wariant uproszczony, choć oba zaniżały tę skalę. Wyniki są wstępne i przeliczymy je po zamrożeniu końcowego zestawu danych. [Wyniki według dób](../../results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md)
 
 ![Błąd przyjazdów względem rozkładu i skala dużych odchyleń od planu w całej sieci](../../figures/m6/arrival-accuracy.png)
 
-Wybór modelu zależy od tego, co chcemy odtworzyć. Na poziomie całej sieci uproszczony DES był średnio bliżej godzin przyjazdu z GPS, a pełny DES lepiej oddawał skalę dużych odchyleń od rozkładu. Dlatego przy ocenie symulacji warto sprawdzać obie miary.
+Na korytarzu pełny DES miał mniejszy błąd niż rozkład na **czterech z sześciu linii**. Największą poprawę uzyskał na 179, gdzie RMSE spadł o **77 s (28%)**. Na całej sieci pełny DES miał średni błąd o **8,4 s większy** od rozkładu, a uproszczony o **3,7 s mniejszy**. Pełny DES lepiej oddawał skalę dużych odchyleń od planu, choć średnio mniej trafnie przewidywał godziny przyjazdu niż rozkład.
 
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 
