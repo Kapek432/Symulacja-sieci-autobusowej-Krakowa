@@ -29,9 +29,9 @@ Na sześciu liniach porównaliśmy cztery sposoby wyznaczania czasów przyjazdu:
 | 174 | 347,08 | 345,40 | **287,78** | 307,34 |
 | 179 | 272,20 | **195,08** | 221,88 | 326,13 |
 
-Na pięciu z sześciu linii najmniejszy błąd miał AR. Na linii **179** wygrał pełny DES z wynikiem **195 s**, przed AR (**222 s**), rozkładem (**272 s**) i modelem empirycznym (**326 s**). To wartości RMSE, czyli miary, która daje większą wagę dużym pomyłkom. Zestawienie dla wszystkich sześciu linii znajduje się w rozdziale „Rezultaty symulacji”. [Sprawozdanie](../../raport/chapters/06-rezultaty.tex) · [Metoda porównania](../../results/WYNIKI_M4.md)
+Na pięciu z sześciu linii najmniejszy błąd miał AR. Na linii **179** wygrał pełny DES z wynikiem **195 s**, przed AR (**222 s**), rozkładem (**272 s**) i modelem empirycznym (**326 s**). Są to wartości RMSE.
 
-Dla całej sieci zrobiliśmy osobne porównanie na pięciu innych dobach. Średni błąd bezwzględny przyjazdu wyniósł **312,4 s dla rozkładu**, **320,8 s dla pełnego DES** i **308,7 s dla DES bez wspólnego składnika zakłóceń**. Na lewym panelu dodatnia wartość oznacza większy błąd niż w rozkładzie. Prawy panel pokazuje, że pełny DES był bliżej GPS pod względem skali dużych odchyleń od planu niż wariant uproszczony, choć oba zaniżały tę skalę. Wyniki są wstępne i przeliczymy je po zamrożeniu końcowego zestawu danych. [Wyniki według dób](../../results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md)
+Dla całej sieci zrobiliśmy osobne porównanie na pięciu innych dobach. Średni błąd bezwzględny przyjazdu wyniósł **312,4 s dla rozkładu**, **320,8 s dla pełnego DES** i **308,7 s dla DES bez wspólnego składnika zakłóceń**. Na lewym panelu dodatnia wartość oznacza większy błąd niż w rozkładzie. Prawy panel pokazuje, że pełny DES był bliżej GPS pod względem skali dużych odchyleń od planu niż wariant uproszczony, choć oba zaniżały tę skalę. Wyniki są wstępne i przeliczymy je po zamrożeniu końcowego zestawu danych.
 
 ![Błąd przyjazdów względem rozkładu i skala dużych odchyleń od planu w całej sieci](../../figures/m6/arrival-accuracy.png)
 
