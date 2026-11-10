@@ -14,7 +14,7 @@ Sprawdziliśmy też, czy wiele autobusów odpada przy dopasowaniu GPS do rozkła
 
 Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+14,1 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach. [Audyt GPS i DES](../../results/M6_AUDYT_LICZNIKOW.md)
 
-### Jak dokładnie modele odtwarzają przyjazdy?
+## 2. Jak dokładnie DES, rozkład i pozostałe modele odtwarzają przyjazdy?
 
 Na sześciu liniach porównaliśmy cztery sposoby wyznaczania czasów przyjazdu: pełny DES, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Wszystkie cztery oceniliśmy na tych samych przyjazdach z GPS z 6, 8 i 14 października 2026 r.
 
@@ -24,7 +24,7 @@ Dla całej sieci zrobiliśmy osobne porównanie na pięciu innych dobach. Średn
 
 ![Błąd przyjazdów względem rozkładu i skala dużych odchyleń od planu w całej sieci](../../figures/m6/arrival-accuracy.png)
 
-## 2. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
+## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 
 Wzięliśmy rozkład autobusów z **6 listopada 2026 r.** i wybraliśmy sześć ruchliwych odcinków między kolejnymi przystankami. Każdy odcinek badaliśmy osobno, tylko w kierunku wskazanym strzałką. Na przykład między **Muzeum Narodowym a Jubilatem** w badanym oknie rozkład przewidywał 35 kursów 16 linii, w tym 179.
 
@@ -45,7 +45,7 @@ Na odcinkach **Rondo Grunwaldzkie -> Konopnickiej** i **Plac Inwalidów -> AGH /
 
 Najwięcej dalszych kursów ucierpiało po utrudnieniu na odcinku **Muzeum Narodowe -> Jubilat**, średnio **13,8 kursu na próbę**. W Unity pokazujemy ten sam moment w dwóch wersjach, z utrudnieniem i bez niego. Wynik dotyczy rozkładu z 6 listopada i utrudnienia między 16:30 a 17:00. W obu wersjach autobusy miały te same trasy i kolejność kursów. [Pełny ranking i założenia](../../results/M6_MAPA_ZAKLOCEN.md)
 
-## 3. Czy nowa linia ułatwiłaby dojazd do Areny?
+## 4. Czy nowa linia ułatwiłaby dojazd do Areny?
 
 Po poprzednim spotkaniu sprawdziliśmy pomysł uruchomienia nowej linii. Wybraliśmy trasę z pętli przy Przybyszewskiego przez **Miasteczko Studenckie AGH do TAURON Areny Kraków**. Chcieliśmy zobaczyć, czy pasażer dotarłby szybciej po dodaniu tej linii, czy po dołożeniu kursów na istniejących liniach **139 i 124**. W Unity można prześledzić trasę w obu kierunkach i zobaczyć przejazdy przy odjazdach co 15 lub 20 minut. Niebieski kolor wskazuje miejsca, w których trzeba jeszcze sprawdzić przebieg trasy lub możliwość przejazdu. [Scena Unity i opis trasy](../../unity/UNITY_S6.md)
 
