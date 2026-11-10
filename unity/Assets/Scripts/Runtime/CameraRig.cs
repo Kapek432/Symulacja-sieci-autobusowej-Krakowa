@@ -55,7 +55,7 @@ namespace BusReplay
                 float scroll = mouse.scroll.ReadValue().y;
                 height = ZoomHeight(height, scroll);
             }
-            if (kb != null)
+            if (kb != null && !ReplayControls.TextInputFocused)
             {
                 Vector2 k = Vector2.zero;
                 if (kb.wKey.isPressed) k.y += 1;
