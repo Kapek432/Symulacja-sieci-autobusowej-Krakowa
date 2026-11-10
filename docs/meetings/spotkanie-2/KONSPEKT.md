@@ -7,6 +7,7 @@ Otwórz obok Unity [materiał dla prowadzącego](README.md), wykresy oraz zrzut 
 - **Przed spotkaniem** uruchom `BusReplayComparisonCity` w Play, poczekaj na teren i obie warstwy, ustaw widok całego miasta i zatrzymaj zegar w okolicach 11:58. W tej scenie pełne wczytanie obu flot trwało około 40 s w jednym pomiarze. [Instrukcja uruchomienia](../../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
 - Pokaż koła GPS i romby DES w tym samym kadrze. Wyłącz i włącz jedną warstwę, żeby uwidocznić różnicę. Wspomnij o 158 liniach i 10 292 kursach.
 - Podaj wartości z audytu o 11:58:04, nawet jeżeli suwak zatrzymał się na sąsiedniej sekundzie. Liczby 250 i 252 pochodzą z raportu, a scena pokazuje łączny licznik. Wyjaśnij flagę postoju w jednym zdaniu. [Wykres zastępczy](../../figures/m6/replay-counts.png)
+- Po przejeździe GPS i DES pokaż tabelę dni roboczych. Wskaż, że na linii 179 najmniejszy błąd miał DES, a na pozostałych pięciu liniach model autoregresyjny. [Tabela w rozdziale „Rezultaty symulacji”](../../raport/chapters/06-rezultaty.tex)
 - Przejdź do sceny incydentu. W czasie ładowania miej pod ręką mapę i ranking.
 
 ## 2:15-5:45 | Incydent i kaskady
