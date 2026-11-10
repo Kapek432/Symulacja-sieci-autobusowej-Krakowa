@@ -5,6 +5,7 @@
 - [M4: walidacja i rozszerzanie modelu](WYNIKI_M4.md).
 - [M5: scenariusze](WYNIKI_M5.md).
 - [M6: pełna sieć, walidacja i replay](WYNIKI_M6.md) - wyniki, ograniczenia oraz odtworzenie.
+- [Porównanie modeli przyjazdów w całej sieci](POROWNANIE_MODELI_CALEJ_SIECI.md) - rozkład, AR, model empiryczny i trzy konfiguracje DES na wspólnych obserwacjach GPS.
 - [M6: audyt liczników GPS i DES](M6_AUDYT_LICZNIKOW.md) - źródła rozbieżności w Unity oraz porównanie czasów na wspólnych kursach.
 - [M6: mapa podatności sieci na zakłócenia](M6_MAPA_ZAKLOCEN.md) - lokalne incydenty i skutki przenoszone przez obiegi.
 

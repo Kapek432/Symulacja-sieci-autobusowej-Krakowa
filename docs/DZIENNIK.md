@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-10 - rozszerzone porównanie modeli przyjazdów (M6)
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) porównaj modele przyjazdów na 151 liniach`.
+
+Zrobione:
+- Porównano rozkład, AR, model empiryczny i trzy konfiguracje DES na 704 844 przyjazdach GPS z 28-30.10 i 03-04.11.2026. Uzupełniono materiał dla prowadzącego, konspekt i szkic sprawozdania.
+
+Decyzje:
+- Użyto istniejącego rejestru 146 dopasowań, który pokrywa 99,71% przyjazdów treningowych w aktywnej sieci. Rejestr 27 dopasowań porównano z nim w tym samym silniku chronologicznym. Pełny DES zwiększył MAE z 316,6 do 320,8 s. [Metoda i polecenia odtworzenia](results/POROWNANIE_MODELI_CALEJ_SIECI.md).
+
+Sprawdzone:
+- Zgodność liczebności, MAE i P90 rozkładu i dwóch wariantów DES z wcześniejszą walidacją na tych samych dobach. Ruff oraz 21 testów walidacji przeszły. Sprawdzono wykres i kompilację sprawozdania.
+
+Otwarte / dalej:
+- Końcowa ocena po zamrożeniu danych w zadaniu #92.
+
 ## 2026-11-10 - porównanie modeli w materiałach na spotkanie
 
 **Kto:** Kacper Lipiec

@@ -1,0 +1,144 @@
+{
+  "identity": {
+    "evaluation": "3553a71d5eadfc04d2474891cdaea792b6b986b2a0a2602dba5f7eef57ef25fa",
+    "min_training_n": 30,
+    "registry": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af",
+    "script": "465d51e5b0c71c2e6e05d4e62c44e49e5257e677303dc0374de29f704e9fe417",
+    "training": "08ac4b925c895fc61aaca4c964f9378af657a9ce112f7aa75fad49adfa5989c7"
+  },
+  "days": [
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-03",
+    "2026-11-04"
+  ],
+  "arrivals": 704844,
+  "route_count": 151,
+  "arrivals_by_day": {
+    "2026-10-28": 141671,
+    "2026-10-29": 143889,
+    "2026-10-30": 141335,
+    "2026-11-03": 135855,
+    "2026-11-04": 142094
+  },
+  "mae_by_day_s": {
+    "2026-10-28": {
+      "ar": 295.496,
+      "base": 296.6622,
+      "empirical": 372.0393,
+      "full": 303.6196,
+      "no_u": 293.4186,
+      "schedule": 300.8351
+    },
+    "2026-10-29": {
+      "ar": 307.0054,
+      "base": 309.9827,
+      "empirical": 389.5179,
+      "full": 315.4818,
+      "no_u": 304.7559,
+      "schedule": 318.7612
+    },
+    "2026-10-30": {
+      "ar": 261.5805,
+      "base": 245.9694,
+      "empirical": 327.6787,
+      "full": 251.5955,
+      "no_u": 238.7686,
+      "schedule": 253.8558
+    },
+    "2026-11-03": {
+      "ar": 349.6157,
+      "base": 335.0377,
+      "empirical": 402.8806,
+      "full": 336.9356,
+      "no_u": 323.7691,
+      "schedule": 318.0945
+    },
+    "2026-11-04": {
+      "ar": 409.2737,
+      "base": 395.8575,
+      "empirical": 456.1085,
+      "full": 396.8322,
+      "no_u": 383.2532,
+      "schedule": 370.3523
+    }
+  },
+  "models": {
+    "ar": {
+      "mean_daily_p90_abs_schedule_s": 599.9142961767592,
+      "mae_s": 324.4132846833624,
+      "rmse_s": 1365.957378105262,
+      "delta_vs_schedule_s": 11.997865101157002,
+      "delta_ci95_days_s": [
+        -5.339082765576222,
+        29.71366299299919
+      ],
+      "days_better_than_schedule": 2,
+      "routes_better_than_schedule": 50
+    },
+    "base": {
+      "mean_daily_p90_abs_schedule_s": 460.58333682600824,
+      "mae_s": 316.6106766410396,
+      "rmse_s": 1354.1274013654902,
+      "delta_vs_schedule_s": 4.195257058834205,
+      "delta_ci95_days_s": [
+        -7.508152740497315,
+        17.14293617441493
+      ],
+      "days_better_than_schedule": 3,
+      "routes_better_than_schedule": 53
+    },
+    "empirical": {
+      "mean_daily_p90_abs_schedule_s": 481.316,
+      "mae_s": 389.6048173780298,
+      "rmse_s": 1387.7178439240304,
+      "delta_vs_schedule_s": 77.18939779582432,
+      "delta_ci95_days_s": [
+        71.54292060551192,
+        82.95914895020748
+      ],
+      "days_better_than_schedule": 0,
+      "routes_better_than_schedule": 12
+    },
+    "full": {
+      "mean_daily_p90_abs_schedule_s": 422.893459744751,
+      "mae_s": 320.8221501218333,
+      "rmse_s": 1354.9532116379548,
+      "delta_vs_schedule_s": 8.40673053962791,
+      "delta_ci95_days_s": [
+        -1.668528598693518,
+        19.23044844483792
+      ],
+      "days_better_than_schedule": 2,
+      "routes_better_than_schedule": 42
+    },
+    "gps": {
+      "mean_daily_p90_abs_schedule_s": 633.4
+    },
+    "no_u": {
+      "mean_daily_p90_abs_schedule_s": 382.7392630390688,
+      "mae_s": 308.73485469885543,
+      "rmse_s": 1352.2852099107572,
+      "delta_vs_schedule_s": -3.680564883349972,
+      "delta_ci95_days_s": [
+        -13.12396640995051,
+        6.026834934879837
+      ],
+      "days_better_than_schedule": 3,
+      "routes_better_than_schedule": 60
+    },
+    "schedule": {
+      "mean_daily_p90_abs_schedule_s": 0.0,
+      "mae_s": 312.4154195822054,
+      "rmse_s": 1355.4221421898364,
+      "delta_vs_schedule_s": 0.0,
+      "delta_ci95_days_s": [
+        0.0,
+        0.0
+      ],
+      "days_better_than_schedule": 0,
+      "routes_better_than_schedule": 0
+    }
+  }
+}
