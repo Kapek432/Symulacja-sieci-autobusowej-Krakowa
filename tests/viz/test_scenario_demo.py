@@ -23,7 +23,7 @@ def test_demo_pair_reuses_noise_and_applies_local_shock():
     np.testing.assert_array_equal(a, [0, 0, 0, 0])
     np.testing.assert_array_equal(b, [0, 120, 120, 120])
     assert bm["scenario_pair_id"] == cm["scenario_pair_id"]
-    assert bm["model_variant"] == cm["model_variant"] == "chronological-v1"
+    assert bm["model_variant"] == cm["model_variant"] == cfg.model.variant
     assert bm["run_id"] != cm["run_id"]
     assert set(changed.run_id) == {cm["run_id"]}
     assert cm["scenario"]["exposed_events"] == 1

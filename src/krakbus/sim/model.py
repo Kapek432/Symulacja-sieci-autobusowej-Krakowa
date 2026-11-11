@@ -100,3 +100,21 @@ def trip_l_min(net: Network, model: ModelParams) -> np.ndarray:
     return np.array(
         [local_params(model, r).loop.l_min_s for r in net.trips.route_id], dtype=float
     )
+
+
+def scheduled_start(
+    delay: np.ndarray | float, model: ModelParams
+) -> np.ndarray | float:
+    """Nakłada rozkładową dolną granicę opóźnienia na początku kursu.
+
+    Args:
+        delay: Opóźnienie początku kursu [s], po uwzględnieniu dostępności
+            pojazdu i minimum obrotu; skalar lub tablica.
+        model: Parametry z jawną regułą not_before_schedule.
+
+    Returns:
+        Opóźnienie [s] o tym samym kształcie, nieujemne w nowym wariancie.
+        Historyczny wariant zwraca delay bez zmian. Reguła nie dotyczy
+        przystanków pośrednich i nie usuwa dodatniego spóźnienia.
+    """
+    return np.maximum(delay, 0.0) if model.not_before_schedule else delay

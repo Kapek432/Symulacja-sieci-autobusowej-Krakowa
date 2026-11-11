@@ -10,6 +10,7 @@ from krakbus.sim.model import (
     base_increments,
     chronological_increment,
     loop_departure,
+    scheduled_start,
     trip_l_min,
 )
 from krakbus.sim.network import chain_order, select_trips
@@ -122,6 +123,7 @@ def run_interactions(net, sel, noise, model, starts, policy):
                 if prev >= 0
                 else starts.get(p, float(noise.delta[p]))
             )
+            d = float(scheduled_start(d, model))
             for j in range(first[p], first[p] + count[p]):
                 nominal = arr[j] + d
                 if not np.isfinite(nominal):

@@ -41,10 +41,10 @@ def test_planned_dwell_and_positive_travel_preserved():
     assert result.chronology.min_travel_s.min() >= 1
 
 
-def test_early_gtfs_start_not_clamped():
+def test_early_gtfs_start_waits_until_schedule():
     net = operational_net(starts=(0,))
     result, _ = execute(net, delta=np.array([-10.0]))
-    assert result.arr_delay_s[0] == -10.0
+    assert result.arr_delay_s[0] == 0.0
 
 
 def test_late_vehicle_propagates_to_next_trip():

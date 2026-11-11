@@ -11,6 +11,7 @@ from krakbus.sim.model import (
     base_increments,
     chronological_increment,
     loop_departure,
+    scheduled_start,
     trip_l_min,
 )
 from krakbus.sim.network import Network, chain_order
@@ -75,7 +76,8 @@ def run_operational(
 
     Returns:
         Oddzielne tablice opóźnień i audyt rzeczywistych czasów. Zegar może
-        zaczynać się przed zerem doby GTFS; nie obcina przedwczesnych kursów.
+        zaczynać się przed zerem doby GTFS w jawnym wariancie historycznym.
+        Domyślnie początek każdego kursu czeka co najmniej do rozkładu.
 
     Raises:
         ValueError: Niespójne czasy/offsety, model bez chronologii, gamma różne
@@ -112,7 +114,9 @@ def run_operational(
     }
     first = [int(r.trip) for r in order.itertuples() if r.prev_sel < 0]
     initial = {
-        p: arr[row_start[p]] + starts.get(p, float(noise.delta[p])) for p in first
+        p: arr[row_start[p]]
+        + float(scheduled_start(starts.get(p, float(noise.delta[p])), model))
+        for p in first
     }
     if (
         not np.isfinite(list(initial.values())).all()
@@ -179,7 +183,9 @@ def run_operational(
                     # Pojazd jest dostępny dopiero po przyjeździe poprzednika.
                     # Zachowujemy cały planowy postój początkowy; jeśli przekracza
                     # minimum pętli, może dodatkowo przesunąć obliczony odjazd.
-                    first_arrival = max(time, arr[row_start[q]] + delay)
+                    first_arrival = max(
+                        time, arr[row_start[q]] + float(scheduled_start(delay, model))
+                    )
                     enqueue(first_arrival, 1, q, row_start[q])
             elif phase == 2:
                 target = target_map.get((tid, int(seqs[j])))

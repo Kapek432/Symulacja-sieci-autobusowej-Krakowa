@@ -6,6 +6,7 @@ from krakbus.sim.model import (
     base_increments,
     chronological_increment,
     loop_departure,
+    scheduled_start,
     trip_l_min,
 )
 from krakbus.sim.network import Network, chain_order
@@ -92,7 +93,7 @@ def run_fast(
         d[inner] = loop_departure(
             end, layover[p[inner]], l_min[p[inner]], noise.delta[p[inner]]
         )
-        dep[p] = d
+        dep[p] = scheduled_start(d, model)
     delay = np.full(len(net.stop_times), np.nan)
     simulated = ~np.isnan(dep)[trip_of_row]
     delay[simulated] = dep[trip_of_row[simulated]] + off[simulated]

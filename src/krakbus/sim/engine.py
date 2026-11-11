@@ -9,6 +9,7 @@ from krakbus.sim.model import (
     base_increments,
     chronological_increment,
     loop_departure,
+    scheduled_start,
     trip_l_min,
 )
 from krakbus.sim.network import Network, chain_order
@@ -64,6 +65,7 @@ def run_simpy(
                 )
             else:
                 d = starts.get(p, float(noise.delta[p]))
+            d = float(scheduled_start(d, model))
             for j in range(row_start[p], row_start[p] + n_rows[p]):
                 t = arr_s[j] + d
                 # ujemne opoznienie moze cofnac czas wzgledem poprzedniego przystanku

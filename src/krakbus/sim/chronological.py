@@ -8,6 +8,7 @@ from krakbus.sim.model import (
     base_increments,
     chronological_increment,
     loop_departure,
+    scheduled_start,
     trip_l_min,
 )
 from krakbus.sim.network import chain_order
@@ -42,9 +43,7 @@ def chronological_boundary(net, selected, noise, model, end_delays):
     return starts
 
 
-def run_chronological(
-    net, selected, noise, model, starts, *, not_before_schedule=False
-):
+def run_chronological(net, selected, noise, model, starts, *, not_before_schedule=None):
     """Symuluje niezmieniony rozkład z dodatnią jazdą i dostępnością pojazdu.
 
     Args:
@@ -56,7 +55,7 @@ def run_chronological(
         not_before_schedule: Czy początkowy odjazd każdego wybranego kursu ma
             nastąpić najwcześniej o godzinie rozkładowej. Dodatkowe czekanie
             przesuwa cały kurs i może przejść na następne kursy pojazdu.
-            Domyślnie False zachowuje historyczny wariant. Reguła dotyczy
+            None wybiera regułę z model.not_before_schedule. Reguła dotyczy
             wyłącznie początku kursu, przy zachowaniu planowego postoju.
 
     Returns:
@@ -131,7 +130,9 @@ def run_chronological(
             arr[last[q[linked]]] + previous_delay - arr[first[p[linked]]]
         )
         d[linked] = np.maximum(departure_delay, availability_delay)
-        if not_before_schedule:
+        if not_before_schedule is None:
+            d = scheduled_start(d, model)
+        elif not_before_schedule:
             d = np.maximum(d, 0.0)
         delays[p] = d
     result = np.full(len(st), np.nan)

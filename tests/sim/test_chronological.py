@@ -84,7 +84,9 @@ def test_no_early_start_is_optional_and_only_holds_trip_starts():
         delta=np.array([-120.0, -120.0]),
         eta=np.array([0.0, 0.0, 0.0, -100.0, 0.0, 0.0]),
     )
-    legacy = run_chronological(net, np.arange(2), noise, model, {})
+    legacy = run_chronological(
+        net, np.arange(2), noise, model, {}, not_before_schedule=False
+    )
     held = run_chronological(
         net, np.arange(2), noise, model, {}, not_before_schedule=True
     )

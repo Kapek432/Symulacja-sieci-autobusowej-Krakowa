@@ -93,5 +93,6 @@ def test_run_records_variant_and_floor(small_net):
     for minimum, variant in [(None, "legacy"), (1, "chronological-v1")]:
         cfg = SimConfig({}, zero_model(min_travel_s=minimum), "delta", 0)
         _, meta = simulate(small_net, cfg, ["A"], "test", 0, "simpy", None)
-        assert meta["model_variant"] == variant
+        assert meta["model_variant"] == variant + "-scheduled-start-v2"
+        assert meta["model"]["not_before_schedule"] is True
         assert meta["model"]["min_travel_s"] == minimum
