@@ -125,15 +125,14 @@ Punkty 1 i 2 wskazują odcinki 301 w Podłężu i przy Prokocimiu, punkt 3 dojaz
 
 ### Czy większy zapas oznacza wcześniejszy dojazd?
 
-Dla 301 przeprowadziliśmy symulacje na trzech innych dobach (20 i 27 października oraz 6 listopada), po 30 powtórzeń. W jednym wariancie pomnożyliśmy czas jazdy wyznaczony przez model przez 0,8 na trzech wybranych odcinkach, dla przejazdów z planowym odjazdem między 15:00 a 19:00. Przykładowo przejazd trwający w symulacji 5 minut po tej zmianie trwał 4 minuty. Tak sprawdziliśmy potencjalny efekt usprawnienia przejazdu na tych odcinkach. W drugim wariancie dodaliśmy 5 minut zapasu między kursami przez przesunięcie kolejnych odjazdów. Zachowaliśmy te same obiegi pojazdów. We wszystkich poniższych wariantach autobus czeka na początku kursu co najmniej do godziny rozkładowej.
+Dla linii 301 sprawdziliśmy, czy dodatkowy zapas między kursami poprawi punktualność i pozwoli pasażerom wcześniej dotrzeć do celu. Przeprowadziliśmy symulacje na trzech innych dobach (20 i 27 października oraz 6 listopada), po 30 powtórzeń. Dodaliśmy 5 minut zapasu przed wybranymi kursami zaplanowanymi między 15:00 a 19:00, przesuwając ich odjazdy oraz kolejne kursy tych samych pojazdów. Zachowaliśmy te same obiegi pojazdów. W obu wariantach autobus czeka na początku kursu co najmniej do godziny rozkładowej.
 
 | Wariant | Średnie spóźnienie względem własnego planu [s] | Faktyczna zmiana godziny przyjazdu |
 | --- | ---: | --- |
 | Oryginalny rozkład | 298,2 | Punkt odniesienia |
-| Skrócenie jazdy o 20% | 290,8 | 7,5 s wcześniej |
 | Zapas +5 min przez przesunięcie rozkładu | 280,3 | 4 min 03 s później |
 
-Zapas zmniejszył spóźnienie względem nowego rozkładu, ale oznaczał późniejszy dojazd. Dlatego ocenę punktualności zestawiamy z faktyczną godziną przyjazdu. Wynik skrócenia jazdy jest średnią dla całej doby, podczas gdy usprawnienie dotyczy tylko trzech odcinków w czterogodzinnym oknie.
+Po przesunięciu rozkładu średnie spóźnienie zmalało z 298,2 do 280,3 s, ale autobusy przyjeżdżały średnio o 4 min 03 s później niż przy oryginalnym rozkładzie. Sama poprawa punktualności nie oznacza więc wcześniejszego dojazdu. Obie miary są średnimi dla kursów linii 301 w całej dobie.
 
 ### Co poprawiliśmy w modelu?
 
