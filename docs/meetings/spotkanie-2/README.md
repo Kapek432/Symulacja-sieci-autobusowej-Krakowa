@@ -125,7 +125,7 @@ Punkty 1 i 2 wskazują odcinki 301 w Podłężu i przy Prokocimiu, punkt 3 dojaz
 
 ### Czy większy zapas oznacza wcześniejszy dojazd?
 
-Dla 301 przeprowadziliśmy symulacje na trzech innych dobach (20 i 27 października oraz 6 listopada), po 30 powtórzeń. Porównaliśmy skrócenie czasu jazdy o 20% na trzech wybranych odcinkach między 15:00 a 19:00 oraz dodatkowe 5 minut zapasu między kursami. Zachowaliśmy te same obiegi pojazdów. Większy zapas uzyskaliśmy przez przesunięcie kolejnych odjazdów. We wszystkich poniższych wariantach autobus czeka na początku kursu co najmniej do godziny rozkładowej.
+Dla 301 przeprowadziliśmy symulacje na trzech innych dobach (20 i 27 października oraz 6 listopada), po 30 powtórzeń. W jednym wariancie pomnożyliśmy czas jazdy wyznaczony przez model przez 0,8 na trzech wybranych odcinkach, dla przejazdów z planowym odjazdem między 15:00 a 19:00. Przykładowo przejazd trwający w symulacji 5 minut po tej zmianie trwał 4 minuty. Tak sprawdziliśmy potencjalny efekt usprawnienia przejazdu na tych odcinkach. W drugim wariancie dodaliśmy 5 minut zapasu między kursami przez przesunięcie kolejnych odjazdów. Zachowaliśmy te same obiegi pojazdów. We wszystkich poniższych wariantach autobus czeka na początku kursu co najmniej do godziny rozkładowej.
 
 | Wariant | Średnie spóźnienie względem własnego planu [s] | Faktyczna zmiana godziny przyjazdu |
 | --- | ---: | --- |
@@ -138,3 +138,5 @@ Zapas zmniejszył spóźnienie względem nowego rozkładu, ale oznaczał późni
 ### Co poprawiliśmy w modelu?
 
 Porównanie tych samych kursów z GPS ujawniło zbyt wczesne starty w DES. W osobnym wariancie przyjęliśmy czekanie do planowej godziny rozpoczęcia kursu. Na 229 obserwowanych odjazdach zmniejszyło to średni błąd bezwzględny z **242 do 205 s**. Model nadal przewiduje odjazdy średnio około **162 s wcześniej niż GPS**, więc rozkład opóźnień początkowych wymaga dalszego dopasowania.
+
+Po zamrożeniu końcowego zestawu danych ponownie dopasujemy parametry modelu i powtórzymy eksperymenty. Na tej podstawie zaktualizujemy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.
