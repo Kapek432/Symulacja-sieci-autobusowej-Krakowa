@@ -1,5 +1,7 @@
 # M6: symulacja i walidacja całej sieci autobusowej Krakowa
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Pełna doba 06.11.2026 objęła 158 aktywnych linii i 10 292 kursy w 572 blokach. Rozszerzony rejestr zawiera 146 modeli indywidualnych. Pozostałe 12 linii korzysta z parametrów grupowych z powodu zbyt małej próby (10 linii) lub braku dobrych przyjazdów treningowych (223 i 293). 99,71% to udział poprawnych przyjazdów treningowych pokrytych indywidualnymi parametrami. [Pokrycie](../benchmarks/m6-coverage.json).
 
 W pięciu odłożonych dniach (28-30.10 i 03-04.11) sparowano 704 844 obserwacje przyjazdu z symulacją. Dla obu rejestrów użyto tych samych 10 ziaren na dobę. Średni błąd bezwzględny przyjazdu wzrósł z 319,4 do 324,1 s. Średnia z dobowych 90. percentyli bezwzględnego opóźnienia wyniosła 633,4 s w obserwacjach, 452,1 s dla rejestru bazowego i 418,6 s dla kandydata. Na czterech parach linii ze wspólnymi odcinkami średnia różnica względem obserwowanej korelacji wzrosła z 0,519 do 0,541. Dotychczasowy rejestr pozostaje bazą. [Walidacja](../benchmarks/m6-city-validation.json).

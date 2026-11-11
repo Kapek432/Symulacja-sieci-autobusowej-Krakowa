@@ -1,5 +1,7 @@
 # Ponowne dopasowanie 179 - dane dostępne do 27.10.2026
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Realizacja [issue #66](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/66), rozpoczęta 27.10 i kontynuowana 28.10.2026. Odcięcie danych pozostaje na 27.10. Dotyczy wariantu `chronological-v1` z technicznym minimum przejazdu odcinka 1 s; to ograniczenie kolejności zdarzeń, a nie empirycznie oszacowany czas jazdy. Eksperyment nie zmienia historycznych modeli i wyników M3-M5 ani scen i eksportów Unity.
 
 ## Dane i kontrola jakości

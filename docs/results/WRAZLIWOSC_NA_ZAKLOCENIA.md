@@ -1,5 +1,7 @@
 # Wrażliwość sieci na wielkość zakłócenia
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Sprawdziliśmy, jak po dodaniu czasu jazdy na jednym odcinku zmieniają się liczba opóźnionych kolejnych kursów i czas ostatniego skutku. Porównaliśmy też dwa sposoby wskazywania podatnych odcinków na podstawie rozkładu. Punktem wyjścia był [eksperyment z 6 listopada](M6_MAPA_ZAKLOCEN.md), z którego wzięliśmy sześć skierowanych odcinków.
 
 ## Dobór i przebieg

@@ -1,5 +1,7 @@
 # Synteza M5 - efekty, koszty i granice wniosków
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Stan: 05.11.2026. Synteza istniejących eksperymentów i obserwacji, przygotowana po scaleniu analizy interakcji. Nie wykonano nowych symulacji, dopasowania ani wyboru parametrów według wyniku. Dokument porządkuje odpowiedzi badawcze i materiał do dalszych prac; nie jest rankingiem rozwiązań dla rzeczywistej sieci ani konspektem wystąpienia.
 
 ## Najważniejsze wnioski

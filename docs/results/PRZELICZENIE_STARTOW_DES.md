@@ -1,0 +1,67 @@
+# Ponowne dopasowanie DES z czekaniem na początku kursu
+
+Stan 11.11.2026: trwa nowe dopasowanie. Dotychczasowe liczby DES pozostają wynikami historycznej reguły startu i nie opisują jeszcze poprawionego modelu. Nowych wyników nie publikujemy przed zakończeniem odpowiednich przeliczeń.
+
+## Co zmieniamy i dlaczego
+
+Każdy kurs zaczyna się najwcześniej o godzinie rozkładowej. Dotyczy to zarówno pierwszego kursu w obiegu, jak i kolejnych kursów tego samego pojazdu oraz uciętego warunku brzegowego. Spóźniony autobus nadal musi zakończyć poprzedni kurs i odbyć wymagany postój. Planowy postój początkowy pozostaje zachowany. Na przystankach pośrednich nie dodajemy wyrównywania do rozkładu.
+
+Dotychczas ujemna losowa reszta startu mogła dopuścić odjazd przed czasem. Wcześniejsze kalibracje również korzystały z tej reguły, dlatego sama zmiana replayu lub ponowne uruchomienie ze starymi parametrami nie wystarczą. Wariant `scheduled-start-v2` wymaga ponownego dopasowania parametrów wspólnych, grupowych i lokalnych. Dodatkowo kalibracja używa minimum jazdy 1 s, tak jak oceniany wariant chronologiczny; historyczne dopasowania wykonywano również bez tego ograniczenia.
+
+## Kod i ochrona przed mieszaniem wersji
+
+- Parametry: `src/krakbus/sim/params.py`; jawne `not_before_schedule`, domyślnie true, zapis w YAML i metadanych oraz nowa nazwa wariantu.
+- Wspólna reguła: `src/krakbus/sim/model.py`; nakładana dopiero po uwzględnieniu gotowości pojazdu, wyłącznie na początku kursu.
+- Sześć ścieżek: `fast.py`, `engine.py`, `chronological.py`, `chronological_interactions.py`, `interactions.py`, `operational.py` w `src/krakbus/sim/`.
+- Dodatkowa ścieżka macierzowa scenariuszy: `src/krakbus/scenarios/fixed_grid.py`; również używa wspólnej reguły, a test sprawdza zgodność całej siatki z silnikiem skalarnym w obu wersjach startu.
+- Kalibracja: `calib/context.py`, `route_api.py`, `corridor.py`, `group_fit.py`, `batch.py`, `freeze.py`, `registry.py`, `leave_line_out.py`; kontekst wskazuje nową migawkę, a procesy używają nowej zamrożonej kopii kodu.
+- Wersję historyczną uruchamia się z jawnym false; nie jest nowym punktem operacyjnym. Stare katalogi badań i ich sumy kontrolne pozostają niezmienne.
+
+Pełny wykaz bezpośrednich wywołań silników, raportów, odnośników do artefaktów, plików LaTeX, protokołów i scen znajduje się w [inwentarzu zależności](../benchmarks/scheduled-start-dependencies.json). Odtworzenie: `uv run python tools/calibration/audit_start_rule_dependencies.py`. To inwentarz kontroli, a nie deklaracja ukończenia przeliczeń.
+
+## Kolejność obliczeń
+
+1. Migawka treningowa: te same obserwacje z 5, 7, 9, 12 i 13 października, nowa konfiguracja i kontrola SHA. Dni oceny nie wchodzą do funkcji celu.
+2. Wspólny refit korytarza 124, 144, 169, 173, 174 i 179: 128 prób, trzy ziarna treningowe na próbę. Stare parametry służą wyłącznie jako punkt startowy; wszystkie parametry tej przestrzeni są ponownie optymalizowane.
+3. Ponowna kontrola interakcji, dopasowanie grup i zamrożenie prognoz leave-line-out przed lokalną kalibracją chronionych linii. Nie kopiujemy starych dopasowań jako nowych.
+4. Dopasowanie pozostałych kwalifikujących się linii, raport coverage i jawne niepowodzenia. Linie ze zbyt małą próbą zachowują nowo dopasowany pooling grupowy.
+5. Ocena na odłożonych dniach: osobno efekt samej reguły przy starych parametrach i efekt ponownego dopasowania. Porównania z rozkładem, AR i modelem empirycznym korzystają z tych samych obserwacji i ustalonych losowań.
+6. Przeliczenia scenariuszy, figury, tabele, eksporty do Unity, aktualizacja materiałów i kompilacja sprawozdania. Każdy punkt poniżej ma własny status odbioru.
+
+## Raporty i eksperymenty do ponownego obliczenia
+
+- [ ] Kalibracja i walidacja korytarza: `WYNIKI_M3.md`, `WYNIKI_M4.md`, `DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md`, `REKALIBRACJA_179_20261027.md`; wygenerowane tabele i figury korytarza w `docs/raport/generated/`.
+- [ ] Cała sieć i ablacje: `WYNIKI_M6.md`, `POROWNANIE_MODELI_CALEJ_SIECI.md`, `WSPOLNE_ZAKLOCENIA_DES.md`; `tools/m6/evaluate_{city,model_comparison,shared_ablation,chronological,chronological_retro}.py` i odpowiednie podsumowania/figury.
+- [ ] Przenoszenie opóźnień: `ZAPAS_NA_PETLI.md`, `tools/reports/render_loop_propagation.py`. Część wyłącznie obserwacyjna pozostaje bez zmian; części GPS/DES i DES bez obiegów wymagają przeliczenia.
+- [ ] Scenariusze historyczne M5: `WYNIKI_M5.md`, `M5_SYNTEZA.md`, `M5_33_*.md`, `M5_34_KASKADY.md`, `M5_35_ZBIJANIE.md`; odpowiadające moduły `scenarios/*_runner.py`, `chronology_baseline.py`, `fixed_source.py`, `reserve_smoke.py`. Wyników starych, nieodtwarzanych wariantów nie przenosimy do nowej syntezy.
+- [ ] Zakłócenia całej sieci: `M6_MAPA_ZAKLOCEN.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/m6/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
+- [ ] Autobus rezerwowy: `tools/m6/{reserve_bus,export_reserve_bus_demo}.py` oraz odnośniki w dokumentacji; odtworzyć kontrolę i obie polityki z nowym modelem.
+- [ ] Przykład 301: `PILOT_301.md`, `STARTY_301.md`; historyczne porównanie startów pozostaje diagnozą, ale wnioski o nowym modelu i efekt zapasu wymagają nowego refitu. Wariant skracania jazdy o arbitralne 20% usunięto z materiału na spotkanie.
+- [ ] Nowa linia: `M5_S6_NOWA_LINIA.md` i operacyjne wyniki `new_line_runner.py`; geometria trasy, graf pieszy, kontrolowane rozkładowe czasy podróży i koszt planowej oferty nie zależą od tej poprawki. Przeliczyć wyłącznie komponent DES, z jawnym rozróżnieniem w raporcie.
+- [ ] Liczniki i replay: `M6_AUDYT_LICZNIKOW.md`, `tools/m6/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
+
+## Unity i materiały do aktualizacji
+
+- [ ] Nowe eksporty w `StreamingAssets/data/des_179`, `des_179_fit_20261027`, `m6_city`, `m6_incident`, `m6_reserve_bus` oraz operacyjny `s6_hypothetical`. Plików JSONL nie poprawiamy ręcznie.
+- [ ] Sceny DES: `BusReplayDes179`, `BusReplayComparison179`, `BusReplayComparison179Calibrated`, `BusReplayDesCity`, `BusReplayComparisonCity`, `BusReplayCityIncident`, `BusReplayReserveBus`, `BusReplayNowaLinia`. Nazwy i odnośniki do danych sprawdzić z inwentarzem.
+- [ ] Sceny wyłącznie GPS: `BusReplay`, `BusReplayTerrain`, `BusReplayCity`, `BusReplayMixedFleetDemo` nie wymagają zmiany pozycji z powodu reguły DES.
+- [ ] `docs/meetings/spotkanie-2/README.md`, `KONSPEKT.md` i `docs/materialy/PUNKTY_DO_SPOTKANIA.md`: zastąpić tylko sprawdzone wyniki; nie prezentować historycznych liczb jako oceny nowego modelu.
+- [ ] `docs/raport/chapters/04-model.tex`: nowa reguła; `06-rezultaty.tex`, `07-dyskusja.tex`, `08-podsumowanie.tex` i `generated/`: nowe wyniki, podpisy i wnioski. Opis danych i planowych podróży zmienia się tylko tam, gdzie zależy od fitu.
+- [ ] `docs/model/MATEMATYKA_PROJEKTU.md`, opisy kalibracji/walidacji i instrukcje odtworzenia: wzory, wersja modelu, ścieżki, sumy kontrolne i aktualne odnośniki do kodu.
+- [ ] Milestones M3-M6 i N, indeks wyników oraz dziennik: odróżnić historycznie zakończone zadania od otwartego przeliczenia. Nie zmieniać historycznych wpisów dziennika.
+
+## Odtworzenie uruchomionego dopasowania
+
+`uv run python tools/calibration/refit_scheduled_start.py`
+
+Domyślny katalog: `data/processed/scheduled-start-refit-v1`. `protocol.json` przypina migawki danych i kodu, `progress.json` zapisuje stan etapu, `corridor.log` zawiera kolejne próby, a `corridor/study.sqlite3` umożliwia wznowienie tego samego badania. Domyślnie skrypt wykonuje etap wspólnego fitu. `--phase layers` sprawdza jego ukończenie, ponawia kontrolę interakcji i następnie fit grup. Publikacja rejestru oraz dalsze etapy pozostają osobnymi punktami odbioru. Wywołanie powtórne wznawia zgodne dopasowanie, a nie podmienia ukończonych historycznych wyników.
+
+## Stan wykonania 11.11.2026
+
+- Poprawiono sześć silników i dodano 29 testów kontraktu startu. Zestaw 367 testów sim/calib/validation przeszedł w całości. Przegląd ujawnił zależny od starej nazwy wariantu warunek eksportu pokazu 179; jego test najpierw potwierdził błąd, a po korekcie przeszedł. Pełny zestaw ujawnił jeszcze pominięcie reguły w macierzowym silniku scenariuszy C4; poprawiono je i dodano kontrolę zgodności obu wersji. Końcowe uruchomienie całego zestawu zakończyło się wynikiem 929/929 (170,33 s); osobno przeszedł nowy test niezmienności manifestu przyszłej oceny. Ruff i kontrole formatowania są czyste.
+- Zakończono 128 prób wspólnego fitu. Najlepszy pozostał treningowy punkt startowy, z odległością celu 2,6726; optymalizacja nie poprawiła go w tym budżecie. Nie jest to jeszcze nowy wynik walidacji ani dowód poprawy dokładności.
+- Kontrola interakcji zakończyła się bez przekroczenia progu materialnej poprawy 2%. Skrypt z `--phase layers` przeszedł do dwóch nowych dopasowań grupowych (seedy 1317 i 1318, po 96 prób).
+- We wszystkich 51 408 kursach pięciu dni treningowych początkowy planowy przyjazd i odjazd mają ten sam czas. Dodatkowe zabezpieczenie pełnego początkowego postoju w silnikach chronologicznych nie zmienia więc tej próby treningowej.
+- Sprawozdanie skompilowano lokalnym Tectonic. Wbudowany kompilator odrzucił odczyt istniejących figur spoza katalogu `docs/raport`; lokalna kompilacja tego samego `main.tex` zakończyła się poprawnie.
+
+Manifest przyszłej oceny przypięto w osobnej migawce `evaluation-spec/` (SHA `b17e2989fd1697d6994ab3352ad42a98966fe4e01a12ed30879092f9608eb3ec`). Zmiana treści protokołu podczas wznowienia jest odrzucana.

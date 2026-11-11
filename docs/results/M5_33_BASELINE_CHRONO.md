@@ -1,5 +1,7 @@
 # M5 #33 - ocena chronologicznego baseline C1
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Zakończono osobną ocenę C1 zgodnie z [protokołem](../experiments/M5_33_BASELINE_CHRONO.md). To baseline przy oryginalnym zapasie x1, bez szoku, bez kalibracji i bez pełnego skanu. Historyczny smoke pozostaje zachowany; C1 nie zastępuje aktywnego rejestru.
 
 ## Wykonanie i poprawność czasowa

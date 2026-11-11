@@ -1,5 +1,7 @@
 # M5/S6 - hipotetyczna linia przez Miasteczko AGH i Arenę
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Stan: 05.11.2026. Wynik pełnego eksperymentu dla wybranej przez użytkownika trasy Przybyszewskiego - Miasteczko Studenckie AGH - Arena Al. Pokoju. Po 21 przystanków w obu kierunkach, z fragmentów 139/124. [Protokół](../experiments/M5_S6_PROTOKOL.md), [projekt](../superpowers/specs/2026-11-05-s6-agh-arena-design.md), [audyt kandydatów](../audits/S6_MIASTECZKO_ARENA.md). To predykcja warunkowa, nie propozycja zatwierdzona operacyjnie przez organizatora transportu.
 
 ## Zakres i ślad wykonania

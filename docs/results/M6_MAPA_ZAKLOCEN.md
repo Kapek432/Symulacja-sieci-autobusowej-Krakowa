@@ -1,5 +1,7 @@
 # M6 - mapa podatności sieci autobusowej na zakłócenia
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 ## Eksperyment
 
 Porównaliśmy sześć skierowanych odcinków w dobie obsługi 06.11.2026 (158 linii, 10 292 kursy). Przed symulacją wybraliśmy odcinki obsługiwane przez co najmniej dwie linie w oknie 16:30-17:00. Uporządkowaliśmy je według liczby planowych przejazdów, potem liczby linii, a przy remisie według identyfikatorów słupków. Kolejny odcinek musiał mieć środek oddalony o co najmniej 750 m od wcześniej wybranych. [Zamrożony protokół](../../configs/experiments/m6_20261107/disruptions.json) zawiera identyfikatory słupków, parametry eksperymentu i skróty wejść.

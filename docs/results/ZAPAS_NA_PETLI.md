@@ -1,5 +1,7 @@
 # Zapas na pętli i opóźnienie kolejnego kursu
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Próba obejmuje 6, 8 i 14 października 2026 r. Parę tworzą sąsiednie kursy z tego samego obiegu GTFS, dla których odtworzone z GPS zdarzenia końca i początku kursu mają zgodny identyfikator pojazdu. Planowana przerwa to czas od rozkładowego przyjazdu na koniec pierwszego kursu do rozkładowego odjazdu drugiego. Raportujemy udział par, w których drugi kurs ruszył co najmniej 120 s po czasie. Każda para w danej grupie ma taką samą wagę.
 
 ## Obserwacje w sieci

@@ -1,5 +1,7 @@
 # Wspólne zakłócenia na odcinkach w DES
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Sprawdziliśmy, czy wspólny składnik zakłócenia czasu jazdy pomaga odtworzyć współzmienność opóźnień autobusów różnych linii na wspólnych odcinkach. Osobno zmierzyliśmy dokładność pojedynczych przyjazdów w całej sieci.
 
 ## Porównanie

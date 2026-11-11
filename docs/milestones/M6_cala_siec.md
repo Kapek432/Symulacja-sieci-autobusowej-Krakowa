@@ -74,3 +74,14 @@ Szczegóły: [U_unity_mcp.md](U_unity_mcp.md).
 ## Rozwinięcia nowej linii S6
 
 Przyjęto [osobny zakres S6](../experiments/S6_ROZWINIECIA.md): audyt ulic i terminali #82, porównanie kontrolowanych podróży bez modelu popytu #83 oraz pokaz Unity #84. Są to kolejne zadania projektu; zachowujemy rozdział od ukończonego eksperymentu S6-v1 i od pełnego city-wide. Odbiór pokazu opiera się na tej samej uzgodnionej geometrii i jawnej identyfikacji hipotetycznego wariantu.
+
+## Korekta reguły startu i nowe dopasowanie - 11.11.2026
+
+Dotychczasowe wyniki i zaznaczone wyżej zadania dokumentują wcześniejszy wariant DES. Nowy punkt operacyjny wymaga osobnego odbioru; [szczegółowy zakres i stan](../results/PRZELICZENIE_STARTOW_DES.md).
+
+- [x] Ujednolicić czekanie na początku każdego kursu w silnikach, z jawnym wariantem historycznym i testami korzeni, następców oraz granic zakresu.
+- [x] Sporządzić inwentarz zależnych raportów, wykresów, protokołów i scen Unity.
+- [x] Zamrozić nowe wejścia i kod, zakończyć 128 prób wspólnego fitu korytarza. Najlepszy pozostał punkt startowy; brak poprawy celu w tym budżecie.
+- [ ] Powtórzyć kontrolę interakcji, fit grup i prognozy leave-line-out przed kalibracją chronionych linii.
+- [ ] Ponownie dopasować pozostałe linie i opublikować spójny rejestr z coverage.
+- [ ] Ponowić walidację, scenariusze i eksporty do Unity; zastąpić historyczne liczby w materiale na spotkanie i sprawozdaniu.

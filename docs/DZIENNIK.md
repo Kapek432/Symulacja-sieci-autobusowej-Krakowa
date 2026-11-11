@@ -31,6 +31,30 @@ Zasady:
 
 ---
 
+## 2026-11-11 - czekanie na początku kursu i ponowne dopasowanie DES
+
+**Kto:** Kacper Lipiec
+**Commity:** `21a0a2a6`.
+
+Zrobione:
+- Ujednolicono zakaz przedwczesnego odjazdu na pierwszym przystanku w sześciu silnikach i dwóch algorytmach scenariuszy: siatce C4 oraz ścieżce kaskady. Reguła obejmuje korzenie obiegów, następców i granice zakresu; pozostawia przystanki pośrednie bez nowego wyrównywania do rozkładu.
+- Zapisano [audyt zależności i stan przeliczeń](results/PRZELICZENIE_STARTOW_DES.md) oraz [plan](superpowers/plans/2026-11-11-starty-des-refit.md). Starsze raporty DES oznaczono jako historyczne; ranking GPS i planowe porównanie podróży pozostają niezależne od poprawki.
+- Przygotowano nową migawkę treningową, zamrożony kod i manifest przyszłej oceny. Ukończono 128 prób wspólnego fitu korytarza, ponowiono kontrolę interakcji i uruchomiono dwa dopasowania grupowe. Pozostałe linie i oceny pozostają do przeliczenia.
+
+Decyzje:
+- Nowy wariant `scheduled-start-v2` jest domyślny. Jawne false służy odtworzeniu historii. Kalibracja nowej migawki używa również minimum jazdy 1 s, zgodnego z ocenianym wariantem chronologicznym.
+- Zachowano pięć dni treningowych 05/07/09/12/13.10 oraz osobne dni oceny 28-30.10 i 03-04.11. Parametry startowe pochodzą z poprzedniego rejestru, ale nie kopiujemy starego fitu jako nowego wyniku. W 128 próbach najlepszy pozostał punkt startowy z celem 2,6726; nie stwierdzono poprawy celu w tym budżecie.
+- Kontrola interakcji na nowym modelu nie przekroczyła istniejącego progu materialnej poprawy 2%, co pozwoliło przejść do fitu grup. Nie przenoszono dawnej decyzji do nowego wariantu.
+
+Sprawdzone:
+- Testy najpierw odtworzyły wczesne starty, a następnie potwierdziły poprawkę; 29 nowych przypadków sprawdza silniki i konfigurację. Testy siatki i kaskady porównują obie wersje reguły z pełnym rozwiązaniem, a test eksportu pokazu 179 potwierdził i następnie wykluczył regresję nazwy wariantu.
+- Przeszedł pełny zestaw 929 testów projektu (170,33 s) oraz osobno nowy test niezmienności manifestu oceny. Ruff src/tests oraz kontrola formatowania src i zmienianych testów są czyste.
+- Zweryfikowano SHA nowych wejść i kodu. Osiem modułów sim zamrożonego workera jest identycznych z poprawionymi źródłami; wszystkie 51 408 kursów treningowych mają zerowy planowy postój początkowy. Osobny test zabezpiecza manifest oceny przed podmianą przy wznowieniu.
+- Lokalna kompilacja tego samego docs/raport/main.tex przez Tectonic zakończyła się poprawnie; wbudowany kompilator odmówił dostępu do istniejących figur w katalogu nadrzędnym.
+
+Otwarte / dalej:
+- Dokończyć fit grup, odtworzyć zamrożenie leave-line-out, ponownie dopasować pozostałe linie, przeliczyć walidację i scenariusze, a następnie zastąpić liczby i eksporty w sprawozdaniu, materiale i Unity. Szczegółowe punkty odbioru pozostają otwarte w raporcie; PR po zakończeniu uzgodnionego zakresu.
+
 ## 2026-11-11 - początki kursów i oryginalne obiegi 301
 
 **Kto:** Kacper Lipiec

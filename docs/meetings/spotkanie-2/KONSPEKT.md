@@ -1,5 +1,7 @@
 # Konspekt prezentującego - drugie spotkanie
 
+**Aktualizacja wyników w toku.** Ponownie dopasowujemy DES z odjazdem z pierwszego przystanku nie wcześniej niż według rozkładu. Poniższe liczby DES i porównania ze starszych przebiegów wymagają przeliczenia; ranking GPS i rozkładowe porównanie podróży do Areny pozostają niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
+
 Otwórz obok Unity [materiał dla prowadzącego](README.md), wykresy oraz zrzut trasy. Pokaz obejmuje trzy sceny. Skalę całej sieci i audyt liczników omawiamy w tym samym przebiegu sceny porównawczej.
 
 ## 0:00-2:15 | Cała sieć i GPS/DES

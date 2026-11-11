@@ -1,5 +1,7 @@
 # Dokładność DES względem rozkładu jazdy
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Na 704 844 obserwacjach przyjazdu porównaliśmy trzy wartości: rozkładowy czas przyjazdu, przyjazd w pełnym chronologicznym DES i przyjazd w DES bez wspólnego składnika zakłóceń. W każdym porównaniu użyliśmy tych samych obserwacji GPS oraz odpowiadających im kursów i przystanków. Doby to 28-30 października oraz 3-4 listopada 2026 r., odłożone wcześniej do oceny sieci. Przebiegi korzystają z tego samego rejestru parametrów i sparowanych losowań co [porównanie wspólnego składnika](WSPOLNE_ZAKLOCENIA_DES.md).
 
 Dla każdego przyjazdu błąd to czas przewidywany minus czas GPS. Dodatnia wartość oznacza przewidywanie przyjazdu później, ujemna wcześniej. Raportujemy średni błąd ze znakiem oraz średni błąd bezwzględny (MAE). Najpierw liczymy błędy w każdej replikacji, potem je uśredniamy. Przy łączeniu dób ważymy błędy liczbą przyjazdów. Różnicę MAE względem rozkładu opisujemy 95-procentowym przedziałem bootstrapowym z 5000 losowań indeksów replikacji dla ustalonej próby pięciu dób.

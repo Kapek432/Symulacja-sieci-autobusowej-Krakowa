@@ -1,5 +1,7 @@
 # M5 #33 - implementacja i diagnostyczny smoke
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Stan: runner i smoke wykonane; pełny eksperyment #33 wstrzymany przez bramkę chronologii. Wynik nie jest końcową analizą progu. [Protokół](../experiments/M5_33_PROTOKOL.md), [uruchomienie](../experiments/M5_33_URUCHOMIENIE.md).
 
 ## Wykonany zakres

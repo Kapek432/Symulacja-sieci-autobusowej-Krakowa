@@ -1,5 +1,7 @@
 # Symulacja sieci autobusowej Krakowa
 
+**Aktualizacja wyników w toku.** Ponownie dopasowujemy DES z odjazdem z pierwszego przystanku nie wcześniej niż według rozkładu. Poniższe liczby DES i porównania ze starszych przebiegów wymagają przeliczenia; ranking GPS i rozkładowe porównanie podróży do Areny pozostają niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
+
 ## Drugie spotkanie projektowe
 
 Na poprzednim spotkaniu pokazaliśmy model propagacji opóźnień i porównanie obserwacji z symulacją na linii 179. Od tego czasu uruchomiliśmy model dla całej sieci autobusowej, porównaliśmy skutki incydentów w sześciu lokalizacjach i sprawdziliśmy pomysł nowej linii przez Miasteczko Studenckie AGH do TAURON Areny. [Materiał z poprzedniego spotkania](../2026-10-30/README.md)
@@ -134,8 +136,8 @@ Dla linii 301 sprawdziliśmy, czy dodatkowy zapas między kursami poprawi punktu
 
 Po przesunięciu rozkładu średnie spóźnienie zmalało z 298,2 do 280,3 s, ale autobusy przyjeżdżały średnio o 4 min 03 s później niż przy oryginalnym rozkładzie. Sama poprawa punktualności nie oznacza więc wcześniejszego dojazdu. Obie miary są średnimi dla kursów linii 301 w całej dobie.
 
-### Co poprawiliśmy w modelu?
+### Dlaczego ponownie dopasowujemy model?
 
 Porównanie tych samych kursów z GPS ujawniło zbyt wczesne starty w DES. W osobnym wariancie przyjęliśmy czekanie do planowej godziny rozpoczęcia kursu. Na 229 obserwowanych odjazdach zmniejszyło to średni błąd bezwzględny z **242 do 205 s**. Model nadal przewiduje odjazdy średnio około **162 s wcześniej niż GPS**, więc rozkład opóźnień początkowych wymaga dalszego dopasowania.
 
-Po zamrożeniu końcowego zestawu danych ponownie dopasujemy parametry modelu i powtórzymy eksperymenty. Na tej podstawie zaktualizujemy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.
+Ponowne dopasowanie z poprawioną regułą startu rozpoczęliśmy już teraz. Po zamrożeniu końcowego zestawu danych powtórzymy je wraz z eksperymentami. Na tej podstawie zaktualizujemy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.

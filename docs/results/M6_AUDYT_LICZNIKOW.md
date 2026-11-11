@@ -1,5 +1,7 @@
 # M6 - audyt liczników GPS i DES
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 ## Co pokazują liczniki
 
 W scenie `BusReplayComparisonCity` GPS liczy identyfikatory raportujących pojazdów z dostępną trajektorią, a DES liczy symulowane bloki kursów. Oba liczniki stosują filtr wysokości terenu lub mostu, niezależnie od kadru kamery. Zegar sceny korzysta z zakresu GPS. Audyt objął 1585 pełnych minut od 03:00 w piątek 06.11.2026 do 05:24 następnego dnia (Europe/Warsaw) oraz próbki co sekundę wokół 11:58. GPS ma 596 unikalnych identyfikatorów w całej paczce, DES 572 bloki.

@@ -1,5 +1,7 @@
 # Zapas i skrócenie jazdy na linii 301 - pilotaż
 
+> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
 Porównaliśmy osiem wariantów na rozkładach 20 i 27 października oraz 6 listopada 2026 r., po 30 sparowanych replikacji. Łącznie wykonaliśmy 720 przebiegów całej sieci. Te doby są rozłączne z dniami użytymi do wyboru linii 301 i problematycznych odcinków w rankingu GPS. Parametry modelu pochodzą z istniejącego rozszerzonego rejestru. [Protokół i założenia](../experiments/PILOT_301.md)
 
 ## Co zmienialiśmy?
