@@ -70,13 +70,15 @@ def _verified_route(path, registry):
     if record["metadata"].get("model_hashes") != registry.hashes:
         raise ValueError("raport batch ma inne globalne warstwy")
     training = json.loads((report / "inputs/training-snapshot.json").read_text())
-    identity = training["metadata"].get(
-        "parent_training_identity", calibration_identity(training)
-    )
+    identity = calibration_identity(training)
+    parent_identity = training["metadata"].get("parent_training_identity")
     expected = yaml.safe_load((registry.root / "global.yaml").read_text())[
         "calibration"
     ]["calibration_identity"]
-    if identity != expected:
+    # Pełny refit może używać samej rozszerzonej migawki. Jej dokładne SHA
+    # mają pierwszeństwo przed odziedziczonym znacznikiem wcześniejszego treningu.
+    # Parent pozostaje dopuszczony dla historycznego rozszerzania wsparcia.
+    if identity != expected and parent_identity != expected:
         raise ValueError("model linii używa innych danych treningowych")
     success = [
         r
