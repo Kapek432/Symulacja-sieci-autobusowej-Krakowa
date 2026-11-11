@@ -114,3 +114,27 @@ Poniższe wykresy pokazują jeden dzień, **6 października 2026 r.**, i jeden k
 **Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu. [Przebieg podróży i rozbicie czasu](../../audits/S83_WYNIKI.md#przykład-podróży)
 
 Dodatkowe wykresy pokazują [czas oczekiwania przy różnej częstotliwości nowej linii](../../figures/s6/oczekiwanie-nowej-linii.png) oraz [zmianę czasu oczekiwania na wspólnych fragmentach tras](../../figures/s6/wspolne-relacje.png).
+
+## 5. Najbardziej spóźnione linie i próba poprawy
+
+Z danych GPS wybraliśmy linie z największym średnim spóźnieniem. W pięciu dobach roboczych (28-30 października i 3-4 listopada 2026 r.) najwyżej znalazły się **301 - 7 min 51 s**, **204 - 7 min 20 s** i **307 - 7 min 05 s**. Każdą dobę ważyliśmy jednakowo, a przyjazdy przed czasem liczyliśmy jako zero. Linia 301 była w pierwszej dziesiątce każdego dnia.
+
+![Trasy linii 301, 204 i 307 oraz odcinki z dużym przyrostem opóźnienia](../../figures/m6/gps-delay-map.png)
+
+Punkty 1 i 2 wskazują odcinki 301 w Podłężu i przy Prokocimiu, punkt 3 dojazd do Wieliczki Kampusu, a punkty 4 i 5 okolice Michałowic P+R. Na 204 i 307 duże przyrosty występują przy końcu kursu, co wymaga dokładniejszego sprawdzenia dojazdów do pętli i wyznaczania momentu przyjazdu.
+
+### Czy większy zapas oznacza wcześniejszy dojazd?
+
+Dla 301 przeprowadziliśmy symulacje na trzech innych dobach (20 i 27 października oraz 6 listopada), po 30 powtórzeń. Porównaliśmy skrócenie czasu jazdy o 20% na trzech wybranych odcinkach między 15:00 a 19:00 oraz dodatkowe 5 minut zapasu między kursami. Zachowaliśmy te same obiegi pojazdów. Większy zapas uzyskaliśmy przez przesunięcie kolejnych odjazdów. We wszystkich poniższych wariantach autobus czeka na początku kursu co najmniej do godziny rozkładowej.
+
+| Wariant | Średnie spóźnienie względem własnego planu [s] | Faktyczna zmiana godziny przyjazdu |
+| --- | ---: | --- |
+| Oryginalny rozkład | 298,2 | Punkt odniesienia |
+| Skrócenie jazdy o 20% | 290,8 | 7,5 s wcześniej |
+| Zapas +5 min przez przesunięcie rozkładu | 280,3 | 4 min 03 s później |
+
+Zapas zmniejszył spóźnienie względem nowego rozkładu, ale oznaczał późniejszy dojazd. Dlatego ocenę punktualności zestawiamy z faktyczną godziną przyjazdu. Wynik skrócenia jazdy jest średnią dla całej doby, podczas gdy usprawnienie dotyczy tylko trzech odcinków w czterogodzinnym oknie.
+
+### Co poprawiliśmy w modelu?
+
+Porównanie tych samych kursów z GPS ujawniło zbyt wczesne starty w DES. W osobnym wariancie przyjęliśmy czekanie do planowej godziny rozpoczęcia kursu. Na 229 obserwowanych odjazdach zmniejszyło to średni błąd bezwzględny z **242 do 205 s**. Model nadal przewiduje odjazdy średnio około **162 s wcześniej niż GPS**, więc rozkład opóźnień początkowych wymaga dalszego dopasowania.
