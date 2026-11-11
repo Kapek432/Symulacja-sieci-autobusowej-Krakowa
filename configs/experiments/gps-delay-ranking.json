@@ -1,0 +1,9 @@
+{
+  "evaluation_sha256": "3553a71d5eadfc04d2474891cdaea792b6b986b2a0a2602dba5f7eef57ef25fa",
+  "min_arrivals_day": 100,
+  "min_days": 3,
+  "min_segment_pairs": 20,
+  "ranking": "mean of daily means of max(arrival_delay_s,0), canonical GPS events",
+  "extremes": "retain good observations; report sensitivity excluding delay >3600 s",
+  "status": "exploratory descriptive selection on evaluation days; future interventions need separate days"
+}

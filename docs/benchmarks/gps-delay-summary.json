@@ -1,0 +1,51 @@
+{
+  "protocol_sha256": "64b1f324fb6df593bb8882e496c11c403ce5a7ad269155b1e41556e68cba3ac4",
+  "script_sha256": "2eab663c94e4703faa7c129bd1964438ea8797a37c5367a2923baa6ffa4cfeb9",
+  "audit": [
+    {
+      "day": "2026-10-28",
+      "raw_arrivals": 141671,
+      "canonical_arrivals": 139879,
+      "removed": 1792
+    },
+    {
+      "day": "2026-10-29",
+      "raw_arrivals": 143889,
+      "canonical_arrivals": 141707,
+      "removed": 2182
+    },
+    {
+      "day": "2026-10-30",
+      "raw_arrivals": 141335,
+      "canonical_arrivals": 139832,
+      "removed": 1503
+    },
+    {
+      "day": "2026-11-03",
+      "raw_arrivals": 135855,
+      "canonical_arrivals": 132413,
+      "removed": 3442
+    },
+    {
+      "day": "2026-11-04",
+      "raw_arrivals": 142094,
+      "canonical_arrivals": 139034,
+      "removed": 3060
+    }
+  ],
+  "eligible_routes": 146,
+  "top3": [
+    "301",
+    "204",
+    "307"
+  ],
+  "outputs": {
+    "ranking": "7dca2c27ec4cc36f15c3ca1c21c0680fbcb3c111589be3bd8b8e8dc5a79da3b9",
+    "daily": "358e440da980c8fd7767a7c605941bfd17596b981d54195280d7aa29022ecee1",
+    "supported": "e51bf78ed891406899f223af8854ffde79b646a006517ad067d81554fd412c20",
+    "profiles": "8942f98cdf09a01483d2002856a304e814b8744746a4d9b011918bcc4005620e",
+    "terminals": "3bf21ee5f073bd8be5fa873f9034d5249b4f70e7e078648eaceb15555c128fa5",
+    "terminal_summary": "774beacd856c63e5b5992163c2a161e51ff1d9afe1a409042a2e0d024d7bdae0",
+    "segments": "547d05ec1c0b714f5035c5a515b6e464f7188ad394e205da721b8bfb28cfeadd"
+  }
+}

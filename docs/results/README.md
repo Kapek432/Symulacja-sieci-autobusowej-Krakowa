@@ -1,5 +1,6 @@
 # Wyniki badań
 
+- [Ranking spóźnień w GPS](RANKING_OPOZNIEN_GPS.md) - pierwsza dziesiątka, zmienność dobowa i odcinki do sprawdzenia na liniach 301, 204 i 307.
 - [M3: kalibracja](WYNIKI_M3.md).
 - [Ponowne dopasowanie 179, dane do 27.10.2026](REKALIBRACJA_179_20261027.md) - wariant chronologiczny, odrębna migawka i jawne ograniczenia walidacji.
 - [M4: walidacja i rozszerzanie modelu](WYNIKI_M4.md).

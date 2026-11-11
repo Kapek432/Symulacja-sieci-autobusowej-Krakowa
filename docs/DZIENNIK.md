@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-11 - ranking i rozpoznanie spóźnień w GPS
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przeanalizuj linie z największym spóźnieniem GPS`.
+
+Zrobione:
+- Na dobach 28-30.10 i 03-04.11 wyznaczono ranking 146 linii spełniających minimum 100 kanonicznych przyjazdów w co najmniej trzech dobach. Przeanalizowano pory dnia, początki i końce kursów oraz przyrosty na odcinkach pierwszej trójki. Dane, wykres i komenda odtworzenia są w [raporcie](results/RANKING_OPOZNIEN_GPS.md).
+
+Decyzje:
+- Ranking wykorzystuje średnią dobowych średnich dodatniej części opóźnienia. Kanonizacja i wykluczenie kursów przypisanych do kilku pojazdów zmieniły czołówkę z 125/301/204 na 301/204/307. Kolejność jest opisowa dla wybranej próby.
+
+Sprawdzone:
+- Zweryfikowano źródła GTFS i zdarzeń, zgodność liczebności, filtrowanie opóźnień oraz wrażliwość na obserwacje ponad godzinę. Obejrzano wykres. Dwa największe lokalne przyrosty dla 204 i 307 dotyczą przyjazdu końcowego.
+
+Otwarte / dalej:
+- Przed interwencją sprawdzić dojazdy do pętli 204 i 307 i wybrać osobne doby do jej oceny.
+
 ## 2026-11-10 - rozszerzone porównanie modeli przyjazdów (M6)
 
 **Kto:** Kacper Lipiec
