@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-11 - pilotaż zapasu i skrócenia jazdy na 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) porównaj zapas i skrócenie jazdy na linii 301`.
+
+Zrobione:
+- Osiem wariantów na dobach 20.10, 27.10 i 06.11, po 30 sparowanych powtórzeń. Łącznie 720 przebiegów. Wariant +8 min poprawił średnie spóźnienie o 13,2 s względem oryginalnych obiegów przy wzroście zajęcia pojazdów o 17,1 h na dobę. [Raport, źródła i odtworzenie](results/PILOT_301.md).
+
+Decyzje:
+- Większy zapas realizujemy przy zachowaniu godzin przez ponowny przydział pojazdów z kontrolą terminali. Wydzielono efekt samego przydziału, który istotnie pogarszał punkt odniesienia. Skrócenie jazdy dotyczy trzech wybranych odcinków 301 między 15:00 a 19:00.
+
+Sprawdzone:
+- Tożsamość zerowego usprawnienia, lokalność zmiany szumu, minimum jazdy 1 s i zachowanie rozkładu. Przeszło 16 testów przydziału pojazdów, przenoszenia losowań i chronologii. Kontrolowano komplet każdej partycji i obejrzano wykres.
+
+Otwarte / dalej:
+- Model często przewiduje odjazdy ponad minutę przed czasem. Ocena na tych samych obserwowanych kursach i kontrola startów poprzedzają wnioski o wdrożeniu interwencji.
+
 ## 2026-11-11 - mapa analizowanych linii i odcinków
 
 **Kto:** Kacper Lipiec
