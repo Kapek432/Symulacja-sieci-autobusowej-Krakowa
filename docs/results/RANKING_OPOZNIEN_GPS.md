@@ -29,6 +29,14 @@ Czasy w tabeli podano w minutach i sekundach. Odsetek przyjazdów spóźnionych 
 
 ![Ranking opóźnień oraz wyniki pierwszej trójki według dni](../figures/m6/gps-delay-ranking.png)
 
+## Gdzie przebiegają te linie?
+
+Na mapie zaznaczyliśmy trasy pierwszej trójki z GTFS dla 28 października 2026 r. Niebieski oznacza 301, pomarańczowy 204, a zielony 307. Szara przerywana linia pokazuje granicę Krakowa. Widoczne są też odcinki aglomeracyjne w Wieliczce, Podłężu i Michałowicach.
+
+Numery 1-5 odpowiadają parom przystanków w tabeli poniżej. Dolne panele pokazują je w powiększeniu, a czarne strzałki łączą przystanki w badanym kierunku. Przebiegi tras odczytano z geometrii GTFS. Podkład dróg i rzek pochodzi z lokalnego eksportu OpenStreetMap.
+
+![Mapa linii 301, 204 i 307 oraz pięciu wskazanych par przystanków](../figures/m6/gps-delay-map.png)
+
 ## Czy czołówka utrzymuje się między dobami?
 
 - **301** jest w pierwszej dziesiątce we wszystkich pięciu dobach. Dobowa średnia waha się od 5 min 21 s do 9 min 27 s, a miejsce od drugiego do ósmego. To najbardziej stabilny kandydat spośród pierwszej trójki.
@@ -51,13 +59,13 @@ Na początku i na końcu tego samego kursu udało się porównać 338 kursów li
 
 Dla kolejnych przystanków obliczamy przyrost opóźnienia jako opóźnienie następnego przyjazdu minus opóźnienie bieżącego odjazdu. W ten sposób odejmujemy spóźnienie obecne już na początku odcinka. Odrzucamy pary z ujemnym rzeczywistym czasem jazdy. Wymagamy co najmniej 20 poprawnych par z co najmniej trzech dób. Poniższe przykłady mają wsparcie we wszystkich pięciu dobach.
 
-| Linia | Odcinek i kierunek | Pary | Mediana planowego czasu | Mediana czasu z GPS | Mediana przyrostu opóźnienia |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 301 | Podłęże Balachówka -> Podłęże Remiza | 71 | 1 min | 2 min 32 s | +1 min 32 s |
-| 301 | Prokocim Szpitale Uniwersyteckie -> Jerzmanowskiego | 184 | 2 min | 2 min 56 s | +56 s |
-| 204 | Wieliczka Cmentarz -> Wieliczka Kampus | 115 | 2 min | 7 min 57 s | +5 min 57 s |
-| 307 | Michałowice Ujęcie Wody -> Michałowice P+R | 105 | 1 min | 3 min 42 s | +2 min 42 s |
-| 307 | Michałowice Jana Pawła II -> Michałowice Ujęcie Wody | 82 | 2 min | 4 min 01 s | +2 min 01 s |
+| Punkt na mapie | Linia | Odcinek i kierunek | Pary | Mediana planowego czasu | Mediana czasu z GPS | Mediana przyrostu opóźnienia |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | 301 | Podłęże Balachówka -> Podłęże Remiza | 71 | 1 min | 2 min 32 s | +1 min 32 s |
+| 2 | 301 | Prokocim Szpitale Uniwersyteckie -> Jerzmanowskiego | 184 | 2 min | 2 min 56 s | +56 s |
+| 3 | 204 | Wieliczka Cmentarz -> Wieliczka Kampus | 115 | 2 min | 7 min 57 s | +5 min 57 s |
+| 4 | 307 | Michałowice Ujęcie Wody -> Michałowice P+R | 105 | 1 min | 3 min 42 s | +2 min 42 s |
+| 5 | 307 | Michałowice Jana Pawła II -> Michałowice Ujęcie Wody | 82 | 2 min | 4 min 01 s | +2 min 01 s |
 
 Dwa największe wskazane przyrosty dla 204 i 307 występują na ostatnim odcinku kursu. Przed wyborem interwencji trzeba sprawdzić przebieg dojazdu do pętli oraz sposób wyznaczania przyjazdu końcowego. Te obserwacje wskazują lokalizację różnicy względem planu, ale same nie rozstrzygają, czy wynika ona z warunków drogowych, rozkładowego czasu jazdy czy obsługi końca kursu.
 
@@ -77,6 +85,8 @@ Ten ranking jest rozpoznaniem na pięciu dobach, które wykorzystaliśmy też we
 
 Protokół określa dobór dni, minimalne liczebności i definicję rankingu. Skrypt sprawdza sumy kontrolne źródeł i korzysta z istniejącej normalizacji obserwacji. Zapisane artefakty lokalne obejmują też pary końców kursów, których identyfikatorów nie publikujemy w dokumentacji.
 
+Mapa wymaga lokalnego eksportu `data/osm/city/features.geojson` oraz granicy miasta w `unity/Assets/StreamingAssets/data/city_krakow/city.json`. Geometrię trzech linii i obecność pięciu par przystanków sprawdzono na rozkładzie z doby mapy. [Źródła geometrii i oznaczeń](../benchmarks/gps-delay-map.json)
+
 ```sh
 uv run python tools/m6/rank_observed_delays.py \
   --out data/processed/gps-delay-ranking-v1 \
@@ -86,4 +96,6 @@ for table in ranking daily segments profiles supported terminal_summary; do
   cp "data/processed/gps-delay-ranking-v1/$table.csv" "docs/benchmarks/gps-delay-$table.csv"
 done
 cp data/processed/gps-delay-ranking-v1/summary.json docs/benchmarks/gps-delay-summary.json
+
+uv run python tools/m6/map_observed_delays.py
 ```

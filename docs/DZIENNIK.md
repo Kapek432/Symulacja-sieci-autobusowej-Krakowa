@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-11 - mapa analizowanych linii i odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) zaznacz analizowane linie i odcinki na mapie`.
+
+Zrobione:
+- Do raportu rankingu dodano przebiegi 301, 204 i 307, granicę Krakowa i pięć numerowanych par przystanków ze zbliżeniami.
+
+Decyzje:
+- Mapa wykorzystuje geometrię GTFS z 28.10.2026 i istniejący lokalny podkład OSM. Numery są wspólne dla mapy i tabeli przyrostów. Strzałki łączą przystanki w badanym kierunku.
+
+Sprawdzone:
+- Zweryfikowano źródło GTFS i obecność każdej pary w aktywnych kursach wskazanej linii. Obejrzano mapę i zapisano sumy kontrolne źródeł oraz figury w `docs/benchmarks/gps-delay-map.json`.
+
+Otwarte / dalej:
+- Dojazdy do pętli wskazane w raporcie nadal wymagają dokładniejszego sprawdzenia.
+
 ## 2026-11-11 - ranking i rozpoznanie spóźnień w GPS
 
 **Kto:** Kacper Lipiec
