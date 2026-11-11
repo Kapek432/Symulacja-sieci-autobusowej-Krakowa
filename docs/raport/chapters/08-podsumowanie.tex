@@ -10,9 +10,9 @@ W trzech dobach GPS, gdy autobus przyjechał od 5 do mniej niż 10 min po czasie
 \subsection{Dokładność DES}
 \emph{Wnioski wstępne. Podsumowanie trzeba zaktualizować po końcowym porównaniu modeli.}
 
-W rozszerzonym porównaniu na 151 liniach (podrozdział~\ref{sec:porownanie-z-rozkladem}) najniższy MAE uzyskał DES bez wspólnych zakłóceń (308,7 s), o 3,7 s mniej niż rozkład. Różnica zmieniała znak między dobami. Pełny chronologiczny DES zwiększył MAE o 4,2 s po przejściu z rejestru 27 dopasowań na 146. AR był najbliżej GPS pod względem skali dużych odchyleń od planu.
+Po ponownym dopasowaniu z czekaniem na początku kursów pełny DES miał MAE 312,3 s, a rozkład 312,4 s na tych samych 704\,844 obserwacjach na 151 liniach (podrozdział~\ref{sec:porownanie-z-rozkladem}). Najniższy MAE uzyskał DES bez wspólnych zakłóceń: 298,7 s, o 13,8 s mniej niż rozkład. AR był najbliżej GPS pod względem skali dużych odchyleń od planu. Wynik dotyczy pięciu odłożonych dób; nie gwarantuje podobnej dokładności w innych okresach.
 
-Na sześciu liniach korytarza pełny DES miał niższy RMSE niż rozkład na czterech liniach. Spośród wszystkich wariantów model autoregresyjny wypadał najlepiej na pięciu liniach, a pełny DES na linii 179.
+Na sześciu liniach korytarza pełny DES miał niższy RMSE niż rozkład na pięciu liniach. Spośród wszystkich wariantów model autoregresyjny wypadał najlepiej na pięciu liniach, a pełny DES na linii 179.
 
 \subsection{Znaczenie obiegów i wspólnych zakłóceń}
 Zachowanie obiegów przybliżyło częstość opóźnionych odjazdów do GPS, szczególnie przy krótkiej przerwie między kursami. W osobnym porównaniu wyłączenie wspólnego składnika czasu jazdy obniżyło średni błąd korelacji względem GPS w zestawieniu czterech par linii i zmniejszyło błąd czasów przyjazdu w całej sieci. Dla pary 102 i 192 korelacje lepiej odtwarzał pełny model.

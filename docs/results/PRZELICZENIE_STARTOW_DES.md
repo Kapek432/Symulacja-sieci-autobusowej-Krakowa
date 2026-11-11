@@ -1,6 +1,6 @@
 # Ponowne dopasowanie DES z czekaniem na początku kursu
 
-Stan 11.11.2026: ukończono wspólny fit, fit grup i zamrożenie prognoz leave-line-out; trwa kalibracja pozostałych linii. Dotychczasowe główne tabele i sceny DES pozostają historyczne do czasu zastąpienia ich nowymi wynikami. Ukończoną kontrolę samej reguły startu opisujemy niżej; ocenę nowego dopasowania uzupełnimy po zakończeniu kolejki.
+Stan 11.11.2026: ukończono wspólny fit, fit grup, zamrożenie prognoz leave-line-out i kolejkę wszystkich linii. Nowa ocena całej sieci i korytarza jest gotowa; scenariusze i eksporty Unity pozostają do przeliczenia. Główne porównanie modeli ma już nowe tabele i wykresy. Starszych wyników scenariuszy nie traktujemy jako wyników nowego modelu.
 
 ## Co zmieniamy i dlaczego
 
@@ -84,7 +84,7 @@ Sama reguła czekania zmniejszyła MAE o 13,4 s, czyli około 4,2%. Poprawa wyst
 
 W 514 370 początkach kursów z wszystkich powtórzeń stary model miał 92 935 odjazdów ponad minutę przed czasem, czyli 18,1%. Po wprowadzeniu reguły nie wystąpił żaden przedwczesny początkowy odjazd. Liczby te obejmują powtarzane symulacje, a nie tyle niezależnych kursów GPS.
 
-To porównanie mierzy skutek samej reguły przy wcześniejszych parametrach. Wynik ponownego dopasowania uzupełnimy po zakończeniu kolejki. [Agregaty i tożsamość źródeł](../benchmarks/scheduled-start-controls.json).
+To porównanie mierzy skutek samej reguły przy wcześniejszych parametrach. Wynik ponownego dopasowania opisano w [aktualnym porównaniu modeli](POROWNANIE_MODELI_CALEJ_SIECI.md). [Agregaty i tożsamość źródeł](../benchmarks/scheduled-start-controls.json).
 
 Pierwotne uruchomienie kontroli: `uv run python tools/m6/evaluate_scheduled_start_controls.py`; odtworzenie agregatów i wykresu: `uv run python tools/reports/render_scheduled_start_controls.py`. Kontrola ma własny manifest i partycje w `data/processed/scheduled-start-refit-v1/start-rule-controls/`.
 
@@ -111,4 +111,7 @@ Odtworzenie z tej kopii zweryfikowano po korekcie publikacji rejestru; agregat z
 - Przeszły wszystkie 943 testy projektu; Ruff src/tests oraz kontrola formatowania src i zmienionych testów są czyste.
 - Przegląd kolejki wskazał brak osobnego retry dla statusu failed; dodano `--retry-failed`, test dyspozycji i ochronę przed pomyleniem retry z wznowieniem awarii całej partii. Wyjątek kontrolera zapisuje stan failed zamiast pozostawić running. Kontroler ma wyłączną blokadę uruchomienia.
 - Ukończona kontrola samej reguły ma komplet pięciu partycji i odtwarza wcześniejszy punkt odniesienia. Wykres obejrzano po wygenerowaniu.
-- Punkt kontrolny: 12/51 opublikowanych partii, 42 zaakceptowane linie łącznie ze wspólnym korytarzem, pokrycie 65,5% poprawnych zdarzeń treningowych. Kolejka pracuje dalej; aktualny stan zapisuje `progress.json`, szczegóły linii `routes/outcomes.csv` i `routes/coverage.csv`.
+- Ukończono 51/51 partii bez nieudanych dopasowań: 148 linii ma własne parametry, obejmujące 99,94% z 694 572 poprawnych przyjazdów treningowych. Dziesięć linii ma za mało danych, a dwie dalsze nie mają poprawnych przyjazdów treningowych; korzystają z nowych parametrów grupowych. [Pokrycie](../benchmarks/scheduled-refit-coverage.json), [szczegóły linii](../benchmarks/scheduled-refit-coverage.csv).
+- Przeszły wszystkie 953 testy projektu (381,32 s), w tym dziesięć testów nowej oceny.
+- Ukończono ocenę całej sieci: pełny nowy DES MAE 312,3 s, rozkład 312,4 s, DES bez wspólnych zakłóceń 298,7 s. Nowe dopasowanie ma MAE o 4,9 s wyższy niż stary model po samej korekcie startu. Wariantów nie wybierano według tych dni oceny. [Agregaty](../benchmarks/scheduled-refit-models.json).
+- Ukończono ocenę sześciu linii korytarza na trzech dniach roboczych i dwóch weekendowych, łącznie 84 904 poprawne przyjazdy. Wyeksportowano nowe tabele i figury do istniejącego sprawozdania. [Wyniki i pochodzenie](../benchmarks/scheduled-refit-corridor.json).

@@ -26,7 +26,7 @@ Na korytarzu porównujemy średnie prognozy DES i prostszych modeli, używając 
 
 
 \subsection{Błąd przyjazdów na korytarzu}
-\emph{Wyniki wstępne. Wartości w tabelach trzeba zaktualizować po przeliczeniu końcowego zestawu danych.}
+\emph{Wyniki wstępne. Tabele uwzględniają nowe dopasowanie i czekanie na początku kursu; ponownie ocenimy je po zamrożeniu końcowych danych.}
 
 Pierwsza tabela obejmuje trzy dni robocze (6, 8 i 14 października 2026 r.), a druga weekend (10 i 11 października). Wiersz odpowiada jednej linii, a każda kolumna podaje błąd innego wariantu. Rozkład to planowe godziny przyjazdu, AR to model autoregresyjny, a model empiryczny korzysta z przyrostów opóźnień z danych kalibracyjnych. Wszystkie modele oceniliśmy na tych samych obserwacjach GPS w obrębie danej linii i doby.
 
@@ -34,7 +34,7 @@ Wartości w tabelach to RMSE, czyli pierwiastek ze średniej kwadratów błędó
 
 \input{generated/results.tex}
 
-Model autoregresyjny miał najniższy RMSE na pięciu liniach w dni robocze i na czterech w weekend. Pełny DES wygrał na linii 179 w obu próbach oraz na linii 174 w weekend. Na linii 179 w dni robocze RMSE wyniósł 195,08 s w pełnym DES i 221,88 s w modelu autoregresyjnym. W weekend było to odpowiednio 275,29 s i 306,77 s.
+Model autoregresyjny miał najniższy RMSE na pięciu liniach w dni robocze i na czterech w weekend. Pełny DES wygrał na linii 179 w obu próbach oraz na linii 174 w weekend. Na linii 179 w dni robocze RMSE wyniósł 195,87 s w pełnym DES i 221,88 s w modelu autoregresyjnym. W weekend było to odpowiednio 275,24 s i 306,77 s.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{generated/rmse.png}
@@ -56,21 +56,19 @@ Model autoregresyjny (AR) uzyskał niższy RMSE na pięciu z sześciu badanych l
 
 \subsection{Dokładność i duże odchylenia w całej sieci}
 \label{sec:porownanie-rejestrow}
-Po ocenie sześciu linii korytarza sprawdziliśmy, czy dopasowanie parametrów do większej liczby linii poprawia wyniki symulacji całej sieci. W tym porównaniu oba warianty uruchamialiśmy w SimPy. Wariant bazowy korzystał z rejestru zawierającego 27 indywidualnych dopasowań. Rejestr rozszerzony zawierał 146 indywidualnych dopasowań na 158 linii aktywnych w dobie sprawdzającej pokrycie (6 listopada). Dla pozostałych linii używał parametrów grupowych. Liczba dopasowań mówi, ile linii ma własne parametry. Ich trafność oceniamy na osobnych danych.
+Po poprawieniu reguły początkowego odjazdu ponownie dopasowaliśmy parametry wspólne, grupowe i indywidualne DES. Każdy kurs rusza najwcześniej o godzinie rozkładowej. Na przystankach pośrednich nie dodaliśmy czekania. Kalibracja korzystała wyłącznie z 5, 7, 9, 12 i 13 października 2026 r. Rejestr zawiera 148 indywidualnych dopasowań, obejmujących 99,94\% poprawnych przyjazdów treningowych. Linie bez dostatecznej próby korzystają z nowych parametrów grupowych.
 
-Do porównania użyliśmy pięciu dni roboczych spoza kalibracji (28--30 października i 3--4 listopada 2026 r.) i tych samych 704\,844 obserwacji przyjazdu. W obu wariantach wykonaliśmy po 10 powtórzeń na dobę z tymi samymi losowaniami. Dla każdego powtórzenia policzyliśmy średnią bezwzględną różnicę między przewidywanym i obserwowanym czasem przyjazdu. Następnie uśredniliśmy wyniki powtórzeń i nadaliśmy każdej dobie równą wagę. Tak obliczony MAE wzrósł z 319,4 s dla rejestru bazowego do 324,1 s dla rozszerzonego.
-
-Sprawdziliśmy osobno, jak duże odchylenia od planu pojawiają się w GPS i w symulacji. Dla każdej doby wzięliśmy 90. percentyl bezwzględnego odchylenia, czyli próg, którego nie przekracza około 90\% zmierzonych odchyleń. Średnia z dobowych percentyli wyniosła 633,4 s w GPS, 452,1 s dla rejestru bazowego i 418,6 s dla rozszerzonego. Po rozszerzeniu kalibracji błąd poszczególnych przyjazdów wzrósł, a duże odchylenia generowane przez model jeszcze bardziej odbiegały od obserwacji. Dlatego dotychczasowy rejestr pozostał punktem odniesienia przy ocenie kalibracji.
+Osobna kontrola przy niezmienionych starych parametrach pozwoliła sprawdzić skutek samego czekania. Na pięciu odłożonych dobach MAE zmniejszył się z 320,8 do 307,5 s. Po ponownym dopasowaniu wyniósł 312,3 s, czyli wzrósł o 4,9 s względem samej korekty reguły. Opisowy przedział 95\% tej różnicy wyniósł od +3,6 do +6,1 s. Poprawa celu treningowego nie zagwarantowała mniejszego błędu przyjazdów poza kalibracją. Dlatego oddzielamy ocenę poprawności modelu od oceny jego dokładności.
 
 \subsection{Porównanie modeli przyjazdów w całej sieci}
 \label{sec:porownanie-z-rozkladem}
-W rozszerzonym porównaniu użyliśmy tych samych 704\,844 obserwacji przyjazdu na 151 liniach z 28--30 października i 3--4 listopada. Rozkład, AR, model empiryczny i trzy konfiguracje DES oceniliśmy względem tych samych obserwacji GPS. AR i model empiryczny dopasowaliśmy wyłącznie na dniach 5, 7, 9, 12 i 13 października. Wszystkie konfiguracje DES zachowują obiegi pojazdów i minimum 1 s jazdy na odcinku. Użyliśmy tych samych dziesięciu ziaren na dobę. Wariant bez wspólnych zakłóceń korzysta z rozszerzonego rejestru.
+Porównaliśmy te same 704\,844 przyjazdy GPS na 151 liniach z 28--30 października i 3--4 listopada. AR i model empiryczny również dopasowaliśmy wyłącznie na pięciu dniach kalibracyjnych. DES zachowuje obiegi pojazdów i minimum 1 s jazdy na odcinku; wszystkie jego warianty korzystają z tych samych dziesięciu ziaren na dobę. Wariant bez wspólnych zakłóceń wyłącza wyłącznie składnik wspólny dla autobusów na tym samym odcinku, przy tych samych pozostałych parametrach i losowaniach.
 
 Najpierw liczyliśmy błąd bezwzględny i kwadrat błędu dla każdego przyjazdu w każdej replikacji. Uśredniliśmy wyniki po replikacjach, a potem po dobach z wagami równymi liczbie obserwacji. RMSE jest pierwiastkiem z tak obliczonego średniego kwadratu błędu. Ostatnia kolumna tabeli podaje średnią z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu. W tej kolumnie doby mają równe wagi.
 
 \begin{table}[H]
 \centering
-\caption{Błąd czasów przyjazdu względem GPS oraz 90. percentyl bezwzględnego odchylenia od rozkładu w pięciu dobach.}
+\caption{Wyniki po ponownym dopasowaniu DES z czekaniem na początku kursu. Błąd przyjazdów względem GPS i skala odchyleń od rozkładu w pięciu dobach.}
 \label{tab:blad-przyjazdu-rozklad}
 \begin{tabular}{lrrr}
 \toprule
@@ -79,21 +77,20 @@ Wariant & MAE [s] & RMSE [s] & 90. percentyl [s] \\
 Rozkład & 312,4 & 1355,4 & 0,0 \\
 AR & 324,4 & 1366,0 & 599,9 \\
 Model empiryczny & 389,6 & 1387,7 & 481,3 \\
-Pełny DES, 27 dopasowań & 316,6 & 1354,1 & 460,6 \\
-Pełny DES, rozszerzony rejestr & 320,8 & 1355,0 & 422,9 \\
-DES bez wspólnych zakłóceń & 308,7 & 1352,3 & 382,7 \\
+Pełny DES & 312,3 & 1353,0 & 456,3 \\
+DES bez wspólnych zakłóceń & 298,7 & 1350,1 & 412,5 \\
 Obserwacje GPS & - & - & 633,4 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Najniższy MAE w badanej próbie uzyskał DES bez wspólnych zakłóceń (308,7 s). Pełny DES z rozszerzonym rejestrem miał MAE o 8,4 s wyższy od rozkładu, a wariant bez wspólnych zakłóceń o 3,7 s niższy. Opisowe przedziały 95\% dla różnic względem rozkładu, obliczone przez losowanie całych dób z zachowaniem sparowania modeli, wyniosły odpowiednio od $-1{,}7$ do 19,2 s i od $-13{,}1$ do 6,0 s. Oba obejmują zero. W obu dobach listopadowych rozkład miał niższy MAE niż każdy z modeli.
+Pełny DES miał MAE 312,3 s, a rozkład 312,4 s. Opisowy przedział 95\% różnicy wyniósł od $-12{,}0$ do +13,5 s i obejmuje zero. Najmniejszy MAE uzyskał DES bez wspólnych zakłóceń: 298,7 s, o 13,8 s mniej niż rozkład, z przedziałem różnicy od $-25{,}0$ do $-1{,}5$ s. Przedziały obliczyliśmy przez losowanie całych dób z zachowaniem sparowania wariantów. Opisują pięć badanych dni, bez oceny stabilności sezonowej ani niepewności kalibracji.
 
-W tym samym silniku zmiana rejestru z 27 dopasowań na 146 podniosła MAE pełnego DES o 4,2 s. Wszystkie warianty DES zaniżały skalę dużych odchyleń od rozkładu. Najbliżej GPS był AR, dla którego średnia z dobowych 90. percentyli wyniosła 599,9 s wobec 633,4 s w GPS. Wyniki dotyczą pięciu dni roboczych i wymagają aktualizacji po zamrożeniu końcowego zestawu danych.
+Oba warianty DES zaniżały skalę dużych odchyleń. Najbliżej GPS był AR: średnia z dobowych 90. percentyli wyniosła 599,9 s wobec 633,4 s w obserwacjach. Wyniki dotyczą wybranych dni i mogą się zmienić po zamrożeniu końcowego zestawu danych. Nowe przebiegi pełnego DES i wariantu bez wspólnych zakłóceń nie miały żadnego przedwczesnego odjazdu na początku kursu.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m6/model-comparison.png}
-\caption{Po lewej średni błąd przyjazdów względem GPS. Po prawej średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu.}
+\centering\includegraphics[width=\textwidth]{../figures/m6/scheduled-refit-models.png}
+\caption{Po lewej średni błąd przyjazdów względem GPS. Po prawej średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu. Dodatkowe warianty oddzielają skutek samej reguły startu od ponownego dopasowania.}
 \label{fig:przyjazdy-a-rozklad}
 \end{figure}
 

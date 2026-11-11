@@ -1,0 +1,17 @@
+{
+  "report_sha256": "9ba8fcf2e684bd7191dd235d7cf75d78a4a88b633adf84717bcf450c7a613c4f",
+  "input_snapshot_sha256": "0b09ecbaf986d2a022f437ffaf8dfbd1e69b060acdb5c048e5019c640d559d40",
+  "summary_csv_sha256": "db968020a5c04d89e0f3c8d0f9d7a97c27f92af37a296f4de7862a2691af9d29",
+  "days": {
+    "valid": [
+      "2026-10-06",
+      "2026-10-08",
+      "2026-10-14"
+    ],
+    "weekend": [
+      "2026-10-10",
+      "2026-10-11"
+    ]
+  },
+  "good_arrivals": 84904
+}

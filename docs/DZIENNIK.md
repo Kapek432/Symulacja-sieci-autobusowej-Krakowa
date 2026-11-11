@@ -31,6 +31,29 @@ Zasady:
 
 ---
 
+
+## 2026-11-11 - ukończenie nowych dopasowań i ocena poza kalibracją
+
+**Kto:** Kacper Lipiec
+**Commity:** wcześniejsze etapy `e7c08753`, `ab682c5c`, `ec3929f1`; nowa ocena i publikacja w commicie o tytule `(feat) oceń ponownie dopasowany DES na odłożonych dniach`.
+
+Zrobione:
+- Ukończono 51 partii bez nieudanych dopasowań. Nowy rejestr ma 148 indywidualnych dopasowań i obejmuje 99,94% poprawnych przyjazdów treningowych. Dziesięć linii ma za małą próbę, a dwie nie mają poprawnych przyjazdów; korzystają z nowych parametrów grupowych. Zapisano [pokrycie](benchmarks/scheduled-refit-coverage.json).
+- Porównano nowy DES, wariant bez wspólnych zakłóceń, rozkład, AR i model empiryczny na tych samych 704 844 przyjazdach z 28-30.10 i 3-4.11.2026. Ponownie użyto zweryfikowanej kontroli starszych parametrów. [Wyniki](results/POROWNANIE_MODELI_CALEJ_SIECI.md).
+- Odtworzono walidację korytarza na 6, 8 i 14.10 oraz weekendach 10 i 11.10, bez użycia tych dni do kalibracji. Nowe tabele i figury trafiły do istniejącego sprawozdania; zaktualizowano sekcję porównania modeli w materiale na spotkanie.
+
+Decyzje:
+- Zachowujemy konfigurację wybraną według treningu. Pełny refit miał MAE 312,3 s, czyli praktycznie tyle co rozkład (312,4 s), ale o 4,9 s więcej niż stary model po samym dodaniu czekania. Dni oceny nie służą wybieraniu nowych parametrów.
+- DES bez wspólnych zakłóceń uzyskał MAE 298,7 s; oba warianty DES nadal zaniżają duże odchylenia. Przedziały różnic opisują tylko pięć badanych dób i nie obejmują niepewności kalibracji.
+
+Sprawdzone:
+- 953 testy projektu przeszły (381,32 s), w tym dziesięć testów nowej oceny. Ruff src/tests i kontrola formatowania produkcyjnego kodu oraz zmienionych testów przeszły.
+- Zgodność manifestów, identyczne próby i ziarna, brak przedwczesnych startów we wszystkich 514 370 początkach kursów każdego z nowych wariantów. Obejrzano nowy wykres.
+- Istniejący main.tex skompilowano Tectonic. Wbudowany kompilator nadal odmawia odczytu figur przez ../figures; lokalny kompilator tego samego dokumentu działa.
+
+Otwarte / dalej:
+- Przeliczenie scenariuszy, korelacji, zapasu na pętlach, replayów i eksportów Unity. Starsze wyniki pozostają oznaczone jako historyczne; [pełna lista](results/PRZELICZENIE_STARTOW_DES.md).
+
 ## 2026-11-11 - nowe warstwy DES, prognozy odłożonych linii i kontrola reguły startu
 
 **Kto:** Kacper Lipiec

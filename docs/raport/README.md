@@ -6,7 +6,7 @@ Liczby i figury odtwarzamy ze zweryfikowanego raportu:
 
 ```bash
 uv run python -m krakbus.validation.latex_export \
-  --report data/processed/validation/m4-weekend-reviewed-v1/reports/final \
+  --report data/processed/scheduled-start-refit-v1/corridor-evaluation-v1/reports/final \
   --output docs/raport/generated
 ```
 

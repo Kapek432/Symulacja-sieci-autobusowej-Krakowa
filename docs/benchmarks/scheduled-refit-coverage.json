@@ -1,0 +1,29 @@
+{
+  "registry_sha256": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae",
+  "training_snapshot_sha256": "fa76ecc41b4a7f1dc97125cc956c3fec820d247a829d2fca93fe9a238743b65a",
+  "routes_in_coverage": 160,
+  "routes_with_good_training_arrivals": 158,
+  "accepted_routes": 148,
+  "low_n_routes": [
+    "476",
+    "609",
+    "611",
+    "903",
+    "910",
+    "915",
+    "917",
+    "918",
+    "937",
+    "948"
+  ],
+  "no_good_arrivals_routes": [
+    "223",
+    "293"
+  ],
+  "training_event_coverage": 0.9993823534493183,
+  "queue_statuses": {
+    "ok": 142,
+    "low_n": 10
+  },
+  "training_events": 694572
+}

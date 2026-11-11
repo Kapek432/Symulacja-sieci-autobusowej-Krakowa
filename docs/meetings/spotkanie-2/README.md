@@ -1,6 +1,6 @@
 # Symulacja sieci autobusowej Krakowa
 
-**Aktualizacja wyników w toku.** Ponownie dopasowujemy DES z odjazdem z pierwszego przystanku nie wcześniej niż według rozkładu. Poniższe liczby DES i porównania ze starszych przebiegów wymagają przeliczenia; ranking GPS i rozkładowe porównanie podróży do Areny pozostają niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
+**Aktualizacja wyników w toku.** Porównanie modeli w punkcie 2 uwzględnia już nowe dopasowanie i czekanie do rozkładowego początku kursu. Liczniki, scenariusze i pozostałe wyniki DES wymagają jeszcze ponownego eksportu. Ranking GPS i rozkładowe porównanie podróży do Areny pozostają niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
 
 ## Drugie spotkanie projektowe
 
@@ -26,35 +26,35 @@ Na sześciu liniach porównaliśmy cztery sposoby wyznaczania czasów przyjazdu:
 
 | Linia | Rozkład | Pełny DES | AR | Model empiryczny |
 | --- | ---: | ---: | ---: | ---: |
-| 124 | 240,70 | 213,33 | **193,80** | 324,88 |
-| 144 | 325,93 | 301,08 | **228,83** | 399,74 |
-| 169 | 309,18 | 326,89 | **188,79** | 337,12 |
-| 173 | 437,38 | 506,55 | **294,46** | 446,46 |
-| 174 | 347,08 | 345,40 | **287,78** | 307,34 |
-| 179 | 272,20 | **195,08** | 221,88 | 326,13 |
+| 124 | 240,70 | 251,02 | **193,80** | 324,88 |
+| 144 | 325,93 | 247,73 | **228,83** | 399,74 |
+| 169 | 309,18 | 233,07 | **188,79** | 337,12 |
+| 173 | 437,38 | 418,11 | **294,46** | 446,46 |
+| 174 | 347,08 | 289,53 | **287,78** | 307,34 |
+| 179 | 272,20 | **195,87** | 221,88 | 326,13 |
 
-Na pięciu z sześciu linii najmniejszy błąd miał AR. Na linii **179** wygrał pełny DES z wynikiem **195 s**, przed AR (**222 s**), rozkładem (**272 s**) i modelem empirycznym (**326 s**). Są to wartości RMSE.
+Na pięciu z sześciu linii najmniejszy błąd miał AR. Na linii **179** wygrał pełny DES z wynikiem **196 s**, przed AR (**222 s**), rozkładem (**272 s**) i modelem empirycznym (**326 s**). Są to wartości RMSE średniej prognozy z powtórzeń.
 
-Na korytarzu pełny DES miał mniejszy błąd niż rozkład na czterech z sześciu linii. Największą poprawę uzyskał na 179, gdzie RMSE spadł o 77 s (28%).
+Na korytarzu pełny DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Na 179 RMSE spadł o 76 s (28%). Wyniki uwzględniają nowe czekanie na początku kursu.
 
 ### Porównanie całej sieci
 
-Porównaliśmy modele na **704 844 przyjazdach z GPS** na 151 liniach z 28-30 października i 3-4 listopada 2026 r. Sprawdziliśmy też, jak zmienia się wynik DES po wyłączeniu zakłóceń wspólnych dla autobusów na tym samym odcinku.
+Porównaliśmy modele na **704 844 przyjazdach z GPS** na 151 liniach z 28-30 października i 3-4 listopada 2026 r. Po poprawieniu reguły startu ponownie dopasowaliśmy DES: każdy kurs zaczyna się najwcześniej o czasie rozkładowym. Sprawdziliśmy też wynik po wyłączeniu zakłóceń wspólnych dla autobusów na tym samym odcinku.
 
 | Wariant | MAE względem GPS [s] | RMSE względem GPS [s] | 90. percentyl odchylenia od planu [s] |
 | --- | ---: | ---: | ---: |
 | Rozkład | 312,4 | 1355,4 | 0,0 |
 | AR | 324,4 | 1366,0 | 599,9 |
 | Model empiryczny | 389,6 | 1387,7 | 481,3 |
-| Pełny DES | 320,8 | 1355,0 | 422,9 |
-| DES bez wspólnych zakłóceń | 308,7 | 1352,3 | 382,7 |
+| Pełny DES | 312,3 | 1353,0 | 456,3 |
+| DES bez wspólnych zakłóceń | 298,7 | 1350,1 | 412,5 |
 | Obserwacje GPS | - | - | 633,4 |
 
 MAE to średnia bezwzględna różnica względem GPS. RMSE daje większą wagę dużym pomyłkom. Ostatnia kolumna podaje średnią z pięciu dobowych progów, których nie przekracza około 90% bezwzględnych odchyleń od rozkładu.
 
-Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (308,7 s)**, o **3,7 s mniej** niż rozkład. Pełny DES miał błąd o **8,4 s większy** niż rozkład. W obu dobach listopadowych rozkład wypadł lepiej od wszystkich modeli. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS). Wyniki przeliczymy po zamrożeniu końcowego zestawu danych. [Metoda i wyniki według dób](../../results/POROWNANIE_MODELI_CALEJ_SIECI.md)
+Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (298,7 s)**, o **13,8 s mniej** niż rozkład. Pełny DES uzyskał **312,3 s**, a rozkład **312,4 s**, więc ich średnie błędy były praktycznie takie same. Opisowy przedział 95% różnicy pełnego DES względem rozkładu wyniósł od -12,0 do +13,5 s. Dla wariantu bez wspólnych zakłóceń wyniósł od -25,0 do -1,5 s. Przedziały opisują pięć badanych dób. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS); oba warianty DES ją zaniżały. Wyniki przeliczymy po zamrożeniu końcowego zestawu danych.
 
-![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/model-comparison.png)
+![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
 
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 

@@ -33,14 +33,14 @@
 
 - [x] Zweryfikować źródłową migawkę treningową i rozłączność dni oceny. Zamrozić nową migawkę i kod, zachowując sumy kontrolne źródeł oraz ustawienia prób/ziaren.
 - [x] Ukończyć wspólny fit korytarza (128 prób), nowe dopasowania grupowe (2 x 96) oraz zamrożenie prognoz sześciu odłożonych linii przed ich lokalnym dopasowaniem.
-- [ ] Dokończyć kolejkę 152 pozostałych linii (51 partii, po 64 próby na kwalifikującą się linię) i potrzebne retry.
+- [x] Dokończyć kolejkę 152 pozostałych linii (51 partii, po 64 próby na kwalifikującą się linię) i potrzebne retry.
 - [x] Zapisywać trwały postęp i niepowodzenia, wznowienie tylko zgodnych badań. Publikować kolejno ukończone partie; dodać osobny retry, wyłączną blokadę i testy ochrony przed mieszaniem starych warstw z nowymi.
 
 ## Task 3: Przeliczenia i publikacja
 
-- [x] Ukończyć kontrolę stare parametry/stara reguła vs stare parametry/nowa reguła na tych samych 704 844 przyjazdach; zapisać tabelę, wykres i przedziały po dniach. Wynik pełnego refitu pozostaje do dołączenia.
+- [x] Ukończyć kontrolę stare parametry/stara reguła vs stare parametry/nowa reguła na tych samych 704 844 przyjazdach; zapisać tabelę, wykres i przedziały po dniach. Wynik pełnego refitu dołączono po ukończeniu kolejki.
 
-- [ ] Osobno porównać: stare parametry/stara reguła, stare parametry/nowa reguła, nowe parametry/nowa reguła na tych samych obserwacjach i losowaniach. Wynik oceniany na danych nieużytych do fitu; raportować MAE/RMSE, ogon, starty i pokrycie.
+- [x] Osobno porównać: stare parametry/stara reguła, stare parametry/nowa reguła, nowe parametry/nowa reguła na tych samych obserwacjach i losowaniach. Wynik oceniany na danych nieużytych do fitu; raportować MAE/RMSE, ogon, starty i pokrycie.
 - [ ] Przeliczyć zależne eksperymenty, tabele, figury i eksporty; sprawdzić komplet partycji i nieujemne początkowe opóźnienia odjazdów.
 - [ ] Zaktualizować sprawozdanie i materiał na spotkanie wyłącznie sprawdzonymi wynikami. Wyraźnie oznaczyć historyczne/pending raporty i sceny.
 - [ ] Skompilować istniejący LaTeX, obejrzeć zmieniane figury, sprawdzić sceny i niezależny przegląd; commity. PR dopiero na polecenie użytkownika.
