@@ -42,7 +42,9 @@ def chronological_boundary(net, selected, noise, model, end_delays):
     return starts
 
 
-def run_chronological(net, selected, noise, model, starts):
+def run_chronological(
+    net, selected, noise, model, starts, *, not_before_schedule=False
+):
     """Symuluje niezmieniony rozkład z dodatnią jazdą i dostępnością pojazdu.
 
     Args:
@@ -51,6 +53,11 @@ def run_chronological(net, selected, noise, model, starts):
         noise: Bazowe losowania zgodne z pełną siecią.
         model: Gamma=0 i min_travel_s>0 [s], z lokalnymi minimami obrotu.
         starts: Opóźnienia pierwszych przyjazdów [s] dla brzegów wyboru.
+        not_before_schedule: Czy początkowy odjazd każdego wybranego kursu ma
+            nastąpić najwcześniej o godzinie rozkładowej. Dodatkowe czekanie
+            przesuwa cały kurs i może przejść na następne kursy pojazdu.
+            Domyślnie False zachowuje historyczny wariant. Reguła dotyczy
+            wyłącznie początku kursu, przy zachowaniu planowego postoju.
 
     Returns:
         Opóźnienia przyjazdów i odjazdów [s] w kolejności stop_times, NaN poza
@@ -124,6 +131,8 @@ def run_chronological(net, selected, noise, model, starts):
             arr[last[q[linked]]] + previous_delay - arr[first[p[linked]]]
         )
         d[linked] = np.maximum(departure_delay, availability_delay)
+        if not_before_schedule:
+            d = np.maximum(d, 0.0)
         delays[p] = d
     result = np.full(len(st), np.nan)
     result[active] = delays[trip_rows[active]] + offset[active]

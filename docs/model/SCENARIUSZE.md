@@ -137,6 +137,8 @@ Dedykowany runner `uv run -m krakbus.scenarios.threshold_runner` korzysta z [pro
 
 `uv run -m krakbus.scenarios.chronology_baseline` wykonuje osobną ocenę bez zakłócenia i bez mnożnika zapasu. [Protokół](../experiments/M5_33_BASELINE_CHRONO.md) oraz [wyniki i odtworzenie](../results/M5_33_BASELINE_CHRONO.md) opisują minimum jazdy 1 s, dostępność pojazdu, bank calib i wspólne porównanie z historycznym modelem. `run_chronological` wymaga zgodności layover_in_s z oryginalnym rozkładem i nie służy do algebraicznego mnożenia L. Rejestr i historyczne wyniki pozostają zachowane.
 
+Opcjonalny argument `not_before_schedule=True` ogranicza początkowe opóźnienie każdego wybranego kursu od dołu zerem, po uwzględnieniu dostępności poprzednika i minimum obrotu. Przesuwa to cały kurs i może wpłynąć na dalszy obieg. Regułę sprawdzono w osobnej [ocenie 301 na wspólnej próbie GPS/DES](../results/STARTY_301.md). Domyślna wartość False odpowiada dotychczasowym przebiegom.
+
 ## Rzeczywista rezerwa C2
 
 [Protokół C2](../experiments/M5_33_ROZKLAD_C2.md) zmienia godziny kursów w stałych obiegach, skalując wyłącznie rezerwę ponad minimum obrotu i pierwszy postój. Kontrola m=1 normalizuje za krótkie przerwy; nie jest tożsama z GTFS/C1. Audyt uruchamia moduł krakbus.scenarios.reserve_audit z parametrami --design i --output, opcjonalnie --resume. Nie wykonuje skanu szoku. [Wyniki 24 planów](../results/M5_33_ROZKLAD_C2.md) pokazują koszt i silną zmianę godzin oferty, którą trzeba uwzględnić przed pełnym #33.

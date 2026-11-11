@@ -19,6 +19,7 @@
 - [x] Sprawdzenie korelacji wspólnego `u` na czterech parach linii współdzielących odcinki
 - [x] [Rozpoznanie linii z największym spóźnieniem w GPS](../results/RANKING_OPOZNIEN_GPS.md), z kontrolą jakości, pokrycia i narastania opóźnienia na trasie.
 - [x] [Pilotaż interwencji na 301](../results/PILOT_301.md), na trzech dobach rozłącznych z rankingiem, z kosztem obiegów i diagnostyką odjazdów przed czasem.
+- [x] [Ocena początków kursów na wspólnej próbie GPS/DES](../results/STARTY_301.md), opcjonalne czekanie i ponowne interwencje w oryginalnych obiegach.
 - [x] [Porównanie modeli przyjazdów na 151 liniach](../results/POROWNANIE_MODELI_CALEJ_SIECI.md) na wspólnych obserwacjach GPS, z raportem według linii i aktualizacją sprawozdania.
 
 Wynik (07.11.2026, #24 i #25): rozszerzony rejestr objął całą dobę 06.11 i poprawił dopasowanie treningowe. Na odłożonych dniach zwiększył średni błąd przyjazdu z 319,4 s do 324,1 s, dlatego ma status kandydata. Wyeksportowano zdarzenia przystankowe oraz osobny replay wariantu chronologicznego z kompletem 10 292 kursów. Szczegóły w [dzienniku](../DZIENNIK.md#2026-11-07---kalibracja-i-walidacja-całej-sieci-autobusowej-m6-24-i-25).

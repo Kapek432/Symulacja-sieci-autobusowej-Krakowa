@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-11 - początki kursów i oryginalne obiegi 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) sprawdź czekanie na początkach kursów 301`.
+
+Zrobione:
+- Porównano GPS i DES na 229 początkowych odjazdach, 6197 przyjazdach i 218 kursach z obydwoma końcami w dobach 20.10, 27.10 i 06.11. Wykonano 630 przebiegów siedmiu wariantów. Czekanie poprawiło MAE początkowego odjazdu z 242,3 do 205,0 s. [Wyniki i odtworzenie](results/STARTY_301.md).
+
+Decyzje:
+- Reguła czekania jest opcjonalna i domyślnie wyłączona. W oryginalnych obiegach większy zapas materializujemy przez przesunięcie kolejnych kursów, z osobną oceną spóźnienia do nowego planu i faktycznej godziny przyjazdu.
+
+Sprawdzone:
+- Dwa nowe testy najpierw wykazały brak funkcjonalności, a po zmianie przeszły. Łącznie przeszło 146 testów silnika i powiązanych mechanizmów. Przegląd poprawności nie zgłosił ustaleń. Kontrole obejmują zgodność wspólnej próby, zachowanie historycznych wyników, oryginalnych obiegów, chronologii i kompletności wszystkich replikacji.
+
+Otwarte / dalej:
+- Pozostaje średni błąd początkowego odjazdu ze znakiem -162,1 s oraz duży błąd przyrostu podczas kursu. Ponowne dopasowanie i końcowa ocena po zamrożeniu danych wymagają osobnej pracy.
+
 ## 2026-11-11 - pilotaż zapasu i skrócenia jazdy na 301
 
 **Kto:** Kacper Lipiec
