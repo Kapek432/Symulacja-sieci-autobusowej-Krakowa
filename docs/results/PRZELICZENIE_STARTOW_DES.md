@@ -1,6 +1,6 @@
 # Ponowne dopasowanie DES z czekaniem na początku kursu
 
-Stan 11.11.2026: trwa nowe dopasowanie. Dotychczasowe liczby DES pozostają wynikami historycznej reguły startu i nie opisują jeszcze poprawionego modelu. Nowych wyników nie publikujemy przed zakończeniem odpowiednich przeliczeń.
+Stan 11.11.2026: ukończono wspólny fit, fit grup i zamrożenie prognoz leave-line-out; trwa kalibracja pozostałych linii. Dotychczasowe główne tabele i sceny DES pozostają historyczne do czasu zastąpienia ich nowymi wynikami. Ukończoną kontrolę samej reguły startu opisujemy niżej; ocenę nowego dopasowania uzupełnimy po zakończeniu kolejki.
 
 ## Co zmieniamy i dlaczego
 
@@ -60,8 +60,55 @@ Domyślny katalog: `data/processed/scheduled-start-refit-v1`. `protocol.json` pr
 
 - Poprawiono sześć silników i dodano 29 testów kontraktu startu. Zestaw 367 testów sim/calib/validation przeszedł w całości. Przegląd ujawnił zależny od starej nazwy wariantu warunek eksportu pokazu 179; jego test najpierw potwierdził błąd, a po korekcie przeszedł. Pełny zestaw ujawnił jeszcze pominięcie reguły w macierzowym silniku scenariuszy C4; poprawiono je i dodano kontrolę zgodności obu wersji. Końcowe uruchomienie całego zestawu zakończyło się wynikiem 929/929 (170,33 s); osobno przeszedł nowy test niezmienności manifestu przyszłej oceny. Ruff i kontrole formatowania są czyste.
 - Zakończono 128 prób wspólnego fitu. Najlepszy pozostał treningowy punkt startowy, z odległością celu 2,6726; optymalizacja nie poprawiła go w tym budżecie. Nie jest to jeszcze nowy wynik walidacji ani dowód poprawy dokładności.
-- Kontrola interakcji zakończyła się bez przekroczenia progu materialnej poprawy 2%. Skrypt z `--phase layers` przeszedł do dwóch nowych dopasowań grupowych (seedy 1317 i 1318, po 96 prób).
+- Kontrola interakcji zakończyła się bez przekroczenia progu materialnej poprawy 2%. Ukończono dwa nowe dopasowania grupowe (seedy 1317 i 1318, po 96 prób); wybrano seed 1318 na podstawie celu treningowego. Zamrożono nowe prognozy leave-line-out i uruchomiono kolejkę wszystkich pozostałych linii.
 - We wszystkich 51 408 kursach pięciu dni treningowych początkowy planowy przyjazd i odjazd mają ten sam czas. Dodatkowe zabezpieczenie pełnego początkowego postoju w silnikach chronologicznych nie zmienia więc tej próby treningowej.
 - Sprawozdanie skompilowano lokalnym Tectonic. Wbudowany kompilator odrzucił odczyt istniejących figur spoza katalogu `docs/raport`; lokalna kompilacja tego samego `main.tex` zakończyła się poprawnie.
 
 Manifest przyszłej oceny przypięto w osobnej migawce `evaluation-spec/` (SHA `b17e2989fd1697d6994ab3352ad42a98966fe4e01a12ed30879092f9608eb3ec`). Zmiana treści protokołu podczas wznowienia jest odrzucana.
+
+## Kontrola samej reguły startu - ukończone porównanie
+
+Żeby oddzielić skutek poprawki od skutku dopasowania parametrów, wykonaliśmy dodatkowe porównanie na niezmienionym, wcześniejszym rejestrze 146 dopasowań. W obu wariantach obowiązuje minimum jazdy 1 s; zmieniliśmy tylko czekanie na początku kursu. Warianty korzystają z tych samych losowań. Oceniliśmy 704 844 obserwowane przyjazdy z 28-30 października oraz 3-4 listopada, po dziesięć powtórzeń na dobę. To ta sama próba i wagi co w dotychczasowym porównaniu całej sieci. Historyczny wynik DES został odtworzony z dokładnością do 0,000001 s.
+
+| Wariant | Średni błąd bezwzględny przyjazdu względem GPS [s] | RMSE przyjazdu względem GPS [s] |
+| --- | ---: | ---: |
+| Godziny z rozkładu | 312,4 | 1355,4 |
+| Wcześniejsze parametry DES, dawna reguła startu | 320,8 | 1355,0 |
+| Te same parametry DES, czekanie na początku kursu | 307,5 | 1352,2 |
+
+![Średni błąd przyjazdu i zmiana błędu w każdej z pięciu dób po wprowadzeniu czekania](../figures/m6/start-rule-controls.png)
+
+Sama reguła czekania zmniejszyła MAE o 13,4 s, czyli około 4,2%. Poprawa wystąpiła w każdej z pięciu ocenianych dób. Opisowy przedział 95% dla zmiany MAE wyniósł od -14,7 do -12,0 s; obliczyliśmy go przez losowanie całych dób z zachowaniem sparowania wariantów. Opisuje tę krótką próbę, bez wniosku o stabilności sezonowej.
+
+Średni MAE wariantu z czekaniem był o 4,9 s mniejszy od rozkładu. Przedział dla tej różnicy wyniósł od -16,1 do +7,3 s i obejmuje zero, więc próba nie rozstrzyga jednoznacznie przewagi nad rozkładem. Duże odchylenia pozostają niedoszacowane: średnia z dobowych 90. percentyli bezwzględnego odchylenia od planu wyniosła 437,9 s w wariancie z czekaniem oraz 633,4 s w GPS.
+
+W 514 370 początkach kursów z wszystkich powtórzeń stary model miał 92 935 odjazdów ponad minutę przed czasem, czyli 18,1%. Po wprowadzeniu reguły nie wystąpił żaden przedwczesny początkowy odjazd. Liczby te obejmują powtarzane symulacje, a nie tyle niezależnych kursów GPS.
+
+To porównanie mierzy skutek samej reguły przy wcześniejszych parametrach. Wynik ponownego dopasowania uzupełnimy po zakończeniu kolejki. [Agregaty i tożsamość źródeł](../benchmarks/scheduled-start-controls.json).
+
+Pierwotne uruchomienie kontroli: `uv run python tools/m6/evaluate_scheduled_start_controls.py`; odtworzenie agregatów i wykresu: `uv run python tools/reports/render_scheduled_start_controls.py`. Kontrola ma własny manifest i partycje w `data/processed/scheduled-start-refit-v1/start-rule-controls/`.
+
+## Kolejka wszystkich linii i ponowienia
+
+Nowe warstwy i sześć wspólnie dopasowanych linii zapisano w `configs/calib/scheduled-start-v2/`, commit `e7c08753`. Nowe prognozy sześciu odłożonych linii powstały przed ich lokalnymi dopasowaniami i są powiązane z tym commitem przez `loo_freeze.yaml`. Zweryfikowano nieujemny początkowy odjazd dla 27 720 początków kursów w tych prognozach.
+
+`uv run python tools/calibration/refit_scheduled_routes.py` uruchamia lub wznawia 51 partii po maksymalnie trzy linie. Łącznie obejmuje 152 pozostałe linie, w tym linie ze zbyt małą próbą, dla których zapisuje jawny status i nowe parametry grupowe. Partie pracują równolegle, a publikacja rejestrów zachodzi w ustalonej kolejności. Każda linia dostaje 64 próby, zgodnie z zamrożoną konfiguracją. Wstępna kontrola danych wykazała 148 linii z co najmniej 200 poprawnymi obserwacjami; ostateczną liczbę udanych fitów ustali kolejka i ewentualne retry.
+
+Po ukończeniu wszystkich zwykłych partii `uv run python tools/calibration/refit_scheduled_routes.py --retry-failed` ponawia linie o statusie failed z istniejącym protokołem warm-start i budżetem 48 prób. Warm-start pochodzi wyłącznie z nowych zaakceptowanych parametrów i geometrii dni calib. Awaria całej zwykłej partii wymaga najpierw zwykłego wznowienia. Po rozpoczęciu retry kolejne wznowienia również używają `--retry-failed`, aby nie odtworzyć starszego rejestru sprzed retry.
+
+Pierwsza publikacja wykryła odziedziczony znacznik parent_training_identity, który przesłaniał dokładną zgodność rzeczywistych skrótów nowych danych treningowych. Poprawiono kontrolę: akceptuje dokładną tożsamość danych albo zgodną, historyczną tożsamość rodzica. Pozostałe kontrole modeli, kontraktów i manifestów nadal obowiązują. Test najpierw odtworzył odmowę publikacji, a następnie potwierdził korektę. Dziewięć gotowych dopasowań opublikowano po wznowieniu bez ponownego liczenia.
+
+Dla dokładnego odtworzenia zachowano osobny `control-runtime/`, zgodny ze wszystkimi skrótami kodu i helperów zapisanymi w manifeście kontroli. Polecenie z katalogu repozytorium:
+
+```bash
+PYTHONPATH=data/processed/scheduled-start-refit-v1/control-runtime/src uv run python data/processed/scheduled-start-refit-v1/control-runtime/tools/m6/evaluate_scheduled_start_controls.py --root data/processed/scheduled-start-refit-v1 --m6 data/processed/m6-20261107-v1
+```
+
+Odtworzenie z tej kopii zweryfikowano po korekcie publikacji rejestru; agregat zachował identyczny SHA. Późniejsza zmiana modułu publikacji, nieużywanego przez kontrolę, nie zastępuje zapisanej wersji jej runtime.
+
+## Odbiór bieżącego etapu
+
+- Przeszły wszystkie 943 testy projektu; Ruff src/tests oraz kontrola formatowania src i zmienionych testów są czyste.
+- Przegląd kolejki wskazał brak osobnego retry dla statusu failed; dodano `--retry-failed`, test dyspozycji i ochronę przed pomyleniem retry z wznowieniem awarii całej partii. Wyjątek kontrolera zapisuje stan failed zamiast pozostawić running. Kontroler ma wyłączną blokadę uruchomienia.
+- Ukończona kontrola samej reguły ma komplet pięciu partycji i odtwarza wcześniejszy punkt odniesienia. Wykres obejrzano po wygenerowaniu.
+- Punkt kontrolny: 12/51 opublikowanych partii, 42 zaakceptowane linie łącznie ze wspólnym korytarzem, pokrycie 65,5% poprawnych zdarzeń treningowych. Kolejka pracuje dalej; aktualny stan zapisuje `progress.json`, szczegóły linii `routes/outcomes.csv` i `routes/coverage.csv`.

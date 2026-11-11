@@ -32,10 +32,13 @@
 ## Task 2: Nowe dopasowanie
 
 - [x] Zweryfikować źródłową migawkę treningową i rozłączność dni oceny. Zamrozić nową migawkę i kod, zachowując sumy kontrolne źródeł oraz ustawienia prób/ziaren.
-- [ ] Ponownie dopasować korytarz ze wspólnymi u/efektem dnia, warstwy grupowe i linie; zachować ochronę leave-line-out przed lokalnym dopasowaniem chronionych linii.
-- [ ] Zapisywać trwały postęp i niepowodzenia, wznowienie tylko zgodnych badań. Nowe dopasowania publikować po zakończeniu, bez mieszania starych warstw z nowymi.
+- [x] Ukończyć wspólny fit korytarza (128 prób), nowe dopasowania grupowe (2 x 96) oraz zamrożenie prognoz sześciu odłożonych linii przed ich lokalnym dopasowaniem.
+- [ ] Dokończyć kolejkę 152 pozostałych linii (51 partii, po 64 próby na kwalifikującą się linię) i potrzebne retry.
+- [x] Zapisywać trwały postęp i niepowodzenia, wznowienie tylko zgodnych badań. Publikować kolejno ukończone partie; dodać osobny retry, wyłączną blokadę i testy ochrony przed mieszaniem starych warstw z nowymi.
 
 ## Task 3: Przeliczenia i publikacja
+
+- [x] Ukończyć kontrolę stare parametry/stara reguła vs stare parametry/nowa reguła na tych samych 704 844 przyjazdach; zapisać tabelę, wykres i przedziały po dniach. Wynik pełnego refitu pozostaje do dołączenia.
 
 - [ ] Osobno porównać: stare parametry/stara reguła, stare parametry/nowa reguła, nowe parametry/nowa reguła na tych samych obserwacjach i losowaniach. Wynik oceniany na danych nieużytych do fitu; raportować MAE/RMSE, ogon, starty i pokrycie.
 - [ ] Przeliczyć zależne eksperymenty, tabele, figury i eksporty; sprawdzić komplet partycji i nieujemne początkowe opóźnienia odjazdów.

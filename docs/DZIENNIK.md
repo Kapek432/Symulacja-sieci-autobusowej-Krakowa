@@ -31,6 +31,29 @@ Zasady:
 
 ---
 
+## 2026-11-11 - nowe warstwy DES, prognozy odłożonych linii i kontrola reguły startu
+
+**Kto:** Kacper Lipiec
+**Commity:** `e7c08753`, `ab682c5c`.
+
+Zrobione:
+- Ukończono nowe dopasowania grupowe po 96 prób. Wybrano seed 1318, próbę 49, według celu treningowego 2,9379. Nowe warstwy oraz sześć wspólnie dopasowanych linii zapisano osobno w configs/calib/scheduled-start-v2/.
+- Zamrożono nowe prognozy 123, 138, 139, 194, 494 i 704 przed ich lokalnym dopasowaniem. Sprawdzono 27 720 początków kursów, wszystkie bez odjazdu przed czasem. Uruchomiono 152 pozostałe linie w 51 partiach, z trwałym postępem i ponowieniami.
+- Wykonano kontrolę samej reguły startu, na starych parametrach i tych samych losowaniach: 100 przebiegów, pięć dni, 704 844 obserwowane przyjazdy. MAE spadł z 320,8 do 307,5 s, czyli o 13,4 s. Zapisano [wyniki, wykres i ograniczenia](results/PRZELICZENIE_STARTOW_DES.md#kontrola-samej-reguły-startu---ukończone-porównanie).
+
+Decyzje:
+- Najpierw izolujemy zmianę reguły, a osobno ocenimy pełny refit. Przedział zmiany MAE względem starej reguły wynosi [-14,7; -12,0] s; względem rozkładu [-16,1; +7,3] s. Próba nie rozstrzyga jednoznacznie przewagi nad rozkładem i nie opisuje stabilności sezonowej.
+- Dokładna zgodność rzeczywistych skrótów treningu ma pierwszeństwo przed odziedziczonym znacznikiem parent_training_identity. Pozostawiono dotychczasową obsługę zgodnego rodzica dla historycznego rozszerzania wsparcia. Pozwoliło to opublikować dziewięć gotowych fitów bez ponownego liczenia.
+- Retry statusów failed korzysta z istniejącego warm-startu i budżetu 48 prób, wyłącznie na nowych parametrach i danych calib. Awaria całej partii wymaga najpierw zwykłego wznowienia. Stare migawki pozostają niezmienne.
+
+Sprawdzone:
+- Pełny zestaw: 943 testy przeszły (314,32 s). Nowe testy najpierw odtworzyły błędy kontroli pochodzenia, brak trybu retry i pozostawianie błędnego statusu running, a następnie potwierdziły poprawki. Ruff i formatowanie src oraz zmienionych testów są czyste.
+- Przegląd niezależny nie znalazł błędu w kontroli par; wskazany brak retry uzupełniono testowaną ścieżką. Zweryfikowano komplet pięciu partycji kontroli i identyczny historyczny punkt odniesienia. Obraz obejrzano po wygenerowaniu.
+- Zachowano dokładny runtime kontroli i odtworzono z niego identyczny SHA agregatu po korekcie modułu publikacji. Nowe warstwy, prognozy i dopasowania mają przypięte manifesty.
+
+Otwarte / dalej:
+- Dokończyć kolejkę wszystkich linii i retry, wykonać ocenę nowych parametrów, przeliczyć zależne scenariusze i eksporty Unity. Do tego czasu główne historyczne tabele w sprawozdaniu i materiale pozostają oznaczone do aktualizacji. Punkt kontrolny: 42 zaakceptowane linie, 12/51 partii, 65,5% zdarzeń treningowych; kolejka działa dalej.
+
 ## 2026-11-11 - czekanie na początku kursu i ponowne dopasowanie DES
 
 **Kto:** Kacper Lipiec

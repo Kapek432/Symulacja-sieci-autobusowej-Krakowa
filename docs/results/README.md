@@ -2,6 +2,7 @@
 
 **Trwa ponowne dopasowanie DES z czekaniem na początku każdego kursu.** Dotychczasowe wyniki DES mają status historyczny do czasu zastąpienia zgodnymi przeliczeniami. [Zakres, zależności i postęp](PRZELICZENIE_STARTOW_DES.md).
 
+- [Kontrola nowej reguły startu i ponowne dopasowanie](PRZELICZENIE_STARTOW_DES.md#kontrola-samej-reguły-startu---ukończone-porównanie) - izolowany efekt czekania, tabela, wykres i stan nowej kalibracji.
 - [Początki kursów 301 i interwencje w oryginalnych obiegach](STARTY_301.md) - wspólna próba GPS/DES, czekanie do planowej godziny i faktyczne czasy przyjazdu.
 - [Pilotaż zapasu i skrócenia jazdy na 301](PILOT_301.md) - sparowane porównanie efektów, kosztów i ograniczeń modelu.
 - [Ranking spóźnień w GPS](RANKING_OPOZNIEN_GPS.md) - pierwsza dziesiątka, zmienność dobowa i odcinki do sprawdzenia na liniach 301, 204 i 307.

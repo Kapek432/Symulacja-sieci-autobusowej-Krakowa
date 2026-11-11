@@ -82,6 +82,7 @@ Dotychczasowe wyniki i zaznaczone wyżej zadania dokumentują wcześniejszy wari
 - [x] Ujednolicić czekanie na początku każdego kursu w silnikach, z jawnym wariantem historycznym i testami korzeni, następców oraz granic zakresu.
 - [x] Sporządzić inwentarz zależnych raportów, wykresów, protokołów i scen Unity.
 - [x] Zamrozić nowe wejścia i kod, zakończyć 128 prób wspólnego fitu korytarza. Najlepszy pozostał punkt startowy; brak poprawy celu w tym budżecie.
-- [ ] Powtórzyć kontrolę interakcji, fit grup i prognozy leave-line-out przed kalibracją chronionych linii.
+- [x] Powtórzyć kontrolę interakcji, fit grup (2 x 96 prób) i prognozy leave-line-out przed kalibracją chronionych linii.
+- [x] Oddzielić efekt samej reguły startu od refitu: 100 sparowanych przebiegów na pięciu dniach, MAE 320,8 -> 307,5 s przy niezmienionych parametrach, z kontrolą niepewności i osobnym wykresem.
 - [ ] Ponownie dopasować pozostałe linie i opublikować spójny rejestr z coverage.
 - [ ] Ponowić walidację, scenariusze i eksporty do Unity; zastąpić historyczne liczby w materiale na spotkanie i sprawozdaniu.

@@ -330,6 +330,15 @@
       ]
     },
     {
+      "path": "tools/m6/evaluate_scheduled_start_controls.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 30
+        }
+      ]
+    },
+    {
       "path": "tools/m6/evaluate_shared_ablation.py",
       "calls": [
         {
