@@ -1,5 +1,7 @@
 # M5 #33 - C3: stałe kursy źródłowe i przyrosty tła
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 ## Zakres i znaczenie
 
 [Protokół C3](../experiments/M5_33_STALE_ZRODLA.md) zamraża źródła na kluczach kontroli C2 m=1 oraz zachowuje przyrosty tła na tych samych zdarzeniach. Zmienia się rzeczywista rezerwa przez przesuwanie kursów w zachowanych obiegach. To kontrolowana analiza pochłaniania, w której szok podróżuje z kursem, a przyrosty nie zależą od jego nowej godziny. Nie opisuje tej samej przeszkody drogowej trwającej stale 07:00-07:30.

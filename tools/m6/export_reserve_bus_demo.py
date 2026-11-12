@@ -4,6 +4,7 @@ import argparse
 import json
 import shutil
 import tempfile
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
@@ -19,14 +20,14 @@ from krakbus.viz.des_replay import build_positions, write_replay
 
 VARIANTS = {
     "control": "Bez rezerwy",
-    "delay": "Rezerwa na linię 300",
-    "gap": "Rezerwa na linię 124",
+    "delay": "Rezerwa według opóźnienia",
+    "gap": "Rezerwa według przerwy",
 }
 RESERVE_ID = "rezerwa"
 DEMO_DIR = "m6_reserve_bus"
 
 
-def _export(root, static, pilot, output):
+def _export(root, static, pilot, output, protocol_path):
     net, model, network, _, hashes = load_inputs(root, static)
     summary = json.loads((pilot / "summary.json").read_text())
     example = summary["example"]
@@ -39,9 +40,7 @@ def _export(root, static, pilot, output):
     pairs = pairs.loc[pairs.seed.eq(seed)].set_index("policy")
     if pairs.loc["delay", "route"] != "300" or pairs.loc["gap", "route"] != "124":
         raise ValueError("Pokaz wymaga decyzji na linie 300 i 124")
-    protocol = json.loads(
-        Path("configs/experiments/m6_20261107/disruptions.json").read_text()
-    )
+    protocol = json.loads(protocol_path.read_text())
     if protocol["inputs_sha256"] != hashes:
         raise ValueError("Niezgodne dane protokołu miejskiego")
     location = next(loc for loc in protocol["locations"] if loc["id"] == "P1")
@@ -71,6 +70,8 @@ def _export(root, static, pilot, output):
     shutil.copyfile(root / "replay-v1/network.json", output / "network.json")
     for name, title in VARIANTS.items():
         route = None if name == "control" else pairs.loc[name, "route"]
+        if route is not None:
+            title = f"{title} - linia {route}"
         worst = _measure(regular, route, launch)["worst_gap_s"]
         np.testing.assert_allclose(
             worst, pairs.loc[name, "worst_gap_s"], atol=1e-6, rtol=0
@@ -98,8 +99,8 @@ def _export(root, static, pilot, output):
             "seed": seed,
             "scenario_pair_id": pair,
             "scenario_name": title,
-            "model_variant": "chronological-v1",
-            "model": {"min_travel_s": 1.0},
+            "model_variant": model.variant,
+            "model": asdict(model),
         }
         positions, meta = build_positions(rows, network, run)
         positions = positions.loc[positions.t.between(epoch + start, epoch + end)]
@@ -152,6 +153,11 @@ def main():
     parser.add_argument("--static", type=Path, default=Path("data/raw_A/static"))
     parser.add_argument("--pilot", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--protocol",
+        type=Path,
+        default=Path("configs/experiments/m6_20261107/disruptions.json"),
+    )
     args = parser.parse_args()
     if args.out.name != DEMO_DIR or args.out.exists():
         parser.error(f"--out musi wskazywać nowy katalog {DEMO_DIR}")
@@ -159,7 +165,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.out.parent) as temporary:
         bundle = Path(temporary) / DEMO_DIR
         bundle.mkdir()
-        _export(args.root, args.static, args.pilot, bundle)
+        _export(args.root, args.static, args.pilot, bundle, args.protocol)
         bundle.rename(args.out)
 
 

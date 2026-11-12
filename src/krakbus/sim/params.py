@@ -90,6 +90,8 @@ class ModelParams:
         gamma: Bezwymiarowe wzmocnienie błędu odstępu między autobusami.
         routes: Identyfikator linii -> lokalne parametry zastępujące drift, eta i loop.
         min_travel_s: Dodatni minimalny czas przejazdu w sekundach; None wybiera legacy.
+        not_before_schedule: Czy każdy kurs zaczyna się najwcześniej o godzinie
+            rozkładowej. False służy wyłącznie odtworzeniu historycznego wariantu.
 
     Raises:
         ValueError: Minimum przejazdu nie jest skończone i dodatnie ani None.
@@ -104,6 +106,7 @@ class ModelParams:
     gamma: float
     routes: dict[str, RouteParams] = field(default_factory=dict)
     min_travel_s: float | None = None
+    not_before_schedule: bool = True
 
     def __post_init__(self) -> None:
         """Sprawdza opcjonalne minimum czasu przejazdu.
@@ -111,6 +114,8 @@ class ModelParams:
         Raises:
             ValueError: Minimum nie jest skończone i dodatnie ani None.
         """
+        if type(self.not_before_schedule) is not bool:
+            raise ValueError("not_before_schedule musi być bool")
         if self.min_travel_s is not None and (
             not math.isfinite(self.min_travel_s) or self.min_travel_s <= 0
         ):
@@ -123,9 +128,11 @@ class ModelParams:
         """Zwraca nazwę wariantu wynikającą z ograniczenia czasu przejazdu.
 
         Returns:
-            legacy dla min_travel_s=None, w przeciwnym razie chronological-v1.
+            Nazwa bazowa legacy albo chronological-v1 oraz sufiks
+            scheduled-start-v2, gdy obowiązuje czekanie na początku kursu.
         """
-        return "legacy" if self.min_travel_s is None else "chronological-v1"
+        base = "legacy" if self.min_travel_s is None else "chronological-v1"
+        return base + "-scheduled-start-v2" if self.not_before_schedule else base
 
 
 @dataclass(frozen=True)
@@ -176,6 +183,7 @@ def _model(raw: dict, periods: dict[str, tuple[int, int]]) -> ModelParams:
             delta_sd_s=float(loop["delta_sd_s"]),
         ),
         gamma=float(raw["gamma"]),
+        not_before_schedule=raw.get("not_before_schedule", True),
         min_travel_s=(
             None if raw.get("min_travel_s") is None else float(raw["min_travel_s"])
         ),

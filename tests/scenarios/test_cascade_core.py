@@ -16,13 +16,14 @@ from tests.sim.conftest import zero_model
 from tests.sim.operational_fixtures import operational_net
 
 
+@pytest.mark.parametrize("wait", [False, True])
 @pytest.mark.parametrize("selected", [np.array([0, 1, 2, 3]), np.array([0, 2, 3])])
-def test_path_matches_full_grid_including_dwell_floor_and_scope_cut(selected):
+def test_path_matches_full_grid_including_dwell_floor_and_scope_cut(selected, wait):
     net = operational_net(
         starts=(25200, 25500, 25800, 26100), blocks=["a", "a", "a", "b"]
     )
     net.stop_times.loc[3, "arr_s"] = 25400
-    model = zero_model(min_travel_s=1)
+    model = zero_model(min_travel_s=1, not_before_schedule=wait)
     variants = {m: materialize_reserve(net, model, m)[0] for m in [0.25, 1, 2]}
     inc = np.array(
         [40.0, -200.0, 0.0, 100.0, -30.0, 0.0, -20.0, 90.0, 0.0, 0.0, 0.0, 0.0]

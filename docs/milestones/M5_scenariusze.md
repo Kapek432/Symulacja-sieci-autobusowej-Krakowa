@@ -190,3 +190,11 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] #83: rozszerzono próbę na trzy daty i wszystkie relacje. Odtworzono 162 trasy, a 35 przyłączeń użytych w dojściach zestawiono do sprawdzenia.
 
 - [x] #83: policzono pełną siatkę godzin na grafie próbnym dla 10, 15 i 20 min. Sprawdzono sparowanie i zestawiono budżety. [Wyniki](../audits/S83_DOJSCIA_I_PUNKTY.md#wynik-porównania-częstotliwości-na-grafie-próbnym).
+
+## Uzupełnienie przeliczeń - 12.11.2026
+
+- [x] Ukończona nowa ocena przestrzenna sześciu linii i porównanie z lokalnym fitem na identycznych ziarnach.
+- [x] Ponowione pełne N=30 dla zapasów, kaskad i interakcji, z nową referencją skalarną, kontrolą chronologii i niezmiennością panelu 27 linii.
+- [x] Nowe agregaty, koszty, raporty i figury, z zachowaniem jawnych odrzuceń poza domeną.
+
+[Wyniki ponowionych eksperymentów](../results/PONOWIONE_EKSPERYMENTY_DES.md). Końcowe zamrożenie danych i stabilność ciężkiego ogona pozostają osobnymi zadaniami.

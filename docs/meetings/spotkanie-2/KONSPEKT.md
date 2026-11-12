@@ -1,23 +1,26 @@
 # Konspekt prezentującego - drugie spotkanie
 
+**Wyniki po ponownym dopasowaniu DES.** Porównanie modeli, liczniki, lokalne zakłócenia i oba pokazy 179 uwzględniają już nowy DES z czekaniem na początku kursu. Pełny operacyjny eksperyment nowej linii obejmuje już po 30 powtórzeń na każdą z trzech dób; scena korzysta z nowych eksportów. Rozkładowe porównanie podróży do Areny pozostaje niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
+
 Otwórz obok Unity [materiał dla prowadzącego](README.md), wykresy oraz zrzut trasy. Pokaz obejmuje trzy sceny. Skalę całej sieci i audyt liczników omawiamy w tym samym przebiegu sceny porównawczej.
 
 ## 0:00-2:15 | Cała sieć i GPS/DES
 
 - **Przed spotkaniem** uruchom `BusReplayComparisonCity` w Play, poczekaj na teren i obie warstwy, ustaw widok całego miasta i zatrzymaj zegar w okolicach 11:58. W tej scenie pełne wczytanie obu flot trwało około 40 s w jednym pomiarze. [Instrukcja uruchomienia](../../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
 - Pokaż koła GPS i romby DES w tym samym kadrze. Wyłącz i włącz jedną warstwę, żeby uwidocznić różnicę. Wspomnij o 158 liniach i 10 292 kursach.
-- Podaj wartości z audytu o 11:58:04, nawet jeżeli suwak zatrzymał się na sąsiedniej sekundzie. Liczby 250 i 252 pochodzą z raportu, a scena pokazuje łączny licznik. Wyjaśnij flagę postoju w jednym zdaniu. [Wykres zastępczy](../../figures/m6/replay-counts.png)
-- Po przejeździe GPS i DES pokaż tabelę dni roboczych. Wskaż, że na linii 179 najmniejszy błąd miał DES, a na pozostałych pięciu liniach model autoregresyjny. [Tabela porównawcza](README.md#2-jak-dokładnie-des-rozkład-i-pozostałe-modele-odtwarzają-przyjazdy)
+- Podaj wartości z audytu o 11:58:04, nawet jeżeli suwak zatrzymał się na sąsiedniej sekundzie. Liczby 250 i 254 pochodzą z raportu, a scena pokazuje łączny licznik. Wyjaśnij flagę postoju w jednym zdaniu. [Wykres zastępczy](../../figures/m6/scheduled-refit-replay-counts.png)
+- Po przejeździe GPS i DES pokaż tabelę dni roboczych. Wskaż, że na liniach 174 i 179 najmniejszy błąd miał DES bez wspólnych zakłóceń, a na pozostałych czterech model autoregresyjny. [Tabela porównawcza](README.md#2-jak-dokładnie-des-rozkład-i-pozostałe-modele-odtwarzają-przyjazdy)
   - **AR (model autoregresyjny).** Opóźnienie na następnym przystanku wylicza z własnej prognozy opóźnienia na poprzednim. Z danych kalibracyjnych uczy się, jaka część tego opóźnienia zwykle się utrzymuje, i dodaje losową poprawkę z błędów dopasowania.
   - **Model empiryczny.** Do bieżącego opóźnienia dodaje wylosowaną zmianę, którą wcześniej zaobserwowano między odjazdem z jednego przystanku a przyjazdem na następny. W pierwszej kolejności losuje z danych dla tej samej linii, odcinka i godziny. Gdy obserwacji jest za mało, korzysta z szerszej puli.
   - **Różnica względem DES.** AR i model empiryczny zaczynają każdy kurs od osobno wylosowanego opóźnienia. DES łączy kursy tego samego pojazdu w obieg, więc krótki postój na pętli może przenieść część opóźnienia na następny kurs. [Szczegóły modeli odniesienia](../../model/MATEMATYKA_PROJEKTU.md#baseline-ablacje-i-przenoszenie-na-nowe-linie)
   - **Pełny i uproszczony DES.** W porównaniu całej sieci oba warianty uwzględniają obiegi pojazdów i losowe zmiany czasu jazdy poszczególnych autobusów. W pełnym DES autobusy jadące tym samym odcinkiem, w tym samym kierunku i oknie rozkładowym dostają dodatkowo tę samą losową zmianę czasu jazdy. W uproszczonym DES wyzerowaliśmy tylko ten wspólny składnik. [Porównanie wariantów](../../results/WSPOLNE_ZAKLOCENIA_DES.md)
-- Przy tabeli dla 151 linii powiedz, że pełny DES miał większy MAE niż rozkład, a wariant bez wspólnych zakłóceń miał nieco mniejszy. AR najwierniej odtwarzał skalę dużych odchyleń od planu. [Tabela całej sieci](README.md#porównanie-całej-sieci)
+- Przy tabeli dla 151 linii: pełny DES i rozkład miały praktycznie taki sam MAE (312,3 i 312,4 s), a wariant bez wspólnych zakłóceń mniejszy (298,7 s). AR najwierniej odtwarzał skalę dużych odchyleń od planu. [Tabela całej sieci](README.md#porównanie-całej-sieci)
+- Przy pytaniu o inne linie: w sprawdzianie sześciu linii DES bez ich danych miał mniejszy błąd niż rozkład na pięciu. Lokalny fit poprawił cztery, pogorszył dwie. Wynik zależy od miary i dni; więcej parametrów nie gwarantuje dokładniejszych przyjazdów. [Szczegóły](../../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md)
 - Przejdź do sceny incydentu. W czasie ładowania miej pod ręką mapę i ranking.
 
 ## 2:15-5:45 | Incydent i kaskady
 
-- Zacznij od mapy. Wskaż dwa miejsca z 24 kursami bezpośrednio dotkniętymi i wynik 10,3 wobec 4,3 dodatkowo opóźnionych kursów na próbę. Wyjaśnij, że część opóźnienia przechodzi na następne kursy tego samego pojazdu. [Mapa i ranking](../../figures/m6/disruption-map.png)
+- Zacznij od mapy. Wskaż dwa miejsca z 24 planowymi przejazdami i wynik 12,4 wobec 2,3 pośrednio opóźnionego kursu na próbę. Wyjaśnij, że część opóźnienia przechodzi na następne kursy tego samego pojazdu. [Mapa i ranking](../../figures/m6/scheduled-refit-disruption-map.png)
 - W `BusReplayCityIncident` zatrzymaj zegar około 16:42. Zacznij od **Bez zakłócenia**, wybierz **Z zakłóceniem** i kliknij **Wczytaj**. Pokaż, że zegar pozostał na tej samej godzinie. W próbie w obu wariantach wczytało się 35 tych samych bloków. W tym pokazie obserwujemy położenie autobusów, a liczby dla wszystkich replikacji pochodzą z rankingu. [Uruchomienie sceny](../../results/M6_MAPA_ZAKLOCEN.md#odtworzenie)
 - Przejdź do sceny hipotetycznej linii. Podczas ładowania pokaż w dokumencie przebieg trasy.
 

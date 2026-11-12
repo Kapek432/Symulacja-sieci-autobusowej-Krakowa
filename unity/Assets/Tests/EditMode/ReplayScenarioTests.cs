@@ -200,5 +200,26 @@ namespace BusReplay.Tests
             }
             Assert.IsFalse(Switch(1));Assert.AreSame(fleet,app.Fleet);Assert.AreSame(clock,app.Clock);Assert.AreEqual(Start+30,app.Clock.T);
         }
+        [Test] public void Scheduled_start_variant_can_switch_within_the_same_pair()
+        {
+            Setup();var sim=app.GetLayer("sim");sim.Metadata.ModelVariant="chronological-v1-scheduled-start-v2";
+            var data=ReplayLayerData.Create(sim.Positions,sim.Metadata,app.Network,"sim");
+            Assert.DoesNotThrow(()=>ReplayLayerData.CheckScenario(data,data));
+        }
+        [Test] public void Different_start_policies_cannot_be_mixed_in_one_pair()
+        {
+            Setup();var sim=app.GetLayer("sim");
+            var old=ReplayLayerData.Create(sim.Positions,sim.Metadata,app.Network,"sim");
+            var meta=PositionsLoader.ParseMeta(Meta("sim","new").Replace("chronological-v1","chronological-v1-scheduled-start-v2"));
+            var next=ReplayLayerData.Create(sim.Positions,meta,app.Network,"sim");
+            Assert.Throws<ReplayDataException>(()=>ReplayLayerData.CheckScenario(next,old));
+        }
+        [TestCase("chronological-v1-unknown")][TestCase("legacy-scheduled-start-v2")]
+        public void Unknown_model_variants_are_rejected(string variant)
+        {
+            Setup();var sim=app.GetLayer("sim");sim.Metadata.ModelVariant=variant;
+            var data=ReplayLayerData.Create(sim.Positions,sim.Metadata,app.Network,"sim");
+            Assert.Throws<ReplayDataException>(()=>ReplayLayerData.CheckScenario(data));
+        }
     }
 }

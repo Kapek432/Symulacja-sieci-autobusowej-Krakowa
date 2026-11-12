@@ -1,0 +1,18 @@
+schema_version: 1
+route: '301'
+reference_registry: configs/calib/scheduled-start-v2
+reference_registry_sha256: d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae
+training_snapshot: data/processed/scheduled-start-refit-v1/training
+training_snapshot_sha256: fa76ecc41b4a7f1dc97125cc956c3fec820d247a829d2fca93fe9a238743b65a
+training_days: ['2026-10-05', '2026-10-07', '2026-10-09', '2026-10-12', '2026-10-13']
+minimum_df: 5.0
+sampler_seeds: [30151, 30152]
+trials_per_restart: 64
+training_seeds: [101, 202, 303]
+selection: minimum_training_distance
+evaluation_protocol: configs/experiments/starts-301.json
+equivalence_seeds: [0, 21]
+stress_day: '2026-11-06'
+stress_seeds: {start: 1000, stop: 2000}
+positive_innovation_thresholds_s: [600, 3600]
+output: data/processed/301-tail-pilot-v1

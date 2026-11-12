@@ -13,7 +13,26 @@ Na sześciu liniach korytarza DES z obiegami był bliżej GPS niż wariant z roz
 
 Ocena na sześciu liniach korytarza obejmowała trzy dni robocze i osobno dwa dni weekendowe. Porównania całej sieci z podrozdziałów~\ref{sec:porownanie-rejestrow} i~\ref{sec:porownanie-z-rozkladem} obejmują pięć późniejszych dni roboczych. Przedziały bootstrapowe odnoszą się do konkretnego eksperymentu. W analizie korytarza losujemy doby, a w porównaniu chronologicznego DES z rozkładem losujemy powtórzenia przy ustalonych dobach. Ocena stabilności sezonowej wymaga dłuższego okresu obserwacji.
 
-W pięciu odłożonych dobach pełny DES zmniejszył przeciętne wyprzedzenie czasu GPS, a jednocześnie podniósł MAE względem rozkładu. Wyłączenie wspólnego składnika dało niewielką poprawę MAE w całej próbie, lecz w obu dobach listopadowych rozkład był bliżej obserwacji. Pełny DES odtwarzał skalę dużych odchyleń od rozkładu lepiej niż wariant uproszczony, a oba warianty zaniżały ją względem GPS.
+W pięciu odłożonych dobach pełny DES po nowym dopasowaniu miał praktycznie taki sam średni MAE jak rozkład. Wariant bez wspólnych zakłóceń miał MAE o 13,8 s mniejszy niż rozkład, ale mocniej zaniżał skalę dużych odchyleń. Dokładność pojedynczych przyjazdów i podobieństwo rozkładu opóźnień prowadzą więc do różnych ocen tego samego wariantu.
+
+\subsection{Stabilność losowych zakłóceń na linii 301}
+
+Dla linii 301 dopasowaliśmy osiem parametrów lokalnych, przyjmując minimum pięć stopni swobody rozkładu t-Studenta. Dwa restarty po 64 próby obejmowały dotychczasowe pięć dni kalibracji. Parametry wybraliśmy na podstawie treningowej funkcji celu, przed oceną późniejszych dób. Wspólne zakłócenie, efekt dnia i obiegi pojazdów pozostawiliśmy ustalone. Każdy kurs rozpoczyna się najwcześniej o godzinie rozkładowej, po uwzględnieniu dostępności pojazdu.
+
+Na trzech późniejszych dobach, 20 i 27 października oraz 6 listopada, po 30 powtórzeń na dobę, średni błąd bezwzględny przyjazdu względem GPS wyniósł 440,3~s. Każdej dobie nadaliśmy taką samą wagę. W dodatkowych 1000 powtórzeń dla 6 listopada MAE wyniósł 463,6~s, a RMSE 640,4~s. Te powtórzenia opisują zmienność symulacji dla jednej doby, a nie dodatkowe obserwacje GPS.
+
+W teście 1000 powtórzeń wylosowano 2\,867\,000 indywidualnych szumów odcinków linii 301. Dodatnich wartości ponad dziesięć minut było 77; żadna nie przekroczyła godziny. Największy dodatni szum wyniósł około 27 minut. Rozkład nadal jest nieograniczony, więc wynik próby nie wyznacza fizycznego maksimum czasu przejazdu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/m6/tail-301.png}
+\caption{Stabilność DES linii 301 dla 6 listopada 2026 r. Po lewej maksymalny dodatni szum odcinka dla każdego z 30 powtórzeń. Po prawej narastająca średnia MAE przyjazdu względem GPS dla 1000 dodatkowych powtórzeń.}
+\label{fig:pilot-ogon-301}
+\end{figure}
+
+Dla tego samego modelu sprawdziliśmy dodanie pięciu minut zapasu przez przesunięcie wybranych odjazdów i kolejnych kursów pojazdu. Średnie dodatnie opóźnienie względem własnego planu wyniosło 329,3~s bez zmiany i 297,8~s po przesunięciu. Przyjazdy następowały jednak średnio o 228,2~s później. Wynik obejmuje wszystkie kursy 301 w każdej dobie. Poprawa punktualności wobec zmienionego planu nie oznacza wcześniejszego dojazdu pasażerów.
+
+Dni oceny były już analizowane diagnostycznie. Potrzebne jest potwierdzenie na końcowej próbie oraz sprawdzenie odtwarzania dużych rzeczywistych opóźnień i zależności między kursami. Wyniki tej części dotyczą linii 301; dalsze wnioski o całej sieci wymagają osobnej oceny.
 
 \subsection{Rozdzielenie mechanizmów modelu}
 \emph{Do aktualizacji: sprawdzić, które zależności wykorzystano przy końcowej kalibracji i które oceniono na osobnych danych.}
@@ -26,7 +45,7 @@ Przy obecnych parametrach wyłączenie wspólnego składnika poprawiło średni�
 Efekt dnia to wspólna poprawka do przyrostów opóźnienia w danej dobie. W ocenie warunkowej szacujemy ją z obserwacji ocenianego dnia. Pozwala to sprawdzić, jak działa model, gdy znamy już część warunków ruchu. W ocenie bezwarunkowej losujemy efekt dnia z rozkładu ustalonego podczas kalibracji. Ten wariant pokazuje, jak model radzi sobie na nowej dobie bez jej pomiarów.
 
 \subsection{Generalizacja na inne linie}
-Aby sprawdzić, czy model przenosi się na inne linie, wykorzystujemy prognozy zapisane przed indywidualną kalibracją tych linii. Prognozy po kalibracji lokalnej odpowiadają na osobne pytanie: jak dopasowany model sprawdza się w innych dniach na tej samej linii?
+Aby sprawdzić, czy model przenosi się na inne linie, wykorzystujemy prognozy zapisane przed indywidualną kalibracją tych linii. Prognozy po kalibracji lokalnej odpowiadają na osobne pytanie: jak dopasowany model sprawdza się w innych dniach na tej samej linii? W porównaniu sześciu linii lokalne dopasowanie zmniejszyło RMSE na czterech, a zwiększyło na dwóch (podrozdział~\ref{sec:przenoszenie-linii}). Ten wynik ogranicza oczekiwanie, że większa liczba indywidualnych parametrów zawsze zwiększa dokładność.
 
 \section{Ograniczenia danych i modelu}
 \emph{Wnioski wstępne. Po aktualizacji próby trzeba sprawdzić, dla których porównań można już oszacować efekt.}

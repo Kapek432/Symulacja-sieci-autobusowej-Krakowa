@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from krakbus.scenarios.shock_metrics import descendants
-from krakbus.sim.model import trip_l_min
+from krakbus.sim.model import scheduled_start, trip_l_min
 from krakbus.sim.network import chain_order
 
 
@@ -121,7 +121,7 @@ def grid_delays(
                     end + arr[:, None, last[parent]] - arr[:, None, first[child]],
                 ]
             )
-        delay[:, :, p] = start
+        delay[:, :, p] = scheduled_start(start, model)
     result = delay[:, :, row_trip] + offset[None, :, :]
     result[:, :, ~active] = np.nan
     return result, dose

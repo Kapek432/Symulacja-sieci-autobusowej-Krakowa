@@ -1,0 +1,425 @@
+{
+  "model_revision": "scheduled-start-v2",
+  "protocol_sha256": "2c1858655eeb9bb8a9f2b42b1a8a3113803482b0839ae6cb0e338b5258967d0b",
+  "reactions": {
+    "2": {
+      "source_sha256": "b0f6cf53725048d801325966b99536adc7b9a3dfc3938a74dfefd468087646b5",
+      "day": "2026-11-06",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "inputs": {
+        "gtfs": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef",
+        "network": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+        "preview_events": "2e58a7d6d51514109a0d13eac2c78bf57fdbc3a898aa21d33831984b1ba608e8",
+        "registry": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae"
+      },
+      "metrics": {
+        "worst_gap_s": {
+          "means": {
+            "control": 914.186535498385,
+            "delay": 681.9940072697951,
+            "gap": 686.422852485825
+          },
+          "paired_delta": {
+            "delay-control": {
+              "mean": -232.1925282285898,
+              "ci95": [
+                -267.4097452641175,
+                -192.54344590476774
+              ]
+            },
+            "gap-control": {
+              "mean": -227.76368301255982,
+              "ci95": [
+                -262.516649862705,
+                -190.99032306984907
+              ]
+            },
+            "gap-delay": {
+              "mean": 4.428845216029973,
+              "ci95": [
+                -15.991505737838452,
+                30.469536005781023
+              ]
+            }
+          }
+        },
+        "mean_wait_s": {
+          "means": {
+            "control": 365.4168786610758,
+            "delay": 360.93682558339594,
+            "gap": 361.02355213645194
+          },
+          "paired_delta": {
+            "delay-control": {
+              "mean": -4.480053077679946,
+              "ci95": [
+                -4.741792225436805,
+                -4.26109782747572
+              ]
+            },
+            "gap-control": {
+              "mean": -4.393326524623952,
+              "ci95": [
+                -4.495579002852279,
+                -4.294116041356331
+              ]
+            },
+            "gap-delay": {
+              "mean": 0.08672655305599429,
+              "ci95": [
+                -0.13156313575224962,
+                0.3569700338499312
+              ]
+            }
+          }
+        },
+        "different_decisions": 3,
+        "delay": {
+          "dispatches": 30,
+          "actual_gap_splits": 30,
+          "mean_reserve_s_per_dispatch": 2592.0,
+          "routes": {
+            "124": 27,
+            "300": 3
+          }
+        },
+        "gap": {
+          "dispatches": 30,
+          "actual_gap_splits": 30,
+          "mean_reserve_s_per_dispatch": 2700.0,
+          "routes": {
+            "124": 30
+          }
+        }
+      },
+      "example": {
+        "seed": 6,
+        "choices": {
+          "control": null,
+          "delay": "300",
+          "gap": "124"
+        },
+        "forecast": {
+          "124": {
+            "previous_s": 60803.79447003304,
+            "next_s": 61680.0,
+            "delay_s": 0.0,
+            "gap_s": 876.2055299669591,
+            "trip": 944
+          },
+          "300": {
+            "previous_s": 60783.0503046774,
+            "next_s": 61541.80355841464,
+            "delay_s": 161.80355841464188,
+            "gap_s": 758.753253737239,
+            "trip": 7883
+          },
+          "708": {
+            "previous_s": 60720.0,
+            "next_s": 61320.0,
+            "delay_s": 0.0,
+            "gap_s": 600.0,
+            "trip": 10171
+          }
+        },
+        "departures_s": {
+          "124": [
+            59906.754110525224,
+            60803.79447003304,
+            61690.022454498336,
+            62628.848332370464
+          ],
+          "300": [
+            59620.13814555237,
+            60284.031664498674,
+            60783.0503046774,
+            61980.0,
+            62422.7658153191,
+            62659.17868250172
+          ],
+          "708": [
+            59520.0,
+            60120.0,
+            60720.0,
+            61320.0,
+            61965.621836467595,
+            62520.0
+          ]
+        }
+      }
+    },
+    "5": {
+      "source_sha256": "5eeb7a4cfead799ee32f9f9c7085ac070aea44a57fb238f1451679641950e0f2",
+      "day": "2026-11-06",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "inputs": {
+        "gtfs": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef",
+        "network": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+        "preview_events": "2e58a7d6d51514109a0d13eac2c78bf57fdbc3a898aa21d33831984b1ba608e8",
+        "registry": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae"
+      },
+      "metrics": {
+        "worst_gap_s": {
+          "means": {
+            "control": 914.186535498385,
+            "delay": 732.139246132827,
+            "gap": 732.139246132827
+          },
+          "paired_delta": {
+            "delay-control": {
+              "mean": -182.0472893655579,
+              "ci95": [
+                -206.13612148050643,
+                -155.49777688550517
+              ]
+            },
+            "gap-control": {
+              "mean": -182.0472893655579,
+              "ci95": [
+                -206.13612148050643,
+                -155.49777688550517
+              ]
+            },
+            "gap-delay": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "mean_wait_s": {
+          "means": {
+            "control": 365.4168786610758,
+            "delay": 359.4335623495159,
+            "gap": 359.4335623495159
+          },
+          "paired_delta": {
+            "delay-control": {
+              "mean": -5.983316311559895,
+              "ci95": [
+                -6.238947507130696,
+                -5.73529010339082
+              ]
+            },
+            "gap-control": {
+              "mean": -5.983316311559895,
+              "ci95": [
+                -6.238947507130696,
+                -5.73529010339082
+              ]
+            },
+            "gap-delay": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "different_decisions": 0,
+        "delay": {
+          "dispatches": 30,
+          "actual_gap_splits": 30,
+          "mean_reserve_s_per_dispatch": 2700.0,
+          "routes": {
+            "124": 30
+          }
+        },
+        "gap": {
+          "dispatches": 30,
+          "actual_gap_splits": 30,
+          "mean_reserve_s_per_dispatch": 2700.0,
+          "routes": {
+            "124": 30
+          }
+        }
+      },
+      "example": null,
+      "reaction_minutes": 5
+    },
+    "10": {
+      "source_sha256": "81ba0954bcc3a2c41c8fa5ac4abc6de0117da74b9b2076a2665ab1009ad9af0a",
+      "day": "2026-11-06",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "inputs": {
+        "gtfs": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef",
+        "network": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+        "preview_events": "2e58a7d6d51514109a0d13eac2c78bf57fdbc3a898aa21d33831984b1ba608e8",
+        "registry": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae"
+      },
+      "metrics": {
+        "worst_gap_s": {
+          "means": {
+            "control": 914.186535498385,
+            "delay": 914.186535498385,
+            "gap": 914.186535498385
+          },
+          "paired_delta": {
+            "delay-control": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap-control": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap-delay": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "mean_wait_s": {
+          "means": {
+            "control": 365.4168786610758,
+            "delay": 365.4168786610758,
+            "gap": 365.4168786610758
+          },
+          "paired_delta": {
+            "delay-control": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap-control": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap-delay": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "different_decisions": 0,
+        "delay": {
+          "dispatches": 0,
+          "actual_gap_splits": 0,
+          "mean_reserve_s_per_dispatch": null,
+          "routes": {}
+        },
+        "gap": {
+          "dispatches": 0,
+          "actual_gap_splits": 0,
+          "mean_reserve_s_per_dispatch": null,
+          "routes": {}
+        }
+      },
+      "example": null,
+      "reaction_minutes": 10
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # M5 #34 - rozkład wielkości kaskad po pojedynczym źródle
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 ## Pytanie i zakres
 
 [Protokół](../experiments/M5_34_PROTOKOL.md) dotyczy +300 s na jednym odcinku jednego kursu, bez bezpośredniego szoku innych autobusów. Najpierw jednostajnie losujemy kurs, następnie jego odcinek; nie zwiększamy szansy długich tras przez losowanie wszystkich zdarzeń jednakowo. Panele city i network27 mają po 100 źródeł każdego dnia 06/08/14.10.2026, wybranych przed odczytem efektów. Przedział odjazdów kontroli C2 m=1 wynosi [07:00,19:00). Zapisany panel zawiera klucz źródła, pochodzenie parametrów, godzinę kontroli oraz pojemność i koniec łańcucha.

@@ -217,8 +217,8 @@ def export_demo(frozen: Path, street: Path, output: Path) -> None:
             raise ValueError("pojazdy replayu nie odpowiadają planowym obiegom")
         run = {
             "run_id": run_id,
-            "model_variant": "chronological-v1",
-            "model": {"min_travel_s": model.min_travel_s},
+            "model_variant": model.variant,
+            "model": asdict(model),
             "scenario_pair_id": f"s6:{run_sha}:{geometry_sha}:{DAY}:{REPLICATION}:{MODEL}",
             "scenario_name": f"S6 - co {headway // 60} min",
             "seed": seed,

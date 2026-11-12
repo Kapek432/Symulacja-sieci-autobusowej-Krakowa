@@ -1,0 +1,250 @@
+schema_version: 1
+status: frozen_for_validation
+grouping:
+  cutoff_s: 1155.0
+  rule: median positive GTFS interdeparture by route/direction; threshold median of
+    training route descriptors only
+  training_routes:
+  - '124'
+  - '144'
+  - '169'
+  - '173'
+  - '174'
+  - '179'
+  excluded_routes:
+  - '123'
+  - '138'
+  - '139'
+  - '194'
+  - '494'
+  - '704'
+  assignments:
+    '102': regular
+    '104': regular
+    '105': regular
+    '107': regular
+    '111': regular
+    '112': regular
+    '113': regular
+    '116': regular
+    '120': regular
+    '121': regular
+    '122': regular
+    '123': regular
+    '124': regular
+    '125': frequent
+    '126': regular
+    '127': regular
+    '128': frequent
+    '130': frequent
+    '132': frequent
+    '134': regular
+    '137': regular
+    '138': regular
+    '139': frequent
+    '140': regular
+    '144': frequent
+    '146': regular
+    '148': frequent
+    '149': regular
+    '150': regular
+    '151': regular
+    '153': frequent
+    '155': regular
+    '156': regular
+    '158': regular
+    '160': regular
+    '161': regular
+    '162': regular
+    '163': regular
+    '164': regular
+    '168': regular
+    '169': regular
+    '171': regular
+    '173': frequent
+    '174': regular
+    '175': regular
+    '176': regular
+    '179': frequent
+    '182': frequent
+    '183': frequent
+    '191': regular
+    '192': frequent
+    '194': frequent
+    '195': regular
+    '199': frequent
+    '200': regular
+    '202': regular
+    '203': regular
+    '204': regular
+    '207': regular
+    '209': regular
+    '210': regular
+    '211': regular
+    '212': regular
+    '214': regular
+    '215': regular
+    '217': regular
+    '218': regular
+    '219': regular
+    '220': regular
+    '221': regular
+    '222': regular
+    '223': regular
+    '224': regular
+    '225': regular
+    '227': regular
+    '228': regular
+    '229': regular
+    '230': regular
+    '232': regular
+    '233': regular
+    '234': regular
+    '235': regular
+    '238': regular
+    '239': regular
+    '240': regular
+    '242': regular
+    '243': regular
+    '244': regular
+    '245': regular
+    '247': regular
+    '248': regular
+    '249': regular
+    '250': regular
+    '253': regular
+    '254': regular
+    '255': regular
+    '257': regular
+    '258': regular
+    '259': regular
+    '260': regular
+    '262': regular
+    '264': regular
+    '265': regular
+    '267': regular
+    '268': regular
+    '269': regular
+    '270': regular
+    '271': regular
+    '272': regular
+    '274': regular
+    '275': regular
+    '277': regular
+    '278': regular
+    '279': regular
+    '280': regular
+    '283': regular
+    '284': regular
+    '285': regular
+    '288': regular
+    '290': regular
+    '293': regular
+    '297': regular
+    '298': regular
+    '300': frequent
+    '301': regular
+    '304': frequent
+    '307': frequent
+    '310': frequent
+    '317': frequent
+    '337': regular
+    '405': regular
+    '420': regular
+    '469': regular
+    '475': regular
+    '476': regular
+    '494': regular
+    '502': frequent
+    '503': regular
+    '513': frequent
+    '572': frequent
+    '601': regular
+    '605': regular
+    '608': regular
+    '609': regular
+    '610': regular
+    '611': regular
+    '662': regular
+    '664': regular
+    '669': regular
+    '704': frequent
+    '708': frequent
+    '902': regular
+    '903': regular
+    '904': regular
+    '910': pooled
+    '915': pooled
+    '917': regular
+    '918': regular
+    '937': regular
+    '948': regular
+  members:
+    frequent:
+    - '144'
+    - '173'
+    - '179'
+    regular:
+    - '124'
+    - '169'
+    - '174'
+  unclassified_training_routes: []
+groups:
+  frequent:
+    drift_s_per_min:
+      poza: 8.22102397667214
+      szczyt_pop: 6.6463423540417725
+      szczyt_rano: -3.3670454698061074
+    eta:
+      df: 5.462138807829485
+      scale_s: 19.293901397684053
+    loop:
+      l_min_s: 293.0567334387793
+      delta_mean_s: -29.5643479169519
+      delta_sd_s: 34.27929820228523
+  regular:
+    drift_s_per_min:
+      poza: 9.680644179188384
+      szczyt_pop: 6.348183269158333
+      szczyt_rano: -2.0534620190495865
+    eta:
+      df: 14.228432786479447
+      scale_s: 29.146458791339082
+    loop:
+      l_min_s: 170.46094819391072
+      delta_mean_s: 32.706064848023786
+      delta_sd_s: 31.436977608058115
+  pooled:
+    drift_s_per_min:
+      poza: 8.950834077930262
+      szczyt_pop: 6.497262811600052
+      szczyt_rano: -2.710253744427847
+    eta:
+      df: 9.845285797154466
+      scale_s: 24.22018009451157
+    loop:
+      l_min_s: 231.758840816345
+      delta_mean_s: 1.5708584655359434
+      delta_sd_s: 32.858137905171674
+fallback: 'pooled: componentwise median of fitted training locals; not a separate
+  MLE'
+provenance:
+  source_global_model_sha256: 18f0a2ae9bb96d6a8d41c2386f711c15ca644b615925cbc06b58f13eb4604542
+  training_snapshot_sha256: fa76ecc41b4a7f1dc97125cc956c3fec820d247a829d2fca93fe9a238743b65a
+  selected_sampler_seed: 1318
+  selection: minimum training d only
+  results:
+  - sampler_seed: 1317
+    n_trials: 96
+    best_trial: 0
+    best_value: 2.9528117187227045
+    baseline_value: 2.9528117187227045
+    improvement: 0.0
+    additional_seed_value: 3.0347397370717357
+  - sampler_seed: 1318
+    n_trials: 96
+    best_trial: 49
+    best_value: 2.9378710095380662
+    baseline_value: 2.9528117187227045
+    improvement: 0.014940709184638301
+    additional_seed_value: 3.0682217036620534

@@ -17,12 +17,17 @@ from tests.sim.conftest import zero_model
 from tests.sim.operational_fixtures import operational_net
 
 
+@pytest.mark.parametrize("wait", [False, True])
 @pytest.mark.parametrize("selected", [np.array([0, 1, 2]), np.array([1, 2])])
-def test_matrix_matches_scalar_c3_all_amplitudes_with_dwell_floor_and_bank(selected):
+def test_matrix_matches_scalar_c3_all_amplitudes_with_dwell_floor_and_bank(
+    selected, wait
+):
     net = operational_net(starts=(25200, 25800, 26400), blocks=["a", "a", "b"])
     net.stop_times.loc[3, "arr_s"] = 25700
     model = zero_model(
-        min_travel_s=1, drift_s_per_min={"szczyt_rano": 12.0, "poza": -5.0}
+        min_travel_s=1,
+        not_before_schedule=wait,
+        drift_s_per_min={"szczyt_rano": 12.0, "poza": -5.0},
     )
     variants = {m: materialize_reserve(net, model, m)[0] for m in [0.25, 1, 2]}
     noise = replace(
@@ -56,6 +61,10 @@ def test_matrix_matches_scalar_c3_all_amplitudes_with_dwell_floor_and_bank(selec
             np.testing.assert_allclose(
                 result[i, j], scalar, atol=1e-6, rtol=0, equal_nan=True
             )
+    if wait:
+        assert (
+            result[:, :, net.trips.row_start.iloc[selected].to_numpy(int)] >= 0
+        ).all()
     roots = set(keys.trip_id) & set(net.trips.iloc[selected].index)
     diag = grid_audit(net, variants, selected, result, roots, model, ends)
     assert diag.negative_travel_count.eq(0).all() and diag.overlapping_trips.eq(0).all()

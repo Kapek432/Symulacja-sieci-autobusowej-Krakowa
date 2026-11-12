@@ -4,7 +4,7 @@ import argparse
 import json
 import shutil
 import tempfile
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import matplotlib
@@ -279,7 +279,7 @@ def figures(ranking, network, output):
     plt.close(fig)
 
 
-def export_demo(net, network, delays, case, out, network_source):
+def export_demo(net, network, delays, case, out, network_source, *, model):
     """Eksportuje oba warianty dla tej samej grupy bloków i tego samego ziarna."""
     loc, _, direct, _, _ = case
     blocks = set(net.trips.loc[direct, "block_key"])
@@ -297,8 +297,8 @@ def export_demo(net, network, delays, case, out, network_source):
             "seed": 0,
             "scenario_pair_id": pair,
             "scenario_name": title,
-            "model_variant": "chronological-v1",
-            "model": {"min_travel_s": 1.0},
+            "model_variant": model.variant,
+            "model": asdict(model),
         }
         # Zachowujemy pełne przebiegi wybranych bloków, także przed incydentem.
         events = to_events(net, select_trips(net, None), values, run["run_id"], 0)
@@ -353,7 +353,13 @@ def main():
         demo_dir = result_dir / "m6_incident"
         demo_dir.mkdir()
         demo = export_demo(
-            net, network, delays, cases[0], demo_dir, args.m6 / "replay-v1/network.json"
+            net,
+            network,
+            delays,
+            cases[0],
+            demo_dir,
+            args.m6 / "replay-v1/network.json",
+            model=model,
         )
         result = {
             "protocol_sha256": sha256(args.protocol),

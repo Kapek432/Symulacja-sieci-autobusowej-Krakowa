@@ -1,24 +1,20 @@
-# Porównanie GPS i DES — pilot 179
+# Porównanie GPS i DES - linia 179
 
 Issue #9 dodaje osobną scenę `Assets/Scenes/BusReplayComparison179.unity`: obserwacje GPS i symulacja DES są odtwarzane na jednym zegarze Unix UTC, w tym samym układzie przestrzennym. Pozostałe sceny, w tym samodzielny pilot `BusReplayDes179`, pozostają dostępne. To porównanie wizualne; ocena statystyczna i dobór parametrów nie odbywają się w Unity.
 
-## Osobny pokaz nowego dopasowania - 28.10.2026
+## Pokaz po ponownym dopasowaniu - 12.11.2026
 
-`Assets/Scenes/BusReplayComparison179Calibrated.unity` używa nowego, warunkowego kandydata 179: GPS i DES z 26.10, wspólne okno 07:30-07:59:59, SimPy, seed 0 i minimum czasu odcinka 1 s. Lista pokazuje nazwę „Kalibracja 27.10 - kandydat” oraz informację o niepełnej ocenie. Wynik treningowy poprawił się, ale valid nie ma pełnego score, a mediana i ogon opóźnień dają mieszany obraz. Szczegóły i parametry: [raport](../results/REKALIBRACJA_179_20261027.md).
+`Assets/Scenes/BusReplayComparison179Calibrated.unity` porównuje GPS z 26.10 i nowy DES linii 179 z tego samego dnia. Zegar sceny obejmuje obserwacje GPS 07:30-07:59:59; plik DES zachowuje pełną dobę i wszystkie 246 kursów. Model używa parametrów z `configs/calib/scheduled-start-v2/`, SimPy, ziarna 0, minimum jazdy 1 s i czekania do planowego początku każdego kursu. Lista pokazuje nazwę „DES po ponownym dopasowaniu”. Parametry pochodzą z pięciu dni kalibracyjnych w październiku, a nie z dopasowania do obserwacji tego pokazu.
 
-Nowa scena jest osobną kopią ustawień widoku; dotychczasowe `BusReplayComparison179`, `BusReplayDes179` i scena małego fragmentu pozostają dostępne. Do wyniku nowego dopasowania otwórz **BusReplayComparison179Calibrated**.
+Paczka `unity/Assets/StreamingAssets/data/des_179_fit_20261027/` zachowuje dotychczasowe 15 identyfikatorów GPS, geometrię, GTFS i origin. Nazwa katalogu pozostała dla zgodności ze sceną; nie oznacza wersji parametrów. Identyfikatory DES opisują obiegi i nie są parami dla identyfikatorów GPS. Historyczny kandydat z 27.10 jest opisany osobno w [archiwalnym raporcie](../results/REKALIBRACJA_179_20261027.md).
 
-Paczka lokalna `unity/Assets/StreamingAssets/data/des_179_fit_20261027/` zawiera 15 trajektorii GPS i 15 DES, 47 przystanków oraz zgodny GTFS i origin. Sam plik DES obejmuje 6467 próbek i 22 kursy przecinające okno, z zachowanymi próbkami brzegowymi. Pełny run przyjął 246/246 kursów; ograniczenie okna służy rozmiarowi i czasowi wczytywania, bez zmiany interpolacji w oknie GPS. Numery źródeł nie stanowią mapowania jeden do jednego.
-
-Odtworzenie danych wymaga zamrożonego eksperymentu opisanego w raporcie, surowych danych oraz nowego, jeszcze nieistniejącego katalogu paczki. Przed eksportem wyłącz Play:
+Przy wyłączonym Play odtwórz eksporty obu pokazów 179 z gotowego nowego rejestru i lokalnych danych:
 
 ```bash
-uv run src/viz/export_unity.py --from 2026-10-26T07:30 --to 2026-10-26T08:00 --routes 179 --run-id obs_20261026_0730_179 --out data/processed/recalibration179-20261027/replay/obs_179
-uv run export-network --positions data/processed/recalibration179-20261027/replay/obs_179.meta.json --routes 179 --out data/processed/recalibration179-20261027/replay
-uv run python tools/calibration/prepare_meeting179.py --root data/processed/recalibration179-20261027 --destination unity/Assets/StreamingAssets/data/des_179_fit_20261027
+uv run python tools/unity/export_scheduled_179.py --publish
 ```
 
-Nie nadpisuj istniejącego runu ani paczki. Kontrola 28.10: oba źródła bez pominiętych wierszy, postęp zegara i klatek, pauza, przewijanie, skala ×1/×2/×4, niezależna widoczność warstw, przełączanie mapy, ponowne wczytanie kandydata i czytelne polskie znaki. Testy EditMode: 183/183. Jest to smoke funkcjonalny, nie pomiar FPS. [Podsumowanie z SHA](../benchmarks/meeting_fit179_readiness_20261028.json).
+Kontrola 12.11: obie sceny porównawcze 179 wczytały GPS i nowy DES bez pominiętych wierszy; zegar i klatki postępowały, konsola nie zgłosiła błędów. Pełny zestaw Unity EditMode zakończył się wynikiem 237/237. To kontrola funkcjonalna, bez nowego pomiaru FPS. [Tożsamość eksportów i zakres kontroli](../benchmarks/scheduled-refit-unity-exports.json).
 
 ## Dane i uruchomienie historycznej paczki 14.10
 
@@ -57,7 +53,7 @@ Błędna, brakująca lub niezgodna warstwa jest pomijana z diagnostyką konsoli 
 
 Możliwym punktem odniesienia jest zgodny kurs GTFS (`trip_id`) w tym samym dniu i rozkładzie. Obecny pokaz nie wymusza takiego dopasowania: brak obserwacji kursu, zmiana przypisania autobusu czy pominięty kurs DES pozostają brakami. Zbliżenie dwóch modeli na ekranie nie dowodzi, że reprezentują tę samą realizację kursu. Opóźnienia GPS są wyznaczone z pozycji i rozkładu, a DES pochodzi z modelu; rozbieżność należy oceniać również względem tych przybliżeń.
 
-## Sprawdzony przykład (23.10.2026)
+## Archiwalny przykład sprzed poprawki startów (23.10.2026)
 
 Obserwacje z 14.10.2026 w oknie 07:30–08:00 dały 2775 próbek i 15 pojazdów 179, z GTFS `GTFS_KRK_A_20261012_123022.zip`. Zakres zapisanych GPS to t=1791955802…1791957599. Symulacja używa roboczego runu z #8: 15 bloków, 200 przyjętych kursów i 46 kursów pominiętych z powodu niespójnych czasów. Nie jest to wynik końcowej kalibracji; diagnostyka i ograniczenia modelu pozostają aktualne z [EXPORT_UNITY.md](EXPORT_UNITY.md).
 

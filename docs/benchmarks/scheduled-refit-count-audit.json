@@ -1,0 +1,50 @@
+{
+  "service_date": "2026-11-06",
+  "timezone": "Europe/Warsaw",
+  "minute_points": 1584,
+  "unity_fleet_checks": 5,
+  "inputs_sha256": {
+    "gps": "f487efbb697d4888a34c54c7fe877b03f28d869ba8a8e9cac7b57eddee2921fb",
+    "des": "c5b380434d5dc06be18812e3d643f0c3562d0ed1d1daab925ef676b3d24231a7",
+    "unity_counts": "0d1f0c8100d962e26ff9d6e37f2097d7cfe123a56d294bcd319c90c192d958b9",
+    "observed_events": "082a8867a66f541c53c0c63914a3532c9c7fc2cc3f868c1b6d8ae8d04a9cbb2e",
+    "simulated_events": "2e58a7d6d51514109a0d13eac2c78bf57fdbc3a898aa21d33831984b1ba608e8",
+    "gtfs": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef"
+  },
+  "paired_stop_events": {
+    "travel": {
+      "eligible": 209218,
+      "paired": 123450,
+      "trips": 8830,
+      "gps_median_s": 79.0,
+      "des_median_s": 98.65515410900116,
+      "signed_median_s": 13.542251467704773,
+      "mae_s": 49.850277144361385,
+      "p90_abs_s": 98.81964819431306
+    },
+    "dwell": {
+      "eligible": 198926,
+      "paired": 136512,
+      "trips": 8955,
+      "gps_median_s": 11.0,
+      "des_median_s": 0.0,
+      "signed_median_s": -11.0,
+      "mae_s": 17.676885548523206,
+      "p90_abs_s": 31.0
+    },
+    "simulated_trips": 10292,
+    "ambiguous_observed_stop_keys": 349
+  },
+  "source_sha256": "6ecf75305749c95732462972b3c9bc748a1fcab1511067b02a2e3d6aafab1e58",
+  "original_full_clock_csv_sha256": "492942a3c407a91549cfa8d14d16fd560648994f31300655dbe649cbcbbc427a",
+  "axis_note": "Audit uses common GPS/DES time range. Full-clock capture contains one minute preceding the first DES trajectory; that row is outside the common range.",
+  "example": {
+    "t": 1793962684.0,
+    "gps_visible": 322.0,
+    "des_visible": 480.0,
+    "gps_run": 250.0,
+    "gps_layover": 72.0,
+    "des_run": 254.0,
+    "des_layover": 226.0
+  }
+}

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from krakbus.calib.context import CalibrationContext
-from krakbus.sim.model import trip_l_min
+from krakbus.sim.model import scheduled_start, trip_l_min
 
 
 def sample_sources(net, control, routes, *, seed, count=100, window=(25200, 68400)):
@@ -253,6 +253,7 @@ def trace_cascade(
                 end + context["end"][:, current] - context["arr"][:, p],
             ]
         )
+        shift = scheduled_start(shift, model)
         e = shift - baseline[:, first[p]]
         assert np.all(e >= -1e-6) and np.all(e <= previous + 1e-6)
         # Max nie powiększa różnicy: zero pozostaje pochłonięte. Zerujemy tylko

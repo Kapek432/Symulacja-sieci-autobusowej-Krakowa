@@ -37,11 +37,13 @@ var clock = app.Clock;
 double original = clock.T;
 bool paused = clock.Paused;
 var times = new System.Collections.Generic.SortedSet<long>();
-long start = (long)System.Math.Ceiling(clock.TMin / 60) * 60;
-for (long t = start; t <= clock.TMax; t += 60) times.Add(t);
+double commonStart = System.Math.Max(gps.Positions.TMin, des.Positions.TMin);
+double commonEnd = System.Math.Min(gps.Positions.TMax, des.Positions.TMax);
+long start = (long)System.Math.Ceiling(commonStart / 60) * 60;
+for (long t = start; t <= commonEnd; t += 60) times.Add(t);
 // Sample this morning's comparison more densely to locate the screenshot counts.
 for (long t = exampleTime - 60; t <= exampleTime + 120; t++)
-    if (t >= clock.TMin && t <= clock.TMax) times.Add(t);
+    if (t >= commonStart && t <= commonEnd) times.Add(t);
 var verify = new System.Collections.Generic.HashSet<long> { start + 3600, exampleTime, exampleTime + 1, start + 36000, start + 72000 };
 try
 {

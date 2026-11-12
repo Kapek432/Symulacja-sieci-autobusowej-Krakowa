@@ -1,5 +1,7 @@
 # Synteza M5 - efekty, koszty i granice wniosków
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 Stan: 05.11.2026. Synteza istniejących eksperymentów i obserwacji, przygotowana po scaleniu analizy interakcji. Nie wykonano nowych symulacji, dopasowania ani wyboru parametrów według wyniku. Dokument porządkuje odpowiedzi badawcze i materiał do dalszych prac; nie jest rankingiem rozwiązań dla rzeczywistej sieci ani konspektem wystąpienia.
 
 ## Najważniejsze wnioski

@@ -1,5 +1,7 @@
 # M5 #33 - pełny skan C4: rezerwa i siła zakłócenia
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 ## Zakres i znaczenie
 
 [Protokół pełnego C4](../experiments/M5_33_PELNY_C4.md) rozwija kontrolowany C3 przy stałych źródłach i przyrostach tła. Osiem rzeczywistych rezerw m=0,25/0,5/0,75/1/1,25/1,5/1,75/2, amplitudy A=0/60/120/300/600 s, trzy dni 06/08/14.10.2026, dwa zakresy city/network27 i trzy odcinki kotwic 194/494/179. Pełne N=30/dzień daje 540 jednostek parowania i 21600 logicznych realizacji. Dni ważymy równo; baseline współdzielony nie jest dodatkową niezależną próbą.

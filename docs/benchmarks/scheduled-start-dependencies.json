@@ -1,0 +1,932 @@
+{
+  "model_revision": "scheduled-start-v2",
+  "code_callers": [
+    {
+      "path": "src/krakbus/calib/check.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/calib/context.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/calib/leave_line_out.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/bunching_runner.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 269
+        },
+        {
+          "function": "run_chronological_interactions",
+          "line": 285
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/cascade_runner.py",
+      "calls": [
+        {
+          "function": "grid_delays",
+          "line": 213
+        },
+        {
+          "function": "grid_delays",
+          "line": 276
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/chronology_baseline.py",
+      "calls": [
+        {
+          "function": "run_fast",
+          "line": 173
+        },
+        {
+          "function": "run_chronological",
+          "line": 174
+        },
+        {
+          "function": "run_operational",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/fixed_source.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 133
+        },
+        {
+          "function": "run_chronological",
+          "line": 134
+        },
+        {
+          "function": "run_chronological",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/fixed_source_runner.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 161
+        },
+        {
+          "function": "run_chronological",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/full_fixed_runner.py",
+      "calls": [
+        {
+          "function": "grid_delays",
+          "line": 171
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/interventions.py",
+      "calls": [
+        {
+          "function": "run_operational",
+          "line": 191
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/new_line_runner.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 309
+        },
+        {
+          "function": "run_chronological",
+          "line": 328
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/reserve_smoke.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 75
+        },
+        {
+          "function": "run_chronological",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/scenarios/threshold_runner.py",
+      "calls": [
+        {
+          "function": "run_fast",
+          "line": 63
+        },
+        {
+          "function": "run_fast",
+          "line": 76
+        },
+        {
+          "function": "run_fast",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/sim/interactions.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 211
+        },
+        {
+          "function": "run_interactions",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/sim/run.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 226
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/validation/predict.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 52
+        },
+        {
+          "function": "run_fast",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/validation/profile.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "path": "src/krakbus/viz/scenario_demo.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 57
+        },
+        {
+          "function": "run_simpy",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "path": "tools/calibration/audit_recalibration179.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 145
+        },
+        {
+          "function": "simulate",
+          "line": 186
+        },
+        {
+          "function": "simulate",
+          "line": 187
+        },
+        {
+          "function": "simulate",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "path": "tools/calibration/complete_scheduled_experiments.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "path": "tools/calibration/diagnose_recalibration179.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "path": "tools/calibration/prepare_meeting179.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/baseline.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/city_disruptions.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 180
+        },
+        {
+          "function": "run_chronological",
+          "line": 192
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/disruption_sensitivity.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 138
+        },
+        {
+          "function": "run_chronological",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_chronological.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_chronological_retro.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_city.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_model_comparison.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_scheduled_301.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_scheduled_refit.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_scheduled_start_controls.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_shared_ablation.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/export_replay.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 35
+        },
+        {
+          "function": "simulate",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/export_reserve_bus_demo.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/export_scheduled_replay.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/pilot_301.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/reserve_bus.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 158
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/starts_301.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "path": "tools/unity/export_s6_demo.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 166
+        },
+        {
+          "function": "run_chronological",
+          "line": 192
+        }
+      ]
+    },
+    {
+      "path": "tools/unity/export_scheduled_179.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 65
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "path": "docs/results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md",
+      "status": "historical_pending_review",
+      "references": [
+        "M6_AUDYT_LICZNIKOW.md",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
+        "PRZELICZENIE_STARTOW_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_33_BASELINE_CHRONO.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../experiments/M5_33_BASELINE_CHRONO.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_33_C2_SMOKE.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../src/krakbus/scenarios/reserve_smoke.py",
+        "../experiments/M5_33_C2_SMOKE.md",
+        "M5_33_ROZKLAD_C2.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_33_PELNY_C4.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../src/krakbus/scenarios/fixed_grid.py",
+        "../../src/krakbus/scenarios/full_fixed_report.py",
+        "../../src/krakbus/scenarios/full_fixed_runner.py",
+        "../experiments/M5_33_PELNY_C4.md",
+        "M5_33_C2_SMOKE.md",
+        "M5_33_ROZKLAD_C2.md",
+        "M5_33_STALE_ZRODLA.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_33_ROZKLAD_C2.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../src/krakbus/scenarios/reserve_audit.py",
+        "../../src/krakbus/scenarios/reserve_schedule.py",
+        "../experiments/M5_33_ROZKLAD_C2.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_33_SMOKE.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../experiments/M5_33_PROTOKOL.md",
+        "../experiments/M5_33_URUCHOMIENIE.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_33_STALE_ZRODLA.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../src/krakbus/scenarios/fixed_source.py",
+        "../../src/krakbus/scenarios/fixed_source_runner.py",
+        "../experiments/M5_33_STALE_ZRODLA.md",
+        "M5_33_C2_SMOKE.md",
+        "M5_33_ROZKLAD_C2.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_34_KASKADY.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../configs/config.yaml",
+        "../../src/krakbus/scenarios/cascade_core.py",
+        "../../src/krakbus/scenarios/cascade_report.py",
+        "../../src/krakbus/scenarios/cascade_runner.py",
+        "../../src/krakbus/scenarios/cascade_stats.py",
+        "../experiments/M5_34_PROTOKOL.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_35_ZBIJANIE.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../experiments/M5_35_PROTOKOL.md",
+        "../figures/m5/bunching-gamma.png",
+        "../figures/m5/bunching-marey.png",
+        "../materialy/PUNKTY_DO_SPOTKANIA.md",
+        "../model/SCENARIUSZE.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_S6_NOWA_LINIA.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../configs/experiments/scheduled-start-v2/new-line.yaml",
+        "../audits/S6_ULICE_I_TERMINALE.md",
+        "../audits/S83_WYNIKI.md",
+        "../benchmarks/scheduled-refit-initial-dwell.json",
+        "../benchmarks/scheduled-refit-new-line-absolute.csv",
+        "../benchmarks/scheduled-refit-new-line-pairs.csv",
+        "../benchmarks/scheduled-refit-new-line-routes.csv",
+        "../benchmarks/scheduled-refit-new-line.json",
+        "../figures/s6/scheduled-start-v2/koszt-oferty.png",
+        "../figures/s6/scheduled-start-v2/oczekiwanie-nowej-linii.png",
+        "../figures/s6/scheduled-start-v2/wspolne-relacje.png",
+        "../unity/UNITY_S6.md"
+      ]
+    },
+    {
+      "path": "docs/results/M5_SYNTEZA.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../sandbox/gtfs-experiments/week_analysis.py",
+        "../materialy/PUNKTY_DO_SPOTKANIA.md",
+        "../milestones/M1_dane.md",
+        "M5_33_PELNY_C4.md",
+        "M5_33_ROZKLAD_C2.md",
+        "M5_34_KASKADY.md",
+        "M5_35_ZBIJANIE.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md",
+        "WYNIKI_M5.md",
+        "https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/75"
+      ]
+    },
+    {
+      "path": "docs/results/M6_AUDYT_LICZNIKOW.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../tools/m6/sample_unity_counts.csx",
+        "../benchmarks/scheduled-refit-count-audit.json",
+        "../figures/m6/scheduled-refit-replay-counts.png",
+        "../unity/UNITY_CITY.md",
+        "WYNIKI_M6.md"
+      ]
+    },
+    {
+      "path": "docs/results/M6_MAPA_ZAKLOCEN.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../configs/experiments/scheduled-start-v2/disruptions.json",
+        "../benchmarks/scheduled-refit-disruptions.json",
+        "../figures/m6/scheduled-refit-disruption-map.png",
+        "../unity/UNITY_CITY.md",
+        "PRZELICZENIE_STARTOW_DES.md",
+        "WYNIKI_M6.md"
+      ]
+    },
+    {
+      "path": "docs/results/PILOT_301.md",
+      "status": "historical_pending_review",
+      "references": [
+        "PRZELICZENIE_301.md"
+      ]
+    },
+    {
+      "path": "docs/results/PONOWIONE_EKSPERYMENTY_DES.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-bunching-scan-coverage.csv",
+        "../benchmarks/scheduled-refit-bunching-scan-paired.csv",
+        "../benchmarks/scheduled-refit-bunching-scan-summary.csv",
+        "../benchmarks/scheduled-refit-cascade-scan-paired.csv",
+        "../benchmarks/scheduled-refit-cascade-scan-summary.csv",
+        "../benchmarks/scheduled-refit-cascade-scan-tails.csv",
+        "../benchmarks/scheduled-refit-remaining-scans.json",
+        "../benchmarks/scheduled-refit-reserve-scan-adjacent.csv",
+        "../benchmarks/scheduled-refit-reserve-scan-cost.csv",
+        "../benchmarks/scheduled-refit-reserve-scan-summary.csv",
+        "../benchmarks/scheduled-refit-reserve-scan-transitions.csv",
+        "../figures/m5/scheduled-start-v2/bunching-gamma.png",
+        "../figures/m5/scheduled-start-v2/cascade-ccdf.png",
+        "../figures/m5/scheduled-start-v2/reserve-city-c4.png"
+      ]
+    },
+    {
+      "path": "docs/results/POROWNANIE_MODELI_CALEJ_SIECI.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-coverage.json",
+        "../benchmarks/scheduled-refit-models-routes.csv",
+        "../benchmarks/scheduled-refit-models.json",
+        "../figures/m6/scheduled-refit-models.png",
+        "PRZELICZENIE_301.md"
+      ]
+    },
+    {
+      "path": "docs/results/PRZELICZENIE_301.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-301-tail.json",
+        "../benchmarks/scheduled-refit-301.json",
+        "STARTY_301.md"
+      ]
+    },
+    {
+      "path": "docs/results/PRZENOSZENIE_DES_NA_INNE_LINIE.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-loo-contrasts.csv",
+        "../benchmarks/scheduled-refit-loo-daily.csv",
+        "../benchmarks/scheduled-refit-loo-metrics.csv",
+        "../benchmarks/scheduled-refit-loo.json",
+        "../figures/m6/scheduled-refit-loo.png"
+      ]
+    },
+    {
+      "path": "docs/results/RANKING_OPOZNIEN_GPS.md",
+      "status": "unchanged_observations_only",
+      "references": [
+        "../benchmarks/gps-delay-daily.csv",
+        "../benchmarks/gps-delay-map.json",
+        "../benchmarks/gps-delay-profiles.csv",
+        "../benchmarks/gps-delay-ranking.csv",
+        "../benchmarks/gps-delay-segments.csv",
+        "../benchmarks/gps-delay-summary.json",
+        "../benchmarks/gps-delay-terminal_summary.csv",
+        "../figures/m6/gps-delay-map.png",
+        "../figures/m6/gps-delay-ranking.png"
+      ]
+    },
+    {
+      "path": "docs/results/REKALIBRACJA_179_20261027.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../configs/experiments/179_20261027/baseline.yaml",
+        "../../configs/experiments/179_20261027/days_split.yaml",
+        "../../configs/experiments/179_20261027/fitted.yaml",
+        "../../configs/experiments/179_20261027/pipeline.yaml",
+        "../../configs/experiments/179_20261027/protocol.yaml",
+        "../../configs/experiments/179_20261027/selection.yaml",
+        "../benchmarks/meeting_fit179_readiness_20261028.json",
+        "../benchmarks/recalibration_179_20261027.json",
+        "../figures/recalibration_179_valid_20261026.png",
+        "PRZELICZENIE_STARTOW_DES.md",
+        "https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/66"
+      ]
+    },
+    {
+      "path": "docs/results/STARTY_301.md",
+      "status": "historical_pending_review",
+      "references": [
+        "PRZELICZENIE_301.md"
+      ]
+    },
+    {
+      "path": "docs/results/WRAZLIWOSC_NA_ZAKLOCENIA.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../configs/experiments/scheduled-start-v2/disruption-sensitivity.json",
+        "../benchmarks/scheduled-refit-sensitivity.json",
+        "../figures/m6/scheduled-refit-sensitivity.png",
+        "M6_MAPA_ZAKLOCEN.md"
+      ]
+    },
+    {
+      "path": "docs/results/WSPOLNE_ZAKLOCENIA_DES.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../configs/experiments/m6_20261107/city-evaluation.json",
+        "../benchmarks/scheduled-refit-shared.json",
+        "../figures/m6/scheduled-refit-shared.png",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md"
+      ]
+    },
+    {
+      "path": "docs/results/WYNIKI_M3.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../../data/processed/calib_profiles/day-effect-v1/report/profile.png",
+        "../../data/processed/calib_profiles/u-rho-v1/report/profile.png",
+        "../../data/processed/calib_profiles/u-sigma-v1/report/profile.png",
+        "../DZIENNIK.md",
+        "../model/KALIBRACJA.md",
+        "../superpowers/plans/2026-10-18-m3-global-profiles.md",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
+        "PRZELICZENIE_STARTOW_DES.md",
+        "PRZENOSZENIE_DES_NA_INNE_LINIE.md"
+      ]
+    },
+    {
+      "path": "docs/results/WYNIKI_M4.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../model/WALIDACJA.md",
+        "../superpowers/plans/2026-10-20-m4-validation.md",
+        "../superpowers/specs/2026-10-20-m4-validation-design.md",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
+        "PRZELICZENIE_STARTOW_DES.md",
+        "PRZENOSZENIE_DES_NA_INNE_LINIE.md"
+      ]
+    },
+    {
+      "path": "docs/results/WYNIKI_M5.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../materialy/PUNKTY_DO_SPOTKANIA.md",
+        "../model/SCENARIUSZE.md",
+        "M5_33_BASELINE_CHRONO.md",
+        "M5_33_C2_SMOKE.md",
+        "M5_33_PELNY_C4.md",
+        "M5_33_ROZKLAD_C2.md",
+        "M5_33_SMOKE.md",
+        "M5_33_STALE_ZRODLA.md",
+        "M5_34_KASKADY.md",
+        "M5_35_ZBIJANIE.md",
+        "M5_SYNTEZA.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/WYNIKI_M6.md",
+      "status": "historical_pending_review",
+      "references": [
+        "M6_AUDYT_LICZNIKOW.md",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
+        "PRZELICZENIE_STARTOW_DES.md"
+      ]
+    },
+    {
+      "path": "docs/results/ZAPAS_NA_PETLI.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-corridor.json",
+        "../figures/loop-propagation/scheduled-start-v2/zapas-gps-des.png",
+        "../figures/loop-propagation/zapas-gps.png",
+        "WYNIKI_M4.md"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "path": "unity/Assets/Scenes/BusReplay.unity",
+      "status": "unchanged_gps",
+      "replays": [
+        "obs_peak30.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayCity.unity",
+      "status": "unchanged_gps",
+      "replays": [
+        "obs_peak30.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayCityIncident.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "m6_incident/control.jsonl",
+        "m6_incident/incident.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayComparison179.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "des_179/2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl",
+        "des_179/2026-10-14_179_demo_plus120_simpy_s0_replay_179.jsonl",
+        "des_179/obs_179.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayComparison179Calibrated.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl",
+        "des_179_fit_20261027/obs_179.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayComparisonCity.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "m6_city/obs-city.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayDes179.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "des_179/2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl",
+        "des_179/2026-10-14_179_demo_plus120_simpy_s0_replay_179.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayDesCity.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "m6_city/city-m6-replay.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayMixedFleetDemo.unity",
+      "status": "unchanged_gps",
+      "replays": [
+        "obs_peak30.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayNowaLinia.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "s6_hypothetical/s6_1200.jsonl",
+        "s6_hypothetical/s6_900.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayReserveBus.unity",
+      "status": "pending_des_export",
+      "replays": [
+        "m6_reserve_bus/control.jsonl",
+        "m6_reserve_bus/delay.jsonl",
+        "m6_reserve_bus/gap.jsonl"
+      ]
+    },
+    {
+      "path": "unity/Assets/Scenes/BusReplayTerrain.unity",
+      "status": "unchanged_gps",
+      "replays": [
+        "obs_peak30.jsonl"
+      ]
+    }
+  ],
+  "latex_review": [
+    "docs/raport/chapters/01-cel.tex",
+    "docs/raport/chapters/02-problem.tex",
+    "docs/raport/chapters/03-dane.tex",
+    "docs/raport/chapters/04-model.tex",
+    "docs/raport/chapters/05-realizacja.tex",
+    "docs/raport/chapters/06-rezultaty.tex",
+    "docs/raport/chapters/07-dyskusja.tex",
+    "docs/raport/chapters/08-podsumowanie.tex",
+    "docs/raport/generated/results.tex",
+    "docs/raport/main.tex"
+  ],
+  "experiment_protocol_review": [
+    "configs/experiments/179_20261027/baseline.yaml",
+    "configs/experiments/179_20261027/calib/splits/s-a83ceca9f57910dd.yaml",
+    "configs/experiments/179_20261027/days_split.yaml",
+    "configs/experiments/179_20261027/fit_s179.yaml",
+    "configs/experiments/179_20261027/fit_s180.yaml",
+    "configs/experiments/179_20261027/fitted.yaml",
+    "configs/experiments/179_20261027/pipeline.yaml",
+    "configs/experiments/179_20261027/protocol.yaml",
+    "configs/experiments/179_20261027/selection.yaml",
+    "configs/experiments/gps-delay-ranking.json",
+    "configs/experiments/m6_20261107/chronological-prospective.json",
+    "configs/experiments/m6_20261107/chronological-retro.json",
+    "configs/experiments/m6_20261107/city-evaluation.json",
+    "configs/experiments/m6_20261107/city.json",
+    "configs/experiments/m6_20261107/disruption-sensitivity.json",
+    "configs/experiments/m6_20261107/disruptions.json",
+    "configs/experiments/pilot-301.json",
+    "configs/experiments/scheduled-start-v2/bunching-scan.yaml",
+    "configs/experiments/scheduled-start-v2/cascade-scan.yaml",
+    "configs/experiments/scheduled-start-v2/city-blocks.yaml",
+    "configs/experiments/scheduled-start-v2/corridor.yaml",
+    "configs/experiments/scheduled-start-v2/disruption-sensitivity.json",
+    "configs/experiments/scheduled-start-v2/disruptions.json",
+    "configs/experiments/scheduled-start-v2/leave-line-out-post-fit.yaml",
+    "configs/experiments/scheduled-start-v2/leave-line-out.yaml",
+    "configs/experiments/scheduled-start-v2/new-line.yaml",
+    "configs/experiments/scheduled-start-v2/reserve-scan.yaml",
+    "configs/experiments/starts-301.json"
+  ],
+  "note": "Static inventory, not proof of a completed rerun. Indirect engine dispatchers, figures referenced by TeX and frozen worker copies are also covered by the manual dependency report."
+}

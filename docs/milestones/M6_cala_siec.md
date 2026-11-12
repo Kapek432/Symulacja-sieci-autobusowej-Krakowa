@@ -17,6 +17,9 @@
 - [x] Raport coverage + metryki per linia (obs vs sim)
 - [x] Walidacja sieciowa na pięciu odłożonych dniach, osobno od historycznej oceny przestrzennej leave-line-out
 - [x] Sprawdzenie korelacji wspólnego `u` na czterech parach linii współdzielących odcinki
+- [x] [Rozpoznanie linii z największym spóźnieniem w GPS](../results/RANKING_OPOZNIEN_GPS.md), z kontrolą jakości, pokrycia i narastania opóźnienia na trasie.
+- [x] [Pilotaż interwencji na 301](../results/PILOT_301.md), na trzech dobach rozłącznych z rankingiem, z kosztem obiegów i diagnostyką odjazdów przed czasem.
+- [x] [Ocena początków kursów na wspólnej próbie GPS/DES](../results/STARTY_301.md), opcjonalne czekanie i ponowne interwencje w oryginalnych obiegach.
 - [x] [Porównanie modeli przyjazdów na 151 liniach](../results/POROWNANIE_MODELI_CALEJ_SIECI.md) na wspólnych obserwacjach GPS, z raportem według linii i aktualizacją sprawozdania.
 
 Wynik (07.11.2026, #24 i #25): rozszerzony rejestr objął całą dobę 06.11 i poprawił dopasowanie treningowe. Na odłożonych dniach zwiększył średni błąd przyjazdu z 319,4 s do 324,1 s, dlatego ma status kandydata. Wyeksportowano zdarzenia przystankowe oraz osobny replay wariantu chronologicznego z kompletem 10 292 kursów. Szczegóły w [dzienniku](../DZIENNIK.md#2026-11-07---kalibracja-i-walidacja-całej-sieci-autobusowej-m6-24-i-25).
@@ -71,3 +74,32 @@ Szczegóły: [U_unity_mcp.md](U_unity_mcp.md).
 ## Rozwinięcia nowej linii S6
 
 Przyjęto [osobny zakres S6](../experiments/S6_ROZWINIECIA.md): audyt ulic i terminali #82, porównanie kontrolowanych podróży bez modelu popytu #83 oraz pokaz Unity #84. Są to kolejne zadania projektu; zachowujemy rozdział od ukończonego eksperymentu S6-v1 i od pełnego city-wide. Odbiór pokazu opiera się na tej samej uzgodnionej geometrii i jawnej identyfikacji hipotetycznego wariantu.
+
+## Korekta reguły startu i nowe dopasowanie - 11.11.2026
+
+Dotychczasowe wyniki i zaznaczone wyżej zadania dokumentują wcześniejszy wariant DES. Nowy punkt operacyjny wymaga osobnego odbioru; [szczegółowy zakres i stan](../results/PRZELICZENIE_STARTOW_DES.md).
+
+- [x] Ujednolicić czekanie na początku każdego kursu w silnikach, z jawnym wariantem historycznym i testami korzeni, następców oraz granic zakresu.
+- [x] Sporządzić inwentarz zależnych raportów, wykresów, protokołów i scen Unity.
+- [x] Zamrozić nowe wejścia i kod, zakończyć 128 prób wspólnego fitu korytarza. Najlepszy pozostał punkt startowy; brak poprawy celu w tym budżecie.
+- [x] Powtórzyć kontrolę interakcji, fit grup (2 x 96 prób) i prognozy leave-line-out przed kalibracją chronionych linii.
+- [x] Po korekcie reguły startu ponownie dopasować model i przeliczyć ocenę na pięciu odłożonych dobach.
+- [x] Ponownie dopasować pozostałe linie i opublikować spójny rejestr z coverage: 148 dopasowań, 99,94% poprawnych przyjazdów treningowych, bez nieudanych fitów.
+- [x] Ocenić nowy rejestr na tych samych pięciu odłożonych dobach i odtworzyć walidację korytarza; opublikować nowe porównanie modeli oraz tabele i figury.
+- [x] Ponowić walidację, aktywne scenariusze i eksporty do Unity; zastąpić historyczne liczby w materiale na spotkanie i sprawozdaniu.
+
+- [x] Przeliczyć korelacje, przenoszenie między kursami, sześć lokalizacji, trzy dawki, autobus rezerwowy i 301; opublikować aktualne agregaty, figury i ograniczenie skrajnych losowań.
+- [x] Opublikować pełny rejestr nowych parametrów i odświeżyć lokalne eksporty miejskie oraz oba pokazy 179.
+- [x] Dokończyć pełny DES nowej linii i ocenę między liniami; zweryfikować nowe paczki w Play i ponownie sprawdzić liczniki.
+- [ ] Przed końcowym przyjęciem kalibracji ocenić stabilność względem skrajnych losowań t-Studenta ujawnionych na 301.
+- [x] Dopasować parametry 301 z minimum df=5 w dwóch restartach po 64 próby.
+- [x] Zakończyć [ocenę stabilności 301](../results/PILOT_OGONA_301.md): trzy późniejsze doby, po 30 ziaren i 1000 dodatkowych ziaren dla 6 listopada, z kontrolą pełnych obiegów i publikacją parametrów, metryk oraz ograniczeń. Parametry przyjęto w aktualnej analizie linii 301.
+- [x] Przeliczyć [interwencje z zapasem na 301](../results/PRZELICZENIE_301.md) z przyjętymi parametrami i zastąpić nimi wyniki w materiale spotkania oraz sprawozdaniu, prezentując jeden model.
+
+## Uzupełnienie przeliczeń - 12.11.2026
+
+- [x] Ukończona nowa ocena przestrzenna sześciu linii i porównanie z lokalnym fitem na identycznych ziarnach.
+- [x] Ponowione pełne N=30 dla zapasów, kaskad i interakcji, z nową referencją skalarną, kontrolą chronologii i niezmiennością panelu 27 linii.
+- [x] Nowe agregaty, koszty, raporty i figury, z zachowaniem jawnych odrzuceń poza domeną.
+
+[Wyniki ponowionych eksperymentów](../results/PONOWIONE_EKSPERYMENTY_DES.md). Końcowe zamrożenie danych i stabilność ciężkiego ogona pozostają osobnymi zadaniami.

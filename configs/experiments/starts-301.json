@@ -1,0 +1,91 @@
+{
+  "days": {
+    "2026-10-20": {
+      "gtfs": "GTFS_KRK_A_20261020_101046.zip",
+      "gtfs_sha256": "986071d33634a1bf369d0a7550c8cd452f3ea39fad80050ecc5a3e93b206d5ed",
+      "events_sha256": "5e887d388f9fdd74946eb47be3a6d30bd4e08c6c60e18d3894fb67b728faeadc"
+    },
+    "2026-10-27": {
+      "gtfs": "GTFS_KRK_A_20261030_094409.zip",
+      "gtfs_sha256": "350b04a50f0f74853606614b2a972af94968daea3ee2a930cfc558f075f4dec9",
+      "events_sha256": "53b980b7f6bd3339eabf3b46c6f355a90c3b95386b8803dff0a2ae60626d62f4"
+    },
+    "2026-11-06": {
+      "gtfs": "GTFS_KRK_A_20261106_155300.zip",
+      "gtfs_sha256": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef",
+      "events_sha256": "082a8867a66f541c53c0c63914a3532c9c7fc2cc3f868c1b6d8ae8d04a9cbb2e"
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "buffer_minutes": [
+    0,
+    2,
+    5,
+    8
+  ],
+  "speedup_fractions": [
+    0.1,
+    0.2
+  ],
+  "window_s": [
+    54000,
+    68400
+  ],
+  "registry": "data/processed/m6-20261107-v1/scaleout-remaining-v1/registry",
+  "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af",
+  "ranking_sha256": "547d05ec1c0b714f5035c5a515b6e464f7188ad394e205da721b8bfb28cfeadd",
+  "segments": [
+    {
+      "stop_id": "9667",
+      "to_stop": "17734",
+      "from_name": "Podłęże Balachówka",
+      "to_name": "Podłęże Remiza"
+    },
+    {
+      "stop_id": "18434",
+      "to_stop": "8195",
+      "from_name": "Prokocim Szpitale Uniwersyteckie",
+      "to_name": "Jerzmanowskiego"
+    },
+    {
+      "stop_id": "12849",
+      "to_stop": "13178",
+      "from_name": "Rondo Matecznego",
+      "to_name": "Rondo Grunwaldzkie"
+    }
+  ],
+  "kind": "matched-starts-original-blocks",
+  "start_rule": "wait until scheduled start on every trip, full network",
+  "reserve_rule": "add time before 301 starts in original [15,19) window, propagate to descendants"
+}

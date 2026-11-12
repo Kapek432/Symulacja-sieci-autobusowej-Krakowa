@@ -1,10 +1,12 @@
 # Wrażliwość sieci na wielkość zakłócenia
 
+> **Aktualizacja 11.11.2026.** Wszystkie 1620 porównań ponowiono po nowym dopasowaniu DES i wprowadzeniu czekania na początku kursu. Daty, odcinki, dawki i ziarna pozostały takie same.
+
 Sprawdziliśmy, jak po dodaniu czasu jazdy na jednym odcinku zmieniają się liczba opóźnionych kolejnych kursów i czas ostatniego skutku. Porównaliśmy też dwa sposoby wskazywania podatnych odcinków na podstawie rozkładu. Punktem wyjścia był [eksperyment z 6 listopada](M6_MAPA_ZAKLOCEN.md), z którego wzięliśmy sześć skierowanych odcinków.
 
 ## Dobór i przebieg
 
-Z pięciu kompletnych dni roboczych użytych wcześniej do walidacji sieci wybraliśmy trzy najnowsze, dla których każdy z sześciu odcinków obsługiwały co najmniej dwie linie w oknie 16:30-17:00. Warunek spełniły 30 października, 3 i 4 listopada 2026 r. Zestaw wejść, odcinki, dawki, ziarna i miary ustaliliśmy przed symulacją. Wszystkie trzy doby miały na sześciu odcinkach odpowiednio 35, 24, 24, 14, 14 i 13 planowych przejazdów. Dodatkowo sprawdziliśmy zgodność rozkładowych godzin przyjazdu ze wszystkimi 419 284 obserwacjami, które przeszły kontrolę jakości w tych dobach. [Protokół](../../configs/experiments/m6_20261107/disruption-sensitivity.json)
+Z pięciu kompletnych dni roboczych użytych wcześniej do walidacji sieci wybraliśmy trzy najnowsze, dla których każdy z sześciu odcinków obsługiwały co najmniej dwie linie w oknie 16:30-17:00. Warunek spełniły 30 października, 3 i 4 listopada 2026 r. Zestaw wejść, odcinki, dawki, ziarna i miary ustaliliśmy przed symulacją. Wszystkie trzy doby miały na sześciu odcinkach odpowiednio 35, 24, 24, 14, 14 i 13 planowych przejazdów. Dodatkowo sprawdziliśmy zgodność rozkładowych godzin przyjazdu ze wszystkimi 419 284 obserwacjami, które przeszły kontrolę jakości w tych dobach. [Protokół](../../configs/experiments/scheduled-start-v2/disruption-sensitivity.json)
 
 Osobno dla każdego odcinka dodaliśmy 2, 5 lub 10 min do czasu jazdy kursów z planowym odjazdem na tym odcinku w badanym oknie. W każdej dobie wykonaliśmy 30 powtórzeń. Dla danego ziarna każdy scenariusz miał wspólny przebieg bez zakłócenia, te same losowania i ten sam rozkład. Daje to 54 kombinacje doby, odcinka i dawki oraz 1620 porównań z kontrolą.
 
@@ -19,30 +21,30 @@ Dla każdej doby i dawki porównaliśmy oba rankingi z rankingiem średniej licz
 
 ## Wyniki
 
-![Liczba kursów dotkniętych pośrednio i czas ostatniego skutku dla trzech wielkości zakłócenia](../figures/m6/disruption-sensitivity.png)
+![Liczba kursów dotkniętych pośrednio i czas ostatniego skutku dla trzech wielkości zakłócenia](../figures/m6/scheduled-refit-sensitivity.png)
 
-- **Wielkość zakłócenia.** Na odcinku Muzeum Narodowe - Jubilat 30 października średnia liczba pośrednio dotkniętych kursów wyniosła 8,9 przy 2 min (95% przedział bootstrapowy 8,1-9,6), 13,3 przy 5 min (12,5-14,0) i 21,0 przy 10 min (20,3-21,6).
-- **Lokalizacja.** Przy 5 min oba odcinki Rondo Grunwaldzkie - Konopnickiej i Plac Inwalidów - AGH / UR miały po 24 przejazdy w oknie. Pierwszy miał średnio 10,6-11,1 kursu dotkniętego pośrednio na powtórzenie w badanych dobach, drugi 4,4-4,5. Muzeum Narodowe - Jubilat miało najwyższą średnią przy 2 i 5 min we wszystkich dobach. Przy 10 min 30 października średnie dla tego odcinka i odcinka Rondo Grunwaldzkie - Konopnickiej były niemal równe (20,97 i 21,03).
-- **Doba i długość skutków.** Przy 10 min na odcinku Góra Borkowska - Borek Fałęcki ostatni istotnie opóźniony przyjazd występował średnio 264 min po 17:00 w rozkładzie z 30 października i 130 min w rozkładach listopadowych. Wyniki dla 3 i 4 listopada były identyczne w każdej replikacji. Te dwa dni miały te same czasy przystankowe i powiązania kursów oraz wspólne ziarna. Trzy daty obejmują więc dwa różne układy czasów i obiegów.
-- **Trafność rankingów.** Dla 2 i 5 min wskaźnik zapasu przypisał wszystkim odcinkom zero, podczas gdy DES pokazał skutki pośrednie w każdej lokalizacji. Korelacja rang dla stałej oceny pozostaje nieokreślona. Ranking liczby przejazdów osiągnął wtedy 0,59. Przy 10 min korelacja dla wskaźnika zapasu wyniosła 0,64 wobec 0,50 dla liczby przejazdów 30 października i 0,70 wobec 0,59 w obu dobach listopadowych. Przewaga wskaźnika zapasu dotyczy więc największego zakłócenia w tej próbie.
+- **Wielkość zakłócenia.** Na odcinku Muzeum Narodowe - Jubilat 30 października średnia liczba pośrednio dotkniętych kursów wyniosła 8,6 przy 2 min (95% przedział bootstrapowy 7,9-9,3), 11,1 przy 5 min (10,3-11,9) i 17,0 przy 10 min (16,2-17,9).
+- **Lokalizacja.** Przy 5 min odcinki Rondo Grunwaldzkie - Konopnickiej i Plac Inwalidów - AGH / UR miały po 24 planowe przejazdy w oknie. Pierwszy miał średnio 13,2-13,8 kursu dotkniętego pośrednio na powtórzenie, a drugi 2,3-2,4. Przy dawkach 5 i 10 min Rondo Grunwaldzkie miało najwyższą średnią we wszystkich trzech dobach; przy 2 min pierwsze było Muzeum Narodowe - Jubilat.
+- **Doba i długość skutków.** Przy 10 min na odcinku Góra Borkowska - Borek Fałęcki ostatni istotnie opóźniony przyjazd występował średnio 230 min po 17:00 w rozkładzie z 30 października i 129 min w rozkładach listopadowych. Wyniki dla 3 i 4 listopada były identyczne w każdej replikacji. Te dni mają te same czasy przystankowe i powiązania kursów oraz wspólne ziarna. Trzy daty obejmują więc dwa różne układy czasów i obiegów.
+- **Trafność rankingów.** Dla 2 i 5 min wskaźnik zapasu przypisał wszystkim odcinkom zero, podczas gdy DES pokazał skutki pośrednie w każdej lokalizacji. Korelacja rang dla stałej oceny jest nieokreślona. Ranking liczby przejazdów osiągnął wtedy od 0,35 do 0,53. Przy 10 min korelacja wskaźnika zapasu wyniosła 0,88 wobec 0,26 dla liczby przejazdów 30 października i 0,94 wobec 0,38 w obu dobach listopadowych. Lepsza zgodność dotyczy więc największego zakłócenia w tej próbie, a nie wszystkich dawek.
 
-[Wyniki liczbowe dla wszystkich 54 kombinacji](../benchmarks/disruption-sensitivity.json)
+[Wyniki liczbowe dla wszystkich 54 kombinacji](../benchmarks/scheduled-refit-sensitivity.json)
 
 ## Odtworzenie
 
-Potrzebne są trzy archiwa GTFS z protokołu w `data/raw_A/static` i rejestr `data/processed/m6-20261107-v1/scaleout-remaining-v1/registry`. Skrypt weryfikuje skróty plików, sprawdza ekspozycję, a wyniki zapisuje w osobnej partycji dla każdej doby i ziarna. Ponowne wywołanie weryfikuje i pomija ukończone partycje.
+Potrzebne są trzy archiwa GTFS z protokołu w `data/raw_A/static` i rejestr `data/processed/scheduled-start-refit-v1/routes/registries/batch-051`. Skrypt weryfikuje skróty plików, sprawdza ekspozycję, a wyniki zapisuje w osobnej partycji dla każdej doby i ziarna. Ponowne wywołanie weryfikuje i pomija ukończone partycje.
 
 ```sh
 for day in 2026-10-30 2026-11-03 2026-11-04; do
   uv run python tools/m6/disruption_sensitivity.py \
     --static data/raw_A/static \
-    --registry data/processed/m6-20261107-v1/scaleout-remaining-v1/registry \
-    --protocol configs/experiments/m6_20261107/disruption-sensitivity.json \
-    --out data/processed/m6-20261107-v1/disruption-sensitivity-v1 --day "$day" || exit 1
+    --registry data/processed/scheduled-start-refit-v1/routes/registries/batch-051 \
+    --protocol configs/experiments/scheduled-start-v2/disruption-sensitivity.json \
+    --out data/processed/scheduled-start-refit-v1/disruption-sensitivity-v1 --day "$day" || exit 1
 done
 uv run python tools/reports/render_disruption_sensitivity.py \
-  --protocol configs/experiments/m6_20261107/disruption-sensitivity.json \
-  --results data/processed/m6-20261107-v1/disruption-sensitivity-v1 \
-  --summary docs/benchmarks/disruption-sensitivity.json \
-  --figure docs/figures/m6/disruption-sensitivity.png
+  --protocol configs/experiments/scheduled-start-v2/disruption-sensitivity.json \
+  --results data/processed/scheduled-start-refit-v1/disruption-sensitivity-v1 \
+  --summary docs/benchmarks/scheduled-refit-sensitivity.json \
+  --figure docs/figures/m6/scheduled-refit-sensitivity.png
 ```

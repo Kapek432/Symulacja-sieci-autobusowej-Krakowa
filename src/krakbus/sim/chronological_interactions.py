@@ -4,7 +4,7 @@ import numpy as np
 import simpy
 
 from krakbus.sim.interactions import InteractionDelays, InteractionPolicy
-from krakbus.sim.model import loop_departure, trip_l_min
+from krakbus.sim.model import loop_departure, scheduled_start, trip_l_min
 from krakbus.sim.network import chain_order
 
 
@@ -142,6 +142,7 @@ def run_chronological_interactions(
                     result.arrival_clock[last[previous]] - arr[first[p]],
                 )
             )
+            d = float(scheduled_start(d, model))
             check_domain(d)
             target = arr[first[p]] + d
             assert target >= env.now - 1e-6 and np.isfinite(target)

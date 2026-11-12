@@ -388,11 +388,19 @@ MonoBehaviour:
   positionsFile: des_179_fit_20261027/obs_179.jsonl
   comparisonFile: des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl
   scenarios:
-  - name: Kalibracja 27.10 - kandydat
+  - name: DES po ponownym dopasowaniu
     file: des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl
-    description: "Kandydat po dopasowaniu 179. Ocena niepe\u0142na dla najd\u0142u\u017Cszych postoj\xF3w. Wynik mediany i ogona jest mieszany."
+    description: "Parametry z pi\u0119ciu dni kalibracyjnych w pa\u017Adzierniku. Ka\u017Cdy kurs zaczyna si\u0119 najwcze\u015Bniej o godzinie rozk\u0142adowej."
+  sceneNotice:
+  reserveDemoFile:
+  presentationMode: 0
+  focusNetworkOnStart: 0
+  useGenericStopPoles: 0
+  reviewRoute: {fileID: 0}
   speed: 10
   busDisplayScale: 2
+  busPrefab: {fileID: 0}
+  busModels: []
   loadTerrain: 0
   loadCity: 1
   cityFile: city_179/city.json

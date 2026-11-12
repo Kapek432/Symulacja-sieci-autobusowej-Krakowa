@@ -1,0 +1,132 @@
+{
+  "geometry_day": "2026-10-28",
+  "gtfs": "GTFS_KRK_A_20261030_094409.zip",
+  "gtfs_sha256": "350b04a50f0f74853606614b2a972af94968daea3ee2a930cfc558f075f4dec9",
+  "osm_sha256": "8326ab2fdbee2316c7e1d7dd29ab6462cb7bc19c349085ab2edc843770b3402f",
+  "city_sha256": "627bb82f4d37b127846015f466840466de85956278b6d0d9139f7aa9397bf01a",
+  "segments_sha256": "547d05ec1c0b714f5035c5a515b6e464f7188ad394e205da721b8bfb28cfeadd",
+  "script_sha256": "3daa851f6d0e37325bfbf7748e655a1fea0e0a32ea6d77f45852351b1efc6575",
+  "figure_sha256": "05d329c941f716b5c8198470abcda2d18555bac00399c0bb709431fb75ec5914",
+  "active_shapes_by_route": {
+    "301": 2,
+    "204": 5,
+    "307": 2
+  },
+  "points": [
+    {
+      "id": 1,
+      "route": "301",
+      "stops": [
+        "9667",
+        "17734"
+      ],
+      "names": [
+        "Podłęże Balachówka",
+        "Podłęże Remiza"
+      ],
+      "xy": [
+        [
+          15.334485700951676,
+          -5.650926172076657
+        ],
+        [
+          16.208926860232392,
+          -5.3696030076659085
+        ]
+      ],
+      "median_gain_s": 92.0
+    },
+    {
+      "id": 2,
+      "route": "301",
+      "stops": [
+        "18434",
+        "8195"
+      ],
+      "names": [
+        "Prokocim Szpitale Uniwersyteckie",
+        "Jerzmanowskiego"
+      ],
+      "xy": [
+        [
+          4.30225050366049,
+          -5.259520030287616
+        ],
+        [
+          5.136003380427761,
+          -5.781024236251001
+        ]
+      ],
+      "median_gain_s": 55.5
+    },
+    {
+      "id": 3,
+      "route": "204",
+      "stops": [
+        "8526",
+        "18409"
+      ],
+      "names": [
+        "Wieliczka Cmentarz",
+        "Wieliczka Kampus"
+      ],
+      "xy": [
+        [
+          9.062779557735942,
+          -8.276238390154456
+        ],
+        [
+          9.901529241127484,
+          -8.367418230003494
+        ]
+      ],
+      "median_gain_s": 357.0
+    },
+    {
+      "id": 4,
+      "route": "307",
+      "stops": [
+        "8887",
+        "14017"
+      ],
+      "names": [
+        "Michałowice Ujęcie Wody",
+        "Michałowice P+R"
+      ],
+      "xy": [
+        [
+          2.1186460087712127,
+          10.740317964597823
+        ],
+        [
+          2.9281286819338663,
+          10.803699072784799
+        ]
+      ],
+      "median_gain_s": 162.0
+    },
+    {
+      "id": 5,
+      "route": "307",
+      "stops": [
+        "13225",
+        "8887"
+      ],
+      "names": [
+        "Michałowice Jana Pawła II",
+        "Michałowice Ujęcie Wody"
+      ],
+      "xy": [
+        [
+          0.8430326604983146,
+          10.36003131547361
+        ],
+        [
+          2.1186460087712127,
+          10.740317964597823
+        ]
+      ],
+      "median_gain_s": 121.0
+    }
+  ]
+}

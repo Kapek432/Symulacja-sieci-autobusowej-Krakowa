@@ -1,5 +1,15 @@
 # Wyniki i wnioski M3
 
+## Aktualizacja 12.11.2026
+
+Nowy rejestr obejmuje 148 indywidualnych dopasowań i 99,94% poprawnych przyjazdów treningowych. Wspólny fit, grupy i prognozy leave-line-out powstały ponownie; pełną ocenę ich metryk oraz porównanie z lokalnymi fitami ukończono. [Wyniki przenoszenia modelu](PRZENOSZENIE_DES_NA_INNE_LINIE.md).
+
+[Aktualne porównanie modeli](POROWNANIE_MODELI_CALEJ_SIECI.md) - [pełny stan i zakres przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
+## Archiwum wyników sprzed poprawki startów
+
+Poniższe liczby DES dokumentują wcześniejszą wersję modelu i nie opisują nowego rejestru. Części oparte wyłącznie na GPS lub rozkładzie nie zależą od reguły startów.
+
 Aktualizacja: 18.10.2026. To zbiorczy rejestr badań; po kolejnych eksperymentach dopisujemy wynik, ograniczenia i dalszą decyzję. Historia prac: [DZIENNIK](../DZIENNIK.md). Komendy i metody: [KALIBRACJA](../model/KALIBRACJA.md). Surowe artefakty w `data/` pozostają poza Git.
 
 ## Stan na dziś

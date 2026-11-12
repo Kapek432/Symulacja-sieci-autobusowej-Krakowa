@@ -31,6 +31,375 @@ Zasady:
 
 ---
 
+
+
+## 2026-11-12 - aktualne parametry 301 i przeliczenie zapasu
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `9434f284`; `(fix) przyjmij parametry 301 i przelicz interwencje`.
+
+Zrobione:
+- Zgodnie z decyzją użytkownika przyjęto parametry z `configs/experiments/301.yaml` w aktualnej analizie linii 301. Przeliczono trzy doby, 30 ziaren i cztery warianty przerw, łącznie 360 przebiegów.
+- Zapas pięciu minut przez przesunięcie rozkładu daje średnie spóźnienie względem własnego planu 297,8 s, wobec 329,3 s bez interwencji. Faktyczny przyjazd następuje średnio o 228,2 s później. Zaktualizowano tabelę i opis w materiale spotkania oraz sprawozdaniu.
+- Publikowane wyniki stabilności, wykres i CSV przedstawiają jeden model. Zachowano parametry, skróty źródeł i historii kalibracji oraz ograniczenia próby. Usunięto nieaktualny publiczny plik diagnozy i jego narzędzie.
+
+Decyzje:
+- Porównanie dotyczy rozkładu bez interwencji i rozkładu z dodatkowym zapasem. Materiał prezentuje przyjęty model linii; historię kolejnych dopasowań zachowuje Git i lokalne artefakty obliczeń.
+- Parametry wspólne i obiegi pozostają ustalone. Ziarna i dane oceny są zgodne z protokołem 301, a zmiana parametrów linii ma jawny SHA w manifeście przeliczenia.
+
+Sprawdzone:
+- Wszystkie 360 przebiegów kompletne; MAE niezmienionego rozkładu 440,3 s na 6197 przyjazdach i trzech dobach. Sześć porównań pełnej sieci i projekcji obiegów dla kontroli oraz zapasu pięciu minut zgodnych z tolerancją 0,000001 s.
+- Pełny pytest: 967 testów zaliczonych w 175,59 s, w tym test zastępowania parametrów wyłącznie wybranej linii. Kontrola SHA aktywnych parametrów, metryk CSV i publikacji jednego modelu poprawna. Ruff i formatowanie zmienianego kodu poprawne. Niezależny przegląd nie wskazał błędów; strony 38-39 PDF sprawdzone wizualnie.
+- Odtworzenie: `uv run python tools/m6/evaluate_scheduled_301.py`, `uv run python tools/reports/summarize_scheduled_301.py`, `uv run python tools/m6/publish_tail_301.py`. Pełne przebiegi w ignorowanym `data/processed/301-current-v2`; źródła i SHA w publikowanych JSON. Sprawozdanie skompilowano lokalnym Tectonic.
+
+Otwarte / dalej:
+- Powtórzenie oceny po końcowym zamrożeniu danych. Lokalne materiały i fonty Unity pozostają poza zmianą.
+
+## 2026-11-12 - ocena i publikacja pilotażu ogona na 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `8848e485`; `(feat) opublikuj ocenę stabilności ogona 301`.
+
+Zrobione:
+- Zakończono [pilotaż stabilności 301](results/PILOT_OGONA_301.md): dwa modele na trzech późniejszych dobach i 30 zachowanych ziarnach oraz 1000 dodatkowych ziaren na 6 listopada. Łącznie zapisano 1090 par, czyli 2180 przebiegów. Wszystkie pierwotne ziarna, w tym 21, pozostały w ocenie.
+- W teście 1000 nowych ziaren MAE przyjazdu zmalał z 543,2 do 463,6 s. Spośród 2 867 000 szumów odcinków na wariant dodatnich losowań ponad godzinę było 102 i zero. Wynik funkcji celu na treningu pogorszył się z 2,1402 do 2,7315.
+- Opublikowano parametry kandydata, metryki wszystkich przebiegów, agregaty ze skrótami źródeł i obu historii fitu oraz wykres. Dodano wyniki i ograniczenia do szkicu sprawozdania i materiału spotkania.
+
+Decyzje:
+- Zachowano osobny wariant eksperymentalny. Główny rejestr, wyniki interwencji i replaye Unity nadal używają obecnych parametrów. Pilotaż obejmuje jedną linię; przed szerszym użyciem potrzebna jest ocena rozkładów opóźnień, zależności między kursami i innych linii oraz potwierdzenie po końcowym zamrożeniu.
+- Rozkład pozostaje nieograniczony. Brak losowań ponad godzinę w teście nie jest gwarancją fizycznego limitu. Późniejsze dni były już analizowane diagnostycznie, a kolejne ziarna nie zwiększają liczby obserwacji GPS.
+
+Sprawdzone:
+- Bramka projekcji wobec pełnej sieci: oba modele, trzy doby, ziarna 0 i 21, łącznie 12 zgodnych porównań dla 301 przy tolerancji 0,000001 s. Pełne obiegi zachowują kursy innych linii i ich właściwe losowania.
+- Pełny pytest po poprawce pochodzenia: 966 zaliczonych w 182,91 s. Cztery testy pilotażu obejmują także wykrywanie zmiany historii poza zwycięskim trialem; po poprawce wykonano ponowną publikację. Niezależny przegląd potwierdził obliczenia i wskazał brak SHA historii, uzupełniony w niezmiennej migawce publikacji.
+- Ruff i formatowanie zmienianego kodu poprawne; wykres oraz strony 38-39 sprawozdania sprawdzone wizualnie. Istniejący PDF skompilowano lokalnym Tectonic; kompilator edytora nadal nie ma dostępu do katalogu figur poza docs/raport.
+- Odtworzenie: `uv run python tools/m6/tail_301.py fit`, `uv run python tools/m6/evaluate_tail_301.py`, `uv run python tools/m6/publish_tail_301.py`; dni i SHA w [protokole](../configs/experiments/tail-301.yaml) i [agregatach](benchmarks/tail-301.json).
+
+Otwarte / dalej:
+- Końcowa ocena po zamrożeniu danych i ewentualne rozszerzenie podejścia na pozostałe linie. Lokalne materiały i fonty Unity pozostają poza zmianą.
+
+## 2026-11-12 - osobne dopasowanie lżejszego ogona na 301
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `72ad25df`; `(feat) dodaj pilotaż stabilizacji ogona na linii 301`.
+
+Zrobione:
+- Utrwalono [protokół pilotażu](../configs/experiments/tail-301.yaml): minimum 5 stopni swobody, dwa restarty po 64 próby, pięć dotychczasowych dni kalibracji, bez zmiany silnika i pozostałych linii. Wybrano model wyłącznie według treningowej funkcji celu.
+- Dodano trwały fit, osobną ocenę późniejszych dni i projekcję pełnych obiegów. Losowania pozostają zgodne z pełną siecią; zachowano poprzedników z innych linii. Model operacyjny nie został podmieniony.
+
+Decyzje:
+- Rozkład t-Studenta z df co najmniej 5 ma skończony czwarty moment, ale nadal dopuszcza dowolnie duże wartości. Nie obcinamy szumu ani nie usuwamy seedów. Zmieniamy wszystkie osiem parametrów lokalnych w tym samym budżecie każdego restartu.
+- Funkcja celu wybranego modelu wyniosła 2,7315 wobec 2,1402 obecnego dopasowania. Jest to strata około 27,6% według tej konkretnej miary kalibracyjnej, a nie procentowy błąd przyjazdu. Ocena GPS pozostaje osobnym etapem.
+
+Sprawdzone:
+- Pełna seria przed dodatkowym testem projekcji: 964 testy Python zaliczone. Trzy testy pilotażu zaliczone, w tym zgodność losowań i zachowanie poprzednika innej linii. Ruff dla src, tests i skryptów pilotażu poprawny.
+- Dwa pełne restarty odtworzyły identyczny wybór i SHA modelu po rozdzieleniu fitu od przyspieszonej oceny. Przerwane uruchomienia techniczne zachowano osobno; nie służą do wyboru wyników.
+
+Otwarte / dalej:
+- Zakończyć sparowaną ocenę 30 seedów na trzech późniejszych dobach i dodatkowy test 1000 seedów na 6 listopada. Dopiero potem ocenić stabilność i koszt dokładności. Końcowe potwierdzenie wymaga docelowego zamrożenia danych.
+
+## 2026-11-12 - ablacja wspólnych zakłóceń w tabeli korytarza
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `9d63885c`; `(docs) dodaj ablację DES do tabeli korytarza`.
+
+Zrobione:
+- Dodano kolumnę DES bez wspólnych zakłóceń do tabeli RMSE sześciu linii w materiale spotkania. Pogrubienia wyznaczono ponownie spośród wszystkich pięciu wariantów; zaktualizowano wstęp, wnioski i konspekt.
+
+Decyzje:
+- Użyto istniejącej, ukończonej oceny dla tych samych trzech dni valid i tej samej definicji RMSE średniej prognozy. Nie łączono wyników korytarza z MAE całej sieci.
+
+Sprawdzone:
+- Porównano wszystkie komórki z summary.parquet ukończonej oceny korytarza. AR ma najniższy punktowy wynik dla czterech linii, a DES bez wspólnych zakłóceń dla 174 i 179. Kontrola Markdown i git diff --check poprawna.
+
+Otwarte / dalej:
+- Aktualizacja istniejącego PR #98. Osobna lokalna redakcja nagłówka README i zasoby Unity pozostają poza tym commitem.
+
+## 2026-11-12 - publikacja wyników wyłącznie aktualnego modelu
+
+**Kto:** Kacper Lipiec
+**Commity:** `eb559574`; `(docs) usuń porównania z dawną regułą DES`.
+
+Zrobione:
+- Usunięto porównania dawnej reguły i wariantu bez ponownego dopasowania z aktualnego wykresu, publikowanych agregatów JSON/CSV oraz tekstu sprawozdania. W zestawieniu pozostają aktualny DES, jego ablacja, rozkład, AR i model empiryczny.
+- Wycofano osobne wcześniejsze wykresy diagnoz 301 i porównania reguł wraz z ich publikatorami. Dokumenty zawierają informację o ponownym dopasowaniu po poprawce oraz odnośniki do aktualnych wyników.
+
+Decyzje:
+- Zgodnie z poleceniem użytkownika publikacja nie porównuje modeli sprzed poprawki. Lokalne migawki obliczeń zachowano do odtworzenia źródeł. Metodologiczna informacja o korekcie i ponownym dopasowaniu pozostaje w dokumentacji.
+
+Sprawdzone:
+- Wszystkie opublikowane wartości aktualnych modeli są identyczne z ukończonym obliczeniem. JSON, CSV i wykres zawierają wyłącznie bieżące warianty. Ruff i formatowanie poprawne; sprawozdanie skompilowano Tectonic i sprawdzono wykres.
+
+Otwarte / dalej:
+- Zmiana trafi do istniejącego PR #98. Lokalne materiały i fonty Unity pozostają poza zakresem.
+
+## 2026-11-12 - redakcja materiału spotkania przed PR
+
+**Kto:** Kacper Lipiec
+**Commity:** `a83a625d`; `(docs) dołącz redakcję materiału na spotkanie`.
+
+Zrobione:
+- Dołączono lokalną redakcję materiału na spotkanie: datę 13 listopada, skrócenie opisów i odnośników, doprecyzowanie dojścia do Klubu Studio oraz osadzone wykresy zamiast samych linków. Wykresy mają osobne akapity, bez powielonego opisu.
+
+Decyzje:
+- Lokalne zmiany koloru RouteReview, mieszania ShelterGlass i atlasów TextMesh Pro pozostają poza PR dotyczącym DES. Nie usunięto ich ani nie nadpisano.
+
+Sprawdzone:
+- Przejrzano wszystkie pięć niezacommitowanych plików. Sprawdzono odnośniki i lokalne figury oraz git diff --check. Brak zmian kodu i wyników obliczeń.
+
+Otwarte / dalej:
+- Wypchnięcie brancha i otwarcie PR do main, zgodnie z poleceniem użytkownika.
+
+## 2026-11-12 - domknięcie ponowionych skanów rezerwy, kaskad i interakcji
+
+**Kto:** Kacper Lipiec
+**Commity:** `ecb6f192`, `5d248a39`; wyniki w `(feat) opublikuj ponowione eksperymenty DES`.
+
+Zrobione:
+- Ukończono pełny skan C4: 540 jednostek i 21 600 realizacji. Bramka zgodności z nową referencją skalarną przeszła dla 54 jednostek i 28 512 wierszy metryk; maksymalna różnica 4,48e-13 s.
+- Ukończono kaskady: 54 000 sparowanych szoków, 108 000 realizacji i 162 000 rekordów progów. Smoke porównany z C4 miał maksymalną różnicę 8,15e-10 s. Przy progu 30 s średnia kaskada całej sieci wyniosła 5,85/1,33/1,14 kursu dla zapasu x0,25/x1/x2.
+- Ukończono 2520 przebiegów interakcji, z 1429 jawnymi odrzuceniami poza domeną. Na 179 gamma=0,01 zwiększa CV z 0,1774 do 0,1988 i udział bliskich par z 0,0139% do 0,1420%.
+- Opublikowano agregaty, kontrasty, koszty planu i nowe figury w języku polskim. Dodano [raport uzupełnienia](results/PONOWIONE_EKSPERYMENTY_DES.md), nowe sekcje LaTeX, wpisy milestones oraz aktualne odnośniki w archiwalnych raportach. Materiał spotkania uzupełniono wynikiem leave-line-out.
+
+Decyzje:
+- Zachowano oryginalne dni, dawki, źródła i panel 27 linii. Wyników wcześniejszego modelu nie nadpisano. Zmiana zapasu przesuwa ofertę; przy x2 koszt obiegów rośnie średnio o 3060,97 h/dobę względem znormalizowanej kontroli x1. To ogranicza interpretację korzyści i nie jest rekomendacją podwojenia przerw.
+- Niestabilne warianty gamma zachowują jawne statusy; nie wybieramy wyłącznie poprawnych przebiegów i nie wyznaczamy realistycznego punktu krytycznego. Profile Morris/Sobol wcześniejszego dopasowania pozostają historycznymi badaniami, odrębnymi od tych skanów.
+
+Sprawdzone:
+- Pełny zestaw po przeglądzie i poprawce kontroli YAML: 962/962 (200,09 s). Końcowe Ruff src/tests i formatowanie produkcji oraz zmienionego testu poprawne.
+- Kontrole pełnych raportów: komplet wszystkich partycji, minimum jazdy/obrotu, brak nakładania kursów, stała dawka i zerowe kontrole. Wznowienia interakcji i referencji skalarnej pozostawiły bez zmian odpowiednio 1444 i 425 plików partycji.
+- Wszystkie źródła kodu mają zgodne SHA w archiwalnych runtime: 181 plików dla C4 i obu etapów kaskad, 183 dla referencji wraz ze sterownikiem. Zweryfikowano źródła publikacji i figury według manifestu. Istniejący main.tex skompilowano Tectonic, nowe strony PDF obejrzano; bez brakujących odnośników lub cytowań.
+
+Otwarte / dalej:
+- Stabilność ciężkiego ogona ujawnionego na 301 oraz końcowe zamrożenie danych i późniejsze ponowienie badań według spójnego doboru dni. To zadania odrębne od ukończonych tutaj ocen i skanów.
+- Drobna ogólna uwaga publikatora LOO pozostaje zapisana w planie; dla obu bieżących runów potwierdzono identyczny SHA obserwacji. Lokalne zmiany użytkownika w README i zasobach Unity pozostają poza commitem, podobnie jak dane i pełne replaye.
+
+## 2026-11-12 - uruchomienie zaległych skanów na nowym modelu
+
+**Kto:** Kacper Lipiec
+**Commity:** `ecb6f192`; kontynuacja `(feat) ponawiaj pełne skany na nowym rejestrze DES`.
+
+Zrobione:
+- Dodano jawny nowy projekt skanów, nowe referencje C3/C4 z SHA i wybór projektu w runnerach kaskad oraz interakcji. Zachowano dni, dawki, mnożniki, liczby powtórzeń i historyczny panel 27 linii, niezależnie od rozmiaru nowego rejestru.
+- Dodano powtarzalny sterownik obliczeń. Trwa niezależna referencja skalarna, na której nowy pełny skan macierzowy musi potwierdzić zgodność. Osobno ukończono smoke interakcji i uruchomiono pełne 30 powtórzeń dla trzech dób.
+
+Decyzje:
+- Nie porównujemy nowego modelu ze starymi trajektoriami jako bramką zgodności silników. Powstaje nowa referencja skalarna z tych samych kluczy zdarzeń i nowych parametrów. Runtime referencji oraz interakcji zachowano do odtworzenia dokładnie tych obliczeń.
+- Historyczne katalogi i modele pozostają niezmienne. Po zmianie kodu lub projektu wznowienie może korzystać wyłącznie z zgodnej wersji runtime.
+
+Sprawdzone:
+- Trzy nowe regresje projektu/modelu/referencji najpierw zawiodły, następnie przeszły. Niezależny przegląd wykrył brak SHA przekazanego projektu kaskad; osobny test odtworzył akceptację zmienionego zakresu, po poprawce wznowienie go odrzuca.
+- Pełny zestaw po poprawce: 962/962 testy (200,09 s). Ruff src/tests i formatowanie produkcji oraz zmienionego testu są czyste. [Plan i stan](superpowers/plans/2026-11-11-starty-des-refit.md).
+
+Otwarte / dalej:
+- Pełne obliczenia C4, kaskad i interakcji oraz ich nowe raporty pozostają w toku. Drobna uwaga publikatora leave-line-out dotyczy mocniejszej ogólnej kontroli wspólnego wsparcia; oba bieżące runy korzystają z tej samej migawki.
+
+## 2026-11-12 - ponowna ocena przenoszenia modelu na inne linie
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `2cfcf564`; `(feat) oceń przenoszenie DES po korekcie startów`.
+
+Zrobione:
+- Oceniono nowe zamrożone prognozy sześciu linii oraz lokalne dopasowania na tych samych trzech ziarnach, trzech dobach i 55 185 poprawnych przyjazdach. Opublikowano pełne metryki, profile, kontrasty, wykres i opis w sprawozdaniu.
+- Zapisano [raport](results/PRZENOSZENIE_DES_NA_INNE_LINIE.md): wariant bez danych ocenianej linii ma mniejszy RMSE niż rozkład na pięciu liniach. Lokalny fit poprawia cztery, pogarsza 138 i 704.
+
+Decyzje:
+- Zachowano pierwotne prognozy sprzed lokalnych fitów; nie regenerowano ich ani nie wybierano parametrów na valid. Porównanie po lokalnym ficie ma teraz te same trzy ziarna zamiast dawnego kontrastu różnych zespołów prognoz.
+- RMSE dotyczy średniej prognozy, a agregat ma równe wagi dób. Przedziały po trzech dniach są opisowe. Sąsiednie etapy skanów M5 pozostają otwarte, bez deklaracji ukończenia.
+
+Sprawdzone:
+- Ukończone partycje compare obu runów; zgodne indeksy, liczebności i wynik rozkładu. Wszystkie 182 pliki źródłowe odtworzono dokładnie według tożsamości uruchomienia; wznowienie audytu z archiwalnego runtime przeszło.
+- Sprawozdanie skompilowano Tectonic. Wbudowany kompilator ma to samo ograniczenie dostępu do figur. Dane i pełne partycje pozostają poza Gitem; opublikowano małe agregaty i manifesty.
+
+Otwarte / dalej:
+- Dokończenie ponowienia pełnego C4, kaskad i interakcji na nowym rejestrze oraz kontrola stabilności ciężkiego ogona. Drobna uwaga przeglądu: publikator porównuje liczebności i indeksy metryk; bieżące runy dodatkowo mają tę samą migawkę obserwacji.
+
+## 2026-11-12 - odbiór przeliczeń i scen po nowym dopasowaniu
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `10a816f5`; `(feat) przelicz scenariusze i odśwież eksporty DES`.
+
+Zrobione:
+- Ukończono operacyjny eksperyment nowej linii: 90 jednostek doba/powtórzenie i 1170 realizacji, bez zmian trajektorii oryginalnych kursów. Opublikowano nowe figury, tabele i [raport](results/M5_S6_NOWA_LINIA.md).
+- Ukończono 60 przebiegów miejskich z rozcięciem obiegów między liniami. Para 229-310 ma wynik w trzech dobach; wpływ rozcięcia na korelację jest bardzo mały (+0,0022). Zapisano agregaty i ograniczenia.
+- Przeprowadzono końcowy przegląd i poprawiono jawność historycznego kontekstu scenariuszy, tożsamość kodu nowych ewaluatorów oraz zachowanie pełnego planowego postoju początkowego. Przeliczenia korelacji i 301 w katalogach v2 zachowały te same wyniki.
+- Uaktualniono bieżące dokumenty, materiał na spotkanie, statusy milestone i LaTeX. Starsze raporty mają odnośniki do nowych wyników i wyraźne oznaczenie archiwum. Nazwę scenariusza 179 zmieniono na „DES po ponownym dopasowaniu”.
+
+Decyzje:
+- Nie usuwamy skrajnego losowania 301 ani nie poprawiamy parametrów na dniach oceny. Stabilność ciężkiego ogona pozostaje otwartym ograniczeniem, opisanym także w materiale na spotkanie.
+- Starsze skany M5 i pełne metryki leave-line-out pozostają osobnymi etapami, bez przypisywania ich dawnych liczb nowemu rejestrowi.
+- Zamrożone runtime zachowują odtwarzalność wyników. Audyt 45 migawek wykazał zerowy planowy postój początkowy, więc jego pełne zachowanie w silnikach nie zmienia ukończonych dopasowań.
+
+Sprawdzone:
+- Regresje po przeglądzie najpierw odtworzyły błędy, następnie przeszły. Pełny Python: 958/958 (216,71 s). Ruff src/tests i formatowanie src oraz zmienionych testów poprawne.
+- Unity EditMode: 237/237. Play: porównanie miasta, incydent, rezerwa, oba porównania 179 i nowa linia; brak pominiętych wierszy i błędów konsoli, postęp klatek oraz zachowanie czasu przy zmianie wariantu. Edytor przywrócono do BusReplayCity poza Play. Samodzielne sceny DES współdzielą sprawdzone paczki, bez osobnego przebiegu Play.
+- Ponowiono audyt liczników: o 11:58:04 GPS 322, DES 480; bez flagi postoju 250 i 254. W 123 450 sparowanych przejazdach mediana różnicy DES-GPS wyniosła +13,5 s.
+- Istniejący docs/raport/main.tex skompilowany Tectonic bez ostrzeżeń o brakujących cytowaniach lub odnośnikach; wbudowany kompilator nadal blokuje dostęp do figur poza docs/raport. Nowe figury obejrzano w PDF.
+
+Otwarte / dalej:
+- Kontrola stabilności ogona przed końcowym przyjęciem parametrów i końcowe zamrożenie danych. Dokładny SHA rejestru w identyfikatorach par pokazów pozostaje drobną odłożoną uwagą; bieżące pliki wiąże z rejestrem manifest eksportów.
+- Lokalne surowe i przetworzone dane, eksporty replayu, materiały Unity i wcześniejsze zmiany użytkownika w README pozostają poza commitem. [Pełny zakres odbioru](results/PRZELICZENIE_STARTOW_DES.md).
+
+## 2026-11-11 - nowe scenariusze i eksporty po korekcie startów
+
+**Kto:** Kacper Lipiec
+**Commity:** `10a816f5` (poprzednia ocena); kontynuacja `(feat) przelicz scenariusze i odśwież eksporty DES`.
+
+Zrobione:
+- Opublikowano 148 indywidualnych dopasowań z manifestem końcowego rejestru. Przeliczono korelacje, zapas między kursami, 180 porównań lokalizacji, 1620 porównań dawek i dób oraz rezerwę dla trzech czasów reakcji.
+- Zaktualizowano raporty, wykresy, szkic LaTeX i właściwą część materiału na spotkanie. Ranking skutków pośrednich zmienił się: Rondo Grunwaldzkie - Konopnickiej 12,4 dalszego kursu na próbę, Muzeum Narodowe - Jubilat 11,2.
+- Ukończono 360 przebiegów 301 dla oryginalnych obiegów i przerw +2, +5, +8 min. Wykryto skrajne losowanie indywidualnego szumu ponad 41 godzin; [zapisano diagnozę i pełne wyniki](results/PRZELICZENIE_301.md).
+- Odświeżono lokalne dane pięciu paczek Unity: miasta, incydentu, rezerwy i obu pokazów 179. Zachowano GPS i ścieżki scen. Dodano jawne rozpoznawanie nowego modelu w wejściach scenariuszy i rzeczywistą wersję modelu w metadanych eksportów.
+
+Decyzje:
+- Skrajne ziarno 21 pozostaje w średnich 301. W tej analizie nie zmieniamy rozkładu szumu ani nie wybieramy parametrów na odłożonych danych. Wynik ujawnia ograniczenie stabilności kalibracji.
+- Nowy operacyjny eksperyment linii do Areny przechodzi osobny smoke i full. Planowe porównanie podróży, graf pieszy i geometria pozostają niezależne od korekty DES.
+
+Sprawdzone:
+- 957 testów przeszło w 150,53 s. Testy regresji eksportu i kontekstu modelu potwierdziły błąd przed zmianą oraz poprawkę po niej. Ruff src/tests i kontrola formatowania przeszły.
+- Komplet 1620 porównań wrażliwości, zgodność protokołów i monotoniczność skutków względem dawki. Nowy replay miasta obejmuje 10 292 kursy i nie odrzuca żadnego; oba pokazy 179 mają po 246 kursów w wariancie, bez przedwczesnych startów.
+- Obejrzano nowe figury wrażliwości i rezerwy. Smoke nowej linii ukończył wszystkie trzy doby.
+
+Otwarte / dalej:
+- Pełna nowa linia i ponowne miejskie porównanie obiegów pracują dalej. Do odbioru pozostają Play, konsola i liczniki Unity, historyczne skany oraz stabilność ciężkiego ogona. [Stan przeliczeń](results/PRZELICZENIE_STARTOW_DES.md).
+
+## 2026-11-11 - ukończenie nowych dopasowań i ocena poza kalibracją
+
+**Kto:** Kacper Lipiec
+**Commity:** wcześniejsze etapy `e7c08753`, `ab682c5c`, `ec3929f1`; nowa ocena i publikacja w commicie o tytule `(feat) oceń ponownie dopasowany DES na odłożonych dniach`.
+
+Zrobione:
+- Ukończono 51 partii bez nieudanych dopasowań. Nowy rejestr ma 148 indywidualnych dopasowań i obejmuje 99,94% poprawnych przyjazdów treningowych. Dziesięć linii ma za małą próbę, a dwie nie mają poprawnych przyjazdów; korzystają z nowych parametrów grupowych. Zapisano [pokrycie](benchmarks/scheduled-refit-coverage.json).
+- Porównano nowy DES, wariant bez wspólnych zakłóceń, rozkład, AR i model empiryczny na tych samych 704 844 przyjazdach z 28-30.10 i 3-4.11.2026. Ponownie użyto zweryfikowanej kontroli starszych parametrów. [Wyniki](results/POROWNANIE_MODELI_CALEJ_SIECI.md).
+- Odtworzono walidację korytarza na 6, 8 i 14.10 oraz weekendach 10 i 11.10, bez użycia tych dni do kalibracji. Nowe tabele i figury trafiły do istniejącego sprawozdania; zaktualizowano sekcję porównania modeli w materiale na spotkanie.
+
+Decyzje:
+- Zachowujemy konfigurację wybraną według treningu. Pełny refit miał MAE 312,3 s, czyli praktycznie tyle co rozkład (312,4 s), ale o 4,9 s więcej niż stary model po samym dodaniu czekania. Dni oceny nie służą wybieraniu nowych parametrów.
+- DES bez wspólnych zakłóceń uzyskał MAE 298,7 s; oba warianty DES nadal zaniżają duże odchylenia. Przedziały różnic opisują tylko pięć badanych dób i nie obejmują niepewności kalibracji.
+
+Sprawdzone:
+- 953 testy projektu przeszły (381,32 s), w tym dziesięć testów nowej oceny. Ruff src/tests i kontrola formatowania produkcyjnego kodu oraz zmienionych testów przeszły.
+- Zgodność manifestów, identyczne próby i ziarna, brak przedwczesnych startów we wszystkich 514 370 początkach kursów każdego z nowych wariantów. Obejrzano nowy wykres.
+- Istniejący main.tex skompilowano Tectonic. Wbudowany kompilator nadal odmawia odczytu figur przez ../figures; lokalny kompilator tego samego dokumentu działa.
+
+Otwarte / dalej:
+- Przeliczenie scenariuszy, korelacji, zapasu na pętlach, replayów i eksportów Unity. Starsze wyniki pozostają oznaczone jako historyczne; [pełna lista](results/PRZELICZENIE_STARTOW_DES.md).
+
+## 2026-11-11 - nowe warstwy DES, prognozy odłożonych linii i kontrola reguły startu
+
+**Kto:** Kacper Lipiec
+**Commity:** `e7c08753`, `ab682c5c`.
+
+Zrobione:
+- Ukończono nowe dopasowania grupowe po 96 prób. Wybrano seed 1318, próbę 49, według celu treningowego 2,9379. Nowe warstwy oraz sześć wspólnie dopasowanych linii zapisano osobno w configs/calib/scheduled-start-v2/.
+- Zamrożono nowe prognozy 123, 138, 139, 194, 494 i 704 przed ich lokalnym dopasowaniem. Sprawdzono 27 720 początków kursów, wszystkie bez odjazdu przed czasem. Uruchomiono 152 pozostałe linie w 51 partiach, z trwałym postępem i ponowieniami.
+- Po korekcie początkowych odjazdów przygotowano ponowne dopasowanie parametrów i przeliczenie wyników. [Stan prac](results/PRZELICZENIE_STARTOW_DES.md).
+
+Decyzje:
+- Wyniki publikujemy dla ponownie dopasowanego modelu i oceniamy na odłożonych dobach.
+- Dokładna zgodność rzeczywistych skrótów treningu ma pierwszeństwo przed odziedziczonym znacznikiem parent_training_identity. Pozostawiono dotychczasową obsługę zgodnego rodzica dla historycznego rozszerzania wsparcia. Pozwoliło to opublikować dziewięć gotowych fitów bez ponownego liczenia.
+- Retry statusów failed korzysta z istniejącego warm-startu i budżetu 48 prób, wyłącznie na nowych parametrach i danych calib. Awaria całej partii wymaga najpierw zwykłego wznowienia. Stare migawki pozostają niezmienne.
+
+Sprawdzone:
+- Pełny zestaw: 943 testy przeszły (314,32 s). Nowe testy najpierw odtworzyły błędy kontroli pochodzenia, brak trybu retry i pozostawianie błędnego statusu running, a następnie potwierdziły poprawki. Ruff i formatowanie src oraz zmienionych testów są czyste.
+- Przegląd niezależny nie znalazł błędu w kontroli par; wskazany brak retry uzupełniono testowaną ścieżką. Zweryfikowano komplet pięciu partycji kontroli i identyczny historyczny punkt odniesienia. Obraz obejrzano po wygenerowaniu.
+- Zachowano dokładny runtime kontroli i odtworzono z niego identyczny SHA agregatu po korekcie modułu publikacji. Nowe warstwy, prognozy i dopasowania mają przypięte manifesty.
+
+Otwarte / dalej:
+- Dokończyć kolejkę wszystkich linii i retry, wykonać ocenę nowych parametrów, przeliczyć zależne scenariusze i eksporty Unity. Do tego czasu główne historyczne tabele w sprawozdaniu i materiale pozostają oznaczone do aktualizacji. Punkt kontrolny: 42 zaakceptowane linie, 12/51 partii, 65,5% zdarzeń treningowych; kolejka działa dalej.
+
+## 2026-11-11 - czekanie na początku kursu i ponowne dopasowanie DES
+
+**Kto:** Kacper Lipiec
+**Commity:** `21a0a2a6`.
+
+Zrobione:
+- Ujednolicono zakaz przedwczesnego odjazdu na pierwszym przystanku w sześciu silnikach i dwóch algorytmach scenariuszy: siatce C4 oraz ścieżce kaskady. Reguła obejmuje korzenie obiegów, następców i granice zakresu; pozostawia przystanki pośrednie bez nowego wyrównywania do rozkładu.
+- Zapisano [audyt zależności i stan przeliczeń](results/PRZELICZENIE_STARTOW_DES.md) oraz [plan](superpowers/plans/2026-11-11-starty-des-refit.md). Starsze raporty DES oznaczono jako historyczne; ranking GPS i planowe porównanie podróży pozostają niezależne od poprawki.
+- Przygotowano nową migawkę treningową, zamrożony kod i manifest przyszłej oceny. Ukończono 128 prób wspólnego fitu korytarza, ponowiono kontrolę interakcji i uruchomiono dwa dopasowania grupowe. Pozostałe linie i oceny pozostają do przeliczenia.
+
+Decyzje:
+- Nowy wariant `scheduled-start-v2` jest domyślny. Jawne false służy odtworzeniu historii. Kalibracja nowej migawki używa również minimum jazdy 1 s, zgodnego z ocenianym wariantem chronologicznym.
+- Zachowano pięć dni treningowych 05/07/09/12/13.10 oraz osobne dni oceny 28-30.10 i 03-04.11. Parametry startowe pochodzą z poprzedniego rejestru, ale nie kopiujemy starego fitu jako nowego wyniku. W 128 próbach najlepszy pozostał punkt startowy z celem 2,6726; nie stwierdzono poprawy celu w tym budżecie.
+- Kontrola interakcji na nowym modelu nie przekroczyła istniejącego progu materialnej poprawy 2%, co pozwoliło przejść do fitu grup. Nie przenoszono dawnej decyzji do nowego wariantu.
+
+Sprawdzone:
+- Testy najpierw odtworzyły wczesne starty, a następnie potwierdziły poprawkę; 29 nowych przypadków sprawdza silniki i konfigurację. Testy siatki i kaskady porównują obie wersje reguły z pełnym rozwiązaniem, a test eksportu pokazu 179 potwierdził i następnie wykluczył regresję nazwy wariantu.
+- Przeszedł pełny zestaw 929 testów projektu (170,33 s) oraz osobno nowy test niezmienności manifestu oceny. Ruff src/tests oraz kontrola formatowania src i zmienianych testów są czyste.
+- Zweryfikowano SHA nowych wejść i kodu. Osiem modułów sim zamrożonego workera jest identycznych z poprawionymi źródłami; wszystkie 51 408 kursów treningowych mają zerowy planowy postój początkowy. Osobny test zabezpiecza manifest oceny przed podmianą przy wznowieniu.
+- Lokalna kompilacja tego samego docs/raport/main.tex przez Tectonic zakończyła się poprawnie; wbudowany kompilator odmówił dostępu do istniejących figur w katalogu nadrzędnym.
+
+Otwarte / dalej:
+- Dokończyć fit grup, odtworzyć zamrożenie leave-line-out, ponownie dopasować pozostałe linie, przeliczyć walidację i scenariusze, a następnie zastąpić liczby i eksporty w sprawozdaniu, materiale i Unity. Szczegółowe punkty odbioru pozostają otwarte w raporcie; PR po zakończeniu uzgodnionego zakresu.
+
+## 2026-11-11 - początki kursów i oryginalne obiegi 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) sprawdź czekanie na początkach kursów 301`.
+
+Zrobione:
+- Porównano GPS i DES na 229 początkowych odjazdach, 6197 przyjazdach i 218 kursach z obydwoma końcami w dobach 20.10, 27.10 i 06.11. Wykonano 630 przebiegów siedmiu wariantów. Czekanie poprawiło MAE początkowego odjazdu z 242,3 do 205,0 s. [Wyniki i odtworzenie](results/STARTY_301.md).
+
+Decyzje:
+- Reguła czekania jest opcjonalna i domyślnie wyłączona. W oryginalnych obiegach większy zapas materializujemy przez przesunięcie kolejnych kursów, z osobną oceną spóźnienia do nowego planu i faktycznej godziny przyjazdu.
+
+Sprawdzone:
+- Dwa nowe testy najpierw wykazały brak funkcjonalności, a po zmianie przeszły. Łącznie przeszło 146 testów silnika i powiązanych mechanizmów. Przegląd poprawności nie zgłosił ustaleń. Kontrole obejmują zgodność wspólnej próby, zachowanie historycznych wyników, oryginalnych obiegów, chronologii i kompletności wszystkich replikacji.
+
+Otwarte / dalej:
+- Pozostaje średni błąd początkowego odjazdu ze znakiem -162,1 s oraz duży błąd przyrostu podczas kursu. Ponowne dopasowanie i końcowa ocena po zamrożeniu danych wymagają osobnej pracy.
+
+## 2026-11-11 - pilotaż zapasu i skrócenia jazdy na 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) porównaj zapas i skrócenie jazdy na linii 301`.
+
+Zrobione:
+- Osiem wariantów na dobach 20.10, 27.10 i 06.11, po 30 sparowanych powtórzeń. Łącznie 720 przebiegów. Wariant +8 min poprawił średnie spóźnienie o 13,2 s względem oryginalnych obiegów przy wzroście zajęcia pojazdów o 17,1 h na dobę. [Raport, źródła i odtworzenie](results/PILOT_301.md).
+
+Decyzje:
+- Większy zapas realizujemy przy zachowaniu godzin przez ponowny przydział pojazdów z kontrolą terminali. Wydzielono efekt samego przydziału, który istotnie pogarszał punkt odniesienia. Skrócenie jazdy dotyczy trzech wybranych odcinków 301 między 15:00 a 19:00.
+
+Sprawdzone:
+- Tożsamość zerowego usprawnienia, lokalność zmiany szumu, minimum jazdy 1 s i zachowanie rozkładu. Przeszło 16 testów przydziału pojazdów, przenoszenia losowań i chronologii. Kontrolowano komplet każdej partycji i obejrzano wykres.
+
+Otwarte / dalej:
+- Model często przewiduje odjazdy ponad minutę przed czasem. Ocena na tych samych obserwowanych kursach i kontrola startów poprzedzają wnioski o wdrożeniu interwencji.
+
+## 2026-11-11 - mapa analizowanych linii i odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) zaznacz analizowane linie i odcinki na mapie`.
+
+Zrobione:
+- Do raportu rankingu dodano przebiegi 301, 204 i 307, granicę Krakowa i pięć numerowanych par przystanków ze zbliżeniami.
+
+Decyzje:
+- Mapa wykorzystuje geometrię GTFS z 28.10.2026 i istniejący lokalny podkład OSM. Numery są wspólne dla mapy i tabeli przyrostów. Strzałki łączą przystanki w badanym kierunku.
+
+Sprawdzone:
+- Zweryfikowano źródło GTFS i obecność każdej pary w aktywnych kursach wskazanej linii. Obejrzano mapę i zapisano sumy kontrolne źródeł oraz figury w `docs/benchmarks/gps-delay-map.json`.
+
+Otwarte / dalej:
+- Dojazdy do pętli wskazane w raporcie nadal wymagają dokładniejszego sprawdzenia.
+
+## 2026-11-11 - ranking i rozpoznanie spóźnień w GPS
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przeanalizuj linie z największym spóźnieniem GPS`.
+
+Zrobione:
+- Na dobach 28-30.10 i 03-04.11 wyznaczono ranking 146 linii spełniających minimum 100 kanonicznych przyjazdów w co najmniej trzech dobach. Przeanalizowano pory dnia, początki i końce kursów oraz przyrosty na odcinkach pierwszej trójki. Dane, wykres i komenda odtworzenia są w [raporcie](results/RANKING_OPOZNIEN_GPS.md).
+
+Decyzje:
+- Ranking wykorzystuje średnią dobowych średnich dodatniej części opóźnienia. Kanonizacja i wykluczenie kursów przypisanych do kilku pojazdów zmieniły czołówkę z 125/301/204 na 301/204/307. Kolejność jest opisowa dla wybranej próby.
+
+Sprawdzone:
+- Zweryfikowano źródła GTFS i zdarzeń, zgodność liczebności, filtrowanie opóźnień oraz wrażliwość na obserwacje ponad godzinę. Obejrzano wykres. Dwa największe lokalne przyrosty dla 204 i 307 dotyczą przyjazdu końcowego.
+
+Otwarte / dalej:
+- Przed interwencją sprawdzić dojazdy do pętli 204 i 307 i wybrać osobne doby do jej oceny.
+
 ## 2026-11-10 - rozszerzone porównanie modeli przyjazdów (M6)
 
 **Kto:** Kacper Lipiec
@@ -40,7 +409,7 @@ Zrobione:
 - Porównano rozkład, AR, model empiryczny i trzy konfiguracje DES na 704 844 przyjazdach GPS z 28-30.10 i 03-04.11.2026. Uzupełniono materiał dla prowadzącego, konspekt i szkic sprawozdania.
 
 Decyzje:
-- Użyto istniejącego rejestru 146 dopasowań, który pokrywa 99,71% przyjazdów treningowych w aktywnej sieci. Rejestr 27 dopasowań porównano z nim w tym samym silniku chronologicznym. Pełny DES zwiększył MAE z 316,6 do 320,8 s. [Metoda i polecenia odtworzenia](results/POROWNANIE_MODELI_CALEJ_SIECI.md).
+- Rozszerzono rejestr indywidualnych dopasowań. Po późniejszej korekcie początkowych odjazdów model dopasowano ponownie; [bieżące wyniki](results/POROWNANIE_MODELI_CALEJ_SIECI.md) dotyczą aktualnego rejestru.
 
 Sprawdzone:
 - Zgodność liczebności, MAE i P90 rozkładu i dwóch wariantów DES z wcześniejszą walidacją na tych samych dobach. Ruff oraz 21 testów walidacji przeszły. Sprawdzono wykres i kompilację sprawozdania.

@@ -1,5 +1,7 @@
 # M5 #33 - ocena chronologicznego baseline C1
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 Zakończono osobną ocenę C1 zgodnie z [protokołem](../experiments/M5_33_BASELINE_CHRONO.md). To baseline przy oryginalnym zapasie x1, bez szoku, bez kalibracji i bez pełnego skanu. Historyczny smoke pozostaje zachowany; C1 nie zastępuje aktywnego rejestru.
 
 ## Wykonanie i poprawność czasowa

@@ -1,5 +1,7 @@
 # M5 #33 - sparowany smoke C2 z zakłóceniem
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 ## Zakres
 
 Wykonano [zamrożony protokół smoke C2](../experiments/M5_33_C2_SMOKE.md): trzy dni 06/08/14.10.2026, city i network27, trzy odcinki źródłowe 194/494/179, wszystkie osiem mnożników rzeczywistej rezerwy oraz A=0/300 s. To 18 jednostek dnia/zakresu/źródła i 288 logicznych realizacji. N=1 na dzień jest diagnostyką, bez CI i bez oszacowania progu. Plany C2 i ich duży koszt opisuje [audyt rozkładów](M5_33_ROZKLAD_C2.md).

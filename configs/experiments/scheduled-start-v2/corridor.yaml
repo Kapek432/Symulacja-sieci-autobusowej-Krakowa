@@ -1,0 +1,72 @@
+experiment:
+  model_revision: scheduled-start-v2
+  reference_run_sha256: 65f3759004aa831bd881a1fe8cf9de0a8429a8ff80e3bdae5713bc151cb18fa2
+  evaluation_snapshot_sha256: 0b09ecbaf986d2a022f437ffaf8dfbd1e69b060acdb5c048e5019c640d559d40
+validation:
+  block_min_windows: 5
+  bootstrap_resamples: 1000
+  bootstrap_seed: 1421
+  calibration_days:
+  - '2026-10-05'
+  - '2026-10-07'
+  - '2026-10-09'
+  - '2026-10-12'
+  - '2026-10-13'
+  cohorts:
+    valid:
+    - '2026-10-06'
+    - '2026-10-08'
+    - '2026-10-14'
+    out_of_time: []
+    weekend:
+    - '2026-10-10'
+    - '2026-10-11'
+    special: []
+  confidence: 0.95
+  control_frequency_tolerance: 0.2
+  controls_per_pair: 5
+  coverage_target: 0.5
+  excluded_routes:
+  - '123'
+  - '138'
+  - '139'
+  - '194'
+  - '494'
+  - '704'
+  interaction_artifact: null
+  min_n: 10
+  min_training_n: 30
+  model_mode: temporal_route
+  routes:
+  - '179'
+  - '169'
+  - '174'
+  - '173'
+  - '144'
+  - '124'
+  schema_version: 1
+  seeds:
+  - 404
+  - 505
+  - 606
+  - 707
+  - 808
+  - 909
+  - 1010
+  - 1111
+  - 1212
+  - 1313
+  shared_pairs_limit: 10
+  variants:
+  - m3
+  - schedule
+  - ar
+  - empirical
+  - no_chains
+  - no_u
+  - no_day_effect
+  - no_cross_route_blocks
+  - no_interactions
+  - m3_known_day
+  window_s: 7200
+  workers: 3

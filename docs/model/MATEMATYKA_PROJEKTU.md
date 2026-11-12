@@ -491,7 +491,7 @@ Kod: [`chronological_increment`](../../src/krakbus/sim/model.py#L10). Historia d
 
 ### Wyprowadzenie z najwcześniejszej gotowości autobusu
 
-Niech poprzedni kurs kończy się z opóźnieniem $D^{end}_{i-1}$, a planowana przerwa przed nowym kursem wynosi $L_i$. Autobus musi odpocząć lub obrócić się przez minimum $l_{min,r}$. Najwcześniejszy moment gotowości względem rozkładowego startu nowego kursu daje:
+Niech poprzedni kurs kończy się z opóźnieniem $D^{end}_{i-1}$, a planowana przerwa przed nowym kursem wynosi $L_i$. Wymagane minimum $l_{min,r}$ uwzględnia parametr obrotu danej linii oraz pełny planowy postój początkowy: bierzemy większą z tych dwóch wartości. Najwcześniejszy moment gotowości względem rozkładowego startu nowego kursu daje:
 
 $$
  c_i=D^{end}_{i-1}+l_{min,r}-L_i.
@@ -500,12 +500,12 @@ $$
 Drugi składnik, $\delta_i$, opisuje resztkowe opóźnienie startu niewyjaśnione samą gotowością pojazdu:
 
 $$
- \delta_i\sim\mathcal N(\mu_{\delta,r},\sigma_{\delta,r}^2),\qquad D^{start}_i=\max(c_i,\delta_i).
+ \delta_i\sim\mathcal N(\mu_{\delta,r},\sigma_{\delta,r}^2),\qquad D^{start}_i=\max(0,c_i,\delta_i).
 $$
 
-Maksimum mówi, że autobus nie może rozpocząć wcześniej niż pozwala każdy z tych dwóch warunków. Nie dodajemy ich do siebie: gotowość i resztkowy start są dwiema konkurującymi dolnymi granicami.
+Maksimum uwzględnia trzy dolne granice: godzinę rozkładową, gotowość pojazdu i losową resztę. Każdy kurs, również pierwszy w obiegu albo za uciętym poprzednikiem, rozpoczyna się najwcześniej według rozkładu. Na przystankach pośrednich nie dodajemy wyrównywania. W nowym wariancie wszystkie silniki zachowują dostępność pojazdu i pełny planowy postój początkowy.
 
-Kod: [`loop_departure`](../../src/krakbus/sim/model.py#L68), [`trip_l_min`](../../src/krakbus/sim/model.py#L90).
+Kod: [`scheduled_start`](../../src/krakbus/sim/model.py#L114) nakłada granicę rozkładową; [`loop_departure`](../../src/krakbus/sim/model.py#L68) wyznacza gotowość i losową resztę; [`trip_l_min`](../../src/krakbus/sim/model.py#L90).
 
 ### Przykłady pochłaniania i przenoszenia
 
@@ -515,16 +515,16 @@ Przykład 2: ten sam autobus kończy 420 s po czasie. Wtedy $c=420+60-300=180$ s
 
 Przykład 3: zapas rozkładowy wynosi tylko 40 s przy $l_{min}=60$ s. Nawet zakończenie poprzednika punktualnie daje $c=20$ s. Założone minimum postoju samo wymusza co najmniej 20 s opóźnienia nowego startu. Dlatego $l_{min}$ nie jest abstrakcyjnym „parametrem kary”: ma konkretną interpretację czasową.
 
-Model dopuszcza ujemny start, jeśli obie dolne granice są ujemne. Nie ma w tej regule dodatkowego `max(...,0)`. Nie powinniśmy opisywać go jako modelu bezwzględnie zakazującego wcześniejszych odjazdów.
+Od 11.11.2026 domyślna reguła `not_before_schedule=True` dodaje ograniczenie zerem. Przykładowo przy $c=-60$ s i $\delta=-20$ s autobus czeka do rozkładowego początku, czyli start ma opóźnienie 0 s. Jawne false odtwarza historyczną regułę bez tego ograniczenia. Trwa [ponowne dopasowanie i aktualizacja wyników](../results/PRZELICZENIE_STARTOW_DES.md).
 
 ### Dlaczego wpływ przerwy jest nieliniowy
 
-Dla ustalonego $\delta$ pochodna startu względem końca poprzednika jest równa 1, gdy dominuje $c$, oraz 0, gdy dominuje $\delta$. Na granicy maksimum funkcja ma załamanie. Dodatkowy zapas pomaga tylko tam, gdzie nadal ogranicza nas gotowość pojazdu; po przejściu na gałąź $\delta$ dalsze wydłużanie tej przerwy nie obniża już startu w danej realizacji.
+Dla ustalonego $\delta$ pochodna startu względem końca poprzednika jest równa 1, gdy dominuje $c$, oraz 0, gdy dominuje $\delta$ albo granica 0. Na granicy maksimum funkcja ma załamanie. Dodatkowy zapas pomaga tylko tam, gdzie nadal ogranicza nas gotowość pojazdu; po przejściu na gałąź $\max(0,\delta)$ dalsze wydłużanie tej przerwy nie obniża już startu w danej realizacji.
 
-Wyprowadzenie pomocnicze: jeśli $\delta$ jest normalna, a $c$ ustalone, to przy $z=(c-\mu_\delta)/\sigma_\delta$:
+Wyprowadzenie pomocnicze: jeśli $\delta$ jest normalna, a $c$ ustalone, oznaczmy $b=\max(0,c)$ i $z=(b-\mu_\delta)/\sigma_\delta$:
 
 $$
-\mathbb E[\max(c,\delta)]=c\Phi(z)+\mu_\delta\bigl(1-\Phi(z)\bigr)+\sigma_\delta\varphi(z),\qquad\sigma_\delta>0.
+\mathbb E[\max(0,c,\delta)]=b\Phi(z)+\mu_\delta\bigl(1-\Phi(z)\bigr)+\sigma_\delta\varphi(z),\qquad\sigma_\delta>0.
 $$
 
 $\Phi$ i $\varphi$ są dystrybuantą i gęstością standardowego rozkładu normalnego. Ten wzór wyjaśnia wygładzoną krzywą pochłaniania po wielu losowaniach; silniki obliczają bezpośrednio maksimum konkretnych realizacji, a nie tę wartość oczekiwaną.
@@ -599,7 +599,7 @@ Współdzielone $u$ nadal koreluje wyniki autobusów, lecz po wylosowaniu jest j
 
 Szybki silnik nie jest osobnym uproszczonym modelem. Przy takich samych wejściach, szumie i brzegach ma odtwarzać te same równania co SimPy. Drobne rozbieżności rzędu precyzji zmiennoprzecinkowej mogą wynikać z innej kolejności sumowania, zwłaszcza po dodaniu opóźnienia do dużych sekund epoki.
 
-Kod: [`run_simpy`](../../src/krakbus/sim/engine.py#L19), [`_offsets`](../../src/krakbus/sim/fast.py#L16), [`run_fast`](../../src/krakbus/sim/fast.py#L33). `run_fast` jawnie odrzuca niezerowe $\gamma$.
+Kod: [`run_simpy`](../../src/krakbus/sim/engine.py#L20), [`_offsets`](../../src/krakbus/sim/fast.py#L17), [`run_fast`](../../src/krakbus/sim/fast.py#L34). `run_fast` jawnie odrzuca niezerowe $\gamma$.
 
 ### Seed i wspólne liczby losowe
 
@@ -627,7 +627,7 @@ Ograniczenie chronologii działa **po** tym składniku. Niezerowe $\gamma$ wymag
 
 Wybrany operacyjny model M3 i nowy fit 179 mają $\gamma=0$. Istnienie kodu i diagnostyki interakcji nie oznacza, że aktualne pokazy używają aktywnego sprzężenia odstępów.
 
-Kod: [`run_simpy`](../../src/krakbus/sim/engine.py#L19), [`sim/interactions.py`](../../src/krakbus/sim/interactions.py).
+Kod: [`run_simpy`](../../src/krakbus/sim/engine.py#L20), [`sim/interactions.py`](../../src/krakbus/sim/interactions.py).
 
 ### Osobny wariant z przybliżonym blokowaniem słupka
 

@@ -28,6 +28,7 @@ def route_artifact(
     wrong_days=False,
     parameter_space="route",
     attempt="batch",
+    stale_parent=False,
 ):
     reg = ModelRegistry.load(registry)
     hashes = {**reg.hashes, "global.yaml": "wrong"} if bad_hash else reg.hashes
@@ -66,7 +67,19 @@ def route_artifact(
     training_manifest.write_text(
         json.dumps(
             {
-                "metadata": {"split": {"calib": identity["days"]}},
+                "metadata": {
+                    "split": {"calib": identity["days"]},
+                    **(
+                        {
+                            "parent_training_identity": {
+                                "days": ["old-parent"],
+                                "files": {},
+                            }
+                        }
+                        if stale_parent
+                        else {}
+                    ),
+                },
                 "files": identity["files"],
             }
         )
@@ -178,3 +191,9 @@ def test_fitted_but_unpublished_route_stays_group_only(workspace):
     result = coverage(training(), workspace[1], outcomes).set_index("route_id")
     assert result.loc["B", "status"] == "group_only"
     assert not bool(result.loc["B", "calibrated"])
+
+
+def test_exact_training_identity_overrides_stale_parent_marker(workspace, tmp_path):
+    source = route_artifact(tmp_path, workspace[1], stale_parent=True)
+    registry = build_registry(workspace[1], [source], tmp_path / "published")
+    assert verify_snapshot(registry)["metadata"]["accepted_routes"] == ["A"]

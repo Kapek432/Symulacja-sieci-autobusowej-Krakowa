@@ -1,0 +1,471 @@
+{
+  "arrivals": 55185,
+  "days": [
+    [
+      "valid",
+      [
+        "2026-10-06",
+        "2026-10-08",
+        "2026-10-14"
+      ]
+    ],
+    [
+      "out_of_time",
+      []
+    ],
+    [
+      "weekend",
+      []
+    ],
+    [
+      "special",
+      []
+    ]
+  ],
+  "seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "frozen_predictions_sha256": "9ceb97b910534f2ebec85d7133032e515af1764bf39d37c4a4250c97efb4b8df",
+  "registry_sha256": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae",
+  "sources": {
+    "data/processed/scheduled-start-refit-v1/loo-evaluation-v1/partitions/compare/metrics.parquet": "948ba23c3ea7231486cb5a5a87afe23407ef397be75c44e2d512bd582aaa8044",
+    "data/processed/scheduled-start-refit-v1/loo-evaluation-v1/partitions/compare/summary.parquet": "403c2c4a7ea9bea5e4c3e014c43c9fd9de62fd062cb2e02659ea07a833441a5c",
+    "data/processed/scheduled-start-refit-v1/loo-evaluation-v1/partitions/compare/slopes.parquet": "984482d9b2f120329d4952cf8c24c849e26fa31d28cbe4b00d2b886c0eaaade9",
+    "data/processed/scheduled-start-refit-v1/loo-evaluation-v1/partitions/compare/positions.parquet": "d15c4ebc3e8c345906e470981e0438408bcc557bad1d886b0fddf3d1b04d5c9a",
+    "data/processed/scheduled-start-refit-v1/loo-evaluation-v1/partitions/compare/hours.parquet": "789a72867183d255c5028d9dfcee6bccb6250673c3db5bb451bc657a9e5e5553",
+    "data/processed/scheduled-start-refit-v1/loo-evaluation-v1/partitions/compare/mc.parquet": "692dc4be0d67baeafc577822695d7333dc9bad93d74c9c0c114ee92805efb97a",
+    "data/processed/scheduled-start-refit-v1/loo-evaluation-v1/partitions/compare/loops.parquet": "fab79aa639e935646e12762926121b1d9923d975263c3111dcb2baaeaec24e5f",
+    "data/processed/scheduled-start-refit-v1/loo-post-fit-v1/partitions/compare/metrics.parquet": "c22594e805c5235a07d6a9b50c6b98bffea7ed905de0b5fdcd0e92071bf0eed8",
+    "data/processed/scheduled-start-refit-v1/loo-post-fit-v1/partitions/compare/summary.parquet": "4f8ddfa9e3630212065b4b0fc2ba15f890058695b6c235808a1f49acb5cf7d8f",
+    "data/processed/scheduled-start-refit-v1/loo-post-fit-v1/partitions/compare/slopes.parquet": "1f7429c8746340bd3254b83e401627efe2d31342c88efd1eb36bc4ad72d7022c",
+    "data/processed/scheduled-start-refit-v1/loo-post-fit-v1/partitions/compare/positions.parquet": "396c4cec889ea6b967dae0763f10522e00fa516852cd9143225774105910eb39",
+    "data/processed/scheduled-start-refit-v1/loo-post-fit-v1/partitions/compare/hours.parquet": "7fbe985c3388f16543ba7536b6d24ff1ffb287ee572ee3f5953068ae47122da0",
+    "data/processed/scheduled-start-refit-v1/loo-post-fit-v1/partitions/compare/mc.parquet": "a03db6896dfad536356d0d1c1dc397a48276446730699ebed231690d6d8c66f2",
+    "data/processed/scheduled-start-refit-v1/loo-post-fit-v1/partitions/compare/loops.parquet": "33969d36dfa93dde0f9ab2e7ad6fc84fc6f49a69fe87d3bcd7e6fb12a36abc58"
+  },
+  "run_sha256": {
+    "loo": "a535439174c29ba560f2a8498715f96ed9ae23dbc8d24e1bbbeba10bdbbbff1e",
+    "local": "387621ae22745e1f2a941ec3dc2bd55e70ee1a213456ecd0c37c0e967c13e7fe"
+  },
+  "rmse_s": {
+    "123": {
+      "local": 273.6259108041558,
+      "loo": 276.93764447637835,
+      "schedule": 254.70736756886723
+    },
+    "138": {
+      "local": 367.27116725153525,
+      "loo": 297.12407687169775,
+      "schedule": 345.11820833846167
+    },
+    "139": {
+      "local": 268.7603235699903,
+      "loo": 308.3531319083959,
+      "schedule": 395.3425472948409
+    },
+    "194": {
+      "local": 310.1977685717748,
+      "loo": 332.11951525108225,
+      "schedule": 415.2452952017782
+    },
+    "494": {
+      "local": 299.50868733520207,
+      "loo": 341.94986535374557,
+      "schedule": 392.9639539669259
+    },
+    "704": {
+      "local": 434.41901540417365,
+      "loo": 378.91690041283283,
+      "schedule": 488.16103079338035
+    }
+  },
+  "local_minus_loo": [
+    {
+      "route_id": "123",
+      "metric": "ks_d",
+      "local_minus_loo": -0.11143332166411013,
+      "ci_low": -0.1554639175257731,
+      "ci_high": -0.05576311055763125,
+      "n_days": 3
+    },
+    {
+      "route_id": "123",
+      "metric": "observed_q95_s",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "123",
+      "metric": "observed_successive_course_r",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "123",
+      "metric": "observed_tail_300",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "123",
+      "metric": "rmse_s",
+      "local_minus_loo": -3.3117336722225352,
+      "ci_low": -44.389654303851984,
+      "ci_high": 38.484701722362786,
+      "n_days": 3
+    },
+    {
+      "route_id": "123",
+      "metric": "simulated_q95_s",
+      "local_minus_loo": -114.18655521296007,
+      "ci_low": -125.5218457827832,
+      "ci_high": -107.89004307898313,
+      "n_days": 3
+    },
+    {
+      "route_id": "123",
+      "metric": "simulated_tail_300",
+      "local_minus_loo": -0.13049565425973383,
+      "ci_low": -0.14542955326460483,
+      "ci_high": -0.12259582122595825,
+      "n_days": 3
+    },
+    {
+      "route_id": "123",
+      "metric": "successive_course_r",
+      "local_minus_loo": -0.031397874463901555,
+      "ci_low": -0.04328720077800763,
+      "ci_high": -0.014346601213107157,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "ks_d",
+      "local_minus_loo": 0.002398416642266856,
+      "ci_low": -0.05201042953204338,
+      "ci_high": 0.07936507936507939,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "observed_q95_s",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "observed_successive_course_r",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "observed_tail_300",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "rmse_s",
+      "local_minus_loo": 70.14709037983754,
+      "ci_low": 59.89009739153735,
+      "ci_high": 84.58037985782062,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "simulated_q95_s",
+      "local_minus_loo": 44.29654449978833,
+      "ci_low": 3.6639840388111224,
+      "ci_high": 97.87503195040006,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "simulated_tail_300",
+      "local_minus_loo": -0.01315241008999444,
+      "ci_low": -0.0378787878787879,
+      "ci_high": 0.002812939521800284,
+      "n_days": 3
+    },
+    {
+      "route_id": "138",
+      "metric": "successive_course_r",
+      "local_minus_loo": 0.15081250406294452,
+      "ci_low": 0.1411108768386159,
+      "ci_high": 0.159088162069059,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "ks_d",
+      "local_minus_loo": 0.0576077755025123,
+      "ci_low": 0.005976479660690148,
+      "ci_high": 0.1356862745098038,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "observed_q95_s",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "observed_successive_course_r",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "observed_tail_300",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "rmse_s",
+      "local_minus_loo": -39.59280833840558,
+      "ci_low": -54.00789857876282,
+      "ci_high": -30.69169098893434,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "simulated_q95_s",
+      "local_minus_loo": -62.111096449884144,
+      "ci_low": -104.38501675264081,
+      "ci_high": -4.627908161770847,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "simulated_tail_300",
+      "local_minus_loo": 0.1152696703780295,
+      "ci_low": 0.0989974937343358,
+      "ci_high": 0.13047164811870693,
+      "n_days": 3
+    },
+    {
+      "route_id": "139",
+      "metric": "successive_course_r",
+      "local_minus_loo": 0.12461566757241056,
+      "ci_low": 0.08877639255571357,
+      "ci_high": 0.1432073207337508,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "ks_d",
+      "local_minus_loo": -0.018570438790204796,
+      "ci_low": -0.036639292482627914,
+      "ci_high": 0.010504913588614051,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "observed_q95_s",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "observed_successive_course_r",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "observed_tail_300",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "rmse_s",
+      "local_minus_loo": -21.92174667930747,
+      "ci_low": -58.389411789399446,
+      "ci_high": 25.897767968935455,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "simulated_q95_s",
+      "local_minus_loo": 181.84597967162765,
+      "ci_low": 149.15970045441793,
+      "ci_high": 205.96500978226982,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "simulated_tail_300",
+      "local_minus_loo": 0.04640489863585828,
+      "ci_low": 0.013667683271207487,
+      "ci_high": 0.0676400848620991,
+      "n_days": 3
+    },
+    {
+      "route_id": "194",
+      "metric": "successive_course_r",
+      "local_minus_loo": 0.04251069205237675,
+      "ci_low": 0.008134628877877081,
+      "ci_high": 0.07469158571433987,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "ks_d",
+      "local_minus_loo": -0.049260330186305094,
+      "ci_low": -0.1530704736007251,
+      "ci_high": 0.034955448937628586,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "observed_q95_s",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "observed_successive_course_r",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "observed_tail_300",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "rmse_s",
+      "local_minus_loo": -42.44117801854349,
+      "ci_low": -71.08111301485303,
+      "ci_high": 9.629200226754307,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "simulated_q95_s",
+      "local_minus_loo": 51.3413495455242,
+      "ci_low": -0.35820319031563486,
+      "ci_high": 148.81883850965005,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "simulated_tail_300",
+      "local_minus_loo": -0.14650286103286084,
+      "ci_low": -0.16986520447795295,
+      "ci_high": -0.11103557670518921,
+      "n_days": 3
+    },
+    {
+      "route_id": "494",
+      "metric": "successive_course_r",
+      "local_minus_loo": 0.1213545639398224,
+      "ci_low": 0.058067523599554804,
+      "ci_high": 0.15972674984319346,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "ks_d",
+      "local_minus_loo": 0.08604527772194576,
+      "ci_low": -0.01253194822326642,
+      "ci_high": 0.16345196051797523,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "observed_q95_s",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "observed_successive_course_r",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "observed_tail_300",
+      "local_minus_loo": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "rmse_s",
+      "local_minus_loo": 55.50211499134082,
+      "ci_low": 36.33785478282351,
+      "ci_high": 77.68840803345,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "simulated_q95_s",
+      "local_minus_loo": -260.90181741710376,
+      "ci_low": -269.82318365578857,
+      "ci_high": -245.60450336547493,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "simulated_tail_300",
+      "local_minus_loo": -0.23414795381926953,
+      "ci_low": -0.2667753327900027,
+      "ci_high": -0.21551653062907083,
+      "n_days": 3
+    },
+    {
+      "route_id": "704",
+      "metric": "successive_course_r",
+      "local_minus_loo": 0.1092197170699597,
+      "ci_low": 0.10479469601376512,
+      "ci_high": 0.11684890542993132,
+      "n_days": 3
+    }
+  ],
+  "note": "RMSE of ensemble-mean predictions, then equal weights per day. Same arrival support and three frozen seeds. Three-day intervals are descriptive; no parameter selection on validation."
+}

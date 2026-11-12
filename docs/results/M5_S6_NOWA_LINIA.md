@@ -1,79 +1,68 @@
-# M5/S6 - hipotetyczna linia przez Miasteczko AGH i Arenę
+# Hipotetyczna linia przez Miasteczko AGH i Arenę
 
-Stan: 05.11.2026. Wynik pełnego eksperymentu dla wybranej przez użytkownika trasy Przybyszewskiego - Miasteczko Studenckie AGH - Arena Al. Pokoju. Po 21 przystanków w obu kierunkach, z fragmentów 139/124. [Protokół](../experiments/M5_S6_PROTOKOL.md), [projekt](../superpowers/specs/2026-11-05-s6-agh-arena-design.md), [audyt kandydatów](../audits/S6_MIASTECZKO_ARENA.md). To predykcja warunkowa, nie propozycja zatwierdzona operacyjnie przez organizatora transportu.
+Stan 12.11.2026: pełny eksperyment operacyjny przeliczono po ponownym dopasowaniu DES i dodaniu czekania na początku każdego kursu. Trasa, dni, częstotliwości i sposób porównania kosztów pozostały takie same. [Nowy protokół z przypiętymi źródłami](../../configs/experiments/scheduled-start-v2/new-line.yaml) · [Agregaty i tożsamość źródeł](../benchmarks/scheduled-refit-new-line.json).
 
-## Zakres i ślad wykonania
+Linia łączy Przybyszewskiego, Miasteczko Studenckie AGH i Arenę przy al. Pokoju, po 21 przystanków w obu kierunkach, z odcinków 139 i 124. Jest to hipotetyczna oferta. [Przebieg i ograniczenia uliczne](../audits/S6_ULICE_I_TERMINALE.md) pozostają oddzielne od wyników symulacji.
 
-Kod zgodny z eksperymentem: commit `2e273f3d`. Artefakt lokalny poza Gitem: `data/processed/scenarios/s6-full-v1`. SHA run.json: `f268192dc236401275117a39b6bff73c0cbad3ad7ad07f566cbd5e110e524b21`. Zgodny poprzedzający smoke: s6-smoke-v2. Dni valid: 06/08/14.10.2026, N=30 sparowanych replikacji/dzień, 90 jednostek dzień/replikacja i 1170 logicznych realizacji oferty/modelu (baseline + 3 wzmocnienia + 9 nowych ofert na jednostkę). Źródła, parametry i kod mają SHA w run.json; wszystkie partycje zweryfikowane. Maksymalna różnica oryginalnych trajektorii: 0 s.
+## Zakres porównania
 
-Model: C1, gamma=0 i min_travel_s=1. Nowa linia otrzymuje parametry przeniesione z frequent, z wrażliwością na całe lokalne zestawy 139 i 124; bez nowego fitu i bez promocji rejestru. Oryginalne kursy i bloki są zachowane. Czasy planu pochodzą wyłącznie z calib, geometria jest decyzją projektową według wzorców 14.10. Dwie krawędzie powrotu mają plan tylko 13.10 w calib; nie opisujemy tego jako stabilnego pięciodniowego pokrycia.
+Oceniliśmy 6, 8 i 14 października 2026 r., po 30 sparowanych powtórzeń na dobę. Każda jednostka dzień-powtórzenie obejmuje dotychczasową ofertę, trzy wzmocnienia 139/124 i dziewięć wariantów nowej linii: częstotliwości 10, 15 i 20 min oraz trzy zestawy pożyczonych parametrów. Łącznie to 1170 logicznych realizacji. Model nowej linii korzysta z parametrów grupy częstych linii; osobno sprawdzamy przeniesienie całych lokalnych zestawów 139 i 124. Nowa linia nie ma własnych obserwacji ani dopasowania.
 
-## Koszt nowej oferty i kontroli
+Obiegi nowych autobusów są osobne. Przy braku interakcji między pojazdami dodanie oferty powinno zachować trajektorie oryginalnych kursów. Maksymalna różnica wyniosła 0 s, co potwierdza tę kontrolę wykonania. Nie jest to dowód korzystnego wpływu nowej linii na pozostały ruch. Wszystkie partycje przeszły kontrolę sum. Dwie krawędzie trasy powrotnej mają plan tylko z 13 października w danych treningowych, co ogranicza pokrycie źródeł.
 
-W trzech dniach audytu wybrane koszty dodatkowych planów są takie same. Rachunek obejmuje zajęcie od pierwszego odjazdu do ostatniego przyjazdu bloku, z przerwami między kursami, bez dojazdów z/do zajezdni i rezerwy poza blokiem. Wzmocnienia dobrano przed wynikami, minimalizując różnicę kosztu w zamrożonej siatce.
+## Koszt oferty
 
-- Co 10 min: nowa linia 144 kursów, 10 bloków, szczyt 10 pojazdów i 118.2500 dodatkowych zajętych pojazdogodzin/dzień. Wzmocnienie: 109 kursów, 12 bloków, szczyt 11, 117.4333 h, niedopasowanie 0.691%.
-- Co 15 min: nowa linia 96 kursów, 7 bloków, szczyt 7 pojazdów i 82.3917 dodatkowych zajętych pojazdogodzin/dzień. Wzmocnienie: 69 kursów, 9 bloków, szczyt 8, 82.8583 h, niedopasowanie 0.566%.
-- Co 20 min: nowa linia 72 kursów, 6 bloków, szczyt 6 pojazdów i 69.9500 dodatkowych zajętych pojazdogodzin/dzień. Wzmocnienie: 56 kursów, 8 bloków, szczyt 7, 71.0583 h, niedopasowanie 1.584%.
+Koszt liczymy od pierwszego odjazdu do ostatniego przyjazdu bloku, razem z przerwami między kursami. Nie obejmuje dojazdu z zajezdni, powrotu ani rezerwy poza blokiem. Wyniki planowego kosztu są takie same jak we wcześniejszej wersji.
 
-Wszystkie 9 par planów spełnia tolerancję 5%, ale nie są to oferty o identycznej liczbie kursów lub pojazdów. Liczba bloków wynika z algorytmu zachłannego, nie jest dowodem matematycznie minimalnej floty.
+| Odjazdy nowej linii | Kursy nowej linii | Bloki nowej linii | Dodatkowe pojazdogodziny nowej linii [h/dobę] | Dodatkowe pojazdogodziny wzmocnienia 139/124 [h/dobę] |
+| --- | ---: | ---: | ---: | ---: |
+| Co 10 min | 144 | 10 | 118,25 | 117,43 |
+| Co 15 min | 96 | 7 | 82,39 | 82,86 |
+| Co 20 min | 72 | 6 | 69,95 | 71,06 |
 
-![Koszt dodatkowej oferty](../figures/s6/koszt-oferty.png)
+Wszystkie dziewięć par planów spełniło tolerancję kosztu 5%. Liczba bloków pochodzi z algorytmu zachłannego i nie dowodzi minimalnej możliwej floty. Dobór wzmocnień wykonano przed odczytaniem skutków DES.
 
-## Bezpośrednia relacja Miasteczko-Arena
+![Koszt dodatkowej oferty](../figures/s6/scheduled-start-v2/koszt-oferty.png)
 
-Podstawowy wariant: odjazdy co 15 min, model frequent. Poniższe wartości najpierw uśredniają replikacje w dniu, potem równo ważą trzy dni. Liczebności odnoszą się do odjazdów na źródle relacji, więc opóźnienia i granica 19:00 mogą zmienić liczbę względem planu terminalowego.
+## Regularność bezpośredniej relacji
 
-- Miasteczko AGH do Areny: baseline ma średnio 0.00 bezpośrednich odjazdów w oknie 7-19; nowa linia 47.98. W nowej oferty wynosi 7.750 min, CV 0.1599, a pokrycie pełnych odstępów 11.815 h. Przy braku baseline nie wyznaczamy różnicy W.
-- Arena do Miasteczka AGH: baseline ma średnio 0.00 bezpośrednich odjazdów w oknie 7-19; nowa linia 47.52. W nowej oferty wynosi 7.559 min, CV 0.0808, a pokrycie pełnych odstępów 11.624 h. Przy braku baseline nie wyznaczamy różnicy W.
+Poniżej pokazujemy nową linię co 15 min z parametrami grupy częstych linii. Najpierw uśredniamy powtórzenia w dobie, potem równo ważymy trzy doby. Wskaźnik W = sum(h²)/(2 sum(h)) opisuje oczekiwanie przy równomiernym pojawianiu się pasażerów w pokryciu pełnych odstępów. Nie obejmuje końców całego okna 7:00-19:00 i nie jest czasem podróży od drzwi do drzwi.
 
-W = sum(h²)/(2 sum(h)) opisuje oczekiwanie w pokryciu pełnych odstępów. Nie jest dokładną średnią oczekiwania dla wszystkich przyjść przez całe 12 godzin. Brak bezpośredniej oferty pozostaje NaN, nie W=0. Nie wnioskujemy z tego o braku alternatyw tramwajowych lub przesiadkowych.
+| Relacja | Średnia liczba odjazdów w oknie | W [min] | CV odstępów | Pokrycie pełnych odstępów [h] |
+| --- | ---: | ---: | ---: | ---: |
+| Miasteczko AGH -> Arena | 48,0 | 7,726 | 0,1550 | 11,810 |
+| Arena -> Miasteczko AGH | 48,0 | 7,519 | 0,0361 | 11,753 |
 
-![Wrażliwość oczekiwania nowej oferty](../figures/s6/oczekiwanie-nowej-linii.png)
+Obowiązująca oferta autobusowa nie ma bezpośredniego kursu łączącego obie końcówki tych relacji. W tej mierze brak bezpośredniej oferty pozostaje brakiem wyniku, a nie zerowym oczekiwaniem. Alternatywy z tramwajem, dojściami i przesiadkami oceniamy osobno w [porównaniu planowych podróży](../audits/S83_WYNIKI.md), które nie zależy od tej zmiany DES.
 
-## Wspólne podrelacje - porównanie względem baseline
+![Oczekiwanie przy trzech częstotliwościach i trzech przenoszonych zestawach parametrów](../figures/s6/scheduled-start-v2/oczekiwanie-nowej-linii.png)
 
-Różnice dla podstawowego odstępu 15 min i modelu frequent. 95% CI z 1000 bootstrapów całych sparowanych replikacji, z równą wagą dni. Ujemna wartość oznacza spadek wskaźnika W. CI opisują losowość replikacji przy stałych dniach i modelach, nie niepewność doboru dni lub transferu parametrów. Różnic efektów dwóch interwencji nie traktujemy automatycznie jako osobnego przetestowanego kontrastu.
+## Wspólne fragmenty tras
 
-- Miasteczko-Plac, nowa linia: różnica W -67.134 s, 95% CI [-69.029, -65.304] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
-- Miasteczko-Plac, wzmocnienie 139/124: różnica W -39.398 s, 95% CI [-40.367, -38.423] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
-- Plac-Arena, nowa linia: różnica W -220.267 s, 95% CI [-222.683, -217.755] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
-- Plac-Arena, wzmocnienie 139/124: różnica W -88.763 s, 95% CI [-90.107, -87.452] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
-- Arena-Plac, nowa linia: różnica W -241.288 s, 95% CI [-242.372, -240.316] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
-- Arena-Plac, wzmocnienie 139/124: różnica W -88.637 s, 95% CI [-89.651, -87.499] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
-- Plac-Miasteczko, nowa linia: różnica W -111.216 s, 95% CI [-114.121, -108.286] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
-- Plac-Miasteczko, wzmocnienie 139/124: różnica W -69.547 s, 95% CI [-71.338, -67.668] s względem baseline. W dotyczy pełnych odstępów we własnym pokryciu, nie całkowitego czasu podróży.
+Na odcinkach obsługiwanych już przez 139 lub 124 porównujemy spadek W względem dotychczasowej oferty. Tabela dotyczy taktu 15 min i parametrów grupy częstych linii. Przedziały 95% powstały z 1000 losowań całych sparowanych powtórzeń, z równymi wagami dób. Opisują losowość symulacji przy ustalonych dniach i modelach, bez niepewności transferu parametrów.
 
-![Zmiana W na wspólnych relacjach](../figures/s6/wspolne-relacje.png)
+| Relacja | Nowa linia: spadek W [s] | Wzmocnienie: spadek W [s] |
+| --- | ---: | ---: |
+| Miasteczko AGH -> Plac Inwalidów | 76,1 [73,9; 78,4] | 40,6 [39,5; 41,9] |
+| Plac Inwalidów -> Arena | 223,3 [221,2; 225,3] | 88,8 [87,4; 90,1] |
+| Arena -> Plac Inwalidów | 242,7 [241,8; 243,6] | 88,7 [87,6; 89,7] |
+| Plac Inwalidów -> Miasteczko AGH | 114,5 [111,3; 117,3] | 78,7 [77,1; 80,3] |
 
-Nowa linia daje większe oszacowane spadki W w czterech badanych podrelacjach. Wzmocnienie pełnych linii dostarcza także ofertę poza tym zestawem relacji. Ocena globalna wymaga ich uwzględnienia oraz modelu popytu i przesiadek.
+![Spadek wskaźnika oczekiwania na wspólnych fragmentach tras](../figures/s6/scheduled-start-v2/wspolne-relacje.png)
 
-## Niezawodność nowej linii
+Nowa linia dała większy oszacowany spadek W na tych czterech relacjach. Wzmocnienie zapewnia też dodatkową ofertę poza nimi, dlatego ten wynik nie stanowi porównania korzyści całej sieci ani opłacalności. Różnica dwóch skutków względem kontroli nie jest tu osobno testowanym kontrastem między interwencjami.
 
-Opisowe średnie z realizacji podstawowej oferty, według przenoszonego modelu. Rozrzut oznacza średnie odchylenie standardowe zdarzeń wewnątrz realizacji, nie błąd średniej ani CI. Opóźnienia odnoszą się do własnego planu nowej linii.
+## Wrażliwość na przenoszone parametry
 
-- Zestaw 124: średnie opóźnienie 194.109 s, średni rozrzut wewnątrz realizacji 237.043 s, średni czas kursu 43.286 min.
-- Zestaw 139: średnie opóźnienie 79.611 s, średni rozrzut wewnątrz realizacji 251.423 s, średni czas kursu 42.450 min.
-- Zestaw frequent: średnie opóźnienie 188.098 s, średni rozrzut wewnątrz realizacji 228.410 s, średni czas kursu 43.280 min.
+Dla nowej linii co 15 min średnie opóźnienie względem jej własnego planu wyniosło 185,2 s przy parametrach grupy częstych linii, 195,3 s przy zestawie 124 i 235,9 s przy zestawie 139. Średni czas kursu wyniósł odpowiednio 43,23, 43,29 i 45,49 min. To predykcje zależne od pożyczonego modelu, a nie pomiary nieistniejącej linii. Bez popytu, pojemności, wyboru trasy i modelu korków nie wyznaczamy liczby pasażerów ani zatwierdzenia operacyjnego.
 
-Pełne zestawienia według częstotliwości i modelu: report/absolute-offer.csv, report/paired-summary.csv oraz report/route-summary.csv w artefakcie. Statystyki zrealizowanych czasów odcinków i kursów są utrwalone w routes.parquet każdej replikacji, razem ze statystykami opóźnień; audyt chronologii jest w audit.parquet.
+## Odtworzenie
 
-## Wnioski i granice
+Artefakt: data/processed/scheduled-start-refit-v1/new-line-full-v1, SHA run.json: `5538d168fbd9ec794b72c2424e9c24be0eb6002ccf3956e2c681976d2a313f11`. Poprzedza go zgodny smoke w new-line-smoke-v1. Kod tego przebiegu zachowano w new-line-runtime. Późniejsze poprawki zabezpieczeń wersji wejść i początkowego postoju nie zmieniają tych wyników; [kontrola 45 migawek](../benchmarks/scheduled-refit-initial-dwell.json) potwierdziła zerowy planowy postój początkowy we wszystkich użytych sieciach.
 
-Eksperyment rozdziela dwie kwestie: koszt utworzenia bezpośredniej relacji oraz zmianę regularności na odcinkach mających już ofertę. Wzmocnienie istniejących linii jest kontrolą kosztową, a nie pełnym zamiennikiem bezpośredniego kursu. Nowe połączenie musi uzasadniać znaczące dodatkowe zasoby, których rachunek pokazujemy jawnie.
+```bash
+PYTHONPATH=data/processed/scheduled-start-refit-v1/new-line-runtime/src uv run python -m krakbus.scenarios.new_line_report --output data/processed/scheduled-start-refit-v1/new-line-full-v1
+uv run python tools/reports/publish_scheduled_new_line.py
+```
 
-Przy gamma=0 i oddzielnej flocie niezmienność oryginalnych trajektorii jest wymaganą kontrolą poprawności, nie odkryciem korzystnego wpływu nowej linii na miasto. Bez popytu, wyboru trasy i przesiadek nie porównujemy całkowitego czasu podróży, liczby pasażerów lub opłacalności. Historyczna obecność słupków i odcinków nie zastępuje sprawdzenia realnych skrętów, dostępu do stanowisk i pojemności terminali.
-
-Nowe dni danych lub inny model wymagają nowej wersji źródeł oraz ponownego porównania baseline z wariantami. Nie dopisujemy wyników do tej zamrożonej wersji i nie stroimy ustawień na efektach valid.
-
-## Decyzje wykonawcze
-
-- Dla wspólnego pola zakłóceń przekazujemy jawny słownik odcinków banku, ponieważ sam Noise nie przechowuje ich tożsamości. Ryzyko błędnej mapy ograniczają testy dopisywania krawędzi i zachowania trajektorii.
-- Postój dobieramy według przyjazdu, jazdę według wynikowej pory odjazdu. Unika to kołowej definicji czasu na granicy przedziału; inną konwencję trzeba traktować jako zmianę modelu planu.
-- Przeszukanie kosztów liczy dodatki na podzbiorze dawców, po czym ten sam wybór nakłada na pełną sieć. Ryzykiem byłaby zmiana kosztu między tymi reprezentacjami; testy porównują wynikowy koszt dodatków.
-- Raport wdrożono przed końcowym smoke, aby kod raportowania objął ten sam zamrożony hash co full. Nowe zmiany kodu wymagają ponownego zgodnego smoke.
-- Kod eksperymentu utrwalono w commicie `2e273f3d`; użytkownik zlecił publikację przez PR do main. Pełny batch oceniono osobno od przeglądu technicznego, a czytelność końcowych figur sprawdzono wizualnie. Nie deklarujemy operacyjnego zatwierdzenia linii.
-
-## Weryfikacja końcowa
-
-807 testów zaliczonych, Ruff lint i kontrola formatowania zaliczone, odnośniki i figury sprawdzone. Niezależny przegląd wykrył cztery istotne problemy; każdy odtworzono testem przed poprawieniem, bez odłożonych uwag. Wznowienie pełnego artefaktu zachowało treść i czas modyfikacji wszystkich 580 plików partycji; dowód: resume-verification.json w artefakcie.
+Pełne agregaty: [oferta według relacji](../benchmarks/scheduled-refit-new-line-absolute.csv), [sparowane różnice](../benchmarks/scheduled-refit-new-line-pairs.csv), [statystyki linii](../benchmarks/scheduled-refit-new-line-routes.csv). [Uruchomienie aktualnego pokazu Unity](../unity/UNITY_S6.md).

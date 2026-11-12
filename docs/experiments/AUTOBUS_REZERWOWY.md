@@ -12,48 +12,48 @@ Główna miara to najdłuższa z trzech przerw między odjazdami, które trwają
 
 Porównywane relacje z Os. Podwawelskiego kończą się przy TAURON Arenie przy al. Pokoju (124), na Kraków Airport (300) i na Bronowicach Małych (708). Do porównania używamy odjazdów w tych relacjach z tego samego słupka.
 
-## Wyniki
+## Wyniki po ponownym dopasowaniu
+
+Wyniki zaktualizowano 11.11.2026 z nowym rejestrem DES i czekaniem do rozkładowego początku każdego kursu. Zachowano tę samą dobę, zakłócenie, reguły i 30 ziaren. [Agregaty, decyzje i pochodzenie](../benchmarks/scheduled-refit-reserve.json).
 
 | Wariant | Najdłuższa przerwa w chwili decyzji | Średnie oczekiwanie od 17:00 do 18:00 | Średni czas dodatkowego kursu |
 | --- | ---: | ---: | ---: |
-| Bez rezerwy | 15 min 10 s | 6 min 03 s | 0 |
-| Rezerwa na linię z największym opóźnieniem | 11 min 29 s | 5 min 59 s | 41 min 24 s |
-| Rezerwa na linię z najdłuższą przerwą | 11 min 01 s | 5 min 58 s | 44 min 24 s |
+| Bez rezerwy | 15 min 14 s | 6 min 05 s | 0 min 00 s |
+| Według opóźnienia | 11 min 22 s | 6 min 01 s | 43 min 12 s |
+| Według przerwy | 11 min 26 s | 6 min 01 s | 45 min 00 s |
 
-Wysłanie w najdłuższą prognozowaną przerwę skróciło najgorszą z trzech przerw średnio o 4 min 09 s względem braku rezerwy (opisowy 95-procentowy przedział bootstrapowy skrócenia od 3 min 43 s do 4 min 33 s). Różnica względem wyboru według opóźnienia wyniosła 28 s (od 6 do 53 s). W ciągu pełnej godziny średnie oczekiwanie spadło odpowiednio o 4,4 s i 0,4 s. Jednorazowy kurs zmienia przede wszystkim sytuację osób, które pojawiły się tuż przed jego odjazdem.
+Reguła opóźnienia skróciła najdłuższą przerwę średnio o 232,2 s (opisowy przedział 95% skrócenia 192,5-267,4 s). Reguła przerwy skróciła ją o 227,8 s (191,0-262,5 s). Różnica między regułami wyniosła 4,4 s na niekorzyść reguły przerwy, z przedziałem od -16,0 do +30,5 s. W tej próbie nie ma wyraźnej przewagi jednej z dwóch reguł. Średnie oczekiwanie w całej godzinie zmalało odpowiednio o 4,5 i 4,4 s.
 
-Reguły wybrały różne linie w 5 z 30 powtórzeń. Reguła opóźnienia wybrała 124 w 24 powtórzeniach i 300 w 6. Reguła przerwy wybrała je odpowiednio 29 i 1 raz. Żadna nie wybrała 708. Obie reguły wysłały autobus i rzeczywiście podzieliły trwającą przerwę we wszystkich 30 powtórzeniach.
+Reguły wybrały różne linie w 3 z 30 powtórzeń. Według opóźnienia rezerwa jechała na 124 w 27 powtórzeniach i na 300 w trzech. Według przerwy zawsze jechała na 124. Żadna reguła nie wybrała 708. Wszystkie wysłania po 2 min rzeczywiście podzieliły przerwę, która trwała o 17:00. Średni czas kursu rezerwy wyniósł 43 min 12 s według opóźnienia i 45 min według przerwy.
 
-![Przykładowe odjazdy trzech linii i dwie alternatywne decyzje o wysłaniu rezerwy](../figures/m6/reserve-bus-example.png)
+![Pierwsze powtórzenie z różnymi decyzjami o wysłaniu rezerwy](../figures/m6/scheduled-refit-reserve-bus.png)
 
-Na wykresie pokazano pierwsze powtórzenie, w którym reguły się różniły (ziarno 5). O 17:00 prognoza wskazała, że najbliższy odjazd 300 będzie o minutę opóźniony, a odjazd 124 odbędzie się o czasie. Mimo to przerwa na 124 zapowiadała się na prawie 14 min, wobec 11 min na 300. Wysłanie rezerwy na 300 nie skróciło najdłuższej przerwy, która przypadła na 124. Wysłanie jej na 124 zmniejszyło największą z trzech przerw z 14 min 09 s do 11 min 33 s. Koszt dodatkowego kursu w tym powtórzeniu wyniósł odpowiednio 27 i 45 min.
-
-Wariant z najdłuższą przerwą częściej wybierał 124, którego dodatkowy kurs zajmował rezerwę dłużej. Przy średnim koszcie 44 min 24 s zamiast 41 min 24 s zyskiwał 28 s na najgorszej przerwie. Pilotaż dotyczy jednego terminala i jednego scenariusza. Przedziały opisują zmienność replikacji w tym scenariuszu.
+Na wykresie pokazano pierwsze powtórzenie z różnymi decyzjami (ziarno 6). Reguła opóźnienia wysłała rezerwę na 300, a reguła przerwy na 124. W tym przykładzie najdłuższa rzeczywista przerwa trwała na 300. Wysłanie na tę linię zmniejszyło najgorszą przerwę z 19 min 57 s do 14 min 46 s; wysłanie na 124 jej nie skróciło. Decyzje korzystają z prognoz dostępnych o 17:00, a nie z przyszłych czasów odjazdów. Po nowym dopasowaniu ten przykład daje inny wniosek niż poprzedni pokaz, dlatego aktualizujemy także jego opis.
 
 ## Czas reakcji rezerwy
 
-Na tych samych 30 przebiegach porównujemy gotowość do odjazdu po 2, 5 i 10 min. W każdej wersji decyzję podejmujemy o 17:00 z tego samego zestawu informacji. Dla odjazdów o 17:02, 17:05 i 17:10 oceniamy, czy któraś z prognozowanych przerw nadal pozwala wysłać rezerwę z co najmniej minutą odstępu po obu stronach. Gdy warunek nie jest spełniony, rezerwa pozostaje na pętli. Gdy rzeczywisty autobus odjedzie wcześniej, dodatkowy kurs może pomóc w kolejnym odstępie, ale nie skraca przerwy, która trwała o 17:00. Efekt liczymy we wszystkich 30 powtórzeniach, wliczając przypadki bez wysłania rezerwy.
+Decyzja i dostępne informacje pozostają z godziny 17:00. Zmieniamy tylko gotowość rezerwy do odjazdu: po 2, 5 lub 10 min. Efekty liczymy we wszystkich 30 powtórzeniach, także wtedy, gdy autobus nie został wysłany.
 
 | Czas reakcji | Wysłania na 30 powtórzeń, każda reguła | Najdłuższa przerwa, reguła opóźnienia | Najdłuższa przerwa, reguła przerwy |
 | --- | ---: | ---: | ---: |
-| 2 min | 30 | 11 min 29 s | 11 min 01 s |
-| 5 min | 30 | 11 min 46 s | 11 min 46 s |
-| 10 min | 0 | 15 min 10 s | 15 min 10 s |
+| 2 min | 30 | 11 min 22 s | 11 min 26 s |
+| 5 min | 30 | 12 min 12 s | 12 min 12 s |
+| 10 min | 0 | 15 min 14 s | 15 min 14 s |
 
-Po 5 min obie reguły podjęły te same decyzje. Wybrały linię 124 w 29 powtórzeniach i linię 300 w jednym. We wszystkich powtórzeniach rezerwa wjechała w przerwę trwającą o 17:00. Względem braku interwencji skróciła najdłuższą przerwę średnio o 3 min 24 s (opisowy 95-procentowy przedział bootstrapowy od 3 min 10 s do 3 min 37 s), a średnie oczekiwanie w godzinie 17:00-18:00 o 6,1 s. Dla reguły najdłuższej przerwy odjazd po 2 min lepiej ograniczał najgorszą lukę, podczas gdy odjazd po 5 min bardziej skrócił średnie oczekiwanie w tej godzinie.
+Po 5 min obie reguły zawsze wybierały 124. Najdłuższa przerwa zmalała średnio o 182,0 s (opisowy przedział skrócenia 155,5-206,1 s), a średnie oczekiwanie o 6,0 s. Odjazd po 2 min mocniej ograniczał najgorszą lukę, a po 5 min bardziej skracał średnie oczekiwanie w badanej godzinie. To różne miary, które mogą preferować różne decyzje.
 
-Po 10 min żadna przerwa prognozowana o 17:00 nie spełniła warunku wysłania rezerwy. Wynik dotyczy jednej decyzji o 17:00 i przerw trwających w jej chwili. Próg przydatności rezerwy zależy od rozkładu, zakłócenia i momentu podjęcia decyzji.
+Po 10 min żadna prognozowana przerwa nie spełniła warunku wysłania rezerwy. Wynik dotyczy jednej decyzji na jednym terminalu i jednego scenariusza. Nie obejmuje dojazdu, pracy kierowcy, powrotu ani pojemności pojazdu. Przedziały opisują losowość przebiegów przy ustalonej dobie i modelu.
 
 ## Odtworzenie
 
 ```sh
-uv run python tools/m6/reserve_bus.py --out data/processed/scenarios/reserve-bus-v2
+uv run python tools/m6/reserve_bus.py --root data/processed/scheduled-start-refit-v1 --protocol configs/experiments/scheduled-start-v2/disruptions.json --reaction-minutes 2 5 10 --out data/processed/scheduled-start-refit-v1/reserve-bus-v1
 ```
 
 Skrypt odczytuje lokalną migawkę GTFS i parametry modelu ze zweryfikowanych wejść scenariusza miejskiego. Zapisuje decyzje i miary w `pairs.csv`, prognozy dostępne w chwili decyzji w `forecasts.csv`, agregaty i sumy kontrolne w `summary.json` oraz wykres w `example.png`. Wybierz nową nazwę katalogu przy kolejnym uruchomieniu.
 
 ```sh
-uv run python tools/m6/reserve_bus.py --reaction-minutes 2 5 10 --out data/processed/scenarios/reserve-bus-reaction-v1
+# Wywołanie powyżej obejmuje już wszystkie trzy czasy reakcji.
 ```
 
 Przy kilku czasach reakcji skrypt zapisuje wyniki w podkatalogach `reaction-2m`, `reaction-5m` i `reaction-10m`. Wszystkie korzystają z tych samych przebiegów DES i prognoz.
@@ -64,10 +64,14 @@ Po obliczeniu wariantu 2 min i przygotowaniu paczki mapy Krakowa wyeksportuj dan
 
 ```sh
 uv run python tools/m6/export_reserve_bus_demo.py \
-  --pilot data/processed/scenarios/reserve-bus-reaction-v1/reaction-2m \
+  --root data/processed/scheduled-start-refit-v1 \
+  --protocol configs/experiments/scheduled-start-v2/disruptions.json \
+  --pilot data/processed/scheduled-start-refit-v1/reserve-bus-v1/reaction-2m \
   --out unity/Assets/StreamingAssets/data/m6_reserve_bus
 ```
 
 Otwórz `Assets/Scenes/BusReplayReserveBus.unity` i uruchom Play. Kamera zaczyna nad Os. Podwawelskim, a zegar około 16:50. Zatrzymaj odtwarzanie w okolicach 17:02 i zmieniaj wariant z listy przyciskiem **Wczytaj**. Zmiana zachowuje czas, pauzę i kadr. Panel po lewej pokazuje, ile czasu minęło od ostatniego odjazdu każdej linii, i podświetla świeże odjazdy. Autobus dodatkowy ma etykietę **REZERWA**. Na dole panelu podano najdłuższą przerwę spośród tych, które obejmowały chwilę decyzji o 17:00.
 
-Pokaz używa ziarna 5 i trzech identycznych przebiegów zwykłych kursów. W wariantach z rezerwą dochodzi jeden odjazd o 17:02 i przejazd według planowych czasów kursu wzorcowego. Zegar obejmuje około 16:50-17:55. Po wyjeździe poza obszar mapy kamera może przestać pokazywać pojazd, a licznik odjazdów na Os. Podwawelskim korzysta z tego samego przebiegu.
+Pokaz używa ziarna 6 i trzech identycznych przebiegów zwykłych kursów. W wariantach z rezerwą dochodzi jeden odjazd o 17:02 i przejazd według planowych czasów kursu wzorcowego. Zegar obejmuje około 16:50-17:55. Po wyjeździe poza obszar mapy kamera może przestać pokazywać pojazd, a licznik odjazdów na Os. Podwawelskim korzysta z tego samego przebiegu.
+
+Nowa paczka przeszła kontrolę kompletności eksportu. Odbiór w Play i konsoli Unity pozostaje do wykonania po połączeniu z edytorem.

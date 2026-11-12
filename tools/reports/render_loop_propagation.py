@@ -196,10 +196,13 @@ def main():
     parser.add_argument(
         "--output", type=Path, default=Path("docs/figures/loop-propagation")
     )
+    parser.add_argument(
+        "--des-run", type=Path, help="Osobny przebieg DES po nowym dopasowaniu"
+    )
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     _gps_plot(args.validation / "m4-city-reviewed-v1", args.output)
-    _des_plot(args.validation / "m4-weekend-reviewed-v1", args.output)
+    _des_plot(args.des_run or args.validation / "m4-weekend-reviewed-v1", args.output)
 
 
 if __name__ == "__main__":

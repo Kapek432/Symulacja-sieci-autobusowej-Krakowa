@@ -72,3 +72,43 @@ def test_nonfinite_unselected_noise_refused_before_global_prefix_sum():
     )
     with pytest.raises(ValueError, match="przyrost"):
         run_chronological(net, np.array([1]), noise, model, {})
+
+
+def test_no_early_start_is_optional_and_only_holds_trip_starts():
+    from krakbus.sim.chronological import run_chronological
+
+    net = operational_net(starts=(25200, 25800), blocks=["b", "b"])
+    model = zero_model(min_travel_s=1.0)
+    noise = replace(
+        draw_noise(net, model, 17),
+        delta=np.array([-120.0, -120.0]),
+        eta=np.array([0.0, 0.0, 0.0, -100.0, 0.0, 0.0]),
+    )
+    legacy = run_chronological(
+        net, np.arange(2), noise, model, {}, not_before_schedule=False
+    )
+    held = run_chronological(
+        net, np.arange(2), noise, model, {}, not_before_schedule=True
+    )
+    assert legacy[0] == -120
+    np.testing.assert_array_equal(held[[0, 3]], [0.0, 0.0])
+    assert held[4] < 0
+
+
+def test_no_early_start_preserves_late_vehicle_availability():
+    from krakbus.sim.chronological import run_chronological
+
+    net = operational_net(starts=(25200, 25800), blocks=["b", "b"])
+    model = zero_model(min_travel_s=1.0)
+    noise = replace(
+        draw_noise(net, model, 17),
+        delta=np.array([-120.0, -120.0]),
+        eta=np.array([900.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    )
+    held = run_chronological(
+        net, np.arange(2), noise, model, {}, not_before_schedule=True
+    )
+    assert held[3] > 0
+    assert net.stop_times.dep_s.iloc[3] + held[3] >= (
+        net.stop_times.arr_s.iloc[2] + held[2] + 60
+    )

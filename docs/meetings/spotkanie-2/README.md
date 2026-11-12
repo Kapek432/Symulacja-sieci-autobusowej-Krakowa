@@ -1,56 +1,60 @@
 # Symulacja sieci autobusowej Krakowa
 
-## Drugie spotkanie projektowe
+## Drugie spotkanie projektowe - 13 listopada 2026 r.
 
-Na poprzednim spotkaniu pokazaliśmy model propagacji opóźnień i porównanie obserwacji z symulacją na linii 179. Od tego czasu uruchomiliśmy model dla całej sieci autobusowej, porównaliśmy skutki incydentów w sześciu lokalizacjach i sprawdziliśmy pomysł nowej linii przez Miasteczko Studenckie AGH do TAURON Areny. [Materiał z poprzedniego spotkania](../2026-10-30/README.md)
+Na poprzednim spotkaniu pokazaliśmy model propagacji opóźnień i porównanie obserwacji z symulacją na linii 179. Od tego czasu uruchomiliśmy model dla całej sieci autobusowej, porównaliśmy skutki incydentów w sześciu lokalizacjach i sprawdziliśmy pomysł nowej linii przez Miasteczko Studenckie AGH do TAURON Areny.
 
 ## 1. Od linii 179 do całej sieci
 
-Symulacja zdarzeń dyskretnych (DES) objęła dobę obsługi 6 listopada 2026 r., **158 linii i 10 292 kursy** w 572 obiegach pojazdów. Obieg łączy kolejne kursy zaplanowane dla tego samego pojazdu. Dzięki temu model może przenieść opóźnienie z końca jednego kursu na początek następnego. W scenie miejskiej koła oznaczają obserwacje GPS, a romby pozycje z symulacji. Obie warstwy mają wspólny zegar. [Wyniki całej sieci](../../results/WYNIKI_M6.md)
+Po próbie na linii 179 chcieliśmy sprawdzić, jak model odtwarza ruch autobusów w całym Krakowie. Z rozkładu odtworzyliśmy plan przejazdów na jedną dobę, uwzględniając też pojazdy, które w ciągu dnia zmieniają linię. Następnie zestawiliśmy pozycje autobusów z symulacji i z GPS o tej samej porze.
 
-O 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 481 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 252 w DES**.
+Symulacja zdarzeń dyskretnych (DES) objęła dobę obsługi 6 listopada 2026 r., **158 linii i 10 292 kursy** w 572 obiegach pojazdów. Obieg łączy kolejne kursy zaplanowane dla tego samego pojazdu. Dzięki temu model może przenieść opóźnienie z końca jednego kursu na początek następnego. W scenie miejskiej koła oznaczają obserwacje GPS, a romby pozycje z symulacji. Obie warstwy mają wspólny zegar.
 
-Sprawdziliśmy też, czy wiele autobusów odpada przy dopasowaniu GPS do rozkładu. Raporty GPS z dwóch minut przed pomiarem dotyczyły **374 pojazdów**, z których **372** udało się przypisać do kursów w rozkładzie na ten dzień.
+Przykładowo o 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 480 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 254 w DES**.
 
-Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+14,1 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach. [Audyt GPS i DES](../../results/M6_AUDYT_LICZNIKOW.md)
+Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+13,5 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach.
 
 ## 2. Jak dokładnie DES, rozkład i pozostałe modele odtwarzają przyjazdy?
 
-Na sześciu liniach porównaliśmy cztery sposoby wyznaczania czasów przyjazdu: pełny DES, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Wszystkie cztery oceniliśmy na tych samych przyjazdach z GPS z 6, 8 i 14 października 2026 r.
+Na sześciu liniach porównaliśmy pięć wariantów wyznaczania czasów przyjazdu: pełny DES, DES bez zakłóceń wspólnych dla autobusów na tym samym odcinku, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Wszystkie warianty oceniliśmy na tych samych przyjazdach z GPS z 6, 8 i 14 października 2026 r.
 
 **Błąd czasu przyjazdu względem GPS (RMSE w sekundach).** Pogrubiono najniższy wynik dla każdej linii.
 
-| Linia | Rozkład | Pełny DES | AR | Model empiryczny |
-| --- | ---: | ---: | ---: | ---: |
-| 124 | 240,70 | 213,33 | **193,80** | 324,88 |
-| 144 | 325,93 | 301,08 | **228,83** | 399,74 |
-| 169 | 309,18 | 326,89 | **188,79** | 337,12 |
-| 173 | 437,38 | 506,55 | **294,46** | 446,46 |
-| 174 | 347,08 | 345,40 | **287,78** | 307,34 |
-| 179 | 272,20 | **195,08** | 221,88 | 326,13 |
+| Linia | Rozkład | Pełny DES | DES bez wspólnych zakłóceń | AR | Model empiryczny |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 124 | 240,70 | 251,02 | 246,18 | **193,80** | 324,88 |
+| 144 | 325,93 | 247,73 | 249,31 | **228,83** | 399,74 |
+| 169 | 309,18 | 233,07 | 231,69 | **188,79** | 337,12 |
+| 173 | 437,38 | 418,11 | 413,13 | **294,46** | 446,46 |
+| 174 | 347,08 | 289,53 | **285,77** | 287,78 | 307,34 |
+| 179 | 272,20 | 195,87 | **192,99** | 221,88 | 326,13 |
 
-Na pięciu z sześciu linii najmniejszy błąd miał AR. Na linii **179** wygrał pełny DES z wynikiem **195 s**, przed AR (**222 s**), rozkładem (**272 s**) i modelem empirycznym (**326 s**). Są to wartości RMSE.
+Na czterech z sześciu linii najmniejszy błąd miał AR. Na liniach **174 i 179** najniższy wynik uzyskał **DES bez wspólnych zakłóceń**: odpowiednio **285,77 s i 192,99 s**. Różnice względem pełnego DES wyniosły około 3,76 s i 2,88 s.
 
-Na korytarzu pełny DES miał mniejszy błąd niż rozkład na czterech z sześciu linii. Największą poprawę uzyskał na 179, gdzie RMSE spadł o 77 s (28%).
+Na korytarzu pełny DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Na 179 RMSE spadł o 76 s (28%).
 
 ### Porównanie całej sieci
 
-Porównaliśmy modele na **704 844 przyjazdach z GPS** na 151 liniach z 28-30 października i 3-4 listopada 2026 r. Sprawdziliśmy też, jak zmienia się wynik DES po wyłączeniu zakłóceń wspólnych dla autobusów na tym samym odcinku.
+Porównaliśmy modele na **704 844 przyjazdach z GPS** na 151 liniach z 28-30 października i 3-4 listopada 2026 r. Sprawdziliśmy też wynik po wyłączeniu zakłóceń wspólnych dla autobusów na tym samym odcinku.
 
 | Wariant | MAE względem GPS [s] | RMSE względem GPS [s] | 90. percentyl odchylenia od planu [s] |
 | --- | ---: | ---: | ---: |
 | Rozkład | 312,4 | 1355,4 | 0,0 |
 | AR | 324,4 | 1366,0 | 599,9 |
 | Model empiryczny | 389,6 | 1387,7 | 481,3 |
-| Pełny DES | 320,8 | 1355,0 | 422,9 |
-| DES bez wspólnych zakłóceń | 308,7 | 1352,3 | 382,7 |
+| Pełny DES | 312,3 | 1353,0 | 456,3 |
+| DES bez wspólnych zakłóceń | 298,7 | 1350,1 | 412,5 |
 | Obserwacje GPS | - | - | 633,4 |
 
 MAE to średnia bezwzględna różnica względem GPS. RMSE daje większą wagę dużym pomyłkom. Ostatnia kolumna podaje średnią z pięciu dobowych progów, których nie przekracza około 90% bezwzględnych odchyleń od rozkładu.
 
-Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (308,7 s)**, o **3,7 s mniej** niż rozkład. Pełny DES miał błąd o **8,4 s większy** niż rozkład. W obu dobach listopadowych rozkład wypadł lepiej od wszystkich modeli. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS). Wyniki przeliczymy po zamrożeniu końcowego zestawu danych. [Metoda i wyniki według dób](../../results/POROWNANIE_MODELI_CALEJ_SIECI.md)
+Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (298,7 s)**, o **13,8 s mniej** niż rozkład. Pełny DES uzyskał **312,3 s**, a rozkład **312,4 s**, więc ich średnie błędy były praktycznie takie same. Opisowy przedział 95% różnicy pełnego DES względem rozkładu wyniósł od -12,0 do +13,5 s. Dla wariantu bez wspólnych zakłóceń wyniósł od -25,0 do -1,5 s. Przedziały opisują pięć badanych dób. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS); oba warianty DES ją zaniżały. Wyniki przeliczymy po zamrożeniu końcowego zestawu danych.
 
-![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/model-comparison.png)
+Porównanie dotyczy pięciu dób i dziesięciu ustalonych losowań na dobę. Dodatkowa analiza 301 na większej liczbie losowań ujawniła skrajne wartości z ciężkiego ogona modelu; stabilność wyników wymaga dalszej kontroli przed końcowym przyjęciem parametrów.
+
+![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
+
+**Czy model działa też na innych liniach?** Na sześciu dodatkowych liniach oceniliśmy prognozy zapisane przed ich indywidualnym dopasowaniem. DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Późniejsze lokalne dopasowanie poprawiło wynik czterech, ale pogorszyło dwóch. Większa liczba parametrów nie daje więc automatycznie dokładniejszych przyjazdów. Porównanie obejmuje te same trzy dni i trzy losowania.
 
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 
@@ -67,31 +71,31 @@ Poniżej są linie z przejazdem zaplanowanym na danym odcinku między 16:30 a 17
 
 Na jednym odcinku naraz symulowaliśmy utrudnienie. Dla autobusów, które według rozkładu miały wjechać na ten odcinek między 16:30 a 17:00, dodaliśmy w modelu pięć minut jazdy. Dla każdego odcinka zrobiliśmy 30 prób. W każdej porównaliśmy wersję z utrudnieniem i bez niego, przy tym samym rozkładzie i tych samych losowo wygenerowanych warunkach. Kurs uznawaliśmy za dotknięty, jeśli autobus na choć jednym przystanku przyjechał co najmniej minutę później niż w wersji bez utrudnienia.
 
-![Mapa sześciu lokalizacji oraz ranking według liczby kursów dotkniętych pośrednio](../../figures/m6/disruption-map.png)
+![Mapa sześciu lokalizacji oraz ranking według liczby kursów dotkniętych pośrednio](../../figures/m6/scheduled-refit-disruption-map.png)
 
-Na odcinkach **Rondo Grunwaldzkie -> Konopnickiej** i **Plac Inwalidów -> AGH / UR** utrudnienie objęło po 24 kursy. Różnica pojawiła się później. Gdy autobus kończy kurs spóźniony, może też później zacząć następny. W każdej próbie policzyliśmy, ile takich dalszych kursów miało co najmniej minutę dodatkowego opóźnienia. Średnia z 30 prób wyniosła **10,3 kursu na próbę** po utrudnieniu na pierwszym odcinku i **4,3 kursu na próbę** po utrudnieniu na drugim.
+Na odcinkach **Rondo Grunwaldzkie -> Konopnickiej** i **Plac Inwalidów -> AGH / UR** zaplanowano po 24 przejazdy w oknie zakłócenia. Mimo to opóźnienie objęło średnio **12,4 i 2,3 dalszego kursu na próbę**. Tę różnicę tworzą dalsze kursy tych samych autobusów i dostępne przerwy między nimi.
 
-Najwięcej dalszych kursów ucierpiało po utrudnieniu na odcinku **Muzeum Narodowe -> Jubilat**, średnio **13,8 kursu na próbę**. W Unity pokazujemy ten sam moment w dwóch wersjach, z utrudnieniem i bez niego. Wynik dotyczy rozkładu z 6 listopada i utrudnienia między 16:30 a 17:00. W obu wersjach autobusy miały te same trasy i kolejność kursów. [Pełny ranking i założenia](../../results/M6_MAPA_ZAKLOCEN.md)
+Najwięcej dalszych kursów ucierpiało po utrudnieniu na odcinku **Rondo Grunwaldzkie -> Konopnickiej**, średnio **12,4 kursu na próbę**. Dla **Muzeum Narodowego -> Jubilat** było to **11,2**; ten odcinek pokazujemy w Unity w dwóch wersjach, z utrudnieniem i bez niego. W obu wersjach autobusy mają te same trasy i kolejność kursów. Wyniki uwzględniają nowe dopasowanie z czekaniem na początku kursu i dotyczą rozkładu z 6 listopada oraz utrudnienia między 16:30 a 17:00.
 
-## 4. Czy nowa linia ułatwiłaby dojazd do Areny?
+## 4. Czy nowa linia ułatwiłaby dojazd do Tauron Areny?
 
-Po poprzednim spotkaniu sprawdziliśmy pomysł uruchomienia nowej linii. Wybraliśmy trasę z pętli przy Przybyszewskiego przez **Miasteczko Studenckie AGH do TAURON Areny Kraków**. Chcieliśmy zobaczyć, czy pasażer dotarłby szybciej po dodaniu tej linii, czy po dołożeniu kursów na istniejących liniach **139 i 124**. W Unity można prześledzić trasę w obu kierunkach i zobaczyć przejazdy przy odjazdach co 15 lub 20 minut. Niebieski kolor wskazuje miejsca, w których trzeba jeszcze sprawdzić przebieg trasy lub możliwość przejazdu. [Scena Unity i opis trasy](../../unity/UNITY_S6.md)
+Po poprzednim spotkaniu sprawdziliśmy pomysł uruchomienia nowej linii. Wybraliśmy trasę z pętli przy Przybyszewskiego przez **Miasteczko Studenckie AGH do TAURON Areny Kraków**. Chcieliśmy zobaczyć, czy pasażer dotarłby szybciej po dodaniu tej linii, czy po dołożeniu kursów na istniejących liniach **139 i 124**. W Unity można prześledzić trasę w obu kierunkach i zobaczyć przejazdy przy odjazdach co 15 lub 20 minut. Niebieski kolor wskazuje miejsca, w których trzeba jeszcze sprawdzić przebieg trasy lub możliwość przejazdu.
 
 ![Przebieg hipotetycznej linii w Unity](../../figures/s84/s6-widok-trasy.jpg)
 
-[Schemat przystanków i obu kierunków](../../figures/s6/wybrana-trasa.png)
+![Schemat przystanków i obu kierunków](../../figures/s6/wybrana-trasa.png)
 
 ### Jak liczyliśmy dojście i przesiadki?
 
-Czas podróży liczyliśmy od drzwi Klubu Studio do wejścia nr 1 Areny, a w drugą stronę od Areny do Klubu Studio. Żeby sprawdzić, ile zajmuje marsz, z danych OpenStreetMap zbudowaliśmy graf pieszy, czyli sieć połączonych chodników, ścieżek i przejść. Do tej sieci podłączyliśmy wejścia do obu budynków, przystanki autobusowe i perony tramwajowe. Dzięki temu program liczył marsz po ścieżkach zamiast mierzyć odległość w linii prostej. Przy sprawdzaniu dojść ważne było, po której stronie ulicy jest przystanek i na którym poziomie leży peron.
+Czas podróży liczyliśmy od drzwi Klubu Studio do wejścia nr 1 Tauron Areny, a w drugą stronę od Areny do Klubu Studio. Żeby sprawdzić, ile zajmuje marsz, z danych OpenStreetMap zbudowaliśmy graf pieszy, czyli sieć połączonych chodników, ścieżek i przejść. Do tej sieci podłączyliśmy wejścia do obu budynków, przystanki autobusowe i perony tramwajowe. Dzięki temu program liczył marsz po ścieżkach zamiast mierzyć odległość w linii prostej. Przy sprawdzaniu dojść ważne było, po której stronie ulicy jest przystanek i na którym poziomie leży peron.
 
-Z dwóch przystanków przy Miasteczku do Klubu Studio przyjęliśmy po około dwie minuty marszu na podstawie lokalnego sprawdzenia. Z wejścia nr 1 Areny dojście prowadziliśmy chodnikiem zapisanym w OpenStreetMap. Ten sam graf pieszy i te same punkty startu i celu stosowaliśmy we wszystkich porównywanych ofertach danego dnia. [Jak sprawdziliśmy graf pieszy](../../audits/S83_DOJSCIA_I_PUNKTY.md#odbiór-grafu-użytego-w-porównaniu)
+Z dwóch przystanków przy Miasteczku do Klubu Studio przyjęliśmy po około dwie minuty marszu na podstawie naszej własnej wiedzy. Z wejścia nr 1 Areny dojście prowadziliśmy chodnikiem zapisanym w OpenStreetMap. Ten sam graf pieszy i te same punkty startu i celu stosowaliśmy we wszystkich porównywanych ofertach danego dnia.
 
 ![Mapa kontrolna położenia Klubu Studio i wejścia nr 1 do Areny](../../figures/s83-inputs/wejscia-osm.png)
 
 ### Co wyszło?
 
-Sprawdziliśmy **864 podróże** w obu kierunkach przez trzy dni, rozpoczynając je co pięć minut. Dla tej samej godziny porównywaliśmy dotychczasowy rozkład, rozkład z nową linią co 15 minut i rozkład z dodatkowymi kursami 139 i 124. Do czasu podróży wliczaliśmy marsz, czekanie, jazdę autobusem lub tramwajem i przesiadki. [Zakres porównania](../../audits/S83_WYNIKI.md#zakres)
+Sprawdziliśmy **864 podróże** w obu kierunkach przez trzy dni, rozpoczynając je co pięć minut. Dla tej samej godziny porównywaliśmy dotychczasowy rozkład, rozkład z nową linią co 15 minut i rozkład z dodatkowymi kursami 139 i 124. Do czasu podróży wliczaliśmy marsz, czekanie, jazdę autobusem lub tramwajem i przesiadki.
 
 - **Nowa linia** skróciła podróż względem dotychczasowej oferty w **339 z 864 przypadków (39,2%)**.
 - **Dodatkowe kursy 139 i 124** skróciły podróż w **72 z 864 przypadków (8,3%)**.
@@ -99,7 +103,7 @@ Sprawdziliśmy **864 podróże** w obu kierunkach przez trzy dni, rozpoczynając
 
 Porównaliśmy warianty o podobnym koszcie obsługi. Nowa linia zajmowała **82,39 godziny pracy pojazdów dziennie**, a dodatkowe kursy 139 i 124 **82,86 godziny**. W obu liczbach uwzględniliśmy przerwy w obiegach.
 
-![Koszt obsługi nowej linii i dodatkowych kursów 139 i 124 dla odjazdów co 10, 15 i 20 minut](../../figures/s6/koszt-oferty.png)
+![Koszt obsługi nowej linii i dodatkowych kursów 139 i 124 dla odjazdów co 10, 15 i 20 minut](../../figures/s6/scheduled-start-v2/koszt-oferty.png)
 
 ### Jak godzina wyjścia zmienia czas podróży?
 
@@ -109,6 +113,31 @@ Poniższe wykresy pokazują jeden dzień, **6 października 2026 r.**, i jeden k
 
 ![Średni czas marszu, czekania i jazdy w każdym wariancie](../../figures/s83/studio-arena-skladniki-czasu.png)
 
-**Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu. [Przebieg podróży i rozbicie czasu](../../audits/S83_WYNIKI.md#przykład-podróży)
+**Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu
 
-Dodatkowe wykresy pokazują [czas oczekiwania przy różnej częstotliwości nowej linii](../../figures/s6/oczekiwanie-nowej-linii.png) oraz [zmianę czasu oczekiwania na wspólnych fragmentach tras](../../figures/s6/wspolne-relacje.png).
+Dodatkowe wykresy pokazują czas oczekiwania przy różnej częstotliwości nowej linii oraz jego zmianę na wspólnych fragmentach tras.
+
+![Czas oczekiwania przy różnej częstotliwości nowej linii](../../figures/s6/scheduled-start-v2/oczekiwanie-nowej-linii.png)
+
+![Zmiana czasu oczekiwania na wspólnych fragmentach tras](../../figures/s6/scheduled-start-v2/wspolne-relacje.png)
+
+## 5. Najbardziej spóźnione linie i próba poprawy
+
+Z danych GPS wybraliśmy linie z największym średnim spóźnieniem. W pięciu dobach roboczych (28-30 października i 3-4 listopada 2026 r.) najwyżej znalazły się **301 - 7 min 51 s**, **204 - 7 min 20 s** i **307 - 7 min 05 s**. Każdą dobę ważyliśmy jednakowo, a przyjazdy przed czasem liczyliśmy jako zero. Linia 301 była w pierwszej dziesiątce każdego dnia.
+
+![Trasy linii 301, 204 i 307 oraz odcinki z dużym przyrostem opóźnienia](../../figures/m6/gps-delay-map.png)
+
+Punkty 1 i 2 wskazują odcinki 301 w Podłężu i przy Prokocimiu, punkt 3 dojazd do Wieliczki Kampusu, a punkty 4 i 5 okolice Michałowic P+R. Na 204 i 307 duże przyrosty występują przy końcu kursu, co wymaga dokładniejszego sprawdzenia dojazdów do pętli i wyznaczania momentu przyjazdu.
+
+### Czy większy zapas oznacza wcześniejszy dojazd?
+
+Dla linii 301 sprawdziliśmy, czy dodatkowy zapas między kursami poprawi punktualność i pozwoli pasażerom wcześniej dotrzeć do celu. Przeprowadziliśmy symulacje na trzech innych dobach (20 i 27 października oraz 6 listopada), po 30 powtórzeń. Dodaliśmy 5 minut zapasu przed wybranymi kursami zaplanowanymi między 15:00 a 19:00, przesuwając ich odjazdy oraz kolejne kursy tych samych pojazdów. Zachowaliśmy te same obiegi pojazdów. W obu wariantach autobus czeka na początku kursu co najmniej do godziny rozkładowej.
+
+| Wariant | Średnie spóźnienie względem własnego planu [s] | Faktyczna zmiana godziny przyjazdu |
+| --- | ---: | --- |
+| Oryginalny rozkład | 329,3 | Punkt odniesienia |
+| Zapas +5 min przez przesunięcie rozkładu | 297,8 | 3 min 48 s później |
+
+Po przesunięciu rozkładu średnie spóźnienie względem nowego planu zmalało o około 31 s, ale autobusy przyjeżdżały średnio o 3 min 48 s później niż bez zmiany. Dodany zapas poprawił punktualność względem przesuniętego planu, lecz pasażerowie docierali później. Obie miary obejmują kursy linii 301 w całej dobie. [Wyniki i założenia](../../results/PRZELICZENIE_301.md).
+
+Po zamrożeniu końcowego zestawu danych powtórzymy dopasowanie i eksperymenty na spójnie wybranych dniach. Zaktualizujemy wtedy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.

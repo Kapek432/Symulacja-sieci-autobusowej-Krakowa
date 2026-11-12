@@ -112,3 +112,10 @@ Szczegóły batchy: [N_siec_krakow.md](N_siec_krakow.md).
 - Walidacja na dniach z M3 = oszustwo.
 - Walidacja linii OOS po ich kalibracji per linia = to samo oszustwo w przestrzeni.
 - Nie blokować batchy N na „idealnej” tabeli walidacyjnej — idą równolegle po stabilnym jobie calib (z wyjątkiem linii walidacyjnych przed M3 F).
+
+## Ponowna ocena po korekcie startów - 12.11.2026
+
+- [x] Ocenić zamrożone prognozy przestrzenne sześciu linii na 55 185 poprawnych przyjazdach valid.
+- [x] Porównać wynik z lokalnym dopasowaniem przy tych samych trzech ziarnach i obserwacjach; opublikować pełne metryki i sparowane przedziały po dniach.
+
+[Nowe wyniki i ograniczenia](../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md). Lokalne dopasowanie poprawiło RMSE czterech linii, a pogorszyło dwóch; nie dobierano parametrów według tej próby.

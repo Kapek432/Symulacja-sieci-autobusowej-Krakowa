@@ -89,7 +89,7 @@ def freeze_layers(fit, groups_report, output, snapshot, config=DEFAULT_CONFIG):
             "source_model_sha256": sha256(fit / "best.yaml"),
             "training_snapshot_sha256": contract["snapshot_sha256"],
             "selection": "minimum training d; gamma=0, blocking_gain=0 after conditional comparison below 2% material threshold",
-            "identifiability": "Operational point, not unique parameter identification. Profile compensations; MC30 mean delta vs warm -0.015625, 95% MC bootstrap [-0.034994,0.004069]. No parameter CI.",
+            "identifiability": "Operational point selected on training data, not unique parameter identification. Uncertainty and stability require diagnostics for this fit; no parameter CI.",
             "interaction_policy": {
                 "gamma_scope": "route",
                 "clearance_window_s": 20.0,

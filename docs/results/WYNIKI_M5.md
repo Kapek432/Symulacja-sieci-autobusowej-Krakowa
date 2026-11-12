@@ -1,5 +1,7 @@
 # Wyniki M5 — scenariusze
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 ## Synteza M5 - 05.11.2026
 
 [Efekty, koszty i granice wniosków](M5_SYNTEZA.md) zbierają odpowiedzi z wykonanych analiz. Zweryfikowano źródła tabel S3, obu kontekstów S4/S5 oraz C4/kaskad/interakcji i definicję historycznego resetu pętli. Holding60 w reference daje opisowo -12,44% agregatu sigma_e 179 przy +1,9647 h dodatkowego postoju dziennie i +30,586 s mediany czasu kursu; zwiększenie częstotliwości skraca W kosztem zasobów i innych miar. To odrębne eksperymenty, więc nie wyznaczono wspólnego rankingu lub optimum. S1-S3 pozostają historycznymi kontekstami z jawnymi ograniczeniami; ich dawnych wniosków nie promujemy do nowej walidacji operacyjnej. Uzupełniono [zbiór punktów](../materialy/PUNKTY_DO_SPOTKANIA.md), bez ustalania zakresu spotkania. Poniższe wpisy zachowują historyczne wyniki i ówczesny stan prac.

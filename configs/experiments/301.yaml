@@ -1,0 +1,25 @@
+schema_version: 1
+route_id: '301'
+params:
+  drift_s_per_min:
+    poza: 6.077512442499624
+    szczyt_pop: 11.703438802572844
+    szczyt_rano: -4.7542000439784715
+  eta:
+    df: 5.001027080072217
+    scale_s: 47.8835629170572
+  loop:
+    l_min_s: 293.981661913017
+    delta_mean_s: -72.34408497372353
+    delta_sd_s: 42.59471737938958
+provenance:
+  selection: minimum training distance
+  minimum_df: 5.0
+  reference_registry_sha256: d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae
+  training_snapshot_sha256: fa76ecc41b4a7f1dc97125cc956c3fec820d247a829d2fca93fe9a238743b65a
+  protocol_sha256: 126dffdc7b14312c0597aa17d41b4f65236241bab1d98ae60c850181b17f3560
+  source_model_sha256: 397d9b0457c0b92ba4f40d190e234974a2d93ddb086f6dd1ff5e4e1c0d8ae441
+  best_value: 2.7314958606714104
+  model_hashes:
+    global.yaml: 05b3e4e4406a61e9265774b23a64294f24941491cb10c340157e2fcc209a1dab
+    groups.yaml: 8be40fbcdbdb09c3bdfc4dc1fb6ea5d4fb24656f9d0b1b1f5184d7c81872f470

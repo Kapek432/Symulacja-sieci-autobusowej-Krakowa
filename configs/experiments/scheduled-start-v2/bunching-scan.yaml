@@ -1,0 +1,107 @@
+schema: m5-threshold-design-v1
+status: scheduled-start-refit
+issue: 33
+scopes:
+- city_active_per_day
+- network27
+engine: fast
+model:
+  registry:
+    path: configs/calib/scheduled-start-v2
+    sha256: d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae
+    files: 151
+  training:
+    path: data/processed/scheduled-start-refit-v1/training
+    sha256: fa76ecc41b4a7f1dc97125cc956c3fec820d247a829d2fca93fe9a238743b65a
+    files: 39
+  evaluation:
+    path: data/processed/scheduled-start-refit-v1/corridor-inputs
+    sha256: 0b09ecbaf986d2a022f437ffaf8dfbd1e69b060acdb5c048e5019c640d559d40
+    files: 59
+  gamma: 0
+  min_travel_s: 1.0
+  fallback: frozen_group_parameters
+  revision: scheduled-start-v2
+  not_before_schedule: true
+days:
+- '2026-10-06'
+- '2026-10-08'
+- '2026-10-14'
+window_s:
+- 25200
+- 27000
+metric_horizon_s:
+- 25200
+- 82800
+layover_factors:
+- 0.25
+- 0.5
+- 0.75
+- 1
+- 1.25
+- 1.5
+- 1.75
+- 2
+shock_delays_s:
+- 0
+- 60
+- 120
+- 300
+- 600
+affected_threshold_s: 30
+sensitivity_thresholds_s:
+- 10
+- 60
+base_seed: 408
+replications: 30
+bootstrap:
+  seed: 1421
+  resamples: 1000
+  confidence: 0.95
+  unit: whole_paired_replication_equal_days
+reference: same_scope_source_day_replication_layover_factor_amplitude0
+extra_identity:
+- 1
+- 0
+sources:
+- anchor_route: '194'
+  from_stop: '17546'
+  to_stop: '8328'
+- anchor_route: '494'
+  from_stop: '18346'
+  to_stop: '8669'
+- anchor_route: '179'
+  from_stop: '14166'
+  to_stop: '9916'
+expected_pair_units: 540
+logical_realizations: 22140
+full_events_replications:
+- 0
+network_routes:
+- '102'
+- '123'
+- '124'
+- '128'
+- '132'
+- '138'
+- '139'
+- '144'
+- '163'
+- '164'
+- '169'
+- '173'
+- '174'
+- '179'
+- '183'
+- '192'
+- '194'
+- '199'
+- '300'
+- '304'
+- '310'
+- '494'
+- '502'
+- '503'
+- '608'
+- '704'
+- '708'

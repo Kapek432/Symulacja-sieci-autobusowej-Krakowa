@@ -1,5 +1,7 @@
 # M5 #35 - interakcje gamma i zbijanie autobusów
 
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
+
 ## Wynik do opowiedzenia
 
 W chronologicznym modelu dodatnie sprzężenie odstępów zwiększa nieregularność i częstość bliskich par. Dla izolowanej 179, scope=route, gamma=0.01 zwiększa CV_h z 0,194 do 0,221, a udział odstępów poniżej ćwierci planowej mediany z 0,028% do 0,225%. Silniejsze gamma najczęściej wyprowadzają model poza jawną domenę zastosowania. Nie wykazano jednego realistycznego progu spontanicznego zbijania; nie jest to nowa estymacja gamma z danych ani dowód rzeczywistych korków.

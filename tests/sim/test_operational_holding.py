@@ -14,7 +14,8 @@ def hold(starts=(18000, 18600), delta=(0.0, -30.0), cap=60.0):
     from krakbus.sim.operational import run_operational
 
     net = operational_net(starts=starts)
-    model = zero_model(min_travel_s=1.0)
+    # Historyczna próba izoluje mechanikę holdingu od nowej reguły startu.
+    model = zero_model(min_travel_s=1.0, not_before_schedule=False)
     noise = replace(draw_noise(net, model, 1), delta=np.array(delta))
     result = run_operational(
         net,

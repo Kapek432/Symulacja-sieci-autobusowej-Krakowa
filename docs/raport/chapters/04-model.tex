@@ -23,11 +23,11 @@ Jeśli dwa autobusy jadą tym samym odcinkiem w tym samym kierunku i w tym samym
 
 \section{Łańcuchy i pętle}
 \subsection{Reguła przenoszenia opóźnienia}
-Dla opóźnienia końca poprzedniego kursu $D$, zaplanowanego postoju $L$, minimalnego postoju $L_{\min}$ oraz losowej reszty $\delta$ stosujemy
+Dla opóźnienia końca poprzedniego kursu $D$, zaplanowanego postoju $L$, wymaganego postoju $L_{\min}$ oraz losowej reszty $\delta$ stosujemy
 \[
- D_{\mathrm{odj}}=\max(D+L_{\min}-L,\delta).
+ D_{\mathrm{odj}}=\max(0,D+L_{\min}-L,\delta).
 \]
-Kolejność kursów i zaplanowany postój między nimi odczytujemy z pełnego rozkładu jazdy.
+Zero w maksimum oznacza, że każdy kurs rozpoczyna się najwcześniej o godzinie rozkładowej. Ograniczenie obejmuje również początki obiegów i kursy z warunkiem brzegowym. Nie wprowadzamy dodatkowego czekania do rozkładu na przystankach pośrednich. Kolejność kursów i zaplanowany postój między nimi odczytujemy z pełnego rozkładu jazdy. Wymagany postój jest większą z dwóch wartości: minimum obrotu linii i pełnego planowego postoju początkowego. Zapewnia to dostępność pojazdu i zachowanie tego postoju we wszystkich silnikach. Wyniki po nowym dopasowaniu odróżniamy od historycznych przebiegów bez ograniczenia zerem.
 
 \subsection{Warunki brzegowe}
 Jeśli poprzedni kurs leży poza zakresem symulacji, potrzebujemy opóźnienia na jego końcu. W ocenie bezwarunkowej losujemy je z obserwacji z dni kalibracyjnych. Składniki losowe generujemy dla całej sieci przed wyborem symulowanego zakresu, dzięki czemu porównywane warianty korzystają z tych samych losowań.

@@ -47,7 +47,7 @@ def simulate_demo_pair(net, cfg, routes, shocks, seed):
     Raises:
         ValueError: Model nie jest chronologiczny albo nie ma eksponowanych kursów.
     """
-    if cfg.model.variant != "chronological-v1":
+    if cfg.model.min_travel_s is None:
         raise ValueError("pokaz wymaga chronological-v1")
     selected = select_trips(net, routes)
     exposed = shock_exposure(net, shocks)
