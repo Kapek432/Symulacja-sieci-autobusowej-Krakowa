@@ -1,0 +1,14 @@
+if(UnityEditor.EditorApplication.isPlaying)throw new Exception("Zatrzymaj Play przed aktualizacją");
+var scene=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();
+if(scene.path!="Assets/LocalMsipProbe/MsipCorridor179.unity")throw new Exception("Otwórz lokalną scenę MsipCorridor179");
+if(scene.isDirty)throw new Exception("Zachowaj niezapisane zmiany sceny przed aktualizacją");
+var demo=UnityEngine.Object.FindFirstObjectByType<MsipCorridorDemo>();
+if(demo==null)throw new Exception("Brak adaptera MSIP");
+demo.groundMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Ground.mat");
+demo.routeMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Route.mat");
+demo.stopMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Stop.mat");
+demo.busMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Bus.mat");
+if(demo.groundMaterial==null||demo.routeMaterial==null||demo.stopMaterial==null||demo.busMaterial==null)throw new Exception("Brak materiałów replayu");
+UnityEditor.EditorUtility.SetDirty(demo);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+return "Scena MSIP korzysta ze wspólnego interfejsu replayu miasta";

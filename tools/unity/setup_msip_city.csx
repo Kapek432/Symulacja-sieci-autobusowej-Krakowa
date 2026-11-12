@@ -1,0 +1,18 @@
+if(UnityEditor.EditorApplication.isPlaying)throw new Exception("Stop Play first");
+if(UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Preserve unsaved scene first");
+string path="Assets/LocalMsipProbe/MsipCity.unity";
+if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(path)!=null)throw new Exception("Preserve existing city scene");
+var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Single);
+var cameraObject=new GameObject("Main Camera");cameraObject.tag="MainCamera";
+var camera=cameraObject.AddComponent<Camera>();camera.fieldOfView=50;camera.nearClipPlane=.3f;camera.farClipPlane=60000;
+camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.24f,.31f,.36f);cameraObject.AddComponent<AudioListener>();
+var rig=cameraObject.AddComponent<BusReplay.CameraRig>();rig.focus=Vector2.zero;rig.height=20000;rig.pitch=55;
+var light=new GameObject("Directional Light").AddComponent<Light>();light.type=LightType.Directional;light.transform.rotation=Quaternion.Euler(50,-30,0);
+var stream=new GameObject("MSIP city streaming").AddComponent<BusReplay.MsipStreamView>();stream.manifestFile="msip_city/msip.json";stream.geometryBudgetMiB=192;
+var demo=new GameObject("Full DES fleet on MSIP").AddComponent<MsipCorridorDemo>();demo.Stream=stream;demo.Rig=rig;demo.dataset="msip_city";demo.wholeCity=true;
+demo.groundMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Ground.mat");
+demo.routeMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Route.mat");
+demo.stopMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Stop.mat");
+demo.busMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Bus.mat");
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene,path);
+return new{scene=path,stream.textureBudgetMiB,stream.geometryBudgetMiB,stream.maxConcurrent};

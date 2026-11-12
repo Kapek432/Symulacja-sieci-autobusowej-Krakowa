@@ -89,7 +89,7 @@ namespace BusReplay
 
         bool Height(Vector2 point, out float height)
         {
-            if (app.City?.Bridges != null && app.City.Bridges.TryRouteHeight(route, point.x, point.y, out height)) return true;
+            if (app.Bridges != null && app.Bridges.TryRouteHeight(route, point.x, point.y, out height)) return true;
             return TerrainSurface.TryGround(app.Surface, point.x, point.y, out height);
         }
 

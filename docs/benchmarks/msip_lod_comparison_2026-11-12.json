@@ -1,0 +1,87 @@
+{
+  "scene": "Assets/LocalMsipProbe/LodComparison/MsipLodComparison.unity",
+  "unity": "6000.6.6f1",
+  "note": "Per-variant mesh and texture object sizes; comparison scene keeps all variants resident for instant switching",
+  "variants": [
+    {
+      "variant": "high",
+      "source_lod_up": 0,
+      "tiles": 58,
+      "triangles": 202720,
+      "texture_object_bytes": 124840928,
+      "mesh_object_bytes": 21986096,
+      "texture_pixels": 93585408,
+      "clip_rect": [
+        -1050.0,
+        -250.0,
+        -850.0,
+        -60.0
+      ],
+      "manifest_sha256": "42ef7dc8430bd5a603ec8d4e371524aa75a274124cb727a4700f8002f10f3598"
+    },
+    {
+      "variant": "medium",
+      "source_lod_up": 2,
+      "tiles": 6,
+      "triangles": 13210,
+      "texture_object_bytes": 8394816,
+      "mesh_object_bytes": 1436232,
+      "texture_pixels": 6291456,
+      "clip_rect": [
+        -1050.0,
+        -250.0,
+        -850.0,
+        -60.0
+      ],
+      "manifest_sha256": "925417f782a38d06c104481dfa876249ecc3f14cbad507fbc53f3642ab0cc01e"
+    },
+    {
+      "variant": "low",
+      "source_lod_up": 4,
+      "tiles": 2,
+      "triangles": 2168,
+      "texture_object_bytes": 2798272,
+      "mesh_object_bytes": 237328,
+      "texture_pixels": 2097152,
+      "clip_rect": [
+        -1050.0,
+        -250.0,
+        -850.0,
+        -60.0
+      ],
+      "manifest_sha256": "d33435d391e66ab41037cc5a707bc45a4a1400eb89d71db9f41f397a18626769"
+    }
+  ],
+  "date": "2026-11-12",
+  "fps_measured": false,
+  "captures": "unity/Captures/msip_lod_comparison_2026-11-12/{high,medium,low}_{aerial,street}.png",
+  "camera_aerial": {
+    "position": [
+      -821.531555,
+      155,
+      -360.6729
+    ],
+    "target": [
+      -956.531555,
+      12,
+      -155.6729
+    ]
+  },
+  "camera_street": {
+    "position": [
+      -909,
+      6.25340748,
+      -220
+    ],
+    "target": [
+      -974,
+      18,
+      -147
+    ]
+  },
+  "fov_degrees": 60,
+  "capture_size": [
+    2560,
+    1440
+  ]
+}

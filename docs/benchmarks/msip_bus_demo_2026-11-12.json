@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-12",
+  "scene": "Assets/LocalMsipProbe/MsipBusDemo.unity",
+  "mesh_variant": "medium",
+  "mesh_triangles": 13210,
+  "mesh_renderers": 6,
+  "models": "KrakowStandardBus, 12 m, indicative model",
+  "camera": {
+    "height_m": 210,
+    "pitch_deg": 65,
+    "fov_deg": 50
+  },
+  "source": {
+    "source": "unity/Assets/StreamingAssets/data/m6_city/city-m6-replay.jsonl",
+    "source_sha256": "c5b380434d5dc06be18812e3d643f0c3562d0ed1d1daab925ef676b3d24231a7",
+    "export_sha256": "efd2e66d6f9436cbbc3cbec66af2134f186b306a41272d11dc0dfaa3de6fbada",
+    "service_date": "2026-11-06",
+    "source_kind": "sim",
+    "kind": "original replay timestamps, positions and bearings",
+    "local_window_s": [
+      27000,
+      28800
+    ],
+    "t_min": 1793946854.0,
+    "t_max": 1793947094.0,
+    "start_t": 1793946929.0,
+    "local_offset_s": -1793919600.0,
+    "peak_in_view": 3,
+    "bus_center_rect": [
+      -1038,
+      -238,
+      -862,
+      -72
+    ],
+    "vehicles": 51,
+    "rows": 588
+  },
+  "smoke": {
+    "start_buses": 3,
+    "tracks": 51,
+    "frame": 10719,
+    "time": 1793946929.0,
+    "source": "msip_bus_demo_des",
+    "movement": [
+      {
+        "id": "20261104_4|179-14",
+        "distance_m": 22.0450821,
+        "heading": 341.2725
+      },
+      {
+        "id": "20261104_4|301-07",
+        "distance_m": 11.45055,
+        "heading": 69.22767
+      },
+      {
+        "id": "20261104_4|307-05",
+        "distance_m": 9.684409,
+        "heading": 339.027771
+      }
+    ]
+  },
+  "fps_measured": false
+}

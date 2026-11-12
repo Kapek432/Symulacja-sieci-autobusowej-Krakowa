@@ -13,6 +13,11 @@ Pełny eksperyment nowej linii obejmuje po 30 powtórzeń w trzech dobach. Przy 
 - Przenoszenie na inne linie: DES bez danych ocenianej linii miał niższy RMSE niż rozkład na pięciu z sześciu linii. Lokalny fit poprawił cztery, a pogorszył dwie, przy tych samych trzech ziarnach i dniach. [Pełna ocena](../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md).
 - Powtórzono pełne skany zapasu, kaskad i interakcji po nowym dopasowaniu. Skutki krótkiego zapasu są znacznie większe niż dalszy zysk z jego podwojenia, ale zmiana planu ma koszt i przesuwa godziny oferty. Silne sprzężenie często wyprowadza model poza domenę. [Nowy raport i wykresy](../results/PONOWIONE_EKSPERYMENTY_DES.md).
 
+## Nowy widok 3D miasta w Unity
+
+- Teksturowany model MSIP Kraków 2023 w widoku z góry, z doczytywaniem szczegółów przy zbliżeniu i pełnym interfejsem wyboru autobusu, podświetlania linii, powiększenia i tempa odtwarzania. Pokaz DES 06.11.2026, 07:30-08:00 obejmuje 539 trajektorii i 141 linii. [Punkt w materiale spotkania](../meetings/spotkanie-2/README.md#nowy-widok-miasta-w-unity).
+- Na M1 Pro: mediana klatki 12,4 ms dla całego miasta i 5,8 ms podczas przesuwania/zoomu. Start około 6 s z przycięciem; pokrycie MSIP nie obejmuje całego zasięgu podmiejskiego. [Instrukcja i ograniczenia](../unity/UNITY_MSIP_CITY.md), [raport pomiarów](../benchmarks/msip_city_2026-11-12.json).
+
 ## Archiwalne zestawienie sprzed korekty startów
 
 Poniższe wyniki DES pozostają historią wcześniejszego modelu; nie są oceną nowego rejestru. Rozkładowe podróże, geometria i statystyki wyłącznie GPS nie zależą od poprawki startów.

@@ -1,0 +1,23 @@
+// Edit Mode, after importing MsipBusDemo.cs into Assets/LocalMsipProbe.
+if(UnityEditor.EditorApplication.isPlaying)throw new Exception("Stop Play before setup");
+if(UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Preserve unsaved scene first");
+string source="Assets/LocalMsipProbe/LodComparison/MsipLodComparison.unity";
+string path="Assets/LocalMsipProbe/MsipBusDemo.unity";
+if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(path)!=null)throw new Exception("Preserve existing bus demo before rebuilding");
+if(!UnityEditor.AssetDatabase.CopyAsset(source,path))throw new Exception("Cannot copy comparison scene");
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path);
+var comparison=UnityEngine.Object.FindFirstObjectByType<MsipLodComparisonControls>();
+var medium=comparison.Variants[1];
+for(int i=0;i<comparison.Variants.Length;i++)if(i!=1)UnityEngine.Object.DestroyImmediate(comparison.Variants[i]);
+medium.SetActive(true);
+foreach(var filter in medium.GetComponentsInChildren<MeshFilter>())filter.gameObject.AddComponent<MeshCollider>().sharedMesh=filter.sharedMesh;
+var cam=comparison.ViewCamera;
+UnityEngine.Object.DestroyImmediate(comparison.gameObject);
+var rig=cam.gameObject.AddComponent<BusReplay.CameraRig>();
+var demo=new GameObject("MSIP + DES buses").AddComponent<MsipBusDemo>();demo.MeshRoot=medium;demo.CameraRig=rig;demo.DataFolder="msip_bus_demo_des";
+cam.fieldOfView=50;cam.nearClipPlane=.15f;
+demo.Home();
+var rotation=Quaternion.Euler(rig.pitch,rig.yaw,0);
+cam.transform.rotation=rotation;cam.transform.position=new Vector3(rig.focus.x,0,rig.focus.y)-rotation*Vector3.forward*(rig.height/Mathf.Sin(rig.pitch*Mathf.Deg2Rad));
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene,path);
+return new{scene=scene.path,mesh_renderers=medium.GetComponentsInChildren<MeshRenderer>().Length,rig.height,rig.pitch,cam.fieldOfView};

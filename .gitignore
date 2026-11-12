@@ -48,3 +48,7 @@ unity/Assets/StreamingAssets/data/*
 
 # Unity: captures
 unity/Captures/
+
+# Lokalna próba fotogrametrii MSIP: dane i wygenerowana scena, bez dystrybucji.
+unity/Assets/LocalMsipProbe/
+unity/Assets/LocalMsipProbe.meta

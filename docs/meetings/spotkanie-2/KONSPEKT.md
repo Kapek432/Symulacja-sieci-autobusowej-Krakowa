@@ -35,6 +35,11 @@ Otwórz obok Unity [materiał dla prowadzącego](README.md), wykresy oraz zrzut 
 
 W podsumowaniu wróć do dwóch wyników: incydent o tej samej dawce ma różny zasięg zależnie od miejsca w sieci, a nowa linia poprawia część podróży przy koszcie zbliżonym do wzmocnienia istniejących linii. Szczegóły rezerwy na pętli, zbijania autobusów i matematyki zachowaj do pytań.
 
+## Dodatkowy pokaz - nowy widok miasta
+
+- Uruchom lokalną scenę `Assets/LocalMsipProbe/MsipCity.unity`. Pokaż całe miasto, przybliż Muzeum klawiszem `F`, wybierz autobus, zmień wielkość ×1/×2/×4 oraz tempo ×1/×10/×60. To teksturowany model MSIP 2023 z istniejącym replayem DES 06.11.2026, 07:30-08:00. [Opis do spotkania](README.md#nowy-widok-miasta-w-unity).
+- Przygotuj scenę i lokalne paczki `msip_city` przed pokazem; start ma przycięcie i trwa około 6 s. Scena oraz paczki są lokalne i nie są dołączone do repozytorium. [Przygotowanie i obsługa](../../unity/UNITY_MSIP_CITY.md).
+
 ## Przygotowanie stanowiska
 
 - Do jednej instalacji projektu Unity z wszystkimi trzema scenami przygotuj lokalne katalogi `city_krakow`, `m6_city`, `m6_incident` i `s6_hypothetical` w `unity/Assets/StreamingAssets/data/`. W razie korzystania z dwóch checkoutów sprawdź wcześniej, który edytor ma otwartą którą scenę i gdzie znajdują się dane.
