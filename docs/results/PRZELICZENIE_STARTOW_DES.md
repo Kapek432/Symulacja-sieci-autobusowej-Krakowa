@@ -1,6 +1,6 @@
 # Ponowne dopasowanie DES z czekaniem na początku kursu
 
-Stan 12.11.2026: ukończono nowe dopasowanie wspólne, grupowe i indywidualne oraz ocenę korytarza i całej sieci. Przeliczono aktywne eksperymenty, pełny DES nowej linii i zależności między liniami; odświeżono eksporty i sprawdzono sześć scen porównawczych w Play. Materiał na spotkanie i sprawozdanie używają nowych wyników. Starsze skany M5 i wcześniejsze dopasowania pozostają archiwalne. Otwartym ograniczeniem jest stabilność skrajnych losowań, ujawniona na linii 301.
+Stan 12.11.2026: ukończono nowe dopasowanie wspólne, grupowe i indywidualne oraz ocenę korytarza i całej sieci. Przeliczono aktywne eksperymenty, pełny DES nowej linii i zależności między liniami; odświeżono eksporty i sprawdzono sześć scen porównawczych w Play. Materiał na spotkanie i sprawozdanie używają nowych wyników. Pełne skany zapasów, kaskad i interakcji oraz ocena leave-line-out również są ukończone; pierwotne artefakty pozostają archiwalne. Otwartym ograniczeniem jest stabilność skrajnych losowań, ujawniona na linii 301.
 
 ## Co zmieniamy i dlaczego
 
@@ -136,10 +136,12 @@ Skrajne losowanie 301 wymaga kontroli przed końcowym przyjęciem parametrów. �
 - W Play sprawdzono BusReplayComparisonCity, BusReplayCityIncident, BusReplayReserveBus, BusReplayComparison179, BusReplayComparison179Calibrated i BusReplayNowaLinia: dane nowego modelu, postęp klatek, brak pominiętych wierszy i błędów konsoli. W scenach z kilkoma wariantami przełączenie zachowuje czas. Edytor pozostawiono na BusReplayCity, poza Play.
 - Odłożona drobna uwaga przeglądu: identyfikatory par pokazów incydentu i rezerwy nie zawierają dokładnego SHA rejestru. Bieżące pliki są powiązane z konkretnym rejestrem przez zewnętrzny manifest eksportów; przyszłe podmienianie pojedynczych plików wymaga zachowania tej kontroli.
 
-Starsze skany M5, profile wrażliwości parametrów i pełne zestawienie metryk leave-line-out nie zostały tutaj odtworzone. Mają oznaczenie historii albo otwartego etapu; nie są podstawą nowych wniosków. Dalsza kontrola stabilności ogona oraz końcowe zamrożenie danych pozostają osobnymi zadaniami.
+Na etapie odbioru poprzedniego commita starsze skany M5, profile wrażliwości parametrów i pełne zestawienie metryk leave-line-out nie były jeszcze odtworzone. Skany rezerwy, kaskad, interakcji i metryki leave-line-out uzupełniono w dalszej części 12.11. Mają oznaczenie historii albo otwartego etapu; nie są podstawą nowych wniosków. Dalsza kontrola stabilności ogona oraz końcowe zamrożenie danych pozostają osobnymi zadaniami.
 
 ## Uzupełnienie leave-line-out i dawnych skanów - 12.11.2026
 
 Ukończono ocenę zamrożonych prognoz sześciu linii i porównanie z lokalnym dopasowaniem na tych samych trzech ziarnach i 55 185 poprawnych przyjazdach. [Pełny raport](PRZENOSZENIE_DES_NA_INNE_LINIE.md). DES bez danych linii miał niższy RMSE niż rozkład na pięciu liniach; lokalny fit poprawił cztery, a pogorszył dwie.
 
-Na polecenie użytkownika uruchomiono również ponowienie pełnych skanów rezerwy, kaskad i interakcji. Nowy projekt zachowuje oryginalny panel 27 linii mimo większego rejestru parametrów. Referencja skalarna, bramka macierzowa i nowe katalogi oddzielają poprzedni wariant modelu od bieżących obliczeń. Wyniki tych skanów pozostają otwarte do ukończenia wszystkich partycji.
+Na polecenie użytkownika uruchomiono również ponowienie pełnych skanów rezerwy, kaskad i interakcji. Nowy projekt zachowuje oryginalny panel 27 linii mimo większego rejestru parametrów. Referencja skalarna, bramka macierzowa i nowe katalogi oddzielają poprzedni wariant modelu od bieżących obliczeń. Wszystkie partycje i raporty tych trzech skanów są już ukończone. [Nowe wyniki, koszty i ograniczenia](PONOWIONE_EKSPERYMENTY_DES.md).
+
+Końcowy odbiór uzupełnienia: pełny C4 540 jednostek i 21 600 realizacji, kaskady 54 000 sparowanych szoków i 108 000 realizacji, interakcje 2520 zaplanowanych przebiegów (1429 jawnie poza domeną). Zachowano panel 27 linii, wspólne próby, źródła i tożsamości kodu. Profilowanie parametrów Morris/Sobol pozostaje historią wcześniejszego fitu; nie jest ponowionym eksperymentem z tej części. Stabilność ciężkiego ogona i końcowe zamrożenie danych pozostają otwarte.

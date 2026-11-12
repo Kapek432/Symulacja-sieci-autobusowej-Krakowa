@@ -33,6 +33,30 @@ Zasady:
 
 
 
+## 2026-11-12 - domknięcie ponowionych skanów rezerwy, kaskad i interakcji
+
+**Kto:** Kacper Lipiec
+**Commity:** `ecb6f192`, `5d248a39`; wyniki w `(feat) opublikuj ponowione eksperymenty DES`.
+
+Zrobione:
+- Ukończono pełny skan C4: 540 jednostek i 21 600 realizacji. Bramka zgodności z nową referencją skalarną przeszła dla 54 jednostek i 28 512 wierszy metryk; maksymalna różnica 4,48e-13 s.
+- Ukończono kaskady: 54 000 sparowanych szoków, 108 000 realizacji i 162 000 rekordów progów. Smoke porównany z C4 miał maksymalną różnicę 8,15e-10 s. Przy progu 30 s średnia kaskada całej sieci wyniosła 5,85/1,33/1,14 kursu dla zapasu x0,25/x1/x2.
+- Ukończono 2520 przebiegów interakcji, z 1429 jawnymi odrzuceniami poza domeną. Na 179 gamma=0,01 zwiększa CV z 0,1774 do 0,1988 i udział bliskich par z 0,0139% do 0,1420%.
+- Opublikowano agregaty, kontrasty, koszty planu i nowe figury w języku polskim. Dodano [raport uzupełnienia](results/PONOWIONE_EKSPERYMENTY_DES.md), nowe sekcje LaTeX, wpisy milestones oraz aktualne odnośniki w archiwalnych raportach. Materiał spotkania uzupełniono wynikiem leave-line-out.
+
+Decyzje:
+- Zachowano oryginalne dni, dawki, źródła i panel 27 linii. Wyników wcześniejszego modelu nie nadpisano. Zmiana zapasu przesuwa ofertę; przy x2 koszt obiegów rośnie średnio o 3060,97 h/dobę względem znormalizowanej kontroli x1. To ogranicza interpretację korzyści i nie jest rekomendacją podwojenia przerw.
+- Niestabilne warianty gamma zachowują jawne statusy; nie wybieramy wyłącznie poprawnych przebiegów i nie wyznaczamy realistycznego punktu krytycznego. Profile Morris/Sobol wcześniejszego dopasowania pozostają historycznymi badaniami, odrębnymi od tych skanów.
+
+Sprawdzone:
+- Pełny zestaw po przeglądzie i poprawce kontroli YAML: 962/962 (200,09 s). Końcowe Ruff src/tests i formatowanie produkcji oraz zmienionego testu poprawne.
+- Kontrole pełnych raportów: komplet wszystkich partycji, minimum jazdy/obrotu, brak nakładania kursów, stała dawka i zerowe kontrole. Wznowienia interakcji i referencji skalarnej pozostawiły bez zmian odpowiednio 1444 i 425 plików partycji.
+- Wszystkie źródła kodu mają zgodne SHA w archiwalnych runtime: 181 plików dla C4 i obu etapów kaskad, 183 dla referencji wraz ze sterownikiem. Zweryfikowano źródła publikacji i figury według manifestu. Istniejący main.tex skompilowano Tectonic, nowe strony PDF obejrzano; bez brakujących odnośników lub cytowań.
+
+Otwarte / dalej:
+- Stabilność ciężkiego ogona ujawnionego na 301 oraz końcowe zamrożenie danych i późniejsze ponowienie badań według spójnego doboru dni. To zadania odrębne od ukończonych tutaj ocen i skanów.
+- Drobna ogólna uwaga publikatora LOO pozostaje zapisana w planie; dla obu bieżących runów potwierdzono identyczny SHA obserwacji. Lokalne zmiany użytkownika w README i zasobach Unity pozostają poza commitem, podobnie jak dane i pełne replaye.
+
 ## 2026-11-12 - uruchomienie zaległych skanów na nowym modelu
 
 **Kto:** Kacper Lipiec

@@ -1,6 +1,6 @@
 # M5 #33 - audyt fizycznej rezerwy C2
 
-> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+> **Archiwum wcześniejszego modelu DES.** Poniższe liczby zachowują historię tego etapu. Pełne skany rezerwy, kaskad i interakcji powtórzono po nowym dopasowaniu z czekaniem na początku kursu: [aktualne wyniki](PONOWIONE_EKSPERYMENTY_DES.md). Dawnych liczb nie przypisujemy nowemu rejestrowi.
 
 Wykonano [protokół C2](../experiments/M5_33_ROZKLAD_C2.md): 24 deterministyczne plany pełnej sieci, trzy dni 06/08/14.10.2026 i osiem mnożników rezerwy ponad max(minimum obrotu, pierwszy postój). Zachowano liczbę kursów, obiegów, identyfikatory i kolejność, czasy jazdy i postoje. Kursy przesunięto rzeczywiście w rozkładzie. Nie wykonano jeszcze losowego skanu szoku ani estymacji progu.
 

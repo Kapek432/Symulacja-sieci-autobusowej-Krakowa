@@ -2,7 +2,7 @@
 
 ## Aktualizacja 12.11.2026
 
-Nowy rejestr obejmuje 148 indywidualnych dopasowań i 99,94% poprawnych przyjazdów treningowych. Wspólny fit, grupy i prognozy leave-line-out powstały ponownie; pełny nowy raport metryk leave-line-out pozostaje osobnym etapem.
+Nowy rejestr obejmuje 148 indywidualnych dopasowań i 99,94% poprawnych przyjazdów treningowych. Wspólny fit, grupy i prognozy leave-line-out powstały ponownie; pełną ocenę ich metryk oraz porównanie z lokalnymi fitami ukończono. [Wyniki przenoszenia modelu](PRZENOSZENIE_DES_NA_INNE_LINIE.md).
 
 [Aktualne porównanie modeli](POROWNANIE_MODELI_CALEJ_SIECI.md) - [pełny stan i zakres przeliczeń](PRZELICZENIE_STARTOW_DES.md).
 

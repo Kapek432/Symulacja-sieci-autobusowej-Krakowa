@@ -92,3 +92,11 @@ Dotychczasowe wyniki i zaznaczone wyżej zadania dokumentują wcześniejszy wari
 - [x] Opublikować pełny rejestr nowych parametrów i odświeżyć lokalne eksporty miejskie oraz oba pokazy 179.
 - [x] Dokończyć pełny DES nowej linii i ocenę między liniami; zweryfikować nowe paczki w Play i ponownie sprawdzić liczniki.
 - [ ] Przed końcowym przyjęciem kalibracji ocenić stabilność względem skrajnych losowań t-Studenta ujawnionych na 301.
+
+## Uzupełnienie przeliczeń - 12.11.2026
+
+- [x] Ukończona nowa ocena przestrzenna sześciu linii i porównanie z lokalnym fitem na identycznych ziarnach.
+- [x] Ponowione pełne N=30 dla zapasów, kaskad i interakcji, z nową referencją skalarną, kontrolą chronologii i niezmiennością panelu 27 linii.
+- [x] Nowe agregaty, koszty, raporty i figury, z zachowaniem jawnych odrzuceń poza domeną.
+
+[Wyniki ponowionych eksperymentów](../results/PONOWIONE_EKSPERYMENTY_DES.md). Końcowe zamrożenie danych i stabilność ciężkiego ogona pozostają osobnymi zadaniami.

@@ -197,6 +197,56 @@ Pierwszy ranking opierał się na liczbie planowych przejazdów w oknie. W drugi
 
 Przy 2 i 5 min uproszczony wskaźnik zapasu dał zero dla wszystkich odcinków, więc jego korelacja jest nieokreślona. Ranking liczby przejazdów uzyskał w tych wariantach od 0,35 do 0,53. Przy 10 min wskaźnik zapasu uzyskał 0,88 wobec 0,26 dla liczby przejazdów w rozkładzie z 30 października oraz 0,94 wobec 0,38 w obu rozkładach listopadowych. Lepsza zgodność z DES dotyczy największej dawki, a nie wszystkich scenariuszy.
 
+\section{Zapas między kursami, kaskady i regularność odstępów}
+\label{sec:ponowione-skany}
+Po ponownym dopasowaniu DES powtórzyliśmy trzy serie eksperymentów na 6, 8 i 14 października, po 30 powtórzeń na dobę. Porównania zachowują wcześniejsze siatki interwencji i definicje miar. Osobno sprawdzamy całą sieć i pierwotny panel 27 linii, którego nie rozszerzamy wraz z rejestrem parametrów. Wyniki opisują reakcję modelu; nie są pomiarem skutku interwencji w rzeczywistym ruchu.
+
+\subsection{Zapas między kursami i koszt przesunięcia oferty}
+Zmienialiśmy planową przerwę ponad wymagane minimum między kursami, przesuwając dalszy plan tego samego pojazdu. Mnożnik 1 normalizuje za krótkie przerwy do minimum, więc nie jest dokładnie oryginalnym rozkładem. Nie zmienialiśmy czasów jazdy i postoju w kursie. Na trzech ustalonych odcinkach dodawaliśmy od 0 do 10 min czasu jazdy. Szok pozostaje przypisany do tych samych zdarzeń po przesunięciu planu, zamiast stale działać w jednym miejscu o tej samej godzinie. Losowe przyrosty tła są wspólne między wariantami.
+
+Siatka obejmuje 21\,600 realizacji. Nowy silnik macierzowy porównano ze skalarnym w 54 przypadkach kontrolnych, uzyskując zgodność do $10^{-6}$ s. Dla dawki 5 min i progu dodatkowego opóźnienia 30 s odcinek Radio Kraków - Plac Inwalidów dawał średnio 98,4 dotkniętego kursu przy ćwierci zapasu, 13,3 przy kontroli i 13,0 przy podwojeniu. Obejmuje to kursy bezpośrednio i pośrednio dotknięte. Większy zapas wymaga jednak przesunięcia godzin oferty i zwiększa zajęcie pojazdów; mniejsza liczba opóźnionych kursów sama nie uzasadnia takiej zmiany.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/m5/scheduled-start-v2/reserve-city-c4.png}
+\caption{Odsetek kursów z dodatkowym przyrostem przyjazdu co najmniej 30 s po zmianie zapasu. Nowe dopasowanie DES, trzy doby i 30 powtórzeń na dobę. Pasma opisują zmienność Monte Carlo przy ustalonych danych.}
+\end{figure}
+
+\subsection{Zasięg pojedynczego zakłócenia}
+Dla każdego panelu i dnia wybraliśmy po 100 różnych kursów, a następnie jeden odcinek każdego kursu. Wybór poprzedza ocenę skutków. Dodawaliśmy 5 min do jednego odcinka i porównywaliśmy go z kontrolą przy tym samym zapasie i losowaniach. Wykonano 54\,000 sparowanych szoków, czyli 108\,000 realizacji. Rozmiar kaskady $S$ to liczba kursów z dodatkowym opóźnieniem co najmniej 30 s, łącznie z kursem źródłowym, jeśli przekroczył próg.
+
+\begin{table}[H]
+\centering
+\caption{Kaskady w całej sieci po ponownym dopasowaniu. Przedziały uwzględniają wspólne losowania tła i powtarzane źródła.}
+\begin{tabular}{rrrr}
+\toprule
+Zapas & Średnia $S$ [95\% CI] & $P(S\geq 2)$ [\%] & $P(S\geq 10)$ [\%] \\
+\midrule
+0,25 & 5,85 [5,37; 6,41] & 81,92 & 20,77 \\
+1,00 & 1,33 [1,28; 1,39] & 29,60 & 0,00 \\
+2,00 & 1,14 [1,11; 1,18] & 13,93 & 0,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Koniec dostępnego obiegu ogranicza obserwowany zasięg. Jeśli efekt utrzymuje się przy ostatnim zapisanym kursie, nie potwierdza to naturalnego wygaszenia. Brak dużych kaskad w skończonej próbie nie dowodzi zerowego ryzyka. Kształt wykresu log-log również nie wystarcza do stwierdzenia prawa potęgowego.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/m5/scheduled-start-v2/cascade-ccdf.png}
+\caption{Rozkłady wielkości kaskad po ponownym dopasowaniu, z ograniczeniem przez dostępną historię obiegów. Mniejszy panel zachowuje oryginalne 27 linii.}
+\end{figure}
+
+\subsection{Sprzężenie i zbijanie autobusów}
+Dodatnie sprzężenie $\gamma$ wzmacnia różnicę opóźnienia dwóch kolejnych autobusów; przykładowo $\gamma=0{,}01$ przy różnicy 100 s dodaje 1 s do czasu następnego odcinka. To uproszczony mechanizm bez modelu liczby pasażerów i wymiany na przystanku. Porównaliśmy siedem wartości $\gamma$ od 0 do 0,5 na sześciu liniach korytarza i osobno na 179, dla poprzednika na tej samej linii albo na całym przystanku.
+
+Wykonano 2520 przebiegów. Na 179 przy poprzedniku tej samej linii współczynnik zmienności odstępu wzrósł z 0,1774 dla $\gamma=0$ do 0,1988 dla $\gamma=0{,}01$, a udział bliskich par z 0,0139\% do 0,1420\%. Bliska para ma odstęp poniżej ćwierci planowej mediany; pary tego samego pojazdu są wykluczone. Całość korzysta z tej samej kohorty przystanków i pór dnia.
+
+Limit opóźnienia jednej doby przekroczyło 1429 przebiegów. Odrzucamy wtedy cały przebieg; nie obcinamy czasu ani nie oceniamy tylko poprawnego fragmentu. Wśród kompletnych przebiegów największe opóźnienie wyniosło 23,68 h, co również ogranicza ich realistyczność. Wynik nie wyznacza rzeczywistego progu zbijania. Wariant odniesienia ma $\gamma=0$, a dodatnie wartości służą analizie wrażliwości.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/m5/scheduled-start-v2/bunching-gamma.png}
+\caption{Regularność odstępów i przekroczenia domeny. Osobno pokazano linię 179 i korytarz sześciu linii, dla poprzednika tej samej linii lub wspólnego przystanku. Osie gamma przy miarach regularności obejmują zakres kompletnych wariantów.}
+\end{figure}
+
 \section{Studium przypadku linii AGH - Arena}
 W tym studium porównujemy, ile według rozkładu trwałaby podróż po dodaniu nowej linii lub po zwiększeniu częstotliwości istniejących linii 139 i 124. Oba rozszerzenia zestawiamy przy podobnej liczbie godzin zajęcia pojazdów. Porównanie obejmuje także dojście, oczekiwanie i przesiadki.
 

@@ -58,6 +58,8 @@ Porównanie dotyczy pięciu dób i dziesięciu ustalonych losowań na dobę. Dod
 
 ![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
 
+**Czy model działa też na innych liniach?** Na sześciu dodatkowych liniach oceniliśmy prognozy zapisane przed ich indywidualnym dopasowaniem. DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Późniejsze lokalne dopasowanie poprawiło wynik czterech, ale pogorszyło dwóch. Większa liczba parametrów nie daje więc automatycznie dokładniejszych przyjazdów. Porównanie obejmuje te same trzy dni i trzy losowania. [Wyniki przenoszenia modelu](../../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md).
+
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 
 Wzięliśmy rozkład autobusów z **6 listopada 2026 r.** i wybraliśmy sześć ruchliwych odcinków między kolejnymi przystankami. Każdy odcinek badaliśmy osobno, tylko w kierunku wskazanym strzałką. Na przykład między **Muzeum Narodowym a Jubilatem** w badanym oknie rozkład przewidywał 35 kursów 16 linii, w tym 179.

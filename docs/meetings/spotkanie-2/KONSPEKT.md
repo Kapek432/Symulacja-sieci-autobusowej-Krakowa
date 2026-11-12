@@ -15,6 +15,7 @@ Otwórz obok Unity [materiał dla prowadzącego](README.md), wykresy oraz zrzut 
   - **Różnica względem DES.** AR i model empiryczny zaczynają każdy kurs od osobno wylosowanego opóźnienia. DES łączy kursy tego samego pojazdu w obieg, więc krótki postój na pętli może przenieść część opóźnienia na następny kurs. [Szczegóły modeli odniesienia](../../model/MATEMATYKA_PROJEKTU.md#baseline-ablacje-i-przenoszenie-na-nowe-linie)
   - **Pełny i uproszczony DES.** W porównaniu całej sieci oba warianty uwzględniają obiegi pojazdów i losowe zmiany czasu jazdy poszczególnych autobusów. W pełnym DES autobusy jadące tym samym odcinkiem, w tym samym kierunku i oknie rozkładowym dostają dodatkowo tę samą losową zmianę czasu jazdy. W uproszczonym DES wyzerowaliśmy tylko ten wspólny składnik. [Porównanie wariantów](../../results/WSPOLNE_ZAKLOCENIA_DES.md)
 - Przy tabeli dla 151 linii: pełny DES i rozkład miały praktycznie taki sam MAE (312,3 i 312,4 s), a wariant bez wspólnych zakłóceń mniejszy (298,7 s). AR najwierniej odtwarzał skalę dużych odchyleń od planu. [Tabela całej sieci](README.md#porównanie-całej-sieci)
+- Przy pytaniu o inne linie: w sprawdzianie sześciu linii DES bez ich danych miał mniejszy błąd niż rozkład na pięciu. Lokalny fit poprawił cztery, pogorszył dwie. Wynik zależy od miary i dni; więcej parametrów nie gwarantuje dokładniejszych przyjazdów. [Szczegóły](../../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md)
 - Przejdź do sceny incydentu. W czasie ładowania miej pod ręką mapę i ranking.
 
 ## 2:15-5:45 | Incydent i kaskady

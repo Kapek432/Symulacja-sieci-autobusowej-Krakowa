@@ -8,6 +8,11 @@ Aktywny materiał na spotkanie jest w [spotkanie-2/README.md](../meetings/spotka
 
 Pełny eksperyment nowej linii obejmuje po 30 powtórzeń w trzech dobach. Przy takcie 15 min wskaźnik oczekiwania wynosi 7,726 min do Areny i 7,519 min w przeciwnym kierunku. To miara regularności bez dojścia i przesiadek; planowe porównanie podróży od wejścia do wejścia pozostaje osobną analizą. [Aktualny raport](../results/M5_S6_NOWA_LINIA.md).
 
+## Uzupełniona ocena i skany
+
+- Przenoszenie na inne linie: DES bez danych ocenianej linii miał niższy RMSE niż rozkład na pięciu z sześciu linii. Lokalny fit poprawił cztery, a pogorszył dwie, przy tych samych trzech ziarnach i dniach. [Pełna ocena](../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md).
+- Powtórzono pełne skany zapasu, kaskad i interakcji po nowym dopasowaniu. Skutki krótkiego zapasu są znacznie większe niż dalszy zysk z jego podwojenia, ale zmiana planu ma koszt i przesuwa godziny oferty. Silne sprzężenie często wyprowadza model poza domenę. [Nowy raport i wykresy](../results/PONOWIONE_EKSPERYMENTY_DES.md).
+
 ## Archiwalne zestawienie sprzed korekty startów
 
 Poniższe wyniki DES pozostają historią wcześniejszego modelu; nie są oceną nowego rejestru. Rozkładowe podróże, geometria i statystyki wyłącznie GPS nie zależą od poprawki startów.
