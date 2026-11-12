@@ -33,6 +33,23 @@ Zasady:
 
 
 
+## 2026-11-12 - redakcja materiału spotkania przed PR
+
+**Kto:** Kacper Lipiec
+**Commity:** `a83a625d`; `(docs) dołącz redakcję materiału na spotkanie`.
+
+Zrobione:
+- Dołączono lokalną redakcję materiału na spotkanie: datę 13 listopada, skrócenie opisów i odnośników, doprecyzowanie dojścia do Klubu Studio oraz osadzone wykresy zamiast samych linków. Wykresy mają osobne akapity, bez powielonego opisu.
+
+Decyzje:
+- Lokalne zmiany koloru RouteReview, mieszania ShelterGlass i atlasów TextMesh Pro pozostają poza PR dotyczącym DES. Nie usunięto ich ani nie nadpisano.
+
+Sprawdzone:
+- Przejrzano wszystkie pięć niezacommitowanych plików. Sprawdzono odnośniki i lokalne figury oraz git diff --check. Brak zmian kodu i wyników obliczeń.
+
+Otwarte / dalej:
+- Wypchnięcie brancha i otwarcie PR do main, zgodnie z poleceniem użytkownika.
+
 ## 2026-11-12 - domknięcie ponowionych skanów rezerwy, kaskad i interakcji
 
 **Kto:** Kacper Lipiec
