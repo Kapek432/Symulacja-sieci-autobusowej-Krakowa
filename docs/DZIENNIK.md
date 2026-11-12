@@ -36,7 +36,7 @@ Zasady:
 ## 2026-11-12 - całe MSIP Krakowa z pełną flotą i pomiarem płynności
 
 **Kto:** Kacper Lipiec
-**Commity:** bieżący commit `(feat) dodaj widok MSIP Krakowa i materiały spotkania` na branchu `codex/msip-city-view`.
+**Commity:** `ec6c3508` - `(feat) dodaj widok MSIP Krakowa i materiały spotkania`, branch `feature/widok-msip-miasta`.
 
 Zrobione:
 - Zbudowano i sprawdzono SHA/rozmiary 7322 paczek pięciu części MSIP (4,74 GiB), pięć korzeni i 6573 węzły końcowe. Osobna scena `Assets/LocalMsipProbe/MsipCity.unity` doczytuje całe zestawy dzieci, zachowując przodków i obsługę płaskiego korytarza. [Plan](superpowers/plans/2026-11-12-msip-city.md), [instrukcja](unity/UNITY_MSIP_CITY.md).
