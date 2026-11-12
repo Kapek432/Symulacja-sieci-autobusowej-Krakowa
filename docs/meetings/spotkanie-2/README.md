@@ -60,7 +60,7 @@ W porównaniu tylko trzech modeli **DES bez wspólnych zakłóceń wygrał na 98
 | Model empiryczny | 4 |
 | Pełny DES | 2 |
 
-Najczęściej najmniejszy błąd miał DES bez wspólnych zakłóceń, ale na 48 liniach najlepszy był sam rozkład. To porównanie dokładności czasów przyjazdu; nie rozstrzyga, który model najlepiej odtwarza rozkład opóźnień i ich przenoszenie między kursami. [Wyniki dla poszczególnych linii](../../benchmarks/scheduled-refit-models-routes.csv).
+Najczęściej najmniejszy błąd miał DES bez wspólnych zakłóceń, ale na 48 liniach najlepszy był sam rozkład.
 
 ![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
 
