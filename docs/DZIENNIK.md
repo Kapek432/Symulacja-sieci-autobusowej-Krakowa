@@ -33,6 +33,23 @@ Zasady:
 
 
 
+## 2026-11-12 - liczba linii z najlepszym wynikiem modeli
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `1928935e`; `(docs) dodaj liczbę zwycięstw modeli na liniach`.
+
+Zrobione:
+- Uzupełniono materiał spotkania o liczbę linii z najniższym RMSE, osobno dla trzech modeli i pełnego zestawu pięciu modeli odniesienia.
+
+Decyzje:
+- Zliczenie obejmuje 145 indywidualnie dopasowanych linii obecnych w ocenie z 28-30 października i 3-4 listopada 2026 r. Linie 156, 176 i 210 nie mają wyników w tej próbie. Kryterium dotyczy dokładności przyjazdu, nie odtworzenia wszystkich mechanizmów ruchu.
+
+Sprawdzone:
+- Zliczono minima `rmse_s` według linii w `docs/benchmarks/scheduled-refit-models-routes.csv`, ograniczając próbę do `accepted_routes` z JSON tej samej oceny. Dla trzech modeli: 98, 43 i 4; dla pięciu: 61, 48, 30, 4 i 2. Sumy obu zestawień wynoszą 145, bez remisów. Kontrola `git diff --check` poprawna.
+
+Otwarte / dalej:
+- Zliczenie powtórzymy po końcowym zamrożeniu danych wraz z pozostałymi wynikami.
+
 ## 2026-11-12 - aktualne parametry 301 i przeliczenie zapasu
 
 **Kto:** Kacper Lipiec

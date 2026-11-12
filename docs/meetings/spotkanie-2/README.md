@@ -63,6 +63,20 @@ Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (298,7 s)**
 
 Porównanie dotyczy pięciu dób i dziesięciu ustalonych losowań na dobę. Dodatkowa analiza 301 na większej liczbie losowań ujawniła skrajne wartości z ciężkiego ogona modelu; stabilność wyników wymaga dalszej kontroli przed końcowym przyjęciem parametrów.
 
+**Na ilu liniach dany model był najlepszy?** Spośród 148 linii z indywidualnymi parametrami **145 ma wyniki w tych pięciu dniach oceny**. Dla każdej z nich wskazaliśmy model z najmniejszym RMSE przyjazdu względem GPS. Linie 156, 176 i 210 nie mają wyników w tej próbie i nie wchodzą do zliczenia.
+
+W porównaniu tylko trzech modeli **DES bez wspólnych zakłóceń wygrał na 98 liniach, AR na 43, a pełny DES na 4**. Po uwzględnieniu również rozkładu i modelu empirycznego wyniki są następujące:
+
+| Model | Liczba linii z najniższym RMSE |
+| --- | ---: |
+| DES bez wspólnych zakłóceń | 61 |
+| Rozkład | 48 |
+| AR | 30 |
+| Model empiryczny | 4 |
+| Pełny DES | 2 |
+
+Najczęściej najmniejszy błąd miał DES bez wspólnych zakłóceń, ale na 48 liniach najlepszy był sam rozkład. To porównanie dokładności czasów przyjazdu; nie rozstrzyga, który model najlepiej odtwarza rozkład opóźnień i ich przenoszenie między kursami. [Wyniki dla poszczególnych linii](../../benchmarks/scheduled-refit-models-routes.csv).
+
 ![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
 
 **Czy model działa też na innych liniach?** Na sześciu dodatkowych liniach oceniliśmy prognozy zapisane przed ich indywidualnym dopasowaniem. DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Późniejsze lokalne dopasowanie poprawiło wynik czterech, ale pogorszyło dwóch. Większa liczba parametrów nie daje więc automatycznie dokładniejszych przyjazdów. Porównanie obejmuje te same trzy dni i trzy losowania.
