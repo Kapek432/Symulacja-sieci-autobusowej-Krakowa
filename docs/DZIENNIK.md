@@ -33,6 +33,26 @@ Zasady:
 
 
 
+## 2026-11-12 - osobne dopasowanie lżejszego ogona na 301
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `72ad25df`; `(feat) dodaj pilotaż stabilizacji ogona na linii 301`.
+
+Zrobione:
+- Utrwalono [protokół pilotażu](../configs/experiments/tail-301.yaml): minimum 5 stopni swobody, dwa restarty po 64 próby, pięć dotychczasowych dni kalibracji, bez zmiany silnika i pozostałych linii. Wybrano model wyłącznie według treningowej funkcji celu.
+- Dodano trwały fit, osobną ocenę późniejszych dni i projekcję pełnych obiegów. Losowania pozostają zgodne z pełną siecią; zachowano poprzedników z innych linii. Model operacyjny nie został podmieniony.
+
+Decyzje:
+- Rozkład t-Studenta z df co najmniej 5 ma skończony czwarty moment, ale nadal dopuszcza dowolnie duże wartości. Nie obcinamy szumu ani nie usuwamy seedów. Zmieniamy wszystkie osiem parametrów lokalnych w tym samym budżecie każdego restartu.
+- Funkcja celu wybranego modelu wyniosła 2,7315 wobec 2,1402 obecnego dopasowania. Jest to strata około 27,6% według tej konkretnej miary kalibracyjnej, a nie procentowy błąd przyjazdu. Ocena GPS pozostaje osobnym etapem.
+
+Sprawdzone:
+- Pełna seria przed dodatkowym testem projekcji: 964 testy Python zaliczone. Trzy testy pilotażu zaliczone, w tym zgodność losowań i zachowanie poprzednika innej linii. Ruff dla src, tests i skryptów pilotażu poprawny.
+- Dwa pełne restarty odtworzyły identyczny wybór i SHA modelu po rozdzieleniu fitu od przyspieszonej oceny. Przerwane uruchomienia techniczne zachowano osobno; nie służą do wyboru wyników.
+
+Otwarte / dalej:
+- Zakończyć sparowaną ocenę 30 seedów na trzech późniejszych dobach i dodatkowy test 1000 seedów na 6 listopada. Dopiero potem ocenić stabilność i koszt dokładności. Końcowe potwierdzenie wymaga docelowego zamrożenia danych.
+
 ## 2026-11-12 - ablacja wspólnych zakłóceń w tabeli korytarza
 
 **Kto:** Kacper Lipiec
