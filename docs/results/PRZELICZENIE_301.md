@@ -14,6 +14,8 @@ Wynik pokazuje wrażliwość nowego dopasowania na ogon rozkładu i wybór losow
 
 ## Wydłużenie przerw w oryginalnych obiegach
 
+Po tej diagnozie wykonaliśmy [osobny pilotaż lżejszego ogona](PILOT_OGONA_301.md). Obejmuje ponowne dopasowanie 301 i 1000 dodatkowych powtórzeń, z poprawą stabilności i MAE, ale gorszą wartością treningowej funkcji celu. Parametry pilotażu nie zastępują rejestru użytego w poniższych interwencjach.
+
 Zachowaliśmy przypisanie pojazdów i następstwo kursów. Dla kursów 301 rozpoczynających się w ustalonym oknie dodaliśmy 2, 5 lub 8 min przerwy przed kursem, a wynikające z tego przesunięcie przenosiliśmy na dalszy plan pojazdu. To zmiana oferty rozkładowej: autobus dostaje więcej czasu przed odjazdem, ale rusza później. Bezpośrednie porównanie dotyczy skutków w modelu, przy tych samych losowaniach. Dla zmienionych rozkładów nie przedstawiamy błędu względem GPS jako oceny dokładności prognozy.
 
 | Wariant | Średnie dodatnie opóźnienie wobec pierwotnego planu [s] | Wobec zmienionego planu [s] | Średnie przesunięcie przyjazdu względem kontroli [s] |

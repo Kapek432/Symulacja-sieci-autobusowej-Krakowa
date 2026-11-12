@@ -93,6 +93,7 @@ Dotychczasowe wyniki i zaznaczone wyżej zadania dokumentują wcześniejszy wari
 - [x] Dokończyć pełny DES nowej linii i ocenę między liniami; zweryfikować nowe paczki w Play i ponownie sprawdzić liczniki.
 - [ ] Przed końcowym przyjęciem kalibracji ocenić stabilność względem skrajnych losowań t-Studenta ujawnionych na 301.
 - [x] Dopasować osobny pilotaż 301 z lżejszym ogonem (minimum df=5, dwa restarty po 64 próby); ocena późniejszych dni i stabilności pozostaje oddzielnym warunkiem przyjęcia.
+- [x] Zakończyć [ocenę pilotażu 301](../results/PILOT_OGONA_301.md): trzy późniejsze doby, 30 zachowanych ziaren i 1000 nowych ziaren dla 6 listopada, z kontrolą pełnych obiegów i publikacją parametrów, metryk oraz ograniczeń. Decyzja o przyjęciu dla całej sieci pozostaje otwarta.
 
 ## Uzupełnienie przeliczeń - 12.11.2026
 

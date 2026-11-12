@@ -33,6 +33,29 @@ Zasady:
 
 
 
+## 2026-11-12 - ocena i publikacja pilotażu ogona na 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `8848e485`; `(feat) opublikuj ocenę stabilności ogona 301`.
+
+Zrobione:
+- Zakończono [pilotaż stabilności 301](results/PILOT_OGONA_301.md): dwa modele na trzech późniejszych dobach i 30 zachowanych ziarnach oraz 1000 dodatkowych ziaren na 6 listopada. Łącznie zapisano 1090 par, czyli 2180 przebiegów. Wszystkie pierwotne ziarna, w tym 21, pozostały w ocenie.
+- W teście 1000 nowych ziaren MAE przyjazdu zmalał z 543,2 do 463,6 s. Spośród 2 867 000 szumów odcinków na wariant dodatnich losowań ponad godzinę było 102 i zero. Wynik funkcji celu na treningu pogorszył się z 2,1402 do 2,7315.
+- Opublikowano parametry kandydata, metryki wszystkich przebiegów, agregaty ze skrótami źródeł i obu historii fitu oraz wykres. Dodano wyniki i ograniczenia do szkicu sprawozdania i materiału spotkania.
+
+Decyzje:
+- Zachowano osobny wariant eksperymentalny. Główny rejestr, wyniki interwencji i replaye Unity nadal używają obecnych parametrów. Pilotaż obejmuje jedną linię; przed szerszym użyciem potrzebna jest ocena rozkładów opóźnień, zależności między kursami i innych linii oraz potwierdzenie po końcowym zamrożeniu.
+- Rozkład pozostaje nieograniczony. Brak losowań ponad godzinę w teście nie jest gwarancją fizycznego limitu. Późniejsze dni były już analizowane diagnostycznie, a kolejne ziarna nie zwiększają liczby obserwacji GPS.
+
+Sprawdzone:
+- Bramka projekcji wobec pełnej sieci: oba modele, trzy doby, ziarna 0 i 21, łącznie 12 zgodnych porównań dla 301 przy tolerancji 0,000001 s. Pełne obiegi zachowują kursy innych linii i ich właściwe losowania.
+- Pełny pytest po poprawce pochodzenia: 966 zaliczonych w 182,91 s. Cztery testy pilotażu obejmują także wykrywanie zmiany historii poza zwycięskim trialem; po poprawce wykonano ponowną publikację. Niezależny przegląd potwierdził obliczenia i wskazał brak SHA historii, uzupełniony w niezmiennej migawce publikacji.
+- Ruff i formatowanie zmienianego kodu poprawne; wykres oraz strony 38-39 sprawozdania sprawdzone wizualnie. Istniejący PDF skompilowano lokalnym Tectonic; kompilator edytora nadal nie ma dostępu do katalogu figur poza docs/raport.
+- Odtworzenie: `uv run python tools/m6/tail_301.py fit`, `uv run python tools/m6/evaluate_tail_301.py`, `uv run python tools/m6/publish_tail_301.py`; dni i SHA w [protokole](../configs/experiments/tail-301.yaml) i [agregatach](benchmarks/tail-301.json).
+
+Otwarte / dalej:
+- Końcowa ocena po zamrożeniu danych i ewentualne rozszerzenie podejścia na pozostałe linie. Lokalne materiały i fonty Unity pozostają poza zmianą.
+
 ## 2026-11-12 - osobne dopasowanie lżejszego ogona na 301
 
 **Kto:** Kacper Lipiec

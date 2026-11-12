@@ -17,6 +17,21 @@ W pięciu odłożonych dobach pełny DES po nowym dopasowaniu miał praktycznie 
 
 W dodatkowym przeliczeniu linii 301 na trzech innych dobach i 30 ziarnach jedno ziarno dało skrajny szum odcinka: ponad 41 godzin, z dopasowanego rozkładu t-Studenta o około 2,12 stopnia swobody. Ten przebieg znacznie podniósł średni błąd. Wyniki na ustalonych dziesięciu ziarnach nie opisują więc całej zmienności Monte Carlo. Stabilność ogona rozkładu wymaga osobnej kontroli przed końcowym przyjęciem kalibracji.
 
+\subsection{Pilotaż stabilizacji losowych zakłóceń}
+
+Po diagnozie skrajnego losowania wykonaliśmy osobne dopasowanie linii 301, przyjmując minimum pięć stopni swobody rozkładu t-Studenta. Oba warianty używają aktualnej reguły czekania na początek kursu. Dwa restarty po 64 próby obejmowały osiem parametrów lokalnych i dotychczasowe pięć dni kalibracji. Wybór oparto wyłącznie na treningowej funkcji celu. Jej wartość wzrosła z 2,1402 do 2,7315, wskazując na gorsze odtworzenie zestawu statystyk użytych do dopasowania.
+
+Na trzech późniejszych dobach i wszystkich dotychczasowych 30 ziarnach średni MAE przyjazdu zmalał z 1190,5 do 440,3~s, przy równych wagach dób. Poprawa obejmuje ograniczenie wpływu skrajnego przebiegu. W dodatkowych 1000 powtórzeń dla 6 listopada MAE zmalał z 543,2 do 463,6~s. W każdej konfiguracji wylosowano 2\,867\,000 indywidualnych szumów odcinków linii 301; dodatnich wartości ponad godzinę było odpowiednio 102 i zero. Największy dodatni szum kandydata wyniósł około 27 minut. Rozkład nadal jest nieograniczony, więc brak większego losowania w tej próbie nie gwarantuje jego niemożliwości.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/m6/tail-301.png}
+\caption{Pilotaż linii 301 dla 6 listopada 2026 r. Po lewej maksymalny dodatni szum odcinka dla każdego z 30 zachowanych ziaren, z logarytmiczną osią pionową. Po prawej narastająca średnia MAE przyjazdu względem GPS dla 1000 nowych ziaren.}
+\label{fig:pilot-ogon-301}
+\end{figure}
+
+Wynik dotyczy ponownego dopasowania wszystkich parametrów lokalnych, przy zamrożonej warstwie wspólnej i pozostałych liniach. Wskazuje na kompromis między zgodnością treningowych statystyk i stabilnością późniejszych przebiegów. Dni oceny były już używane w diagnozie modelu, więc potrzebne jest potwierdzenie na końcowej próbie oraz sprawdzenie dużych rzeczywistych opóźnień i zależności między kursami. Parametry pilotażu zapisano osobno; przedstawione wcześniej wyniki całej sieci i interwencji nadal dotyczą dotychczasowego rejestru.
+
 \subsection{Rozdzielenie mechanizmów modelu}
 \emph{Do aktualizacji: sprawdzić, które zależności wykorzystano przy końcowej kalibracji i które oceniono na osobnych danych.}
 

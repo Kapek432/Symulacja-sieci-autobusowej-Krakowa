@@ -83,3 +83,36 @@ def test_projected_forecast_keeps_full_network_random_numbers_and_actual_blocks(
     np.testing.assert_allclose(actual[:6], expected[:6], atol=1e-6, rtol=0)
     np.testing.assert_array_equal(eta, draw_noise(net, model, 21).eta[:6])
     assert np.isnan(actual[6:]).all()
+
+
+def test_publication_seals_both_histories_and_rejects_change_outside_best_trial(
+    tmp_path,
+):
+    import pandas as pd
+
+    module = tool("publish_tail_301")
+    protocol = {"sampler_seeds": [1, 2], "trials_per_restart": 2}
+    selection = {"restarts": []}
+    for seed in [1, 2]:
+        directory = tmp_path / f"fit-{seed}"
+        directory.mkdir()
+        frame = pd.DataFrame(
+            {
+                "number": [0, 1],
+                "state": ["COMPLETE", "COMPLETE"],
+                "value": [4.0, 2.0 + seed / 10],
+            }
+        )
+        frame.to_parquet(directory / "trials.parquet", index=False)
+        selection["restarts"].append(
+            {"sampler_seed": seed, "n_trials": 2, "best_value": 2.0 + seed / 10}
+        )
+    result = module.seal_histories(tmp_path, selection, protocol)
+    assert len(result["restarts"]) == 2
+    assert all(len(row["sha256"]) == 64 for row in result["restarts"])
+    path = tmp_path / "fit-2/trials.parquet"
+    frame = pd.read_parquet(path)
+    frame.loc[0, "value"] = 3.9
+    frame.to_parquet(path, index=False)
+    with pytest.raises(ValueError, match="zmienione wejścia"):
+        module.seal_histories(tmp_path, selection, protocol)
