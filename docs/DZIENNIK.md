@@ -42,7 +42,7 @@ Zrobione:
 - Zbudowano i sprawdzono SHA/rozmiary 7322 paczek pięciu części MSIP (4,74 GiB), pięć korzeni i 6573 węzły końcowe. Osobna scena `Assets/LocalMsipProbe/MsipCity.unity` doczytuje całe zestawy dzieci, zachowując przodków i obsługę płaskiego korytarza. [Plan](superpowers/plans/2026-11-12-msip-city.md), [instrukcja](unity/UNITY_MSIP_CITY.md).
 - Pełny DES w oknie 07:30-08:00 z 06.11.2026: 43418 oryginalnych wierszy, 539 trajektorii i 141 linii. Wspólne UI, NMT CPU i profile mostów dla floty, sieci oraz podświetlenia. Jedno źródło czasu i jedna flota.
 - Poprawiono pierwszeństwo lokalnego detalu przy nakładających się obwiedniach. Importer ustawia tekstury przed pierwszym importem, przetwarza krótkie serie i zwalnia obiekty robocze. Po weryfikacji usunięto odtwarzalne pliki eksportu i staging Unity; cache źródła oraz gotowe paczki zachowano.
-- Dopisano nowy widok do materiału drugiego spotkania, konspektu prezentującego i listy punktów, wraz ze sprawdzonymi wynikami oraz ograniczeniami.
+- Dopisano nowy widok do materiału drugiego spotkania, konspektu prezentującego i listy punktów. W materiale spotkania zamieszczono zrzut sceny przy Muzeum Narodowym; wyniki pomiarów i ograniczenia pozostają w dokumentacji technicznej.
 
 Decyzje:
 - Front eksportu do 600 m w rzucie poziomym zamiast około 39 tysięcy zasobów próby 220 m. Scena miasta ma 192 MiB geometrii, bo 96 MiB blokowało rozpoznawalny detal Muzeum razem z przodkami; tekstury 256 MiB, zasoby 256, dwa odczyty. Korytarz zachowuje swoje 96 MiB.

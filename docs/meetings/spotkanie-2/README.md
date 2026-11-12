@@ -29,7 +29,7 @@ Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi 
 
 Przygotowaliśmy **teksturowany widok 3D Krakowa z góry**, oparty na modelu MSIP z 2023 r. Budynki mają rzeczywiste kształty i wygląd ze zdjęć, co ułatwia rozpoznawanie miejsca przejazdu. Szczegóły miasta są doczytywane przy zbliżeniu. Pokaz odtwarza istniejącą symulację z 6 listopada w oknie **07:30-08:00: 539 trajektorii autobusów na 141 liniach**. Można wybrać autobus, podświetlić jego linię, powiększyć modele i zmienić prędkość odtwarzania.
 
-W próbie na M1 Pro mediana czasu klatki dla całego miasta wyniosła 12,4 ms, a podczas przesuwania i przybliżania 5,8 ms. Zdarzały się pojedyncze dłuższe klatki; start sceny trwa około 6 s i ma wyraźne przycięcie. Model nie obejmuje całego zasięgu tras podmiejskich. Nowy widok służy prezentacji istniejących wyników symulacji. [Scena, obsługa i ograniczenia](../../unity/UNITY_MSIP_CITY.md).
+![Nowy widok 3D Krakowa z autobusami przy Muzeum Narodowym](../../figures/msip/krakow-widok-3d.png)
 
 ## 2. Jak dokładnie DES, rozkład i pozostałe modele odtwarzają przyjazdy?
 
