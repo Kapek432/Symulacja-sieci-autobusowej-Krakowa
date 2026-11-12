@@ -13,7 +13,7 @@ params:
     delta_mean_s: -72.34408497372353
     delta_sd_s: 42.59471737938958
 provenance:
-  selection: minimum training distance; experimental pilot only
+  selection: minimum training distance
   minimum_df: 5.0
   reference_registry_sha256: d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae
   training_snapshot_sha256: fa76ecc41b4a7f1dc97125cc956c3fec820d247a829d2fca93fe9a238743b65a

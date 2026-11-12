@@ -11,7 +11,7 @@ from krakbus.validation.artifacts import completed_partition
 
 
 def main():
-    run = ROOT / "data/processed/scheduled-start-refit-v1/reserve-301-v2"
+    run = ROOT / "data/processed/301-current-v2"
     contract = json.loads((run / "run.json").read_text())["identity"]
     frames = []
     for day in contract["days"]:

@@ -1,17 +1,18 @@
-"""Ponawia interwencje zapasu 301 bez arbitralnego skracania czasu jazdy."""
+"""Ocenia zapas w obiegach 301 z aktualnymi parametrami tej linii."""
 
 import json
-from pathlib import Path
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
+import yaml
 
 from krakbus.calib.registry import ModelRegistry
 from krakbus.calib.snapshot import sha256
 from krakbus.config import ROOT, load_config
 from krakbus.sim.chronological import chronological_boundary, run_chronological
-from krakbus.sim.network import select_trips
 from krakbus.sim.noise import draw_noise
+from krakbus.sim.params import _route
 from krakbus.validation.artifacts import (
     completed_partition,
     open_run,
@@ -19,16 +20,32 @@ from krakbus.validation.artifacts import (
     write_partition,
 )
 
+PARAMETERS = ROOT / "configs/experiments/301.yaml"
+OUTPUT = ROOT / "data/processed/301-current-v2"
+
+
+def active_model(model, raw):
+    """Stosuje aktualne parametry 301, zachowując wspólne składniki i inne linie."""
+    if raw["route_id"] != "301" or raw["schema_version"] != 1:
+        raise ValueError("Niezgodne parametry linii 301")
+    return replace(
+        model, routes={**model.routes, "301": _route(raw["params"], model.periods)}
+    )
+
 
 def main():
     from evaluate_scheduled_refit import final_registry
     from evaluate_shared_ablation import _read_day
     from pilot_301 import _resources, _score
     from starts_301 import _matched, _reserve, _support
+    from tail_301 import complete_blocks
+    from tail_301_fast import project_blocks
 
-    root = ROOT / "data/processed/scheduled-start-refit-v1"
-    registry_path, _ = final_registry(root)
+    registry_path, _ = final_registry(ROOT / "data/processed/scheduled-start-refit-v1")
     registry = ModelRegistry.load(registry_path)
+    raw_model = yaml.safe_load(PARAMETERS.read_text())
+    if raw_model["provenance"]["model_hashes"] != registry.hashes:
+        raise ValueError("Zmienione warstwy wspólne modelu 301")
     original = ROOT / "configs/experiments/starts-301.json"
     protocol = json.loads(original.read_text())
     if (
@@ -39,36 +56,29 @@ def main():
     contract = {
         "reference_protocol_sha256": sha256(original),
         "registry_sha256": sha256(registry_path / "snapshot.json"),
+        "route_parameters": str(PARAMETERS.relative_to(ROOT)),
+        "route_parameters_sha256": sha256(PARAMETERS),
         "variants": ["baseline", "reserve2", "reserve5", "reserve8"],
-        "model_revision": "scheduled-start-v2",
+        "model_revision": "scheduled-start-301-df5",
         "days": protocol["days"],
         "seeds": protocol["seeds"],
         "window_s": protocol["window_s"],
-        "script_sha256": sha256(Path(__file__)),
         "runtime": runtime_fingerprint(
             ROOT,
             extra_files=(
+                "tools/m6/evaluate_scheduled_301.py",
                 "tools/m6/starts_301.py",
                 "tools/m6/pilot_301.py",
                 "tools/m6/evaluate_shared_ablation.py",
+                "tools/m6/tail_301.py",
+                "tools/m6/tail_301_fast.py",
             ),
         ),
-        "dependencies": {
-            name: sha256(ROOT / name)
-            for name in [
-                "tools/m6/starts_301.py",
-                "tools/m6/pilot_301.py",
-                "tools/m6/evaluate_shared_ablation.py",
-                "src/krakbus/sim/chronological.py",
-                "src/krakbus/sim/model.py",
-            ]
-        },
     }
-    output = root / "reserve-301-v2"
-    open_run(output, contract, resume=True)
+    open_run(OUTPUT, contract, resume=OUTPUT.exists())
     for day, source in protocol["days"].items():
         if all(
-            completed_partition(output, f"{day}-s{seed}") for seed in protocol["seeds"]
+            completed_partition(OUTPUT, f"{day}-s{seed}") for seed in protocol["seeds"]
         ):
             continue
         net, plan, raw = _read_day(
@@ -77,59 +87,82 @@ def main():
             day,
             source,
         )
-        starts, arrivals = _support(net, plan, raw)
-        cfg, _ = registry.resolve(sorted(net.trips.route_id.unique()))
-        model = cfg.model
-        if model.not_before_schedule is not True or model.min_travel_s != 1:
-            raise ValueError("Interwencja wymaga nowego modelu z czekaniem")
-        variants = {
+        config, _ = registry.resolve(sorted(net.trips.route_id.unique()))
+        model = active_model(config.model, raw_model)
+        if not model.not_before_schedule or model.min_travel_s != 1:
+            raise ValueError("Wymagana aktualna reguła startu i minimum jazdy")
+        selected = complete_blocks(net, model, "301")
+        projected, positions = project_blocks(net, selected)
+        trip_positions = net.trips.index.get_indexer(projected.trips.index)
+        starts, arrivals = _support(projected, plan, raw)
+        full = {
             "baseline": net,
             **{f"reserve{m}": _reserve(net, m, protocol) for m in [2, 5, 8]},
         }
+        variants = {
+            name: project_blocks(target, selected)[0] for name, target in full.items()
+        }
+        resources = {name: _resources(target) for name, target in full.items()}
+        needed = set(projected.trips.route_id.astype(str))
+        scoped = replace(
+            model, routes={r: p for r, p in model.routes.items() if r in needed}
+        )
         for seed in protocol["seeds"]:
             key = f"{day}-s{seed}"
-            if completed_partition(output, key):
+            if completed_partition(OUTPUT, key):
                 continue
-            # Interwencja przesuwa wyłącznie plan. Identyczne klucze i kolejność
-            # kursów pozwalają użyć dokładnie tych samych losowań i próby GPS.
-            noise = draw_noise(net, model, seed)
+            # Wszystkie warianty używają losowań z niezmienionej pełnej sieci.
+            # Przesunięcie odjazdów zmienia tylko wybór okna u podczas symulacji.
+            canonical = draw_noise(net, model if seed == 21 else scoped, seed)
+            noise = replace(
+                canonical,
+                eta=canonical.eta[positions],
+                delta=canonical.delta[trip_positions],
+            )
             forecasts = {}
             for name, target in variants.items():
-                if not target.trips[["block_key", "prev_trip"]].equals(
-                    net.trips[["block_key", "prev_trip"]]
-                ) or not target.stop_times[["trip_id", "stop_sequence", "t_s"]].equals(
-                    net.stop_times[["trip_id", "stop_sequence", "t_s"]]
-                ):
-                    raise ValueError("Zmiana obiegów, odcinków albo kolejności")
-                selected = select_trips(target, None)
-                boundary = chronological_boundary(target, selected, noise, model, None)
-                own = run_chronological(target, selected, noise, model, boundary)
+                chosen = np.arange(len(target.trips))
+                boundary = chronological_boundary(target, chosen, noise, scoped, None)
+                own = run_chronological(target, chosen, noise, scoped, boundary)
                 if (
                     not np.isfinite(own).all()
                     or (own[target.trips.row_start.to_numpy(int)] < 0).any()
                 ):
-                    raise ValueError("Niepoprawny czas albo przedwczesny start")
+                    raise ValueError("Niepoprawny czas lub przedwczesny start")
+                if seed == 21 and name in ["baseline", "reserve5"]:
+                    entire = full[name]
+                    chosen_full = np.arange(len(entire.trips))
+                    edges = chronological_boundary(
+                        entire, chosen_full, canonical, model, None
+                    )
+                    reference = run_chronological(
+                        entire, chosen_full, canonical, model, edges
+                    )
+                    np.testing.assert_allclose(
+                        own, reference[positions], atol=1e-6, rtol=0
+                    )
                 shift = (
-                    target.stop_times.arr_s.to_numpy() - net.stop_times.arr_s.to_numpy()
+                    target.stop_times.arr_s.to_numpy()
+                    - projected.stop_times.arr_s.to_numpy()
                 )
                 forecasts[name] = (own, own + shift)
             rows = []
             for name, (own, actual) in forecasts.items():
                 target = variants[name]
-                route_rows = (
+                mask = (
                     target.stop_times.trip_id.map(target.trips.route_id)
                     .eq("301")
                     .to_numpy(copy=True)
                 )
-                route_rows[target.trips.row_start.to_numpy(int)] = False
+                mask[target.trips.row_start.to_numpy(int)] = False
                 rows.append(
                     {
                         "day": day,
                         "seed": seed,
                         "variant": name,
-                        **_score(net, actual, forecasts["baseline"][1]),
-                        **_resources(target),
-                        "own_plan_late_s": float(np.maximum(own[route_rows], 0).mean()),
+                        **_score(projected, actual, forecasts["baseline"][1]),
+                        **resources[name],
+                        "own_plan_late_s": float(np.maximum(own[mask], 0).mean()),
                         "early_starts": 0,
                         **(
                             _matched(actual, starts, arrivals)
@@ -138,8 +171,8 @@ def main():
                         ),
                     }
                 )
-            write_partition(output, key, {"scores.parquet": pd.DataFrame(rows)})
-        print(day, "30/30 paired replications", flush=True)
+            write_partition(OUTPUT, key, {"scores.parquet": pd.DataFrame(rows)})
+        print(day, "30/30 par, kontrola pełnej sieci poprawna", flush=True)
 
 
 if __name__ == "__main__":

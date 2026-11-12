@@ -17,16 +17,11 @@
         "gtfs_sha256": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef"
       }
     },
-    "dependencies": {
-      "src/krakbus/sim/chronological.py": "64e131c728d90a8b1dffc45ee6c32bafdbe466ba51eb1fcb977167263366a74c",
-      "src/krakbus/sim/model.py": "b7d3d2b1554d8eb8b89110e076b95be5d67262ad4289e42ce4c665fb8492aef6",
-      "tools/m6/evaluate_shared_ablation.py": "87803c6b58fdc8455fe5bdade84b78e7bfb382f38c219d180e86f5fbb807b85b",
-      "tools/m6/pilot_301.py": "ca3a7e5a5762a0e7ecc613f2cab6608013e31cf0aa46835862199b2fad862801",
-      "tools/m6/starts_301.py": "ee00f8d992ef222bce6cad61e7a189eee46770de31eecbc000ed7b5bc44fde05"
-    },
-    "model_revision": "scheduled-start-v2",
+    "model_revision": "scheduled-start-301-df5",
     "reference_protocol_sha256": "73b116d0922f8f1bef0e54e217d31490fc66405e05c7b028f8af619bf147fb0e",
     "registry_sha256": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae",
+    "route_parameters": "configs/experiments/301.yaml",
+    "route_parameters_sha256": "ff5f42d30c865f95a591ea39c3442ce000a1565061769e90693c1a290bf5a958",
     "runtime": {
       "src/krakbus/__init__.py": "ab6c7f7bef2d7852368f07413f99686754b97870df716ad78ca97c2488cbddac",
       "src/krakbus/calib/__init__.py": "04de95418da9096e8aef7308a8997e1da52afe702575d18cd706a239f7c8c535",
@@ -98,10 +93,10 @@
       "src/krakbus/scenarios/__init__.py": "96603c590ed1f8a9cb736971324e244d31902290fd32f81a27895afa2d38d268",
       "src/krakbus/scenarios/bunching_metrics.py": "572294195948462d8ad4008125f8ef16b8a82a7df0c84beb45dd2c9b7d5564c1",
       "src/krakbus/scenarios/bunching_report.py": "c8f32e0420ec01bf2dc82ac8f51d54b1ba8638e8785bbc54a1c235850ea6d6d8",
-      "src/krakbus/scenarios/bunching_runner.py": "06f111bf88cad9b9559a992c539ec4287dd7882b8d4abd41d4bf14cc12400896",
+      "src/krakbus/scenarios/bunching_runner.py": "ed602fe0aeca7ee5d5388d1c1d985c3a83d9e2179bf3f7c0d8a96f0b9e209add",
       "src/krakbus/scenarios/cascade_core.py": "4892333ac832b9c82cfa3c8e9ac7b98b9abd252f28a1259bf4d35b9d4f239a5e",
       "src/krakbus/scenarios/cascade_report.py": "0e84ea98decea509b6e4bd069063edef3a982af658ad9ee5fef67d15ee649c18",
-      "src/krakbus/scenarios/cascade_runner.py": "14263cfbad54a16ec8bf4707015f4f9cfe26bfb86644d19e882cae9f6bf2c1c8",
+      "src/krakbus/scenarios/cascade_runner.py": "65b2c4eec1cb6467e7da7cddf61401ab8a61fbd491877d3bdc6967580a2e3870",
       "src/krakbus/scenarios/cascade_stats.py": "6dc34fd57ec555aa78551837782bee86bbbc2eb16950b7923e30a2c6bbe509b3",
       "src/krakbus/scenarios/chronology_baseline.py": "b544dbc7e23f0a54f42a44e2d60973cf562c2faeb2ae7bac06987748260981fc",
       "src/krakbus/scenarios/cli.py": "17bfbb03f029ce949cce736cbbdddb64b1bef7a9d35e4037edddf28ab8b37ae3",
@@ -114,7 +109,7 @@
       "src/krakbus/scenarios/frequency_report.py": "06b3ad66ba1cfdb5ea4ed245b72afd273d98de02545696540833d499f56876fb",
       "src/krakbus/scenarios/frozen_inputs.py": "6ea425f585974744c6af22605fc6c1a18f4fb9c3edd8ef0ce0ad6084fb1774ae",
       "src/krakbus/scenarios/full_fixed_report.py": "1f6a5d38ba7d642e6c51ae8ec9a6eac4697da2435f2c173bf48bb05194ef5aba",
-      "src/krakbus/scenarios/full_fixed_runner.py": "a108661232065a8d366e60ee7a36c8818d1b6f37e9e405e7e6948a3dc606a7df",
+      "src/krakbus/scenarios/full_fixed_runner.py": "c2382abecb6340d1dc0eb50c255ccc70ff75775d8c2ef4835eba0d4cdec466fd",
       "src/krakbus/scenarios/inputs.py": "94074f27478c94bb578b1457d09d5743f1fa41d292c8b43d90c0d1aa41f119c0",
       "src/krakbus/scenarios/interventions.py": "2d611d4f72e3cdf347e7518d3530ab312f81155bcaac13431bfcedbb7323401f",
       "src/krakbus/scenarios/metrics.py": "e8e33d628b3e2c07a6405d57b2f8be512c5dffbbc84d92265a4b66a2d243a968",
@@ -138,7 +133,7 @@
       "src/krakbus/scenarios/shock_metrics.py": "62760ef8c7ec196c183a39b86074db6c64a2b452644dea464bdb77d30dfe23b0",
       "src/krakbus/scenarios/shock_report.py": "17faafd695d9f2d5e6bcf8d6de56e1cd0d32d5c5a0683dfc98e756d176c7da61",
       "src/krakbus/scenarios/shocks.py": "737c4c7ad17e5968c60c55a81b2c65f48fd24dcb9673541f9103ec0e2669360c",
-      "src/krakbus/scenarios/threshold_inputs.py": "509647aebdff390f74dd95b6dd5dc448e4ad86eda80421d86ee35e1809069cd3",
+      "src/krakbus/scenarios/threshold_inputs.py": "1eaf81e1aa71c0e4cd367fe2c99b551e2917a03fd9d2a56f579ac566bc390707",
       "src/krakbus/scenarios/threshold_metrics.py": "21be1c0450c0c03b2941c82c9de3b5686ed1a3bfe1ae048c9afe9e475617f32d",
       "src/krakbus/scenarios/threshold_report.py": "5e9ccfc4654619ce07cd280c4a1db45421a1796cfd3b8ecd1cc98a028ba2b0df",
       "src/krakbus/scenarios/threshold_runner.py": "d54c5cc320b7e6c0956895e662d46a36ff1412a91ca414c5f48483349a21ca20",
@@ -210,11 +205,13 @@
       "src/krakbus/viz/scenario_demo.py": "2ddf54134a5855c3e4a13920c14c1c389a988267ad6838b19ccbd6dc1aaf999f",
       "src/krakbus/viz/stop_equipment.py": "eec7103d2813848ae73fffc3f899a56cc39f1225159c4117e7114d0988ce1d71",
       "src/viz/export_unity.py": "5874dceae57f4590df9a2d7d5dbdc7657e2e2a37b48b3dc4cf90892455d76767",
+      "tools/m6/evaluate_scheduled_301.py": "f264cd4eaac52d1abf453b3e7537a85a372ca27ad93b4420c56ab687f514603c",
       "tools/m6/evaluate_shared_ablation.py": "87803c6b58fdc8455fe5bdade84b78e7bfb382f38c219d180e86f5fbb807b85b",
       "tools/m6/pilot_301.py": "ca3a7e5a5762a0e7ecc613f2cab6608013e31cf0aa46835862199b2fad862801",
-      "tools/m6/starts_301.py": "ee00f8d992ef222bce6cad61e7a189eee46770de31eecbc000ed7b5bc44fde05"
+      "tools/m6/starts_301.py": "ee00f8d992ef222bce6cad61e7a189eee46770de31eecbc000ed7b5bc44fde05",
+      "tools/m6/tail_301.py": "57c66e2fdb7f2c1d1d1a1d2323fe87b1a3c5c27c781c8156f2aa2f01b43d08f1",
+      "tools/m6/tail_301_fast.py": "138e9bd141179ca86abb75723d221e8525279f360c004266106ee3ae1a68be82"
     },
-    "script_sha256": "e2469a3c61f8294804520a4c884af6e908e02ea986ee9fc13b1886fdedddaf92",
     "seeds": [
       0,
       1,
@@ -258,13 +255,13 @@
       68400
     ]
   },
-  "run_sha256": "50231b7ef721c3bd82268c2c16d1d1fd871fc8057b879c120029e6c629d805be",
+  "run_sha256": "c59260c99044de44531c45bb8849b2078c08c6afc9fcf9e8cc85b91fa7935bea",
   "n_runs": 360,
   "baseline_accuracy": {
-    "start_mae_s": 898.8013960561453,
-    "start_bias_s": 539.3244128010213,
+    "start_mae_s": 211.33879087451194,
+    "start_bias_s": -129.99384013447738,
     "start_early_pct": 0.0,
-    "arrival_mae_s": 1190.4603775885294
+    "arrival_mae_s": 440.29198794137847
   },
   "counts": {
     "2026-10-20": {
@@ -283,12 +280,12 @@
   "results": {
     "baseline": {
       "mean": {
-        "mean_late_s": 964.3558491834242,
-        "own_plan_late_s": 964.3558491834242,
+        "mean_late_s": 329.2628529342415,
+        "own_plan_late_s": 329.2628529342415,
         "arrival_shift_s": 0.0,
         "blocks": 571.3333333333334,
         "occupied_h": 8934.47222222222,
-        "over5_pct": 43.26589931403325
+        "over5_pct": 43.12483044607215
       },
       "delta_vs_baseline": {
         "mean_late_s": {
@@ -337,33 +334,33 @@
     },
     "reserve2": {
       "mean": {
-        "mean_late_s": 1054.7247033814751,
-        "own_plan_late_s": 958.9115960069947,
-        "arrival_shift_s": 98.67553125223252,
+        "mean_late_s": 412.36452412665125,
+        "own_plan_late_s": 312.9582911644846,
+        "arrival_shift_s": 87.46217144345198,
         "blocks": 571.3333333333334,
         "occupied_h": 8935.27222222223,
-        "over5_pct": 55.338914079758176
+        "over5_pct": 53.944890129054755
       },
       "delta_vs_baseline": {
         "mean_late_s": {
-          "mean": 90.36885419805076,
+          "mean": 83.10167119240978,
           "ci95": [
-            88.56239747240133,
-            92.05162048270896
+            81.11227579246682,
+            85.04401953083301
           ]
         },
         "own_plan_late_s": {
-          "mean": -5.444253176429299,
+          "mean": -16.304561769756926,
           "ci95": [
-            -7.527173824119856,
-            -3.6295546304152433
+            -18.38000030369185,
+            -14.283000467978862
           ]
         },
         "arrival_shift_s": {
-          "mean": 98.67553125223252,
+          "mean": 87.46217144345196,
           "ci95": [
-            96.56335177615041,
-            100.52987428050662
+            85.42285815978086,
+            89.4956739594719
           ]
         },
         "blocks": {
@@ -381,43 +378,43 @@
           ]
         },
         "over5_pct": {
-          "mean": 12.073014765724913,
+          "mean": 10.820059682982599,
           "ci95": [
-            11.468792388481958,
-            12.696217494089835
+            10.285180017827386,
+            11.320427857225907
           ]
         }
       }
     },
     "reserve5": {
       "mean": {
-        "mean_late_s": 1203.5273570112765,
-        "own_plan_late_s": 953.2930416777048,
-        "arrival_shift_s": 249.54070495565665,
+        "mean_late_s": 552.6762282361558,
+        "own_plan_late_s": 297.8201748776822,
+        "arrival_shift_s": 228.15818553915253,
         "blocks": 571.3333333333334,
         "occupied_h": 8936.47222222222,
-        "over5_pct": 64.25338138976088
+        "over5_pct": 60.36894934697516
       },
       "delta_vs_baseline": {
         "mean_late_s": {
-          "mean": 239.17150782785245,
+          "mean": 223.41337530191433,
           "ci95": [
-            234.57235451801992,
-            243.01898596372777
+            219.32926529472437,
+            227.2502240209623
           ]
         },
         "own_plan_late_s": {
-          "mean": -11.062807505719613,
+          "mean": -31.44267805655917,
           "ci95": [
-            -16.136369414396246,
-            -6.904603244090725
+            -35.68310451355858,
+            -27.388905353639835
           ]
         },
         "arrival_shift_s": {
-          "mean": 249.54070495565665,
+          "mean": 228.1581855391525,
           "ci95": [
-            244.37299245870537,
-            253.79798678256688
+            223.95878148276842,
+            232.1697175171783
           ]
         },
         "blocks": {
@@ -435,43 +432,43 @@
           ]
         },
         "over5_pct": {
-          "mean": 20.98748207572763,
+          "mean": 17.244118900902997,
           "ci95": [
-            19.767449521373486,
-            22.195539278378476
+            16.26618028911367,
+            18.163420920048058
           ]
         }
       }
     },
     "reserve8": {
       "mean": {
-        "mean_late_s": 1356.5588889732944,
-        "own_plan_late_s": 950.0981212431979,
-        "arrival_shift_s": 402.968843690018,
+        "mean_late_s": 701.1854972268862,
+        "own_plan_late_s": 289.9447122736748,
+        "arrival_shift_s": 376.676383696532,
         "blocks": 571.3333333333334,
         "occupied_h": 8937.672222222225,
-        "over5_pct": 66.53257373173663
+        "over5_pct": 61.25334263457737
       },
       "delta_vs_baseline": {
         "mean_late_s": {
-          "mean": 392.2030397898698,
+          "mean": 371.9226442926447,
           "ci95": [
-            386.234881128322,
-            397.1177844146794
+            366.42630835198565,
+            376.88899680296754
           ]
         },
         "own_plan_late_s": {
-          "mean": -14.257727940226438,
+          "mean": -39.3181406605667,
           "ci95": [
-            -20.667525386572446,
-            -9.016896178214557
+            -44.97700650520525,
+            -34.17438681684337
           ]
         },
         "arrival_shift_s": {
-          "mean": 402.968843690018,
+          "mean": 376.676383696532,
           "ci95": [
-            396.4908262574067,
-            408.39158270335696
+            370.9980122605997,
+            381.89396289543475
           ]
         },
         "blocks": {
@@ -489,10 +486,10 @@
           ]
         },
         "over5_pct": {
-          "mean": 23.266674417703374,
+          "mean": 18.128512188505212,
           "ci95": [
-            21.94739952718676,
-            24.585513312405535
+            17.08047513854978,
+            19.12889974034027
           ]
         }
       }
@@ -500,145 +497,145 @@
   },
   "baseline_accuracy_by_seed": {
     "0": {
-      "start_mae_s": 261.0873083988268,
-      "arrival_mae_s": 496.57844423574915
+      "start_mae_s": 203.42436434386468,
+      "arrival_mae_s": 424.65666682073226
     },
     "1": {
-      "start_mae_s": 222.9722259536908,
-      "arrival_mae_s": 464.90772170701166
+      "start_mae_s": 209.77581232254798,
+      "arrival_mae_s": 449.33626074236173
     },
     "2": {
-      "start_mae_s": 246.83213279530455,
-      "arrival_mae_s": 485.08736565852473
+      "start_mae_s": 221.47160007753962,
+      "arrival_mae_s": 439.21794907348135
     },
     "3": {
-      "start_mae_s": 213.36779546689357,
-      "arrival_mae_s": 477.7993097077103
+      "start_mae_s": 208.4159057615973,
+      "arrival_mae_s": 441.7684191526038
     },
     "4": {
-      "start_mae_s": 322.15934988075463,
-      "arrival_mae_s": 568.3157417896261
+      "start_mae_s": 211.7717064389377,
+      "arrival_mae_s": 415.96901927874
     },
     "5": {
-      "start_mae_s": 260.75569472866533,
-      "arrival_mae_s": 537.2141146869495
+      "start_mae_s": 205.98355072510995,
+      "arrival_mae_s": 429.8135451799767
     },
     "6": {
-      "start_mae_s": 241.62682417548345,
-      "arrival_mae_s": 488.8844644745357
+      "start_mae_s": 201.9275399176739,
+      "arrival_mae_s": 440.10207395919514
     },
     "7": {
-      "start_mae_s": 248.67736125192118,
-      "arrival_mae_s": 514.29784319934
+      "start_mae_s": 200.95725774555194,
+      "arrival_mae_s": 434.5310083399827
     },
     "8": {
-      "start_mae_s": 237.57992258251775,
-      "arrival_mae_s": 485.02636567981125
+      "start_mae_s": 195.60356753255238,
+      "arrival_mae_s": 419.4323581601114
     },
     "9": {
-      "start_mae_s": 237.06362373510305,
-      "arrival_mae_s": 500.0352812528899
+      "start_mae_s": 197.09527225479496,
+      "arrival_mae_s": 443.9071774220583
     },
     "10": {
-      "start_mae_s": 214.81511048271997,
-      "arrival_mae_s": 468.18317616046875
+      "start_mae_s": 205.61683067214653,
+      "arrival_mae_s": 450.06539160836724
     },
     "11": {
-      "start_mae_s": 243.23122159037587,
-      "arrival_mae_s": 510.91456694802804
+      "start_mae_s": 209.97795198940904,
+      "arrival_mae_s": 433.50304380053996
     },
     "12": {
-      "start_mae_s": 251.51745861814575,
-      "arrival_mae_s": 492.7695586789448
+      "start_mae_s": 212.81891873528843,
+      "arrival_mae_s": 430.63990019016245
     },
     "13": {
-      "start_mae_s": 269.22190481429567,
-      "arrival_mae_s": 486.2482974638819
+      "start_mae_s": 230.74763255558207,
+      "arrival_mae_s": 468.34732968264046
     },
     "14": {
-      "start_mae_s": 415.3323198642259,
-      "arrival_mae_s": 657.3752757129479
+      "start_mae_s": 227.29761281277078,
+      "arrival_mae_s": 476.9088356934317
     },
     "15": {
-      "start_mae_s": 244.86505474224688,
-      "arrival_mae_s": 501.4538811474515
+      "start_mae_s": 189.2712519339149,
+      "arrival_mae_s": 433.1512739880556
     },
     "16": {
-      "start_mae_s": 229.5780110596069,
-      "arrival_mae_s": 476.195204018001
+      "start_mae_s": 223.5665511370535,
+      "arrival_mae_s": 443.4643197648404
     },
     "17": {
-      "start_mae_s": 231.31453721271487,
-      "arrival_mae_s": 490.75375843330926
+      "start_mae_s": 219.03404142407695,
+      "arrival_mae_s": 434.9582034764112
     },
     "18": {
-      "start_mae_s": 238.995562651072,
-      "arrival_mae_s": 484.522210485068
+      "start_mae_s": 219.9802319148355,
+      "arrival_mae_s": 433.60488567487863
     },
     "19": {
-      "start_mae_s": 211.7591948113909,
-      "arrival_mae_s": 483.5621272464986
+      "start_mae_s": 233.74471965159577,
+      "arrival_mae_s": 471.5079849741364
     },
     "20": {
-      "start_mae_s": 308.565353681113,
-      "arrival_mae_s": 585.2655019407125
+      "start_mae_s": 216.13036037137476,
+      "arrival_mae_s": 431.97006852869487
     },
     "21": {
-      "start_mae_s": 19702.31463127895,
-      "arrival_mae_s": 21081.60207675304
+      "start_mae_s": 191.9769106680419,
+      "arrival_mae_s": 424.88391971152186
     },
     "22": {
-      "start_mae_s": 234.72583402538353,
-      "arrival_mae_s": 478.8141886749714
+      "start_mae_s": 209.41849609006215,
+      "arrival_mae_s": 448.4135444407723
     },
     "23": {
-      "start_mae_s": 249.05883782729356,
-      "arrival_mae_s": 516.3270770966709
+      "start_mae_s": 220.4836813878476,
+      "arrival_mae_s": 465.5175555248954
     },
     "24": {
-      "start_mae_s": 208.15933022411605,
-      "arrival_mae_s": 440.48457025188435
+      "start_mae_s": 213.24804289200958,
+      "arrival_mae_s": 417.1951365118034
     },
     "25": {
-      "start_mae_s": 262.5787118189294,
-      "arrival_mae_s": 552.6506354728486
+      "start_mae_s": 203.57279480436512,
+      "arrival_mae_s": 427.0354976688321
     },
     "26": {
-      "start_mae_s": 233.78217587695835,
-      "arrival_mae_s": 526.9668452702227
+      "start_mae_s": 226.56439780172968,
+      "arrival_mae_s": 494.40171725450136
     },
     "27": {
-      "start_mae_s": 233.1814921017104,
-      "arrival_mae_s": 464.94594721290974
+      "start_mae_s": 213.75808641834797,
+      "arrival_mae_s": 434.8504286531227
     },
     "28": {
-      "start_mae_s": 233.87655076168994,
-      "arrival_mae_s": 471.4758432725655
+      "start_mae_s": 201.12659320373567,
+      "arrival_mae_s": 426.23149025606114
     },
     "29": {
-      "start_mae_s": 255.0463492722558,
-      "arrival_mae_s": 525.1539330233023
+      "start_mae_s": 215.40204265099928,
+      "arrival_mae_s": 423.37463270844063
     }
   },
   "baseline_accuracy_by_day": {
     "2026-10-20": {
-      "start_mae_s": 814.7293068127842,
-      "arrival_mae_s": 1091.2661103606836
+      "start_mae_s": 151.3395440255429,
+      "arrival_mae_s": 342.42225361149013
     },
     "2026-10-27": {
-      "start_mae_s": 957.1295779513644,
-      "arrival_mae_s": 1271.9747987467852
+      "start_mae_s": 257.8838865672254,
+      "arrival_mae_s": 519.1809332116408
     },
     "2026-11-06": {
-      "start_mae_s": 924.5453034042871,
-      "arrival_mae_s": 1208.1402236581189
+      "start_mae_s": 224.79294203076748,
+      "arrival_mae_s": 459.2727770010044
     }
   },
   "baseline_replication_mae_quantiles_s": {
-    "0.0": 342.2387820141856,
-    "0.5": 517.1679184680519,
-    "0.9": 624.5808184391243,
-    "1.0": 21568.358168914063
+    "0.0": 297.1297993502793,
+    "0.5": 457.9480191765323,
+    "0.9": 530.6918129402322,
+    "1.0": 580.6420539055994
   },
   "note": "Pair seeds after equal-weight averaging three fixed days. Delays against original and changed schedules are separate. GPS accuracy evaluated only for unmodified baseline. Every planned seed remains in the reported means, including extreme realizations."
 }

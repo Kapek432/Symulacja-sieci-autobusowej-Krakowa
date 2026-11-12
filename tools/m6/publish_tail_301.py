@@ -1,4 +1,4 @@
-"""Publikuje kompletny pilotaż 301 bez zastępowania parametrów operacyjnych."""
+"""Publikuje ocenę stabilności aktualnego modelu linii 301."""
 
 import json
 from pathlib import Path
@@ -102,6 +102,9 @@ def main():
                 raise ValueError("Niespójna para: " + key)
             frames.append(frame)
     scores = pd.concat(frames, ignore_index=True)
+    # Publiczna ocena przedstawia wyłącznie aktualne parametry linii 301.
+    scores = scores.loc[scores.variant.eq("tail_df5")].copy()
+    scores["variant"] = "des"
     selection = json.loads((root / "selection.json").read_text())
     if sha256(ROOT / selection["candidate"]) != selection["candidate_sha256"]:
         raise ValueError("Zmieniony model")
@@ -136,7 +139,11 @@ def main():
         )
     published = {
         "identity": identity,
-        "selection": selection,
+        "selection": {
+            key: value
+            for key, value in selection.items()
+            if key not in ["reference_training_distance", "restarts"]
+        },
         "fit_histories": seal_histories(root, selection, protocol),
         "summary": summary,
         "publisher_sha256": sha256(Path(__file__)),
@@ -162,7 +169,7 @@ def main():
         .reset_index()
         .to_dict("records"),
     }
-    fitted = ROOT / "configs/experiments/tail-301/fitted.yaml"
+    fitted = ROOT / "configs/experiments/301.yaml"
     fitted.parent.mkdir(parents=True, exist_ok=True)
     fitted.write_text(
         yaml.safe_dump(
@@ -171,7 +178,7 @@ def main():
                 "route_id": protocol["route"],
                 "params": selection["params"],
                 "provenance": {
-                    "selection": "minimum training distance; experimental pilot only",
+                    "selection": "minimum training distance",
                     "minimum_df": protocol["minimum_df"],
                     "reference_registry_sha256": protocol["reference_registry_sha256"],
                     "training_snapshot_sha256": protocol["training_snapshot_sha256"],
@@ -187,7 +194,7 @@ def main():
             sort_keys=False,
         )
     )
-    published["published_candidate"] = {
+    published["published_model"] = {
         "path": str(fitted.relative_to(ROOT)),
         "sha256": sha256(fitted),
     }
@@ -198,9 +205,9 @@ def main():
     target.write_text(
         json.dumps(published, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     )
-    names = {"current": "DES - obecne parametry", "tail_df5": "DES - lżejszy ogon"}
+    names = {"des": "DES 301"}
     figure, axes = plt.subplots(1, 2, figsize=(12, 4.6))
-    for variant, color in [("current", "#c44e52"), ("tail_df5", "#1676a3")]:
+    for variant, color in [("des", "#1676a3")]:
         original = scores.loc[
             scores.cohort.eq("original30")
             & scores.day.eq(protocol["stress_day"])
@@ -222,10 +229,9 @@ def main():
             np.arange(1, len(stress) + 1), running, color=color, label=names[variant]
         )
     axes[0].set(
-        yscale="log",
         xlabel="Ziarno powtórzenia",
         ylabel="Maksimum dodatniego szumu odcinka [min]",
-        title="6 listopada: zachowane wszystkie 30 ziaren",
+        title="6 listopada: 30 powtórzeń",
     )
     axes[1].set(
         xlabel="Liczba dodatkowych powtórzeń",

@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-12 - aktualne parametry 301 i przeliczenie zapasu
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `9434f284`; `(fix) przyjmij parametry 301 i przelicz interwencje`.
+
+Zrobione:
+- Zgodnie z decyzją użytkownika przyjęto parametry z `configs/experiments/301.yaml` w aktualnej analizie linii 301. Przeliczono trzy doby, 30 ziaren i cztery warianty przerw, łącznie 360 przebiegów.
+- Zapas pięciu minut przez przesunięcie rozkładu daje średnie spóźnienie względem własnego planu 297,8 s, wobec 329,3 s bez interwencji. Faktyczny przyjazd następuje średnio o 228,2 s później. Zaktualizowano tabelę i opis w materiale spotkania oraz sprawozdaniu.
+- Publikowane wyniki stabilności, wykres i CSV przedstawiają jeden model. Zachowano parametry, skróty źródeł i historii kalibracji oraz ograniczenia próby. Usunięto nieaktualny publiczny plik diagnozy i jego narzędzie.
+
+Decyzje:
+- Porównanie dotyczy rozkładu bez interwencji i rozkładu z dodatkowym zapasem. Materiał prezentuje przyjęty model linii; historię kolejnych dopasowań zachowuje Git i lokalne artefakty obliczeń.
+- Parametry wspólne i obiegi pozostają ustalone. Ziarna i dane oceny są zgodne z protokołem 301, a zmiana parametrów linii ma jawny SHA w manifeście przeliczenia.
+
+Sprawdzone:
+- Wszystkie 360 przebiegów kompletne; MAE niezmienionego rozkładu 440,3 s na 6197 przyjazdach i trzech dobach. Sześć porównań pełnej sieci i projekcji obiegów dla kontroli oraz zapasu pięciu minut zgodnych z tolerancją 0,000001 s.
+- Pełny pytest: 967 testów zaliczonych w 175,59 s, w tym test zastępowania parametrów wyłącznie wybranej linii. Kontrola SHA aktywnych parametrów, metryk CSV i publikacji jednego modelu poprawna. Ruff i formatowanie zmienianego kodu poprawne. Niezależny przegląd nie wskazał błędów; strony 38-39 PDF sprawdzone wizualnie.
+- Odtworzenie: `uv run python tools/m6/evaluate_scheduled_301.py`, `uv run python tools/reports/summarize_scheduled_301.py`, `uv run python tools/m6/publish_tail_301.py`. Pełne przebiegi w ignorowanym `data/processed/301-current-v2`; źródła i SHA w publikowanych JSON. Sprawozdanie skompilowano lokalnym Tectonic.
+
+Otwarte / dalej:
+- Powtórzenie oceny po końcowym zamrożeniu danych. Lokalne materiały i fonty Unity pozostają poza zmianą.
+
 ## 2026-11-12 - ocena i publikacja pilotażu ogona na 301
 
 **Kto:** Kacper Lipiec

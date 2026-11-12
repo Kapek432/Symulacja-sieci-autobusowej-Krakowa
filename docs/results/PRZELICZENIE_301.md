@@ -1,38 +1,41 @@
-# Linia 301 po ponownym dopasowaniu DES
+# Aktualna ocena DES i zapasu w obiegach linii 301
 
-Po korekcie początkowych odjazdów ponowiliśmy analizę 301 na 20 i 27 października oraz 6 listopada 2026 r. Nowy rejestr korzysta wyłącznie z pięciu dni treningowych. Próba oceny obejmuje te same 229 poprawnych odjazdów z pierwszego przystanku i 6197 przyjazdów co poprzednia diagnoza startów. Każdy z czterech wariantów oceniliśmy na 30 wspólnych ziarnach w każdej dobie, łącznie 360 przebiegów. [Agregaty i wyniki według ziaren](../benchmarks/scheduled-refit-301.json).
+Analiza obejmuje 20 i 27 października oraz 6 listopada 2026 r., po 30 wspólnych ziaren na dobę. Dla każdego z czterech wariantów wykonaliśmy 90 przebiegów, łącznie 360. Parametry linii pochodzą z [aktualnego dopasowania](../../configs/experiments/301.yaml); dane do kalibracji obejmują wyłącznie 5, 7, 9, 12 i 13 października. Początkowy odjazd każdego kursu następuje najwcześniej o godzinie rozkładowej, po uwzględnieniu dostępności pojazdu i wymaganego postoju.
 
-## Dokładność i skrajny przebieg
+## Dokładność względem GPS
 
-Nowy DES miał średni błąd bezwzględny początkowego odjazdu 898,8 s i przyjazdu 1190,5 s. Są to średnie po replikacjach, z równymi wagami trzech dób. We wszystkich przebiegach początkowe odjazdy odbywały się najwcześniej o godzinie rozkładowej.
+Na wspólnej próbie 229 początkowych odjazdów i 6197 przyjazdów średni błąd bezwzględny wyniósł odpowiednio 211,3 i 440,3 s. Średnie nadają każdej dobie taką samą wagę i obejmują wszystkie 30 ziaren. Dokładność względem GPS oceniamy dla niezmienionego rozkładu. Dla rozkładu z dodatkowym zapasem mierzymy efekt interwencji w modelu; obserwacje GPS nie pochodzą z tak zmienionej oferty.
 
-Duży średni błąd wiąże się ze skrajnym losowaniem dla ziarna 21. W dobie 6 listopada szum indywidualny jednego odcinka 301 wyniósł 148 764,3 s, czyli ponad 41 godzin. Pochodził z dopasowanego rozkładu t-Studenta o 2,122 stopnia swobody i skali 37,79 s. Skala rozkładu nie jest jego odchyleniem standardowym. Rozkład ma ciężki, nieograniczony ogon, więc dopuszcza bardzo duże wartości. To źródło ekstremalnego opóźnienia, a nie sama reguła czekania. [Dane diagnostyczne i tożsamość źródeł](../benchmarks/scheduled-refit-301-tail.json).
+[Ocena stabilności na 1000 dodatkowych ziaren](PILOT_OGONA_301.md). [Agregaty, przedziały i pochodzenie wyników](../benchmarks/scheduled-refit-301.json).
 
-W każdej z trzech dób ziarno 21 dało średni błąd przyjazdu ponad 20 tys. sekund. Mediana błędu pojedynczej replikacji doby wyniosła 517,2 s, a 90. percentyl tych błędów 624,6 s. To rozkład błędów przebiegów, a nie percentyle opóźnień autobusów. Średnie obejmują wszystkie ustalone ziarna, również skrajny przebieg.
+## Dodatkowy zapas przez przesunięcie rozkładu
 
-Wynik pokazuje wrażliwość nowego dopasowania na ogon rozkładu i wybór losowań. Porównanie całej sieci na pięciu odłożonych dniach korzystało z innego, wcześniej ustalonego zestawu dziesięciu ziaren. Jego wyniki pozostają poprawne dla tej próby, ale nie wystarczają do oceny stabilności względem losowań. Przed uznaniem kalibracji za końcową potrzebna jest osobna kontrola stabilności parametrów i skrajnych przebiegów. W tej analizie zachowaliśmy dopasowane parametry i pełny zestaw losowań.
+Dla kursów 301 z planowym początkiem w oknie 15:00-19:00 dodaliśmy 2, 5 lub 8 minut przerwy przed kursem. Przesunęliśmy jego odjazd i dalszy plan tego samego pojazdu. Zachowaliśmy liczbę pojazdów, przypisanie kursów do obiegów, czasy jazdy i postoju na przystankach. Wszystkie warianty używają tych samych losowań z pełnej sieci. To zmiana oferty rozkładowej: autobus dostaje więcej czasu przed odjazdem, ale rusza później.
 
-## Wydłużenie przerw w oryginalnych obiegach
+Poniższe średnie obejmują wszystkie przyjazdy 301 poza pierwszym przystankiem w całej dobie, także kursy poza oknem interwencji. Każda doba ma taką samą wagę. Spóźnienia liczymy jako dodatnią część odchylenia od planu; przyjazd przed czasem wnosi zero.
 
-Po tej diagnozie wykonaliśmy [osobny pilotaż lżejszego ogona](PILOT_OGONA_301.md). Obejmuje ponowne dopasowanie 301 i 1000 dodatkowych powtórzeń, z poprawą stabilności i MAE, ale gorszą wartością treningowej funkcji celu. Parametry pilotażu nie zastępują rejestru użytego w poniższych interwencjach.
-
-Zachowaliśmy przypisanie pojazdów i następstwo kursów. Dla kursów 301 rozpoczynających się w ustalonym oknie dodaliśmy 2, 5 lub 8 min przerwy przed kursem, a wynikające z tego przesunięcie przenosiliśmy na dalszy plan pojazdu. To zmiana oferty rozkładowej: autobus dostaje więcej czasu przed odjazdem, ale rusza później. Bezpośrednie porównanie dotyczy skutków w modelu, przy tych samych losowaniach. Dla zmienionych rozkładów nie przedstawiamy błędu względem GPS jako oceny dokładności prognozy.
-
-| Wariant | Średnie dodatnie opóźnienie wobec pierwotnego planu [s] | Wobec zmienionego planu [s] | Średnie przesunięcie przyjazdu względem kontroli [s] |
+| Wariant | Średnie dodatnie opóźnienie wobec pierwotnego planu [s] | Wobec własnego planu [s] | Średnia zmiana godziny przyjazdu [s] |
 | --- | ---: | ---: | ---: |
-| Bez zmiany przerw | 964,4 | 964,4 | 0,0 |
-| Przerwa +2 min | 1054,7 | 958,9 | +98,7 |
-| Przerwa +5 min | 1203,5 | 953,3 | +249,5 |
-| Przerwa +8 min | 1356,6 | 950,1 | +403,0 |
+| Bez zmiany przerw | 329,3 | 329,3 | 0,0 |
+| Przerwa +2 min | 412,4 | 313,0 | +87,5 |
+| Przerwa +5 min | 552,7 | 297,8 | +228,2 |
+| Przerwa +8 min | 701,2 | 289,9 | +376,7 |
 
-Dłuższe przerwy lekko zmniejszyły opóźnienie liczone względem przesuniętego planu, ale przyjazdy względem niezmienionej oferty następowały później. Sam spadek opóźnienia wobec nowego rozkładu nie oznacza zatem szybszej podróży. Skrajny przebieg występuje we wszystkich sparowanych wariantach, co dodatkowo ogranicza praktyczną interpretację średnich. Liczba bloków pozostała taka sama. Średni planowy czas zajęcia pojazdów całej sieci wzrósł odpowiednio o 0,8, 2,0 i 3,2 godziny na dobę. To rozpiętość od pierwszego do ostatniego kursu bloku, bez modelu pracy kierowcy.
+Przy zapasie pięciu minut spóźnienie wobec przesuniętego planu maleje średnio o 31,4 s, ale przyjazd następuje o 3 min 48 s później. Dłuższy zapas poprawia punktualność wobec nowego planu, a jednocześnie opóźnia faktyczną godzinę dojazdu. Sam spadek opóźnienia wobec przesuniętego rozkładu nie dowodzi korzyści dla pasażera.
+
+Liczba obiegów pozostaje taka sama. Średni planowy czas zajęcia pojazdów całej sieci rośnie odpowiednio o 0,8, 2,0 i 3,2 godziny na dobę. To rozpiętość od pierwszego do ostatniego kursu obiegu, bez modelu pracy kierowcy.
+
+## Kontrola i ograniczenia
+
+Symulacja obejmuje kompletne obiegi zawierające 301, wraz z kursami innych linii na tych samych pojazdach. Losowania powstają na pełnej sieci. Dla ziarna 21 w każdej dobie sprawdziliśmy wariant bez zmiany i zapas pięciu minut wobec pełnej symulacji miasta; wszystkie sześć porównań było zgodnych przy tolerancji 0,000001 s. Przyspieszenie wymaga gamma=0 i zewnętrznego wspólnego zakłócenia.
+
+Wyniki dotyczą wybranych trzech dób i parametrów 301. Kolejne ziarna nie zwiększają liczby obserwowanych dni. Po końcowym zamrożeniu danych powtórzymy kalibrację i ocenę na uzgodnionym podziale próby.
 
 ## Odtworzenie
 
 ```bash
 uv run python tools/m6/evaluate_scheduled_301.py
 uv run python tools/reports/summarize_scheduled_301.py
-uv run python tools/m6/diagnose_scheduled_301_tail.py
 ```
 
-Wyniki są w `data/processed/scheduled-start-refit-v1/reserve-301-v2`, a nieudane uruchomienie sprzed pierwszej partycji zachowano osobno jako `reserve-301-v1-incomplete`. Naprawiono w nim techniczną próbę modyfikacji tablicy NumPy tylko do odczytu; ukończone wyniki powstały po poprawce. [Wcześniejsza diagnoza startów](STARTY_301.md) pozostaje historią poprzednich parametrów. W nowym przeliczeniu uwzględniono wyłącznie przerwy, zgodnie z decyzją o pominięciu arbitralnego skracania jazdy o 10% lub 20%.
+Pełne przebiegi znajdują się w ignorowanym `data/processed/301-current-v2`. Publiczny JSON zawiera SHA parametrów, danych i kodu oraz wyniki sparowanych powtórzeń i przedziały różnic. Dane surowe pozostają poza Gitem.

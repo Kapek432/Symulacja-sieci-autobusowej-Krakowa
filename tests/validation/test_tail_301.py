@@ -116,3 +116,26 @@ def test_publication_seals_both_histories_and_rejects_change_outside_best_trial(
     frame.to_parquet(path, index=False)
     with pytest.raises(ValueError, match="zmienione wejścia"):
         module.seal_histories(tmp_path, selection, protocol)
+
+
+def test_active_301_parameters_replace_only_the_selected_route():
+    import yaml
+
+    from krakbus.config import ROOT
+    from krakbus.sim.params import _route
+
+    module = tool("evaluate_scheduled_301")
+    model = zero_model(
+        min_travel_s=1.0,
+        not_before_schedule=True,
+        periods={"szczyt_rano": (7, 9), "szczyt_pop": (15, 18)},
+        drift_s_per_min={"szczyt_rano": 0.0, "szczyt_pop": 0.0, "poza": 0.0},
+    )
+    local = RouteParams(model.drift_s_per_min, model.eta, model.loop)
+    model = replace(model, routes={"301": local, "other": local})
+    raw = yaml.safe_load((ROOT / "configs/experiments/301.yaml").read_text())
+    current = module.active_model(model, raw)
+    assert current.routes["301"] == _route(raw["params"], model.periods)
+    assert current.routes["other"] == model.routes["other"]
+    assert current.u == model.u
+    assert current.not_before_schedule

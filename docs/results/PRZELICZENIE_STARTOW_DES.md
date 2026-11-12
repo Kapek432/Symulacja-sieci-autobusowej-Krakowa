@@ -1,6 +1,6 @@
 # Ponowne dopasowanie DES z czekaniem na początku kursu
 
-Stan 12.11.2026: ukończono nowe dopasowanie wspólne, grupowe i indywidualne oraz ocenę korytarza i całej sieci. Przeliczono aktywne eksperymenty, pełny DES nowej linii i zależności między liniami; odświeżono eksporty i sprawdzono sześć scen porównawczych w Play. Materiał na spotkanie i sprawozdanie używają nowych wyników. Pełne skany zapasów, kaskad i interakcji oraz ocena leave-line-out również są ukończone; pierwotne artefakty pozostają archiwalne. Otwartym ograniczeniem jest stabilność skrajnych losowań, ujawniona na linii 301.
+Stan 12.11.2026: ukończono nowe dopasowanie wspólne, grupowe i indywidualne oraz ocenę korytarza i całej sieci. Przeliczono aktywne eksperymenty, pełny DES nowej linii i zależności między liniami; odświeżono eksporty i sprawdzono sześć scen porównawczych w Play. Materiał na spotkanie i sprawozdanie używają nowych wyników. Pełne skany zapasów, kaskad i interakcji oraz ocena leave-line-out również są ukończone; pierwotne artefakty pozostają archiwalne. Aktualna analiza 301 obejmuje przyjęte parametry linii, test stabilności na 1000 dodatkowych ziaren oraz ponownie przeliczone interwencje z zapasem.
 
 ## Co zmieniamy i dlaczego
 
@@ -36,7 +36,7 @@ Pełny wykaz bezpośrednich wywołań silników, raportów, odnośników do arte
 - [x] Oznaczyć jako archiwalne scenariusze historyczne M5: `WYNIKI_M5.md`, `M5_SYNTEZA.md`, `M5_33_*.md`, `M5_34_KASKADY.md`, `M5_35_ZBIJANIE.md`; odpowiadające moduły `scenarios/*_runner.py`, `chronology_baseline.py`, `fixed_source.py`, `reserve_smoke.py`. Wyników starych, nieodtwarzanych wariantów nie przenosimy do nowej syntezy.
 - [x] Zakłócenia całej sieci: `M6_MAPA_ZAKLOCEN.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/m6/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
 - [x] Autobus rezerwowy: `tools/m6/{reserve_bus,export_reserve_bus_demo}.py` oraz odnośniki w dokumentacji; odtworzyć kontrolę i obie polityki z nowym modelem.
-- [x] Przykład 301: `PILOT_301.md`, `STARTY_301.md`; historyczne porównanie startów pozostaje diagnozą, ale wnioski o nowym modelu i efekt zapasu wymagają nowego refitu. Wariant skracania jazdy o arbitralne 20% usunięto z materiału na spotkanie.
+- [x] Przykład 301: [aktualna ocena](PRZELICZENIE_301.md) obejmuje ponowne dopasowanie i efekt zapasu. Materiał prezentuje przyjęty model i interwencje przez przesunięcie planu.
 - [x] Nowa linia: `M5_S6_NOWA_LINIA.md` i operacyjne wyniki `new_line_runner.py`; geometria trasy, graf pieszy, kontrolowane rozkładowe czasy podróży i koszt planowej oferty nie zależą od tej poprawki. Przeliczyć wyłącznie komponent DES, z jawnym rozróżnieniem w raporcie.
 - [x] Liczniki i replay: `M6_AUDYT_LICZNIKOW.md`, `tools/m6/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
 
@@ -93,13 +93,13 @@ Pierwsza publikacja wykryła odziedziczony znacznik parent_training_identity, kt
 
 - Ukończono [wspólne zakłócenia](WSPOLNE_ZAKLOCENIA_DES.md), [przerwy między kursami](ZAPAS_NA_PETLI.md), [mapę zakłóceń](M6_MAPA_ZAKLOCEN.md) i [1620 porównań wielkości zakłócenia](WRAZLIWOSC_NA_ZAKLOCENIA.md). Nowe figury i agregaty mają prefiks scheduled-refit, bez zastępowania starszych plików wynikowych.
 - Ukończono [autobus rezerwowy](../experiments/AUTOBUS_REZERWOWY.md) dla reakcji po 2, 5 i 10 min. Różnica między regułami nie jest jednoznaczna; wcześniejszy przykład zmienił kierunek wyniku po ponownym dopasowaniu.
-- Ukończono [360 przebiegów 301](PRZELICZENIE_301.md), bez arbitralnego skracania jazdy. Wykryto skrajne losowanie t-Studenta, które podnosi średnie błędy. To otwarte ograniczenie stabilności dopasowania, a nie wynik usunięty z próby.
+- Ukończono [360 przebiegów 301](PRZELICZENIE_301.md) z aktualnymi parametrami. Zapas pięciu minut daje średnie spóźnienie 297,8 s względem własnego planu wobec 329,3 s bez interwencji, przy faktycznym przyjeździe o 228,2 s później.
 - Opublikowano 148 zestawów parametrów w configs/calib/scheduled-start-v2, z manifestem identycznym jak końcowa migawka rejestru. Pliki danych i badania pozostają poza Gitem.
 - Odświeżono lokalne paczki m6_city, m6_incident, m6_reserve_bus, des_179 i des_179_fit_20261027, przy zachowaniu ścieżek używanych przez sceny oraz istniejących obserwacji GPS. [Skróty eksportów miejskich](../benchmarks/scheduled-refit-unity-exports.json). Kontrolę Play, konsoli, terenu i liczników ukończono 12.11, zgodnie z manifestem eksportów.
 - Pełny eksperyment nowej linii ukończył 90 jednostek doba/powtórzenie i 1170 realizacji, z niezmienionymi trajektoriami oryginalnych kursów. [Nowe wyniki](M5_S6_NOWA_LINIA.md). Ukończono także 60 miejskich przebiegów z kontrolą obiegów między liniami; jedyną parą z wynikiem we wszystkich trzech dobach była 229-310, z małą różnicą korelacji +0,0022. [Agregaty](../benchmarks/scheduled-refit-city-blocks.json).
 - Po dodaniu ochrony wersji wejść scenariuszy przeszło 957 testów projektu (150,53 s). Nowe testy najpierw odtworzyły brak zachowania wersji w eksporcie i brak jawnego kontekstu modelu; po poprawkach przeszły. Ruff src/tests jest czysty.
 
-Skrajne losowanie 301 wymaga kontroli przed końcowym przyjęciem parametrów. Średnia przyjazdów z ustalonego zestawu ziaren nie jest pełną oceną stabilności Monte Carlo. Starsze skany M5 i historyczna diagnoza startów pozostają jawnie oznaczone; nie podmieniamy ich liczb bez odtworzenia odpowiadającego protokołu.
+Dodatkowa ocena 301 na 1000 ziaren daje MAE 463,6 s; żaden dodatni szum odcinka nie przekroczył godziny. Model pozostaje nieograniczony, a końcowa ocena wymaga zamrożenia danych. Starsze skany M5 i historyczna diagnoza startów pozostają jawnie oznaczone; nie podmieniamy ich liczb bez odtworzenia odpowiadającego protokołu.
 
 ## Odbiór końcowy bieżącego przeliczenia - 12.11.2026
 

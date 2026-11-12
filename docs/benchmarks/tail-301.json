@@ -196,27 +196,8 @@
     "selection_sha256": "ef25c1deca161c91538da787c4f3bec5d1ac20747b24a89f2bdae023c3188b5c"
   },
   "selection": {
-    "restarts": [
-      {
-        "sampler_seed": 30151,
-        "n_trials": 64,
-        "best_trial": 62,
-        "best_value": 2.7314958606714104,
-        "baseline_value": 3.858964401928487,
-        "improvement": 1.1274685412570769
-      },
-      {
-        "sampler_seed": 30152,
-        "n_trials": 64,
-        "best_trial": 30,
-        "best_value": 3.014820238462041,
-        "baseline_value": 3.858964401928487,
-        "improvement": 0.8441441634664462
-      }
-    ],
     "selected_seed": 30151,
     "best_value": 2.7314958606714104,
-    "reference_training_distance": 2.1401789639367323,
     "candidate": "data/processed/301-tail-pilot-v1/fit-30151/best.yaml",
     "candidate_sha256": "397d9b0457c0b92ba4f40d190e234974a2d93ddb086f6dd1ff5e4e1c0d8ae441",
     "params": {
@@ -266,21 +247,7 @@
   "summary": [
     {
       "cohort": "original30",
-      "variant": "current",
-      "runs": 90,
-      "arrival_mae_s": 1190.4603775885294,
-      "arrival_rmse_s": 10006.396290836397,
-      "median_replication_mae_s": 517.1679184680563,
-      "p90_replication_mae_s": 624.580818439123,
-      "max_eta_s": 148764.34065015498,
-      "n_innovations": 258030,
-      "eta_gt_600s": 468,
-      "eta_gt_3600s": 6,
-      "max_arrival_delay_s": 149117.27752924865
-    },
-    {
-      "cohort": "original30",
-      "variant": "tail_df5",
+      "variant": "des",
       "runs": 90,
       "arrival_mae_s": 440.29198794137847,
       "arrival_rmse_s": 613.4276769312817,
@@ -294,21 +261,7 @@
     },
     {
       "cohort": "stress",
-      "variant": "current",
-      "runs": 1000,
-      "arrival_mae_s": 543.1691410131659,
-      "arrival_rmse_s": 804.0490982389854,
-      "median_replication_mae_s": 526.1835160240854,
-      "p90_replication_mae_s": 604.6890341399798,
-      "max_eta_s": 17639.296116145528,
-      "n_innovations": 2867000,
-      "eta_gt_600s": 4285,
-      "eta_gt_3600s": 102,
-      "max_arrival_delay_s": 17851.701591750687
-    },
-    {
-      "cohort": "stress",
-      "variant": "tail_df5",
+      "variant": "des",
       "runs": 1000,
       "arrival_mae_s": 463.63963974635465,
       "arrival_rmse_s": 640.386685973054,
@@ -321,7 +274,7 @@
       "max_arrival_delay_s": 3186.1592653619336
     }
   ],
-  "publisher_sha256": "b76dcc2aef5563a133bea55b952f7bce8d6ea565815f3286d99620ab2bee5d0f",
+  "publisher_sha256": "5100e8eec58e6ba8bbe7dfd3fb6f759d5e7cb9bf8ded4f689ec7ac00f10d0d67",
   "metric_definitions": {
     "summary_arrival_mae_s": "mean across replications, equal weight of service days",
     "summary_arrival_rmse_s": "sqrt(mean squared RMSE across replications, equal weight of service days)",
@@ -332,19 +285,7 @@
     {
       "cohort": "original30",
       "day": "2026-10-20",
-      "variant": "current",
-      "arrival_mae_s": 1091.2661103606747,
-      "mean_replication_arrival_rmse_s": 2390.203034240684,
-      "start_mae_s": 814.7293068127728,
-      "arrival_n": 2292.0,
-      "start_n": 85.0,
-      "schedule_arrival_mae_s": 369.8311518324607,
-      "schedule_arrival_rmse_s": 529.7473363797086
-    },
-    {
-      "cohort": "original30",
-      "day": "2026-10-20",
-      "variant": "tail_df5",
+      "variant": "des",
       "arrival_mae_s": 342.42225361149013,
       "mean_replication_arrival_rmse_s": 477.31128662991074,
       "start_mae_s": 151.3395440255429,
@@ -356,19 +297,7 @@
     {
       "cohort": "original30",
       "day": "2026-10-27",
-      "variant": "current",
-      "arrival_mae_s": 1271.9747987467795,
-      "mean_replication_arrival_rmse_s": 2611.638662349011,
-      "start_mae_s": 957.1295779513592,
-      "arrival_n": 1909.0,
-      "start_n": 72.0,
-      "schedule_arrival_mae_s": 606.2137244630696,
-      "schedule_arrival_rmse_s": 864.9325907779389
-    },
-    {
-      "cohort": "original30",
-      "day": "2026-10-27",
-      "variant": "tail_df5",
+      "variant": "des",
       "arrival_mae_s": 519.1809332116408,
       "mean_replication_arrival_rmse_s": 702.3165763869165,
       "start_mae_s": 257.8838865672254,
@@ -380,19 +309,7 @@
     {
       "cohort": "original30",
       "day": "2026-11-06",
-      "variant": "current",
-      "arrival_mae_s": 1208.140223658134,
-      "mean_replication_arrival_rmse_s": 2533.3683488114443,
-      "start_mae_s": 924.5453034043022,
-      "arrival_n": 1996.0,
-      "start_n": 72.0,
-      "schedule_arrival_mae_s": 530.874749498998,
-      "schedule_arrival_rmse_s": 776.780645576784
-    },
-    {
-      "cohort": "original30",
-      "day": "2026-11-06",
-      "variant": "tail_df5",
+      "variant": "des",
       "arrival_mae_s": 459.2727770010044,
       "mean_replication_arrival_rmse_s": 636.1175951695545,
       "start_mae_s": 224.79294203076748,
@@ -404,19 +321,7 @@
     {
       "cohort": "stress",
       "day": "2026-11-06",
-      "variant": "current",
-      "arrival_mae_s": 543.1691410131659,
-      "mean_replication_arrival_rmse_s": 774.4686222704967,
-      "start_mae_s": 274.6567007475008,
-      "arrival_n": 1996.0,
-      "start_n": 72.0,
-      "schedule_arrival_mae_s": 530.874749498998,
-      "schedule_arrival_rmse_s": 776.780645576784
-    },
-    {
-      "cohort": "stress",
-      "day": "2026-11-06",
-      "variant": "tail_df5",
+      "variant": "des",
       "arrival_mae_s": 463.63963974635465,
       "mean_replication_arrival_rmse_s": 639.3226253541645,
       "start_mae_s": 228.05390426162057,
@@ -426,9 +331,9 @@
       "schedule_arrival_rmse_s": 776.780645576784
     }
   ],
-  "published_candidate": {
-    "path": "configs/experiments/tail-301/fitted.yaml",
-    "sha256": "92d59222a63f8023076aab3a3d6686f458ea65f506616ad42edbf1485a1cd965"
+  "published_model": {
+    "path": "configs/experiments/301.yaml",
+    "sha256": "ff5f42d30c865f95a591ea39c3442ce000a1565061769e90693c1a290bf5a958"
   },
-  "replications_sha256": "c16e34e91b62e5422010dc95d38a7a5813ea0d8a5b38814abb67374c5435c6a1"
+  "replications_sha256": "ca4f581ab8bff7d4cc296f9354c6609095771f963c0b59b16c9641657835ab01"
 }

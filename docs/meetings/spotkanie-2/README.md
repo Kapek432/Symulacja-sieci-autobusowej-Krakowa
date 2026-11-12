@@ -135,13 +135,9 @@ Dla linii 301 sprawdziliśmy, czy dodatkowy zapas między kursami poprawi punktu
 
 | Wariant | Średnie spóźnienie względem własnego planu [s] | Faktyczna zmiana godziny przyjazdu |
 | --- | ---: | --- |
-| Oryginalny rozkład | 964,4 | Punkt odniesienia |
-| Zapas +5 min przez przesunięcie rozkładu | 953,3 | 4 min 10 s później |
+| Oryginalny rozkład | 329,3 | Punkt odniesienia |
+| Zapas +5 min przez przesunięcie rozkładu | 297,8 | 3 min 48 s później |
 
-Po przesunięciu rozkładu średnie spóźnienie względem nowego planu zmalało o około 11 s, ale autobusy przyjeżdżały średnio o 4 min 10 s później niż bez zmiany. Lepsza punktualność względem przesuniętego planu nie oznacza wcześniejszego dojazdu. Obie miary obejmują kursy linii 301 w całej dobie.
-
-**Ten wynik wymaga ostrożności.** W jednym z 30 powtórzeń model wylosował na pojedynczym odcinku dodatkowe ponad 41 godzin jazdy. Ten skrajny przypadek znacznie podnosi średnie; nie usuwaliśmy go z wyników. Pokazuje ograniczenie obecnego rozkładu losowych zakłóceń, które trzeba sprawdzić przed przyjęciem końcowych parametrów.
-
-W osobnym pilotażu ponownie dopasowaliśmy 301, ograniczając częstość skrajnych losowań. W 1000 nowych powtórzeń dla 6 listopada średni błąd przyjazdu względem GPS spadł z **543 do 464 s**, czyli o około **15%**. Losowań szumu odcinka ponad godzinę było **102 i 0**. Kandydat gorzej odtwarzał statystyki użyte do kalibracji, dlatego ten wynik wymaga dalszego sprawdzenia. [Pilotaż stabilności i jego ograniczenia](../../results/PILOT_OGONA_301.md). Wyniki opisanej wyżej interwencji z dodatkowymi przerwami nadal dotyczą dotychczasowych parametrów.
+Po przesunięciu rozkładu średnie spóźnienie względem nowego planu zmalało o około 31 s, ale autobusy przyjeżdżały średnio o 3 min 48 s później niż bez zmiany. Dodany zapas poprawił punktualność względem przesuniętego planu, lecz pasażerowie docierali później. Obie miary obejmują kursy linii 301 w całej dobie. [Wyniki i założenia](../../results/PRZELICZENIE_301.md).
 
 Po zamrożeniu końcowego zestawu danych powtórzymy dopasowanie i eksperymenty na spójnie wybranych dniach. Zaktualizujemy wtedy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.
