@@ -10,7 +10,16 @@ Po próbie na linii 179 chcieliśmy sprawdzić, jak model odtwarza ruch autobus�
 
 Symulacja zdarzeń dyskretnych (DES) objęła dobę obsługi 6 listopada 2026 r., **158 linii i 10 292 kursy** w 572 obiegach pojazdów. Obieg łączy kolejne kursy zaplanowane dla tego samego pojazdu. Dzięki temu model może przenieść opóźnienie z końca jednego kursu na początek następnego. W scenie miejskiej koła oznaczają obserwacje GPS, a romby pozycje z symulacji. Obie warstwy mają wspólny zegar.
 
-Indywidualne parametry dopasowaliśmy dla **148 linii**. Każde indywidualne dopasowanie obejmuje **8 parametrów**: trzy dryfy zależne od pory dnia, dwa parametry szumu i trzy parametry przekazywania opóźnienia między kursami.
+Indywidualne parametry dopasowaliśmy dla **148 linii**. Każde indywidualne dopasowanie obejmuje **8 parametrów**:
+
+- **Dryf w szczycie porannym [s/min]** - przeciętny przyrost lub spadek opóźnienia na minutę planowej jazdy rano.
+- **Dryf w szczycie popołudniowym [s/min]** - taki sam składnik dla przejazdów w szczycie popołudniowym.
+- **Dryf poza szczytem [s/min]** - taki sam składnik dla pozostałych godzin.
+- **Skala szumu [s]** - określa rozmiar losowych zakłóceń czasu przejazdu pojedynczego odcinka.
+- **Stopnie swobody rozkładu szumu** - wpływają na częstość bardzo dużych zakłóceń; mniejsza wartość oznacza częstsze skrajne losowania.
+- **Minimalny postój między kursami [s]** - czas, który model rezerwuje po zakończeniu kursu, zanim pojazd może rozpocząć następny.
+- **Średnia losowej poprawki odjazdu [s]** - środek rozkładu poprawki używanej przy wyznaczaniu początku kursu.
+- **Zmienność losowej poprawki odjazdu [s]** - odchylenie standardowe tej poprawki; większa wartość oznacza większy rozrzut losowań.
 
 Przykładowo o 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 480 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 254 w DES**.
 
