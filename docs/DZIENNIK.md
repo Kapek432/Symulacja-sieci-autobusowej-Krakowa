@@ -33,6 +33,130 @@ Zasady:
 
 
 
+## 2026-11-12 - całe MSIP Krakowa z pełną flotą i pomiarem płynności
+
+**Kto:** Kacper Lipiec
+**Commity:** `ec6c3508` - `(feat) dodaj widok MSIP Krakowa i materiały spotkania`, branch `feature/widok-msip-miasta`.
+
+Zrobione:
+- Zbudowano i sprawdzono SHA/rozmiary 7322 paczek pięciu części MSIP (4,74 GiB), pięć korzeni i 6573 węzły końcowe. Osobna scena `Assets/LocalMsipProbe/MsipCity.unity` doczytuje całe zestawy dzieci, zachowując przodków i obsługę płaskiego korytarza. [Plan](superpowers/plans/2026-11-12-msip-city.md), [instrukcja](unity/UNITY_MSIP_CITY.md).
+- Pełny DES w oknie 07:30-08:00 z 06.11.2026: 43418 oryginalnych wierszy, 539 trajektorii i 141 linii. Wspólne UI, NMT CPU i profile mostów dla floty, sieci oraz podświetlenia. Jedno źródło czasu i jedna flota.
+- Poprawiono pierwszeństwo lokalnego detalu przy nakładających się obwiedniach. Importer ustawia tekstury przed pierwszym importem, przetwarza krótkie serie i zwalnia obiekty robocze. Po weryfikacji usunięto odtwarzalne pliki eksportu i staging Unity; cache źródła oraz gotowe paczki zachowano.
+- Dopisano nowy widok do materiału drugiego spotkania, konspektu prezentującego i listy punktów. W materiale spotkania zamieszczono zrzut sceny przy Muzeum Narodowym; wyniki pomiarów i ograniczenia pozostają w dokumentacji technicznej.
+
+Decyzje:
+- Front eksportu do 600 m w rzucie poziomym zamiast około 39 tysięcy zasobów próby 220 m. Scena miasta ma 192 MiB geometrii, bo 96 MiB blokowało rozpoznawalny detal Muzeum razem z przodkami; tekstury 256 MiB, zasoby 256, dwa odczyty. Korytarz zachowuje swoje 96 MiB.
+- Duże zestawy rodzeństwa mogą pozostać na dalszym LOD. Pokrycie MSIP nie obejmuje wszystkich podmiejskich tras; liczba trajektorii w oknie nie oznacza jednoczesnej liczby autobusów w kadrze. Paczki i scena są lokalne, dla macOS Editor.
+
+Sprawdzone:
+- Unity EditMode 255/255, Python 4/4 i Ruff poprawne. Regresje lokalnego pierwszeństwa i mostów przeszły RED/GREEN. Statyczny przegląd runtime, buildera i adaptera bez potwierdzonych usterek. Wszystkie 22 warunki UI w Play Mode poprawne; brak/zły SHA paczki zachowuje rodzica, demontaż zwalnia wszystkie AssetBundle. [Raport](benchmarks/msip_city_2026-11-12.json).
+- Aktywny widok na M1 Pro/16 GiB, raportowane 2358×1701, tempo ×10, modele ×2: całe miasto mediana/p95 12,44/15,84 ms, Muzeum 5,07/6,35 ms, Nowa Huta 4,81/7,88 ms, zoom 45 s 5,79/13,43 ms. Maksimum zaakceptowanych faz 33,40 ms; bez błędów loadera i przekroczeń rezerwacji. Próby bez fokusu odrzucono.
+
+Otwarte / dalej:
+- Start 6,06 s z klatką 2320,55 ms nadal wymaga optymalizacji synchronicznego przygotowania NMT/sieci/replayu. Zaobserwowano ostrzeżenie bufora graficznego edytora; brak przypisania do klatki. Wyniki po rozgrzaniu cache nie gwarantują minimalnego FPS. Profilowanie Playera, całkowitej pamięci i innych komputerów pozostaje osobnym etapem.
+
+## 2026-11-12 - funkcje głównej sceny miasta w pokazie MSIP
+
+**Kto:** Kacper Lipiec
+**Commity:** brak - zmiany lokalne.
+
+Zrobione:
+- Scena MSIP korzysta z istniejącego `ReplayApp` i całego standardowego interfejsu: wybór autobusu i panel informacji, podświetlenie linii, skala modeli ×1/×2/×4, szybkość ×1/×10/×60, pauza/restart/suwak, DES, kadry, etykiety i wyszukiwanie przystanków. Adapter przygotowuje NMT i maskuje niedoczytany obszar; nie tworzy drugiej floty ani zegara.
+- Dodano bezpieczny punkt podłączenia przygotowanego podłoża do `ReplayApp`, standardowe metadane pochodzenia replayu oraz sieć ograniczoną do oryginalnej geometrii 179. Aktualizacja lokalnej sceny: `tools/unity/update_msip_corridor_controls.csx`. [Instrukcja](unity/UNITY_MSIP_CORRIDOR.md).
+
+Decyzje:
+- Wykorzystano wspólne komponenty miasta zamiast kopiowania ich zachowania do osobnego interfejsu. MSIP zastępuje warstwy OSM i brył LoD1; pokaz zachowuje dotychczasowy DES 179 bez nowych danych GPS/scenariuszy ani zmian kalibracji/czasów/pozycji.
+- Przejście do kadru/przystanku, gest kamery lub wybór innego autobusu kończy dodatkowe śledzenie. Wcześniejsze pomiary FPS/pamięci pozostają pomiarami poprzedniego wariantu, bez nowej deklaracji wydajności HUD.
+
+Sprawdzone:
+- Nowy test integracji początkowo nie przeszedł z powodu braku podłączenia podłoża, następnie przeszedł z rzeczywistymi komponentami UI i flotą. Pełny Unity EditMode 244/244, Python 3/3 i Ruff poprawne.
+- Play Mode: wybór i raycast, wszystkie skale/prędkości, pauza/wznowienie/restart, suwak, DES, wyszukiwanie i kadry po śledzeniu, pojedyncze komponenty aplikacji/floty/sterowania. Przegląd wykrył konflikt śledzenia z kadrami; odtworzono go i poprawiono, ponowny przegląd bez dalszych istotnych ustaleń. [Raport](benchmarks/msip_corridor_controls_2026-11-12.json).
+
+Otwarte / dalej:
+- Pełne miasto i odbiór płynności z flotą pozostają kolejnym etapem. Obecna paczka zawiera tylko DES korytarza 179; standardowe przełączniki nie zastępują przygotowania danych innych źródeł/scenariuszy.
+
+## 2026-11-12 - streaming MSIP całego korytarza 179 z replayem
+
+**Kto:** Kacper Lipiec
+**Commity:** brak - zmiany lokalne.
+
+Zrobione:
+- Przygotowano osobną scenę `Assets/LocalMsipProbe/MsipCorridor179.unity`: 51 grup, 746 lokalnych paczek LZ4, natywne LOD MSIP, dwa asynchroniczne odczyty i zwalnianie niewidocznych zasobów. Korytarz obejmuje geometrię 179 z marginesem 180 m rozszerzonym do pełnych grup I3S. [Instrukcja](unity/UNITY_MSIP_CORRIDOR.md), [raport i hashe](benchmarks/msip_corridor_2026-11-12.json).
+- Dodano indeks/eksport, builder z weryfikacją pochodzenia cache, manifest kosztów i SHA, politykę dopuszczania całych grup do budżetu oraz własność paczek odporną na późne ukończenie odczytu. Replay DES z 06.11.2026 zachowuje 1051 oryginalnych wierszy i 15 trajektorii linii 179 w oknie 07:30-08:00; podłoże z 36 istniejących siatek wysokości CPU.
+
+Decyzje:
+- Rozszerzenie etapami: ukończony korytarz stanowi podstawę do oceny całego miasta. Dwa poziomy, limity 256 MiB tekstur i 96 MiB siatek dotyczą jednej instancji loadera. Dalszy poziom pozostaje do gotowości całego zestawu bliższego; dane i scena pozostają lokalne oraz ignorowane.
+- Nie zmieniano czasów/pozycji replayu ani kalibracji. Pomiary w edytorze bez fokusu służą kontroli pamięci i odczytów, bez deklaracji docelowego FPS. Wszystkie modele autobusów mają umowną długość 12 m.
+
+Sprawdzone:
+- Unity EditMode 243/243, w tym sześć testów LOD i własności paczek; `uv run pytest tests/viz/test_msip.py -q`: 3/3. Ruff `check src tests` i nowych narzędzi oraz formatowanie poprawne. SHA i rozmiary wszystkich 746 paczek poprawne. Powtórny eksport replayu identyczny bajtowo; droga kamery zgodna co do punktów i długości.
+- Trzy kadry i przejazd kamery 10,48 km w 30 s: limity zachowane, zero błędów pomiaru/loadera, maksymalnie dwa odczyty. W przejeździe szczytowe rezerwacje 58,24 MiB tekstur i 94,69 MiB siatek; liczniki końcowe 645 wczytań i 616 zwolnień od startu sceny. Wszystkie próby `focus_valid=false`.
+- Brak pliku i uszkodzenie SHA bliższego LOD wykryte, dalszy poziom nadal widoczny; po zamknięciu widoku zero załadowanych AssetBundle. Przegląd i ponowny przegląd kodu zakończone po poprawkach budżetu, własności odczytów i cache.
+
+Otwarte / dalej:
+- Odbiór płynności z aktywnym Game View lub buildem i docelową flotą. Pełne miasto wymaga dodatkowego poziomu do szerokiego kadru, eksportu i kontroli pokrycia. Datum pionowe poza próbką, deformacje fotogrametrii i dalsze udostępnianie pozostają ograniczeniami źródła.
+
+## 2026-11-12 - przykładowa scena MSIP medium z autobusami DES
+
+**Kto:** Kacper Lipiec
+**Commity:** brak - zmiany lokalne.
+
+Zrobione:
+- Utworzono lokalną scenę `Assets/LocalMsipProbe/MsipBusDemo.unity` z pośrednim MSIP, istniejącymi modelami autobusów 12 m i wycinkiem replayu DES z 06.11.2026. Kamera z góry, pauza, przewijanie, prędkości ×1/×5/×10 oraz powrót do kadru i wybranego momentu. [Instrukcja](unity/UNITY_MSIP_BUS_DEMO.md).
+- Dodano eksport okna replayu z zachowaniem wierszy źródła, pochodzenia i hashy. Scena ma sześć siatek i 13210 trójkątów otoczenia; pozostałe poziomy MSIP nie są jej częścią. Podłoże autobusów jest próbkowane z siatek MSIP, a orientacja prezentacji ze stycznej ruchu.
+
+Decyzje:
+- Wstępny GPS miał w sprawdzonych punktach przesunięcia względem GTFS około 6-19 m. Pokaz docelowy wykorzystuje istniejący replay DES po geometrii projektu, bez modyfikacji czasów i pozycji ani sztucznego zagęszczania ruchu. Nie uruchamiano ponownie modelu ani kalibracji.
+- Wszystkie modele są umownym wariantem 12 m. Dane, tekstury i scena pozostają lokalne, zgodnie z zakresem próby MSIP.
+
+Sprawdzone:
+- W wybranej chwili 07:35:29: trzy autobusy linii 179, 301 i 307. W oknie czterech minut 51 trajektorii i 588 wierszy. Kontrola hashy i Play Mode bez błędów skryptów.
+- Po przewinięciu o 5 s przemieszczenia wyniosły 22,05/11,45/9,68 m; kontrola pauzy, wznowienia i przyrostu czasu. Metadane oraz hashe źródła: [raport](benchmarks/msip_bus_demo_2026-11-12.json).
+
+Otwarte / dalej:
+- Streaming i LOD dla większego obszaru, pomiar wydajności docelowej floty oraz ograniczenia fotogrametrycznego podłoża. Scena nie jest benchmarkiem FPS całego miasta.
+
+## 2026-11-12 - porównanie uproszczonych poziomów MSIP na tej samej próbce
+
+**Kto:** Kacper Lipiec
+**Commity:** brak - zmiany lokalne.
+
+Zrobione:
+- Dodano wybór przodków I3S i współdzielony cache do sondy MSIP, przycinanie wszystkich wersji do tego samego prostokąta z interpolacją UV oraz osobną scenę `Assets/LocalMsipProbe/LodComparison/MsipLodComparison.unity`. Klawisze `1/2/3` zmieniają szczegółowość bez przesuwania kamery, `V` zmienia widok.
+- Porównano 202720/13210/2168 trójkątów i 119,06/8,01/2,67 MiB obiektów tekstur dla tego samego obszaru. Wersja pośrednia zachowuje rozpoznawalny wygląd z góry, lecz traci ostrość z ulicy; wersja najlżejsza deformuje i rozmywa budynki w badanym kadrze. [Raport](benchmarks/msip_lod_comparison_2026-11-12.json), [odtworzenie](unity/UNITY_MSIP_MESH_PROBE.md).
+
+Decyzje:
+- Użyto gotowych poziomów źródła MSIP, aby zachować rzeczywiste tekstury. Wspólne przycięcie eliminuje pozorną oszczędność wynikającą z porównywania innych obszarów. Dane, tekstury i sceny pozostają lokalne.
+- Liczby dotyczą zasobów pojedynczych wariantów. Scena porównawcza przechowuje wszystkie warianty w pamięci; nie jest próbą streamingu ani nowym benchmarkiem FPS.
+
+Sprawdzone:
+- Sześć kadrów Unity 2560×1440: trzy warianty z góry i z ulicy przy identycznej kamerze. Zgodność liczników eksportu z siatkami Unity oraz aktywacja dokładnie jednej wersji bez zmiany transformacji kamery.
+- Przycinanie: pole 0,75 m² w przypadku kontrolnym, interpolacja afinicznych UV, zachowanie geometrii wewnętrznej, odrzucenie rozłącznej i granice prostokąta dla eksportowanych siatek.
+
+Otwarte / dalej:
+- Progi przełączania LOD, buforowanie tekstur i streaming przy ruchu kamery, ocena innych fragmentów miasta oraz pomiar z flotą. Nie wyznaczono wzrostu FPS ani kosztu całego Krakowa.
+
+## 2026-11-12 - lokalna próba teksturowanego modelu MSIP w Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** brak - zmiany lokalne.
+
+Zrobione:
+- Pobrano lokalną próbkę modelu MSIP Kraków 2023 przy Muzeum Narodowym: 58 końcowych kafelków, 255442 trójkąty. Utworzono osobną scenę `Assets/LocalMsipProbe/MsipMeshProbe.unity`, widoki z góry/z ulicy/sprzed elewacji, sterowanie kamerą i nakładkę fragmentu trasy 179.
+- Dodano odtwarzalną sondę I3S oraz skrypty tworzenia sceny, pomiaru i kontroli NMT w `tools/unity/`. Opis wyników i ograniczeń: [UNITY_MSIP_MESH_PROBE.md](unity/UNITY_MSIP_MESH_PROBE.md). Dane, assety oraz scena pozostają ignorowane i lokalne.
+
+Decyzje:
+- Próba techniczna pozostaje poza głównymi scenami i replayem. Wspólny mesh zawiera też grunt, drzewa i pojazdy ze zdjęć; docelowe użycie wymaga LOD/streamingu i rozwiązania nakładania z obecnym terenem.
+- Nie korygowano ręcznie pozycji ani wysokości. Metadane MSIP nie podają nazwanego datum pionowego, dlatego lokalna zgodność z NMT nie oznacza zgodności całego miasta. Warunki `licenseInfo` nie pozwalają traktować publicznego endpointu jako nieograniczonej zgody na redystrybucję; nie publikowano modelu.
+
+Sprawdzone:
+- Play Mode Unity 6000.6.6f1, rosnący licznik klatek, poprawne tekstury po odwróceniu V, widoki 3D i nakładka GTFS; bez błędów/ostrzeżeń konsoli. Sonda sprawdza rozmiary buforów, schemat, liczbę wierzchołków, skończoność współrzędnych i sygnaturę JPEG oraz zapisuje SHA-256 odpowiedzi.
+- Czternaście próbek wzdłuż jezdni względem `city_krakow`: MSIP minus NMT od -0,149 do -0,070 m, środkowa wartość -0,108 m; SHA manifestu i odtworzenie w instrukcji.
+- Zebrano dwa powtórzenia próbek czasu klatki. Utrata fokusu oznacza `valid=false`; nie potwierdzono docelowego FPS. `ruff check src tests` i sondy oraz `ruff format --check src` poprawne; bez zmian produkcyjnego Pythona.
+
+Otwarte / dalej:
+- Ponowienie pomiaru bez utraty fokusu, pomiar z flotą/replayem, budżet tekstur, LOD/streaming, pokrycie i datum poza próbką oraz warunki dalszego udostępniania. To zakończona lokalna próba importu i wyglądu, nie integracja fotogrametrii całego Krakowa.
+
 ## 2026-11-12 - przykłady linii po podsumowaniu całej sieci
 
 **Kto:** Kacper Lipiec

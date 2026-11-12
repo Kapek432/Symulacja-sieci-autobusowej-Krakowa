@@ -64,6 +64,8 @@ namespace BusReplay
         public IReplaySurface Surface { get; private set; }
         public TerrainView Terrain { get; private set; }
         public CityView City {get;private set;}
+        public BridgeProfiles Bridges => City?.Bridges ?? initialBridges;
+        BridgeProfiles initialBridges;
         public bool HasOsm => City!=null || Osm!=null;
         public bool OsmVisible => City!=null ? City.MapStyle : Osm!=null && Osm.Visible;
         /// <summary>null, gdy warstw OSM nie wczytano (brak paczki nie zatrzymuje replayu).</summary>
@@ -75,6 +77,16 @@ namespace BusReplay
         public event Action Loaded;
         Material routeMaterial;
         public event Action TimeChanged;
+
+        /// <summary>Podłącza przygotowane podłoże przed startem, zachowując wspólny replay i UI.</summary>
+        public void SetInitialSurface(IReplaySurface surface, BridgeProfiles bridges = null)
+        {
+            if (surface == null) throw new ArgumentNullException(nameof(surface));
+            if (Clock != null || layers.Count != 0 || loadCity || loadTerrain)
+                throw new InvalidOperationException("Podłoże zewnętrzne wymaga niezainicjalizowanego replayu bez importu miasta/terenu");
+            Surface = surface;
+            initialBridges = bridges;
+        }
 
         void Start()
         {
@@ -102,14 +114,18 @@ namespace BusReplay
                 else layers.Add(ReadLayer(dir,positionsFile));
                 Positions=layers[0].Positions;ReplayMetadata=layers[0].Metadata;
 
-                if(loadCity)
+                if (Surface != null)
+                {
+                    var rig = Camera.main != null ? Camera.main.GetComponent<CameraRig>() : null;
+                    if (rig != null) rig.Surface = Surface;
+                }
+                else if(loadCity)
                 {
                     CityManifest.Parse(File.ReadAllText(Path.Combine(dir,cityFile))).CheckNetworkOrigin(Network);
                     routeMaterial=new Material(route){name="Route (mapa Krakowa)",color=CityRouteColor(true)};
                     City=CityView.Load(Path.Combine(dir,cityFile),ground,route);
                     Surface=City.Surface;
                     if(loadBuildings)LoadBuildings(Path.Combine(dir,buildingsFile));
-                    City.Bridges?.BindNetwork(Network);
                     var rig=Camera.main!=null?Camera.main.GetComponent<CameraRig>():null;
                     if(rig!=null)
                     {
@@ -128,6 +144,7 @@ namespace BusReplay
                     var rig = Camera.main != null ? Camera.main.GetComponent<CameraRig>() : null;
                     if (rig != null) { rig.Surface=Surface; rig.focus=Surface.Bounds.center; rig.height=650; }
                 }
+                Bridges?.BindNetwork(Network);
                 var furniture = new GameObject("StopFurniture").AddComponent<StopFurniture>();
                 if(City!=null)
                 {
@@ -135,19 +152,19 @@ namespace BusReplay
                     {
                         InitStopFurniture(furniture);
                         var roads=new GameObject("CityNetwork").AddComponent<CityNetworkView>();
-                        roads.Bridges=City.Bridges;
+                        roads.Bridges=Bridges;
                         roads.Bind(Network,Surface,City.Manifest.TileSize,ground,routeMaterial,stop,furniture.PlacedStopIds,reviewRoute);
                     };
                 }
                 else
                 {
                     InitStopFurniture(furniture);
-                    NetworkRenderer.Build(Network, ground, routeMaterial != null ? routeMaterial : route, stop, Surface, furniture.PlacedStopIds, reviewRoute: reviewRoute);
+                    NetworkRenderer.Build(Network, ground, routeMaterial != null ? routeMaterial : route, stop, Surface, furniture.PlacedStopIds, bridges: Bridges, reviewRoute: reviewRoute);
                 }
                 foreach(var layer in layers)
                 {
                     layer.Fleet=new GameObject("Fleet "+layer.Source).AddComponent<BusFleet>();
-                    layer.Fleet.Init(layer.Positions,bus,Surface,City!=null?City.Bridges:null,layer.Metadata,ShowSourceMarkers,busPrefab,busModels,DestinationDisplay);
+                    layer.Fleet.Init(layer.Positions,bus,Surface,Bridges,layer.Metadata,ShowSourceMarkers,busPrefab,busModels,DestinationDisplay);
                 }
                 SetBusDisplayScale(busDisplayScale);
                 Fleet=layers[0].Fleet;
@@ -242,7 +259,7 @@ namespace BusReplay
                 clock.Seek(Clock.T);
                 var go=new GameObject("Fleet sim");go.transform.SetParent(transform,false);go.SetActive(false);
                 next.Fleet=go.AddComponent<BusFleet>();
-                next.Fleet.Init(next.Positions,bus,Surface,City!=null?City.Bridges:null,next.Metadata,true,busPrefab,busModels,DestinationDisplay);
+                next.Fleet.Init(next.Positions,bus,Surface,Bridges,next.Metadata,true,busPrefab,busModels,DestinationDisplay);
                 foreach(var v in next.Fleet.Views.Values)v.SetDisplayScale(busDisplayScale);
                 next.Fleet.Tick(clock.T,true);
                 next.Shown=old?.Shown??true;

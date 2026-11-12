@@ -1,0 +1,505 @@
+{
+  "date": "2026-11-12",
+  "scope": "Local MSIP route 179 corridor, two native LOD levels, existing DES replay",
+  "scene": "Assets/LocalMsipProbe/MsipCorridor179.unity",
+  "data_local_only": true,
+  "whole_city_accepted": false,
+  "foreground_fps_accepted": false,
+  "manifest_sha256": "908a39c1e5f9dc0212b104207195f5c015615e816f9dde1b222ee02666e426ef",
+  "network_sha256": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+  "groups": 51,
+  "assets": 746,
+  "bundle_bytes": 743856046,
+  "all_bundle_hashes_and_sizes_verified": true,
+  "budgets": {
+    "texture_bytes": 268435456,
+    "mesh_bytes": 100663296,
+    "max_concurrent": 2,
+    "max_assets": 256
+  },
+  "replay": {
+    "source": "unity/Assets/StreamingAssets/data/m6_city/city-m6-replay.jsonl",
+    "source_sha256": "c5b380434d5dc06be18812e3d643f0c3562d0ed1d1daab925ef676b3d24231a7",
+    "sha256": "ef90e22b9e330eb77df9bff266f46af5d46cfd2b733573ba2b660cde06cc0fc4",
+    "t_min": 1793946600.5312645,
+    "t_max": 1793948394.143099,
+    "start_t": 1793946929.0,
+    "local_offset_s": -1793919600.0,
+    "date": "2026-11-06",
+    "rows": 1051,
+    "tracks": 15
+  },
+  "replay_export_reproduced_byte_for_byte": true,
+  "camera_tour": {
+    "points": [
+      [
+        -164.9,
+        1339.9
+      ],
+      [
+        -329.1,
+        1288.7
+      ],
+      [
+        -564.8,
+        1111.8
+      ],
+      [
+        -564.8,
+        1111.8
+      ],
+      [
+        -727.4,
+        960.7
+      ],
+      [
+        -808.2,
+        788.1
+      ],
+      [
+        -808.2,
+        788.1
+      ],
+      [
+        -892.3,
+        588.2
+      ],
+      [
+        -1003.6,
+        124.5
+      ],
+      [
+        -1003.6,
+        124.5
+      ],
+      [
+        -1000.1,
+        54.5
+      ],
+      [
+        -856.9,
+        -338.1
+      ],
+      [
+        -856.9,
+        -338.1
+      ],
+      [
+        -748.8,
+        -621.6
+      ],
+      [
+        -748.8,
+        -621.6
+      ],
+      [
+        -573.2,
+        -981.9
+      ],
+      [
+        -573.2,
+        -981.9
+      ],
+      [
+        -456.1,
+        -1218.7
+      ],
+      [
+        -406.2,
+        -1435.5
+      ],
+      [
+        -349.5,
+        -1489.7
+      ],
+      [
+        -349.5,
+        -1489.7
+      ],
+      [
+        -243.4,
+        -1663.5
+      ],
+      [
+        -175.6,
+        -2051.4
+      ],
+      [
+        -175.6,
+        -2051.4
+      ],
+      [
+        -144.2,
+        -2186.1
+      ],
+      [
+        -3.6,
+        -2484.1
+      ],
+      [
+        179.9,
+        -2728.7
+      ],
+      [
+        220.6,
+        -2831.0
+      ],
+      [
+        293.3,
+        -2866.6
+      ],
+      [
+        293.3,
+        -2866.6
+      ],
+      [
+        573.9,
+        -3057.9
+      ],
+      [
+        849.3,
+        -3397.9
+      ],
+      [
+        849.3,
+        -3397.9
+      ],
+      [
+        945.8,
+        -3476.0
+      ],
+      [
+        1152.1,
+        -3587.1
+      ],
+      [
+        1162.1,
+        -3625.0
+      ],
+      [
+        1197.8,
+        -3659.4
+      ],
+      [
+        1197.8,
+        -3659.4
+      ],
+      [
+        1197.8,
+        -3699.5
+      ],
+      [
+        1217.8,
+        -3711.7
+      ],
+      [
+        1319.9,
+        -3683.9
+      ],
+      [
+        1354.8,
+        -3632.7
+      ],
+      [
+        1401.2,
+        -3640.5
+      ],
+      [
+        1401.2,
+        -3640.5
+      ],
+      [
+        1524.0,
+        -3677.2
+      ],
+      [
+        1626.9,
+        -4002.0
+      ],
+      [
+        1626.9,
+        -4002.0
+      ],
+      [
+        1653.2,
+        -4107.5
+      ],
+      [
+        1647.5,
+        -4266.5
+      ],
+      [
+        1647.5,
+        -4266.5
+      ],
+      [
+        1633.2,
+        -4555.7
+      ],
+      [
+        1446.2,
+        -4605.7
+      ],
+      [
+        1311.7,
+        -4610.1
+      ],
+      [
+        1311.7,
+        -4610.1
+      ],
+      [
+        1222.1,
+        -4604.6
+      ],
+      [
+        1137.8,
+        -4645.7
+      ],
+      [
+        1060.0,
+        -4705.8
+      ],
+      [
+        1027.3,
+        -4785.7
+      ],
+      [
+        1027.3,
+        -4785.7
+      ],
+      [
+        952.2,
+        -4993.8
+      ],
+      [
+        892.3,
+        -5356.3
+      ],
+      [
+        892.3,
+        -5356.3
+      ],
+      [
+        800.2,
+        -5789.9
+      ],
+      [
+        800.2,
+        -5789.9
+      ],
+      [
+        784.5,
+        -5928.9
+      ],
+      [
+        784.5,
+        -6236.9
+      ],
+      [
+        832.9,
+        -6243.8
+      ],
+      [
+        832.9,
+        -6243.8
+      ],
+      [
+        1339.0,
+        -6293.6
+      ],
+      [
+        1339.0,
+        -6293.6
+      ],
+      [
+        1541.9,
+        -6317.0
+      ],
+      [
+        1556.1,
+        -6343.7
+      ],
+      [
+        1647.0,
+        -6362.5
+      ]
+    ],
+    "length_m": 10482.215049418646,
+    "source": "m6_city/network.json route179 directed path north to south"
+  },
+  "camera_tour_points_and_length_reproduced": true,
+  "measurements": [
+    {
+      "label": "dworzec",
+      "duration_s": 6.0,
+      "samples": 3045,
+      "observed_frames": 3045,
+      "focused_frames": 0,
+      "focus_valid": false,
+      "median_ms": 1.8522534370422363,
+      "p95_ms": 2.664226198196411,
+      "max_ms": 11.4343758,
+      "max_reserved_texture_bytes": 66487519,
+      "max_reserved_mesh_bytes": 87291898,
+      "max_in_flight": 2,
+      "memory_valid": true,
+      "resident": 68,
+      "active": 64,
+      "LoadedTotal": 131,
+      "EvictedTotal": 63,
+      "Failures": 0,
+      "LastError": null,
+      "Tracks": 15,
+      "InArea": 2,
+      "GroundTiles": 36,
+      "width": 2358,
+      "height": 1701,
+      "gpu": "Apple M1 Pro",
+      "cpu": "Apple M1 Pro",
+      "vsync": 0,
+      "target_fps": -1,
+      "unity": "6000.6.6f1",
+      "errors": []
+    },
+    {
+      "label": "muzeum",
+      "duration_s": 6.0,
+      "samples": 2950,
+      "observed_frames": 2950,
+      "focused_frames": 0,
+      "focus_valid": false,
+      "median_ms": 1.91372948884964,
+      "p95_ms": 2.773052728176117,
+      "max_ms": 12.3969593,
+      "max_reserved_texture_bytes": 66907659,
+      "max_reserved_mesh_bytes": 83973769,
+      "max_in_flight": 2,
+      "memory_valid": true,
+      "resident": 63,
+      "active": 59,
+      "LoadedTotal": 194,
+      "EvictedTotal": 131,
+      "Failures": 0,
+      "LastError": null,
+      "Tracks": 15,
+      "InArea": 2,
+      "GroundTiles": 36,
+      "width": 2358,
+      "height": 1701,
+      "gpu": "Apple M1 Pro",
+      "cpu": "Apple M1 Pro",
+      "vsync": 0,
+      "target_fps": -1,
+      "unity": "6000.6.6f1",
+      "errors": []
+    },
+    {
+      "label": "kurdwanow",
+      "duration_s": 6.0,
+      "samples": 3260,
+      "observed_frames": 3260,
+      "focused_frames": 0,
+      "focus_valid": false,
+      "median_ms": 1.7397923469543457,
+      "p95_ms": 2.4556743979454034,
+      "max_ms": 11.2697849,
+      "max_reserved_texture_bytes": 30472505,
+      "max_reserved_mesh_bytes": 55733861,
+      "max_in_flight": 0,
+      "memory_valid": true,
+      "resident": 32,
+      "active": 30,
+      "LoadedTotal": 226,
+      "EvictedTotal": 194,
+      "Failures": 0,
+      "LastError": null,
+      "Tracks": 15,
+      "InArea": 2,
+      "GroundTiles": 36,
+      "width": 2358,
+      "height": 1701,
+      "gpu": "Apple M1 Pro",
+      "cpu": "Apple M1 Pro",
+      "vsync": 0,
+      "target_fps": -1,
+      "unity": "6000.6.6f1",
+      "errors": []
+    },
+    {
+      "label": "camera_tour",
+      "duration_s": 30.0,
+      "samples": 16658,
+      "observed_frames": 16658,
+      "focused_frames": 0,
+      "focus_valid": false,
+      "median_ms": 1.6586025953292847,
+      "p95_ms": 2.666862320899963,
+      "max_ms": 12.3191681,
+      "max_reserved_texture_bytes": 61064568,
+      "max_reserved_mesh_bytes": 99285289,
+      "max_in_flight": 2,
+      "memory_valid": true,
+      "resident": 29,
+      "active": 18,
+      "LoadedTotal": 645,
+      "EvictedTotal": 616,
+      "Failures": 0,
+      "LastError": null,
+      "Tracks": 15,
+      "InArea": 2,
+      "GroundTiles": 36,
+      "width": 2358,
+      "height": 1701,
+      "gpu": "Apple M1 Pro",
+      "cpu": "Apple M1 Pro",
+      "vsync": 0,
+      "target_fps": -1,
+      "unity": "6000.6.6f1",
+      "errors": []
+    }
+  ],
+  "fault_probes": [
+    {
+      "phase": "missing",
+      "Failures": 1,
+      "LastError": "Brak lub zły rozmiar paczki tests/missing.bundle",
+      "coarse_visible": true,
+      "ResidentCount": 52,
+      "InFlight": 0,
+      "texture": 53311286,
+      "geometry": 73087090
+    },
+    {
+      "phase": "corrupt",
+      "Failures": 1,
+      "LastError": "Niezgodny SHA paczki tests/corrupt.bundle",
+      "coarse_visible": true,
+      "InFlight": 0,
+      "texture": 53311286,
+      "geometry": 73087090
+    }
+  ],
+  "loaded_assetbundles_after_stop": 0,
+  "unity_tests": {
+    "job_id": "f141b0ef424148eba428496d65cf96d6",
+    "assembly": "BusReplay.Tests",
+    "mode": "EditMode",
+    "total": 243,
+    "passed": 243,
+    "failed": 0,
+    "skipped": 0
+  },
+  "python_tests": {
+    "command": "uv run pytest tests/viz/test_msip.py -q",
+    "passed": 3
+  },
+  "lint": "ruff check src tests and new corridor Python tools; format checks passed",
+  "limitations": [
+    "Editor unfocused in all measurements: update intervals are not foreground rendering FPS.",
+    "Memory reservations apply to loader meshes/textures, not total process memory or native transient buffers.",
+    "15 tracks of one route do not represent the whole fleet.",
+    "Full-city overview needs further LOD and coverage verification.",
+    "Bundles are local macOS Editor assets; Player deployment is not validated."
+  ]
+}

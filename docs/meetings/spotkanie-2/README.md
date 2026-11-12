@@ -25,6 +25,12 @@ Przykładowo o 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 480 w 
 
 Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+13,5 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach.
 
+### Nowy widok miasta w Unity
+
+Przygotowaliśmy **teksturowany widok 3D Krakowa z góry**, oparty na modelu MSIP z 2023 r. Budynki mają rzeczywiste kształty i wygląd ze zdjęć, co ułatwia rozpoznawanie miejsca przejazdu. Szczegóły miasta są doczytywane przy zbliżeniu. Pokaz odtwarza istniejącą symulację z 6 listopada w oknie **07:30-08:00: 539 trajektorii autobusów na 141 liniach**. Można wybrać autobus, podświetlić jego linię, powiększyć modele i zmienić prędkość odtwarzania.
+
+![Nowy widok 3D Krakowa z autobusami przy Muzeum Narodowym](../../figures/msip/krakow-widok-3d.png)
+
 ## 2. Jak dokładnie DES, rozkład i pozostałe modele odtwarzają przyjazdy?
 
 Porównaliśmy pięć sposobów wyznaczania czasów przyjazdu: pełny DES, DES bez zakłóceń wspólnych dla autobusów na tym samym odcinku, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Sprawdziliśmy zarówno wynik dla całej sieci, jak i to, który model był najdokładniejszy na poszczególnych liniach.
