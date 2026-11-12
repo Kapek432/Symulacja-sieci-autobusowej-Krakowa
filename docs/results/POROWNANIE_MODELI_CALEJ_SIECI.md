@@ -23,11 +23,11 @@ Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (298,7 s)**
 
 Dla każdego przebiegu liczymy MAE i średni kwadrat błędu. Uśredniamy je po ziarnach, a doby ważymy liczbą obserwowanych przyjazdów. RMSE jest pierwiastkiem z tak zagregowanego średniego kwadratu błędu. Dla dużych odchyleń od planu liczymy osobno 90. percentyl w każdej replikacji i dobie, po czym uśredniamy po ziarnach i po dobach z równymi wagami. Przedziały różnic MAE powstały z 5000 losowań całych dób, z zachowaniem sparowania wariantów. Nie opisują stabilności sezonowej ani niepewności samej kalibracji. Na korytarzu stosujemy inną miarę: RMSE średniej prognozy z replikacji, uśredniony po dobach.
 
-## Sama reguła a ponowne dopasowanie
+## Poprawność początkowych odjazdów
 
-Przy wcześniejszych parametrach samo dodanie czekania obniżyło MAE z 320,8 do 307,5 s. Po ponownym dopasowaniu MAE wyniósł 312,3 s, czyli był o 4,9 s wyższy niż po samej korekcie reguły. Opisowy przedział różnicy wyniósł od +3,6 do +6,1 s. Nowe dopasowanie poprawiło zgodność z celem treningowym dla poszczególnych linii, ale nie przełożyło się na mniejszy MAE na odłożonych dniach. Cel kalibracji uwzględnia rozkłady i zależności czasowe, dlatego nie gwarantuje minimalnego błędu pojedynczego przyjazdu.
+Po korekcie reguły startu ponownie dopasowaliśmy parametry i przeliczyliśmy wyniki. Porównania obejmują aktualny DES, jego ablację oraz modele odniesienia.
 
-We wszystkich 514 370 początkach kursów z dziesięciu powtórzeń pięciu dób nowy pełny DES oraz wariant bez wspólnych zakłóceń nie miały ani jednego odjazdu przed czasem. To liczba startów w powtarzanych symulacjach, a nie niezależnych obserwacji GPS. [Osobna kontrola samej reguły](PRZELICZENIE_STARTOW_DES.md#kontrola-samej-reguły-startu---ukończone-porównanie).
+We wszystkich 514 370 początkach kursów z dziesięciu powtórzeń pięciu dób nowy pełny DES oraz wariant bez wspólnych zakłóceń nie miały ani jednego odjazdu przed czasem. To liczba startów w powtarzanych symulacjach, a nie niezależnych obserwacji GPS.
 
 [Agregaty, wyniki dobowe, starty i tożsamość źródeł](../benchmarks/scheduled-refit-models.json) · [Błędy każdej linii](../benchmarks/scheduled-refit-models-routes.csv). Starsze agregaty `m6-model-comparison*.json/csv` pozostają zapisem poprzedniej wersji, a nie wynikiem nowego modelu.
 
@@ -42,4 +42,4 @@ PYTHONPATH=data/processed/scheduled-start-refit-v1/evaluation-runtime/src uv run
 uv run python tools/reports/render_scheduled_refit.py
 ```
 
-Ocena ma osobne partycje i manifest w `data/processed/scheduled-start-refit-v1/model-comparison-v1`. Ukończone kontrole starszych parametrów są ponownie używane dopiero po sprawdzeniu ich wejść i silników. Do dokładnego wznowienia zachowano `evaluation-runtime/` z kopią kodu i konfiguracji; ustaw `PYTHONPATH` na jego `src` i uruchom jego kopię skryptu. Zmiana tożsamości danych, rejestru lub kodu przy wznowieniu jest odrzucana.
+Ocena ma osobne partycje i manifest w `data/processed/scheduled-start-refit-v1/model-comparison-v1`. Do dokładnego wznowienia zachowano `evaluation-runtime/` z kopią kodu i konfiguracji; ustaw `PYTHONPATH` na jego `src` i uruchom jego kopię skryptu. Zmiana tożsamości danych, rejestru lub kodu przy wznowieniu jest odrzucana.

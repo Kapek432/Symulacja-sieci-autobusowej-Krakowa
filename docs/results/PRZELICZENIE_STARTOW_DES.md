@@ -25,7 +25,7 @@ Pełny wykaz bezpośrednich wywołań silników, raportów, odnośników do arte
 2. Wspólny refit korytarza 124, 144, 169, 173, 174 i 179: 128 prób, trzy ziarna treningowe na próbę. Stare parametry służą wyłącznie jako punkt startowy; wszystkie parametry tej przestrzeni są ponownie optymalizowane.
 3. Ponowna kontrola interakcji, dopasowanie grup i zamrożenie prognoz leave-line-out przed lokalną kalibracją chronionych linii. Nie kopiujemy starych dopasowań jako nowych.
 4. Dopasowanie pozostałych kwalifikujących się linii, raport coverage i jawne niepowodzenia. Linie ze zbyt małą próbą zachowują nowo dopasowany pooling grupowy.
-5. Ocena na odłożonych dniach: osobno efekt samej reguły przy starych parametrach i efekt ponownego dopasowania. Porównania z rozkładem, AR i modelem empirycznym korzystają z tych samych obserwacji i ustalonych losowań.
+5. Ocena na odłożonych dniach: Porównania z rozkładem, AR i modelem empirycznym korzystają z tych samych obserwacji i ustalonych losowań.
 6. Przeliczenia scenariuszy, figury, tabele, eksporty do Unity, aktualizacja materiałów i kompilacja sprawozdania. Każdy punkt poniżej ma własny status odbioru.
 
 ## Raporty i eksperymenty do ponownego obliczenia
@@ -66,27 +66,9 @@ Domyślny katalog: `data/processed/scheduled-start-refit-v1`. `protocol.json` pr
 
 Manifest przyszłej oceny przypięto w osobnej migawce `evaluation-spec/` (SHA `b17e2989fd1697d6994ab3352ad42a98966fe4e01a12ed30879092f9608eb3ec`). Zmiana treści protokołu podczas wznowienia jest odrzucana.
 
-## Kontrola samej reguły startu - ukończone porównanie
+## Ponowne dopasowanie po poprawce
 
-Żeby oddzielić skutek poprawki od skutku dopasowania parametrów, wykonaliśmy dodatkowe porównanie na niezmienionym, wcześniejszym rejestrze 146 dopasowań. W obu wariantach obowiązuje minimum jazdy 1 s; zmieniliśmy tylko czekanie na początku kursu. Warianty korzystają z tych samych losowań. Oceniliśmy 704 844 obserwowane przyjazdy z 28-30 października oraz 3-4 listopada, po dziesięć powtórzeń na dobę. To ta sama próba i wagi co w dotychczasowym porównaniu całej sieci. Historyczny wynik DES został odtworzony z dokładnością do 0,000001 s.
-
-| Wariant | Średni błąd bezwzględny przyjazdu względem GPS [s] | RMSE przyjazdu względem GPS [s] |
-| --- | ---: | ---: |
-| Godziny z rozkładu | 312,4 | 1355,4 |
-| Wcześniejsze parametry DES, dawna reguła startu | 320,8 | 1355,0 |
-| Te same parametry DES, czekanie na początku kursu | 307,5 | 1352,2 |
-
-![Średni błąd przyjazdu i zmiana błędu w każdej z pięciu dób po wprowadzeniu czekania](../figures/m6/start-rule-controls.png)
-
-Sama reguła czekania zmniejszyła MAE o 13,4 s, czyli około 4,2%. Poprawa wystąpiła w każdej z pięciu ocenianych dób. Opisowy przedział 95% dla zmiany MAE wyniósł od -14,7 do -12,0 s; obliczyliśmy go przez losowanie całych dób z zachowaniem sparowania wariantów. Opisuje tę krótką próbę, bez wniosku o stabilności sezonowej.
-
-Średni MAE wariantu z czekaniem był o 4,9 s mniejszy od rozkładu. Przedział dla tej różnicy wyniósł od -16,1 do +7,3 s i obejmuje zero, więc próba nie rozstrzyga jednoznacznie przewagi nad rozkładem. Duże odchylenia pozostają niedoszacowane: średnia z dobowych 90. percentyli bezwzględnego odchylenia od planu wyniosła 437,9 s w wariancie z czekaniem oraz 633,4 s w GPS.
-
-W 514 370 początkach kursów z wszystkich powtórzeń stary model miał 92 935 odjazdów ponad minutę przed czasem, czyli 18,1%. Po wprowadzeniu reguły nie wystąpił żaden przedwczesny początkowy odjazd. Liczby te obejmują powtarzane symulacje, a nie tyle niezależnych kursów GPS.
-
-To porównanie mierzy skutek samej reguły przy wcześniejszych parametrach. Wynik ponownego dopasowania opisano w [aktualnym porównaniu modeli](POROWNANIE_MODELI_CALEJ_SIECI.md). [Agregaty i tożsamość źródeł](../benchmarks/scheduled-start-controls.json).
-
-Pierwotne uruchomienie kontroli: `uv run python tools/m6/evaluate_scheduled_start_controls.py`; odtworzenie agregatów i wykresu: `uv run python tools/reports/render_scheduled_start_controls.py`. Kontrola ma własny manifest i partycje w `data/processed/scheduled-start-refit-v1/start-rule-controls/`.
+Po wprowadzeniu czekania na początku każdego kursu ponownie dopasowaliśmy parametry wspólne, grupowe i lokalne oraz przeliczyliśmy wyniki. W publikowanych porównaniach uwzględniamy aktualny DES, jego ablacje i modele odniesienia. [Aktualne porównanie modeli](POROWNANIE_MODELI_CALEJ_SIECI.md).
 
 ## Kolejka wszystkich linii i ponowienia
 
@@ -98,22 +80,13 @@ Po ukończeniu wszystkich zwykłych partii `uv run python tools/calibration/refi
 
 Pierwsza publikacja wykryła odziedziczony znacznik parent_training_identity, który przesłaniał dokładną zgodność rzeczywistych skrótów nowych danych treningowych. Poprawiono kontrolę: akceptuje dokładną tożsamość danych albo zgodną, historyczną tożsamość rodzica. Pozostałe kontrole modeli, kontraktów i manifestów nadal obowiązują. Test najpierw odtworzył odmowę publikacji, a następnie potwierdził korektę. Dziewięć gotowych dopasowań opublikowano po wznowieniu bez ponownego liczenia.
 
-Dla dokładnego odtworzenia zachowano osobny `control-runtime/`, zgodny ze wszystkimi skrótami kodu i helperów zapisanymi w manifeście kontroli. Polecenie z katalogu repozytorium:
-
-```bash
-PYTHONPATH=data/processed/scheduled-start-refit-v1/control-runtime/src uv run python data/processed/scheduled-start-refit-v1/control-runtime/tools/m6/evaluate_scheduled_start_controls.py --root data/processed/scheduled-start-refit-v1 --m6 data/processed/m6-20261107-v1
-```
-
-Odtworzenie z tej kopii zweryfikowano po korekcie publikacji rejestru; agregat zachował identyczny SHA. Późniejsza zmiana modułu publikacji, nieużywanego przez kontrolę, nie zastępuje zapisanej wersji jej runtime.
-
 ## Odbiór bieżącego etapu
 
 - Przeszły wszystkie 943 testy projektu; Ruff src/tests oraz kontrola formatowania src i zmienionych testów są czyste.
 - Przegląd kolejki wskazał brak osobnego retry dla statusu failed; dodano `--retry-failed`, test dyspozycji i ochronę przed pomyleniem retry z wznowieniem awarii całej partii. Wyjątek kontrolera zapisuje stan failed zamiast pozostawić running. Kontroler ma wyłączną blokadę uruchomienia.
-- Ukończona kontrola samej reguły ma komplet pięciu partycji i odtwarza wcześniejszy punkt odniesienia. Wykres obejrzano po wygenerowaniu.
 - Ukończono 51/51 partii bez nieudanych dopasowań: 148 linii ma własne parametry, obejmujące 99,94% z 694 572 poprawnych przyjazdów treningowych. Dziesięć linii ma za mało danych, a dwie dalsze nie mają poprawnych przyjazdów treningowych; korzystają z nowych parametrów grupowych. [Pokrycie](../benchmarks/scheduled-refit-coverage.json), [szczegóły linii](../benchmarks/scheduled-refit-coverage.csv).
 - Przeszły wszystkie 953 testy projektu (381,32 s), w tym dziesięć testów nowej oceny.
-- Ukończono ocenę całej sieci: pełny nowy DES MAE 312,3 s, rozkład 312,4 s, DES bez wspólnych zakłóceń 298,7 s. Nowe dopasowanie ma MAE o 4,9 s wyższy niż stary model po samej korekcie startu. Wariantów nie wybierano według tych dni oceny. [Agregaty](../benchmarks/scheduled-refit-models.json).
+- Ukończono ocenę całej sieci: pełny nowy DES MAE 312,3 s, rozkład 312,4 s, DES bez wspólnych zakłóceń 298,7 s. Wariantów nie wybierano według tych dni oceny. [Agregaty](../benchmarks/scheduled-refit-models.json).
 - Ukończono ocenę sześciu linii korytarza na trzech dniach roboczych i dwóch weekendowych, łącznie 84 904 poprawne przyjazdy. Wyeksportowano nowe tabele i figury do istniejącego sprawozdania. [Wyniki i pochodzenie](../benchmarks/scheduled-refit-corridor.json).
 
 ## Dalsze przeliczenia - stan po scenariuszach

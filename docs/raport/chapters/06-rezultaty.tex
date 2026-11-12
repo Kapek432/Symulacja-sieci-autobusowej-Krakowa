@@ -81,7 +81,7 @@ DES bez danych ocenianej linii miał niższy błąd niż rozkład na pięciu z s
 \label{sec:porownanie-rejestrow}
 Po poprawieniu reguły początkowego odjazdu ponownie dopasowaliśmy parametry wspólne, grupowe i indywidualne DES. Każdy kurs rusza najwcześniej o godzinie rozkładowej. Na przystankach pośrednich nie dodaliśmy czekania. Kalibracja korzystała wyłącznie z 5, 7, 9, 12 i 13 października 2026 r. Rejestr zawiera 148 indywidualnych dopasowań, obejmujących 99,94\% poprawnych przyjazdów treningowych. Linie bez dostatecznej próby korzystają z nowych parametrów grupowych.
 
-Osobna kontrola przy niezmienionych starych parametrach pozwoliła sprawdzić skutek samego czekania. Na pięciu odłożonych dobach MAE zmniejszył się z 320,8 do 307,5 s. Po ponownym dopasowaniu wyniósł 312,3 s, czyli wzrósł o 4,9 s względem samej korekty reguły. Opisowy przedział 95\% tej różnicy wyniósł od +3,6 do +6,1 s. Poprawa celu treningowego nie zagwarantowała mniejszego błędu przyjazdów poza kalibracją. Dlatego oddzielamy ocenę poprawności modelu od oceny jego dokładności.
+Po poprawce ponownie dopasowaliśmy parametry i przeliczyliśmy wyniki. Poniższe porównania obejmują aktualny model DES, jego ablację oraz modele odniesienia.
 
 \subsection{Porównanie modeli przyjazdów w całej sieci}
 \label{sec:porownanie-z-rozkladem}
@@ -113,7 +113,7 @@ Oba warianty DES zaniżały skalę dużych odchyleń. Najbliżej GPS był AR: ś
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/m6/scheduled-refit-models.png}
-\caption{Po lewej średni błąd przyjazdów względem GPS. Po prawej średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu. Dodatkowe warianty oddzielają skutek samej reguły startu od ponownego dopasowania.}
+\caption{Po lewej średni błąd przyjazdów względem GPS. Po prawej średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu.}
 \label{fig:przyjazdy-a-rozklad}
 \end{figure}
 
@@ -152,17 +152,6 @@ Po ponownym dopasowaniu z czekaniem na początku kursu średni bezwzględny bł�
 \end{figure}
 
 Na 704\,844 obserwacjach przyjazdu MAE wyniósł 312,3 s dla pełnego DES i 298,7 s po wyłączeniu składnika. Różnica wyniosła 13,7 s, z opisowym 95-procentowym przedziałem bootstrapowym od 13,1 do 14,3 s. Przedziały wyznaczyliśmy przez losowanie całych indeksów sparowanych replikacji, zachowując zestaw badanych dób.
-
-\section{Wcześniejszy etap indywidualnej kalibracji linii}
-Ten podrozdział dokumentuje historyczne rozszerzenie kalibracji sprzed korekty początkowych odjazdów. Nie opisuje nowego rejestru ani aktualnego porównania dokładności. Ten etap miał sprawdzić, ile obserwacji obejmą pierwsze dopasowania dla poszczególnych linii i jak zmienią się wyniki ich walidacji.
-
-Indywidualną kalibrację ukończono i sprawdzono dla 27 linii. Linie te odpowiadały za 50,36\% z 694\,572 przyjazdów treningowych po kontroli jakości.
-
-Po indywidualnej kalibracji oceniliśmy 209\,588 przyjazdów na 27 liniach. Spośród sześciu linii pierwotnie odłożonych do walidacji przestrzennej RMSE zmalał dla 194 i 494, a wzrósł dla 123, 138, 139 i 704. Pierwotną ocenę oparto na trzech losowaniach, a ocenę po kalibracji na dziesięciu. Różnice podajemy jako opis tych dwóch zestawów prognoz.
-
-\emph{Wynik próbnego uruchomienia. Liczebności zależą od wybranej doby i zestawu parametrów.}
-
-W próbnym przebiegu pełnej doby model przetworzył 218\,758 zdarzeń na wariant. Parametry indywidualne wykorzystano na 27 liniach, a grupowe na 133 liniach.
 
 \section{Podatność sieci na zakłócenia}
 

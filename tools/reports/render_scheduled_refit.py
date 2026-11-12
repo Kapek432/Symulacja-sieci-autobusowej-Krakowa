@@ -11,18 +11,41 @@ from krakbus.validation.artifacts import completed_partition
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / "data/processed/scheduled-start-refit-v1/model-comparison-v1"
+PUBLISHED = ("schedule", "refit", "no_u", "ar", "empirical", "gps")
 
 
 def main():
     source = RUN / "summary.json"
     result = json.loads(source.read_text())
+    # Publikujemy wyłącznie aktualnie dopasowane warianty i modele odniesienia.
+    result["models"] = {
+        name: {
+            key: value
+            for key, value in result["models"][name].items()
+            if "rule_only" not in key
+        }
+        for name in PUBLISHED
+    }
+    result["identity"].pop("control_identity", None)
+    result["mae_by_day_s"] = {
+        day: {key: value for key, value in values.items() if key in PUBLISHED}
+        for day, values in result["mae_by_day_s"].items()
+    }
+    result["note"] = (
+        "Current fitted DES and reference models on identical observations. Five-day bootstrap is descriptive; calibration uses training days only."
+    )
     starts = []
     for day in result["days"]:
         if not completed_partition(RUN, day):
             raise ValueError("Nieukończona ocena " + day)
         starts.append(pd.read_parquet(RUN / "partitions" / day / "starts.parquet"))
-    counts = pd.concat(starts).groupby("variant")[["n_starts", "n_early"]].sum()
-    if not counts.loc[["refit", "no_u", "rule_only"], "n_early"].eq(0).all():
+    counts = (
+        pd.concat(starts)
+        .loc[lambda d: d.variant.isin(PUBLISHED)]
+        .groupby("variant")[["n_starts", "n_early"]]
+        .sum()
+    )
+    if not counts.loc[["refit", "no_u"], "n_early"].eq(0).all():
         raise ValueError("Przedwczesne początki kursów")
     result.update(
         source_summary_sha256=sha256(source),
@@ -32,23 +55,20 @@ def main():
         json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     )
     routes = pd.read_csv(RUN / "routes.csv", dtype={"route": str})
+    routes = routes.loc[routes.variant.isin(PUBLISHED)].copy()
     routes.to_csv(
         ROOT / "docs/benchmarks/scheduled-refit-models-routes.csv", index=False
     )
-    variants = ["schedule", "legacy", "rule_only", "refit", "no_u", "ar", "empirical"]
+    variants = ["schedule", "refit", "no_u", "ar", "empirical"]
     names = [
         "Rozkład",
-        "DES: dawna reguła",
-        "DES: samo czekanie",
-        "DES: nowe dopasowanie",
+        "Pełny DES",
         "DES: bez wspólnych zakłóceń",
         "AR",
         "Empiryczny",
     ]
     colors = [
         "#888888",
-        "#b56825",
-        "#7d9faf",
         "#16648c",
         "#5297a3",
         "#8057a0",

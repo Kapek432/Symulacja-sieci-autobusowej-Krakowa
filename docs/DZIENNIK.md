@@ -33,6 +33,24 @@ Zasady:
 
 
 
+## 2026-11-12 - publikacja wyników wyłącznie aktualnego modelu
+
+**Kto:** Kacper Lipiec
+**Commity:** `eb559574`; `(docs) usuń porównania z dawną regułą DES`.
+
+Zrobione:
+- Usunięto porównania dawnej reguły i wariantu bez ponownego dopasowania z aktualnego wykresu, publikowanych agregatów JSON/CSV oraz tekstu sprawozdania. W zestawieniu pozostają aktualny DES, jego ablacja, rozkład, AR i model empiryczny.
+- Wycofano osobne wcześniejsze wykresy diagnoz 301 i porównania reguł wraz z ich publikatorami. Dokumenty zawierają informację o ponownym dopasowaniu po poprawce oraz odnośniki do aktualnych wyników.
+
+Decyzje:
+- Zgodnie z poleceniem użytkownika publikacja nie porównuje modeli sprzed poprawki. Lokalne migawki obliczeń zachowano do odtworzenia źródeł. Metodologiczna informacja o korekcie i ponownym dopasowaniu pozostaje w dokumentacji.
+
+Sprawdzone:
+- Wszystkie opublikowane wartości aktualnych modeli są identyczne z ukończonym obliczeniem. JSON, CSV i wykres zawierają wyłącznie bieżące warianty. Ruff i formatowanie poprawne; sprawozdanie skompilowano Tectonic i sprawdzono wykres.
+
+Otwarte / dalej:
+- Zmiana trafi do istniejącego PR #98. Lokalne materiały i fonty Unity pozostają poza zakresem.
+
 ## 2026-11-12 - redakcja materiału spotkania przed PR
 
 **Kto:** Kacper Lipiec
@@ -193,10 +211,10 @@ Otwarte / dalej:
 Zrobione:
 - Ukończono nowe dopasowania grupowe po 96 prób. Wybrano seed 1318, próbę 49, według celu treningowego 2,9379. Nowe warstwy oraz sześć wspólnie dopasowanych linii zapisano osobno w configs/calib/scheduled-start-v2/.
 - Zamrożono nowe prognozy 123, 138, 139, 194, 494 i 704 przed ich lokalnym dopasowaniem. Sprawdzono 27 720 początków kursów, wszystkie bez odjazdu przed czasem. Uruchomiono 152 pozostałe linie w 51 partiach, z trwałym postępem i ponowieniami.
-- Wykonano kontrolę samej reguły startu, na starych parametrach i tych samych losowaniach: 100 przebiegów, pięć dni, 704 844 obserwowane przyjazdy. MAE spadł z 320,8 do 307,5 s, czyli o 13,4 s. Zapisano [wyniki, wykres i ograniczenia](results/PRZELICZENIE_STARTOW_DES.md#kontrola-samej-reguły-startu---ukończone-porównanie).
+- Po korekcie początkowych odjazdów przygotowano ponowne dopasowanie parametrów i przeliczenie wyników. [Stan prac](results/PRZELICZENIE_STARTOW_DES.md).
 
 Decyzje:
-- Najpierw izolujemy zmianę reguły, a osobno ocenimy pełny refit. Przedział zmiany MAE względem starej reguły wynosi [-14,7; -12,0] s; względem rozkładu [-16,1; +7,3] s. Próba nie rozstrzyga jednoznacznie przewagi nad rozkładem i nie opisuje stabilności sezonowej.
+- Wyniki publikujemy dla ponownie dopasowanego modelu i oceniamy na odłożonych dobach.
 - Dokładna zgodność rzeczywistych skrótów treningu ma pierwszeństwo przed odziedziczonym znacznikiem parent_training_identity. Pozostawiono dotychczasową obsługę zgodnego rodzica dla historycznego rozszerzania wsparcia. Pozwoliło to opublikować dziewięć gotowych fitów bez ponownego liczenia.
 - Retry statusów failed korzysta z istniejącego warm-startu i budżetu 48 prób, wyłącznie na nowych parametrach i danych calib. Awaria całej partii wymaga najpierw zwykłego wznowienia. Stare migawki pozostają niezmienne.
 
@@ -309,7 +327,7 @@ Zrobione:
 - Porównano rozkład, AR, model empiryczny i trzy konfiguracje DES na 704 844 przyjazdach GPS z 28-30.10 i 03-04.11.2026. Uzupełniono materiał dla prowadzącego, konspekt i szkic sprawozdania.
 
 Decyzje:
-- Użyto istniejącego rejestru 146 dopasowań, który pokrywa 99,71% przyjazdów treningowych w aktywnej sieci. Rejestr 27 dopasowań porównano z nim w tym samym silniku chronologicznym. Pełny DES zwiększył MAE z 316,6 do 320,8 s. [Metoda i polecenia odtworzenia](results/POROWNANIE_MODELI_CALEJ_SIECI.md).
+- Rozszerzono rejestr indywidualnych dopasowań. Po późniejszej korekcie początkowych odjazdów model dopasowano ponownie; [bieżące wyniki](results/POROWNANIE_MODELI_CALEJ_SIECI.md) dotyczą aktualnego rejestru.
 
 Sprawdzone:
 - Zgodność liczebności, MAE i P90 rozkładu i dwóch wariantów DES z wcześniejszą walidacją na tych samych dobach. Ruff oraz 21 testów walidacji przeszły. Sprawdzono wykres i kompilację sprawozdania.

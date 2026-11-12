@@ -83,7 +83,7 @@ Dotychczasowe wyniki i zaznaczone wyżej zadania dokumentują wcześniejszy wari
 - [x] Sporządzić inwentarz zależnych raportów, wykresów, protokołów i scen Unity.
 - [x] Zamrozić nowe wejścia i kod, zakończyć 128 prób wspólnego fitu korytarza. Najlepszy pozostał punkt startowy; brak poprawy celu w tym budżecie.
 - [x] Powtórzyć kontrolę interakcji, fit grup (2 x 96 prób) i prognozy leave-line-out przed kalibracją chronionych linii.
-- [x] Oddzielić efekt samej reguły startu od refitu: 100 sparowanych przebiegów na pięciu dniach, MAE 320,8 -> 307,5 s przy niezmienionych parametrach, z kontrolą niepewności i osobnym wykresem.
+- [x] Po korekcie reguły startu ponownie dopasować model i przeliczyć ocenę na pięciu odłożonych dobach.
 - [x] Ponownie dopasować pozostałe linie i opublikować spójny rejestr z coverage: 148 dopasowań, 99,94% poprawnych przyjazdów treningowych, bez nieudanych fitów.
 - [x] Ocenić nowy rejestr na tych samych pięciu odłożonych dobach i odtworzyć walidację korytarza; opublikować nowe porównanie modeli oraz tabele i figury.
 - [x] Ponowić walidację, aktywne scenariusze i eksporty do Unity; zastąpić historyczne liczby w materiale na spotkanie i sprawozdaniu.

@@ -334,201 +334,6 @@
       "src/krakbus/viz/stop_equipment.py": "eec7103d2813848ae73fffc3f899a56cc39f1225159c4117e7114d0988ce1d71",
       "src/viz/export_unity.py": "5874dceae57f4590df9a2d7d5dbdc7657e2e2a37b48b3dc4cf90892455d76767"
     },
-    "control_identity": {
-      "code": {
-        "src/krakbus/__init__.py": "ab6c7f7bef2d7852368f07413f99686754b97870df716ad78ca97c2488cbddac",
-        "src/krakbus/calib/__init__.py": "04de95418da9096e8aef7308a8997e1da52afe702575d18cd706a239f7c8c535",
-        "src/krakbus/calib/batch.py": "73e0e3cd19deac4c63ffa23aaeea37297934feaaf950f442bb0b3c4e37b116b6",
-        "src/krakbus/calib/check.py": "817309b5e718d3d9404f0320046b7bc45e41294412d263310723c5a319d94d2a",
-        "src/krakbus/calib/context.py": "b9e00c036ba42930d80403d416229d34fcf720d503135188da00936d32080075",
-        "src/krakbus/calib/corridor.py": "4e1c8014b8325d4c83e4f35538f98c3dd9cbd158b3b6584948965c8c11ff536e",
-        "src/krakbus/calib/empirical_boundary.py": "ff4adb47735a3be3451ca453f5986327f35cd526f7a392604ea8485403f39707",
-        "src/krakbus/calib/fit.py": "768a89cd02a82a99ab8a6118aebdfea5173f3e4105ac0434fea933a43679c571",
-        "src/krakbus/calib/freeze.py": "9c7b4bc131744807b0c7648c46c715489342d39d92c0b1e359759f936583c2ef",
-        "src/krakbus/calib/group_fit.py": "b2ecaf1b780c92a7b022d19de024a37d4f29b68ccc0d58ade92cb25b96ff9b67",
-        "src/krakbus/calib/groups.py": "40b2626f720ad01080490112b8e45020081897a3d7045594b63fc87f03138b8b",
-        "src/krakbus/calib/interaction_fit.py": "001492556e6abdce41bb3b5bbe1a791237147cc9053a8b5eecfc52477d131cc6",
-        "src/krakbus/calib/interaction_report.py": "28bda20beba15d37065844e85981238d92b16f7a15721cd1daed6645cca0c9b7",
-        "src/krakbus/calib/interaction_study.py": "3bf7481e810a915e4ea6837ac6ea05ea1e30b0cd805a8c133c48bf935085ba6d",
-        "src/krakbus/calib/interactions.py": "b93cf79fb47f4a0d9e5f4c79e0e79ee88b818f10b4b0b53e78d02181bcd530e2",
-        "src/krakbus/calib/leave_line_out.py": "3eea03a30e0057d75c9a26d6d3916ff691277da8e39abea6e16e5f9778b5abac",
-        "src/krakbus/calib/loo_metrics.py": "4e2b043dcff71f8f34c47df3714d2fcf218f7a65edd228ca0c69f8f24d456970",
-        "src/krakbus/calib/objective.py": "b226ef6c827926639c69534f9118c7055b0191a431e25f8d4c0cbaa2d82d1a2d",
-        "src/krakbus/calib/prepare.py": "6727648dbe26869ad2e0bb02891dce33b3aaa89cca7ce530fbea576c29e88a9a",
-        "src/krakbus/calib/profiles.py": "83200042ea25eb477815d8edb856148df146813c0a61b4ae4ac8841de3c6b4ab",
-        "src/krakbus/calib/refinement.py": "e3370f63b325e464026fafb34e71bf6f5af82c608e28407a80a9bf63094ad88d",
-        "src/krakbus/calib/registry.py": "d99fd265527674264df4266e584803270440f6293771dbca2c0e1682a1315883",
-        "src/krakbus/calib/route_api.py": "9fb48c231bdfb434686960d7e9f1e260631522aef78f7079b7f8478c8505fd1c",
-        "src/krakbus/calib/route_cli.py": "537fa57045707f4b85ef954710bc7973ab736135ece874b600c5ec96aff61995",
-        "src/krakbus/calib/sensitivity.py": "70ace240c43bc2723833e942458cb27c43cfdb41390eae99b5ab686ddd2430a9",
-        "src/krakbus/calib/sensitivity_design.py": "7e90bcf3fd9c8b594eee3469e481b707d244b6775043c92e982f74d5c8d50a8a",
-        "src/krakbus/calib/sensitivity_stability.py": "610af1de0ef4ec231b773b7f907cb7bf80cfc7485090846a72f19b252c5cb1fb",
-        "src/krakbus/calib/snapshot.py": "d2f842beff99b5a6b46b0e3e53fe483cf48d8250a47f5475780369a35a8252d2",
-        "src/krakbus/calib/sobol.py": "1b005c753a57ced38d36d1479361bf0300a78c11773cb93f400c7fe18e9e462f",
-        "src/krakbus/calib/sobol_report.py": "d5762b44ec1932f7c78c9548e428ebebf02cba529588278f0728f0a4733af830",
-        "src/krakbus/calib/split.py": "f10d2d18b9cedcaf03fbcdb73badcb222c4d4920fddb2a824a388ec5b33f247f",
-        "src/krakbus/calib/stability.py": "e94346c63f12fdacfa6dbe220c25262c52053cd4e7c0d29bd3267fc39fe6658b",
-        "src/krakbus/calib/stability_metrics.py": "68d8274ac7e3a8ba159b9585ad4c89a4ed01b32e87a2968aa17c64c7026a842e",
-        "src/krakbus/calib/summary.py": "c173d27a86427dcae01bf2faa0b1a5c5ad4e4e5cd8521157c9d0fd10c0638fa1",
-        "src/krakbus/calib/validation.py": "b8a267364a8bdfd23a2e998e1dde1eda9457f7c8a92bd19ccef2e4baeaf57000",
-        "src/krakbus/calib/warm_start.py": "e51065d0896e6d4fcd36afd06e0217ab3da2f0ce64f99bf579c4cf63e9b8af14",
-        "src/krakbus/config.py": "a9724795a1d8c2d4fbd8ce21ac2145d8a2adaff0eb6171a7e4c533b0c6c374d6",
-        "src/krakbus/ingest/__init__.py": "0bb2e9bd0f930728aa97dba2d22d30f0d3429caeb165bc3bc222957625ba6976",
-        "src/krakbus/ingest/geoportal.py": "923f528e618a54f4788b7a02f2fddc03466de4e94a5ca1519d87c514cea5f2f2",
-        "src/krakbus/ingest/gtfs_versions.py": "0c10c6bc802007d703c224381a8b14f48dd1a4020eb86ebd255a051a3d7ad346",
-        "src/krakbus/ingest/lod1.py": "1816a4f47ade4c34e2ee8541f3d777be1ba6c11506fe19f118c84c53ae2d9f71",
-        "src/krakbus/ingest/osm.py": "af5771ec551834ae1bc887d2b653c8bfb1310ba63f7a9029eff9832c9646efea",
-        "src/krakbus/ingest/raw.py": "4e5677090a7011032eb0c909dd474dd3294900e1ceed0462ea8cdfc4acd26d1a",
-        "src/krakbus/journeys/__init__.py": "0c43ffe824909e0aa52e82b37a90e204c6616ee27f5f8df14fd6fe2cb18d1614",
-        "src/krakbus/journeys/cli.py": "f692bd633910aacdab854fdbeae44745d4fe1d25c2b71980f01f95e517b957fb",
-        "src/krakbus/journeys/codec.py": "1c383005690339aa5ac01d296f6df03043203b8f35a07539f1a23089981c65a5",
-        "src/krakbus/journeys/gtfs.py": "3f16212fd875f7a61ddeb6161e8bcaa589de3aa443a7bea14fe85c7dada646b9",
-        "src/krakbus/journeys/inputs.py": "d3b6ee61a4a1a5830c8e663d0cad67c790c16b5ed4fc27a1f92b8fabbac771aa",
-        "src/krakbus/journeys/models.py": "79f3f61f0877a0a4a79cf74010001a5eb615c491c82408a29197526f8c248330",
-        "src/krakbus/journeys/normalize.py": "7a29572ad79a804ce00e748afa2088149ad62b8b1346a4486a911f41e29f8c4b",
-        "src/krakbus/journeys/report.py": "9eb2315d02863eb3fc33b032b74650de8b812a568d551d30bf627488b403a25c",
-        "src/krakbus/journeys/router.py": "c9bd5b9b8216c3305db4d34ef0d41c3257e8fadc7a919a0b522678b389134351",
-        "src/krakbus/journeys/runner.py": "7c5d4f629739b74abdbbfa0614cf9675da0b3429c1bffc54ebb54fe580297eac",
-        "src/krakbus/journeys/walk_audit.py": "15dbe1e25a538beec2654d9fa2cd044ca7e43c77362d22b9155b414e11439125",
-        "src/krakbus/journeys/walking.py": "fc43f5fbcd854f981c9469520d4b656c340e25d96105c410410304a5e82ad0eb",
-        "src/krakbus/logger.py": "73577cab582e1ff9c84cfcce75a4cd0737f07b3dc9bddd2a0e135acc98dae91e",
-        "src/krakbus/observed/__init__.py": "627b04fa33b8eb9a16a31b6dbdc79cf1b59f9dc58f28bd98bbaa96fbf9713128",
-        "src/krakbus/observed/chains.py": "76516dd777991564954a9fed948fe42b442a62aad3713c276eec3c378ebf0438",
-        "src/krakbus/observed/days.py": "cc376e87388068e51f8947e34b15703fffd484e9f57de6ac66d35a4c941ff09a",
-        "src/krakbus/observed/events.py": "3e3a2f202c1c7439eca52733a7e1ad742bfb991bc20d03773da597b3d2763feb",
-        "src/krakbus/observed/manifest.py": "5b3dbf636c3c0ff3f05f73eb3bc1a3f3624507d39936fe8b0cd6e9754631abec",
-        "src/krakbus/observed/pipeline.py": "92c347badde6eeacbc13f5a9196c7f40f88af73ef86779e29140d7fad686d608",
-        "src/krakbus/observed/quality.py": "95ca84c19aaa22d52b8e3c6ad5d6fee2ad6ece12b8883676154161ad16e4a311",
-        "src/krakbus/observed/routes.py": "0668dd09fa9455181808a8c6cabde00fbb11c0d873cc5bede49760308df9a394",
-        "src/krakbus/observed/split.py": "8d5312c156f33f244a1bed00ec9afa4e545ed4f431a36732b7903b62b539dfc3",
-        "src/krakbus/observed/store.py": "8fa0dd082d2348ec44cc4bbd27cdc02aca645026527889e4576ea55a7bef44f1",
-        "src/krakbus/observed/wrong_day.py": "4cabd3901795b4b4c03362934872399f0f955b607b4fba3921a07e57a4710a20",
-        "src/krakbus/scenarios/__init__.py": "96603c590ed1f8a9cb736971324e244d31902290fd32f81a27895afa2d38d268",
-        "src/krakbus/scenarios/bunching_metrics.py": "572294195948462d8ad4008125f8ef16b8a82a7df0c84beb45dd2c9b7d5564c1",
-        "src/krakbus/scenarios/bunching_report.py": "c8f32e0420ec01bf2dc82ac8f51d54b1ba8638e8785bbc54a1c235850ea6d6d8",
-        "src/krakbus/scenarios/bunching_runner.py": "06f111bf88cad9b9559a992c539ec4287dd7882b8d4abd41d4bf14cc12400896",
-        "src/krakbus/scenarios/cascade_core.py": "4892333ac832b9c82cfa3c8e9ac7b98b9abd252f28a1259bf4d35b9d4f239a5e",
-        "src/krakbus/scenarios/cascade_report.py": "0e84ea98decea509b6e4bd069063edef3a982af658ad9ee5fef67d15ee649c18",
-        "src/krakbus/scenarios/cascade_runner.py": "14263cfbad54a16ec8bf4707015f4f9cfe26bfb86644d19e882cae9f6bf2c1c8",
-        "src/krakbus/scenarios/cascade_stats.py": "6dc34fd57ec555aa78551837782bee86bbbc2eb16950b7923e30a2c6bbe509b3",
-        "src/krakbus/scenarios/chronology_baseline.py": "b544dbc7e23f0a54f42a44e2d60973cf562c2faeb2ae7bac06987748260981fc",
-        "src/krakbus/scenarios/cli.py": "17bfbb03f029ce949cce736cbbdddb64b1bef7a9d35e4037edddf28ab8b37ae3",
-        "src/krakbus/scenarios/fixed_grid.py": "ffdbca3436e223f850e8e0d119d4ef2f2f36ef0d44bb09da262bdf67335d504d",
-        "src/krakbus/scenarios/fixed_source.py": "346407a65dba8e03c3c70a556ccb25ad693ff5e21fd2564e1b830324b92d3779",
-        "src/krakbus/scenarios/fixed_source_runner.py": "6f34c5b13c309cebdf066e5176f9e21c5b552b8f48db7a15378d1fe7b5a41eae",
-        "src/krakbus/scenarios/frequency.py": "45176595262ec0ee49f3cfa86d1b0546c385dbf05d3bf1ec3e87a77ec8aefe4b",
-        "src/krakbus/scenarios/frequency_blocks.py": "8f8937ad5dd848ae36f5371f73d446d43ecc0ad4542e3e96431a08fedeaa8a31",
-        "src/krakbus/scenarios/frequency_noise.py": "7e4c4e248bd81b917409c44b405274461530bbf78f1bd8064177250829814fe6",
-        "src/krakbus/scenarios/frequency_report.py": "06b3ad66ba1cfdb5ea4ed245b72afd273d98de02545696540833d499f56876fb",
-        "src/krakbus/scenarios/frozen_inputs.py": "6ea425f585974744c6af22605fc6c1a18f4fb9c3edd8ef0ce0ad6084fb1774ae",
-        "src/krakbus/scenarios/full_fixed_report.py": "1f6a5d38ba7d642e6c51ae8ec9a6eac4697da2435f2c173bf48bb05194ef5aba",
-        "src/krakbus/scenarios/full_fixed_runner.py": "a108661232065a8d366e60ee7a36c8818d1b6f37e9e405e7e6948a3dc606a7df",
-        "src/krakbus/scenarios/inputs.py": "94074f27478c94bb578b1457d09d5743f1fa41d292c8b43d90c0d1aa41f119c0",
-        "src/krakbus/scenarios/interventions.py": "2d611d4f72e3cdf347e7518d3530ab312f81155bcaac13431bfcedbb7323401f",
-        "src/krakbus/scenarios/metrics.py": "e8e33d628b3e2c07a6405d57b2f8be512c5dffbbc84d92265a4b66a2d243a968",
-        "src/krakbus/scenarios/new_line_audit.py": "a76622c9eb605dad0e239e8f16a7af68c5d2046367ded4b74a62b280ff9eb91f",
-        "src/krakbus/scenarios/new_line_budget.py": "ceb72f9e198cee6f26e190e32586a4b55ed7a3d07d864412fe6ff75ef2cb6a19",
-        "src/krakbus/scenarios/new_line_metrics.py": "2332076ba6384483281e605d1fee576355f2a35a4ffd2b29fab951f99842e5bf",
-        "src/krakbus/scenarios/new_line_noise.py": "59ff79380bbb1dddf9c10cd0435da61e8e21d9410ab2c5c25c450ff6a51cbf52",
-        "src/krakbus/scenarios/new_line_profiles.py": "830ae6dca3758b2868de35275e9fd326ef6865d30035221566eb381589c2119b",
-        "src/krakbus/scenarios/new_line_report.py": "2d76e80bad719fb4ace41a4363e474f08441d42469222eab1421dbc9f24afccb",
-        "src/krakbus/scenarios/new_line_runner.py": "daa1a47aaf3d816fd8137483bf06d80ab5e987580c3c4c7f7fadda953676e9fb",
-        "src/krakbus/scenarios/new_line_schedule.py": "2302f6549fd91bb2eaa048e357599746e01a24d2beea22624349e9e446d6c22c",
-        "src/krakbus/scenarios/operational_metrics.py": "886f5d7dde9048492331d1fcb20ea24dfd12f93e87ad60243fb0f50c59e03b05",
-        "src/krakbus/scenarios/operational_report.py": "127d7a957ae04bc558b2fa3e7dce48e1d72fdb15a68d4daf7a7b7f317f35c4de",
-        "src/krakbus/scenarios/priority.py": "43c6a092ff90fe496b52d7b868ef5f709ff16a4d5fd002c55dfaa3bad51646eb",
-        "src/krakbus/scenarios/protocol.py": "3a08c1a1e6ab1bd0bca1cd3447349e5de2620d3d0de5e68fb49a5c20852d6a0e",
-        "src/krakbus/scenarios/report.py": "0bbc8391ad058802e45a46b3494a1753373846f3b89bce5758ce722cf14ee87e",
-        "src/krakbus/scenarios/reserve_audit.py": "3a48a5228893968996e3b229a7843720a73c6203e2ed81a5a7bdf490c27b101f",
-        "src/krakbus/scenarios/reserve_schedule.py": "0fbbb96c907a8af8e220cc082eefb4deaa2daf1ef8f7d8c1aea6baa95d12b306",
-        "src/krakbus/scenarios/reserve_smoke.py": "13a6b1a3338bc862bc35c6d981e737db7d3dc46c01f1c085772d9ec9060da02b",
-        "src/krakbus/scenarios/runner.py": "d1104a59af7ad71b29dd19b0c82f4eecf988440bff613ba619481631957e21ca",
-        "src/krakbus/scenarios/shock_metrics.py": "62760ef8c7ec196c183a39b86074db6c64a2b452644dea464bdb77d30dfe23b0",
-        "src/krakbus/scenarios/shock_report.py": "17faafd695d9f2d5e6bcf8d6de56e1cd0d32d5c5a0683dfc98e756d176c7da61",
-        "src/krakbus/scenarios/shocks.py": "737c4c7ad17e5968c60c55a81b2c65f48fd24dcb9673541f9103ec0e2669360c",
-        "src/krakbus/scenarios/threshold_inputs.py": "e11af7058296249cc4c528a105417d647fbe8485182c9b51fd90db2ff1cf837f",
-        "src/krakbus/scenarios/threshold_metrics.py": "21be1c0450c0c03b2941c82c9de3b5686ed1a3bfe1ae048c9afe9e475617f32d",
-        "src/krakbus/scenarios/threshold_report.py": "5e9ccfc4654619ce07cd280c4a1db45421a1796cfd3b8ecd1cc98a028ba2b0df",
-        "src/krakbus/scenarios/threshold_runner.py": "d54c5cc320b7e6c0956895e662d46a36ff1412a91ca414c5f48483349a21ca20",
-        "src/krakbus/scenarios/uncertainty.py": "2c4f68949e9c22fb0a19023c3be389086c576b9b841b5eda226150067ed188c3",
-        "src/krakbus/sim/__init__.py": "f053f557b52e3c03f89db39546356a5171b8f4ac1d6e69b3e3904f6a82006cf3",
-        "src/krakbus/sim/boundary.py": "d300558ad94f7552fb3ed55b3a5ba4c13ecc9fd302f700efa25449c4cc014a64",
-        "src/krakbus/sim/chronological.py": "64e131c728d90a8b1dffc45ee6c32bafdbe466ba51eb1fcb977167263366a74c",
-        "src/krakbus/sim/chronological_interactions.py": "9fe2c5a47af12145b1d3118c126d460384f6742eccd49363e09a5b32fc5a21c1",
-        "src/krakbus/sim/engine.py": "d563506d3460d0fad5e35abeb9a99f8aba3c5cc30594cba705af3ca634c2ecdd",
-        "src/krakbus/sim/fast.py": "11905fb4191634bc2d2f1dc9544f3ea3cc759dad40b2ff83230a9994a054fe56",
-        "src/krakbus/sim/holding.py": "1bbb4be88646e5388913a5e25c451e2bb3e0b2bbe5fcfb5b001584d8603ca544",
-        "src/krakbus/sim/interactions.py": "bc4e030cf6d70979c8478e1823f0f662a3c33820e6df6f8924a249e29cb33663",
-        "src/krakbus/sim/model.py": "4da6b7080b5aae7fb82210ec2e282b797794a7576b7c3a24e10b2ac85d8f5a7c",
-        "src/krakbus/sim/network.py": "d441e9d7f7a6daa2502e13328c515f253d97fc14617c3f07b56b5da07818e138",
-        "src/krakbus/sim/noise.py": "ccdc0d903c029b6f90d4ba9dd51b9540e5a065e00a9dcd87e87cbf1e29e5948d",
-        "src/krakbus/sim/operational.py": "3c3ab359591ee09373e4505faa38fcf96fbe031d9898d2506e02aa5f6a8232c0",
-        "src/krakbus/sim/params.py": "cb4035b983bb1999bfb5e46c68e6c6c250fdf9d71982960d0d9393a7da41c823",
-        "src/krakbus/sim/run.py": "dbd744ae669e9488087bcf06ec07d797a271d96eb14306350b4fa5b6f8b947e7",
-        "src/krakbus/validation/__init__.py": "21a7a7a1bdc73b335fcdcc444d6d91e7df58e4df410190568edcdef7678b8e92",
-        "src/krakbus/validation/ablations.py": "0a67c4c7af8ed3958dade1efc858f230523cab9bed71cec2814e3582aeae0874",
-        "src/krakbus/validation/artifacts.py": "52dfc66c73713c882608ae7030d3baa165f255f5355aaae2a1a04536c00c9dcb",
-        "src/krakbus/validation/baselines.py": "f4f829c63e3b096024226a4c9bfe1f865fdb76e56751840ab21904a6f3b5af98",
-        "src/krakbus/validation/blocks.py": "871c226660f568283e297d477a97039dea984d76c0523de16b4b07a778e4f18e",
-        "src/krakbus/validation/city.py": "35fd08b74771e9e75c2fc88492ef35769217ee62bc904f81af15df677689616c",
-        "src/krakbus/validation/cli.py": "397d8a89f5bda758f3d7ea120db74bf4bab91978961d4692f202d6848a30b07a",
-        "src/krakbus/validation/inputs.py": "17ec1d76906b771b1f16f2de6af00ba4000b39dd18ba7b34620d6073e60b6e54",
-        "src/krakbus/validation/interaction_variants.py": "c5434d5c0eea6239dba1366ffb2cdc9aafa16ab69b3628b188f1c370f51a9e14",
-        "src/krakbus/validation/latex_export.py": "db777d227eb6feb83a5dcfd13fe67c8bddc8762ac199f617da0273d2d5ba3041",
-        "src/krakbus/validation/loops.py": "6b008e096973de84264ee6ab1773fa22a57a47d2a1b9a6202c761deafa016bc6",
-        "src/krakbus/validation/metrics.py": "cd1d7ed28803cbc680d925feace53518bf902ebcdfb0140e6777ad3f6ed6fe39",
-        "src/krakbus/validation/predict.py": "12ce36b153d00fe94f0ed800d1d207fd8c136e800658f0cfd1f3666e5957481e",
-        "src/krakbus/validation/profile.py": "6514f0c3a48e42af35a7d43231e3662cc8fa22d83e326a17f58f5669b2a9f9a0",
-        "src/krakbus/validation/protocol.py": "f2c497bbb85dfeab927bc5ea758090fdf846290a75d4260691b2784f1cad34fc",
-        "src/krakbus/validation/queue.py": "f826fee4ac06389aacc94b9e68dbb1d01719bf3dd99002c6d183801aa1c2c18a",
-        "src/krakbus/validation/refresh.py": "524388b51bae4a69a45f62232f62bb0004fc3ff11b81a2cede564d96db3678e3",
-        "src/krakbus/validation/report.py": "52ca31655f65232f58994e93e55dd2fd07b60604f39cbec3605dd55ec8f719dc",
-        "src/krakbus/validation/report_loops.py": "abf5225bd0c85020853c61e18d210768ec235a8a11bdfab3787268f97cdfe0ba",
-        "src/krakbus/validation/report_map.py": "afe156ff19577b6bb6a419b67cc9de0ff041fa12d1b7a9304e5d49e2c395951d",
-        "src/krakbus/validation/report_marey.py": "a9a48999314a0d1f9f8dc9154ea698be93692bf46d5369ce1a7c19514a84db88",
-        "src/krakbus/validation/rescore.py": "bf291ffa7115011d73d2c70fc88f98abbcdd231ca89a701578596c7b670c4f95",
-        "src/krakbus/validation/scaleout.py": "bfba0cb1678b3dd3b9e372048d297602b37789a9cde5a8012305bad2c5308e9f",
-        "src/krakbus/validation/scaleout_run.py": "fb8d2bffa7b0b46e32073d09f2c9e33a8a701ba2c2f6c52e0bca24b75cf8a62f",
-        "src/krakbus/validation/scaleout_snapshot.py": "2b22b47809ffb3dc73e5fb7ef21c56c3555c479890c52e5e426d46e3298ed2e1",
-        "src/krakbus/validation/shared.py": "46677a9ac30922b042909f54799bae2fd1352e2d340b997da99288dcf7a7d7eb",
-        "src/krakbus/validation/uncertainty.py": "a93300dc41788973d5be38853dcfe0d01c83b7c151f37c198e362c936f99a271",
-        "src/krakbus/viz/__init__.py": "04e14c5c588e754449d48f38391ac30c8292ece402747b400f5eb4961ea049b5",
-        "src/krakbus/viz/buildings_ground.py": "40026f4fe56167689c30a7a367d18b25a225b5164093d1b53515139ad9fc6f07",
-        "src/krakbus/viz/city/__init__.py": "8d02e19912d46da036dc5b34831a30d84cfe1e3602da1fd39feaa2cbb867a4a6",
-        "src/krakbus/viz/city/boundary.py": "668b39196b02603858a4c68b323196dd8d4ac5b857a66b3972a0aa8869a73a28",
-        "src/krakbus/viz/city/bridges.py": "71d09adc8bd55236b83817d50325e28c2f729c4ae4ea8a1786d576c3e44d7a84",
-        "src/krakbus/viz/city/bundle.py": "20e87dc397c28a432cfd21d512c7029a989fe2edb62da25f4b170bd0a411f04a",
-        "src/krakbus/viz/city/cli.py": "4d9f0ff363a829f186b49930aac4af2ca3c9e99e84d98d72321e45ab6dd39627",
-        "src/krakbus/viz/city/corridor.py": "8091ca8d9ce22678c3dd37cdd4508123e88f25391941fadfe9f958f75ca2cb8d",
-        "src/krakbus/viz/city/layers.py": "55974e9f42e0ffba80edc31db63c6acfba396878ce049ae1abcad785b42369ca",
-        "src/krakbus/viz/city/model.py": "20a090ee8e294ab6170067e9e36a405ce17f7659c361f7ecdbef1b31954b9881",
-        "src/krakbus/viz/city/overview.py": "a9c2e50c1dc1f6a430c746c9e93a7643cf2f77ee32dbd3b960da32a165cdb67a",
-        "src/krakbus/viz/city/rasters.py": "5b127c6e608867e6081fdd2078528f497ab00350923ef5db0d0ace0e5f812952",
-        "src/krakbus/viz/des_replay.py": "7ba26e23575b3abc09523e0f2a54b049c11c9de2cc516c294f13d311b6990a18",
-        "src/krakbus/viz/export_buildings.py": "203fbcef861b470d7ec691d202a68bd72f92db24db10c70e9d403c8d34a62743",
-        "src/krakbus/viz/export_network.py": "2535304fa28a5754868106b4fd0a5278c73658432f862fd3fd6212c24bba9d43",
-        "src/krakbus/viz/export_osm.py": "43a721f95a93e801dadcd70fa1fc2b7c0ae0b4cfd52aea0285402d6fa97a56b3",
-        "src/krakbus/viz/export_terrain.py": "d498974d9696c25432d98a90fac81169dbc03e871f323432c65b68b19bedd4db",
-        "src/krakbus/viz/export_unity.py": "f4c6b73e588f5d09955ceb0a6b56f0e3a7fce931dc29f0b4986611653208f66f",
-        "src/krakbus/viz/geo.py": "11e4a1d5d17aec50468cebcaed9ea5e37c5b40616ccbc22f4e9fd4f9b38009d5",
-        "src/krakbus/viz/layers.py": "c1d8714951937ce7aa34fccc80051e17f6aeac28f3f7b25a97077c0508df0c1a",
-        "src/krakbus/viz/marey.py": "ec89f2050a5dd58058b31bfea3163acbe63286a8b85df53421e99d603e9e3615",
-        "src/krakbus/viz/osm_layers.py": "6f1b0a46a87ffae7002bcd7f38b09b669b8db206ca2481a742f1d8c0235de52f",
-        "src/krakbus/viz/polyline.py": "72b8a8b33cce473dbdc483b1faa172bab0f2af9540ecb647a4bef234fb0e2636",
-        "src/krakbus/viz/scenario_demo.py": "2ddf54134a5855c3e4a13920c14c1c389a988267ad6838b19ccbd6dc1aaf999f",
-        "src/krakbus/viz/stop_equipment.py": "eec7103d2813848ae73fffc3f899a56cc39f1225159c4117e7114d0988ce1d71",
-        "src/viz/export_unity.py": "5874dceae57f4590df9a2d7d5dbdc7657e2e2a37b48b3dc4cf90892455d76767"
-      },
-      "evaluation_sha256": "b17e2989fd1697d6994ab3352ad42a98966fe4e01a12ed30879092f9608eb3ec",
-      "helpers": {
-        "tools/m6/evaluate_model_comparison.py": "465d51e5b0c71c2e6e05d4e62c44e49e5257e677303dc0374de29f704e9fe417",
-        "tools/m6/evaluate_scheduled_start_controls.py": "f4a9208785fd5b3d01061dfe75cfb7b6e058086429ade2480941b6198d855ba8",
-        "tools/m6/evaluate_shared_ablation.py": "87803c6b58fdc8455fe5bdade84b78e7bfb382f38c219d180e86f5fbb807b85b"
-      },
-      "min_travel_s": 1.0,
-      "parameter_refit": false,
-      "registry_sha256": "d664437e45d9c4ea60d68972dcc7ea7383380ab9bcc26c0ce76009af435212af"
-    },
     "evaluation_sha256": "b17e2989fd1697d6994ab3352ad42a98966fe4e01a12ed30879092f9608eb3ec",
     "min_training_n": 30,
     "registry_sha256": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae",
@@ -545,69 +350,14 @@
   "arrivals": 704844,
   "route_count": 151,
   "models": {
-    "ar": {
-      "mae_s": 324.4132846833624,
-      "rmse_s": 1365.957378105262,
-      "mean_daily_p90_abs_schedule_s": 599.9142961767592,
-      "delta_vs_schedule_mae_s": 11.997865101157002,
+    "schedule": {
+      "mae_s": 312.4154195822054,
+      "rmse_s": 1355.4221421898364,
+      "mean_daily_p90_abs_schedule_s": 0.0,
+      "delta_vs_schedule_mae_s": 0.0,
       "delta_vs_schedule_ci95_days_s": [
-        -5.339424849117478,
-        30.09035776538444
-      ],
-      "delta_vs_rule_only_mae_s": 16.946283878182665,
-      "delta_vs_rule_only_ci95_days_s": [
-        10.011271367973494,
-        24.032701672465315
-      ]
-    },
-    "empirical": {
-      "mae_s": 389.6048173780298,
-      "rmse_s": 1387.7178439240304,
-      "mean_daily_p90_abs_schedule_s": 481.316,
-      "delta_vs_schedule_mae_s": 77.18939779582432,
-      "delta_vs_schedule_ci95_days_s": [
-        71.54292060551191,
-        82.95914895020748
-      ],
-      "delta_vs_rule_only_mae_s": 82.13781657284999,
-      "delta_vs_rule_only_ci95_days_s": [
-        75.8029678224947,
-        88.14296750768747
-      ]
-    },
-    "gps": {
-      "mae_s": 0.0,
-      "rmse_s": 0.0,
-      "mean_daily_p90_abs_schedule_s": 633.4
-    },
-    "legacy": {
-      "mae_s": 320.8221501218333,
-      "rmse_s": 1354.9532116379548,
-      "mean_daily_p90_abs_schedule_s": 422.893459744751,
-      "delta_vs_schedule_mae_s": 8.40673053962791,
-      "delta_vs_schedule_ci95_days_s": [
-        -1.668528598693518,
-        19.230448444837922
-      ],
-      "delta_vs_rule_only_mae_s": 13.355149316653574,
-      "delta_vs_rule_only_ci95_days_s": [
-        11.996208978792971,
-        14.685055133284184
-      ]
-    },
-    "no_u": {
-      "mae_s": 298.6632846901261,
-      "rmse_s": 1350.1084707490313,
-      "mean_daily_p90_abs_schedule_s": 412.5012024267644,
-      "delta_vs_schedule_mae_s": -13.752134892079331,
-      "delta_vs_schedule_ci95_days_s": [
-        -25.001697073383323,
-        -1.5208081324598157
-      ],
-      "delta_vs_rule_only_mae_s": -8.80371611505367,
-      "delta_vs_rule_only_ci95_days_s": [
-        -9.067086397511677,
-        -8.576909251687107
+        0.0,
+        0.0
       ]
     },
     "refit": {
@@ -618,42 +368,42 @@
       "delta_vs_schedule_ci95_days_s": [
         -11.965499771894077,
         13.478276744950708
-      ],
-      "delta_vs_rule_only_mae_s": 4.855812060753397,
-      "delta_vs_rule_only_ci95_days_s": [
-        3.615408978950905,
-        6.102530178325939
       ]
     },
-    "rule_only": {
-      "mae_s": 307.46700080517974,
-      "rmse_s": 1352.249063371534,
-      "mean_daily_p90_abs_schedule_s": 437.9310911036181,
-      "delta_vs_schedule_mae_s": -4.948418777025665,
+    "no_u": {
+      "mae_s": 298.6632846901261,
+      "rmse_s": 1350.1084707490313,
+      "mean_daily_p90_abs_schedule_s": 412.5012024267644,
+      "delta_vs_schedule_mae_s": -13.752134892079331,
       "delta_vs_schedule_ci95_days_s": [
-        -16.08014851254762,
-        7.3344075734753185
-      ],
-      "delta_vs_rule_only_mae_s": 0.0,
-      "delta_vs_rule_only_ci95_days_s": [
-        0.0,
-        0.0
+        -25.001697073383323,
+        -1.5208081324598157
       ]
     },
-    "schedule": {
-      "mae_s": 312.4154195822054,
-      "rmse_s": 1355.4221421898364,
-      "mean_daily_p90_abs_schedule_s": 0.0,
-      "delta_vs_schedule_mae_s": 0.0,
+    "ar": {
+      "mae_s": 324.4132846833624,
+      "rmse_s": 1365.957378105262,
+      "mean_daily_p90_abs_schedule_s": 599.9142961767592,
+      "delta_vs_schedule_mae_s": 11.997865101157002,
       "delta_vs_schedule_ci95_days_s": [
-        0.0,
-        0.0
-      ],
-      "delta_vs_rule_only_mae_s": 4.948418777025665,
-      "delta_vs_rule_only_ci95_days_s": [
-        -7.3344075734753185,
-        16.08014851254762
+        -5.339424849117478,
+        30.09035776538444
       ]
+    },
+    "empirical": {
+      "mae_s": 389.6048173780298,
+      "rmse_s": 1387.7178439240304,
+      "mean_daily_p90_abs_schedule_s": 481.316,
+      "delta_vs_schedule_mae_s": 77.18939779582432,
+      "delta_vs_schedule_ci95_days_s": [
+        71.54292060551191,
+        82.95914895020748
+      ]
+    },
+    "gps": {
+      "mae_s": 0.0,
+      "rmse_s": 0.0,
+      "mean_daily_p90_abs_schedule_s": 633.4
     }
   },
   "mae_by_day_s": {
@@ -661,50 +411,40 @@
       "ar": 295.4960281604425,
       "empirical": 372.0392712693494,
       "gps": 0.0,
-      "legacy": 303.6196456890936,
       "no_u": 279.9761000915007,
       "refit": 291.46302197015746,
-      "rule_only": 288.76628299535605,
       "schedule": 300.83511092601873
     },
     "2026-10-29": {
       "ar": 307.0053605772236,
       "empirical": 389.5179290981242,
       "gps": 0.0,
-      "legacy": 315.4817700004419,
       "no_u": 291.7736216755705,
       "refit": 304.206061497797,
-      "rule_only": 300.3686574276232,
       "schedule": 318.76121176740406
     },
     "2026-10-30": {
       "ar": 261.58047760210604,
       "empirical": 327.6787115717975,
       "gps": 0.0,
-      "legacy": 251.59550872473284,
       "no_u": 228.79965368515946,
       "refit": 243.2269979718094,
-      "rule_only": 238.11945429635784,
       "schedule": 253.85583896416315
     },
     "2026-11-03": {
       "ar": 349.61566324516656,
       "empirical": 402.8806448051231,
       "gps": 0.0,
-      "legacy": 336.93562098477696,
       "no_u": 316.57877648131455,
       "refit": 331.31923747686864,
-      "rule_only": 325.06495585581683,
       "schedule": 318.0945419748997
     },
     "2026-11-04": {
       "ar": 409.2736664720535,
       "empirical": 456.10846552282294,
       "gps": 0.0,
-      "legacy": 396.832183892095,
       "no_u": 376.63312156971494,
       "refit": 391.90419143327256,
-      "rule_only": 385.4519137889005,
       "schedule": 370.3523160724591
     }
   },
@@ -715,22 +455,14 @@
     "2026-11-03": 135855,
     "2026-11-04": 142094
   },
-  "note": "All models use identical observations. Five-day bootstrap is descriptive; model parameters selected on training only. Historical-control scores are reused after runtime/input checks.",
+  "note": "Current fitted DES and reference models on identical observations. Five-day bootstrap is descriptive; calibration uses training days only.",
   "source_summary_sha256": "9c431ba829facea56b65e69ded1ad90b0df4d30333bcfeddb95a94a416271148",
   "start_counts": {
-    "legacy": {
-      "n_starts": 514370,
-      "n_early": 291453
-    },
     "no_u": {
       "n_starts": 514370,
       "n_early": 0
     },
     "refit": {
-      "n_starts": 514370,
-      "n_early": 0
-    },
-    "rule_only": {
       "n_starts": 514370,
       "n_early": 0
     }

@@ -33,11 +33,11 @@
       "calls": [
         {
           "function": "run_chronological",
-          "line": 263
+          "line": 269
         },
         {
           "function": "run_chronological_interactions",
-          "line": 279
+          "line": 285
         }
       ]
     },
@@ -46,11 +46,11 @@
       "calls": [
         {
           "function": "grid_delays",
-          "line": 197
+          "line": 213
         },
         {
           "function": "grid_delays",
-          "line": 260
+          "line": 276
         }
       ]
     },
@@ -106,7 +106,7 @@
       "calls": [
         {
           "function": "grid_delays",
-          "line": 165
+          "line": 171
         }
       ]
     },
@@ -241,6 +241,15 @@
       ]
     },
     {
+      "path": "tools/calibration/complete_scheduled_experiments.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 161
+        }
+      ]
+    },
+    {
       "path": "tools/calibration/diagnose_recalibration179.py",
       "calls": [
         {
@@ -330,6 +339,24 @@
       ]
     },
     {
+      "path": "tools/m6/evaluate_scheduled_301.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/evaluate_scheduled_refit.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 78
+        }
+      ]
+    },
+    {
       "path": "tools/m6/evaluate_scheduled_start_controls.py",
       "calls": [
         {
@@ -365,7 +392,16 @@
       "calls": [
         {
           "function": "run_chronological",
-          "line": 52
+          "line": 51
+        }
+      ]
+    },
+    {
+      "path": "tools/m6/export_scheduled_replay.py",
+      "calls": [
+        {
+          "function": "run_chronological",
+          "line": 48
         }
       ]
     },
@@ -408,6 +444,15 @@
           "line": 192
         }
       ]
+    },
+    {
+      "path": "tools/unity/export_scheduled_179.py",
+      "calls": [
+        {
+          "function": "simulate",
+          "line": 65
+        }
+      ]
     }
   ],
   "reports": [
@@ -415,10 +460,9 @@
       "path": "docs/results/DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md",
       "status": "historical_pending_review",
       "references": [
-        "../benchmarks/arrival-accuracy.json",
-        "../figures/m6/arrival-accuracy.png",
-        "PRZELICZENIE_STARTOW_DES.md",
-        "WSPOLNE_ZAKLOCENIA_DES.md"
+        "M6_AUDYT_LICZNIKOW.md",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
+        "PRZELICZENIE_STARTOW_DES.md"
       ]
     },
     {
@@ -426,7 +470,7 @@
       "status": "historical_pending_review",
       "references": [
         "../experiments/M5_33_BASELINE_CHRONO.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
@@ -436,7 +480,7 @@
         "../../src/krakbus/scenarios/reserve_smoke.py",
         "../experiments/M5_33_C2_SMOKE.md",
         "M5_33_ROZKLAD_C2.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
@@ -450,7 +494,7 @@
         "M5_33_C2_SMOKE.md",
         "M5_33_ROZKLAD_C2.md",
         "M5_33_STALE_ZRODLA.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
@@ -460,7 +504,7 @@
         "../../src/krakbus/scenarios/reserve_audit.py",
         "../../src/krakbus/scenarios/reserve_schedule.py",
         "../experiments/M5_33_ROZKLAD_C2.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
@@ -469,7 +513,7 @@
       "references": [
         "../experiments/M5_33_PROTOKOL.md",
         "../experiments/M5_33_URUCHOMIENIE.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
@@ -481,7 +525,7 @@
         "../experiments/M5_33_STALE_ZRODLA.md",
         "M5_33_C2_SMOKE.md",
         "M5_33_ROZKLAD_C2.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
@@ -494,7 +538,7 @@
         "../../src/krakbus/scenarios/cascade_runner.py",
         "../../src/krakbus/scenarios/cascade_stats.py",
         "../experiments/M5_34_PROTOKOL.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
@@ -506,20 +550,25 @@
         "../figures/m5/bunching-marey.png",
         "../materialy/PUNKTY_DO_SPOTKANIA.md",
         "../model/SCENARIUSZE.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
       "path": "docs/results/M5_S6_NOWA_LINIA.md",
       "status": "historical_pending_review",
       "references": [
-        "../audits/S6_MIASTECZKO_ARENA.md",
-        "../experiments/M5_S6_PROTOKOL.md",
-        "../figures/s6/koszt-oferty.png",
-        "../figures/s6/oczekiwanie-nowej-linii.png",
-        "../figures/s6/wspolne-relacje.png",
-        "../superpowers/specs/2026-11-05-s6-agh-arena-design.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "../../configs/experiments/scheduled-start-v2/new-line.yaml",
+        "../audits/S6_ULICE_I_TERMINALE.md",
+        "../audits/S83_WYNIKI.md",
+        "../benchmarks/scheduled-refit-initial-dwell.json",
+        "../benchmarks/scheduled-refit-new-line-absolute.csv",
+        "../benchmarks/scheduled-refit-new-line-pairs.csv",
+        "../benchmarks/scheduled-refit-new-line-routes.csv",
+        "../benchmarks/scheduled-refit-new-line.json",
+        "../figures/s6/scheduled-start-v2/koszt-oferty.png",
+        "../figures/s6/scheduled-start-v2/oczekiwanie-nowej-linii.png",
+        "../figures/s6/scheduled-start-v2/wspolne-relacje.png",
+        "../unity/UNITY_S6.md"
       ]
     },
     {
@@ -533,7 +582,7 @@
         "M5_33_ROZKLAD_C2.md",
         "M5_34_KASKADY.md",
         "M5_35_ZBIJANIE.md",
-        "PRZELICZENIE_STARTOW_DES.md",
+        "PONOWIONE_EKSPERYMENTY_DES.md",
         "WYNIKI_M5.md",
         "https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/75"
       ]
@@ -543,10 +592,9 @@
       "status": "historical_pending_review",
       "references": [
         "../../tools/m6/sample_unity_counts.csx",
-        "../benchmarks/m6-replay-count-audit.json",
-        "../figures/m6/replay-counts.png",
+        "../benchmarks/scheduled-refit-count-audit.json",
+        "../figures/m6/scheduled-refit-replay-counts.png",
         "../unity/UNITY_CITY.md",
-        "PRZELICZENIE_STARTOW_DES.md",
         "WYNIKI_M6.md"
       ]
     },
@@ -554,9 +602,9 @@
       "path": "docs/results/M6_MAPA_ZAKLOCEN.md",
       "status": "historical_pending_review",
       "references": [
-        "../../configs/experiments/m6_20261107/disruptions.json",
-        "../benchmarks/m6-disruption-map.json",
-        "../figures/m6/disruption-map.png",
+        "../../configs/experiments/scheduled-start-v2/disruptions.json",
+        "../benchmarks/scheduled-refit-disruptions.json",
+        "../figures/m6/scheduled-refit-disruption-map.png",
         "../unity/UNITY_CITY.md",
         "PRZELICZENIE_STARTOW_DES.md",
         "WYNIKI_M6.md"
@@ -566,23 +614,58 @@
       "path": "docs/results/PILOT_301.md",
       "status": "historical_pending_review",
       "references": [
-        "../../configs/experiments/pilot-301.json",
-        "../benchmarks/pilot-301.json",
-        "../experiments/PILOT_301.md",
-        "../figures/m6/pilot-301.png",
-        "../superpowers/plans/2026-11-11-pilot-301.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PRZELICZENIE_301.md"
+      ]
+    },
+    {
+      "path": "docs/results/PONOWIONE_EKSPERYMENTY_DES.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-bunching-scan-coverage.csv",
+        "../benchmarks/scheduled-refit-bunching-scan-paired.csv",
+        "../benchmarks/scheduled-refit-bunching-scan-summary.csv",
+        "../benchmarks/scheduled-refit-cascade-scan-paired.csv",
+        "../benchmarks/scheduled-refit-cascade-scan-summary.csv",
+        "../benchmarks/scheduled-refit-cascade-scan-tails.csv",
+        "../benchmarks/scheduled-refit-remaining-scans.json",
+        "../benchmarks/scheduled-refit-reserve-scan-adjacent.csv",
+        "../benchmarks/scheduled-refit-reserve-scan-cost.csv",
+        "../benchmarks/scheduled-refit-reserve-scan-summary.csv",
+        "../benchmarks/scheduled-refit-reserve-scan-transitions.csv",
+        "../figures/m5/scheduled-start-v2/bunching-gamma.png",
+        "../figures/m5/scheduled-start-v2/cascade-ccdf.png",
+        "../figures/m5/scheduled-start-v2/reserve-city-c4.png"
       ]
     },
     {
       "path": "docs/results/POROWNANIE_MODELI_CALEJ_SIECI.md",
       "status": "historical_pending_review",
       "references": [
-        "../benchmarks/m6-model-comparison-routes.csv",
-        "../benchmarks/m6-model-comparison.json",
-        "../figures/m6/model-comparison.png",
-        "PRZELICZENIE_STARTOW_DES.md",
-        "WYNIKI_M6.md"
+        "../benchmarks/scheduled-refit-coverage.json",
+        "../benchmarks/scheduled-refit-models-routes.csv",
+        "../benchmarks/scheduled-refit-models.json",
+        "../figures/m6/scheduled-refit-models.png",
+        "PRZELICZENIE_301.md"
+      ]
+    },
+    {
+      "path": "docs/results/PRZELICZENIE_301.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-301-tail.json",
+        "../benchmarks/scheduled-refit-301.json",
+        "STARTY_301.md"
+      ]
+    },
+    {
+      "path": "docs/results/PRZENOSZENIE_DES_NA_INNE_LINIE.md",
+      "status": "historical_pending_review",
+      "references": [
+        "../benchmarks/scheduled-refit-loo-contrasts.csv",
+        "../benchmarks/scheduled-refit-loo-daily.csv",
+        "../benchmarks/scheduled-refit-loo-metrics.csv",
+        "../benchmarks/scheduled-refit-loo.json",
+        "../figures/m6/scheduled-refit-loo.png"
       ]
     },
     {
@@ -621,22 +704,17 @@
       "path": "docs/results/STARTY_301.md",
       "status": "historical_pending_review",
       "references": [
-        "../../configs/experiments/starts-301.json",
-        "../benchmarks/starts-301.json",
-        "../experiments/STARTY_301.md",
-        "../figures/m6/starts-301.png",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PRZELICZENIE_301.md"
       ]
     },
     {
       "path": "docs/results/WRAZLIWOSC_NA_ZAKLOCENIA.md",
       "status": "historical_pending_review",
       "references": [
-        "../../configs/experiments/m6_20261107/disruption-sensitivity.json",
-        "../benchmarks/disruption-sensitivity.json",
-        "../figures/m6/disruption-sensitivity.png",
-        "M6_MAPA_ZAKLOCEN.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "../../configs/experiments/scheduled-start-v2/disruption-sensitivity.json",
+        "../benchmarks/scheduled-refit-sensitivity.json",
+        "../figures/m6/scheduled-refit-sensitivity.png",
+        "M6_MAPA_ZAKLOCEN.md"
       ]
     },
     {
@@ -644,9 +722,9 @@
       "status": "historical_pending_review",
       "references": [
         "../../configs/experiments/m6_20261107/city-evaluation.json",
-        "../benchmarks/shared-ablation.json",
-        "../figures/m6/shared-ablation.png",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "../benchmarks/scheduled-refit-shared.json",
+        "../figures/m6/scheduled-refit-shared.png",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md"
       ]
     },
     {
@@ -659,7 +737,9 @@
         "../DZIENNIK.md",
         "../model/KALIBRACJA.md",
         "../superpowers/plans/2026-10-18-m3-global-profiles.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
+        "PRZELICZENIE_STARTOW_DES.md",
+        "PRZENOSZENIE_DES_NA_INNE_LINIE.md"
       ]
     },
     {
@@ -669,7 +749,9 @@
         "../model/WALIDACJA.md",
         "../superpowers/plans/2026-10-20-m4-validation.md",
         "../superpowers/specs/2026-10-20-m4-validation-design.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
+        "PRZELICZENIE_STARTOW_DES.md",
+        "PRZENOSZENIE_DES_NA_INNE_LINIE.md"
       ]
     },
     {
@@ -687,24 +769,15 @@
         "M5_34_KASKADY.md",
         "M5_35_ZBIJANIE.md",
         "M5_SYNTEZA.md",
-        "PRZELICZENIE_STARTOW_DES.md"
+        "PONOWIONE_EKSPERYMENTY_DES.md"
       ]
     },
     {
       "path": "docs/results/WYNIKI_M6.md",
       "status": "historical_pending_review",
       "references": [
-        "../../configs/experiments/m6_20261107",
-        "../../configs/experiments/m6_20261107/chronological-prospective.json",
-        "../../tools/m6",
-        "../benchmarks/m6-chronological-pilot.json",
-        "../benchmarks/m6-chronological-retro.json",
-        "../benchmarks/m6-city-replay.json",
-        "../benchmarks/m6-city-validation.json",
-        "../benchmarks/m6-coverage.json",
-        "../benchmarks/m6-unity-startup.json",
-        "../model/WALIDACJA.md",
-        "../unity/UNITY_CITY.md",
+        "M6_AUDYT_LICZNIKOW.md",
+        "POROWNANIE_MODELI_CALEJ_SIECI.md",
         "PRZELICZENIE_STARTOW_DES.md"
       ]
     },
@@ -712,9 +785,9 @@
       "path": "docs/results/ZAPAS_NA_PETLI.md",
       "status": "historical_pending_review",
       "references": [
-        "../figures/loop-propagation/zapas-gps-des.png",
+        "../benchmarks/scheduled-refit-corridor.json",
+        "../figures/loop-propagation/scheduled-start-v2/zapas-gps-des.png",
         "../figures/loop-propagation/zapas-gps.png",
-        "PRZELICZENIE_STARTOW_DES.md",
         "WYNIKI_M4.md"
       ]
     }
@@ -843,6 +916,16 @@
     "configs/experiments/m6_20261107/disruption-sensitivity.json",
     "configs/experiments/m6_20261107/disruptions.json",
     "configs/experiments/pilot-301.json",
+    "configs/experiments/scheduled-start-v2/bunching-scan.yaml",
+    "configs/experiments/scheduled-start-v2/cascade-scan.yaml",
+    "configs/experiments/scheduled-start-v2/city-blocks.yaml",
+    "configs/experiments/scheduled-start-v2/corridor.yaml",
+    "configs/experiments/scheduled-start-v2/disruption-sensitivity.json",
+    "configs/experiments/scheduled-start-v2/disruptions.json",
+    "configs/experiments/scheduled-start-v2/leave-line-out-post-fit.yaml",
+    "configs/experiments/scheduled-start-v2/leave-line-out.yaml",
+    "configs/experiments/scheduled-start-v2/new-line.yaml",
+    "configs/experiments/scheduled-start-v2/reserve-scan.yaml",
     "configs/experiments/starts-301.json"
   ],
   "note": "Static inventory, not proof of a completed rerun. Indirect engine dispatchers, figures referenced by TeX and frozen worker copies are also covered by the manual dependency report."

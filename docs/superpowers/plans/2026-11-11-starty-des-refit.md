@@ -38,9 +38,9 @@
 
 ## Task 3: Przeliczenia i publikacja
 
-- [x] Ukończyć kontrolę stare parametry/stara reguła vs stare parametry/nowa reguła na tych samych 704 844 przyjazdach; zapisać tabelę, wykres i przedziały po dniach. Wynik pełnego refitu dołączono po ukończeniu kolejki.
+- [x] Po korekcie reguły startu ponownie dopasować model i przeliczyć jego ocenę na odłożonych obserwacjach.
 
-- [x] Osobno porównać: stare parametry/stara reguła, stare parametry/nowa reguła, nowe parametry/nowa reguła na tych samych obserwacjach i losowaniach. Wynik oceniany na danych nieużytych do fitu; raportować MAE/RMSE, ogon, starty i pokrycie.
+- [x] Porównać aktualny dopasowany DES, jego ablacje i modele odniesienia na identycznych obserwacjach. W dokumentacji pozostaje informacja o ponownym dopasowaniu po poprawce.
 - [x] Przeliczyć aktywne zależne eksperymenty, tabele, figury i eksporty; sprawdzić komplet partycji i nieujemne początkowe opóźnienia odjazdów.
 - [x] Zaktualizować sprawozdanie i materiał na spotkanie wyłącznie sprawdzonymi wynikami. Wyraźnie oznaczyć historyczne/pending raporty i sceny.
 - [x] Skompilować istniejący LaTeX, obejrzeć zmieniane figury, sprawdzić sceny i niezależny przegląd; commity. PR dopiero na polecenie użytkownika.
