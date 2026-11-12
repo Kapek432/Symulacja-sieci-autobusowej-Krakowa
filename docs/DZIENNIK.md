@@ -33,6 +33,26 @@ Zasady:
 
 
 
+## 2026-11-12 - ponowna ocena przenoszenia modelu na inne linie
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `2cfcf564`; `(feat) oceń przenoszenie DES po korekcie startów`.
+
+Zrobione:
+- Oceniono nowe zamrożone prognozy sześciu linii oraz lokalne dopasowania na tych samych trzech ziarnach, trzech dobach i 55 185 poprawnych przyjazdach. Opublikowano pełne metryki, profile, kontrasty, wykres i opis w sprawozdaniu.
+- Zapisano [raport](results/PRZENOSZENIE_DES_NA_INNE_LINIE.md): wariant bez danych ocenianej linii ma mniejszy RMSE niż rozkład na pięciu liniach. Lokalny fit poprawia cztery, pogarsza 138 i 704.
+
+Decyzje:
+- Zachowano pierwotne prognozy sprzed lokalnych fitów; nie regenerowano ich ani nie wybierano parametrów na valid. Porównanie po lokalnym ficie ma teraz te same trzy ziarna zamiast dawnego kontrastu różnych zespołów prognoz.
+- RMSE dotyczy średniej prognozy, a agregat ma równe wagi dób. Przedziały po trzech dniach są opisowe. Sąsiednie etapy skanów M5 pozostają otwarte, bez deklaracji ukończenia.
+
+Sprawdzone:
+- Ukończone partycje compare obu runów; zgodne indeksy, liczebności i wynik rozkładu. Wszystkie 182 pliki źródłowe odtworzono dokładnie według tożsamości uruchomienia; wznowienie audytu z archiwalnego runtime przeszło.
+- Sprawozdanie skompilowano Tectonic. Wbudowany kompilator ma to samo ograniczenie dostępu do figur. Dane i pełne partycje pozostają poza Gitem; opublikowano małe agregaty i manifesty.
+
+Otwarte / dalej:
+- Dokończenie ponowienia pełnego C4, kaskad i interakcji na nowym rejestrze oraz kontrola stabilności ciężkiego ogona. Drobna uwaga przeglądu: publikator porównuje liczebności i indeksy metryk; bieżące runy dodatkowo mają tę samą migawkę obserwacji.
+
 ## 2026-11-12 - odbiór przeliczeń i scen po nowym dopasowaniu
 
 **Kto:** Kacper Lipiec

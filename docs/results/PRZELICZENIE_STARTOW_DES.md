@@ -137,3 +137,9 @@ Skrajne losowanie 301 wymaga kontroli przed końcowym przyjęciem parametrów. �
 - Odłożona drobna uwaga przeglądu: identyfikatory par pokazów incydentu i rezerwy nie zawierają dokładnego SHA rejestru. Bieżące pliki są powiązane z konkretnym rejestrem przez zewnętrzny manifest eksportów; przyszłe podmienianie pojedynczych plików wymaga zachowania tej kontroli.
 
 Starsze skany M5, profile wrażliwości parametrów i pełne zestawienie metryk leave-line-out nie zostały tutaj odtworzone. Mają oznaczenie historii albo otwartego etapu; nie są podstawą nowych wniosków. Dalsza kontrola stabilności ogona oraz końcowe zamrożenie danych pozostają osobnymi zadaniami.
+
+## Uzupełnienie leave-line-out i dawnych skanów - 12.11.2026
+
+Ukończono ocenę zamrożonych prognoz sześciu linii i porównanie z lokalnym dopasowaniem na tych samych trzech ziarnach i 55 185 poprawnych przyjazdach. [Pełny raport](PRZENOSZENIE_DES_NA_INNE_LINIE.md). DES bez danych linii miał niższy RMSE niż rozkład na pięciu liniach; lokalny fit poprawił cztery, a pogorszył dwie.
+
+Na polecenie użytkownika uruchomiono również ponowienie pełnych skanów rezerwy, kaskad i interakcji. Nowy projekt zachowuje oryginalny panel 27 linii mimo większego rejestru parametrów. Referencja skalarna, bramka macierzowa i nowe katalogi oddzielają poprzedni wariant modelu od bieżących obliczeń. Wyniki tych skanów pozostają otwarte do ukończenia wszystkich partycji.

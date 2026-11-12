@@ -2,7 +2,7 @@
 
 ## Aktualizacja 12.11.2026
 
-Ponowiono ocenę sześciu linii korytarza na trzech dobach roboczych i dwóch weekendowych (84 904 poprawne przyjazdy). AR miał niższy RMSE średniej prognozy na pięciu liniach, a DES na 179. Historyczne testy i szczegółowa analiza przestrzenna poniżej nie są nową walidacją.
+Ponowiono ocenę sześciu linii korytarza na trzech dobach roboczych i dwóch weekendowych (84 904 poprawne przyjazdy). AR miał niższy RMSE średniej prognozy na pięciu liniach, a DES na 179. Ponowiono też pełną ocenę przestrzenną sześciu linii na 55 185 przyjazdach, z porównaniem lokalnego fitu na tych samych trzech ziarnach. [Nowe metryki przestrzenne](PRZENOSZENIE_DES_NA_INNE_LINIE.md). Historyczne liczby poniżej nie są nową walidacją.
 
 [Aktualne porównanie modeli](POROWNANIE_MODELI_CALEJ_SIECI.md) - [pełny stan i zakres przeliczeń](PRZELICZENIE_STARTOW_DES.md).
 
