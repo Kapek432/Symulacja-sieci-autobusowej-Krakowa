@@ -33,6 +33,23 @@ Zasady:
 
 
 
+## 2026-11-12 - ablacja wspólnych zakłóceń w tabeli korytarza
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `9d63885c`; `(docs) dodaj ablację DES do tabeli korytarza`.
+
+Zrobione:
+- Dodano kolumnę DES bez wspólnych zakłóceń do tabeli RMSE sześciu linii w materiale spotkania. Pogrubienia wyznaczono ponownie spośród wszystkich pięciu wariantów; zaktualizowano wstęp, wnioski i konspekt.
+
+Decyzje:
+- Użyto istniejącej, ukończonej oceny dla tych samych trzech dni valid i tej samej definicji RMSE średniej prognozy. Nie łączono wyników korytarza z MAE całej sieci.
+
+Sprawdzone:
+- Porównano wszystkie komórki z summary.parquet ukończonej oceny korytarza. AR ma najniższy punktowy wynik dla czterech linii, a DES bez wspólnych zakłóceń dla 174 i 179. Kontrola Markdown i git diff --check poprawna.
+
+Otwarte / dalej:
+- Aktualizacja istniejącego PR #98. Osobna lokalna redakcja nagłówka README i zasoby Unity pozostają poza tym commitem.
+
 ## 2026-11-12 - publikacja wyników wyłącznie aktualnego modelu
 
 **Kto:** Kacper Lipiec

@@ -18,20 +18,20 @@ Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi 
 
 ## 2. Jak dokładnie DES, rozkład i pozostałe modele odtwarzają przyjazdy?
 
-Na sześciu liniach porównaliśmy cztery sposoby wyznaczania czasów przyjazdu: pełny DES, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Wszystkie cztery oceniliśmy na tych samych przyjazdach z GPS z 6, 8 i 14 października 2026 r.
+Na sześciu liniach porównaliśmy pięć wariantów wyznaczania czasów przyjazdu: pełny DES, DES bez zakłóceń wspólnych dla autobusów na tym samym odcinku, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Wszystkie warianty oceniliśmy na tych samych przyjazdach z GPS z 6, 8 i 14 października 2026 r.
 
 **Błąd czasu przyjazdu względem GPS (RMSE w sekundach).** Pogrubiono najniższy wynik dla każdej linii.
 
-| Linia | Rozkład | Pełny DES | AR | Model empiryczny |
-| --- | ---: | ---: | ---: | ---: |
-| 124 | 240,70 | 251,02 | **193,80** | 324,88 |
-| 144 | 325,93 | 247,73 | **228,83** | 399,74 |
-| 169 | 309,18 | 233,07 | **188,79** | 337,12 |
-| 173 | 437,38 | 418,11 | **294,46** | 446,46 |
-| 174 | 347,08 | 289,53 | **287,78** | 307,34 |
-| 179 | 272,20 | **195,87** | 221,88 | 326,13 |
+| Linia | Rozkład | Pełny DES | DES bez wspólnych zakłóceń | AR | Model empiryczny |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 124 | 240,70 | 251,02 | 246,18 | **193,80** | 324,88 |
+| 144 | 325,93 | 247,73 | 249,31 | **228,83** | 399,74 |
+| 169 | 309,18 | 233,07 | 231,69 | **188,79** | 337,12 |
+| 173 | 437,38 | 418,11 | 413,13 | **294,46** | 446,46 |
+| 174 | 347,08 | 289,53 | **285,77** | 287,78 | 307,34 |
+| 179 | 272,20 | 195,87 | **192,99** | 221,88 | 326,13 |
 
-Na pięciu z sześciu linii najmniejszy błąd miał AR. Na linii **179** wygrał pełny DES z wynikiem **196 s**, przed AR (**222 s**), rozkładem (**272 s**) i modelem empirycznym (**326 s**). Są to wartości RMSE średniej prognozy z powtórzeń.
+Na czterech z sześciu linii najmniejszy błąd miał AR. Na liniach **174 i 179** najniższy wynik uzyskał **DES bez wspólnych zakłóceń**: odpowiednio **285,77 s i 192,99 s**. Różnice względem pełnego DES wyniosły około 3,76 s i 2,88 s. Są to wartości RMSE średniej prognozy z powtórzeń; niższy wynik punktowy nie rozstrzyga sam o trwałej przewadze modelu.
 
 Na korytarzu pełny DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Na 179 RMSE spadł o 76 s (28%). Wyniki uwzględniają nowe czekanie na początku kursu.
 
