@@ -1,0 +1,23 @@
+{
+  "day": "2026-11-06",
+  "seed": 21,
+  "registry_sha256": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae",
+  "script_sha256": "61baa420af1b2f96ef6bd86f60d999e70d296e837a9bebf456ee87abc459499c",
+  "noise_code_sha256": "ccdc0d903c029b6f90d4ba9dd51b9540e5a065e00a9dcd87e87cbf1e29e5948d",
+  "source": {
+    "gtfs": "GTFS_KRK_A_20261106_155300.zip",
+    "gtfs_sha256": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef",
+    "events_sha256": "082a8867a66f541c53c0c63914a3532c9c7fc2cc3f868c1b6d8ae8d04a9cbb2e"
+  },
+  "route_id": "301",
+  "trip_id": "20261104_4_130025892_2",
+  "stop_sequence": 8,
+  "eta_s": 148764.34065015498,
+  "local_eta": {
+    "df": 2.1223785302126914,
+    "scale_s": 37.785527332075176
+  },
+  "day_effect_s": 0.5460475411968707,
+  "max_abs_shared_noise_s": 127.94953319321878,
+  "interpretation": "Extreme positive Student-t innovation on one route 301 segment. This seed remains in all paired scenario means; no clipping or refitting was performed from this diagnostic."
+}

@@ -8,7 +8,7 @@ var app=UnityEngine.Object.FindFirstObjectByType<BusReplay.ReplayApp>();
 app.networkFile="des_179_fit_20261027/network.json";
 app.positionsFile="des_179_fit_20261027/obs_179.jsonl";
 app.comparisonFile="des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl";
-app.scenarios=new[]{new BusReplay.ReplayApp.ScenarioChoice{name="Kalibracja 27.10 - kandydat",file=app.comparisonFile,description="Kandydat po dopasowaniu 179. Ocena niepełna dla najdłuższych postojów. Wynik mediany i ogona jest mieszany."}};
+app.scenarios=new[]{new BusReplay.ReplayApp.ScenarioChoice{name="DES po ponownym dopasowaniu",file=app.comparisonFile,description="Parametry z pięciu dni kalibracyjnych w październiku. Każdy kurs zaczyna się najwcześniej o godzinie rozkładowej."}};
 app.busDisplayScale=2;
 UnityEditor.EditorUtility.SetDirty(app);
 UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);

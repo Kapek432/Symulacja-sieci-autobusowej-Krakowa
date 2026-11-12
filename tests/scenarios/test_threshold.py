@@ -178,6 +178,10 @@ def test_input_loader_checks_sha_and_uses_cached_full_network(
     from tests.sim.conftest import DATE
 
     snapshot, registry, config = workspace
+    global_path = registry / "global.yaml"
+    historical = yaml.safe_load(global_path.read_text())
+    historical["model"]["not_before_schedule"] = False
+    global_path.write_text(yaml.safe_dump(historical))
     frozen_registry = create_snapshot(
         tmp_path,
         "registry-frozen",

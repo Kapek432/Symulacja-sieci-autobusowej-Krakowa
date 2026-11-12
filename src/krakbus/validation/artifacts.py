@@ -6,9 +6,30 @@ from uuid import uuid4
 
 import pandas as pd
 
-from krakbus.calib.snapshot import create_snapshot, verify_snapshot
+from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
 from krakbus.calib.split import identifier
 from krakbus.observed.manifest import atomic_write_bytes
+
+
+def runtime_fingerprint(
+    root: Path, *, extra_files: tuple[str, ...] = ()
+) -> dict[str, str]:
+    """Przypina cały produkcyjny Python i jawne pomocnicze skrypty obliczeń.
+
+    Args:
+        root: Katalog repozytorium zawierający src.
+        extra_files: Ścieżki skryptów względem root, np. importer i funkcje metryk.
+
+    Returns:
+        Mapa względna ścieżka -> SHA256, gotowa do zapisania w tożsamości run.json.
+        Zmiana także przechodniej zależności w src zmienia tę mapę i blokuje wznowienie.
+
+    Raises:
+        FileNotFoundError: Brak jednego z jawnie wymaganych skryptów.
+    """
+    files = {str(path.relative_to(root)): path for path in (root / "src").rglob("*.py")}
+    files.update({name: root / name for name in extra_files})
+    return {name: sha256(path) for name, path in sorted(files.items())}
 
 
 def open_run(output: Path, identity: dict, *, resume: bool) -> dict:

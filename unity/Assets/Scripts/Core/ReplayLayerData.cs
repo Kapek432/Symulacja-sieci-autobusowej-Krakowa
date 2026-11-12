@@ -35,10 +35,11 @@ namespace BusReplay.Core
         public static void CheckScenario(ReplayLayerData next,ReplayLayerData previous=null)
         {
             var m=next.Metadata;
-            if(next.Source!="sim"||next.Data.SkippedLines>0||m.ModelVariant!="chronological-v1"||
+            if(next.Source!="sim"||next.Data.SkippedLines>0||
+               (m.ModelVariant!="chronological-v1"&&m.ModelVariant!="chronological-v1-scheduled-start-v2")||
                m.MinTravelS==null||!double.IsFinite(m.MinTravelS.Value)||m.MinTravelS<=0||
                string.IsNullOrWhiteSpace(m.RunId)||string.IsNullOrWhiteSpace(m.ScenarioPairId)||m.Seed==null)
-                throw new ReplayDataException("Scenariusz wymaga kompletnego eksportu chronological-v1 i identyfikatora pary");
+                throw new ReplayDataException("Scenariusz wymaga kompletnego eksportu chronologicznego i identyfikatora pary");
             if(previous==null)return;
             var old=previous.Metadata;
             if(next.ServiceDate!=previous.ServiceDate||Math.Abs(next.Data.LocalOffsetS-previous.Data.LocalOffsetS)>.01||

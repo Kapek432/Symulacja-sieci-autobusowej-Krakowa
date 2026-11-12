@@ -1,0 +1,140 @@
+schema: m5-new-line-v1
+route_id: S6-AGH-ARENA
+model:
+  registry:
+    path: configs/calib/scheduled-start-v2
+    sha256: d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae
+    files: 151
+  training:
+    path: data/processed/scheduled-start-refit-v1/training
+    sha256: fa76ecc41b4a7f1dc97125cc956c3fec820d247a829d2fca93fe9a238743b65a
+    files: 39
+  evaluation:
+    path: data/processed/scheduled-start-refit-v1/corridor-inputs
+    sha256: 0b09ecbaf986d2a022f437ffaf8dfbd1e69b060acdb5c048e5019c640d559d40
+    files: 59
+  gamma: 0
+  min_travel_s: 1.0
+  fallback: frozen_group_parameters
+  revision: scheduled-start-v2
+  not_before_schedule: true
+days:
+- '2026-10-06'
+- '2026-10-08'
+- '2026-10-14'
+calib_days:
+- '2026-10-05'
+- '2026-10-07'
+- '2026-10-09'
+- '2026-10-12'
+- '2026-10-13'
+pieces:
+  west-out:
+    donor: '139'
+    stops:
+    - '7423'
+    - '10065'
+    - '13629'
+    - '7424'
+    - '7426'
+  west-back:
+    donor: '139'
+    stops:
+    - '9916'
+    - '7411'
+    - '10716'
+    - '10064'
+    - '7423'
+  east-out:
+    donor: '124'
+    stops:
+    - '7426'
+    - '14165'
+    - '7432'
+    - '13715'
+    - '12070'
+    - '12958'
+    - '10991'
+    - '13053'
+    - '7462'
+    - '7460'
+    - '11228'
+    - '7458'
+    - '8297'
+    - '7502'
+    - '13068'
+    - '11516'
+    - '11514'
+  east-back:
+    donor: '124'
+    stops:
+    - '11514'
+    - '11515'
+    - '13670'
+    - '7457'
+    - '8296'
+    - '7503'
+    - '13740'
+    - '7504'
+    - '7461'
+    - '13052'
+    - '11432'
+    - '12959'
+    - '17840'
+    - '9149'
+    - '7430'
+    - '14166'
+    - '9916'
+directions:
+  '0':
+    pieces:
+    - west-out
+    - east-out
+    stops:
+    - '7423'
+    - '10065'
+    - '13629'
+    - '7424'
+    - '7426'
+    - '14165'
+    - '7432'
+    - '13715'
+    - '12070'
+    - '12958'
+    - '10991'
+    - '13053'
+    - '7462'
+    - '7460'
+    - '11228'
+    - '7458'
+    - '8297'
+    - '7502'
+    - '13068'
+    - '11516'
+    - '11514'
+  '1':
+    pieces:
+    - east-back
+    - west-back
+    stops:
+    - '11514'
+    - '11515'
+    - '13670'
+    - '7457'
+    - '8296'
+    - '7503'
+    - '13740'
+    - '7504'
+    - '7461'
+    - '13052'
+    - '11432'
+    - '12959'
+    - '17840'
+    - '9149'
+    - '7430'
+    - '14166'
+    - '9916'
+    - '7411'
+    - '10716'
+    - '10064'
+    - '7423'

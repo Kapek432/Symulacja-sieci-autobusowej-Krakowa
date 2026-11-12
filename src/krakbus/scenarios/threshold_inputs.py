@@ -57,6 +57,28 @@ def load_design(path):
     return raw
 
 
+def _check_model_context(raw, model):
+    """Odróżnia historyczne wejścia od jawnie przeliczanych scenariuszy."""
+    spec = raw["model"]
+    revision = spec.get("revision")
+    valid = model.gamma == 0 and model.u.spatial == "independent"
+    if revision == "scheduled-start-v2":
+        valid &= (
+            spec.get("min_travel_s") == 1.0
+            and spec.get("not_before_schedule") is True
+            and model.min_travel_s == 1.0
+            and model.not_before_schedule is True
+        )
+    else:
+        valid &= (
+            revision is None
+            and model.min_travel_s is None
+            and model.not_before_schedule is False
+        )
+    if not valid:
+        raise ValueError("niezgodny kontekst modelu")
+
+
 def prepare_inputs(raw):
     """Sprawdza źródła, pochodzenie modeli i aktywność bez przebudowy GTFS.
 
@@ -114,11 +136,6 @@ def prepare_inputs(raw):
     if inputs.fingerprints.get("gtfs"):
         raise ValueError("skan nie może odbudowywać GTFS")
     cfg, origins = inputs.registry.resolve(routes)
-    if (
-        cfg.model.gamma != 0
-        or cfg.model.min_travel_s is not None
-        or cfg.model.u.spatial != "independent"
-    ):
-        raise ValueError("niezgodny kontekst modelu")
+    _check_model_context(raw, cfg.model)
     accepted = tuple(sorted(records["registry"]["metadata"]["accepted_routes"]))
     return inputs, cfg, origins, accepted

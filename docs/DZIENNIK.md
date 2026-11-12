@@ -32,6 +32,56 @@ Zasady:
 ---
 
 
+
+## 2026-11-12 - odbiór przeliczeń i scen po nowym dopasowaniu
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `10a816f5`; `(feat) przelicz scenariusze i odśwież eksporty DES`.
+
+Zrobione:
+- Ukończono operacyjny eksperyment nowej linii: 90 jednostek doba/powtórzenie i 1170 realizacji, bez zmian trajektorii oryginalnych kursów. Opublikowano nowe figury, tabele i [raport](results/M5_S6_NOWA_LINIA.md).
+- Ukończono 60 przebiegów miejskich z rozcięciem obiegów między liniami. Para 229-310 ma wynik w trzech dobach; wpływ rozcięcia na korelację jest bardzo mały (+0,0022). Zapisano agregaty i ograniczenia.
+- Przeprowadzono końcowy przegląd i poprawiono jawność historycznego kontekstu scenariuszy, tożsamość kodu nowych ewaluatorów oraz zachowanie pełnego planowego postoju początkowego. Przeliczenia korelacji i 301 w katalogach v2 zachowały te same wyniki.
+- Uaktualniono bieżące dokumenty, materiał na spotkanie, statusy milestone i LaTeX. Starsze raporty mają odnośniki do nowych wyników i wyraźne oznaczenie archiwum. Nazwę scenariusza 179 zmieniono na „DES po ponownym dopasowaniu”.
+
+Decyzje:
+- Nie usuwamy skrajnego losowania 301 ani nie poprawiamy parametrów na dniach oceny. Stabilność ciężkiego ogona pozostaje otwartym ograniczeniem, opisanym także w materiale na spotkanie.
+- Starsze skany M5 i pełne metryki leave-line-out pozostają osobnymi etapami, bez przypisywania ich dawnych liczb nowemu rejestrowi.
+- Zamrożone runtime zachowują odtwarzalność wyników. Audyt 45 migawek wykazał zerowy planowy postój początkowy, więc jego pełne zachowanie w silnikach nie zmienia ukończonych dopasowań.
+
+Sprawdzone:
+- Regresje po przeglądzie najpierw odtworzyły błędy, następnie przeszły. Pełny Python: 958/958 (216,71 s). Ruff src/tests i formatowanie src oraz zmienionych testów poprawne.
+- Unity EditMode: 237/237. Play: porównanie miasta, incydent, rezerwa, oba porównania 179 i nowa linia; brak pominiętych wierszy i błędów konsoli, postęp klatek oraz zachowanie czasu przy zmianie wariantu. Edytor przywrócono do BusReplayCity poza Play. Samodzielne sceny DES współdzielą sprawdzone paczki, bez osobnego przebiegu Play.
+- Ponowiono audyt liczników: o 11:58:04 GPS 322, DES 480; bez flagi postoju 250 i 254. W 123 450 sparowanych przejazdach mediana różnicy DES-GPS wyniosła +13,5 s.
+- Istniejący docs/raport/main.tex skompilowany Tectonic bez ostrzeżeń o brakujących cytowaniach lub odnośnikach; wbudowany kompilator nadal blokuje dostęp do figur poza docs/raport. Nowe figury obejrzano w PDF.
+
+Otwarte / dalej:
+- Kontrola stabilności ogona przed końcowym przyjęciem parametrów i końcowe zamrożenie danych. Dokładny SHA rejestru w identyfikatorach par pokazów pozostaje drobną odłożoną uwagą; bieżące pliki wiąże z rejestrem manifest eksportów.
+- Lokalne surowe i przetworzone dane, eksporty replayu, materiały Unity i wcześniejsze zmiany użytkownika w README pozostają poza commitem. [Pełny zakres odbioru](results/PRZELICZENIE_STARTOW_DES.md).
+
+## 2026-11-11 - nowe scenariusze i eksporty po korekcie startów
+
+**Kto:** Kacper Lipiec
+**Commity:** `10a816f5` (poprzednia ocena); kontynuacja `(feat) przelicz scenariusze i odśwież eksporty DES`.
+
+Zrobione:
+- Opublikowano 148 indywidualnych dopasowań z manifestem końcowego rejestru. Przeliczono korelacje, zapas między kursami, 180 porównań lokalizacji, 1620 porównań dawek i dób oraz rezerwę dla trzech czasów reakcji.
+- Zaktualizowano raporty, wykresy, szkic LaTeX i właściwą część materiału na spotkanie. Ranking skutków pośrednich zmienił się: Rondo Grunwaldzkie - Konopnickiej 12,4 dalszego kursu na próbę, Muzeum Narodowe - Jubilat 11,2.
+- Ukończono 360 przebiegów 301 dla oryginalnych obiegów i przerw +2, +5, +8 min. Wykryto skrajne losowanie indywidualnego szumu ponad 41 godzin; [zapisano diagnozę i pełne wyniki](results/PRZELICZENIE_301.md).
+- Odświeżono lokalne dane pięciu paczek Unity: miasta, incydentu, rezerwy i obu pokazów 179. Zachowano GPS i ścieżki scen. Dodano jawne rozpoznawanie nowego modelu w wejściach scenariuszy i rzeczywistą wersję modelu w metadanych eksportów.
+
+Decyzje:
+- Skrajne ziarno 21 pozostaje w średnich 301. W tej analizie nie zmieniamy rozkładu szumu ani nie wybieramy parametrów na odłożonych danych. Wynik ujawnia ograniczenie stabilności kalibracji.
+- Nowy operacyjny eksperyment linii do Areny przechodzi osobny smoke i full. Planowe porównanie podróży, graf pieszy i geometria pozostają niezależne od korekty DES.
+
+Sprawdzone:
+- 957 testów przeszło w 150,53 s. Testy regresji eksportu i kontekstu modelu potwierdziły błąd przed zmianą oraz poprawkę po niej. Ruff src/tests i kontrola formatowania przeszły.
+- Komplet 1620 porównań wrażliwości, zgodność protokołów i monotoniczność skutków względem dawki. Nowy replay miasta obejmuje 10 292 kursy i nie odrzuca żadnego; oba pokazy 179 mają po 246 kursów w wariancie, bez przedwczesnych startów.
+- Obejrzano nowe figury wrażliwości i rezerwy. Smoke nowej linii ukończył wszystkie trzy doby.
+
+Otwarte / dalej:
+- Pełna nowa linia i ponowne miejskie porównanie obiegów pracują dalej. Do odbioru pozostają Play, konsola i liczniki Unity, historyczne skany oraz stabilność ciężkiego ogona. [Stan przeliczeń](results/PRZELICZENIE_STARTOW_DES.md).
+
 ## 2026-11-11 - ukończenie nowych dopasowań i ocena poza kalibracją
 
 **Kto:** Kacper Lipiec

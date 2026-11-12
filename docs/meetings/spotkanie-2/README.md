@@ -1,6 +1,6 @@
 # Symulacja sieci autobusowej Krakowa
 
-**Aktualizacja wyników w toku.** Porównanie modeli w punkcie 2 uwzględnia już nowe dopasowanie i czekanie do rozkładowego początku kursu. Liczniki, scenariusze i pozostałe wyniki DES wymagają jeszcze ponownego eksportu. Ranking GPS i rozkładowe porównanie podróży do Areny pozostają niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
+**Wyniki po ponownym dopasowaniu DES.** Porównania modeli, zakłócenia, nową linię, rezerwę i przykład 301 przeliczono z czekaniem do rozkładowego początku kursu. Sceny porównawcze i liczniki sprawdzono w Unity. Ranking GPS i rozkładowe porównanie podróży do Areny pozostają niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
 
 ## Drugie spotkanie projektowe
 
@@ -12,11 +12,11 @@ Po próbie na linii 179 chcieliśmy sprawdzić, jak model odtwarza ruch autobus�
 
 Symulacja zdarzeń dyskretnych (DES) objęła dobę obsługi 6 listopada 2026 r., **158 linii i 10 292 kursy** w 572 obiegach pojazdów. Obieg łączy kolejne kursy zaplanowane dla tego samego pojazdu. Dzięki temu model może przenieść opóźnienie z końca jednego kursu na początek następnego. W scenie miejskiej koła oznaczają obserwacje GPS, a romby pozycje z symulacji. Obie warstwy mają wspólny zegar. [Wyniki całej sieci](../../results/WYNIKI_M6.md)
 
-O 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 481 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 252 w DES**.
+O 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 480 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 254 w DES**.
 
 Sprawdziliśmy też, czy wiele autobusów odpada przy dopasowaniu GPS do rozkładu. Raporty GPS z dwóch minut przed pomiarem dotyczyły **374 pojazdów**, z których **372** udało się przypisać do kursów w rozkładzie na ten dzień.
 
-Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+14,1 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach. [Audyt GPS i DES](../../results/M6_AUDYT_LICZNIKOW.md)
+Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+13,5 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach. [Audyt GPS i DES](../../results/M6_AUDYT_LICZNIKOW.md)
 
 ## 2. Jak dokładnie DES, rozkład i pozostałe modele odtwarzają przyjazdy?
 
@@ -54,6 +54,8 @@ MAE to średnia bezwzględna różnica względem GPS. RMSE daje większą wagę 
 
 Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (298,7 s)**, o **13,8 s mniej** niż rozkład. Pełny DES uzyskał **312,3 s**, a rozkład **312,4 s**, więc ich średnie błędy były praktycznie takie same. Opisowy przedział 95% różnicy pełnego DES względem rozkładu wyniósł od -12,0 do +13,5 s. Dla wariantu bez wspólnych zakłóceń wyniósł od -25,0 do -1,5 s. Przedziały opisują pięć badanych dób. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS); oba warianty DES ją zaniżały. Wyniki przeliczymy po zamrożeniu końcowego zestawu danych.
 
+Porównanie dotyczy pięciu dób i dziesięciu ustalonych losowań na dobę. Dodatkowa analiza 301 na większej liczbie losowań ujawniła skrajne wartości z ciężkiego ogona modelu; stabilność wyników wymaga dalszej kontroli przed końcowym przyjęciem parametrów.
+
 ![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
 
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
@@ -71,11 +73,11 @@ Poniżej są linie z przejazdem zaplanowanym na danym odcinku między 16:30 a 17
 
 Na jednym odcinku naraz symulowaliśmy utrudnienie. Dla autobusów, które według rozkładu miały wjechać na ten odcinek między 16:30 a 17:00, dodaliśmy w modelu pięć minut jazdy. Dla każdego odcinka zrobiliśmy 30 prób. W każdej porównaliśmy wersję z utrudnieniem i bez niego, przy tym samym rozkładzie i tych samych losowo wygenerowanych warunkach. Kurs uznawaliśmy za dotknięty, jeśli autobus na choć jednym przystanku przyjechał co najmniej minutę później niż w wersji bez utrudnienia.
 
-![Mapa sześciu lokalizacji oraz ranking według liczby kursów dotkniętych pośrednio](../../figures/m6/disruption-map.png)
+![Mapa sześciu lokalizacji oraz ranking według liczby kursów dotkniętych pośrednio](../../figures/m6/scheduled-refit-disruption-map.png)
 
-Na odcinkach **Rondo Grunwaldzkie -> Konopnickiej** i **Plac Inwalidów -> AGH / UR** utrudnienie objęło po 24 kursy. Różnica pojawiła się później. Gdy autobus kończy kurs spóźniony, może też później zacząć następny. W każdej próbie policzyliśmy, ile takich dalszych kursów miało co najmniej minutę dodatkowego opóźnienia. Średnia z 30 prób wyniosła **10,3 kursu na próbę** po utrudnieniu na pierwszym odcinku i **4,3 kursu na próbę** po utrudnieniu na drugim.
+Na odcinkach **Rondo Grunwaldzkie -> Konopnickiej** i **Plac Inwalidów -> AGH / UR** zaplanowano po 24 przejazdy w oknie zakłócenia. Mimo to opóźnienie objęło średnio **12,4 i 2,3 dalszego kursu na próbę**. Tę różnicę tworzą dalsze kursy tych samych autobusów i dostępne przerwy między nimi.
 
-Najwięcej dalszych kursów ucierpiało po utrudnieniu na odcinku **Muzeum Narodowe -> Jubilat**, średnio **13,8 kursu na próbę**. W Unity pokazujemy ten sam moment w dwóch wersjach, z utrudnieniem i bez niego. Wynik dotyczy rozkładu z 6 listopada i utrudnienia między 16:30 a 17:00. W obu wersjach autobusy miały te same trasy i kolejność kursów. [Pełny ranking i założenia](../../results/M6_MAPA_ZAKLOCEN.md)
+Najwięcej dalszych kursów ucierpiało po utrudnieniu na odcinku **Rondo Grunwaldzkie -> Konopnickiej**, średnio **12,4 kursu na próbę**. Dla **Muzeum Narodowego -> Jubilat** było to **11,2**; ten odcinek pokazujemy w Unity w dwóch wersjach, z utrudnieniem i bez niego. W obu wersjach autobusy mają te same trasy i kolejność kursów. Wyniki uwzględniają nowe dopasowanie z czekaniem na początku kursu i dotyczą rozkładu z 6 listopada oraz utrudnienia między 16:30 a 17:00.
 
 ## 4. Czy nowa linia ułatwiłaby dojazd do Areny?
 
@@ -103,7 +105,7 @@ Sprawdziliśmy **864 podróże** w obu kierunkach przez trzy dni, rozpoczynając
 
 Porównaliśmy warianty o podobnym koszcie obsługi. Nowa linia zajmowała **82,39 godziny pracy pojazdów dziennie**, a dodatkowe kursy 139 i 124 **82,86 godziny**. W obu liczbach uwzględniliśmy przerwy w obiegach.
 
-![Koszt obsługi nowej linii i dodatkowych kursów 139 i 124 dla odjazdów co 10, 15 i 20 minut](../../figures/s6/koszt-oferty.png)
+![Koszt obsługi nowej linii i dodatkowych kursów 139 i 124 dla odjazdów co 10, 15 i 20 minut](../../figures/s6/scheduled-start-v2/koszt-oferty.png)
 
 ### Jak godzina wyjścia zmienia czas podróży?
 
@@ -115,7 +117,7 @@ Poniższe wykresy pokazują jeden dzień, **6 października 2026 r.**, i jeden k
 
 **Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu. [Przebieg podróży i rozbicie czasu](../../audits/S83_WYNIKI.md#przykład-podróży)
 
-Dodatkowe wykresy pokazują [czas oczekiwania przy różnej częstotliwości nowej linii](../../figures/s6/oczekiwanie-nowej-linii.png) oraz [zmianę czasu oczekiwania na wspólnych fragmentach tras](../../figures/s6/wspolne-relacje.png).
+Dodatkowe wykresy pokazują [czas oczekiwania przy różnej częstotliwości nowej linii](../../figures/s6/scheduled-start-v2/oczekiwanie-nowej-linii.png) oraz [zmianę czasu oczekiwania na wspólnych fragmentach tras](../../figures/s6/scheduled-start-v2/wspolne-relacje.png).
 
 ## 5. Najbardziej spóźnione linie i próba poprawy
 
@@ -131,13 +133,15 @@ Dla linii 301 sprawdziliśmy, czy dodatkowy zapas między kursami poprawi punktu
 
 | Wariant | Średnie spóźnienie względem własnego planu [s] | Faktyczna zmiana godziny przyjazdu |
 | --- | ---: | --- |
-| Oryginalny rozkład | 298,2 | Punkt odniesienia |
-| Zapas +5 min przez przesunięcie rozkładu | 280,3 | 4 min 03 s później |
+| Oryginalny rozkład | 964,4 | Punkt odniesienia |
+| Zapas +5 min przez przesunięcie rozkładu | 953,3 | 4 min 10 s później |
 
-Po przesunięciu rozkładu średnie spóźnienie zmalało z 298,2 do 280,3 s, ale autobusy przyjeżdżały średnio o 4 min 03 s później niż przy oryginalnym rozkładzie. Sama poprawa punktualności nie oznacza więc wcześniejszego dojazdu. Obie miary są średnimi dla kursów linii 301 w całej dobie.
+Po przesunięciu rozkładu średnie spóźnienie względem nowego planu zmalało o około 11 s, ale autobusy przyjeżdżały średnio o 4 min 10 s później niż bez zmiany. Lepsza punktualność względem przesuniętego planu nie oznacza wcześniejszego dojazdu. Obie miary obejmują kursy linii 301 w całej dobie.
 
-### Dlaczego ponownie dopasowujemy model?
+**Ten wynik wymaga ostrożności.** W jednym z 30 powtórzeń model wylosował na pojedynczym odcinku dodatkowe ponad 41 godzin jazdy. Ten skrajny przypadek znacznie podnosi średnie; nie usuwaliśmy go z wyników. Pokazuje ograniczenie obecnego rozkładu losowych zakłóceń, które trzeba sprawdzić przed przyjęciem końcowych parametrów. [Wyniki i diagnoza](../../results/PRZELICZENIE_301.md).
 
-Porównanie tych samych kursów z GPS ujawniło zbyt wczesne starty w DES. W osobnym wariancie przyjęliśmy czekanie do planowej godziny rozpoczęcia kursu. Na 229 obserwowanych odjazdach zmniejszyło to średni błąd bezwzględny z **242 do 205 s**. Model nadal przewiduje odjazdy średnio około **162 s wcześniej niż GPS**, więc rozkład opóźnień początkowych wymaga dalszego dopasowania.
+### Co poprawiliśmy w modelu?
 
-Ponowne dopasowanie z poprawioną regułą startu rozpoczęliśmy już teraz. Po zamrożeniu końcowego zestawu danych powtórzymy je wraz z eksperymentami. Na tej podstawie zaktualizujemy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.
+Każdy kurs DES zaczyna się teraz najwcześniej o godzinie rozkładowej. Jeśli autobus jest spóźniony, nadal musi najpierw skończyć poprzedni kurs i odbyć wymagany postój. Reguła dotyczy początku kursu; na przystankach pośrednich nie dodaliśmy czekania do rozkładu. Po tej korekcie ponownie dopasowaliśmy parametry i przeliczyliśmy prezentowane eksperymenty.
+
+Po zamrożeniu końcowego zestawu danych powtórzymy dopasowanie i eksperymenty na spójnie wybranych dniach. Zaktualizujemy wtedy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.

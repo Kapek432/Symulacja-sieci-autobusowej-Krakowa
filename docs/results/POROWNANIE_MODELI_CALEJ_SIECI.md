@@ -31,10 +31,14 @@ We wszystkich 514 370 początkach kursów z dziesięciu powtórzeń pięciu dób
 
 [Agregaty, wyniki dobowe, starty i tożsamość źródeł](../benchmarks/scheduled-refit-models.json) · [Błędy każdej linii](../benchmarks/scheduled-refit-models-routes.csv). Starsze agregaty `m6-model-comparison*.json/csv` pozostają zapisem poprzedniej wersji, a nie wynikiem nowego modelu.
 
+## Stabilność losowań
+
+Osobne przeliczenie 301 na 30 ziarnach ujawniło skrajne losowanie z ciężkiego ogona dopasowanego rozkładu t-Studenta. Znacznie zwiększyło średnie błędy w tym eksperymencie. Obecne porównanie całej sieci opisuje pięć dni i ustalone dziesięć ziaren; jego przedziały po dniach nie obejmują pełnej zmienności Monte Carlo ani niepewności dopasowania. [Szczegóły i ograniczenia](PRZELICZENIE_301.md).
+
 ## Odtworzenie
 
 ```bash
-uv run python tools/m6/evaluate_scheduled_refit.py --root data/processed/scheduled-start-refit-v1 --m6 data/processed/m6-20261107-v1
+PYTHONPATH=data/processed/scheduled-start-refit-v1/evaluation-runtime/src uv run python data/processed/scheduled-start-refit-v1/evaluation-runtime/tools/m6/evaluate_scheduled_refit.py --root data/processed/scheduled-start-refit-v1 --m6 data/processed/m6-20261107-v1
 uv run python tools/reports/render_scheduled_refit.py
 ```
 

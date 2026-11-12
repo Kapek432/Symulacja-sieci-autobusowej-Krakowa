@@ -1,0 +1,116 @@
+{
+  "service_date": "2026-11-06",
+  "window_s": [
+    59400,
+    61200
+  ],
+  "dose_s": 300,
+  "threshold_s": 60,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "separation_m": 750,
+  "inputs_sha256": {
+    "gtfs": "c6c0218cd2f0384bdbfc9803028cfc246eef13d80b0a7ee405e9f71ba8c005ef",
+    "network": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+    "preview_events": "2e58a7d6d51514109a0d13eac2c78bf57fdbc3a898aa21d33831984b1ba608e8",
+    "registry": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae"
+  },
+  "locations": [
+    {
+      "id": "P1",
+      "from_stop": "12940",
+      "to_stop": "12967",
+      "from_name": "Muzeum Narodowe",
+      "to_name": "Jubilat",
+      "passages": 35,
+      "routes": 16,
+      "x": -809.45,
+      "z": -482.04999999999995
+    },
+    {
+      "id": "P2",
+      "from_stop": "9916",
+      "to_stop": "12307",
+      "from_name": "Plac Inwalidów",
+      "to_name": "AGH / UR",
+      "passages": 24,
+      "routes": 11,
+      "x": -912.3,
+      "z": 458.15000000000003
+    },
+    {
+      "id": "P3",
+      "from_stop": "13178",
+      "to_stop": "10560",
+      "from_name": "Rondo Grunwaldzkie",
+      "to_name": "Konopnickiej",
+      "passages": 24,
+      "routes": 10,
+      "x": -456.15,
+      "z": -1167.55
+    },
+    {
+      "id": "P4",
+      "from_stop": "8523",
+      "to_stop": "13062",
+      "from_name": "Góra Borkowska",
+      "to_name": "Borek Fałęcki",
+      "passages": 14,
+      "routes": 14,
+      "x": -806.6,
+      "z": -5821.05
+    },
+    {
+      "id": "P5",
+      "from_stop": "7430",
+      "to_stop": "14166",
+      "from_name": "Nowy Kleparz",
+      "to_name": "Radio Kraków",
+      "passages": 14,
+      "routes": 7,
+      "x": -366.9,
+      "z": 1230.9
+    },
+    {
+      "id": "P6",
+      "from_stop": "7360",
+      "to_stop": "13534",
+      "from_name": "Rondo Ofiar Katynia",
+      "to_name": "Bronowice SKA",
+      "passages": 13,
+      "routes": 10,
+      "x": -3318.95,
+      "z": 2489.1
+    }
+  ]
+}

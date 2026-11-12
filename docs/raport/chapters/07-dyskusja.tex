@@ -13,7 +13,9 @@ Na sześciu liniach korytarza DES z obiegami był bliżej GPS niż wariant z roz
 
 Ocena na sześciu liniach korytarza obejmowała trzy dni robocze i osobno dwa dni weekendowe. Porównania całej sieci z podrozdziałów~\ref{sec:porownanie-rejestrow} i~\ref{sec:porownanie-z-rozkladem} obejmują pięć późniejszych dni roboczych. Przedziały bootstrapowe odnoszą się do konkretnego eksperymentu. W analizie korytarza losujemy doby, a w porównaniu chronologicznego DES z rozkładem losujemy powtórzenia przy ustalonych dobach. Ocena stabilności sezonowej wymaga dłuższego okresu obserwacji.
 
-W pięciu odłożonych dobach pełny DES zmniejszył przeciętne wyprzedzenie czasu GPS, a jednocześnie podniósł MAE względem rozkładu. Wyłączenie wspólnego składnika dało niewielką poprawę MAE w całej próbie, lecz w obu dobach listopadowych rozkład był bliżej obserwacji. Pełny DES odtwarzał skalę dużych odchyleń od rozkładu lepiej niż wariant uproszczony, a oba warianty zaniżały ją względem GPS.
+W pięciu odłożonych dobach pełny DES po nowym dopasowaniu miał praktycznie taki sam średni MAE jak rozkład. Wariant bez wspólnych zakłóceń miał MAE o 13,8 s mniejszy niż rozkład, ale mocniej zaniżał skalę dużych odchyleń. Dokładność pojedynczych przyjazdów i podobieństwo rozkładu opóźnień prowadzą więc do różnych ocen tego samego wariantu.
+
+W dodatkowym przeliczeniu linii 301 na trzech innych dobach i 30 ziarnach jedno ziarno dało skrajny szum odcinka: ponad 41 godzin, z dopasowanego rozkładu t-Studenta o około 2,12 stopnia swobody. Ten przebieg znacznie podniósł średni błąd. Wyniki na ustalonych dziesięciu ziarnach nie opisują więc całej zmienności Monte Carlo. Stabilność ogona rozkładu wymaga osobnej kontroli przed końcowym przyjęciem kalibracji.
 
 \subsection{Rozdzielenie mechanizmów modelu}
 \emph{Do aktualizacji: sprawdzić, które zależności wykorzystano przy końcowej kalibracji i które oceniono na osobnych danych.}

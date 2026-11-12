@@ -88,7 +88,7 @@ def loop_departure(
 
 
 def trip_l_min(net: Network, model: ModelParams) -> np.ndarray:
-    """Wybiera minimum postoju według linii nadchodzącego kursu.
+    """Wybiera wymagany postój przed odjazdem nadchodzącego kursu.
 
     Args:
         net: Sieć z identyfikatorem linii każdego kursu.
@@ -96,10 +96,19 @@ def trip_l_min(net: Network, model: ModelParams) -> np.ndarray:
 
     Returns:
         Tablica (liczba kursów,) minimów postoju w sekundach, w kolejności net.trips.
+        Nowy wariant uwzględnia maksimum parametru l_min i pełnego planowanego
+        postoju początkowego. Historyczny wariant zachowuje sam parametr l_min.
     """
-    return np.array(
+    minimum = np.array(
         [local_params(model, r).loop.l_min_s for r in net.trips.route_id], dtype=float
     )
+    if model.not_before_schedule:
+        first = net.trips.row_start.to_numpy(int)
+        dwell = (net.stop_times.dep_s - net.stop_times.arr_s).to_numpy(float)[first]
+        # Odjazd musi zostawić pełny postój po przyjeździe pojazdu z poprzedniego
+        # kursu; samo l_min może być krótsze od planowanego postoju początkowego.
+        minimum = np.maximum(minimum, dwell)
+    return minimum
 
 
 def scheduled_start(

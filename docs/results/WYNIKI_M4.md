@@ -1,6 +1,14 @@
 # M4 — wyniki i wnioski
 
-> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+## Aktualizacja 12.11.2026
+
+Ponowiono ocenę sześciu linii korytarza na trzech dobach roboczych i dwóch weekendowych (84 904 poprawne przyjazdy). AR miał niższy RMSE średniej prognozy na pięciu liniach, a DES na 179. Historyczne testy i szczegółowa analiza przestrzenna poniżej nie są nową walidacją.
+
+[Aktualne porównanie modeli](POROWNANIE_MODELI_CALEJ_SIECI.md) - [pełny stan i zakres przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
+## Archiwum wyników sprzed poprawki startów
+
+Poniższe liczby DES dokumentują wcześniejszą wersję modelu i nie opisują nowego rejestru. Części oparte wyłącznie na GPS lub rozkładzie nie zależą od reguły startów.
 
 Stan: M4 wykonane dla dostępnych danych. Zatwierdzony protokół opisuje [specyfikacja](../superpowers/specs/2026-10-20-m4-validation-design.md), a kolejność prac [plan](../superpowers/plans/2026-10-20-m4-validation.md).
 

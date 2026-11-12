@@ -1,12 +1,12 @@
 # Wspólne zakłócenia na odcinkach w DES
 
-> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+> **Aktualizacja 11.11.2026.** Porównanie przeliczono z nowymi parametrami i czekaniem do rozkładowego początku każdego kursu. Zachowano odłożone doby, próby GPS, graf par i treningowe mediany odniesienia.
 
 Sprawdziliśmy, czy wspólny składnik zakłócenia czasu jazdy pomaga odtworzyć współzmienność opóźnień autobusów różnych linii na wspólnych odcinkach. Osobno zmierzyliśmy dokładność pojedynczych przyjazdów w całej sieci.
 
 ## Porównanie
 
-Wykorzystaliśmy pięć odłożonych dni roboczych: 28-30 października oraz 3 i 4 listopada 2026 r. Zastosowaliśmy ten sam wariant chronologiczny i rozszerzony rejestr parametrów co w eksperymencie zakłóceń. Wykonaliśmy po 10 sparowanych replikacji na dobę. W obu przebiegach zachowaliśmy ten sam rozkład, obiegi, parametry i losowania. W wariancie uproszczonym wyzerowaliśmy składnik wspólny dla odcinka i okna modelu. Pary linii i mediany odniesienia pochodzą z wcześniejszej walidacji. [Protokół dób i skrót grafu par](../../configs/experiments/m6_20261107/city-evaluation.json)
+Wykorzystaliśmy pięć odłożonych dni roboczych: 28-30 października oraz 3 i 4 listopada 2026 r. Zastosowaliśmy wariant chronologiczny scheduled-start-v2 i nowy rejestr 148 indywidualnych dopasowań. Wykonaliśmy po 10 sparowanych replikacji na dobę. W obu przebiegach zachowaliśmy ten sam rozkład, obiegi, parametry i losowania. W wariancie uproszczonym wyzerowaliśmy składnik wspólny dla odcinka i okna modelu. Pary linii i mediany odniesienia pochodzą z wcześniejszej walidacji. [Protokół dób i skrót grafu par](../../configs/experiments/m6_20261107/city-evaluation.json)
 
 Dla obserwowanych przejazdów po odcinku odejmowaliśmy opóźnienie odjazdu od opóźnienia przyjazdu na następny przystanek. Następnie odejmowaliśmy medianę przyrostu z danych kalibracyjnych, ustaloną dla linii, skierowanego odcinka i godziny. Jeśli taka mediana była niedostępna, używaliśmy mediany wszystkich centrów kalibracyjnych. Dla każdej linii uśrednialiśmy reszty w obrębie odcinka i dwugodzinnego okna rozkładowego. Korelację Pearsona liczyliśmy dla każdej pary linii i doby, łącząc komórki odcinek-okno, w których występowały obie linie. Wymagaliśmy co najmniej 10 takich komórek. Każdy przebieg DES ocenialiśmy na tych samych kluczach odcinków co GPS.
 
@@ -14,28 +14,23 @@ Dla każdego powtórzenia liczyliśmy bezwzględną różnicę między korelacj�
 
 ## Wyniki
 
-![Korelacje dla poszczególnych par linii i dni w GPS oraz w obu wariantach DES](../figures/m6/shared-ablation.png)
+![Korelacje dla poszczególnych par linii i dni w GPS oraz w obu wariantach DES](../figures/m6/scheduled-refit-shared.png)
 
 Próg liczebności spełniło 19 zestawień pary linii i doby, łącznie 1232 komórki odcinek-okno zliczone w obrębie par i dób. W próbie znalazły się cztery pary: 102/126, 102/134, 102/192 i 102/194. Dla 102/126 4 listopada było tylko osiem komórek, więc ta obserwacja nie weszła do oceny korelacji.
 
-- **Korelacja na wspólnych odcinkach.** Średni bezwzględny błąd względem GPS wyniósł 0,544 dla pełnego DES i 0,474 po wyzerowaniu wspólnego składnika. Różnica wyniosła 0,070 (95% przedział bootstrapowy 0,058-0,083). Wariant uproszczony miał mniejszy błąd w 13 z 19 zestawień.
-- **Różnice między parami.** Dla pary 102/192 pełny DES był bliżej GPS we wszystkich pięciu dobach. Średni błąd wyniósł 0,596 wobec 0,623 po wyłączeniu składnika. W trzech pozostałych parach wariant uproszczony miał mniejszy średni błąd.
-- **Czasy przyjazdu.** Dla 704 844 obserwacji przyjazdu średni błąd bezwzględny wyniósł 320,8 s dla pełnego DES i 308,7 s dla wariantu uproszczonego. Różnica wyniosła 12,1 s (95% przedział bootstrapowy 11,2-13,1 s). W każdej z pięciu dób wariant uproszczony miał niższy średni MAE.
+- **Korelacja na wspólnych odcinkach.** Średni bezwzględny błąd względem GPS wyniósł 0,516 dla pełnego DES i 0,418 po wyzerowaniu wspólnego składnika. Różnica wyniosła 0,097 (95% przedział bootstrapowy 0,085-0,108). Wariant uproszczony miał mniejszy błąd w 16 z 19 zestawień.
+- **Różnice między parami.** Wariant bez wspólnych zakłóceń miał niższy średni błąd dla każdej z czterech par. Dla 102/192 było to 0,464 wobec 0,520 w pełnym DES; kierunek wcześniejszego wniosku o tej parze zmienił się po dopasowaniu.
+- **Czasy przyjazdu.** Dla 704 844 obserwacji MAE wyniósł 312,3 s dla pełnego DES i 298,7 s po wyłączeniu składnika. Różnica wyniosła 13,7 s (95% przedział bootstrapowy 13,1-14,3 s). Te przedziały opisują losowość przebiegów przy ustalonych dobach. W [porównaniu z rozkładem](POROWNANIE_MODELI_CALEJ_SIECI.md) osobno losujemy całe doby, aby pokazać także zmienność między dniami.
 
-Wszystkie kwalifikujące się pary obejmują linię 102. Wartości dotyczą wybranego rejestru i korelacji zebranych po wspólnych odcinkach w obrębie doby. Korelacja może odzwierciedlać także powtarzalne różnice między odcinkami. Dlatego porównanie ocenia trafność obecnego składnika w tej próbie. Ocena poszczególnych odcinków wymagałaby osobnych estymat z odpowiednią liczbą okien. [Agregaty, liczebności i wyniki każdej pary](../benchmarks/shared-ablation.json)
+Wszystkie kwalifikujące się pary obejmują linię 102. Wartości dotyczą wybranego rejestru i korelacji zebranych po wspólnych odcinkach w obrębie doby. Korelacja może odzwierciedlać także powtarzalne różnice między odcinkami. Dlatego porównanie ocenia trafność obecnego składnika w tej próbie. Ocena poszczególnych odcinków wymagałaby osobnych estymat z odpowiednią liczbą okien. [Agregaty, liczebności i wyniki każdej pary](../benchmarks/scheduled-refit-shared.json)
 
 ## Odtworzenie
 
-```sh
-uv run python tools/m6/evaluate_shared_ablation.py \
-  --static data/raw_A/static \
-  --m6 data/processed/m6-20261107-v1 \
-  --graph data/processed/validation/m4-city-reviewed-v1/partitions/block-graph \
-  --out data/processed/m6-20261107-v1/shared-ablation-v2
-
+```bash
+uv run python tools/m6/evaluate_scheduled_shared.py
 uv run python tools/reports/render_shared_ablation.py \
-  --protocol configs/experiments/m6_20261107/city-evaluation.json \
-  --results data/processed/m6-20261107-v1/shared-ablation-v2 \
-  --summary docs/benchmarks/shared-ablation.json \
-  --figure docs/figures/m6/shared-ablation.png
+  --protocol data/processed/scheduled-start-refit-v1/evaluation-spec/city-evaluation.json \
+  --results data/processed/scheduled-start-refit-v1/shared-ablation-v2 \
+  --summary docs/benchmarks/scheduled-refit-shared.json \
+  --figure docs/figures/m6/scheduled-refit-shared.png
 ```

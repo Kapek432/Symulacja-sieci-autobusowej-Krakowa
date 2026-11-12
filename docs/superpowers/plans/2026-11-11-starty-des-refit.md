@@ -21,7 +21,7 @@
 - [x] Kalibracja: CalibrationContext.evaluate -> simulate -> fast; corridor/global -> groups -> batch/route. Potrzebna nowa migawka sim.yaml, min_travel_s=1 i nowy kod workerów; stary zamrożony worker nie zawiera poprawki.
 - [x] Wyniki zależne: porównanie DES/rozkład/AR/empiryczny, pełna sieć i korytarz, ablacje, interakcje, zapas na pętli, rezerwa autobusów, zakłócenia/kaskady i 301, część operacyjna nowej linii. Ranking oparty wyłącznie na GPS i piesze porównanie rozkładowe nie zależą od reguły DES.
 - [x] Zbudować maszynowy wykaz powiązań skrypt -> protokół -> raport/figura -> scena i oznaczyć status każdego przeliczenia.
-- [ ] Przejrzeć docs/raport/main.tex i pliki składowe, docs/meetings/spotkanie-2/{README,KONSPEKT}.md, docs/results, docs/benchmarks, docs/figures, milestone M3-M6 oraz konfiguracje/StreamingAssets Unity. Starsze wpisy dziennika zachować jako historię.
+- [x] Przejrzeć docs/raport/main.tex i pliki składowe, docs/meetings/spotkanie-2/{README,KONSPEKT}.md, docs/results, docs/benchmarks, docs/figures, milestone M3-M6 oraz konfiguracje/StreamingAssets Unity. Starsze wpisy dziennika zachować jako historię.
 
 ## Task 1: Reguła modelu i testy
 
@@ -41,9 +41,9 @@
 - [x] Ukończyć kontrolę stare parametry/stara reguła vs stare parametry/nowa reguła na tych samych 704 844 przyjazdach; zapisać tabelę, wykres i przedziały po dniach. Wynik pełnego refitu dołączono po ukończeniu kolejki.
 
 - [x] Osobno porównać: stare parametry/stara reguła, stare parametry/nowa reguła, nowe parametry/nowa reguła na tych samych obserwacjach i losowaniach. Wynik oceniany na danych nieużytych do fitu; raportować MAE/RMSE, ogon, starty i pokrycie.
-- [ ] Przeliczyć zależne eksperymenty, tabele, figury i eksporty; sprawdzić komplet partycji i nieujemne początkowe opóźnienia odjazdów.
-- [ ] Zaktualizować sprawozdanie i materiał na spotkanie wyłącznie sprawdzonymi wynikami. Wyraźnie oznaczyć historyczne/pending raporty i sceny.
-- [ ] Skompilować istniejący LaTeX, obejrzeć zmieniane figury, sprawdzić sceny i niezależny przegląd; commity. PR dopiero na polecenie użytkownika.
+- [x] Przeliczyć aktywne zależne eksperymenty, tabele, figury i eksporty; sprawdzić komplet partycji i nieujemne początkowe opóźnienia odjazdów.
+- [x] Zaktualizować sprawozdanie i materiał na spotkanie wyłącznie sprawdzonymi wynikami. Wyraźnie oznaczyć historyczne/pending raporty i sceny.
+- [x] Skompilować istniejący LaTeX, obejrzeć zmieniane figury, sprawdzić sceny i niezależny przegląd; commity. PR dopiero na polecenie użytkownika.
 
 ## Review Focus
 
@@ -52,3 +52,11 @@
 - Chronologia, pełen postój i minimum obrotu pozostają obowiązujące także przy niezerowym początkowym postoju.
 - Kontrakty zapisują regułę i kod; istniejąca partycja z innej wersji nie jest uznawana za nowy wynik.
 - Kalibracja nie używa dni oceny, a poprawa na jednej linii nie jest wnioskiem o całej sieci.
+
+## Odbiór 12.11.2026
+
+Pełny DES nowej linii i porównanie obiegów między liniami zakończone. Przeliczone aktywne eksperymenty i sześć scen porównawczych mają nowe dane, raporty i figury; szczegóły w docs/results/PRZELICZENIE_STARTOW_DES.md. Python 958/958, Unity EditMode 237/237. Final: fixed - historyczny kontekst modelu, tożsamość kodu oceny i pełny początkowy postój; regresje RED->GREEN i pełny zestaw zielony. Dawne skany M5 pozostają jawnie archiwalne, bez nowych twierdzeń na podstawie starych liczb.
+
+Final: Ruling: nie usuwamy skrajnego losowania 301 ani nie dobieramy parametrów na dniach oceny - zachowujemy zamrożony protokół, a niestabilność raportujemy jako ograniczenie; koszt to duża zależność średnich od ogona rozkładu. Audyt 45 migawek potwierdził zerowy planowy postój początkowy w danych tych przeliczeń, więc poprawka kontraktu nie wymaga ponownego fitu. Zamrożone runtime poprzednich etapów pozostają źródłem ich odtworzenia.
+
+Final: minor (deferred): dokładny SHA rejestru nie jest częścią identyfikatora pary incydent/rezerwa; bieżące źródła wiąże z rejestrem manifest eksportów. Final: Ruling: historyczne skany M5 i pełne metryki leave-line-out pozostają osobno oznaczone - nie publikujemy nieprzeliczonych liczb jako nowych; koszt to brak aktualnej syntezy tych archiwalnych badań. Kontrola stabilności ogona pozostaje otwartym zadaniem naukowym.

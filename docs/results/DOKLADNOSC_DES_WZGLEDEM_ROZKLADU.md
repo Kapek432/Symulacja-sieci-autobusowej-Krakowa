@@ -1,6 +1,14 @@
 # Dokładność DES względem rozkładu jazdy
 
-> **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+## Aktualizacja 12.11.2026
+
+Na tych samych 704 844 przyjazdach pełny DES po ponownym dopasowaniu miał MAE 312,3 s, a rozkład 312,4 s. Opisowy przedział różnicy po dniach obejmuje zero. DES bez wspólnych zakłóceń miał MAE 298,7 s, ale mocniej zaniżał skalę dużych odchyleń. Przeliczone zestawienie podaje metody ważenia i niepewność.
+
+[Aktualne porównanie modeli](POROWNANIE_MODELI_CALEJ_SIECI.md) - [pełny stan i zakres przeliczeń](PRZELICZENIE_STARTOW_DES.md).
+
+## Archiwum wyników sprzed poprawki startów
+
+Poniższe liczby DES dokumentują wcześniejszą wersję modelu i nie opisują nowego rejestru. Części oparte wyłącznie na GPS lub rozkładzie nie zależą od reguły startów.
 
 Na 704 844 obserwacjach przyjazdu porównaliśmy trzy wartości: rozkładowy czas przyjazdu, przyjazd w pełnym chronologicznym DES i przyjazd w DES bez wspólnego składnika zakłóceń. W każdym porównaniu użyliśmy tych samych obserwacji GPS oraz odpowiadających im kursów i przystanków. Doby to 28-30 października oraz 3-4 listopada 2026 r., odłożone wcześniej do oceny sieci. Przebiegi korzystają z tego samego rejestru parametrów i sparowanych losowań co [porównanie wspólnego składnika](WSPOLNE_ZAKLOCENIA_DES.md).
 

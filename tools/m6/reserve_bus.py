@@ -314,6 +314,11 @@ def main():
     parser.add_argument("--static", type=Path, default=Path("data/raw_A/static"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
+        "--protocol",
+        type=Path,
+        default=Path("configs/experiments/m6_20261107/disruptions.json"),
+    )
+    parser.add_argument(
         "--reaction-minutes", type=int, nargs="+", default=[DEFAULT_REACTION_MIN]
     )
     args = parser.parse_args()
@@ -322,9 +327,7 @@ def main():
         not 0 < value < 60 for value in minutes
     ):
         parser.error("Czasy reakcji muszą być różnymi liczbami od 1 do 59 minut.")
-    protocol = json.loads(
-        Path("configs/experiments/m6_20261107/disruptions.json").read_text()
-    )
+    protocol = json.loads(args.protocol.read_text())
     net, model, _, _, hashes = load_inputs(args.root, args.static)
     if (
         hashes != protocol["inputs_sha256"]

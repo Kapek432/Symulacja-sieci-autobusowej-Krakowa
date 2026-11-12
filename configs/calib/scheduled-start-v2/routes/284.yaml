@@ -1,0 +1,21 @@
+schema_version: 1
+route_id: '284'
+params:
+  drift_s_per_min:
+    poza: 4.749207439428883
+    szczyt_pop: 6.824976160074099
+    szczyt_rano: 2.9564777244469993
+  eta:
+    df: 14.752016221007768
+    scale_s: 1.5246569264083967
+  loop:
+    l_min_s: 213.54791443181244
+    delta_mean_s: 100.01365540765019
+    delta_sd_s: 18.881211591060815
+provenance:
+  model_hashes:
+    global.yaml: 05b3e4e4406a61e9265774b23a64294f24941491cb10c340157e2fcc209a1dab
+    groups.yaml: 8be40fbcdbdb09c3bdfc4dc1fb6ea5d4fb24656f9d0b1b1f5184d7c81872f470
+  selection: minimum training distance
+  best_value: 0.8327405268331561
+  fit_prepared_sha256: dd5df646d56373d640c45fa4d4ea6ea8a6ba5e57655e5b6307efa94b3533253e

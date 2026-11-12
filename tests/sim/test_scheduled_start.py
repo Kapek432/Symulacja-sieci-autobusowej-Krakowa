@@ -83,10 +83,11 @@ def test_scheduled_start_keeps_late_predecessor_and_first_dwell(engine):
     )
     result = execute(engine, net, model, noise, np.arange(2), {})
     assert result[3] > 0
-    assert (
-        net.stop_times.dep_s.iloc[3] + result[3]
-        >= net.stop_times.arr_s.iloc[2] + result[2] + 60
-    )
+    previous_arrival = net.stop_times.arr_s.iloc[2] + result[2]
+    arrival = net.stop_times.arr_s.iloc[3] + result[3]
+    departure = net.stop_times.dep_s.iloc[3] + result[3]
+    assert arrival >= previous_arrival
+    assert departure >= previous_arrival + 100
 
 
 @pytest.mark.parametrize("engine", ENGINES)

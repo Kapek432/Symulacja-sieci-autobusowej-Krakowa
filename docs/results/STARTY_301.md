@@ -1,5 +1,7 @@
 # Początki kursów 301 i ponowna ocena interwencji
 
+Aktualna ocena po nowym dopasowaniu: [wyniki 301, przerwy i skrajne losowanie](PRZELICZENIE_301.md). Poniższe liczby zachowują znaczenie historyczne.
+
 > **Wyniki historyczne DES - trwa przeliczenie.** Liczby z symulacji w tym raporcie powstały przed ujednoliceniem czekania na początku kursu i ponownym dopasowaniem. Nie są jeszcze oceną nowego modelu. Części oparte wyłącznie na GPS lub rozkładzie pozostają niezależne od tej poprawki. [Zakres i stan przeliczeń](PRZELICZENIE_STARTOW_DES.md).
 
 Sprawdziliśmy, czy wczesne odjazdy z poprzedniego pilotażu występują również po ograniczeniu próby do tych samych kursów w GPS i DES. Następnie przetestowaliśmy opcjonalne czekanie do rozkładowej godziny rozpoczęcia każdego kursu i ponowiliśmy interwencje przy oryginalnych obiegach. Użyliśmy trzech dób 20.10, 27.10 i 06.11.2026, siedmiu wariantów i 30 sparowanych ziaren na dobę. Łącznie wykonaliśmy 630 przebiegów. [Protokół](../experiments/STARTY_301.md)

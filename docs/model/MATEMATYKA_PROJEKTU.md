@@ -491,7 +491,7 @@ Kod: [`chronological_increment`](../../src/krakbus/sim/model.py#L10). Historia d
 
 ### Wyprowadzenie z najwcześniejszej gotowości autobusu
 
-Niech poprzedni kurs kończy się z opóźnieniem $D^{end}_{i-1}$, a planowana przerwa przed nowym kursem wynosi $L_i$. Autobus musi odpocząć lub obrócić się przez minimum $l_{min,r}$. Najwcześniejszy moment gotowości względem rozkładowego startu nowego kursu daje:
+Niech poprzedni kurs kończy się z opóźnieniem $D^{end}_{i-1}$, a planowana przerwa przed nowym kursem wynosi $L_i$. Wymagane minimum $l_{min,r}$ uwzględnia parametr obrotu danej linii oraz pełny planowy postój początkowy: bierzemy większą z tych dwóch wartości. Najwcześniejszy moment gotowości względem rozkładowego startu nowego kursu daje:
 
 $$
  c_i=D^{end}_{i-1}+l_{min,r}-L_i.
@@ -503,9 +503,9 @@ $$
  \delta_i\sim\mathcal N(\mu_{\delta,r},\sigma_{\delta,r}^2),\qquad D^{start}_i=\max(0,c_i,\delta_i).
 $$
 
-Maksimum uwzględnia trzy dolne granice: godzinę rozkładową, gotowość pojazdu i losową resztę. Każdy kurs, również pierwszy w obiegu albo za uciętym poprzednikiem, rozpoczyna się najwcześniej według rozkładu. Na przystankach pośrednich nie dodajemy wyrównywania. Wariant chronologiczny zachowuje dodatkowo dostępność pojazdu i cały planowy postój początkowy.
+Maksimum uwzględnia trzy dolne granice: godzinę rozkładową, gotowość pojazdu i losową resztę. Każdy kurs, również pierwszy w obiegu albo za uciętym poprzednikiem, rozpoczyna się najwcześniej według rozkładu. Na przystankach pośrednich nie dodajemy wyrównywania. W nowym wariancie wszystkie silniki zachowują dostępność pojazdu i pełny planowy postój początkowy.
 
-Kod: [`scheduled_start`](../../src/krakbus/sim/model.py#L105) nakłada granicę rozkładową; [`loop_departure`](../../src/krakbus/sim/model.py#L68) wyznacza gotowość i losową resztę; [`trip_l_min`](../../src/krakbus/sim/model.py#L90).
+Kod: [`scheduled_start`](../../src/krakbus/sim/model.py#L114) nakłada granicę rozkładową; [`loop_departure`](../../src/krakbus/sim/model.py#L68) wyznacza gotowość i losową resztę; [`trip_l_min`](../../src/krakbus/sim/model.py#L90).
 
 ### Przykłady pochłaniania i przenoszenia
 

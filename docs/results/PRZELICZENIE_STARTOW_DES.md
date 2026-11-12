@@ -1,6 +1,6 @@
 # Ponowne dopasowanie DES z czekaniem na początku kursu
 
-Stan 11.11.2026: ukończono wspólny fit, fit grup, zamrożenie prognoz leave-line-out i kolejkę wszystkich linii. Nowa ocena całej sieci i korytarza jest gotowa; scenariusze i eksporty Unity pozostają do przeliczenia. Główne porównanie modeli ma już nowe tabele i wykresy. Starszych wyników scenariuszy nie traktujemy jako wyników nowego modelu.
+Stan 12.11.2026: ukończono nowe dopasowanie wspólne, grupowe i indywidualne oraz ocenę korytarza i całej sieci. Przeliczono aktywne eksperymenty, pełny DES nowej linii i zależności między liniami; odświeżono eksporty i sprawdzono sześć scen porównawczych w Play. Materiał na spotkanie i sprawozdanie używają nowych wyników. Starsze skany M5 i wcześniejsze dopasowania pozostają archiwalne. Otwartym ograniczeniem jest stabilność skrajnych losowań, ujawniona na linii 301.
 
 ## Co zmieniamy i dlaczego
 
@@ -30,25 +30,25 @@ Pełny wykaz bezpośrednich wywołań silników, raportów, odnośników do arte
 
 ## Raporty i eksperymenty do ponownego obliczenia
 
-- [ ] Kalibracja i walidacja korytarza: `WYNIKI_M3.md`, `WYNIKI_M4.md`, `DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md`, `REKALIBRACJA_179_20261027.md`; wygenerowane tabele i figury korytarza w `docs/raport/generated/`.
-- [ ] Cała sieć i ablacje: `WYNIKI_M6.md`, `POROWNANIE_MODELI_CALEJ_SIECI.md`, `WSPOLNE_ZAKLOCENIA_DES.md`; `tools/m6/evaluate_{city,model_comparison,shared_ablation,chronological,chronological_retro}.py` i odpowiednie podsumowania/figury.
-- [ ] Przenoszenie opóźnień: `ZAPAS_NA_PETLI.md`, `tools/reports/render_loop_propagation.py`. Część wyłącznie obserwacyjna pozostaje bez zmian; części GPS/DES i DES bez obiegów wymagają przeliczenia.
-- [ ] Scenariusze historyczne M5: `WYNIKI_M5.md`, `M5_SYNTEZA.md`, `M5_33_*.md`, `M5_34_KASKADY.md`, `M5_35_ZBIJANIE.md`; odpowiadające moduły `scenarios/*_runner.py`, `chronology_baseline.py`, `fixed_source.py`, `reserve_smoke.py`. Wyników starych, nieodtwarzanych wariantów nie przenosimy do nowej syntezy.
-- [ ] Zakłócenia całej sieci: `M6_MAPA_ZAKLOCEN.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/m6/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
-- [ ] Autobus rezerwowy: `tools/m6/{reserve_bus,export_reserve_bus_demo}.py` oraz odnośniki w dokumentacji; odtworzyć kontrolę i obie polityki z nowym modelem.
-- [ ] Przykład 301: `PILOT_301.md`, `STARTY_301.md`; historyczne porównanie startów pozostaje diagnozą, ale wnioski o nowym modelu i efekt zapasu wymagają nowego refitu. Wariant skracania jazdy o arbitralne 20% usunięto z materiału na spotkanie.
-- [ ] Nowa linia: `M5_S6_NOWA_LINIA.md` i operacyjne wyniki `new_line_runner.py`; geometria trasy, graf pieszy, kontrolowane rozkładowe czasy podróży i koszt planowej oferty nie zależą od tej poprawki. Przeliczyć wyłącznie komponent DES, z jawnym rozróżnieniem w raporcie.
-- [ ] Liczniki i replay: `M6_AUDYT_LICZNIKOW.md`, `tools/m6/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
+- [x] Kalibracja i walidacja korytarza: `WYNIKI_M3.md`, `WYNIKI_M4.md`, `DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md`, `REKALIBRACJA_179_20261027.md`; wygenerowane tabele i figury korytarza w `docs/raport/generated/`.
+- [x] Cała sieć i ablacje: `WYNIKI_M6.md`, `POROWNANIE_MODELI_CALEJ_SIECI.md`, `WSPOLNE_ZAKLOCENIA_DES.md`; `tools/m6/evaluate_{city,model_comparison,shared_ablation,chronological,chronological_retro}.py` i odpowiednie podsumowania/figury.
+- [x] Przenoszenie opóźnień: `ZAPAS_NA_PETLI.md`, `tools/reports/render_loop_propagation.py`. Część wyłącznie obserwacyjna pozostaje bez zmian; części GPS/DES i DES bez obiegów wymagają przeliczenia.
+- [x] Oznaczyć jako archiwalne scenariusze historyczne M5: `WYNIKI_M5.md`, `M5_SYNTEZA.md`, `M5_33_*.md`, `M5_34_KASKADY.md`, `M5_35_ZBIJANIE.md`; odpowiadające moduły `scenarios/*_runner.py`, `chronology_baseline.py`, `fixed_source.py`, `reserve_smoke.py`. Wyników starych, nieodtwarzanych wariantów nie przenosimy do nowej syntezy.
+- [x] Zakłócenia całej sieci: `M6_MAPA_ZAKLOCEN.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/m6/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
+- [x] Autobus rezerwowy: `tools/m6/{reserve_bus,export_reserve_bus_demo}.py` oraz odnośniki w dokumentacji; odtworzyć kontrolę i obie polityki z nowym modelem.
+- [x] Przykład 301: `PILOT_301.md`, `STARTY_301.md`; historyczne porównanie startów pozostaje diagnozą, ale wnioski o nowym modelu i efekt zapasu wymagają nowego refitu. Wariant skracania jazdy o arbitralne 20% usunięto z materiału na spotkanie.
+- [x] Nowa linia: `M5_S6_NOWA_LINIA.md` i operacyjne wyniki `new_line_runner.py`; geometria trasy, graf pieszy, kontrolowane rozkładowe czasy podróży i koszt planowej oferty nie zależą od tej poprawki. Przeliczyć wyłącznie komponent DES, z jawnym rozróżnieniem w raporcie.
+- [x] Liczniki i replay: `M6_AUDYT_LICZNIKOW.md`, `tools/m6/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
 
 ## Unity i materiały do aktualizacji
 
-- [ ] Nowe eksporty w `StreamingAssets/data/des_179`, `des_179_fit_20261027`, `m6_city`, `m6_incident`, `m6_reserve_bus` oraz operacyjny `s6_hypothetical`. Plików JSONL nie poprawiamy ręcznie.
-- [ ] Sceny DES: `BusReplayDes179`, `BusReplayComparison179`, `BusReplayComparison179Calibrated`, `BusReplayDesCity`, `BusReplayComparisonCity`, `BusReplayCityIncident`, `BusReplayReserveBus`, `BusReplayNowaLinia`. Nazwy i odnośniki do danych sprawdzić z inwentarzem.
-- [ ] Sceny wyłącznie GPS: `BusReplay`, `BusReplayTerrain`, `BusReplayCity`, `BusReplayMixedFleetDemo` nie wymagają zmiany pozycji z powodu reguły DES.
-- [ ] `docs/meetings/spotkanie-2/README.md`, `KONSPEKT.md` i `docs/materialy/PUNKTY_DO_SPOTKANIA.md`: zastąpić tylko sprawdzone wyniki; nie prezentować historycznych liczb jako oceny nowego modelu.
-- [ ] `docs/raport/chapters/04-model.tex`: nowa reguła; `06-rezultaty.tex`, `07-dyskusja.tex`, `08-podsumowanie.tex` i `generated/`: nowe wyniki, podpisy i wnioski. Opis danych i planowych podróży zmienia się tylko tam, gdzie zależy od fitu.
-- [ ] `docs/model/MATEMATYKA_PROJEKTU.md`, opisy kalibracji/walidacji i instrukcje odtworzenia: wzory, wersja modelu, ścieżki, sumy kontrolne i aktualne odnośniki do kodu.
-- [ ] Milestones M3-M6 i N, indeks wyników oraz dziennik: odróżnić historycznie zakończone zadania od otwartego przeliczenia. Nie zmieniać historycznych wpisów dziennika.
+- [x] Nowe eksporty w `StreamingAssets/data/des_179`, `des_179_fit_20261027`, `m6_city`, `m6_incident`, `m6_reserve_bus` oraz operacyjny `s6_hypothetical`. Plików JSONL nie poprawiamy ręcznie.
+- [x] Sprawdzić dane wspólne scen DES i Play sześciu scen porównawczych: `BusReplayDes179`, `BusReplayComparison179`, `BusReplayComparison179Calibrated`, `BusReplayDesCity`, `BusReplayComparisonCity`, `BusReplayCityIncident`, `BusReplayReserveBus`, `BusReplayNowaLinia`. Nazwy i odnośniki sprawdzono; osobne sceny BusReplayDes179 i BusReplayDesCity korzystają z tych samych paczek, ale nie otrzymały osobnej kontroli Play w tym odbiorze.
+- [x] Sceny wyłącznie GPS: `BusReplay`, `BusReplayTerrain`, `BusReplayCity`, `BusReplayMixedFleetDemo` nie wymagają zmiany pozycji z powodu reguły DES.
+- [x] `docs/meetings/spotkanie-2/README.md`, `KONSPEKT.md` i `docs/materialy/PUNKTY_DO_SPOTKANIA.md`: zastąpić tylko sprawdzone wyniki; nie prezentować historycznych liczb jako oceny nowego modelu.
+- [x] `docs/raport/chapters/04-model.tex`: nowa reguła; `06-rezultaty.tex`, `07-dyskusja.tex`, `08-podsumowanie.tex` i `generated/`: nowe wyniki, podpisy i wnioski. Opis danych i planowych podróży zmienia się tylko tam, gdzie zależy od fitu.
+- [x] `docs/model/MATEMATYKA_PROJEKTU.md`, opisy kalibracji/walidacji i instrukcje odtworzenia: wzory, wersja modelu, ścieżki, sumy kontrolne i aktualne odnośniki do kodu.
+- [x] Milestones M3-M6 i N, indeks wyników oraz dziennik: odróżnić historycznie zakończone zadania od otwartego przeliczenia. Nie zmieniać historycznych wpisów dziennika.
 
 ## Odtworzenie uruchomionego dopasowania
 
@@ -115,3 +115,25 @@ Odtworzenie z tej kopii zweryfikowano po korekcie publikacji rejestru; agregat z
 - Przeszły wszystkie 953 testy projektu (381,32 s), w tym dziesięć testów nowej oceny.
 - Ukończono ocenę całej sieci: pełny nowy DES MAE 312,3 s, rozkład 312,4 s, DES bez wspólnych zakłóceń 298,7 s. Nowe dopasowanie ma MAE o 4,9 s wyższy niż stary model po samej korekcie startu. Wariantów nie wybierano według tych dni oceny. [Agregaty](../benchmarks/scheduled-refit-models.json).
 - Ukończono ocenę sześciu linii korytarza na trzech dniach roboczych i dwóch weekendowych, łącznie 84 904 poprawne przyjazdy. Wyeksportowano nowe tabele i figury do istniejącego sprawozdania. [Wyniki i pochodzenie](../benchmarks/scheduled-refit-corridor.json).
+
+## Dalsze przeliczenia - stan po scenariuszach
+
+- Ukończono [wspólne zakłócenia](WSPOLNE_ZAKLOCENIA_DES.md), [przerwy między kursami](ZAPAS_NA_PETLI.md), [mapę zakłóceń](M6_MAPA_ZAKLOCEN.md) i [1620 porównań wielkości zakłócenia](WRAZLIWOSC_NA_ZAKLOCENIA.md). Nowe figury i agregaty mają prefiks scheduled-refit, bez zastępowania starszych plików wynikowych.
+- Ukończono [autobus rezerwowy](../experiments/AUTOBUS_REZERWOWY.md) dla reakcji po 2, 5 i 10 min. Różnica między regułami nie jest jednoznaczna; wcześniejszy przykład zmienił kierunek wyniku po ponownym dopasowaniu.
+- Ukończono [360 przebiegów 301](PRZELICZENIE_301.md), bez arbitralnego skracania jazdy. Wykryto skrajne losowanie t-Studenta, które podnosi średnie błędy. To otwarte ograniczenie stabilności dopasowania, a nie wynik usunięty z próby.
+- Opublikowano 148 zestawów parametrów w configs/calib/scheduled-start-v2, z manifestem identycznym jak końcowa migawka rejestru. Pliki danych i badania pozostają poza Gitem.
+- Odświeżono lokalne paczki m6_city, m6_incident, m6_reserve_bus, des_179 i des_179_fit_20261027, przy zachowaniu ścieżek używanych przez sceny oraz istniejących obserwacji GPS. [Skróty eksportów miejskich](../benchmarks/scheduled-refit-unity-exports.json). Kontrolę Play, konsoli, terenu i liczników ukończono 12.11, zgodnie z manifestem eksportów.
+- Pełny eksperyment nowej linii ukończył 90 jednostek doba/powtórzenie i 1170 realizacji, z niezmienionymi trajektoriami oryginalnych kursów. [Nowe wyniki](M5_S6_NOWA_LINIA.md). Ukończono także 60 miejskich przebiegów z kontrolą obiegów między liniami; jedyną parą z wynikiem we wszystkich trzech dobach była 229-310, z małą różnicą korelacji +0,0022. [Agregaty](../benchmarks/scheduled-refit-city-blocks.json).
+- Po dodaniu ochrony wersji wejść scenariuszy przeszło 957 testów projektu (150,53 s). Nowe testy najpierw odtworzyły brak zachowania wersji w eksporcie i brak jawnego kontekstu modelu; po poprawkach przeszły. Ruff src/tests jest czysty.
+
+Skrajne losowanie 301 wymaga kontroli przed końcowym przyjęciem parametrów. Średnia przyjazdów z ustalonego zestawu ziaren nie jest pełną oceną stabilności Monte Carlo. Starsze skany M5 i historyczna diagnoza startów pozostają jawnie oznaczone; nie podmieniamy ich liczb bez odtworzenia odpowiadającego protokołu.
+
+## Odbiór końcowy bieżącego przeliczenia - 12.11.2026
+
+- Niezależny przegląd wykrył niejawne włączanie nowej reguły przy historycznych wejściach scenariuszy i niepełny skrót kodu nowych ewaluatorów. Dodano jawne kontrole kontekstu i pełny skrót źródeł; regresje najpierw odtworzyły błędy, następnie przeszły. Oceny korelacji i 301 ponowiono w katalogach v2, z identycznymi wynikami liczbowymi.
+- Zachowano pełny planowy postój początkowy również w silnikach szybkich i SimPy. Test porównujący sześć silników najpierw wykazał trzy błędy. Audyt 45 migawek planu nie znalazł niezerowego początkowego postoju, więc poprawka nie zmienia ukończonych dopasowań i wyników. [Audyt](../benchmarks/scheduled-refit-initial-dwell.json).
+- Pełny zestaw Python: 958/958 testów (216,71 s). Ruff i formatowanie kodu oraz zmienionych testów poprawne. Unity EditMode: 237/237. Ochrona scenariuszy akceptuje pary nowego wariantu i odrzuca pary mieszane lub nieznane wersje.
+- W Play sprawdzono BusReplayComparisonCity, BusReplayCityIncident, BusReplayReserveBus, BusReplayComparison179, BusReplayComparison179Calibrated i BusReplayNowaLinia: dane nowego modelu, postęp klatek, brak pominiętych wierszy i błędów konsoli. W scenach z kilkoma wariantami przełączenie zachowuje czas. Edytor pozostawiono na BusReplayCity, poza Play.
+- Odłożona drobna uwaga przeglądu: identyfikatory par pokazów incydentu i rezerwy nie zawierają dokładnego SHA rejestru. Bieżące pliki są powiązane z konkretnym rejestrem przez zewnętrzny manifest eksportów; przyszłe podmienianie pojedynczych plików wymaga zachowania tej kontroli.
+
+Starsze skany M5, profile wrażliwości parametrów i pełne zestawienie metryk leave-line-out nie zostały tutaj odtworzone. Mają oznaczenie historii albo otwartego etapu; nie są podstawą nowych wniosków. Dalsza kontrola stabilności ogona oraz końcowe zamrożenie danych pozostają osobnymi zadaniami.

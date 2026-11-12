@@ -1,0 +1,63 @@
+{
+  "model_revision": "chronological-v1-scheduled-start-v2",
+  "registry_sha256": "d6c4a70a8e82c3c981ea02490c5681eaa3628e120af29fa27b5783c97ac135ae",
+  "files": {
+    "unity/Assets/StreamingAssets/data/m6_city/city-m6-replay.jsonl": "c5b380434d5dc06be18812e3d643f0c3562d0ed1d1daab925ef676b3d24231a7",
+    "unity/Assets/StreamingAssets/data/m6_city/city-m6-replay.meta.json": "68e32d62c8e8385bee89a51b5dd1701cb169d4bb09e60865f889929bca473545",
+    "unity/Assets/StreamingAssets/data/m6_incident/control.jsonl": "80729adcfe98cff2014ae5baa8635fab9a6e4a967d7e63048c0d1b9ee36ad2a9",
+    "unity/Assets/StreamingAssets/data/m6_incident/incident.meta.json": "6a296c1b5ec418f2d6498ce491c549526f6d714fc4ebf405cdca2d7037277084",
+    "unity/Assets/StreamingAssets/data/m6_incident/control.meta.json": "db16055e3d49154394cd802c15f78a5deba8fdd683160762a5c7e6080088a5b7",
+    "unity/Assets/StreamingAssets/data/m6_incident/incident.jsonl": "29f89c0a6a2b5ff9e46c8bce4a5daa7be382840c02f5554904e6dba3eec10027",
+    "unity/Assets/StreamingAssets/data/m6_incident/network.json": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/control.jsonl": "d5bc118ad2ab57cac2f2ef59fd36e310535613e4b09f9785b64c964a7f7e396a",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/delay.jsonl": "c6a40273c2dd8a581d2bec471d0770b000d3b7724eaceecca201c039e51200af",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/departures.json": "c3ee07e399f9687a81052d9969f7e876991b19ec785caa42dbd09e45e80ab874",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/control.meta.json": "4b1546148ccacf19cda96035b50cbdc96f799ff1b14fc3549105d5fa0b060a9a",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/delay.meta.json": "a19eb48fa846aff5a177d1d8c7208d91219fa9f5a98381b5dacb19784d273cc1",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/gap.jsonl": "5ea2d07bb1fecb449d6caaf04a14b89af26dbcd9251c6322b36534cdec3f43f8",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/gap.meta.json": "ea103e63e2251377d45778ccf2168bb59c21d9218f9f6d7e83af540f1905ea8e",
+    "unity/Assets/StreamingAssets/data/m6_reserve_bus/network.json": "c1e1de4a7de10cd2967f81ea3187718552e16f7134b28385b73f4dfb9d0986ef",
+    "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_demo_base_simpy_s0_replay_179.jsonl": "23dc8a4e51a7a09fd494eaef65979a9839dd378f5da69d94f0e0f443f0af949b",
+    "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_demo_base_simpy_s0_replay_179.meta.json": "51ec94edab25fead44e2dc73c91144d516982d3085d037687fa41bed118610d1",
+    "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_demo_plus120_simpy_s0_replay_179.jsonl": "60d9b1681b66e52547dacfd132ec2018350beed0da18208d9f532d4578ba1827",
+    "unity/Assets/StreamingAssets/data/des_179/2026-10-14_179_demo_plus120_simpy_s0_replay_179.meta.json": "16737a4592479891fd307bf77b67af29b34d2ae339205141f79a26f8b7f9264a",
+    "unity/Assets/StreamingAssets/data/des_179/network.json": "ea1dafde46aa3273eb6babe700e0abdf82b5f68b2e40aedebf1a2491e6fe7170",
+    "unity/Assets/StreamingAssets/data/des_179/obs_179.jsonl": "d686e95fe1b301435d4d5de1a2d3dc0d0fff1418f8048a9c49bb886a4c0ee11e",
+    "unity/Assets/StreamingAssets/data/des_179/obs_179.meta.json": "cfbe31ba4f71fffd156eaae42d50b8a186e322ef07822642280eac6c7ba80035",
+    "unity/Assets/StreamingAssets/data/des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl": "02fc0f4365d772773ec9a3e193019bfd1bd8821664d070278960e44be109989f",
+    "unity/Assets/StreamingAssets/data/des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.meta.json": "33e1f2c8e1b3ffeaaa01628953094f786ea1d432fcbf5915ee4248b7d7933ede",
+    "unity/Assets/StreamingAssets/data/des_179_fit_20261027/network.json": "0dad390123d4ae06247f4fd8178da8ccad6068b407c344c9107bc3fb210b271f",
+    "unity/Assets/StreamingAssets/data/des_179_fit_20261027/obs_179.jsonl": "f67e9635a394b90a01dabd51502cc96d3ea0086f42b114b4692f5eefcd543e47",
+    "unity/Assets/StreamingAssets/data/des_179_fit_20261027/obs_179.meta.json": "d5439b29fe5c68decb7ff69e46d53cfa03284de7ae7299e02817ee74b3eae005",
+    "unity/Assets/StreamingAssets/data/s6_hypothetical/network.json": "9b22ba56f7b5ab4d8382c15acf9ab536dd60ed1cdc213beee1c99aa6a6b8638d",
+    "unity/Assets/StreamingAssets/data/s6_hypothetical/s6_1200.jsonl": "40760d968978e1b70ec0216b265a324a860307d09679b664c348f1a731c341eb",
+    "unity/Assets/StreamingAssets/data/s6_hypothetical/s6_1200.meta.json": "3e0f4cc4c1075c5174e57fc3e2b5168d33c4c1940a6ceb37c5723ce441cc0c95",
+    "unity/Assets/StreamingAssets/data/s6_hypothetical/s6_900.jsonl": "41729d7bfafff3958cb77f2154e5836652fd48c0763e72d4221aca4bdfe8ebb4",
+    "unity/Assets/StreamingAssets/data/s6_hypothetical/s6_900.meta.json": "652129aff3fed205a7181e290118068f1ca95abc4f84020ee2633f612fbf7b64"
+  },
+  "gps_unchanged_sha256": "f487efbb697d4888a34c54c7fe877b03f28d869ba8a8e9cac7b57eddee2921fb",
+  "accepted_city_trips": 10292,
+  "city_early_starts": 0,
+  "editor_play_verified": true,
+  "verified_scenes": [
+    "BusReplayComparisonCity",
+    "BusReplayCityIncident",
+    "BusReplayReserveBus",
+    "BusReplayComparison179",
+    "BusReplayComparison179Calibrated",
+    "BusReplayNowaLinia"
+  ],
+  "scenario_switching_preserves_time": true,
+  "unity_edit_mode_tests": {
+    "passed": 237,
+    "total": 237
+  },
+  "scenario_validation_source_sha256": "84cc17cd7e282705f60de503a8f71d38f4d207e63c2d8b1402ace5f2398b7397",
+  "verification_date": "2026-11-12",
+  "standalone_des_scenes": "Shared exported assets checked; no separate Play run for BusReplayDes179 or BusReplayDesCity.",
+  "restored_editor_scene": "BusReplayCity",
+  "python_tests": {
+    "passed": 958,
+    "total": 958
+  }
+}

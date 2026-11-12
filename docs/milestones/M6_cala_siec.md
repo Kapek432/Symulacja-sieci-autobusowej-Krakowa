@@ -86,4 +86,9 @@ Dotychczasowe wyniki i zaznaczone wyżej zadania dokumentują wcześniejszy wari
 - [x] Oddzielić efekt samej reguły startu od refitu: 100 sparowanych przebiegów na pięciu dniach, MAE 320,8 -> 307,5 s przy niezmienionych parametrach, z kontrolą niepewności i osobnym wykresem.
 - [x] Ponownie dopasować pozostałe linie i opublikować spójny rejestr z coverage: 148 dopasowań, 99,94% poprawnych przyjazdów treningowych, bez nieudanych fitów.
 - [x] Ocenić nowy rejestr na tych samych pięciu odłożonych dobach i odtworzyć walidację korytarza; opublikować nowe porównanie modeli oraz tabele i figury.
-- [ ] Ponowić walidację, scenariusze i eksporty do Unity; zastąpić historyczne liczby w materiale na spotkanie i sprawozdaniu.
+- [x] Ponowić walidację, aktywne scenariusze i eksporty do Unity; zastąpić historyczne liczby w materiale na spotkanie i sprawozdaniu.
+
+- [x] Przeliczyć korelacje, przenoszenie między kursami, sześć lokalizacji, trzy dawki, autobus rezerwowy i 301; opublikować aktualne agregaty, figury i ograniczenie skrajnych losowań.
+- [x] Opublikować pełny rejestr nowych parametrów i odświeżyć lokalne eksporty miejskie oraz oba pokazy 179.
+- [x] Dokończyć pełny DES nowej linii i ocenę między liniami; zweryfikować nowe paczki w Play i ponownie sprawdzić liczniki.
+- [ ] Przed końcowym przyjęciem kalibracji ocenić stabilność względem skrajnych losowań t-Studenta ujawnionych na 301.
