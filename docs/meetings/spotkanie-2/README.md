@@ -1,7 +1,5 @@
 # Symulacja sieci autobusowej Krakowa
 
-**Wyniki po ponownym dopasowaniu DES.** Porównania modeli, zakłócenia, nową linię, rezerwę i przykład 301 przeliczono z czekaniem do rozkładowego początku kursu. Sceny porównawcze i liczniki sprawdzono w Unity. Ranking GPS i rozkładowe porównanie podróży do Areny pozostają niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
-
 ## Drugie spotkanie projektowe - 13 listopada 2026 r.
 
 Na poprzednim spotkaniu pokazaliśmy model propagacji opóźnień i porównanie obserwacji z symulacją na linii 179. Od tego czasu uruchomiliśmy model dla całej sieci autobusowej, porównaliśmy skutki incydentów w sześciu lokalizacjach i sprawdziliśmy pomysł nowej linii przez Miasteczko Studenckie AGH do TAURON Areny.
@@ -31,13 +29,13 @@ Na sześciu liniach porównaliśmy pięć wariantów wyznaczania czasów przyjaz
 | 174 | 347,08 | 289,53 | **285,77** | 287,78 | 307,34 |
 | 179 | 272,20 | 195,87 | **192,99** | 221,88 | 326,13 |
 
-Na czterech z sześciu linii najmniejszy błąd miał AR. Na liniach **174 i 179** najniższy wynik uzyskał **DES bez wspólnych zakłóceń**: odpowiednio **285,77 s i 192,99 s**. Różnice względem pełnego DES wyniosły około 3,76 s i 2,88 s. Są to wartości RMSE średniej prognozy z powtórzeń; niższy wynik punktowy nie rozstrzyga sam o trwałej przewadze modelu.
+Na czterech z sześciu linii najmniejszy błąd miał AR. Na liniach **174 i 179** najniższy wynik uzyskał **DES bez wspólnych zakłóceń**: odpowiednio **285,77 s i 192,99 s**. Różnice względem pełnego DES wyniosły około 3,76 s i 2,88 s.
 
-Na korytarzu pełny DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Na 179 RMSE spadł o 76 s (28%). Wyniki uwzględniają nowe czekanie na początku kursu.
+Na korytarzu pełny DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Na 179 RMSE spadł o 76 s (28%).
 
 ### Porównanie całej sieci
 
-Porównaliśmy modele na **704 844 przyjazdach z GPS** na 151 liniach z 28-30 października i 3-4 listopada 2026 r. Po poprawieniu reguły startu ponownie dopasowaliśmy DES: każdy kurs zaczyna się najwcześniej o czasie rozkładowym. Sprawdziliśmy też wynik po wyłączeniu zakłóceń wspólnych dla autobusów na tym samym odcinku.
+Porównaliśmy modele na **704 844 przyjazdach z GPS** na 151 liniach z 28-30 października i 3-4 listopada 2026 r. Sprawdziliśmy też wynik po wyłączeniu zakłóceń wspólnych dla autobusów na tym samym odcinku.
 
 | Wariant | MAE względem GPS [s] | RMSE względem GPS [s] | 90. percentyl odchylenia od planu [s] |
 | --- | ---: | ---: | ---: |
@@ -56,7 +54,7 @@ Porównanie dotyczy pięciu dób i dziesięciu ustalonych losowań na dobę. Dod
 
 ![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
 
-**Czy model działa też na innych liniach?** Na sześciu dodatkowych liniach oceniliśmy prognozy zapisane przed ich indywidualnym dopasowaniem. DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Późniejsze lokalne dopasowanie poprawiło wynik czterech, ale pogorszyło dwóch. Większa liczba parametrów nie daje więc automatycznie dokładniejszych przyjazdów. Porównanie obejmuje te same trzy dni i trzy losowania. [Wyniki przenoszenia modelu](../../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md).
+**Czy model działa też na innych liniach?** Na sześciu dodatkowych liniach oceniliśmy prognozy zapisane przed ich indywidualnym dopasowaniem. DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Późniejsze lokalne dopasowanie poprawiło wynik czterech, ale pogorszyło dwóch. Większa liczba parametrów nie daje więc automatycznie dokładniejszych przyjazdów. Porównanie obejmuje te same trzy dni i trzy losowania.
 
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 
@@ -115,7 +113,7 @@ Poniższe wykresy pokazują jeden dzień, **6 października 2026 r.**, i jeden k
 
 ![Średni czas marszu, czekania i jazdy w każdym wariancie](../../figures/s83/studio-arena-skladniki-czasu.png)
 
-**Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu. [Przebieg podróży i rozbicie czasu](../../audits/S83_WYNIKI.md#przykład-podróży)
+**Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu
 
 Dodatkowe wykresy pokazują czas oczekiwania przy różnej częstotliwości nowej linii oraz jego zmianę na wspólnych fragmentach tras.
 
@@ -142,10 +140,6 @@ Dla linii 301 sprawdziliśmy, czy dodatkowy zapas między kursami poprawi punktu
 
 Po przesunięciu rozkładu średnie spóźnienie względem nowego planu zmalało o około 11 s, ale autobusy przyjeżdżały średnio o 4 min 10 s później niż bez zmiany. Lepsza punktualność względem przesuniętego planu nie oznacza wcześniejszego dojazdu. Obie miary obejmują kursy linii 301 w całej dobie.
 
-**Ten wynik wymaga ostrożności.** W jednym z 30 powtórzeń model wylosował na pojedynczym odcinku dodatkowe ponad 41 godzin jazdy. Ten skrajny przypadek znacznie podnosi średnie; nie usuwaliśmy go z wyników. Pokazuje ograniczenie obecnego rozkładu losowych zakłóceń, które trzeba sprawdzić przed przyjęciem końcowych parametrów. [Wyniki i diagnoza](../../results/PRZELICZENIE_301.md).
-
-### Co poprawiliśmy w modelu?
-
-Każdy kurs DES zaczyna się teraz najwcześniej o godzinie rozkładowej. Jeśli autobus jest spóźniony, nadal musi najpierw skończyć poprzedni kurs i odbyć wymagany postój. Reguła dotyczy początku kursu; na przystankach pośrednich nie dodaliśmy czekania do rozkładu. Po tej korekcie ponownie dopasowaliśmy parametry i przeliczyliśmy prezentowane eksperymenty.
+**Ten wynik wymaga ostrożności.** W jednym z 30 powtórzeń model wylosował na pojedynczym odcinku dodatkowe ponad 41 godzin jazdy. Ten skrajny przypadek znacznie podnosi średnie; nie usuwaliśmy go z wyników. Pokazuje ograniczenie obecnego rozkładu losowych zakłóceń, które trzeba sprawdzić przed przyjęciem końcowych parametrów.
 
 Po zamrożeniu końcowego zestawu danych powtórzymy dopasowanie i eksperymenty na spójnie wybranych dniach. Zaktualizujemy wtedy wyniki, tabele i wykresy w materiale oraz sprawozdaniu.
