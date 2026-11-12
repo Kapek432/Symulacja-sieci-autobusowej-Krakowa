@@ -33,6 +33,24 @@ Zasady:
 
 
 
+## 2026-11-12 - przykłady linii po podsumowaniu całej sieci
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `c0017f46`; `(docs) uporządkuj porównanie modeli w materiale spotkania`.
+
+Zrobione:
+- Przeniesiono tabelę sześciu linii za podsumowanie wyników całej sieci i liczby zwycięstw modeli. Wprowadzenie opisuje całe porównanie, a tabela jest przykładem wyników poszczególnych linii.
+- Wiersze tabeli i komentarz oparto na tej samej pięciodniowej ocenie co podsumowanie, korzystając z `docs/benchmarks/scheduled-refit-models-routes.csv`. Osobno wskazano daty oceny przenoszenia modelu na inne linie.
+
+Decyzje:
+- Przykłady i zliczenie zwycięstw odnoszą się do wspólnej próby z 28-30 października i 3-4 listopada 2026 r. Kryterium to RMSE przyjazdu względem GPS.
+
+Sprawdzone:
+- Sześć wierszy wygenerowano z kolumny `rmse_s` dla pięciu modeli; minima oznaczono na podstawie niezaokrąglonych wartości. W przykładach AR wygrywa na trzech liniach i DES bez wspólnych zakłóceń na trzech. Sprawdzono kolejność sekcji oraz `git diff --check`.
+
+Otwarte / dalej:
+- Ponowienie wyników po końcowym zamrożeniu danych.
+
 ## 2026-11-12 - liczba linii z najlepszym wynikiem modeli
 
 **Kto:** Kacper Lipiec
