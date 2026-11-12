@@ -10,28 +10,24 @@ Po próbie na linii 179 chcieliśmy sprawdzić, jak model odtwarza ruch autobus�
 
 Symulacja zdarzeń dyskretnych (DES) objęła dobę obsługi 6 listopada 2026 r., **158 linii i 10 292 kursy** w 572 obiegach pojazdów. Obieg łączy kolejne kursy zaplanowane dla tego samego pojazdu. Dzięki temu model może przenieść opóźnienie z końca jednego kursu na początek następnego. W scenie miejskiej koła oznaczają obserwacje GPS, a romby pozycje z symulacji. Obie warstwy mają wspólny zegar.
 
+Indywidualne parametry dopasowaliśmy dla **148 linii**. Każde indywidualne dopasowanie obejmuje **8 parametrów**:
+
+- **Dryf w szczycie porannym [s/min]** - przeciętny przyrost lub spadek opóźnienia na minutę planowej jazdy rano.
+- **Dryf w szczycie popołudniowym [s/min]** - taki sam składnik dla przejazdów w szczycie popołudniowym.
+- **Dryf poza szczytem [s/min]** - taki sam składnik dla pozostałych godzin.
+- **Skala szumu [s]** - określa rozmiar losowych zakłóceń czasu przejazdu pojedynczego odcinka.
+- **Stopnie swobody rozkładu szumu** - wpływają na częstość bardzo dużych zakłóceń; mniejsza wartość oznacza częstsze skrajne losowania.
+- **Minimalny postój między kursami [s]** - czas, który model rezerwuje po zakończeniu kursu, zanim pojazd może rozpocząć następny.
+- **Średnia losowej poprawki odjazdu [s]** - środek rozkładu poprawki używanej przy wyznaczaniu początku kursu.
+- **Zmienność losowej poprawki odjazdu [s]** - odchylenie standardowe tej poprawki; większa wartość oznacza większy rozrzut losowań.
+
 Przykładowo o 11:58:04 Unity pokazało **322 autobusy na podstawie GPS i 480 w symulacji (DES)**. Większość różnicy dotyczyła postojów między kursami. Jeśli autobus kończy jeden kurs i zaczyna następny na tym samym przystanku, symulacja pokazuje go tam przez całą przerwę. W GPS widzimy go tylko wtedy, gdy mamy wystarczające dane o jego położeniu, a postój rozpoznajemy na podstawie pozycji i rozkładu. Po pominięciu autobusów oznaczonych jako stojące między kursami w obu warstwach zostało **250 w GPS i 254 w DES**.
 
 Czasy jazdy sprawdziliśmy osobno. Porównaliśmy przejazdy między tymi samymi przystankami w tych samych kursach. W **123 450 takich porównaniach** mediana różnicy wyniosła **+13,5 s**. W około połowie porównań przejazd w symulacji trwał przynajmniej o tyle dłużej niż w obserwacjach.
 
 ## 2. Jak dokładnie DES, rozkład i pozostałe modele odtwarzają przyjazdy?
 
-Na sześciu liniach porównaliśmy pięć wariantów wyznaczania czasów przyjazdu: pełny DES, DES bez zakłóceń wspólnych dla autobusów na tym samym odcinku, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Wszystkie warianty oceniliśmy na tych samych przyjazdach z GPS z 6, 8 i 14 października 2026 r.
-
-**Błąd czasu przyjazdu względem GPS (RMSE w sekundach).** Pogrubiono najniższy wynik dla każdej linii.
-
-| Linia | Rozkład | Pełny DES | DES bez wspólnych zakłóceń | AR | Model empiryczny |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 124 | 240,70 | 251,02 | 246,18 | **193,80** | 324,88 |
-| 144 | 325,93 | 247,73 | 249,31 | **228,83** | 399,74 |
-| 169 | 309,18 | 233,07 | 231,69 | **188,79** | 337,12 |
-| 173 | 437,38 | 418,11 | 413,13 | **294,46** | 446,46 |
-| 174 | 347,08 | 289,53 | **285,77** | 287,78 | 307,34 |
-| 179 | 272,20 | 195,87 | **192,99** | 221,88 | 326,13 |
-
-Na czterech z sześciu linii najmniejszy błąd miał AR. Na liniach **174 i 179** najniższy wynik uzyskał **DES bez wspólnych zakłóceń**: odpowiednio **285,77 s i 192,99 s**. Różnice względem pełnego DES wyniosły około 3,76 s i 2,88 s.
-
-Na korytarzu pełny DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Na 179 RMSE spadł o 76 s (28%).
+Porównaliśmy pięć sposobów wyznaczania czasów przyjazdu: pełny DES, DES bez zakłóceń wspólnych dla autobusów na tym samym odcinku, godziny z rozkładu, model autoregresyjny (AR), który uwzględnia wcześniejsze opóźnienie na trasie, oraz model empiryczny, który losuje zmiany opóźnień z danych kalibracyjnych. Sprawdziliśmy zarówno wynik dla całej sieci, jak i to, który model był najdokładniejszy na poszczególnych liniach.
 
 ### Porównanie całej sieci
 
@@ -52,9 +48,38 @@ Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (298,7 s)**
 
 Porównanie dotyczy pięciu dób i dziesięciu ustalonych losowań na dobę. Dodatkowa analiza 301 na większej liczbie losowań ujawniła skrajne wartości z ciężkiego ogona modelu; stabilność wyników wymaga dalszej kontroli przed końcowym przyjęciem parametrów.
 
+**Na ilu liniach dany model był najlepszy?** Spośród 148 linii z indywidualnymi parametrami **145 ma wyniki w tych pięciu dniach oceny**. Dla każdej z nich wskazaliśmy model z najmniejszym RMSE przyjazdu względem GPS. Linie 156, 176 i 210 nie mają wyników w tej próbie i nie wchodzą do zliczenia.
+
+W porównaniu tylko trzech modeli **DES bez wspólnych zakłóceń wygrał na 98 liniach, AR na 43, a pełny DES na 4**. Po uwzględnieniu również rozkładu i modelu empirycznego wyniki są następujące:
+
+| Model | Liczba linii z najniższym RMSE |
+| --- | ---: |
+| DES bez wspólnych zakłóceń | 61 |
+| Rozkład | 48 |
+| AR | 30 |
+| Model empiryczny | 4 |
+| Pełny DES | 2 |
+
+Najczęściej najmniejszy błąd miał DES bez wspólnych zakłóceń, ale na 48 liniach najlepszy był sam rozkład.
+
 ![Błędy przyjazdów względem GPS i duże odchylenia od planu według modelu](../../figures/m6/scheduled-refit-models.png)
 
-**Czy model działa też na innych liniach?** Na sześciu dodatkowych liniach oceniliśmy prognozy zapisane przed ich indywidualnym dopasowaniem. DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Późniejsze lokalne dopasowanie poprawiło wynik czterech, ale pogorszyło dwóch. Większa liczba parametrów nie daje więc automatycznie dokładniejszych przyjazdów. Porównanie obejmuje te same trzy dni i trzy losowania.
+### Przykłady wyników dla poszczególnych linii
+
+Poniżej pokazujemy sześć linii jako przykłady szczegółowych wyników tej samej oceny z 28-30 października i 3-4 listopada 2026 r. Wartości oznaczają **RMSE czasu przyjazdu względem GPS w sekundach**. W obrębie każdej linii wszystkie modele oceniono na tych samych przyjazdach. Pogrubiono najniższy wynik w wierszu.
+
+| Linia | Rozkład | Pełny DES | DES bez wspólnych zakłóceń | AR | Model empiryczny |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 124 | 1022,58 | 1033,46 | 1028,51 | **1016,66** | 1104,19 |
+| 144 | 430,69 | 362,07 | **351,94** | 366,72 | 531,51 |
+| 169 | 457,75 | 428,41 | 414,81 | **370,13** | 508,21 |
+| 173 | 794,97 | 859,94 | 854,17 | **745,17** | 826,21 |
+| 174 | 909,70 | 837,35 | **829,13** | 898,24 | 941,05 |
+| 179 | 478,80 | 414,25 | **405,01** | 494,56 | 575,30 |
+
+W tych przykładach AR miał najniższy RMSE na liniach **124, 169 i 173**, a DES bez wspólnych zakłóceń na **144, 174 i 179**. Na linii 179 ten wariant uzyskał **405,01 s**, wobec **478,80 s** dla rozkładu. Przykłady pokazują różnice między liniami; podsumowanie 145 linii powyżej opisuje szerszą próbę.
+
+**Czy model działa też na innych liniach?** Na sześciu dodatkowych liniach oceniliśmy prognozy zapisane przed ich indywidualnym dopasowaniem. DES miał mniejszy błąd niż rozkład na pięciu z sześciu linii. Późniejsze lokalne dopasowanie poprawiło wynik czterech, ale pogorszyło dwóch. Większa liczba parametrów nie daje więc automatycznie dokładniejszych przyjazdów. To osobna ocena z 6, 8 i 14 października 2026 r., z trzema losowaniami.
 
 ## 3. Gdzie lokalne zakłócenie przenosi się na dalsze kursy
 

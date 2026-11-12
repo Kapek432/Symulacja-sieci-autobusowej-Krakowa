@@ -33,6 +33,41 @@ Zasady:
 
 
 
+## 2026-11-12 - przykłady linii po podsumowaniu całej sieci
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `c0017f46`; `(docs) uporządkuj porównanie modeli w materiale spotkania`.
+
+Zrobione:
+- Przeniesiono tabelę sześciu linii za podsumowanie wyników całej sieci i liczby zwycięstw modeli. Wprowadzenie opisuje całe porównanie, a tabela jest przykładem wyników poszczególnych linii.
+- Wiersze tabeli i komentarz oparto na tej samej pięciodniowej ocenie co podsumowanie, korzystając z `docs/benchmarks/scheduled-refit-models-routes.csv`. Osobno wskazano daty oceny przenoszenia modelu na inne linie.
+
+Decyzje:
+- Przykłady i zliczenie zwycięstw odnoszą się do wspólnej próby z 28-30 października i 3-4 listopada 2026 r. Kryterium to RMSE przyjazdu względem GPS.
+
+Sprawdzone:
+- Sześć wierszy wygenerowano z kolumny `rmse_s` dla pięciu modeli; minima oznaczono na podstawie niezaokrąglonych wartości. W przykładach AR wygrywa na trzech liniach i DES bez wspólnych zakłóceń na trzech. Sprawdzono kolejność sekcji oraz `git diff --check`.
+
+Otwarte / dalej:
+- Ponowienie wyników po końcowym zamrożeniu danych.
+
+## 2026-11-12 - liczba linii z najlepszym wynikiem modeli
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `1928935e`; `(docs) dodaj liczbę zwycięstw modeli na liniach`.
+
+Zrobione:
+- Uzupełniono materiał spotkania o liczbę linii z najniższym RMSE, osobno dla trzech modeli i pełnego zestawu pięciu modeli odniesienia.
+
+Decyzje:
+- Zliczenie obejmuje 145 indywidualnie dopasowanych linii obecnych w ocenie z 28-30 października i 3-4 listopada 2026 r. Linie 156, 176 i 210 nie mają wyników w tej próbie. Kryterium dotyczy dokładności przyjazdu, nie odtworzenia wszystkich mechanizmów ruchu.
+
+Sprawdzone:
+- Zliczono minima `rmse_s` według linii w `docs/benchmarks/scheduled-refit-models-routes.csv`, ograniczając próbę do `accepted_routes` z JSON tej samej oceny. Dla trzech modeli: 98, 43 i 4; dla pięciu: 61, 48, 30, 4 i 2. Sumy obu zestawień wynoszą 145, bez remisów. Kontrola `git diff --check` poprawna.
+
+Otwarte / dalej:
+- Zliczenie powtórzymy po końcowym zamrożeniu danych wraz z pozostałymi wynikami.
+
 ## 2026-11-12 - aktualne parametry 301 i przeliczenie zapasu
 
 **Kto:** Kacper Lipiec
