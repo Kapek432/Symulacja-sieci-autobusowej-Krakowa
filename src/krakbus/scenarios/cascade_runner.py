@@ -18,7 +18,12 @@ from krakbus.scenarios.cascade_core import prepare_trace, sample_sources, trace_
 from krakbus.scenarios.fixed_grid import grid_audit, grid_delays
 from krakbus.scenarios.protocol import read_yaml
 from krakbus.scenarios.reserve_schedule import materialize_reserve
-from krakbus.scenarios.threshold_inputs import load_design, prepare_inputs
+from krakbus.scenarios.threshold_inputs import (
+    load_design,
+    prepare_inputs,
+    scenario_reference,
+    scope_routes,
+)
 from krakbus.sim.network import select_trips
 from krakbus.validation.artifacts import completed_partition, open_run, write_partition
 
@@ -26,13 +31,16 @@ LOG = logging.getLogger(__name__)
 C4_SHA = "46db5477cb5bc86d3a8fb25dcbd6a148c03804582c13353cddbdd5d2f7be769f"
 
 
-def run_cascades(output: Path, *, mode="smoke", resume=False, smoke_reference=None):
+def run_cascades(
+    output: Path, *, mode="smoke", resume=False, smoke_reference=None, design=None
+):
     """Wykonuje odrębny etap #34 ze stałym panelem źródeł i tłem C4.
 
     Args:
         output: Nowy katalog uruchomienia #34 z tożsamością i partycjami.
         mode: audit (same panele), smoke (10 źródeł, N=1) albo full (100, N=30).
         resume: Czy sprawdzić tożsamość i pominąć ukończone partycje.
+        design: Jawny YAML nowego skanu; None zachowuje projekt historyczny.
         smoke_reference: Poprawny raport smoke wymagany przed full; ten sam kod,
             konfiguracja, panele i dane, inne wyłącznie liczebności wykonania.
 
@@ -46,7 +54,8 @@ def run_cascades(output: Path, *, mode="smoke", resume=False, smoke_reference=No
     """
     if mode not in {"audit", "smoke", "full"}:
         raise ValueError("nieobsługiwany etap kaskad")
-    raw = load_design(ROOT / "docs/experiments/M5_33_PROTOKOL.yaml")
+    design_path = Path(design or ROOT / "docs/experiments/M5_33_PROTOKOL.yaml")
+    raw = load_design(design_path)
     cfg_raw = read_yaml(DEFAULT_CONFIG)["scenarios"]
     settings = dict(cfg_raw["cascades"])
     settings.update(
@@ -61,12 +70,17 @@ def run_cascades(output: Path, *, mode="smoke", resume=False, smoke_reference=No
     settings["replications_used"] = (
         settings["replications"] if mode == "full" else settings["smoke_replications"]
     )
-    previous = ROOT / "data/processed/scenarios/m5-full-fixed-c4-v2"
-    if sha256(previous / "run.json") != C4_SHA:
-        raise ValueError("zmieniona referencja C4")
+    previous, reference_sha = scenario_reference(
+        raw, "c4", ROOT / "data/processed/scenarios/m5-full-fixed-c4-v2", C4_SHA
+    )
     c4 = json.loads((previous / "run.json").read_text())["identity"]
-    verification = json.loads((previous / "verification.json").read_text())
-    if not verification["full_n_complete"] or verification["run_sha256"] != C4_SHA:
+    verification = json.loads(
+        (previous / ("checks.json" if design else "verification.json")).read_text()
+    )
+    if (
+        not verification["full_n_complete"]
+        or verification["run_sha256"] != reference_sha
+    ):
         raise ValueError("nieukończona referencja C4")
     inputs, cfg, origins, accepted = prepare_inputs(raw)
     if inputs.fingerprints != c4["inputs"]:
@@ -78,8 +92,12 @@ def run_cascades(output: Path, *, mode="smoke", resume=False, smoke_reference=No
     for name, path in [
         ("cascade-protocol.md", ROOT / "docs/experiments/M5_34_PROTOKOL.md"),
         ("cascade-config.yaml", DEFAULT_CONFIG),
+        ("cascade-design.yaml", design_path),
         ("c4-run.json", previous / "run.json"),
-        ("c4-verification.json", previous / "verification.json"),
+        (
+            "c4-verification.json",
+            previous / ("checks.json" if design else "verification.json"),
+        ),
     ]:
         sources[name] = path
         expected[name] = sha256(path)
@@ -131,9 +149,7 @@ def run_cascades(output: Path, *, mode="smoke", resume=False, smoke_reference=No
         variants_by_day[day] = variants
         for scope in raw["scopes"]:
             active = set(net.trips.route_id.astype(str))
-            routes = sorted(
-                active if scope == "city_active_per_day" else active & set(accepted)
-            )
+            routes = scope_routes(raw, scope, active, accepted)
             panel, pop = sample_sources(
                 net,
                 variants[1.0],
@@ -367,6 +383,7 @@ def run_cascades(output: Path, *, mode="smoke", resume=False, smoke_reference=No
 def main():
     """Uruchamia audyt, smoke lub pełne pary źródłowe #34."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--design", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--mode", choices=["audit", "smoke", "full"], default="smoke")
     parser.add_argument("--resume", action="store_true")
@@ -378,6 +395,7 @@ def main():
         mode=args.mode,
         resume=args.resume,
         smoke_reference=args.smoke_reference,
+        design=args.design,
     )
 
 

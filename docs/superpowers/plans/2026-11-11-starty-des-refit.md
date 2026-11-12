@@ -60,3 +60,13 @@ Pełny DES nowej linii i porównanie obiegów między liniami zakończone. Przel
 Final: Ruling: nie usuwamy skrajnego losowania 301 ani nie dobieramy parametrów na dniach oceny - zachowujemy zamrożony protokół, a niestabilność raportujemy jako ograniczenie; koszt to duża zależność średnich od ogona rozkładu. Audyt 45 migawek potwierdził zerowy planowy postój początkowy w danych tych przeliczeń, więc poprawka kontraktu nie wymaga ponownego fitu. Zamrożone runtime poprzednich etapów pozostają źródłem ich odtworzenia.
 
 Final: minor (deferred): dokładny SHA rejestru nie jest częścią identyfikatora pary incydent/rezerwa; bieżące źródła wiąże z rejestrem manifest eksportów. Final: Ruling: historyczne skany M5 i pełne metryki leave-line-out pozostają osobno oznaczone - nie publikujemy nieprzeliczonych liczb jako nowych; koszt to brak aktualnej syntezy tych archiwalnych badań. Kontrola stabilności ogona pozostaje otwartym zadaniem naukowym.
+
+## Uzupełnienie zakresu na polecenie użytkownika - 12.11.2026
+
+- [x] Ocenić zamrożone prognozy sześciu linii leave-line-out oraz lokalne dopasowania na tych samych trzech ziarnach i tych samych obserwacjach. Bez ponownego wyboru parametrów na valid.
+- [ ] Powtórzyć pełny skan C4 N=30, kaskady N=30 i interakcje gamma N=30 po nowym dopasowaniu; nowe katalogi i jawne referencje. Zakres network27 zachowuje oryginalne 27 linii, mimo rozszerzenia rejestru do 148 dopasowań.
+- [ ] Zaktualizować aktywną syntezę i sprawozdanie, zapisać źródła i ograniczenia. Historyczne artefakty pozostają niezmienne, nowe obliczenia korzystają z nowego rejestru.
+
+Ruling: bramka C4 porównuje nowy silnik macierzowy z nowymi skalarnymi przebiegami C3 na tych samych zdarzeniach, zamiast wymagać zgodności z dawnym modelem. Zmiana czekania celowo zmienia wyniki; koszt to konieczność zapisania nowej niezależnej referencji przed pełnym N. Pełne skany zachowują dni, dawki, mnożniki, zakresy i liczby powtórzeń, więc nie dobieramy projektu do nowych wyników.
+
+Final: fixed brak przypięcia YAML kaskad - test test_cascade_resume_rejects_changed_design_before_using_old_panels odtworzył akceptację zmienionego panelu, po dodaniu źródła cascade-design.yaml wznowienie odmawia. Pełny zestaw po poprawce: 962/962 (200,09 s). Final: minor (deferred): publikator LOO sprawdza indeksy i liczebności metryk; bieżąca wspólna migawka obserwacji jest dodatkowo potwierdzona osobnym audytem SHA.

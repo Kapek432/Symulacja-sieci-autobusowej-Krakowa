@@ -102,13 +102,16 @@ def audit_interactions(net, selected, result, model, ends):
     }
 
 
-def run_bunching(output, *, mode="smoke", resume=False, smoke_reference=None):
+def run_bunching(
+    output, *, mode="smoke", resume=False, smoke_reference=None, design=None
+):
     """Wykonuje audyt, smoke N=1 albo pełną sparowaną siatkę N=30.
 
     Args:
         output: Katalog nowego artefaktu, dane poza Gitem.
         mode: audit, smoke albo full.
         resume: Wznowienie wyłącznie przy identycznej tożsamości.
+        design: Jawny YAML nowego skanu; None zachowuje projekt historyczny.
         smoke_reference: Zweryfikowany raport smoke wymagany dla full.
 
     Returns:
@@ -121,7 +124,8 @@ def run_bunching(output, *, mode="smoke", resume=False, smoke_reference=None):
     if mode not in {"audit", "smoke", "full"}:
         raise ValueError("nieobsługiwany etap zbijania")
     output = Path(output)
-    raw = load_design(ROOT / "docs/experiments/M5_33_PROTOKOL.yaml")
+    design = Path(design or ROOT / "docs/experiments/M5_33_PROTOKOL.yaml")
+    raw = load_design(design)
     config = read_yaml(DEFAULT_CONFIG)
     settings = dict(config["scenarios"]["bunching"])
     for key in ["bootstrap_resamples", "confidence"]:
@@ -163,6 +167,7 @@ def run_bunching(output, *, mode="smoke", resume=False, smoke_reference=None):
         "origins": {r: origins[r] for r in settings["routes"]},
         "protocol_sha256": sha256(ROOT / "docs/experiments/M5_35_PROTOKOL.md"),
         "config_sha256": sha256(DEFAULT_CONFIG),
+        "design_sha256": sha256(design),
         "code": {
             str(p.relative_to(ROOT)): sha256(p)
             for p in sorted((ROOT / "src/krakbus").rglob("*.py"))
@@ -184,6 +189,7 @@ def run_bunching(output, *, mode="smoke", resume=False, smoke_reference=None):
             "origins",
             "protocol_sha256",
             "config_sha256",
+            "design_sha256",
             "code",
             "days",
             "libraries",
@@ -202,7 +208,7 @@ def run_bunching(output, *, mode="smoke", resume=False, smoke_reference=None):
         sources = {
             "config.yaml": DEFAULT_CONFIG,
             "protocol.md": ROOT / "docs/experiments/M5_35_PROTOKOL.md",
-            "design.yaml": ROOT / "docs/experiments/M5_33_PROTOKOL.yaml",
+            "design.yaml": design,
         }
         for name, spec in raw["model"].items():
             if isinstance(spec, dict) and "path" in spec:
@@ -384,6 +390,7 @@ def run_bunching(output, *, mode="smoke", resume=False, smoke_reference=None):
 def main():
     """Uruchamia etap eksperymentu #35 ze sprawdzanym wznowieniem."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--design", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mode", choices=["audit", "smoke", "full"], default="smoke")
     parser.add_argument("--resume", action="store_true")
@@ -395,6 +402,7 @@ def main():
         mode=args.mode,
         resume=args.resume,
         smoke_reference=args.smoke_reference,
+        design=args.design,
     )
 
 

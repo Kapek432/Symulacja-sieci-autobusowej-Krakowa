@@ -33,6 +33,26 @@ Zasady:
 
 
 
+## 2026-11-12 - uruchomienie zaległych skanów na nowym modelu
+
+**Kto:** Kacper Lipiec
+**Commity:** `ecb6f192`; kontynuacja `(feat) ponawiaj pełne skany na nowym rejestrze DES`.
+
+Zrobione:
+- Dodano jawny nowy projekt skanów, nowe referencje C3/C4 z SHA i wybór projektu w runnerach kaskad oraz interakcji. Zachowano dni, dawki, mnożniki, liczby powtórzeń i historyczny panel 27 linii, niezależnie od rozmiaru nowego rejestru.
+- Dodano powtarzalny sterownik obliczeń. Trwa niezależna referencja skalarna, na której nowy pełny skan macierzowy musi potwierdzić zgodność. Osobno ukończono smoke interakcji i uruchomiono pełne 30 powtórzeń dla trzech dób.
+
+Decyzje:
+- Nie porównujemy nowego modelu ze starymi trajektoriami jako bramką zgodności silników. Powstaje nowa referencja skalarna z tych samych kluczy zdarzeń i nowych parametrów. Runtime referencji oraz interakcji zachowano do odtworzenia dokładnie tych obliczeń.
+- Historyczne katalogi i modele pozostają niezmienne. Po zmianie kodu lub projektu wznowienie może korzystać wyłącznie z zgodnej wersji runtime.
+
+Sprawdzone:
+- Trzy nowe regresje projektu/modelu/referencji najpierw zawiodły, następnie przeszły. Niezależny przegląd wykrył brak SHA przekazanego projektu kaskad; osobny test odtworzył akceptację zmienionego zakresu, po poprawce wznowienie go odrzuca.
+- Pełny zestaw po poprawce: 962/962 testy (200,09 s). Ruff src/tests i formatowanie produkcji oraz zmienionego testu są czyste. [Plan i stan](superpowers/plans/2026-11-11-starty-des-refit.md).
+
+Otwarte / dalej:
+- Pełne obliczenia C4, kaskad i interakcji oraz ich nowe raporty pozostają w toku. Drobna uwaga publikatora leave-line-out dotyczy mocniejszej ogólnej kontroli wspólnego wsparcia; oba bieżące runy korzystają z tej samej migawki.
+
 ## 2026-11-12 - ponowna ocena przenoszenia modelu na inne linie
 
 **Kto:** Kacper Lipiec

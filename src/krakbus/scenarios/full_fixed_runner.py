@@ -19,7 +19,12 @@ from krakbus.scenarios.protocol import SegmentShock, replication_seeds
 from krakbus.scenarios.reserve_schedule import materialize_reserve
 from krakbus.scenarios.shock_metrics import descendants
 from krakbus.scenarios.shocks import shock_exposure
-from krakbus.scenarios.threshold_inputs import load_design, prepare_inputs
+from krakbus.scenarios.threshold_inputs import (
+    load_design,
+    prepare_inputs,
+    scenario_reference,
+    scope_routes,
+)
 from krakbus.sim.model import base_increments
 from krakbus.sim.network import select_trips
 from krakbus.sim.noise import draw_noise
@@ -34,7 +39,8 @@ def run_full(design: Path, output: Path, *, resume=False, gate_only=False):
     """Wykonuje pełną siatkę C4 po zgodności pierwszych trzech replikacji z C3.
 
     Args:
-        design: Historyczny YAML z N=30 i pełną siatką A=0/60/120/300/600 s.
+        design: YAML z N=30 i pełną siatką A=0/60/120/300/600 s; nowa wersja
+            przypina referencję skalarną przez references.c3.
         output: Nowy katalog C4, różny od C3 i poprzednich smoke.
         resume: Czy sprawdzić tożsamość i ominąć ukończone partycje.
         gate_only: Czy zakończyć po zgodności pierwszych trzech replikacji z C3.
@@ -51,12 +57,14 @@ def run_full(design: Path, output: Path, *, resume=False, gate_only=False):
     raw = load_design(design)
     if raw["replications"] != 30 or raw["shock_delays_s"] != [0, 60, 120, 300, 600]:
         raise ValueError("C4 wymaga zamrożonej pełnej siatki N=30")
-    previous = ROOT / "data/processed/scenarios/m5-fixed-source-c3-v1"
-    if sha256(previous / "run.json") != C3_SHA:
-        raise ValueError("zmieniona referencja C3")
+    previous, reference_sha = scenario_reference(
+        raw, "c3", ROOT / "data/processed/scenarios/m5-fixed-source-c3-v1", C3_SHA
+    )
     old = json.loads((previous / "run.json").read_text())["identity"]
     inputs, cfg, origins, accepted = prepare_inputs(raw)
-    if inputs.fingerprints != old["inputs"] or raw != old["source_design"]:
+    if inputs.fingerprints != old["inputs"] or {
+        k: v for k, v in raw.items() if k != "references"
+    } != {k: v for k, v in old["source_design"].items() if k != "references"}:
         raise ValueError("wejścia C4 różne od referencji C3")
     model = replace(cfg.model, min_travel_s=1.0)
     protocol = ROOT / "docs/experiments/M5_33_PELNY_C4.md"
@@ -65,7 +73,9 @@ def run_full(design: Path, output: Path, *, resume=False, gate_only=False):
     sources = {name: source_part / name for name in source_record["files"]}
     expected = dict(source_record["files"])
     sources.update({"full-protocol.md": protocol, "c3-run.json": previous / "run.json"})
-    expected.update({"full-protocol.md": sha256(protocol), "c3-run.json": C3_SHA})
+    expected.update(
+        {"full-protocol.md": sha256(protocol), "c3-run.json": reference_sha}
+    )
     identity = {
         "revision": "C4-full-fixed-grid-v1",
         "protocol": raw,
@@ -144,11 +154,7 @@ def run_full(design: Path, output: Path, *, resume=False, gate_only=False):
                     )
                 for scope in raw["scopes"]:
                     active = set(net.trips.route_id.astype(str))
-                    routes = sorted(
-                        active
-                        if scope == "city_active_per_day"
-                        else active & set(accepted)
-                    )
+                    routes = scope_routes(raw, scope, active, accepted)
                     selected = select_trips(net, routes)
                     ends = inputs.boundary.draw(net, routes, day_seed)
                     for source in raw["sources"]:
