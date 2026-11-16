@@ -33,6 +33,25 @@ Zasady:
 
 
 
+## 2026-11-16 - ukończone rozszerzenie i naprawa uruchamiania przez dowiązanie
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `28a95ed5`; `(fix) rozwiązuj dowiązania przed uruchomieniem workera`.
+
+Zrobione:
+- Oba restarty ukończyły po 256 prób; wybrano 40102 według celu treningowego. W ostatnich 16 próbach nie było poprawy, a dodatkowe seedy CALIB zachowały ranking bez strat cech i pogorszenia względem początku. Rozrzut parametrów wspólnych pozostaje ograniczeniem, nie dowodem identyfikowalności. [Artefakty i stan](data/FINAL_ZAMROZENIE.md).
+- Naprawiono błąd ścieżki przy uruchamianiu kodu przez dowiązanie `refinement-256/worker`. Wszystkie trzy launchery rozwiązują ścieżkę przed ustawieniem `cwd` oraz `PYTHONPATH`. Nie zmieniono zamrożonego kodu symulacji, danych ani ukończonych fitów.
+- Wznowiono etap `layers`. Kontrola interakcji poprawnie utworzyła migawkę przygotowania po sprawdzeniu zgodności kodu, wartości celu i silników bazowych. Fity oraz diagnostyka 256 nie były powtarzane.
+
+Decyzje:
+- Usunięto rozbieżność ścieżek u źródła zamiast osłabiać bramki SHA lub edytować zamrożony worker. Zachowano ślad poprzedniego błędu w dopisywanym logu.
+
+Sprawdzone:
+- TDD: dwa przypadki uruchomienia warstw przez dowiązanie i launcher zamrożenia odtworzyły błąd przed poprawką; po niej 16 testów skupionych zaliczonych. Import kanonicznej ścieżki oraz rzeczywiste utworzenie migawki interakcji potwierdziły usunięcie przyczyny i zgodność z modelem 256 oraz treningiem. Pełny zestaw: 989 testów zaliczonych w 201,25 s. Ruff i formatowanie 190 plików poprawne.
+
+Otwarte / dalej:
+- Trwają interakcje, potem grupy. Nadal do wykonania zamrożenie modeli i prognoz przestrzennych, lokalne dopasowania, modele odniesienia, SELECT, TEST i eksperymenty. Trzy wcześniejsze zmiany Unity poza zakresem.
+
 ## 2026-11-16 - diagnostyka wspólnego fitu i ograniczona kontynuacja
 
 **Kto:** Kacper Lipiec

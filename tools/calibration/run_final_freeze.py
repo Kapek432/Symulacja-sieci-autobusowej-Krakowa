@@ -430,7 +430,7 @@ def run_layers(root, config_dir, *, corridor_trials=128):
     selected = select_corridor(root / "corridor", [40101, 40102], corridor_trials)
     fit = root / "corridor" / f"seed-{selected['selected_seed']}"
     training = root / "training"
-    worker = root / "worker"
+    worker = (root / "worker").resolve()
     verify_snapshot(worker)
     inputs = create_snapshot(
         root,

@@ -119,8 +119,9 @@ def workflow_tool():
 
 
 @pytest.mark.parametrize("joint_required", [False, True])
+@pytest.mark.parametrize("symlink_worker", [False, True])
 def test_layers_use_selected_fit_frozen_config_and_stop_for_joint_refit(
-    tmp_path, monkeypatch, joint_required
+    tmp_path, monkeypatch, joint_required, symlink_worker
 ):
     import json
     from pathlib import Path
@@ -134,7 +135,11 @@ def test_layers_use_selected_fit_frozen_config_and_stop_for_joint_refit(
     config = config_dir / "calibration.yaml"
     config.write_text("calibration: {groups: {default_trials: 96}}\n")
     training = create_snapshot(root, "training", {}, {}, {})
-    worker = create_snapshot(root, "worker", {}, {}, {})
+    if symlink_worker:
+        worker = create_snapshot(tmp_path, "canonical-worker", {}, {}, {})
+        (root / "worker").symlink_to(worker, target_is_directory=True)
+    else:
+        worker = create_snapshot(root, "worker", {}, {}, {})
     fit = root / "corridor/seed-40102"
     fit.mkdir(parents=True)
     (fit / "best.yaml").write_text("model: {}\n")

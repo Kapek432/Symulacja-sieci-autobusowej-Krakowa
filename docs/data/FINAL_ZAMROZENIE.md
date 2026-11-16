@@ -31,7 +31,7 @@ Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o 
 - [x] Zamrożony podział i osobne dni nietypowe.
 - [x] Osobna konfiguracja CLI; brak dziedziczenia ról ze starego podziału.
 - [x] Wejścia kalibracji wszystkich linii z wyłączeniem chronionych linii z banku warunków brzegowych. Usunięto 8510 takich rekordów; training zawiera wyłącznie 19 dób CALIB i puste `valid`.
-- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono oba restarty po 128 prób. Diagnostyka treningowa wykazała późną poprawę powyżej progu, więc trwa jednorazowe rozszerzenie obu do 256 prób. Bieżący stan jest w `data/processed/final-v1/refinement-256/progress.json`, a logi w `refinement-256/corridor/seed-40101.log` i `seed-40102.log`. Grupy, prognozy przestrzenne i fity lokalne nie są jeszcze gotowe.
+- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono oba restarty po 256 prób i ponowną diagnostykę. Trwa kontrola interakcji; jej bieżący stan jest w `data/processed/final-v1/refinement-256/fit-progress.json`, a log w `refinement-256/interactions.log`. Grupy, prognozy przestrzenne i fity lokalne nie są jeszcze gotowe.
 
 Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
 
@@ -67,6 +67,10 @@ W ostatnich 16 próbach drugiego restartu cel poprawił się o 2,81%, powyżej p
 Przed odczytem wyników TEST przyjęto jedno rozszerzenie obu restartów: dodatkowe 128 prób, do łącznego budżetu 256 na restart. Zachowujemy ten sam CALIB, cel, granice, kod i seedy; nie uruchamiamy nowych losowań od początku. Kopie zakończonych badań są kontynuowane w `refinement-256`, a pierwotne katalogi 128 pozostają niezmienione. Zatrzymano zależną kolejkę pierwszej kontroli interakcji przed fitami grup; jej wyniki robocze zachowano.
 
 Wykonanie: `uv run python tools/calibration/refine_final_corridor.py --phase all`. Po obu pełnych rozszerzeniach nastąpi ponowna diagnostyka. Utrzymana późna poprawa, zmiana rankingu na dodatkowych seedach lub niepoprawna ocena zatrzymają kolejkę do rozstrzygnięcia, bez automatycznego zwiększania budżetu po raz kolejny. Sam rozrzut parametrów będzie jawnie raportowany jako ograniczenie; nie jest przedziałem ufności ani oceną błędu predykcji. Po pozytywnej kontroli ruszą kontrola interakcji i grupy dla wybranego rozszerzonego modelu.
+
+Oba rozszerzone restarty ukończyły po 256 prób, z celem treningowym 3,5605 i 3,4521. Wybrano ponownie seed 40102. W ostatnich 16 próbach nie było poprawy; ranking pozostał taki sam na dodatkowych seedach CALIB. Pozostaje sygnał rozrzutu parametrów wspólnych, więc wynik jest operacyjnym kandydatem do oceny, a nie dowodem jednoznacznego wyznaczenia parametrów. [Wybór po 256 próbach](../benchmarks/final-v1/corridor-fit-256.json), [pełna diagnostyka](../benchmarks/final-v1/corridor-stability-256.json). SELECT i TEST pozostają niewykorzystane.
+
+Pierwsze uruchomienie interakcji po rozszerzeniu zatrzymało się przed próbami z powodu różnicy między ścieżką dowiązania `refinement-256/worker` a kanoniczną ścieżką zamrożonego kodu. Launchery rozwiązują teraz dowiązanie przed ustawieniem `cwd` i `PYTHONPATH`; nie zmieniono kodu workera ani ukończonych fitów. Kolejkę wznowiono przez `uv run python tools/calibration/refine_final_corridor.py --phase layers`, bez ponownej kalibracji i diagnostyki.
 
 Narzędzie `tools/calibration/freeze_final_layers.py --root data/processed/final-v1/refinement-256` przygotowano do zamrożenia warstw po ukończeniu obu grup po 96 prób. Sprawdza historie, pochodzenie wybranego modelu i konfigurację; wykonuje się w zamrożonym workerze. Samo zamrożenie warstw nie zastępuje prognoz przestrzennych ani końcowej oceny SELECT/TEST.
 

@@ -1,0 +1,111 @@
+{
+  "snapshot_sha256": "83a2922a891b5f6b721cacaa0d88675d304ccf263d91af8575a13d7d3372d537",
+  "report": {
+    "additional_seed_baseline": 6.414407253582107,
+    "additional_seed_baseline_invalid": null,
+    "additional_seed_results": [
+      {
+        "additional_seed_baseline": 6.414407253582107,
+        "additional_seed_distance": 3.6421226462382372,
+        "invalid": null,
+        "sampler_seed": 40101,
+        "training_distance": 3.560521403156629
+      },
+      {
+        "additional_seed_baseline": 6.414407253582107,
+        "additional_seed_distance": 3.5900871514362844,
+        "invalid": null,
+        "sampler_seed": 40102,
+        "training_distance": 3.452095986304422
+      }
+    ],
+    "days": [
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-18",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-24"
+    ],
+    "evaluation_seeds": [
+      404,
+      505,
+      606
+    ],
+    "flags": {
+      "additional_seed_baseline_regression": false,
+      "additional_seed_feature_loss": false,
+      "additional_seed_ranking_change": false,
+      "global_parameter_boundary": false,
+      "global_parameter_spread": true,
+      "late_progress": false,
+      "restart_score_spread": false
+    },
+    "freeze_performed": false,
+    "partition": "calib",
+    "rank_inversions": [],
+    "runs": [
+      {
+        "best_trial": 226,
+        "best_value": 3.560521403156629,
+        "budgets": {
+          "128": 3.9111153878414147,
+          "256": 3.560521403156629
+        },
+        "late_relative_improvement": 0.0,
+        "sampler_seed": 40101,
+        "total_attempts": 256
+      },
+      {
+        "best_trial": 224,
+        "best_value": 3.452095986304422,
+        "budgets": {
+          "128": 3.584892959207955,
+          "256": 3.452095986304422
+        },
+        "late_relative_improvement": 0.0,
+        "sampler_seed": 40102,
+        "total_attempts": 256
+      }
+    ],
+    "score_relative_spread": 0.03140857533578602,
+    "selected_baseline_regression": false,
+    "status": "needs_further_work",
+    "training_selected_sampler": 40102,
+    "warning": "Optimization spread is not parameter uncertainty or convergence proof."
+  },
+  "options": {
+    "boundary_fraction": 0.05,
+    "evaluation_seeds": [
+      404,
+      505,
+      606
+    ],
+    "global_parameter_span_tol": 0.2,
+    "late_improvement_tol": 0.02,
+    "late_window": 16,
+    "sampler_seeds": [
+      40101,
+      40102
+    ],
+    "score_spread_tol": 0.1,
+    "trial_budgets": [
+      128,
+      256
+    ]
+  },
+  "decision": "proceed_to_interactions_keep_parameter_spread_as_limitation"
+}

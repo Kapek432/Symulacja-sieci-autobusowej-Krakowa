@@ -10,6 +10,30 @@ import pytest
 from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
 
 
+def test_launcher_resolves_worker_symlink(tmp_path, monkeypatch):
+    path = (
+        Path(__file__).resolve().parents[2] / "tools/calibration/freeze_final_layers.py"
+    )
+    spec = importlib.util.spec_from_file_location("final_layers_launcher", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    worker = create_snapshot(tmp_path, "canonical-worker", {}, {}, {})
+    root = tmp_path / "run"
+    root.mkdir()
+    (root / "worker").symlink_to(worker, target_is_directory=True)
+    monkeypatch.setattr(module.sys, "argv", [str(path), "--root", str(root)])
+    called = []
+
+    def launch(command, **kwargs):
+        assert kwargs["cwd"] == worker
+        assert kwargs["env"]["PYTHONPATH"] == str(worker / "src")
+        called.append(command)
+
+    monkeypatch.setattr(module.subprocess, "run", launch)
+    module.main()
+    assert len(called) == 1
+
+
 def test_freeze_checks_both_group_budgets_and_selected_model(tmp_path, monkeypatch):
     path = (
         Path(__file__).resolve().parents[2] / "tools/calibration/freeze_final_layers.py"

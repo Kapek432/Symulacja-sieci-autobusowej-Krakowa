@@ -78,7 +78,7 @@ def execute(root, config_dir, *, phase):
 
     verify_training_inputs(root, config_dir)
     target = prepare(root)
-    worker = root / "worker"
+    worker = (root / "worker").resolve()
     verify_snapshot(worker)
     env = {
         **os.environ,

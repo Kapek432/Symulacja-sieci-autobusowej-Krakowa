@@ -38,7 +38,7 @@ def freeze(root, output):
     if sha256(fit / "best.yaml") != selection["model_sha256"]:
         raise ValueError("zmieniony wybrany model korytarza")
     training = root / "training"
-    worker = root / "worker"
+    worker = (root / "worker").resolve()
     inputs = root / "layers-inputs"
     for snapshot in [training, worker, inputs]:
         verify_snapshot(snapshot)
@@ -106,7 +106,7 @@ def main():
     if args.execute:
         freeze(root, output)
         return
-    worker = root / "worker"
+    worker = (root / "worker").resolve()
     verify_snapshot(worker)
     subprocess.run(
         [

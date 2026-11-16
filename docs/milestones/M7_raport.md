@@ -96,7 +96,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Przygotować [plan zamrożenia i ponownych obliczeń](../superpowers/plans/2026-11-16-final-data-freeze.md), z listą fitów, scenariuszy i bramek odbioru.
 - [x] Zsynchronizować źródła, zatwierdzić datę graniczną i rozłączny podział CALIB/SELECT/TEST. Użytkownik zamknął zbiór: T=14.11; [rzeczywiste kohorty i ograniczenia](../data/FINAL_ZAMROZENIE.md).
 - [ ] Przygotować parametryzowaną ścieżkę obliczeń i zamrozić dane, konfiguracje oraz kod. Zaimplementowano uruchamianie przygotowania źródeł, kohort i treningu, wspólnego fitu, kontroli interakcji i fitu grup; pozostałe etapy ścieżki końcowej pozostają do dodania. Wyniki obliczeń są rozliczane osobno poniżej.
-- [ ] Ponownie dopasować warstwy wspólną, grupową i lokalne, AR i model empiryczny; zachować niezależną ocenę przestrzenną. Zamrożono kwalifikację 155 linii do fitów lokalnych i 7 do fallbacku grupowego; nie jest to liczba wykonanych fitów. Ukończono wspólne 2x128; po diagnostyce trwa jednorazowe rozszerzenie do 2x256 przed grupami i zamrożeniem.
+- [ ] Ponownie dopasować warstwy wspólną, grupową i lokalne, AR i model empiryczny; zachować niezależną ocenę przestrzenną. Zamrożono kwalifikację 155 linii do fitów lokalnych i 7 do fallbacku grupowego; nie jest to liczba wykonanych fitów. Ukończono wspólne 2x256 i ponowną diagnostykę; trwa kontrola interakcji przed grupami i zamrożeniem. Rozrzut parametrów pozostaje jawnym ograniczeniem.
 - [ ] Wybrać i zamrozić końcowy model na CALIB/SELECT, następnie wykonać końcowy TEST.
 - [ ] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne.
 - [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.
