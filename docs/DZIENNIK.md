@@ -33,6 +33,26 @@ Zasady:
 
 
 
+## 2026-11-16 - modele odniesienia i propagacja GPS na CALIB
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) dopasuj końcowe modele odniesienia na CALIB`.
+
+Zrobione:
+- Dopasowano AR i empiryczne pule na 19 dobach CALIB. Utrwalono 163 dopasowania AR na poziomach linii, grup i całej próby, 2 024 414 przyrostów oraz 139 850 początków kursów.
+- Zapisano dzienne liczebności par kolejnych kursów GPS i odjazdów opóźnionych o co najmniej 120 s, według przerwy i opóźnienia na końcu poprzedniego kursu. Weryfikacja tego samego pojazdu pozostawia 91 356 par, a wyłączenie 704 po obu stronach pary pozostawia 88 447.
+- Dodano metryki błędu średniej prognozy oraz błędów każdego przebiegu, z kontrolą kompletnych kluczy przyjazdów GPS.
+
+Decyzje:
+- Próg 30 obserwacji dla lokalnych pul i dopasowań odniesienia zachowano z poprzedniego porównania. Przypisania linii pochodzą z zamrożonych grup.
+
+Sprawdzone:
+- Migawka modeli odniesienia ma SHA `fe1baf22247be91d8d8da6205a90b559051ed5480858c8e94010c406cc9f0a8d`. Rozkład, AR i model empiryczny sprawdzono na tych samych 5311 przyjazdach linii 179 w jednej dobie CALIB po 30 replikacji. Testy skupione: 13 zaliczonych.
+
+Otwarte / dalej:
+- Podłączyć metryki do końcowego porównania z DES po zakończeniu fitów lokalnych. Ocena SELECT i TEST pozostaje do wykonania.
+
+
 ## 2026-11-16 - zamrożenie prognoz i start pełnej kolejki lokalnej
 
 **Kto:** Kacper Lipiec

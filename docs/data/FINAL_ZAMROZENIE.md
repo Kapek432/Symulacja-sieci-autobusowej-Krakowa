@@ -101,3 +101,11 @@ Kolejka korzysta z istniejącego `krakbus.calib.batch` w zamrożonym workerze, z
 Najpierw wykonujemy pomiar na 179. Po obu restartach kolejka dzieli pozostałe 154 linie na partie po trzy i uruchamia co najwyżej dwie partie naraz. Limit uwzględnia szczytowy RSS drugiego restartu, zapas 1,5x, minimum 2,8 GiB na proces i połowę fizycznego RAM. Gdy pomiar jest niedostępny, pozostaje jedna partia. Odczytany RAM tego komputera to 16 GiB. Pomiar używa `resource.getrusage`, bez zmiany silnika i losowań.
 
 Uruchomienie: `uv run python tools/calibration/run_final_locals.py --jobs 2 --memory-gib 16`. Wznowienie weryfikuje i pomija gotowe raporty. Stan jest w `data/processed/final-v1/local-fits/progress.json`, pomiar w `resources.json`, a logi w podkatalogach partii. 179 ukończyła oba restarty po 64 próby; wybrano model z seeda 40302. Pomiar RSS wyniósł 1,585 GiB, więc ruszyły dwie partie równolegle. Licznik `accepted_routes` obejmuje linie z oboma ukończonymi restartami i poprawnym wyborem; aktualizuje się po rozliczeniu całej partii, a nie po pojedynczej próbie. Po wszystkich partiach powstanie rejestr oraz pokrycie. Ewentualne nieudane linie pozostaną jawnie oznaczone `needs_retry`, a cała seria nie zostanie przedstawiona jako kompletna.
+
+## Modele odniesienia i propagacja GPS
+
+Polecenie `uv run python tools/calibration/run_final_baselines.py` odtwarza migawkę `data/processed/final-v1/baselines`. Zawiera parametry i reszty AR, empiryczne przyrosty opóźnień oraz pule początków kursów z 19 dób CALIB. Do modelu i lokalnych pul zastosowano próg 30 obserwacji, z przejściem do szerszych grup przy małej próbie.
+
+Tabela `gps-propagation-daily.parquet` zawiera liczbę par kolejnych kursów i liczbę odjazdów opóźnionych o co najmniej 120 s w przedziałach przerwy i opóźnienia poprzednika. Raportuje również wariant wymagający zgodności identyfikatora pojazdu i wariant z wyłączeniem 704 po obu stronach pary. W CALIB zgodność pojazdu spełnia 91 356 par, a po wyłączeniu 704 pozostaje 88 447.
+
+Przygotowano liczenie MAE, RMSE i średniego błędu ze znakiem w sekundach dla średniej prognozy na zdarzenie oraz osobno dla każdej replikacji. Sprawdzono rozkład, AR i model empiryczny na 5311 wspólnych przyjazdach jednej doby CALIB linii 179. Końcowe porównanie z DES nadal czeka na ukończenie dopasowań lokalnych.
