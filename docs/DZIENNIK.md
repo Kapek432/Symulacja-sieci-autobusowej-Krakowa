@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-16 - porównanie pełnej sieci i przygotowanie scenariuszy
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przygotuj porównanie SELECT i audyt scenariuszy`.
+
+Zrobione:
+- Dodano wznawialne porównanie dla dziewięciu zwykłych dób SELECT, po jednej replikacji w pamięci. Zachowano osobno metryki średniej prognozy, pojedynczych przebiegów i pokrycie linii.
+- Sprawdzono 17 rozkładów pod kątem sześciu odcinków zakłóceń, dodatkowych przerw 301 i oferty rezerwy z Os. Podwawelskiego. Utrwalono dzienny audyt wejść niezależnie od fitów.
+- Wyznaczono profile planowe dawców 139/124 na CALIB. We wszystkich 15 zestawieniach doby i odstępu dla linii do Areny koszt wzmocnienia 139/124 zmieścił się w tolerancji 5% przy planowym obrocie minimum 6 min.
+
+Decyzje:
+- Miara główna wyboru konfiguracji to średnia z dobowych RMSE średniej prognozy. Remis rozstrzyga średni dobowy MAE, a w razie dalszego remisu pełny DES. Porównujemy pełny DES i DES bez wspólnych zakłóceń. Rozcięcie obiegów służy diagnozie mechanizmu; rozkład, AR i model empiryczny są odniesieniami.
+- Kontrola rozkładu obejmuje zarówno dni zwykłe, jak i nietypowe TEST; odczytano plan bez oceny opóźnień GPS. Audyt rezerwy sprawdza istnienie oferty i ekspozycji, a faktyczną lukę sprawdzi późniejsza symulacja.
+
+Sprawdzone:
+- Zgodność GTFS z kluczami, przystankami i sekundami w obserwacjach wszystkich 9 dób SELECT. Próba CALIB objęła 138 221 przyjazdów na 151 liniach z GPS (154 aktywne linie). Wszystkie 6 wariantów i 30 replikacji na wariant użyły wspólnej próby. Powtórne polecenie pominęło ukończoną partycję.
+- Pełny zestaw 996 testów, w tym przypadki kolejności zdarzeń, brakującej prognozy i równej wagi dni. Ruff i formatowanie poprawne. [Wyniki kontroli](benchmarks/final-v1/selection-and-scenario-preparation.json).
+
+Otwarte / dalej:
+- Ukończyć kolejkę DES, uruchomić SELECT, zapisać wybraną konfigurację, potem ocenić TEST i efekty scenariuszy. [Polecenia i kryteria](data/FINAL_ZAMROZENIE.md).
+
+
 ## 2026-11-16 - wyniki propagacji GPS i próba porównania modeli
 
 **Kto:** Kacper Lipiec

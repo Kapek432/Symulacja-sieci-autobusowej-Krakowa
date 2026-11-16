@@ -1,0 +1,184 @@
+{
+  "selection_preflight": {
+    "schedule_checks_passed_days": 9,
+    "select_errors_computed": false
+  },
+  "calib_city_smoke": {
+    "day": "2026-10-05",
+    "arrivals": 138221,
+    "routes_with_gps": 151,
+    "planned_routes": 154,
+    "variants": 6,
+    "replications_per_variant": 30,
+    "day_partition_sha256": "1487f73312b3b9f2741eb96cada3a79030bb24c3784fa58479e542f6a5c38cf3"
+  },
+  "schedule_audit": {
+    "days": 17,
+    "snapshot_sha256": "2013be3dde3b38940b60273554dc21581c97c88af375e6aaff9a74f9847cc5ad",
+    "test_disruption_exposure": [
+      {
+        "service_date": "2026-11-07",
+        "location": "P1",
+        "direct_trips": 21
+      },
+      {
+        "service_date": "2026-11-07",
+        "location": "P2",
+        "direct_trips": 16
+      },
+      {
+        "service_date": "2026-11-07",
+        "location": "P3",
+        "direct_trips": 16
+      },
+      {
+        "service_date": "2026-11-07",
+        "location": "P4",
+        "direct_trips": 6
+      },
+      {
+        "service_date": "2026-11-07",
+        "location": "P5",
+        "direct_trips": 10
+      },
+      {
+        "service_date": "2026-11-07",
+        "location": "P6",
+        "direct_trips": 8
+      },
+      {
+        "service_date": "2026-11-08",
+        "location": "P1",
+        "direct_trips": 21
+      },
+      {
+        "service_date": "2026-11-08",
+        "location": "P2",
+        "direct_trips": 16
+      },
+      {
+        "service_date": "2026-11-08",
+        "location": "P3",
+        "direct_trips": 16
+      },
+      {
+        "service_date": "2026-11-08",
+        "location": "P4",
+        "direct_trips": 7
+      },
+      {
+        "service_date": "2026-11-08",
+        "location": "P5",
+        "direct_trips": 8
+      },
+      {
+        "service_date": "2026-11-08",
+        "location": "P6",
+        "direct_trips": 8
+      },
+      {
+        "service_date": "2026-11-09",
+        "location": "P1",
+        "direct_trips": 35
+      },
+      {
+        "service_date": "2026-11-09",
+        "location": "P2",
+        "direct_trips": 24
+      },
+      {
+        "service_date": "2026-11-09",
+        "location": "P3",
+        "direct_trips": 24
+      },
+      {
+        "service_date": "2026-11-09",
+        "location": "P4",
+        "direct_trips": 14
+      },
+      {
+        "service_date": "2026-11-09",
+        "location": "P5",
+        "direct_trips": 19
+      },
+      {
+        "service_date": "2026-11-09",
+        "location": "P6",
+        "direct_trips": 13
+      },
+      {
+        "service_date": "2026-11-13",
+        "location": "P1",
+        "direct_trips": 35
+      },
+      {
+        "service_date": "2026-11-13",
+        "location": "P2",
+        "direct_trips": 24
+      },
+      {
+        "service_date": "2026-11-13",
+        "location": "P3",
+        "direct_trips": 24
+      },
+      {
+        "service_date": "2026-11-13",
+        "location": "P4",
+        "direct_trips": 14
+      },
+      {
+        "service_date": "2026-11-13",
+        "location": "P5",
+        "direct_trips": 19
+      },
+      {
+        "service_date": "2026-11-13",
+        "location": "P6",
+        "direct_trips": 13
+      },
+      {
+        "service_date": "2026-11-14",
+        "location": "P1",
+        "direct_trips": 21
+      },
+      {
+        "service_date": "2026-11-14",
+        "location": "P2",
+        "direct_trips": 16
+      },
+      {
+        "service_date": "2026-11-14",
+        "location": "P3",
+        "direct_trips": 16
+      },
+      {
+        "service_date": "2026-11-14",
+        "location": "P4",
+        "direct_trips": 6
+      },
+      {
+        "service_date": "2026-11-14",
+        "location": "P5",
+        "direct_trips": 12
+      },
+      {
+        "service_date": "2026-11-14",
+        "location": "P6",
+        "direct_trips": 8
+      }
+    ],
+    "route_301_eligible_min": 8,
+    "route_301_eligible_max": 24,
+    "route_301_max_negative_layovers": 0,
+    "reserve_all_services_present_and_exposed": true
+  },
+  "arena_schedule_audit": {
+    "snapshot_sha256": "b53b92272355644da3b0cf9d4bc85c386fecac6a7363a939b019239f871b7fb3",
+    "donor_profile_rows": 240,
+    "test_days": 5,
+    "cases": 15,
+    "within_budget_tolerance": 15,
+    "max_relative_cost_difference": 0.04489076814658213,
+    "cases_outside_tolerance": []
+  }
+}
