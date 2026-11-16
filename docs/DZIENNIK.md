@@ -33,6 +33,29 @@ Zasady:
 
 
 
+## 2026-11-16 - zamrożenie prognoz i start pełnej kolejki lokalnej
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `2d4e57a5`; `(feat) uruchom końcową kolejkę dopasowań lokalnych`.
+
+Zrobione:
+- Ukończono prognozy sześciu chronionych linii dla 20 przyszłych dób po 30 replikacji: 12 438 720 wierszy symulacji. Zamrożono je z commitem modeli `2d4e57a5773104e9392e09dcb9673d23827950a8`; artefakt ma SHA `62566cc5665098e7e5eab895aac59d6f517cd915ec87054974671820cfa3a36a`. Nie obliczono wyników względem przyszłego GPS. [Potwierdzenie](benchmarks/final-v1/spatial-freeze.json).
+- Utworzono osobny trening lokalny, przywracając 8510 końców kursów CALIB chronionych linii. Wszystkie pozostałe pliki są identyczne z wejściami przestrzennymi; po odjęciu przywróconych wierszy otrzymujemy dokładnie poprzedni bank. Trening i prognozy modelu przestrzennego pozostają niezmienione.
+- Uruchomiono lokalne 2x64 dla 155 kwalifikujących się linii. Pilot 179 ukończył oba restarty; wygrał seed 40302 według tego samego celu CALIB. Pozostałe 154 linie są w kolejce partii po trzy.
+- Pomiar drugiego restartu 179: 1,585 GiB szczytowego RSS. Dla 16 GiB fizycznego RAM, limitu połowy pamięci, zapasu 1,5x i minimum 2,8 GiB na proces uruchomiono dwie partie równolegle. Fity wykonuje dotychczasowy silnik workera, po jednym procesie replikacji na partię.
+
+Decyzje:
+- Wybór lokalny wymaga obu pełnych budżetów, identycznej funkcji celu i zgodnych modeli. Pojedynczy udany restart nie zastępuje nieudanego; linia pozostaje `needs_retry`. Siedem linii z małą próbą zachowa grupowy fallback.
+- Przywrócony bank jest dostępny wyłącznie dla modeli lokalnych po zamrożeniu niezależnej oceny przestrzennej. Nie zwiększamy treningu o SELECT lub TEST. Ukończenie zaplanowanego budżetu nie oznacza dowodu zbieżności; po serii pozostaje diagnostyka krzywych i granic na CALIB/SELECT przed otwarciem TEST.
+
+Sprawdzone:
+- Rzeczywiste `freeze_predictions` sprawdziło zawartość commitu modeli i kompletne prognozy; `require_loo_freeze` przechodzi dla wszystkich sześciu linii. Zweryfikowano zgodność kodu i treningu bieżącej kolejki z warstwami przestrzennymi.
+- TDD RED/GREEN: przygotowanie banku i kolejki; testy potwierdzają zachowanie kopii przestrzennej, odrzucenie zmiany innych końców, niepełnego budżetu i różnych celów, brak wyboru przy nieudanym restarcie oraz przerwanie przed odczytem danych przy innym workerze. Pilot 179 potwierdził wybór z prawdziwych raportów dwóch restartów.
+- Pełny zestaw po ostatniej kontroli: 993 testy zaliczone w 190,26 s. Ruff i kontrole formatowania poprawne. Początkowy systemowy pomiar `time` nie miał dostępu do sysctl w sandboxie; ukończony fit zachowano, a właściwy pomiar wykonano przez `resource.getrusage` bez zmiany obliczeń.
+
+Otwarte / dalej:
+- Trwa pełna kolejka, w tym momencie 1/155 modeli zaakceptowany. Stan w `data/processed/final-v1/local-fits/progress.json`; wynik aktualizuje się po ukończeniu obu restartów całej partii. Po serii: ewentualne kontrolowane retry, diagnostyka, modele odniesienia i wybór na SELECT, potem TEST oraz eksperymenty. Trzy wcześniejsze zmiany Unity pozostają poza zakresem.
+
 ## 2026-11-16 - zamrożone grupy i prognozy przed fitami lokalnymi
 
 **Kto:** Kacper Lipiec

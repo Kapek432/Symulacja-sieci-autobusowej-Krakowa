@@ -31,7 +31,7 @@ Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o 
 - [x] Zamrożony podział i osobne dni nietypowe.
 - [x] Osobna konfiguracja CLI; brak dziedziczenia ról ze starego podziału.
 - [x] Wejścia kalibracji wszystkich linii z wyłączeniem chronionych linii z banku warunków brzegowych. Usunięto 8510 takich rekordów; training zawiera wyłącznie 19 dób CALIB i puste `valid`.
-- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono wspólne 2x256, diagnostykę, kontrolę interakcji i grupy 2x96. Zamrożono warstwy w `configs/final/v1/spatial`; przygotowanie prognoz przestrzennych jest uruchomione. Fity lokalne, końcowy wybór i oceny nie są jeszcze gotowe.
+- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono wspólne 2x256, diagnostykę, kontrolę interakcji i grupy 2x96. Zamrożono warstwy oraz prognozy przestrzenne 20x30. Trwają lokalne 2x64 dla 155 kwalifikujących się linii. Końcowy wybór konfiguracji i oceny pozostają otwarte.
 
 Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
 
@@ -89,3 +89,15 @@ Model przestrzenny uczyły linie 124/144/169/173/174/179. Linie 123/138/139/194/
 Narzędzie `tools/calibration/run_final_spatial.py` zapisuje niezmienne części dzienne w `spatial-parts`, a następnie łączy zdarzenia strumieniowo w standardowy artefakt `spatial-loo/predictions`. Wznowienie sprawdza modele, seedy, bank i pochodzenie dnia; nie powtarza gotowych dni ani nie przyjmuje zmienionych części. Wszystkie replikacje muszą się udać. Nie usuwamy niekorzystnych przebiegów. Pliki wynikowe pozostają pod `data/processed/final-v1`.
 
 Uruchomienie prognoz: `uv run python tools/calibration/run_final_spatial.py --phase predict`. Dopiero po ich ukończeniu oraz rzeczywistym commicie modeli polecenie `uv run python tools/calibration/run_final_spatial.py --phase seal --model-commit <pełny-SHA>` tworzy `loo_freeze.yaml`, sprawdzając zawartość warstw w Git. Do tego czasu lokalne fity linii chronionych pozostają zablokowane. Stan przygotowania i generowania jest zapisywany w `spatial-progress.json`, a log bieżącego uruchomienia w `/tmp/krakbus-final-spatial.log`.
+
+Prognozy ukończono i związano z commitem modeli `2d4e57a5773104e9392e09dcb9673d23827950a8`. Artefakt ma SHA `62566cc5665098e7e5eab895aac59d6f517cd915ec87054974671820cfa3a36a` oraz 12 438 720 wierszy symulacji obejmujących replikacje. Liczba ta nie jest liczbą niezależnych obserwacji GPS. [Potwierdzenie zamrożenia](../../configs/final/v1/spatial/loo_freeze.yaml), [podsumowanie i pochodzenie](../benchmarks/final-v1/spatial-freeze.json). Nie obliczono błędów wobec przyszłego GPS.
+
+## Lokalne dopasowania po zamrożeniu przestrzennym
+
+Osobna migawka `local-training`, SHA `af1719090c61d266cc7b6c094f2dc39ac7687eebf66c74f41f716b18bd26e5e7`, przywraca 8510 końców kursów chronionych linii z tych samych 19 dób CALIB. Są dopuszczone do modeli lokalnych po zamrożeniu niezależnych prognoz. Wejścia modelu przestrzennego pozostają bez zmian. Przygotowanie sprawdza identyczność wszystkich innych plików oraz to, że usunięcie przywróconych wierszy odtwarza dokładnie poprzedni bank. Nie dopisujemy nowych dni ani zdarzeń do treningu.
+
+Kolejka korzysta z istniejącego `krakbus.calib.batch` w zamrożonym workerze, z jednym procesem replikacji na partię. Każda kwalifikująca się linia ma dwa restarty po 64 próby, seedy 40301/40302. Raporty muszą mieć identyczną funkcję celu, właściwe warstwy, pełną historię i zgodny wynik modelu. Dopiero wtedy wybieramy minimum celu CALIB; remis rozstrzyga niższy seed. Niepełny lub nieudany restart nie jest pomijany przy publikacji wyniku linii.
+
+Najpierw wykonujemy pomiar na 179. Po obu restartach kolejka dzieli pozostałe 154 linie na partie po trzy i uruchamia co najwyżej dwie partie naraz. Limit uwzględnia szczytowy RSS drugiego restartu, zapas 1,5x, minimum 2,8 GiB na proces i połowę fizycznego RAM. Gdy pomiar jest niedostępny, pozostaje jedna partia. Odczytany RAM tego komputera to 16 GiB. Pomiar używa `resource.getrusage`, bez zmiany silnika i losowań.
+
+Uruchomienie: `uv run python tools/calibration/run_final_locals.py --jobs 2 --memory-gib 16`. Wznowienie weryfikuje i pomija gotowe raporty. Stan jest w `data/processed/final-v1/local-fits/progress.json`, pomiar w `resources.json`, a logi w podkatalogach partii. 179 ukończyła oba restarty po 64 próby; wybrano model z seeda 40302. Pomiar RSS wyniósł 1,585 GiB, więc ruszyły dwie partie równolegle. Licznik `accepted_routes` obejmuje linie z oboma ukończonymi restartami i poprawnym wyborem; aktualizuje się po rozliczeniu całej partii, a nie po pojedynczej próbie. Po wszystkich partiach powstanie rejestr oraz pokrycie. Ewentualne nieudane linie pozostaną jawnie oznaczone `needs_retry`, a cała seria nie zostanie przedstawiona jako kompletna.
