@@ -33,6 +33,24 @@ Zasady:
 
 
 
+## 2026-11-16 - wykonanie kolejnych warstw końcowej kalibracji
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `1563e9c1`; `(feat) uruchamiaj końcową kontrolę interakcji i fit grup`.
+
+Zrobione:
+- Dodano fazę `layers` końcowego runnera. Weryfikuje pełne budżety obu restartów, wybiera minimum celu treningowego, uruchamia kontrolę interakcji i dopasowanie grup w zamrożonym workerze. Utrwala konfigurację oraz tożsamość modelu, treningu i kodu.
+- Wznowienie sprawdza gotowe raporty i ich konfiguracje. Zmiana ustawień albo raport z innej konfiguracji przerywają wykonanie. Wymagany wspólny refit interakcji zatrzymuje etap grup.
+
+Decyzje:
+- Zachowano warunek wynikający z kontroli interakcji; sama gotowość runnera nie oznacza ukończenia kalibracji. Faza nie ocenia SELECT ani TEST i nie publikuje końcowego rejestru.
+
+Sprawdzone:
+- TDD: brak fazy odtworzony przez test, następnie poprawne przekazanie wybranego fitu i zewnętrznej konfiguracji do workera. Osobna regresja odtworzyła akceptację obcego raportu i sprawdziła jego odrzucenie. Testy obejmują zatrzymanie przed fitami grup oraz wznowienie bez powtarzania ukończonych jobów. Testy skupione: 12 zaliczonych; pełny zestaw: 983 zaliczone w 194,35 s. Ruff i kontrola formatowania poprawne.
+
+Otwarte / dalej:
+- Dokończenie wspólnego fitu, wykonanie kontroli interakcji i fitu grup, zamrożenie warstw i prognoz przestrzennych przed lokalnymi dopasowaniami. Trzy wcześniejsze zmiany Unity pozostają poza zakresem.
+
 ## 2026-11-16 - zamrożenie źródeł i uruchomienie końcowego fitu wspólnego
 
 **Kto:** Kacper Lipiec

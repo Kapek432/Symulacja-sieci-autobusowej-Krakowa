@@ -86,6 +86,88 @@ def workflow_tool():
     return module
 
 
+@pytest.mark.parametrize("joint_required", [False, True])
+def test_layers_use_selected_fit_frozen_config_and_stop_for_joint_refit(
+    tmp_path, monkeypatch, joint_required
+):
+    import json
+    from pathlib import Path
+
+    from krakbus.calib.snapshot import create_snapshot, sha256
+
+    module = workflow_tool()
+    root = tmp_path / "run"
+    config_dir = tmp_path / "external-protocol"
+    config_dir.mkdir()
+    config = config_dir / "calibration.yaml"
+    config.write_text("calibration: {groups: {default_trials: 96}}\n")
+    training = create_snapshot(root, "training", {}, {}, {})
+    worker = create_snapshot(root, "worker", {}, {}, {})
+    fit = root / "corridor/seed-40102"
+    fit.mkdir(parents=True)
+    (fit / "best.yaml").write_text("model: {}\n")
+    calls = []
+    gates = []
+    monkeypatch.setattr(module, "verify_training_inputs", lambda *a: gates.append(a))
+    monkeypatch.setattr(
+        module,
+        "select_corridor",
+        lambda *a: {"selected_seed": 40102, "model_sha256": sha256(fit / "best.yaml")},
+    )
+
+    def run(command, **kwargs):
+        calls.append(command)
+        assert kwargs["cwd"] == worker
+        assert kwargs["env"]["PYTHONPATH"] == str(worker / "src")
+        assert command[command.index("--snapshot") + 1] == str(training)
+        assert command[command.index("--fit") + 1] == str(fit)
+        frozen_config = Path(command[command.index("--config") + 1])
+        assert frozen_config.read_bytes() == config.read_bytes()
+        assert frozen_config.is_relative_to(root)
+        target = Path(command[command.index("--output") + 1])
+        create_snapshot(
+            target,
+            "report",
+            {"requires_joint_nuisance_fit": joint_required},
+            {},
+            {
+                "inputs/model.yaml": fit / "best.yaml",
+                "inputs/config.yaml"
+                if target.name == "interactions"
+                else "source/config.yaml": frozen_config,
+            },
+        )
+
+    monkeypatch.setattr(module.subprocess, "run", run)
+    if joint_required:
+        with pytest.raises(ValueError, match="wspólnego refitu"):
+            module.run_layers(root, config_dir)
+        assert len(calls) == 1
+        assert (
+            json.loads((root / "fit-progress.json").read_text())["status"] == "failed"
+        )
+    else:
+        module.run_layers(root, config_dir)
+        assert len(calls) == 2
+        assert "interaction_study" in calls[0][2]
+        assert "group_fit" in calls[1][2]
+        module.run_layers(root, config_dir)
+        assert len(calls) == 2
+        foreign_config = root / "groups/report/source/config.yaml"
+        foreign_config.write_text("foreign: true\n")
+        manifest = root / "groups/report/snapshot.json"
+        record = json.loads(manifest.read_text())
+        record["files"]["source/config.yaml"] = sha256(foreign_config)
+        manifest.write_text(json.dumps(record))
+        with pytest.raises(ValueError, match="konfiguracja raportu"):
+            module.run_layers(root, config_dir)
+        config.write_text("calibration: {groups: {default_trials: 1}}\n")
+        with pytest.raises(ValueError, match="zmienione wejścia"):
+            module.run_layers(root, config_dir)
+        assert len(calls) == 2
+    assert gates
+
+
 def test_observation_config_uses_protocol_directory_and_separate_data_root(tmp_path):
     import yaml
 

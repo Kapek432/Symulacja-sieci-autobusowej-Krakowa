@@ -420,11 +420,112 @@ def run_corridor(root, config_dir):
     return result
 
 
+def run_layers(root, config_dir):
+    """Wznawia kontrolę interakcji i fit grup po obu pełnych fitach wspólnych.
+
+    Ustawienia, wybrany model, trening i kod są wiązane przed pierwszym jobem.
+    Wskazanie konieczności wspólnego refitu zatrzymuje dalsze dopasowanie grup.
+    """
+    verify_training_inputs(root, config_dir)
+    selected = select_corridor(root / "corridor", [40101, 40102], 128)
+    fit = root / "corridor" / f"seed-{selected['selected_seed']}"
+    training = root / "training"
+    worker = root / "worker"
+    verify_snapshot(worker)
+    inputs = create_snapshot(
+        root,
+        "layers-inputs",
+        {"selected_seed": selected["selected_seed"]},
+        {},
+        {
+            "calibration.yaml": config_dir / "calibration.yaml",
+            "training.json": training / "snapshot.json",
+            "worker.json": worker / "snapshot.json",
+            "model.yaml": fit / "best.yaml",
+        },
+    )
+    config = inputs / "calibration.yaml"
+    for name, module in [
+        ("interactions", "interaction_study"),
+        ("groups", "group_fit"),
+    ]:
+        target = root / name
+        state = {"stage": name, "status": "running"}
+        try:
+            if not (target / "report/snapshot.json").exists():
+                command = [
+                    sys.executable,
+                    "-c",
+                    f"from krakbus.calib.{module} import main; main()",
+                    "--snapshot",
+                    str(training),
+                    "--fit",
+                    str(fit),
+                    "--output",
+                    str(target),
+                    "--config",
+                    str(config),
+                ]
+                if name == "interactions" and target.exists():
+                    command.append("--resume")
+                if name == "groups":
+                    command.extend(
+                        ["--interaction-report", str(root / "interactions/report")]
+                    )
+                (root / "fit-progress.json").write_text(
+                    json.dumps(state, indent=2) + "\n"
+                )
+                with (root / f"{name}.log").open("a") as log:
+                    subprocess.run(
+                        command,
+                        cwd=worker,
+                        env={
+                            **os.environ,
+                            "PYTHONPATH": str(worker / "src"),
+                            "OPENBLAS_NUM_THREADS": "1",
+                            "OMP_NUM_THREADS": "1",
+                        },
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        check=True,
+                    )
+            report = verify_snapshot(target / "report")
+            report_config = (
+                "inputs/config.yaml" if name == "interactions" else "source/config.yaml"
+            )
+            if report["files"].get(report_config) != sha256(config):
+                raise ValueError("inna konfiguracja raportu: " + name)
+            if name == "interactions":
+                if report["metadata"]["requires_joint_nuisance_fit"]:
+                    raise ValueError("interakcje wymagają wspólnego refitu")
+                if sha256(target / "report/inputs/model.yaml") != sha256(
+                    fit / "best.yaml"
+                ):
+                    raise ValueError("inny model źródłowy raportu interakcji")
+            state.update(
+                status="complete",
+                report_sha256=sha256(target / "report/snapshot.json"),
+            )
+        except BaseException as exc:
+            state.update(status="failed", error=str(exc))
+            raise
+        finally:
+            (root / "fit-progress.json").write_text(json.dumps(state, indent=2) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--phase",
-        choices=["sources", "observations", "split", "training", "corridor", "verify"],
+        choices=[
+            "sources",
+            "observations",
+            "split",
+            "training",
+            "corridor",
+            "layers",
+            "verify",
+        ],
         required=True,
     )
     parser.add_argument("--root", type=Path, default=ROOT / "data/processed/final-v1")
@@ -449,6 +550,8 @@ def main():
         prepare_training(root, args.protocol.parent)
     elif args.phase == "corridor":
         run_corridor(root, args.protocol.parent)
+    elif args.phase == "layers":
+        run_layers(root, args.protocol.parent)
     elif args.phase == "verify":
         verify_snapshot(root / "cohort-inputs")
 
