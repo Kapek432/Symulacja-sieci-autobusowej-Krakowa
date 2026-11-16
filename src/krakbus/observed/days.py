@@ -151,16 +151,16 @@ def load_special_days(path: Path) -> dict[str, str]:
     return {str(d["date"]): str(d.get("reason", "")) for d in raw.get("days", [])}
 
 
-def load_split(path: Path) -> dict[str, set[str]]:
+def load_split(path: Path | None) -> dict[str, set[str]]:
     """Zamrozony podzial dni z `days_split.yaml` (klucze `calib`, `excluded`); brak pliku = pusty.
 
     Args:
-        path: Ścieżka odczytywanego lub zapisywanego pliku.
+        path: Ścieżka podziału; None wyłącza role podczas audytu jakości.
 
     Returns:
         Zbiory dat `calib` i `excluded`; brak pliku daje pusty słownik.
     """
-    if not path.exists():
+    if path is None or not path.exists():
         return {}
     raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     return {k: {str(d) for d in raw.get(k, [])} for k in ("calib", "excluded")}

@@ -1,0 +1,67 @@
+{
+  "version": "final-v1",
+  "source_count": 11912,
+  "source_bytes": 3923987727,
+  "raw_snapshot_sha256": "11cfca1eddedd300e4e4a04c657f8de1838dca020e9b57f9b6f58809bc7f38fc",
+  "cohort_snapshot_sha256": "cde00c216c2e8ae4c31a95855c6b8b1ae385a66459a46fded99622809f3ffa80",
+  "processing_code_snapshot_sha256": "41f8d563d0e5865c0f50e92ec6f3989923b442bb373a800a551ca51e0c0b1f1f",
+  "day_ledger_sha256": "8d85d2a7f56b610b14a3129d5ad52afefc6535503f70f371547a695099799343",
+  "cohorts_csv_sha256": "16dc198ceffc574d1690d459a9e9e3f22c85d1dd7552029da45d971ca5918336",
+  "counts": [
+    {
+      "cohort": "calib",
+      "day_type": "weekday",
+      "days": 14
+    },
+    {
+      "cohort": "calib",
+      "day_type": "weekend",
+      "days": 5
+    },
+    {
+      "cohort": "excluded",
+      "day_type": "weekday",
+      "days": 1
+    },
+    {
+      "cohort": "excluded",
+      "day_type": "weekend",
+      "days": 2
+    },
+    {
+      "cohort": "selection",
+      "day_type": "weekday",
+      "days": 9
+    },
+    {
+      "cohort": "special_calib",
+      "day_type": "special",
+      "days": 1
+    },
+    {
+      "cohort": "special_selection",
+      "day_type": "special",
+      "days": 3
+    },
+    {
+      "cohort": "special_test",
+      "day_type": "special",
+      "days": 3
+    },
+    {
+      "cohort": "test",
+      "day_type": "weekday",
+      "days": 2
+    },
+    {
+      "cohort": "test",
+      "day_type": "weekend",
+      "days": 3
+    }
+  ],
+  "model_scoring_used_for_split": false,
+  "fixed_dataset_no_future_uploads": true,
+  "training_snapshot_sha256": "9aa388d6214fe9c807cd367f56f3f19cca6c6f601dee40e982a7dd5dbaef2357",
+  "protected_boundary_rows_removed": 8510,
+  "worker_snapshot_sha256": "38a324b45f1ee96668a7001a9711b1aa255da4b85d3652023306c409618a4ae3"
+}

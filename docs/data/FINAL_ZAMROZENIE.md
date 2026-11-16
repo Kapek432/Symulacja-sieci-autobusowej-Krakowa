@@ -1,0 +1,49 @@
+# Końcowe zamrożenie danych - final-v1
+
+Decyzja użytkownika z 16 listopada 2026 r.: zbiór jest zamknięty, bez kolejnych dostaw dni. Surowe dane skopiowano do niezmiennej migawki `data/processed/final-v1/raw-inputs`; dotychczasowe katalogi robocze i modele pozostają nienaruszone. Zdarzenia i powiązania kursów przetworzono od początku w osobnym katalogu.
+
+## Źródła i kompletność
+
+- 11 912 plików loggera i archiwów GTFS, 3 923 987 727 bajtów. Każdy plik ma SHA-256; kopia nie używa hardlinków do zmienialnych źródeł.
+- Najpóźniejszy odczyt VehiclePositions to 15 listopada 22:58:46 UTC, czyli 23:58:46 lokalnie. Do pełnej obsługi doby 15 listopada potrzeba danych do 04:00 dnia następnego, więc tej doby nie zaliczono do końcowego testu.
+- Ponownie przetworzono 43 doby: 33 kompletne zwykłe, 7 oznaczonych jako nietypowe, 3 wykluczone. Doba 23 października nie spełnia progu jakości, 4 października jest poza zakresem i ma braki, a 15 listopada pozostaje niepełna.
+
+[Maszynowy opis i sumy kontrolne](../benchmarks/final-v1/data-freeze.json), [rejestr wszystkich dób z przyczynami kwalifikacji](../benchmarks/final-v1/day-cohorts.csv), [zamrożony podział](../../configs/final/v1/split.yaml).
+
+## Podział przyjęty przed scoringiem
+
+| Rola | Okno kalendarzowe | Zwykłe dni robocze | Zwykłe dni weekendowe | Dni nietypowe, osobna kohorta |
+| --- | --- | ---: | ---: | ---: |
+| CALIB | 05-25.10 | 14 | 5 | 1 |
+| SELECT | 26.10-06.11 | 9 | 0 | 3 |
+| TEST | 07-14.11 | 2 | 3 | 3 |
+
+Daty w oknach nie są automatycznie przyjętymi dniami; kwalifikacja uwzględnia luki, liczbę zdarzeń, dostępność rozkładu i pełne okno nocne. Dni nietypowe są oddzielone od zwykłej kalibracji i ocen. Statusy `check` z rejestru dni specjalnych pozostają w tej osobnej kohorcie; nie przeniesiono ich do zwykłych dni na podstawie błędów modelu.
+
+Główny test zwykłych dni to 7, 8, 9, 13 i 14 listopada. Test nietypowy obejmuje oddzielnie 10, 11 i 12 listopada. Wybór powstał wyłącznie z dat i jakości, przed oceną końcowego modelu.
+
+Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o zamknięciu źródeł nie oczekujemy na proponowane wcześniej pięć takich dni i nie uzupełniamy próby dniami rozwojowymi. Wyniki trzeba pokazać osobno według doby i typu dnia. Przedziały z losowań modelu nie zastępują niepewności między dniami. SELECT nie zawiera zwykłych weekendów; ich wyniki testowe nie mogą służyć późniejszemu wyborowi modelu.
+
+## Stan wykonania
+
+- [x] Niezmienna kopia źródeł i sumy kontrolne.
+- [x] Ponowne przetworzenie zdarzeń oraz rejestru jakości.
+- [x] Zamrożony podział i osobne dni nietypowe.
+- [x] Osobna konfiguracja CLI; brak dziedziczenia ról ze starego podziału.
+- [x] Wejścia kalibracji wszystkich linii z wyłączeniem chronionych linii z banku warunków brzegowych. Usunięto 8510 takich rekordów; training zawiera wyłącznie 19 dób CALIB i puste `valid`.
+- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Uruchomiono etap wspólny: dwa restarty po 128 prób, wykonywane kolejno w zamrożonym workerze. Bieżący stan jest w `data/processed/final-v1/fit-progress.json`, a logi w `corridor/seed-40101.log` i `seed-40102.log`.
+
+Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
+
+## Odtworzenie przygotowania
+
+```bash
+uv run python tools/calibration/run_final_freeze.py --phase sources
+uv run build-events --config configs/final/v1/observations.yaml
+uv run python tools/calibration/run_final_freeze.py --phase split
+uv run python tools/calibration/run_final_freeze.py --phase training
+```
+
+Istniejące migawki są sprawdzane, a zmiana zamrożonych decyzji lub źródeł wymaga nowej wersji. Polecenie `--phase corridor` rozpoczyna dwa restarty po 128 prób w zamrożonym workerze, dopiero po przygotowaniu wejść treningowych. Nie jest poleceniem ukończenia całej hierarchii modeli.
+
+Kontrola wznowienia pipeline'u nie przebudowała żadnego dnia i zachowała identyczny manifest `55b4a5c7292cd3a2`. Automatyczne bramki porównują roboczy podział i każdy treningowy plik zdarzeń oraz powiązań kursów z zamrożonymi SHA; kontrolują także ewentualną istniejącą migawkę treningową. Konfiguracje restartów są kopiowane do niezmiennej migawki również przy protokole spoza repozytorium.

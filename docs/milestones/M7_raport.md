@@ -94,7 +94,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 ## Końcowa seria wyników - #92
 
 - [x] Przygotować [plan zamrożenia i ponownych obliczeń](../superpowers/plans/2026-11-16-final-data-freeze.md), z listą fitów, scenariuszy i bramek odbioru.
-- [ ] Zsynchronizować źródła, zatwierdzić datę graniczną i rozłączny podział CALIB/SELECT/TEST.
+- [x] Zsynchronizować źródła, zatwierdzić datę graniczną i rozłączny podział CALIB/SELECT/TEST. Użytkownik zamknął zbiór: T=14.11; [rzeczywiste kohorty i ograniczenia](../data/FINAL_ZAMROZENIE.md).
 - [ ] Przygotować parametryzowaną ścieżkę obliczeń i zamrozić dane, konfiguracje oraz kod.
 - [ ] Ponownie dopasować warstwy wspólną, grupową i lokalne, AR i model empiryczny; zachować niezależną ocenę przestrzenną.
 - [ ] Wybrać i zamrozić końcowy model na CALIB/SELECT, następnie wykonać końcowy TEST.

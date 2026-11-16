@@ -63,7 +63,7 @@ class DaysConfig:
         min_events: Minimalna liczba zdarzeń dla kwalifikacji dnia.
         night_end_hour: Koniec nocnego okna w godzinach.
         special_days_file: Plik reguł dni specjalnych.
-        split_file: Plik podziału calib/valid.
+        split_file: Plik podziału calib/valid; None wyłącza nadawanie ról dni.
         valid_fraction: Udział walidacji w proponowanym podziale.
     """
 
@@ -73,7 +73,7 @@ class DaysConfig:
     min_events: int
     night_end_hour: int
     special_days_file: Path
-    split_file: Path
+    split_file: Path | None
     valid_fraction: float
 
 
@@ -131,7 +131,9 @@ def load_config(path: Path = DEFAULT_CONFIG, root: Path = ROOT) -> Config:
             min_events=int(dy["min_events"]),
             night_end_hour=int(dy["night_end_hour"]),
             special_days_file=_path(dy["special_days_file"], root),
-            split_file=_path(dy["split_file"], root),
+            split_file=(
+                _path(dy["split_file"], root) if dy["split_file"] is not None else None
+            ),
             valid_fraction=float(dy["valid_fraction"]),
         ),
     )

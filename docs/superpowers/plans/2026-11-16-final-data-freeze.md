@@ -1,6 +1,6 @@
 # Końcowe zamrożenie danych i przeliczenie wyników
 
-> Plan wykonawczy do #92. Implementację prowadzić etapami z użyciem `superpowers:executing-plans`, z kontrolami przed uruchomieniem kosztownych obliczeń. Status: plan do zatwierdzenia; przygotowanie dokumentu nie uruchamia kalibracji ani nie zamraża danych.
+> Plan wykonawczy do #92. Implementację prowadzić etapami z użyciem `superpowers:executing-plans`, z kontrolami przed uruchomieniem kosztownych obliczeń. Status: wykonanie zatwierdzone 16.11.2026. Użytkownik zamknął zbiór bez kolejnych dostaw dni. [Stan i rzeczywisty podział](../../data/FINAL_ZAMROZENIE.md).
 
 **Cel:** przygotować jedną odtwarzalną końcową serię wyników dla sprawozdania, opartą na jawnym podziale danych, spójnym rejestrze modeli i tych samych zasadach oceny.
 
@@ -23,7 +23,7 @@
 
 Rozdzielamy zamrożenie zbioru i podziału, zamrożenie procedury kalibracji oraz zamrożenie wybranego modelu przed końcowym testem. Można obejrzeć jakość i rozkłady danych treningowych. Wyniki testowe nie służą do poprawiania parametrów, granic ani reguł doboru dni.
 
-- [ ] Wybrać T jako ostatnią uzgodnioną, kompletną dobę obsługi po synchronizacji. Nie przyjmować automatycznie dnia poprzedzającego datę pobrania: doba obsługi i okno odczytu plików D-1/D/D+1 mogą sięgać dalej.
+- [x] Wybrać T jako ostatnią uzgodnioną, kompletną dobę obsługi po synchronizacji: 14.11.2026. Nie przyjmować automatycznie dnia poprzedzającego datę pobrania: doba obsługi i okno odczytu plików D-1/D/D+1 mogą sięgać dalej.
 - [ ] Zamrozić oddzielnie listę plików surowych i przetworzoną migawkę zdarzeń. Manifest obejmuje daty obsługi, strefę Europe/Warsaw, operatorów i rodzaje feedów, wersje GTFS obejmujące dane dni, SHA, ustawienia filtrów i wykluczenia z przyczyną.
 - [ ] Zapisać wersję kodu przetwarzania, konfigurację, środowisko z `uv.lock`, reguły obserwacji przyjazdu/odjazdu oraz łączenia kursów pojazdu. Zdarzenie przystankowe ma jedną zagregowaną obserwację, niezależnie od liczby komunikatów GTFS-RT.
 - [ ] Zachować nowsze dane poza końcową migawką. Logger może działać dalej. Kopie zamrożonych plików muszą być odporne na późniejszą zmianę plików źródłowych; sam hardlink do modyfikowanego pliku nie jest archiwum.
@@ -32,17 +32,17 @@ Rozdzielamy zamrożenie zbioru i podziału, zamrożenie procedury kalibracji ora
 
 ## 3. Podział danych przed oglądaniem nowych wyników
 
-Proponowany podział chronologiczny, do zatwierdzenia po audycie jakości i wcześniejszego użycia danych:
+Przyjęty podział chronologiczny po zamknięciu źródeł przez użytkownika; konkretne doby określa zamrożony rejestr jakości:
 
 - **CALIB: 5-25 października 2026 r.** Uczenie parametrów, skal funkcji celu, grup, rozkładów warunków początkowych, AR i modelu empirycznego. Dni specjalne nie trafiają automatycznie do zwykłego treningu.
-- **SELECT: 26 października-8 listopada.** Wybór wariantu, granic, budżetu, reguł postępowania z małą próbą i kontrola stabilności. Te dni mogą zawierać dane już oglądane podczas rozwoju projektu; pełnią rolę zbioru rozwojowego.
-- **TEST: od 9 listopada do T.** Końcowa ocena bez dopasowywania. Najpierw sprawdzamy dziennik użycia danych: jeśli wyniki z tych dni wpłynęły już na konstrukcję modelu, trzeba przesunąć niezależny test na kolejne nieużywane doby albo uczciwie nazwać ocenę retrospektywną.
+- **SELECT: 26 października-6 listopada.** Wybór wariantu, granic, budżetu, reguł postępowania z małą próbą i kontrola stabilności. Te dni mogą zawierać dane już oglądane podczas rozwoju projektu; pełnią rolę zbioru rozwojowego.
+- **TEST: 7-14 listopada.** Końcowa ocena bez dopasowywania. Najpierw sprawdzamy dziennik użycia danych: jeśli wyniki z tych dni wpłynęły już na konstrukcję modelu, trzeba przesunąć niezależny test na kolejne nieużywane doby albo uczciwie nazwać ocenę retrospektywną.
 - **Dni specjalne i weekendy:** osobne kohorty wewnątrz chronologicznego podziału, nie domieszka ukryta w średniej dni roboczych. Zmiana czasu 25 października wymaga kontroli doby 25-godzinnej. Nie kopiujemy bez sprawdzenia list `excluded` utworzonych, gdy część późniejszych dni jeszcze nie istniała.
 
 Podział ma obejmować całe doby obsługi. Nie losujemy pojedynczych komunikatów, przystanków ani kursów między treningiem i testem. Zmiany generacji GTFS i składu linii raportujemy; przyszłych rozkładów nie wykorzystujemy do uczenia historycznej próby.
 
 - [ ] Na podstawie jakości, przed scoringiem, zapisać konkretne daty i listę przyczyn odrzucenia.
-- [ ] Dążyć do co najmniej pięciu kompletnych zwykłych dni roboczych i dwóch weekendowych w teście. To cel minimalnego pokrycia, nie gwarancja mocy statystycznej. Jeśli go nie ma, odczekać na kolejne pełne doby albo zatwierdzić mniejszą próbę z ograniczeniem wniosków przed oglądaniem błędów. Nie zastępować dni na podstawie wyników DES.
+- [x] Rozliczyć ograniczenie liczby dni po decyzji o zamknięciu źródeł: TEST ma dwa zwykłe dni robocze, trzy weekendowe i osobno trzy nietypowe. Pierwotnie proponowano co najmniej pięć dni roboczych i dwa weekendowe. To cel minimalnego pokrycia, nie gwarancja mocy statystycznej. Użytkownik zatwierdził mniejszy zakres bez czekania na dalsze doby; ograniczenie wniosków zapisano przed oglądaniem końcowych błędów. Nie zastępować dni na podstawie wyników DES.
 - [ ] Kontrolować minimalną próbę linii nocnych, rzadkich i 610. Nieobecność linii w teście nie oznacza zwycięstwa ani błędu zerowego.
 - [ ] Zamrozić zasady zastępowania dnia z brakującymi źródłami i minimalne liczebności przekrojów. Daty w tej sekcji są propozycją do protokołu, nie wykonanym zamrożeniem.
 

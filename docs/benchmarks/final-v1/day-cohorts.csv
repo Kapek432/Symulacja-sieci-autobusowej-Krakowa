@@ -1,0 +1,44 @@
+service_date,status,cohort,day_type,reason_x,weekday,role,reason_y,n_events,n_routes,n_vehicles,max_gap_min,gap_min_total,data_until,calendar_stamp
+2026-10-04,gap,excluded,weekend,poza zamrożonym zakresem,nd,excluded,przerwa 1080.0 min,1312,54,66,1080.0,1080.0,2026-10-06T01:57:20+02:00,20261004_212709
+2026-10-05,complete,calib,weekday,,pon,unassigned,,148787,151,510,0.7,0.0,2026-10-07T01:57:10+02:00,20261008_081112
+2026-10-06,complete,calib,weekday,,wt,unassigned,,150690,153,517,0.7,0.0,2026-10-08T01:57:09+02:00,20261008_081112
+2026-10-07,complete,calib,weekday,,sr,unassigned,,152553,150,522,1.2,0.0,2026-10-09T01:56:55+02:00,20261008_081112
+2026-10-08,complete,calib,weekday,,czw,unassigned,,150321,151,509,0.7,0.0,2026-10-10T01:56:21+02:00,20261008_081112
+2026-10-09,complete,calib,weekday,,pt,unassigned,,150575,155,516,0.8,0.0,2026-10-11T01:56:39+02:00,20261008_081112
+2026-10-10,complete,calib,weekend,,sob,unassigned,,93614,137,319,0.4,0.0,2026-10-12T01:52:11+02:00,20261012_123022
+2026-10-11,complete,calib,weekend,,nd,unassigned,,81340,136,307,15.4,15.4,2026-10-13T01:53:32+02:00,20261012_123022
+2026-10-12,complete,calib,weekday,,pon,unassigned,,149186,148,514,1.4,0.0,2026-10-14T01:54:56+02:00,20261012_123022
+2026-10-13,complete,calib,weekday,,wt,unassigned,,151906,151,511,2.9,2.9,2026-10-15T01:57:17+02:00,20261016_100757
+2026-10-14,complete,calib,weekday,,sr,unassigned,,154729,150,516,1.5,0.0,2026-10-16T01:57:44+02:00,20261016_100757
+2026-10-15,complete,calib,weekday,,czw,unassigned,,151837,150,516,1.0,0.0,2026-10-17T01:46:26+02:00,20261016_100757
+2026-10-16,complete,calib,weekday,,pt,unassigned,,148684,149,514,18.0,18.0,2026-10-18T01:55:37+02:00,20261016_100757
+2026-10-17,complete,calib,weekend,,sob,unassigned,,94562,136,326,1.2,0.0,2026-10-19T01:55:15+02:00,20261019_100910
+2026-10-18,complete,calib,weekend,,nd,unassigned,,83811,131,291,0.4,0.0,2026-10-20T01:55:11+02:00,20261019_100910
+2026-10-19,complete,calib,weekday,,pon,unassigned,,153232,151,522,1.0,0.0,2026-10-21T01:54:59+02:00,20261019_100910
+2026-10-20,complete,calib,weekday,,wt,unassigned,,152121,146,516,1.3,0.0,2026-10-22T01:54:40+02:00,20261020_101046
+2026-10-21,complete,calib,weekday,,sr,unassigned,,153774,149,516,1.5,0.0,2026-10-23T01:54:39+02:00,20261023_101324
+2026-10-22,complete,calib,weekday,,czw,unassigned,,146088,148,512,0.6,0.0,2026-10-24T01:54:58+02:00,20261023_101324
+2026-10-23,gap,excluded,weekday,luka przekracza próg jakości,pt,excluded,przerwa 327.9 min,101910,149,506,327.9,327.9,2026-10-25T01:54:32+02:00,20261023_101324
+2026-10-24,complete,calib,weekend,,sob,unassigned,,87093,135,305,1.1,0.0,2026-10-26T00:53:45+01:00,20261030_094409
+2026-10-25,special,special_calib,special,,nd,excluded,zmiana czasu CEST -> CET (doba 25 h),87605,129,304,1.2,0.0,2026-10-27T00:54:58+01:00,20261030_094409
+2026-10-26,complete,selection,weekday,,pon,unassigned,,151367,148,527,9.1,9.1,2026-10-28T00:56:27+01:00,20261030_094409
+2026-10-27,complete,selection,weekday,,wt,unassigned,,151697,150,521,0.5,0.0,2026-10-29T00:57:16+01:00,20261030_094409
+2026-10-28,complete,selection,weekday,,sr,unassigned,,151421,148,522,9.5,9.5,2026-10-30T00:58:52+01:00,20261030_094409
+2026-10-29,complete,selection,weekday,,czw,unassigned,,153406,149,523,0.4,0.0,2026-10-31T00:50:28+01:00,20261030_094409
+2026-10-30,complete,selection,weekday,,pt,unassigned,,150906,146,523,1.2,0.0,2026-11-01T00:52:13+01:00,20261030_094409
+2026-10-31,special,special_selection,special,,sob,excluded,sobota przed Wszystkich Swietych,103832,147,355,0.5,0.0,2026-11-02T00:53:51+01:00,20261102_154713
+2026-11-01,special,special_selection,special,,nd,excluded,Wszystkich Swietych,107502,143,379,0.3,0.0,2026-11-03T00:55:31+01:00,20261102_154713
+2026-11-02,special,special_selection,special,,pon,excluded,poniedzialek po Wszystkich Swietych (Zaduszki),148763,149,517,1.2,0.0,2026-11-04T00:57:41+01:00,20261102_154713
+2026-11-03,complete,selection,weekday,,wt,unassigned,,145838,149,524,0.6,0.0,2026-11-05T00:59:18+01:00,20261103_094757
+2026-11-04,complete,selection,weekday,,sr,unassigned,,152920,149,524,1.5,0.0,2026-11-06T00:50:43+01:00,20261106_155300
+2026-11-05,complete,selection,weekday,,czw,unassigned,,153278,149,524,1.2,0.0,2026-11-07T00:52:55+01:00,20261106_155300
+2026-11-06,complete,selection,weekday,,pt,unassigned,,153667,154,522,1.5,0.0,2026-11-08T00:54:30+01:00,20261106_155300
+2026-11-07,complete,test,weekend,,sob,unassigned,,88316,137,307,1.0,0.0,2026-11-09T00:52:47+01:00,20261106_155300
+2026-11-08,complete,test,weekend,,nd,unassigned,,82810,132,294,7.0,7.0,2026-11-10T00:54:43+01:00,20261106_155300
+2026-11-09,complete,test,weekday,,pon,unassigned,,152406,150,522,0.6,0.0,2026-11-11T00:56:17+01:00,20261113_122531
+2026-11-10,special,special_test,special,,wt,excluded,dzien przed Swietem Niepodleglosci,149536,150,515,0.8,0.0,2026-11-12T00:51:50+01:00,20261113_122531
+2026-11-11,special,special_test,special,,sr,excluded,Swieto Niepodleglosci,81886,134,308,14.2,14.2,2026-11-13T00:53:28+01:00,20261113_122531
+2026-11-12,special,special_test,special,,czw,excluded,dzien po Swiecie Niepodleglosci,152969,151,519,2.9,2.9,2026-11-14T00:55:10+01:00,20261113_122531
+2026-11-13,complete,test,weekday,,pt,unassigned,,153896,156,524,0.5,0.0,2026-11-15T00:57:03+01:00,20261113_122531
+2026-11-14,complete,test,weekend,,sob,unassigned,,89776,141,305,0.9,0.0,2026-11-15T23:58:46+01:00,20261113_122531
+2026-11-15,provisional,excluded,weekend,poza zamrożonym zakresem,nd,excluded,dane do 2026-11-15T23:58:46+01:00,80632,126,294,0.8,0.0,2026-11-15T23:58:46+01:00,20261113_122531

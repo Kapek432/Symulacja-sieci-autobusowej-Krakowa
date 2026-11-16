@@ -1,0 +1,22 @@
+data:
+  raw_dir: data/processed/final-v1/raw-inputs
+  processed_dir: data/processed/final-v1/observations
+  timezone: Europe/Warsaw
+events:
+  episode_gap_s: 600
+  unc_ok_s: 30
+  outlier_s: 1800
+  wrong_day_min_s: 43200
+chains:
+  l_min_s: 60
+days:
+  logger_gap_s: 120
+  service_hours:
+  - 5
+  - 23
+  max_gap_min: 30
+  min_events: 500
+  night_end_hour: 4
+  special_days_file: data/processed/final-v1/raw-inputs/configuration/special_days.yaml
+  split_file: null
+  valid_fraction: 0.34

@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-16 - zamrożenie źródeł i uruchomienie końcowego fitu wspólnego
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `afce009c`; `(feat) zamroź źródła i uruchom końcową kalibrację`.
+
+Zrobione:
+- Zamrożono kopię 11 912 plików (3 923 987 727 bajtów) oraz ponownie przetworzono 43 doby. Utrwalono podział: 19 CALIB, 9 SELECT, 5 TEST, a dni nietypowe osobno. [Audyt, liczebności, SHA i odtworzenie](data/FINAL_ZAMROZENIE.md).
+- Przygotowano treningowe wejścia 162 linii bez dni SELECT/TEST; z banku warunków brzegowych usunięto 8510 rekordów chronionych linii. Uruchomiono pierwszy z dwóch kolejnych restartów wspólnego fitu po 128 prób.
+- Dodano `build-events --config`, wyłączenie dziedziczenia ról dni przez `split_file: null`, kwalifikację kohort na podstawie jakości, bramki niezmienności wejść i wybór dopiero ukończonych fitów. Parametryzowany runner obsługuje źródła, obserwacje, podział, trening i korytarz.
+
+Decyzje:
+- Użytkownik zamknął zbiór bez kolejnych dni. Okno SELECT kończy się 6.11, TEST obejmuje 7-14.11. Mniejszy zakres testu zaakceptowano przed scoringiem; dwa zwykłe dni robocze i trzy weekendowe raportujemy osobno, bez twierdzeń o szerokiej generalizacji. 10-12.11 pozostają oddzielną kohortą nietypową.
+- Parametry wspólne dopasowujemy wyłącznie na CALIB, z polityką df>=5. Wyników TEST jeszcze nie obliczano; kolejnych warstw i końcowej serii scenariuszy nie oznaczamy jako ukończonych.
+
+Sprawdzone:
+- TDD odtworzyło brak flagi konfiguracji, brak obsługi `split_file: null`, błędy kwalifikacji i brak kontroli budżetu. Testy odrzucają nakładające się okna, powtórzone dni, niepełną noc i luki w dniach specjalnych. Zmiana kolumn błędów modeli nie wpływa na podział.
+- Niezależny przegląd wskazał brak powiązania treningu z zamrożonymi plikami oraz problem ścieżki zewnętrznego protokołu. Oba naprawiono z regresjami RED/GREEN; działający fit zweryfikowano wobec pierwotnych SHA. Kontrole wykrywają także niezgodne pliki wcześniej utworzonego treningu.
+- Pełny pytest po poprawkach: 981 testów zaliczonych w 195,38 s; testy skupione: 41 zaliczonych. Ruff oraz kontrola formatowania i linków poprawne. Wznowienie obserwacji zachowało identyczne SHA rejestru i manifestu.
+
+Otwarte / dalej:
+- Dokończenie dwóch restartów wspólnych, kontrola interakcji, fit grup, zamrożone LOO, fity lokalne i modelów odniesienia, SELECT i końcowy TEST oraz scenariusze. Lokalne materiały i fonty Unity pozostają poza zmianą.
+
 ## 2026-11-16 - plan końcowego zamrożenia danych i przeliczeń
 
 **Kto:** Kacper Lipiec

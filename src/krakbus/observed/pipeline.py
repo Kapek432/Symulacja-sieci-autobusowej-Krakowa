@@ -16,7 +16,7 @@ from typing import Any
 
 import pandas as pd
 
-from krakbus.config import Config, load_config
+from krakbus.config import DEFAULT_CONFIG, Config, load_config
 from krakbus.ingest.gtfs_versions import load_schedule, load_version_calendars
 from krakbus.ingest.raw import VP_COLS, PartitionCache, list_partitions, window_dates
 from krakbus.logger import setup_logging
@@ -190,6 +190,12 @@ def main() -> None:
     """Punkt wejscia `uv run build-events`."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_CONFIG,
+        help="konfiguracja źródeł i osobnego katalogu wyników",
+    )
+    parser.add_argument(
         "--full", action="store_true", help="przelicz wszystkie dni od zera"
     )
     parser.add_argument(
@@ -200,7 +206,12 @@ def main() -> None:
     )
     args = parser.parse_args()
     setup_logging()
-    run(load_config(), full=args.full, force=set(args.days), dry_run=args.dry_run)
+    run(
+        load_config(args.config),
+        full=args.full,
+        force=set(args.days),
+        dry_run=args.dry_run,
+    )
 
 
 if __name__ == "__main__":
