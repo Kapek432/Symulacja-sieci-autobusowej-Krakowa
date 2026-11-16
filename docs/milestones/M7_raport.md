@@ -90,3 +90,13 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Uporządkowana dokumentacja: [główny indeks](../README.md), kategorie model/wyniki/dane/Unity, osobny folder spotkania i wzorce; odwołania sprawdzone po przenosinach (25.10.2026).
 
 - [x] Materiał dla prowadzącego i wewnętrzny konspekt na 30.10 zaktualizowane po zakończeniu dopasowania, diagnozy i kontroli technicznej 28.10: daty, parametry, wykres, niepełna walidacja, mieszane wyniki i osobna scena `BusReplayComparison179Calibrated`. Próba prezentera z timerem nadal pozostaje otwarta.
+
+## Końcowa seria wyników - #92
+
+- [x] Przygotować [plan zamrożenia i ponownych obliczeń](../superpowers/plans/2026-11-16-final-data-freeze.md), z listą fitów, scenariuszy i bramek odbioru.
+- [ ] Zsynchronizować źródła, zatwierdzić datę graniczną i rozłączny podział CALIB/SELECT/TEST.
+- [ ] Przygotować parametryzowaną ścieżkę obliczeń i zamrozić dane, konfiguracje oraz kod.
+- [ ] Ponownie dopasować warstwy wspólną, grupową i lokalne, AR i model empiryczny; zachować niezależną ocenę przestrzenną.
+- [ ] Wybrać i zamrozić końcowy model na CALIB/SELECT, następnie wykonać końcowy TEST.
+- [ ] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne.
+- [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.

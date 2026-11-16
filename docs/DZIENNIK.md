@@ -33,6 +33,25 @@ Zasady:
 
 
 
+## 2026-11-16 - plan końcowego zamrożenia danych i przeliczeń
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) przygotuj plan końcowego zamrożenia danych`.
+
+Zrobione:
+- Przygotowano [plan wykonawczy #92](superpowers/plans/2026-11-16-final-data-freeze.md): zamrożenie źródeł i podziału, parametryzacja narzędzi, ponowna kalibracja, ocena modeli, scenariusze, publikacja i Unity. Dodano odnośniki do planu realizacji i planu badawczego oraz checklistę w M7.
+- Zweryfikowano lokalne rejestry dni, protokoły, budżety, źródła modeli i treść #92. Najnowszy obejrzany rejestr przetwarzania kończy się na niepełnym 7 listopada, przy osobnych parametrach 301 i literalnych źródłach historycznych w części narzędzi.
+
+Decyzje:
+- Data graniczna i konkretne dni wymagają synchronizacji oraz audytu przed scoringiem. Końcowy TEST nie służy wyborowi wariantu ani ponownemu fitowi. Przygotowanie planu nie zamraża danych i nie uruchamia obliczeń.
+- Plan obejmuje fit wszystkich kwalifikujących się linii, nie kopiowanie części parametrów. Powtarzamy eksperymenty zostające w finalnym dokumencie; studium planowych podróży do Areny może zachować własne historyczne źródła.
+
+Sprawdzone:
+- Kontrola ścieżek i odnośników w nowym planie, identyfikacja istniejących oraz dopiero proponowanych narzędzi, zgodność opisu z obserwowanymi rejestrami i protokołami. Kontrola `git diff --check`.
+
+Otwarte / dalej:
+- Zatwierdzenie daty T, faktycznych kohort, polityki ogona i zakresu analiz dodatkowych. Potem przygotowanie danych i ścieżki wykonawczej. Lokalne materiały i fonty Unity pozostają poza zmianą.
+
 ## 2026-11-12 - całe MSIP Krakowa z pełną flotą i pomiarem płynności
 
 **Kto:** Kacper Lipiec

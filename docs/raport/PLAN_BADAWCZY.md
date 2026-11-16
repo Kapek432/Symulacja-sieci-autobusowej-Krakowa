@@ -41,7 +41,7 @@ Rozszerzymy eksperyment na kilka dób i trzy wielkości zakłócenia (2, 5 i 10 
 
 ## Końcowa seria wyników
 
-Główne analizy przeliczymy po zamrożeniu migawki danych zebranych do końca listopada. Przed oceną ustalimy chronologiczny podział dób i kryteria kompletności. Na wspólnej próbie porównamy kalibracje, dokładność przyjazdów, przenoszenie opóźnień i warianty DES. Scenariusze zakłóceń powtórzymy na rozkładach z tego okresu. Studium linii do Areny i świeża walidacja linii 195, 301 i 610 zachowują własne protokoły. [Zakres i kryteria ukończenia #92](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/92).
+Główne analizy przeliczymy po zamrożeniu migawki danych z uzgodnioną datą graniczną, potwierdzoną po synchronizacji i audycie kompletności. [Plan wykonawczy końcowego zamrożenia](../superpowers/plans/2026-11-16-final-data-freeze.md) opisuje ponowne dopasowania, wspólną ocenę i zakres powtarzanych eksperymentów. Przed oceną ustalimy chronologiczny podział dób i kryteria kompletności. Na wspólnej próbie porównamy kalibracje, dokładność przyjazdów, przenoszenie opóźnień i warianty DES. Scenariusze zakłóceń powtórzymy na rozkładach z tego okresu. Studium linii do Areny i świeża walidacja linii 195, 301 i 610 zachowują własne protokoły. [Zakres i kryteria ukończenia #92](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/92).
 
 ## Kolejność prac i materiał do raportu
 
