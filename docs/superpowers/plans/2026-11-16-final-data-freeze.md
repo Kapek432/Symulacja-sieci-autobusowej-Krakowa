@@ -94,6 +94,8 @@ Podział ma obejmować całe doby obsługi. Nie losujemy pojedynczych komunikat�
 
 **Odbiór:** każde badanie ukończyło zamrożony budżet, ma historię prób z SHA i rozliczone nieudane próby. Wszystkie linie mają jednoznaczny status oraz pochodzenie parametrów. Rejestr nie jest publikowany jako kompletny, jeśli partia nadal trwa lub ma nierozstrzygnięte błędy.
 
+**Decyzja na CALIB z 16.11:** po obu restartach 128 diagnostyka wykazała poprawę 2,81% w ostatnich 16 próbach drugiego, przy progu 2%. Przyjęto jednorazową kontynuację obu do 256 prób w osobnej wersji, bez zmiany celu, granic, źródeł ani kodu. Pierwotne fity pozostają niezmienione; kolejkę ich interakcji zatrzymano przed grupami. Po rozszerzeniu powtarzamy diagnostykę, a następnie interakcje i grupy, jeśli kontrola pozwoli. Kolejny sygnał późnej poprawy lub niepoprawnej oceny zatrzyma automatyczne wykonanie do rozstrzygnięcia; nie ma nieograniczonego dokładania prób. [Szczegóły i artefakty](../../data/FINAL_ZAMROZENIE.md#diagnostyka-wspólnego-fitu-i-rozszerzenie-budżetu).
+
 ## 6. Końcowa ocena modeli
 
 - [ ] Porównać na wspólnych przyjazdach GPS: rozkład, pełny DES, DES bez wspólnego pola u, DES z rozciętymi obiegami, AR i model empiryczny. Ablacje stosują te same wybrane parametry i wyłączają pojedynczy mechanizm; osobno dopasowany wariant jest innym modelem, a nie czystą ablacją.

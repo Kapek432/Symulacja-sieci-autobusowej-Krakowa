@@ -420,14 +420,14 @@ def run_corridor(root, config_dir):
     return result
 
 
-def run_layers(root, config_dir):
+def run_layers(root, config_dir, *, corridor_trials=128):
     """Wznawia kontrolę interakcji i fit grup po obu pełnych fitach wspólnych.
 
     Ustawienia, wybrany model, trening i kod są wiązane przed pierwszym jobem.
     Wskazanie konieczności wspólnego refitu zatrzymuje dalsze dopasowanie grup.
     """
     verify_training_inputs(root, config_dir)
-    selected = select_corridor(root / "corridor", [40101, 40102], 128)
+    selected = select_corridor(root / "corridor", [40101, 40102], corridor_trials)
     fit = root / "corridor" / f"seed-{selected['selected_seed']}"
     training = root / "training"
     worker = root / "worker"

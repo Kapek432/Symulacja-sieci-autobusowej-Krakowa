@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-16 - diagnostyka wspólnego fitu i ograniczona kontynuacja
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `d6848fa2`; `(feat) kontynuuj fit wspólny po kontroli stabilności`.
+
+Zrobione:
+- Ukończono oba restarty po 128 prób. Wybrano seed 40102 według minimum celu treningowego. Dodatkowa ocena na seedach treningowych 404/505/606 zachowała ranking i nie wykazała utraty cech ani pogorszenia względem startu. [Wyniki i diagnostyka](data/FINAL_ZAMROZENIE.md#diagnostyka-wspólnego-fitu-i-rozszerzenie-budżetu).
+- Diagnostyka wskazała poprawę 2,81% w ostatnich 16 próbach drugiego restartu, przy progu 2%, oraz rozrzut parametrów wspólnych. Przyjęto jedno rozszerzenie obu restartów do 256 prób. Działa pierwszy restart w osobnej kopii; oryginalne katalogi 128 są zachowane.
+- Zatrzymano kolejkę zależną od pierwszego modelu przed grupami. Jej wykonane studia interakcji zachowano jako robocze, bez publikacji finalnego raportu. Nowa ścieżka po rozszerzeniu ponowi diagnostykę, a następnie interakcje i grupy, jeśli kontrola pozwoli.
+- Dodano narzędzie zamrożenia warstw wspólnych i grup po pełnych budżetach, kontroli pochodzenia i diagnostyki. Nie utworzono jeszcze końcowego rejestru ani prognoz przestrzennych.
+
+Decyzje:
+- Kontynuacja dodaje maksymalnie 128 prób do każdego restartu, z tym samym celem, granicami, kodem, danymi i seedami. Wyniki SELECT/TEST nie uczestniczyły w decyzji. Następny sygnał późnej poprawy lub problem dodatkowej oceny zatrzyma automatyczną kolejkę; nie ma bezterminowego zwiększania budżetu.
+- Rozrzut parametrów między restartami nie jest przedziałem ufności ani samodzielnym testem błędu predykcji. Parametrów nie opisujemy jako jednoznacznie zidentyfikowanych. Koszt dodatkowej kontroli to ponowienie zależnych obliczeń dla rozszerzonego modelu.
+
+Sprawdzone:
+- TDD RED/GREEN: brak runnera rozszerzenia i narzędzia zamrożenia; odrzucenie niepełnych grup i zmienionego wybranego modelu; odrzucenie nierozstrzygniętej diagnostyki przed zamrożeniem. Test kopii potwierdza, że dalszy zapis SQLite nie zmienia pierwotnego badania, a wznowienie nie przywraca starego stanu.
+- W rzeczywistym działającym rozszerzeniu porównano pierwsze 128 wierszy obu historii: identyczne z oryginałami. Migawki decyzji i pierwotnego wyboru poprawne. Pełny zestaw: 986 testów zaliczonych w 157,12 s; dodatkowo 13 testów skupionych po ostatniej bramce diagnostycznej. Ruff i formatowanie 190 plików poprawne.
+
+Otwarte / dalej:
+- Dokończenie rozszerzenia i ponownych kontroli, grupy, zamrożenie modeli i prognoz przestrzennych, następnie 155 lokalnych fitów z dwoma restartami oraz modele odniesienia. SELECT, TEST i eksperymenty końcowe pozostają niewykonane. Trzy lokalne zmiany Unity nadal poza zakresem.
+
 ## 2026-11-16 - kwalifikacja linii do końcowych fitów lokalnych
 
 **Kto:** Kacper Lipiec

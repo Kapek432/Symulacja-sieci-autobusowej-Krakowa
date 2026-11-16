@@ -31,7 +31,7 @@ Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o 
 - [x] Zamrożony podział i osobne dni nietypowe.
 - [x] Osobna konfiguracja CLI; brak dziedziczenia ról ze starego podziału.
 - [x] Wejścia kalibracji wszystkich linii z wyłączeniem chronionych linii z banku warunków brzegowych. Usunięto 8510 takich rekordów; training zawiera wyłącznie 19 dób CALIB i puste `valid`.
-- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Uruchomiono etap wspólny: dwa restarty po 128 prób, wykonywane kolejno w zamrożonym workerze. Bieżący stan jest w `data/processed/final-v1/fit-progress.json`, a logi w `corridor/seed-40101.log` i `seed-40102.log`.
+- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono oba restarty po 128 prób. Diagnostyka treningowa wykazała późną poprawę powyżej progu, więc trwa jednorazowe rozszerzenie obu do 256 prób. Bieżący stan jest w `data/processed/final-v1/refinement-256/progress.json`, a logi w `refinement-256/corridor/seed-40101.log` i `seed-40102.log`. Grupy, prognozy przestrzenne i fity lokalne nie są jeszcze gotowe.
 
 Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
 
@@ -57,5 +57,17 @@ uv run python tools/calibration/run_final_freeze.py --phase training
 Istniejące migawki są sprawdzane, a zmiana zamrożonych decyzji lub źródeł wymaga nowej wersji. Polecenie `--phase corridor` rozpoczyna dwa restarty po 128 prób w zamrożonym workerze, dopiero po przygotowaniu wejść treningowych. Nie jest poleceniem ukończenia całej hierarchii modeli.
 
 Po ukończeniu obu restartów polecenie `uv run python tools/calibration/run_final_freeze.py --phase layers` wybiera minimum celu treningowego, uruchamia kontrolę interakcji, a następnie dopasowanie grup. Używa tego samego zamrożonego kodu oraz osobnej migawki konfiguracji, modelu i identyfikatorów wejść. Gotowe raporty są weryfikowane i pomijane przy wznowieniu. Raport z innej konfiguracji jest odrzucany. Jeśli kontrola interakcji wskazuje konieczność wspólnego refitu, etap grup nie rusza; ten przypadek wymaga rozstrzygnięcia i przeliczenia przed zamrożeniem modeli. Polecenie nie wykonuje oceny SELECT ani TEST i nie publikuje jeszcze rejestru końcowego.
+
+## Diagnostyka wspólnego fitu i rozszerzenie budżetu
+
+Oba początkowe restarty ukończyły po 128 prób. Cel treningowy wyniósł 3,9111 i 3,5849; drugi wynik był lepszy również na dodatkowych seedach treningowych. Te wartości są bezwymiarową funkcją celu, a nie błędem przyjazdu w sekundach. [Ukończona seria 128 prób](../benchmarks/final-v1/corridor-fit-128.json), [diagnostyka i ustawienia](../benchmarks/final-v1/corridor-stability-128.json).
+
+W ostatnich 16 próbach drugiego restartu cel poprawił się o 2,81%, powyżej progu 2%. Diagnostyka wskazała też rozrzut parametrów wspólnych między restartami, ale nie zmianę rankingu na dodatkowych seedach, stratę cech ani pogorszenie względem modelu początkowego. Nie traktujemy tej serii jako dowodu zbieżności ani identyfikowalności parametrów.
+
+Przed odczytem wyników TEST przyjęto jedno rozszerzenie obu restartów: dodatkowe 128 prób, do łącznego budżetu 256 na restart. Zachowujemy ten sam CALIB, cel, granice, kod i seedy; nie uruchamiamy nowych losowań od początku. Kopie zakończonych badań są kontynuowane w `refinement-256`, a pierwotne katalogi 128 pozostają niezmienione. Zatrzymano zależną kolejkę pierwszej kontroli interakcji przed fitami grup; jej wyniki robocze zachowano.
+
+Wykonanie: `uv run python tools/calibration/refine_final_corridor.py --phase all`. Po obu pełnych rozszerzeniach nastąpi ponowna diagnostyka. Utrzymana późna poprawa, zmiana rankingu na dodatkowych seedach lub niepoprawna ocena zatrzymają kolejkę do rozstrzygnięcia, bez automatycznego zwiększania budżetu po raz kolejny. Sam rozrzut parametrów będzie jawnie raportowany jako ograniczenie; nie jest przedziałem ufności ani oceną błędu predykcji. Po pozytywnej kontroli ruszą kontrola interakcji i grupy dla wybranego rozszerzonego modelu.
+
+Narzędzie `tools/calibration/freeze_final_layers.py --root data/processed/final-v1/refinement-256` przygotowano do zamrożenia warstw po ukończeniu obu grup po 96 prób. Sprawdza historie, pochodzenie wybranego modelu i konfigurację; wykonuje się w zamrożonym workerze. Samo zamrożenie warstw nie zastępuje prognoz przestrzennych ani końcowej oceny SELECT/TEST.
 
 Kontrola wznowienia pipeline'u nie przebudowała żadnego dnia i zachowała identyczny manifest `55b4a5c7292cd3a2`. Automatyczne bramki porównują roboczy podział i każdy treningowy plik zdarzeń oraz powiązań kursów z zamrożonymi SHA; kontrolują także ewentualną istniejącą migawkę treningową. Konfiguracje restartów są kopiowane do niezmiennej migawki również przy protokole spoza repozytorium.

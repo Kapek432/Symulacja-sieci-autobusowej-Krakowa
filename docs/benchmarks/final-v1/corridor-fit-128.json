@@ -1,0 +1,31 @@
+{
+  "selected_seed": 40102,
+  "best_value": 3.584892959207955,
+  "model_sha256": "7fa254407d104d9ade50652d18e988116b8bbd373064949368f1429150c5d060",
+  "selection": "minimum_training_distance",
+  "restarts": [
+    {
+      "seed": 40101,
+      "n_trials": 128,
+      "best_trial": 125,
+      "best_value": 3.9111153878414147,
+      "baseline_value": 6.383131284611062,
+      "improvement": 2.4720158967696477,
+      "model_sha256": "ba2a0b7badeb76ca274f9f05cb9bfcdc81ff70ff171abae4aa5b8bf040b26a79",
+      "trials_sha256": "66d0e3eded0c1a9a8451339781a35a31a84c8aee52093cb7b088cdc8573fd2e1",
+      "prepared_sha256": "23e78fa23358ce4222c7e1f3cb4d1b9a280cc0d7a37908f145b422f179e7c582"
+    },
+    {
+      "seed": 40102,
+      "n_trials": 128,
+      "best_trial": 124,
+      "best_value": 3.584892959207955,
+      "baseline_value": 6.383131284611062,
+      "improvement": 2.7982383254031076,
+      "model_sha256": "7fa254407d104d9ade50652d18e988116b8bbd373064949368f1429150c5d060",
+      "trials_sha256": "489276fca736b654ea162f3e99fee0979437513d989cfa34f87b9fa7a635a975",
+      "prepared_sha256": "16a9a3b100573d8b64ec2b88e8316c3e48cdda20e4b38566d50c4b2925271766"
+    }
+  ],
+  "selection_snapshot_sha256": "c5e41346e33221adb3487405339ff2ade3928461395c91e2fdc67ef663a8482f"
+}
