@@ -31,7 +31,7 @@ Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o 
 - [x] Zamrożony podział i osobne dni nietypowe.
 - [x] Osobna konfiguracja CLI; brak dziedziczenia ról ze starego podziału.
 - [x] Wejścia kalibracji wszystkich linii z wyłączeniem chronionych linii z banku warunków brzegowych. Usunięto 8510 takich rekordów; training zawiera wyłącznie 19 dób CALIB i puste `valid`.
-- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono oba restarty po 256 prób i ponowną diagnostykę. Trwa kontrola interakcji; jej bieżący stan jest w `data/processed/final-v1/refinement-256/fit-progress.json`, a log w `refinement-256/interactions.log`. Grupy, prognozy przestrzenne i fity lokalne nie są jeszcze gotowe.
+- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono wspólne 2x256, diagnostykę, kontrolę interakcji i grupy 2x96. Zamrożono warstwy w `configs/final/v1/spatial`; przygotowanie prognoz przestrzennych jest uruchomione. Fity lokalne, końcowy wybór i oceny nie są jeszcze gotowe.
 
 Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
 
@@ -75,3 +75,17 @@ Pierwsze uruchomienie interakcji po rozszerzeniu zatrzymało się przed próbami
 Narzędzie `tools/calibration/freeze_final_layers.py --root data/processed/final-v1/refinement-256` przygotowano do zamrożenia warstw po ukończeniu obu grup po 96 prób. Sprawdza historie, pochodzenie wybranego modelu i konfigurację; wykonuje się w zamrożonym workerze. Samo zamrożenie warstw nie zastępuje prognoz przestrzennych ani końcowej oceny SELECT/TEST.
 
 Kontrola wznowienia pipeline'u nie przebudowała żadnego dnia i zachowała identyczny manifest `55b4a5c7292cd3a2`. Automatyczne bramki porównują roboczy podział i każdy treningowy plik zdarzeń oraz powiązań kursów z zamrożonymi SHA; kontrolują także ewentualną istniejącą migawkę treningową. Konfiguracje restartów są kopiowane do niezmiennej migawki również przy protokole spoza repozytorium.
+
+## Warstwy i prognozy przed fitami lokalnymi
+
+Kontrola interakcji nie przekroczyła zamrożonego progu istotnej poprawy celu: najlepszy wariant poprawił go o 1,06%, przy progu 2%. Bazowy model pozostaje przy gamma=0 i bez dodatkowego blokowania. Nie jest to dowód braku rzeczywistych interakcji; wynik dotyczy tej warunkowej kontroli na CALIB.
+
+Oba restarty grup ukończyły po 96 prób. Wybrano seed 40202 według minimum celu treningowego. Warstwy wspólna i grupowa są utrwalone w [rejestrze przestrzennym](../../configs/final/v1/spatial/snapshot.json), SHA `5400241fb464bcb848b771a21b59165e7935478306227b5acd0dc767ff439737`. Rejestr zawiera także sześć wspólnie dopasowanych warstw linii korytarza; nie oznacza to wykonania 155 planowanych fitów lokalnych. [Źródła i wybór warstw](../benchmarks/final-v1/shared-layers.json).
+
+Model przestrzenny uczyły linie 124/144/169/173/174/179. Linie 123/138/139/194/494/704 pozostają wyłączone z jego uczenia, również z banku danych końców kursów. Prognozy tych sześciu linii powstają wyłącznie z zamrożonych parametrów, rozkładu GTFS i banku CALIB. Nie odczytujemy ich przyszłych opóźnień GPS do generowania prognoz.
+
+[Polityka prognoz](../../configs/final/v1/spatial-evaluation.yaml) obejmuje 20 przyszłych dób: zwykłe i nietypowe dni SELECT oraz TEST. Każda doba ma 30 replikacji, z seedami 60101-60130 rozłącznymi z oceną celu treningowego. Seed dnia zależy także od daty, więc te same numery replikacji wyznaczają osobne strumienie dla różnych dób. Użyjemy ich również w porównaniu modeli, aby zachować parowanie. Wygenerowanie trajektorii TEST nie jest odczytem wyniku testu; ocenę względem GPS wykonamy dopiero po zamrożeniu konfiguracji.
+
+Narzędzie `tools/calibration/run_final_spatial.py` zapisuje niezmienne części dzienne w `spatial-parts`, a następnie łączy zdarzenia strumieniowo w standardowy artefakt `spatial-loo/predictions`. Wznowienie sprawdza modele, seedy, bank i pochodzenie dnia; nie powtarza gotowych dni ani nie przyjmuje zmienionych części. Wszystkie replikacje muszą się udać. Nie usuwamy niekorzystnych przebiegów. Pliki wynikowe pozostają pod `data/processed/final-v1`.
+
+Uruchomienie prognoz: `uv run python tools/calibration/run_final_spatial.py --phase predict`. Dopiero po ich ukończeniu oraz rzeczywistym commicie modeli polecenie `uv run python tools/calibration/run_final_spatial.py --phase seal --model-commit <pełny-SHA>` tworzy `loo_freeze.yaml`, sprawdzając zawartość warstw w Git. Do tego czasu lokalne fity linii chronionych pozostają zablokowane. Stan przygotowania i generowania jest zapisywany w `spatial-progress.json`, a log bieżącego uruchomienia w `/tmp/krakbus-final-spatial.log`.

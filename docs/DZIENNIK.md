@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-16 - zamrożone grupy i prognozy przed fitami lokalnymi
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `1feb0fba`; `(feat) zamroź warstwy i przygotuj prognozy przestrzenne`.
+
+Zrobione:
+- Ukończono grupy 2x96, wybrano seed 40202 według celu CALIB. Kontrola interakcji dała poprawę 1,06% przy progu 2%; bazowy model zachowuje gamma=0 i brak dodatkowego blokowania. [Wyniki warstw](benchmarks/final-v1/shared-layers.json).
+- Zamrożono warstwy w `configs/final/v1/spatial`, SHA `5400241fb464bcb848b771a21b59165e7935478306227b5acd0dc767ff439737`. Potwierdzono rozłączne role linii, minimum jazdy 1 s, czekanie na odjazd na początku kursu oraz df>=5 dla globalnego fallbacku i grup. Nadal nie wykonano 155 lokalnych fitów.
+- Dodano dzienne prognozy chronionych linii, ich wznowienie i strumieniowe składanie do standardowego artefaktu LOO. Przygotowanie uruchomiono dla 20 przyszłych dób po 30 replikacji. Seedy 60101-60130 są rozłączne z oceną celu treningowego, a data wyznacza osobny strumień dnia.
+- Dodano wiązanie gotowych prognoz z rzeczywistym commitem modeli przez istniejącą bramkę `freeze_predictions`. Sam kod nie omija wymogu `loo_freeze.yaml` przed lokalnymi fitami chronionych linii.
+
+Decyzje:
+- Prognozy powstają bez przyszłych opóźnień GPS; bank zawiera wyłącznie CALIB i linie dopuszczone do modelu przestrzennego. Wygenerowanie trajektorii dla TEST nie oznacza oceny testowej. Wyniki GPS pozostają nieotwarte do wyboru konfiguracji.
+- Przetwarzanie po dniu ogranicza pamięć i pozwala wznowić przerwany etap bez ponownego losowania gotowych dni. Błędy, niepełne części i zmiany pochodzenia przerywają wykonanie; nie wybieramy tylko korzystnych replikacji.
+
+Sprawdzone:
+- Rzeczywiste zamrożenie porównało modele z SQLite, budżetami 2x96, kontraktem i kodem workera. Odczyt rejestru i kontrola ograniczeń modeli poprawne.
+- TDD RED/GREEN: brak narzędzia prognoz, następnie test prawdziwego silnika dla dwóch przyszłych dni; strażnik zabrania odczytu `raw/events`, sprawdza dobę, linię i seedy, wznowienie bez ponownego liczenia, odrzucenie innych seedów i zmienionej części. Pełny zestaw: 990 testów zaliczonych w 163,62 s; testy prognoz i rejestru: 8 zaliczonych.
+
+Otwarte / dalej:
+- Dokończenie składania prognoz i powiązanie ich z tym commitem modeli, następnie pomiar zasobów i lokalne 2x64 dla 155 linii. Modele odniesienia, wybór SELECT, wynik TEST i eksperymenty pozostają otwarte. Trzy wcześniejsze zmiany Unity poza zakresem.
+
 ## 2026-11-16 - ukończone rozszerzenie i naprawa uruchamiania przez dowiązanie
 
 **Kto:** Kacper Lipiec

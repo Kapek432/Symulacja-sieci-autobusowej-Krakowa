@@ -1,0 +1,17 @@
+{
+  "groups_sha256": "05fe0c9a9195639e3368aca1cd6fb5c6ddd079ae8e99946ad3534f69a81a6afd",
+  "selected": {
+    "additional_seed_value": 3.210556534967059,
+    "baseline_value": 3.3884952578441165,
+    "best_trial": 59,
+    "best_value": 3.1421911618725655,
+    "improvement": 0.246304095971551,
+    "n_trials": 96,
+    "sampler_seed": 40202
+  },
+  "interaction_report_sha256": "4847e3f2a83f19347b125065f849fe446b754088c7a8840797460323e1fc5136",
+  "interaction_relative_improvement": 0.010562465605975633,
+  "requires_joint_nuisance_fit": false,
+  "registry_snapshot_sha256": "5400241fb464bcb848b771a21b59165e7935478306227b5acd0dc767ff439737",
+  "registry_scope": "shared_and_group_layers_before_local_refits"
+}

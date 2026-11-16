@@ -1,0 +1,192 @@
+scopes:
+  pilot:
+  - '179'
+  corridor:
+  - '179'
+  - '169'
+  - '174'
+  - '173'
+  - '144'
+  - '124'
+  city: null
+periods:
+  szczyt_rano:
+  - 7
+  - 9
+  szczyt_pop:
+  - 15
+  - 18
+model:
+  drift_s_per_min:
+    szczyt_rano: 3.5
+    szczyt_pop: 4.5
+    poza: 3.0
+  day_effect_sd_s: 4.1244876474621845
+  u:
+    spatial: independent
+    window_s: 900
+    sigma_s: 33.20108915998835
+    rho: 0.8276099175367979
+  eta:
+    df: 5.0
+    scale_s: 15.0
+  loop:
+    l_min_s: 60.0
+    delta_mean_s: 20.0
+    delta_sd_s: 20.0
+  gamma: 0.0
+  min_travel_s: 1.0
+  not_before_schedule: true
+boundary: observed
+seed: 0
+calibration:
+  schema_version: 1
+  calibration_identity:
+    days:
+    - '2026-10-05'
+    - '2026-10-06'
+    - '2026-10-07'
+    - '2026-10-08'
+    - '2026-10-09'
+    - '2026-10-10'
+    - '2026-10-11'
+    - '2026-10-12'
+    - '2026-10-13'
+    - '2026-10-14'
+    - '2026-10-15'
+    - '2026-10-16'
+    - '2026-10-17'
+    - '2026-10-18'
+    - '2026-10-19'
+    - '2026-10-20'
+    - '2026-10-21'
+    - '2026-10-22'
+    - '2026-10-24'
+    files:
+      boundary.parquet: 32708e7d6345074b60375d617a54c8e3fbc4ad1037eaddcad63745e94040b9ee
+      network/2026-10-05/segments.parquet: c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a
+      network/2026-10-05/stop_times.parquet: 5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002
+      network/2026-10-05/trips.parquet: 73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c
+      network/2026-10-06/segments.parquet: c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a
+      network/2026-10-06/stop_times.parquet: 5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002
+      network/2026-10-06/trips.parquet: 73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c
+      network/2026-10-07/segments.parquet: c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a
+      network/2026-10-07/stop_times.parquet: 5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002
+      network/2026-10-07/trips.parquet: 73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c
+      network/2026-10-08/segments.parquet: f36af19f3e87a756dd65eb8cd31c20adbc666f1ffea6256336110014c0c0ab73
+      network/2026-10-08/stop_times.parquet: 29a654f9129f3dbab088174d6c897836cf2335c3a7608705a123fc47ff5af12c
+      network/2026-10-08/trips.parquet: 2c7143e8da0f41485677c2d00e370bc72cc8f8cea0289cf1541461e7bfcc9826
+      network/2026-10-09/segments.parquet: 80a048806b95822cf9e7a0ddb97b9f51806042985e1255ff592df7489fe6a9b7
+      network/2026-10-09/stop_times.parquet: b101fcc8a82c2a521671665af1c00649599ba4af8dfc9d9e784a7245a767b7be
+      network/2026-10-09/trips.parquet: 46a44e93af22b210bb044783688972d53963af98fa45f644136a551dc6f957da
+      network/2026-10-10/segments.parquet: d2a880ac8b77c4958be5bbbc1b9ac887ed02024c1f77c07f3e3dfd747c701762
+      network/2026-10-10/stop_times.parquet: 81b583497d93c6d8642576cdb44fa11c9d38686068c2f294dfd8d559557211bc
+      network/2026-10-10/trips.parquet: e1be7ddae0f747f21383fc2b8649e259f0eb16ad10b696404f7bc813d2ea0251
+      network/2026-10-11/segments.parquet: 525cca405ea27cd52a5b088798143cfd5e3e3af341a73c3909aadf74024990a1
+      network/2026-10-11/stop_times.parquet: ec4c25ea545f73eb2ef19cc05c8d6b0483b83ccc3ca2d6c5930da05268812abd
+      network/2026-10-11/trips.parquet: daa6849522344296d01323134b4368b7c6c31b89d264cc15c70562f3e64b3815
+      network/2026-10-12/segments.parquet: 2eed5044857ee132a4b1da33208c840f16b8305b874d0547f0c9c1cb623b3a75
+      network/2026-10-12/stop_times.parquet: 43da1f570e6fde6f035c0631b222ad92e2000960e1e77a4f1910d09423f7d34d
+      network/2026-10-12/trips.parquet: 3aaa64e1fdeddd0b6a3e925857f8fa88183a463213cfb8c5ad4b4f979139a029
+      network/2026-10-13/segments.parquet: be8f8431ad4cdbc5c6be60473773f3197b019a692b6f9d2636adb182d753ef27
+      network/2026-10-13/stop_times.parquet: 5c9c31b84ee74eccc42ec73bbc379f76eb2f94d2427537d031639234aa3ebc3e
+      network/2026-10-13/trips.parquet: 35216ccfcb82e8541827a942657b6ac51fe616e0c6550b81a429878f7b5bef0b
+      network/2026-10-14/segments.parquet: be8f8431ad4cdbc5c6be60473773f3197b019a692b6f9d2636adb182d753ef27
+      network/2026-10-14/stop_times.parquet: 5c9c31b84ee74eccc42ec73bbc379f76eb2f94d2427537d031639234aa3ebc3e
+      network/2026-10-14/trips.parquet: 35216ccfcb82e8541827a942657b6ac51fe616e0c6550b81a429878f7b5bef0b
+      network/2026-10-15/segments.parquet: 48b42fe00cab85b8b5735115f398cfcabb68361dc9c6519f755228339d85cb46
+      network/2026-10-15/stop_times.parquet: 871c746d18a304f7022049587a9ad2426b438fa2b3cacea862ec80da861a03b6
+      network/2026-10-15/trips.parquet: 0b4ab2979693e6fd2d6b1e6a18871be19b1571f1e9fb38a91c5ef46671b39f64
+      network/2026-10-16/segments.parquet: 3c85afdabbf314ce1b17c96a22e2ee0002f3e30aca2be3c767422f58dfbe5800
+      network/2026-10-16/stop_times.parquet: d05931a220f079910fbf76540d743d0e46085afd380bd81fc3648caeba399d7f
+      network/2026-10-16/trips.parquet: 6999d3a2a39c6ea90bfb5d8e48d5cf213702f507d259bb94030a808abd33ae36
+      network/2026-10-17/segments.parquet: 79dad6f2e49d4b9aa27cc1a94f1da1fcf65293fcfec253005e11cf620142c7e3
+      network/2026-10-17/stop_times.parquet: 8d30aa980885a2c1e8578b425976774a6718eb4bc84f571f6a2fb378b7add84c
+      network/2026-10-17/trips.parquet: 9d18992457686eccee75a850aa450fb03ed30e818442eb0e3759c6b76412eea3
+      network/2026-10-18/segments.parquet: 237c5ebc84a6b0b7a64f42563e5611d194038c928256c86bb38e266d5c012549
+      network/2026-10-18/stop_times.parquet: 605a2bd08526c5df75aa0870b5df2fba8f1921959a9da9d349f79fe7ead855b3
+      network/2026-10-18/trips.parquet: de9c04ec3d87393d035c495c98e301f701405f4ee6f2cd8ef4329ffa9f8083e6
+      network/2026-10-19/segments.parquet: 74cf64667e294c8b7e3ed6f22e0a441ddb8efd3b3b166a7fc9850027adfdf7e5
+      network/2026-10-19/stop_times.parquet: 2185de68d12919f6cb86ae24ebac13ebda779561ffbe997b27d0d2ed4df09e79
+      network/2026-10-19/trips.parquet: 42a685d266901e1baff7c6823f4314382bba3018a6c78cc31a54b742cab7f443
+      network/2026-10-20/segments.parquet: 5cc1f282e1c6ae5efc24d3660b37a68aa5da222e2c7531c3cd9ed5fad417e0ac
+      network/2026-10-20/stop_times.parquet: 8884433cda6edec3a77344d24f78b586f807e0f9ae52142ec73a4556c5c01df7
+      network/2026-10-20/trips.parquet: 7a8e56b04515df43914a08b43f385efe66269409d7f1a48975e97eda13f4b8d7
+      network/2026-10-21/segments.parquet: 5cc1f282e1c6ae5efc24d3660b37a68aa5da222e2c7531c3cd9ed5fad417e0ac
+      network/2026-10-21/stop_times.parquet: da1be351a57b0b241c5e2f86ab0b8b45e06dd57f578018632b1a95a935fbca4e
+      network/2026-10-21/trips.parquet: d1ba8481fa092e4c43488aa80939dfeaa59868af5d8b228bc14875b86e879234
+      network/2026-10-22/segments.parquet: 8db2ff882d6e65e21120be7e386ef44b3274b8c016218df2e40a53528e649921
+      network/2026-10-22/stop_times.parquet: 13282439eda9a3ef154e6d9b4c586c969eabbe30a0cfe66116915480969c3c60
+      network/2026-10-22/trips.parquet: 271932918a6f09d3bf27d5a67a9f15456cfac2ce8cd577529e4ecccffea986bf
+      network/2026-10-24/segments.parquet: a389728bb907c99a3386dc43f23ed6df3bce5707a4c817901ed81ba5a708c43a
+      network/2026-10-24/stop_times.parquet: 973a2f5f696e0cf463ab15088f36eb2901c75144b8e275459541532f6e01493c
+      network/2026-10-24/trips.parquet: da1b85d32f42a999c00d27d7dcbf820a755c7c175372c15cd822ae9aa8815092
+      observed.parquet: 6c95cb72d4e1e45037fbe5137db1aa4b9e3423eaca6791dd34548e90d408a142
+      raw/chains/2026-10-05.parquet: ff5341642e85fdaf9bbd2426f1f1be6818451e07e9c66c4745f9e6bbb6e2917c
+      raw/chains/2026-10-06.parquet: dbd2121a0332f22d44e099710753b23351c58e5d3ead1e093cf30d424cc40aff
+      raw/chains/2026-10-07.parquet: 503d08d8e71a58060af579e4766cfbb98c88642a752d960d453d8b36362ad81a
+      raw/chains/2026-10-08.parquet: b664f3208134d69ae13e548dee943262a16f068a772d30bca7f7727fd96f43ea
+      raw/chains/2026-10-09.parquet: f8011fb6fa043fc24cc362e752e611fb2081a9cc72b7500d6cc76e35353da0a7
+      raw/chains/2026-10-10.parquet: 37d7b0b8e2d2619241c391e3aa39df83ce6023a3861ba79b94bbd5c3f8364e9f
+      raw/chains/2026-10-11.parquet: 945f0439140744d520d889ae819048abbb74abfe03ac7fcd6f22ff193c70150e
+      raw/chains/2026-10-12.parquet: 4b5b47ed2ba9eb9120ecb76f447845ea69863bdc7c7065277f366faecb5b996a
+      raw/chains/2026-10-13.parquet: ca8ca149cba38b8fa7fb01ee8691d0c62542f0bac2fdd3582b8dab3593642cbd
+      raw/chains/2026-10-14.parquet: ee6d783bbc890639dbb30899b43092836332e8766954e8bc60ace32d2f6b5d80
+      raw/chains/2026-10-15.parquet: 38cde46f2dd49b6e4da783bea7c3787a53ca16e10b38f5aeb5b3ec47b213ed5e
+      raw/chains/2026-10-16.parquet: 4e88e74c968e2860cbe1d234ea4131497ee2b399ca4d138c4d80481c98dfbf2c
+      raw/chains/2026-10-17.parquet: 13c7c205b5b6c62f78ec4e5b15abfca47121194bc4db12e83f61dfa977246809
+      raw/chains/2026-10-18.parquet: 7a330e001357f51f0b06f437de8f0c7b83d667210091e6506c39b19fa71caf9d
+      raw/chains/2026-10-19.parquet: abadd65adeae2d08e7a760ffcaa349bb5201576dc1fef4c2e2f1ec7c23182b01
+      raw/chains/2026-10-20.parquet: e2e2e9d545cd9141781a9bdbd017e6a1aa5a55de485d0fafa980ca63ad134810
+      raw/chains/2026-10-21.parquet: 31f5807d90fbce992678d5a99076752bf849a4b4b797c60222271717e8ab493b
+      raw/chains/2026-10-22.parquet: 00e30f17727afd20e53155c1cdaae95222544da16cff9af9cc6527e5475a6472
+      raw/chains/2026-10-24.parquet: fcdd2dfcad39ec93390e03393c62210dc02fa6d7adae0ff5c91f0d9799b4e9cf
+      raw/events/2026-10-05.parquet: 6fcca50b096bed1cb00dd27b10a64c2213fe5a26e4f87188776ad32cfe060a0d
+      raw/events/2026-10-06.parquet: 84711336b2f5dde86f30a40de39782cfe8897e816fc6743bc54832cd321da6a5
+      raw/events/2026-10-07.parquet: 1a418aa8d24049ffa216b5f245e22d70085a1d3d7455c06a57072ac1079588bf
+      raw/events/2026-10-08.parquet: 3180692f926aa8d3d3cc1f99c1160ce9cceae4ab2b32bf50177874b652f9416e
+      raw/events/2026-10-09.parquet: b590241ecaf1b121c40ad2f29bd68980eb252a59eb0f129a54999fbb94db290d
+      raw/events/2026-10-10.parquet: 945e093e52f4a7cd709acb2221094802b30a351986d1ddbdd4dd1537f559a90c
+      raw/events/2026-10-11.parquet: 0839a4112cdcb27456ef7d23abb9a61ce2d3253040d68c19bba6abe25cb4c38d
+      raw/events/2026-10-12.parquet: 7646e050eee7be5ee5fba58fe483c12ff60b6d18366c1b1b4bc8169cc2e085f5
+      raw/events/2026-10-13.parquet: 01295b2f51d56a5f87e214bb5d3fae74a8d5a9e4056446abe7819e427bbb48d3
+      raw/events/2026-10-14.parquet: c6beca482dbb2c04a0381e8c3ee0d9d30cbc4346d3ae155199e1345b38a46425
+      raw/events/2026-10-15.parquet: 76ecc280523a65f54e703ee5d7b008197ca09dad43e0ddc7b9afcc7ddf04ce57
+      raw/events/2026-10-16.parquet: 9f2e3f1fe16166c69a7a0d8f9be9ecc2371900c89e3b945990af4708aab5471d
+      raw/events/2026-10-17.parquet: 56fa0c19ec374c90dfc24e731459336cdf4e9e408d63481bd06cc0b459af789d
+      raw/events/2026-10-18.parquet: 2148a93df7ec7f42d367317346fb9fdb534bc8ef0a68d585d0138a631ac10861
+      raw/events/2026-10-19.parquet: 8860e15f0289f2933d9ca0bdea36357eb2ff41e949a973c3ea570872534e1128
+      raw/events/2026-10-20.parquet: 5e887d388f9fdd74946eb47be3a6d30bd4e08c6c60e18d3894fb67b728faeadc
+      raw/events/2026-10-21.parquet: 8ac2668a5c74ee18243abab482f0226077beb80e7be02b432b0fdd6cb5717596
+      raw/events/2026-10-22.parquet: a2e041c8bd29b7e4b5667b8e21628e9e5237848e30f27ceb0624412c43a34055
+      raw/events/2026-10-24.parquet: 81c75a5a01b5ce6fdd8b9e5f288040a5e9622cb486a1da4f06d05c807a30892a
+      sim.yaml: 3a02624715b9a5a251f43a3e7403ad770842dbc7fa6090a7d6af58d619f4efd4
+      support/loops.parquet: 0da8a46bb276324c3a0ffdbe74f9256a47accf64e074a8bf213e29073d0412a1
+      support/segments.parquet: 363bd3f4112da8ed54544af593689685ac0754993776162df146facc2b6caf64
+  status: frozen_for_validation
+  training_routes:
+  - '124'
+  - '144'
+  - '169'
+  - '173'
+  - '174'
+  - '179'
+  excluded_routes:
+  - '123'
+  - '138'
+  - '139'
+  - '194'
+  - '494'
+  - '704'
+  source_fit_prepared_sha256: 16a9a3b100573d8b64ec2b88e8316c3e48cdda20e4b38566d50c4b2925271766
+  source_model_sha256: 955a6e11510dd7b9172f8ba25bcbca9c96aa3e67a4baaed6b8ce9e8fa911dba2
+  training_snapshot_sha256: 9aa388d6214fe9c807cd367f56f3f19cca6c6f601dee40e982a7dd5dbaef2357
+  selection: minimum training d; gamma=0, blocking_gain=0 after conditional comparison
+    below 2% material threshold
+  identifiability: Operational point selected on training data, not unique parameter
+    identification. Uncertainty and stability require diagnostics for this fit; no
+    parameter CI.
+  interaction_policy:
+    gamma_scope: route
+    clearance_window_s: 20.0
+    blocking_gain: 0.0

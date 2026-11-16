@@ -1,0 +1,49 @@
+{
+  "files": {
+    "seed-40101/best.yaml": "868c45e3e92c52be33882e03ebb1f7305e580c5be3bbe2ea7bd8b257bd4c5c98",
+    "seed-40101/result.json": "5eae445832333855ffd6f18a0dba9e94fcb761bc48a3beee52e5ade0158716ae",
+    "seed-40101/trials.parquet": "5132af4b4ed8ed667242e9e1153573657e47c3cdc925efbf306e709d5ef91be6",
+    "seed-40102/best.yaml": "955a6e11510dd7b9172f8ba25bcbca9c96aa3e67a4baaed6b8ce9e8fa911dba2",
+    "seed-40102/result.json": "efe05341f4ae4a6370faf5ce7fbfbad4e61d822dd2738fa1e0d000e603ce93d7",
+    "seed-40102/trials.parquet": "feb7262b852265590944b89c65592a04e6e4813ae0d245e8ce9abf2186598a9d"
+  },
+  "metadata": {
+    "best_value": 3.452095986304422,
+    "model_sha256": "955a6e11510dd7b9172f8ba25bcbca9c96aa3e67a4baaed6b8ce9e8fa911dba2",
+    "restarts": [
+      {
+        "baseline_value": 6.383131284611062,
+        "best_trial": 226,
+        "best_value": 3.560521403156629,
+        "improvement": 2.8226098814544334,
+        "model_sha256": "868c45e3e92c52be33882e03ebb1f7305e580c5be3bbe2ea7bd8b257bd4c5c98",
+        "n_trials": 256,
+        "prepared_sha256": "23e78fa23358ce4222c7e1f3cb4d1b9a280cc0d7a37908f145b422f179e7c582",
+        "seed": 40101,
+        "trials_sha256": "5132af4b4ed8ed667242e9e1153573657e47c3cdc925efbf306e709d5ef91be6"
+      },
+      {
+        "baseline_value": 6.383131284611062,
+        "best_trial": 224,
+        "best_value": 3.452095986304422,
+        "improvement": 2.9310352983066403,
+        "model_sha256": "955a6e11510dd7b9172f8ba25bcbca9c96aa3e67a4baaed6b8ce9e8fa911dba2",
+        "n_trials": 256,
+        "prepared_sha256": "16a9a3b100573d8b64ec2b88e8316c3e48cdda20e4b38566d50c4b2925271766",
+        "seed": 40102,
+        "trials_sha256": "feb7262b852265590944b89c65592a04e6e4813ae0d245e8ce9abf2186598a9d"
+      }
+    ],
+    "selected_seed": 40102,
+    "selection": "minimum_training_distance"
+  },
+  "schema_version": 1,
+  "sources": {
+    "seed-40101/best.yaml": "868c45e3e92c52be33882e03ebb1f7305e580c5be3bbe2ea7bd8b257bd4c5c98",
+    "seed-40101/result.json": "5eae445832333855ffd6f18a0dba9e94fcb761bc48a3beee52e5ade0158716ae",
+    "seed-40101/trials.parquet": "5132af4b4ed8ed667242e9e1153573657e47c3cdc925efbf306e709d5ef91be6",
+    "seed-40102/best.yaml": "955a6e11510dd7b9172f8ba25bcbca9c96aa3e67a4baaed6b8ce9e8fa911dba2",
+    "seed-40102/result.json": "efe05341f4ae4a6370faf5ce7fbfbad4e61d822dd2738fa1e0d000e603ce93d7",
+    "seed-40102/trials.parquet": "feb7262b852265590944b89c65592a04e6e4813ae0d245e8ce9abf2186598a9d"
+  }
+}

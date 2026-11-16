@@ -1,0 +1,17 @@
+schema_version: 1
+route_id: '179'
+params:
+  drift_s_per_min:
+    szczyt_rano: -6.114987233279146
+    szczyt_pop: 9.423970917118876
+    poza: 11.467572128617148
+  eta:
+    df: 5.076253843661854
+    scale_s: 2.540703033083345
+  loop:
+    l_min_s: 14.821427641956273
+    delta_mean_s: -102.82784754894442
+    delta_sd_s: 110.39007854147732
+provenance:
+  fit: joint corridor
+  source_model_sha256: 955a6e11510dd7b9172f8ba25bcbca9c96aa3e67a4baaed6b8ce9e8fa911dba2
