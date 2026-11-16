@@ -3,9 +3,62 @@
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import pandas as pd
 
 from krakbus.config import Config
+
+
+def qualify_routes(
+    observed: pd.DataFrame,
+    planned_routes: list[str],
+    training_days: list[str],
+    *,
+    min_events: int = 200,
+    min_days: int = 3,
+) -> pd.DataFrame:
+    """Kwalifikuje linie do fitu lokalnego na podstawie pokrycia treningowego.
+
+    Args:
+        observed: Kanoniczne obserwacje z kolumnami route_id, service_date
+            i arr_delay_s (sekundy). Braki i nieskończone opóźnienia nie liczą
+            się jako poprawne przyjazdy.
+        planned_routes: Linie rozkładowe, dla których trzeba rozliczyć pokrycie,
+            także przy braku obserwacji.
+        training_days: Zamrożone daty CALIB w formacie ISO.
+        min_events: Minimalna liczba poprawnych przyjazdów na linię.
+        min_days: Minimalna liczba różnych dni z poprawnymi przyjazdami.
+            To próg pokrycia, a nie gwarancja identyfikowalności parametrów.
+
+    Returns:
+        Tabela route_id, n_good, observed_days i status. Status eligible
+        dopuszcza fit; pozostałe to no_observations, low_n i low_days.
+        Linie bez dostatecznych danych zachowują model grupowy.
+
+    Raises:
+        ValueError: Próg nie jest dodatni albo obserwacja pochodzi spoza CALIB.
+    """
+    if min_events < 1 or min_days < 1:
+        raise ValueError("progi kwalifikacji muszą być dodatnie")
+    if not observed.service_date.isin(training_days).all():
+        raise ValueError("obserwacje spoza CALIB")
+    good = observed.loc[np.isfinite(observed.arr_delay_s)].copy()
+    good["route_id"] = good.route_id.astype(str)
+    counts = good.groupby("route_id").agg(
+        n_good=("arr_delay_s", "size"), observed_days=("service_date", "nunique")
+    )
+    result = counts.reindex(sorted(set(map(str, planned_routes)))).fillna(0)
+    result = result.astype({"n_good": int, "observed_days": int})
+    result["status"] = np.select(
+        [
+            result.n_good.eq(0),
+            result.n_good.lt(min_events),
+            result.observed_days.lt(min_days),
+        ],
+        ["no_observations", "low_n", "low_days"],
+        default="eligible",
+    )
+    return result.rename_axis("route_id").reset_index()
 
 
 def qualify_days(

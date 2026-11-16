@@ -35,6 +35,16 @@ Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o 
 
 Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
 
+## Kwalifikacja do fitów lokalnych
+
+Przed fitami lokalnymi przyjęto co najmniej 200 poprawnych przyjazdów w co najmniej trzech różnych dobach CALIB. Próg trzech dób ogranicza dopasowanie na pojedynczym dniu; nie stanowi dowodu identyfikowalności ośmiu parametrów. Liczymy tylko skończone wartości kanonicznego opóźnienia przyjazdu. Kwalifikacja nie odczytuje SELECT ani TEST.
+
+Warunki spełnia 155 ze 162 linii treningowych. Linie 434, 476, 609, 903, 915, 918 i 948 mają mniej niż 200 poprawnych przyjazdów, więc zachowają model grupowy. Do indywidualnego fitu kwalifikują się także 301, 195, 610 oraz wszystkie sześć linii chronionych przestrzennie. Ich fity lokalne wolno uruchomić dopiero po zamrożeniu modelu i prognoz bez ich udziału w uczeniu warstw wspólnych.
+
+[Pokrycie każdej linii](../benchmarks/final-v1/route-coverage.csv) i [maszynowy plan fitów](../benchmarks/final-v1/local-fit-plan.json) zawierają liczebności oraz przyjęte progi i budżety. Status planu opisuje stan przy jego utworzeniu; bieżące wykonanie ma osobne artefakty.
+
+Niezmienny plan lokalny jest w `data/processed/final-v1/route-plan`, SHA `7e787f9a81d086a58d90171cca7d45ef8cca16fed7e0ab1c60d6b7dd87faa185`. Obejmuje dwa restarty po 64 próby, z seedami 40301 i 40302, dla każdej kwalifikującej się linii, również sześciu linii korytarza po zamrożeniu warstw wspólnych. Wygrywa minimum celu treningowego po ukończeniu obu restartów. To zaplanowane 19 840 prób lokalnych; kwalifikacja nie oznacza ich wykonania. Odtworzenie: `uv run python tools/calibration/prepare_final_routes.py`.
+
 ## Odtworzenie przygotowania
 
 ```bash

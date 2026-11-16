@@ -75,6 +75,38 @@ def test_model_error_columns_cannot_affect_eligibility():
     pd.testing.assert_frame_equal(a, b)
 
 
+def test_route_qualification_counts_finite_arrivals_and_distinct_training_days():
+    from krakbus.validation.final_freeze import qualify_routes
+
+    frame = pd.DataFrame(
+        [
+            (route, day, delay)
+            for route, day, delays in [
+                ("124", "2026-10-05", [0, 10]),
+                ("124", "2026-10-06", [20]),
+                ("704", "2026-10-05", [10, 20, 30]),
+                ("301", "2026-10-05", [float("nan"), float("inf"), 1]),
+            ]
+            for delay in delays
+        ],
+        columns=["route_id", "service_date", "arr_delay_s"],
+    )
+    result = qualify_routes(
+        frame,
+        ["124", "301", "704", "999"],
+        ["2026-10-05", "2026-10-06"],
+        min_events=3,
+        min_days=2,
+    ).set_index("route_id")
+    assert result.loc["124", "status"] == "eligible"
+    assert result.loc["704", "status"] == "low_days"
+    assert result.loc["301", "status"] == "low_n"
+    assert result.loc["301", "n_good"] == 1
+    assert result.loc["999", "status"] == "no_observations"
+    with pytest.raises(ValueError, match="spoza CALIB"):
+        qualify_routes(frame, ["124"], ["2026-10-05"])
+
+
 def workflow_tool():
     import importlib.util
     from pathlib import Path

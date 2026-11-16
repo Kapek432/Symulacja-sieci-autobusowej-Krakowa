@@ -33,6 +33,24 @@ Zasady:
 
 
 
+## 2026-11-16 - kwalifikacja linii do końcowych fitów lokalnych
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `a445a04c`; `(feat) zamroź kwalifikację linii do końcowych fitów`.
+
+Zrobione:
+- Zliczono skończone kanoniczne obserwacje przyjazdu w CALIB i dni ich występowania. Do fitu kwalifikuje się 155 linii; 7 ma za małą próbę i zachowa model grupowy. [Pokrycie każdej linii](benchmarks/final-v1/route-coverage.csv), [protokół](data/FINAL_ZAMROZENIE.md#kwalifikacja-do-fitów-lokalnych).
+- Utrwalono osobną migawkę planu z SHA `7e787f9a81d086a58d90171cca7d45ef8cca16fed7e0ab1c60d6b7dd87faa185`. Dwa restarty po 64 próby obejmą każdą kwalifikującą się linię, również sześć linii korytarza po zamrożeniu warstw wspólnych. Nie uruchomiono jeszcze fitów lokalnych.
+
+Decyzje:
+- Próg wynosi 200 poprawnych przyjazdów w co najmniej trzech dobach CALIB. Wymóg kilku dni ogranicza fit oparty na pojedynczej dobie, ale nie dowodzi identyfikowalności. Kwalifikacja nie korzysta z SELECT ani TEST. Fity lokalne wymagają wcześniejszego zamrożenia prognoz przestrzennych.
+
+Sprawdzone:
+- Test RED/GREEN obejmuje liczenie różnych dni, odrzucenie braków i nieskończonych opóźnień, linie bez obserwacji i przerwanie przy dniu spoza CALIB. Rzeczywiste przygotowanie i wznowienie planu dały identyczne SHA i liczebności. Pełny zestaw: 984 testy zaliczone w 208,40 s. Ruff i kontrola formatowania poprawne.
+
+Otwarte / dalej:
+- Trwa drugi restart wspólnego fitu. Kolejka `layers-queue.json` oczekuje na oba kompletne restarty, po czym uruchomi kontrolę interakcji i grupy. Dalsze etapy to zamrożenie warstw i prognoz przestrzennych, pomiar zasobów oraz 19 840 zaplanowanych prób lokalnych. Zmiany Unity pozostają poza zakresem.
+
 ## 2026-11-16 - wykonanie kolejnych warstw końcowej kalibracji
 
 **Kto:** Kacper Lipiec
