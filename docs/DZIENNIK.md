@@ -33,6 +33,26 @@ Zasady:
 
 
 
+## 2026-11-16 - wyniki propagacji GPS i próba porównania modeli
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) udokumentuj propagację GPS i sprawdź porównanie modeli`.
+
+Zrobione:
+- Przygotowano [wykres i wnioski z propagacji GPS](results/FINAL_PROPAGACJA_GPS.md) z odsetkami i liczebnościami, w tym porównaniem po wyłączeniu linii 704.
+- Uruchomiono porównanie na linii 179 z 5 października. Wspólna próba obejmuje rozkład, AR, model empiryczny, DES, DES bez wspólnych zakłóceń i DES z rozciętymi obiegami. Zapisano osobno metryki średniej prognozy i każdego przebiegu.
+
+Decyzje:
+- Wykres GPS waży każdą obserwowaną parę jednakowo i ogranicza próbę do par z tym samym pojazdem. Wyłączenie 704 dotyczy obu stron pary.
+- Próba techniczna symuluje całą sieć dnia i ocenia linię 179 z modelami sprzed fitów lokalnych. Służy weryfikacji porównania przed SELECT i TEST.
+
+Sprawdzone:
+- Odczyt wykresu i liczb. Migawka porównania zawiera 6 wyników średniej prognozy oraz 180 wyników replikacji, każdy na tych samych 5311 przyjazdach. Przeszło 13 testów skupionych oraz Ruff i kontrola formatowania.
+
+Otwarte / dalej:
+- Podłączenie rejestru lokalnego oraz ocena SELECT i TEST po zakończeniu kolejki DES.
+
+
 ## 2026-11-16 - modele odniesienia i propagacja GPS na CALIB
 
 **Kto:** Kacper Lipiec

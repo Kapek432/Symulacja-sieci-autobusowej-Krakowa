@@ -97,6 +97,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Zsynchronizować źródła, zatwierdzić datę graniczną i rozłączny podział CALIB/SELECT/TEST. Użytkownik zamknął zbiór: T=14.11; [rzeczywiste kohorty i ograniczenia](../data/FINAL_ZAMROZENIE.md).
 - [ ] Przygotować parametryzowaną ścieżkę obliczeń i zamrozić dane, konfiguracje oraz kod. Zaimplementowano uruchamianie przygotowania źródeł, kohort i treningu, wspólnego fitu, kontroli interakcji i fitu grup; pozostałe etapy ścieżki końcowej pozostają do dodania. Wyniki obliczeń są rozliczane osobno poniżej.
 - [ ] Ponownie dopasować warstwy wspólną, grupową i lokalne, AR i model empiryczny; zachować niezależną ocenę przestrzenną. Zamrożono kwalifikację 155 linii do fitów lokalnych i 7 do fallbacku grupowego; nie jest to liczba wykonanych fitów. Ukończono wspólne 2x256, kontrolę interakcji i grupy 2x96; zamrożono warstwy wspólną i grupową oraz prognozy przestrzenne 20x30. Trwają lokalne 2x64 dla 155 linii, dwie partie równolegle; 179 ma oba restarty ukończone. Rozrzut parametrów pozostaje jawnym ograniczeniem.
+- [x] Opracować [wyniki propagacji GPS](../results/FINAL_PROPAGACJA_GPS.md) dla CALIB i sprawdzić porównanie sześciu wariantów na wspólnej próbce przyjazdów.
 - [ ] Wybrać i zamrozić końcowy model na CALIB/SELECT, następnie wykonać końcowy TEST.
 - [ ] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne.
 - [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.

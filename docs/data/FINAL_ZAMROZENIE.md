@@ -109,3 +109,7 @@ Polecenie `uv run python tools/calibration/run_final_baselines.py` odtwarza miga
 Tabela `gps-propagation-daily.parquet` zawiera liczbę par kolejnych kursów i liczbę odjazdów opóźnionych o co najmniej 120 s w przedziałach przerwy i opóźnienia poprzednika. Raportuje również wariant wymagający zgodności identyfikatora pojazdu i wariant z wyłączeniem 704 po obu stronach pary. W CALIB zgodność pojazdu spełnia 91 356 par, a po wyłączeniu 704 pozostaje 88 447.
 
 Przygotowano liczenie MAE, RMSE i średniego błędu ze znakiem w sekundach dla średniej prognozy na zdarzenie oraz osobno dla każdej replikacji. Sprawdzono rozkład, AR i model empiryczny na 5311 wspólnych przyjazdach jednej doby CALIB linii 179. Końcowe porównanie z DES nadal czeka na ukończenie dopasowań lokalnych.
+
+[Analiza propagacji GPS](../results/FINAL_PROPAGACJA_GPS.md) pokazuje odsetki i liczebności po przedziałach planowanej przerwy oraz opóźnienia poprzednika, dla wszystkich linii i po wyłączeniu 704.
+
+Polecenie `uv run python tools/calibration/check_final_comparison.py` sprawdza porównanie rozkładu, AR, modelu empirycznego i trzech wariantów DES na jednej dobie CALIB. Domyślnie liczy 30 replikacji dla 5 października i raportuje linię 179. DES symuluje całą sieć tego dnia, z warstwami utrwalonymi przed fitami lokalnymi. Wszystkie warianty są oceniane na tych samych przyjazdach linii 179. Wynik techniczny jest zapisywany w `data/processed/final-v1/comparison-calib-smoke`, osobno dla średniej prognozy i każdego przebiegu. Wyniki SELECT i TEST powstaną po złożeniu rejestru lokalnego.
