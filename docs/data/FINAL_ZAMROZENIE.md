@@ -31,7 +31,7 @@ Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o 
 - [x] Zamrożony podział i osobne dni nietypowe.
 - [x] Osobna konfiguracja CLI; brak dziedziczenia ról ze starego podziału.
 - [x] Wejścia kalibracji wszystkich linii z wyłączeniem chronionych linii z banku warunków brzegowych. Usunięto 8510 takich rekordów; training zawiera wyłącznie 19 dób CALIB i puste `valid`.
-- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono wspólne 2x256, diagnostykę, kontrolę interakcji i grupy 2x96. Zamrożono warstwy oraz prognozy przestrzenne 20x30. Ukończono lokalne 2x64 dla 155 kwalifikujących się linii, w tym kontrolowane ponowienie dwóch nieudanych punktów startowych. Uruchomiono porównanie na SELECT. Końcowy wybór konfiguracji i ocena TEST pozostają otwarte.
+- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono wspólne 2x256, diagnostykę, kontrolę interakcji i grupy 2x96. Zamrożono warstwy oraz prognozy przestrzenne 20x30. Ukończono lokalne 2x64 dla 155 kwalifikujących się linii, w tym kontrolowane ponowienie dwóch nieudanych punktów startowych. Ukończono porównanie SELECT, zamrożono wybrany model i oceniono wszystkie osiem dób TEST. Pozostają końcowe scenariusze i pozostałe diagnostyki wskazane w planie.
 
 Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
 
@@ -142,7 +142,7 @@ Ponowienie obu linii ukończono 17 listopada o 22:27. W rejestrze zaakceptowano 
 
 Porównanie ukończono 17 listopada o 23:04. Dziewięć zwykłych dób SELECT obejmuje 1 249 259 wspólnych przyjazdów. Średni dobowy RMSE średniej prognozy wyniósł 273,94 s dla AR, 293,63 s dla pełnego DES, 295,80 s dla DES bez wspólnych zakłóceń, 298,63 s po rozcięciu obiegów, 346,23 s dla modelu empirycznego i 357,57 s dla rozkładu. MAE pełnego DES wyniósł 185,45 s, a AR 190,90 s. Każda doba miała równą wagę po obliczeniu miar na zdarzeniach tej doby. [Ranking](../benchmarks/final-v1/selection-ranking.csv).
 
-Zgodnie z zapisanym kryterium wybrano pełny DES spośród dwóch kandydatów DES. Wybór warstw i 155 modeli lokalnych utrwalono wraz z seedami oraz manifestami dobowymi w `data/processed/final-v1/selected-model`, SHA `f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189`. [Decyzja przed TEST](../../configs/final/v1/selected-model.yaml) i [maszynowe potwierdzenie](../benchmarks/final-v1/selection-complete.json). AR uzyskał najniższy RMSE wśród wszystkich porównanych modeli. Do wykonania pozostaje ocena zamrożonego wyboru na TEST.
+Zgodnie z zapisanym kryterium wybrano pełny DES spośród dwóch kandydatów DES. Wybór warstw i 155 modeli lokalnych utrwalono wraz z seedami oraz manifestami dobowymi w `data/processed/final-v1/selected-model`, SHA `f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189`. [Decyzja przed TEST](../../configs/final/v1/selected-model.yaml) i [maszynowe potwierdzenie](../benchmarks/final-v1/selection-complete.json). AR uzyskał najniższy RMSE wśród wszystkich porównanych modeli. Ocena zamrożonego wyboru na TEST została ukończona; wynik znajduje się poniżej.
 
 ### Wykonanie TEST
 
@@ -153,3 +153,12 @@ Wyniki każdej doby trafiają do niezmiennej partycji `data/processed/final-v1/c
 Podsumowanie zachowuje grupy zwykłych dni roboczych, weekendów, dni nietypowych i wszystkich zwykłych dób. Główną miarą pozostaje średnia dobowych RMSE średniej prognozy po 30 replikacjach. Osobne wyniki replikacji są zapisane w partycjach dobowych.
 
 Po wszystkich ośmiu dobach polecenie `uv run python tools/reports/publish_final_test.py` weryfikuje wspólne liczebności i kompletność replikacji, a następnie zapisuje `docs/results/FINAL_TEST_MODELI.md`, tabele w `docs/benchmarks/final-v1` i wykres w `docs/figures/final-v1`. Zliczenie najniższych RMSE na liniach używa wspólnej próby zwykłych dób i uwzględnia remisy. Dla bieżącego obliczenia uruchomiono publikację po uzyskaniu kompletu wyników; jej stan jest w `comparison-test/report-progress.json`. Układ raportu i wykres sprawdzono na kontrolnych danych CALIB.
+
+
+### Ukończony TEST
+
+Ocena TEST zakończyła się 17 listopada o 23:49. Wszystkie osiem partycji oraz podsumowanie przeszły kontrolę sum i zgodności prób. Pięć zwykłych dób zawiera 524 511 przyjazdów GPS, a trzy nietypowe 345 485. [Pełny opis, tabele i wykres](../results/FINAL_TEST_MODELI.md).
+
+Dla zwykłych dób średni dobowy RMSE średniej prognozy wynosi 205,12 s dla wybranego pełnego DES, 209,76 s dla rozkładu i 231,36 s dla AR. MAE pełnego DES jest wyższy od rozkładu (136,58 vs 132,79 s). W dni robocze pełny DES ma niższy RMSE i MAE od rozkładu, a w weekendy obie miary są wyższe. Wariant z rozciętymi obiegami osiągnął najniższy RMSE zwykłego TEST, 192,39 s; jest to wynik ablacji mechanizmu obiegów przy wcześniej dopasowanych parametrach. Pełny DES zachowuje status wariantu wybranego na SELECT przed otwarciem TEST.
+
+Raport i wykres sprawdzono po wygenerowaniu. Poprawiono formatowanie liczb w skrypcie publikacji, które usuwało przecinki z tekstu i zamieniało kropki kończące zdania na przecinki. Ponowna publikacja zachowała wyniki obliczeń; plik `test-complete.json` zawiera aktualne sumy raportu, figury i skryptu publikacji.

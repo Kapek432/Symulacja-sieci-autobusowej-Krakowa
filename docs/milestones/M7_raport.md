@@ -100,6 +100,6 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Opracować [wyniki propagacji GPS](../results/FINAL_PROPAGACJA_GPS.md) dla CALIB i sprawdzić porównanie sześciu wariantów na wspólnej próbce przyjazdów.
 - [x] Przygotować wznawialne porównanie dla dziewięciu zwykłych dób SELECT i sprawdzić je w pełnej sieci na CALIB. Audyt rozkładu sprawdził ekspozycję odcinków, przerwy 301 i ofertę rezerwy. [Polecenia i kryterium wyboru](../data/FINAL_ZAMROZENIE.md#uruchomienie-porównania-na-select).
 - [x] Wybrać i zamrozić końcowy model na CALIB/SELECT. Pełny DES wybrano według średniego dobowego RMSE średniej prognozy na dziewięciu dobach SELECT.
-- [ ] Wykonać końcowy TEST. Uruchomiono pięć zwykłych i trzy nietypowe doby z wyborem i modelami utrwalonymi przed oceną.
+- [x] Wykonać końcowy TEST. Ukończono pięć zwykłych i trzy nietypowe doby z wyborem i modelami utrwalonymi przed oceną. [Raport, wyniki i ograniczenia](../results/FINAL_TEST_MODELI.md).
 - [ ] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne.
 - [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.

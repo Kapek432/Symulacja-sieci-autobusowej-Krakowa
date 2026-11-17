@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-17 - komplet wyników TEST i raport porównania modeli
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe porównanie modeli na TEST`.
+
+Zrobione:
+- Ukończono osiem dób TEST, sześć wariantów i 30 replikacji. Zwykłe doby obejmują 524 511 przyjazdów GPS, a nietypowe 345 485.
+- Opublikowano [raport z wykresem i tabelami](results/FINAL_TEST_MODELI.md), miary według rodzaju dnia, RMSE linii oraz zliczenie najniższych wyników.
+- Dopisano interpretację różnic między dniami roboczymi i weekendami oraz wynik ablacji obiegów. Poprawiono formatowanie liczb, które nieprawidłowo zastępowało interpunkcję w zdaniach.
+
+Decyzje:
+- Pełny DES pozostaje modelem wybranym na SELECT. Wyniki TEST zachowano jako ocenę tego wyboru wraz z wcześniej określonymi modelami odniesienia i ablacjami.
+- W zwykłym TEST pełny DES ma niższy RMSE od rozkładu o 2,21%, ale wyższy MAE. W weekendy rozkład osiąga niższe wartości obu miar. Wariant z rozciętymi obiegami ma najniższy RMSE, co wskazuje ograniczenie ocenianej konfiguracji przekazywania opóźnień.
+
+Sprawdzone:
+- Weryfikacja SHA wszystkich ośmiu partycji, podsumowania, raportu i wykresu. Każdy wariant i seed ma identyczną próbę GPS w danej dobie; komplet 180 kombinacji wariantu i replikacji.
+- Obejrzano właściwy wykres TEST. Po poprawieniu publikacji sprawdzono interpunkcję i aktualne SHA. Wyniki symulacji i decyzja wyboru mają zachowane sumy kontrolne.
+
+Otwarte / dalej:
+- Końcowe scenariusze zakłóceń, przerw 301, autobusu rezerwowego i linii do Areny, pozostałe diagnostyki, aktualizacja sprawozdania i scen Unity.
+
+
 ## 2026-11-17 - uruchomienie końcowej oceny TEST
 
 **Kto:** Kacper Lipiec
