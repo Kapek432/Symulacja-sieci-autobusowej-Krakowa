@@ -33,6 +33,27 @@ Zasady:
 
 
 
+## 2026-11-18 - wyniki końcowego eksperymentu z przerwami 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe wyniki przerw linii 301`; narzędzia `92f659a0`.
+
+Zrobione:
+- Ukończono pięć zwykłych dób TEST, 30 sparowanych powtórzeń i cztery warianty planu, łącznie 600 przebiegów. [Raport z tabelą i wykresem](results/FINAL_PRZERWY_301.md).
+- Dodano podsumowanie: wariant +5 min daje średnio 108,7 s spóźnienia względem własnego planu, wobec 107,7 s w kontroli. Faktyczny przyjazd przesuwa się o 276,0 s, a zajętość pojazdów rośnie o 1,2 h na dobę.
+
+Decyzje:
+- Wynik obejmuje kursy 301 w całej dobie, z pominięciem pierwszego przystanku. Doby mają równe wagi. Przy tej definicji i w tej próbie dodanie przerw nie poprawiło średniej punktualności; nie zmieniamy parametrów po TEST.
+- Zajętość obejmuje czas między początkiem i końcem obiegu, łącznie z przerwami. Nie przedstawiamy jej jako liczby dodatkowych pojazdów potrzebnych do zachowania godzin odjazdów.
+
+Sprawdzone:
+- Wszystkie 150 niezmiennych partycji i ich manifesty, pełna siatka wariantów, skończone wyniki, zgodność modelu i kodu z zamrożonym wyborem. Podsumowanie SHA `3b5373a1c15d2ee7daa58859a492698a5173ba164c6b106414c0179ed6956b3a`.
+- Obejrzano właściwy wykres i sprawdzono opis miar. Pełny zestaw: 1003 testy zaliczone w 171,86 s. Ruff i formatowanie sprawdzone.
+
+Otwarte / dalej:
+- Zakłócenia w sześciu lokalizacjach nadal się liczą. Pozostałe scenariusze, diagnostyki oraz aktualizacja końcowego sprawozdania i Unity są osobnymi zadaniami.
+
+
 ## 2026-11-18 - końcowe scenariusze zakłóceń i przerw 301
 
 **Kto:** Kacper Lipiec

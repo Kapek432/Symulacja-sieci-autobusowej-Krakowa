@@ -101,7 +101,10 @@ def publish(source):
         report.append(
             f"| {row.buffer_min} | {f(row.mean_late_s)} | {f(row.mean_late_change_s)} | {f(row.actual_arrival_change_s)} | {f(row.extra_occupied_hours)} |"
         )
+    five = overall.loc[overall.buffer_min.eq(5)].iloc[0]
     report += [
+        "",
+        f"Wariant +5 min zmienił średnie spóźnienie względem własnego planu o {f(five.mean_late_change_s)} s, a faktyczny przyjazd przesunął średnio o {f(five.actual_arrival_change_s)} s. Dodatkowa zajętość wyniosła {f(five.extra_occupied_hours)} h na dobę. W uzyskanych średnich dodanie przerw nie poprawiło punktualności. Różnica spóźnienia jest mała w porównaniu ze zmianą godzin przyjazdu; wynik nie uzasadnia przesuwania całego planu jako sposobu przyspieszenia podróży.",
         "",
         "Zajętość oznacza czas od pierwszego odjazdu do ostatniego przyjazdu w obiegu, łącznie z przerwami. Jej przyrost opisuje koszt przesuniętego planu w modelu; nie wyznacza liczby dodatkowych autobusów potrzebnych do zachowania pierwotnych godzin odjazdu.",
         "",

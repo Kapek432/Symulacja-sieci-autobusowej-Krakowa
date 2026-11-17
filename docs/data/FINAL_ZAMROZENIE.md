@@ -182,3 +182,5 @@ uv run python tools/reports/publish_final_buffer_301.py
 ```
 
 Raporty docelowe: `docs/results/FINAL_ZAKLOCENIA.md` i `docs/results/FINAL_PRZERWY_301.md`; wykresy i tabele trafiają do podkatalogów `final-v1`. Raport zakłóceń rozdziela kursy bezpośrednie i kolejne, a raport 301 odróżnia punktualność względem przesuniętego planu od faktycznej zmiany godziny przyjazdu. Samego uruchomienia nie traktujemy jako ukończenia eksperymentu.
+
+Końcowe wyniki 301 są [opublikowane i zweryfikowane](../results/FINAL_PRZERWY_301.md): 150 par doba/seed, cztery warianty, komplet 600 przebiegów. Dodanie przerw nie poprawiło uzyskanej średniej punktualności; przy +5 min rzeczywisty przyjazd nastąpił średnio o 276,0 s później. Zakłócenia w sześciu lokalizacjach pozostają osobnym, trwającym przebiegiem.

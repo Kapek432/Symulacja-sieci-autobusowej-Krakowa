@@ -1,0 +1,16 @@
+{
+  "source": "data/processed/final-v1/scenario-buffer-301",
+  "run_sha256": "02fa2acb3f244d370d4fab14608726be23be76799e2abd4551e3e7bfeb44015f",
+  "summary_sha256": "3b5373a1c15d2ee7daa58859a492698a5173ba164c6b106414c0179ed6956b3a",
+  "producer_sha256": "6c4ea783aa9276dd7a834436edf9019f94fb11d8a8352ceab9b6eea6ba740344",
+  "pairs": 600,
+  "days": [
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-13",
+    "2026-11-14"
+  ],
+  "report_sha256": "b8b93aa020e685befcab395b0876cd9da3a921d7d93245df142ac3037cf160e0",
+  "figure_sha256": "552ddf47f25773e848c1935ec7961ff71fa71ef545e69258315a1e0e6b277e7a"
+}
