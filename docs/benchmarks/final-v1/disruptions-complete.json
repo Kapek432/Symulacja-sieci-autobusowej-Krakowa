@@ -1,0 +1,16 @@
+{
+  "source": "data/processed/final-v1/scenario-disruptions",
+  "run_sha256": "1788ac4be5b8a0db9812b6af98c42b9054764d5b4a18b8c299d5bcce86844805",
+  "summary_sha256": "7bed7caa5c81c787e073ec79ba471113e1e8a3bd079a811ca52c77da313d7519",
+  "producer_sha256": "1aba914c6edecd7a0cdc9ad6919bbf7aad39721a551a29a5f8e81adb92c8eb3a",
+  "pairs": 2700,
+  "days": [
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-13",
+    "2026-11-14"
+  ],
+  "report_sha256": "d55b91ef0155b3c66d8d37d24e52e4e3cdcf5f20b1619aef9885475f4722d62c",
+  "figure_sha256": "4403058b75020805c3545a0f3bbbdf94f390a9c738297cebdb6da6ad5f867238"
+}

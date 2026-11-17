@@ -160,7 +160,20 @@ def publish(source):
         report.append(
             f"| {row.location} | {f(row.exposed_trips)} | {f(row.direct_trips)} | {f(row.downstream_trips)} | {f(row.terminal_extra_s / 60)} |"
         )
+    ten = (
+        overall.loc[overall.dose_s.eq(600)]
+        .sort_values("downstream_trips", ascending=False)
+        .iloc[0]
+    )
+    p2 = five.loc[five.id.eq("P2")].iloc[0]
+    p3 = five.loc[five.id.eq("P3")].iloc[0]
     report += [
+        "",
+        "## Co wynika z porównania",
+        "",
+        f"Przy dawce pięciu minut najwięcej kolejnych kursów opóźnia odcinek {five.iloc[0].location}: średnio {f(five.iloc[0].downstream_trips)} kursu. Plac Inwalidów -> AGH / UR oraz Rondo Grunwaldzkie -> Konopnickiej mają tę samą średnią liczbę kursów bezpośrednio opóźnionych ({f(p2.direct_trips)}), ale skutek przechodzi odpowiednio na {f(p2.downstream_trips)} i {f(p3.downstream_trips)} kolejnego kursu. Sama liczba przejazdów odcinka nie wyjaśnia całego zasięgu skutków; znaczenie mają też dalsze obiegi i dostępne przerwy.",
+        "",
+        f"Dla dawki dziesięciu minut najwyższą średnią uzyskał odcinek {ten.location}: {f(ten.downstream_trips)} kolejnego kursu. Kolejność lokalizacji zależy więc także od wielkości zakłócenia. To porównanie średnich z pięciu dób; nakładające się przedziały nie pozwalają traktować każdej różnicy jako jednoznacznej przewagi.",
         "",
         "## Zakres wniosków",
         "",

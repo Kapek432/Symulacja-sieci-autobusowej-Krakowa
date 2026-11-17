@@ -33,6 +33,29 @@ Zasady:
 
 
 
+## 2026-11-18 - komplet końcowych zakłóceń w sześciu lokalizacjach
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe wyniki zakłóceń`; narzędzia `92f659a0`.
+
+Zrobione:
+- Ukończono 150 par doba/seed i 2700 porównań interwencji z kontrolą, z dawkami 2/5/10 min. [Raport z wykresem i tabelą](results/FINAL_ZAKLOCENIA.md).
+- Przy pięciu minutach Muzeum Narodowe -> Jubilat daje średnio 12,2 kolejnego opóźnionego kursu. Rondo Grunwaldzkie -> Konopnickiej oraz Plac Inwalidów -> AGH / UR mają po 19,2 bezpośrednio opóźnionego kursu, ale odpowiednio 10,8 i 5,9 kolejnego kursu.
+- Raport rozdziela wpływ dawki, doby i lokalizacji oraz podaje zakres wniosków. W tabelach pozostają zasięg, czas ostatniego przekroczenia progu i skutki utrzymujące się do końca obiegu.
+
+Decyzje:
+- Każda doba ma równą wagę. Przedziały bootstrapowe losują całe doby, zachowując parowanie lokalizacji; nie służą twierdzeniom o stabilności sezonowej.
+- Kolejność średnich skutków zmienia się wraz z dawką. Nie utożsamiamy wyższej średniej z rozstrzygającą przewagą przy nakładających się przedziałach.
+
+Sprawdzone:
+- SHA wszystkich 150 partycji i podsumowania `7bed7caa5c81c787e073ec79ba471113e1e8a3bd079a811ca52c77da313d7519`, pełna siatka 2700 kluczy i skończone wyniki.
+- Obejrzano właściwy wykres i sprawdzono opis. Po dodaniu interpretacji publikacja odtworzyła te same wyniki i wykres; zmienił się wyłącznie opis raportu.
+- Zestaw 32 testów adaptera Areny, metryk, szumów i bramek publikacji zaliczony; Ruff i formatowanie poprawne.
+
+Otwarte / dalej:
+- Pełna seria Areny jest w toku. Pozostają rankingi podatności, pozostałe diagnostyki oraz aktualizacja sprawozdania i Unity.
+
+
 ## 2026-11-18 - uruchomienie końcowej symulacji linii do Areny
 
 **Kto:** Kacper Lipiec
