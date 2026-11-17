@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-17 - uruchomienie końcowej oceny TEST
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) uruchom ocenę zamrożonego modelu na TEST`.
+
+Zrobione:
+- Uruchomiono ocenę sześciu wariantów na pięciu zwykłych i trzech nietypowych dobach TEST, po 30 replikacji. Źródłem jest kopia pełnego rejestru zamrożona po SELECT.
+- Dodano kontrolę identyczności decyzji, modeli odniesienia, źródeł i kodu względem SELECT oraz rozłączności dat przed odczytem wyników TEST. Wyniki dzienne mają niezmienne partycje i kontrolowane wznowienie.
+- Przygotowano publikację raportu, tabel kohort, RMSE linii, zliczenia najniższych RMSE i wykresu po ukończeniu całej oceny. Uruchomiono dalszy etap publikacji oczekujący na komplet wyników.
+
+Decyzje:
+- Zachowano wybór pełnego DES i kryterium średniego dobowego RMSE średniej prognozy. Ocena obejmuje też wcześniej ustalone modele odniesienia i ablacje. Miary przedstawiamy dla zwykłych dni roboczych, weekendów i dób nietypowych.
+- Zliczenie najlepszych wyników linii waży zdarzenia zwykłych dób jednakowo i uwzględnia remisy. Opis raportu wyjaśnia tę agregację.
+
+Sprawdzone:
+- Pełny zestaw: 999 testów zaliczonych w 171,36 s. Nowe przypadki sprawdzają zmianę decyzji, seedów i nakładanie się dat TEST. Ruff oraz formatowanie poprawne.
+- Pierwsza doba TEST, 7 listopada, ukończyła wszystkie sześć wariantów na 81 363 przyjazdach. Kolejna doba się liczy. Publikację i render wykresu sprawdzono w osobnym katalogu kontrolnym z danymi CALIB.
+
+Otwarte / dalej:
+- Ukończenie pozostałych dób i sprawdzenie właściwego raportu TEST. Dalsze eksperymenty oraz aktualizacja raportu końcowego i Unity pozostają do wykonania.
+
+
 ## 2026-11-17 - ukończenie SELECT i zamrożenie wyboru DES
 
 **Kto:** Kacper Lipiec

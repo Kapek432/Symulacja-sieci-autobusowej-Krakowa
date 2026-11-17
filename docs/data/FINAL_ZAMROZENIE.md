@@ -143,3 +143,13 @@ Ponowienie obu linii ukończono 17 listopada o 22:27. W rejestrze zaakceptowano 
 Porównanie ukończono 17 listopada o 23:04. Dziewięć zwykłych dób SELECT obejmuje 1 249 259 wspólnych przyjazdów. Średni dobowy RMSE średniej prognozy wyniósł 273,94 s dla AR, 293,63 s dla pełnego DES, 295,80 s dla DES bez wspólnych zakłóceń, 298,63 s po rozcięciu obiegów, 346,23 s dla modelu empirycznego i 357,57 s dla rozkładu. MAE pełnego DES wyniósł 185,45 s, a AR 190,90 s. Każda doba miała równą wagę po obliczeniu miar na zdarzeniach tej doby. [Ranking](../benchmarks/final-v1/selection-ranking.csv).
 
 Zgodnie z zapisanym kryterium wybrano pełny DES spośród dwóch kandydatów DES. Wybór warstw i 155 modeli lokalnych utrwalono wraz z seedami oraz manifestami dobowymi w `data/processed/final-v1/selected-model`, SHA `f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189`. [Decyzja przed TEST](../../configs/final/v1/selected-model.yaml) i [maszynowe potwierdzenie](../benchmarks/final-v1/selection-complete.json). AR uzyskał najniższy RMSE wśród wszystkich porównanych modeli. Do wykonania pozostaje ocena zamrożonego wyboru na TEST.
+
+### Wykonanie TEST
+
+Polecenie `uv run python tools/calibration/run_final_test.py` weryfikuje migawkę wybranego modelu, decyzję SELECT, parametry modeli odniesienia, kod oceny i rozłączność dat przed odczytem opóźnień TEST. Korzysta z kopii warstw i 155 modeli lokalnych utrwalonej w `selected-model/models`. Ocenia pięć zwykłych i trzy nietypowe doby TEST, z seedami 60101-60130. Zachowuje sześć porównywanych wariantów, a znacznik `selected_des` wskazuje pełny DES wybrany wcześniej na SELECT.
+
+Wyniki każdej doby trafiają do niezmiennej partycji `data/processed/final-v1/comparison-test/partitions/YYYY-MM-DD`. Wznowienie sprawdza tożsamość źródeł, kodu i już ukończonych wyników. Bieżący stan jest w `comparison-test/progress.json`, a log uruchomienia w `/tmp/krakbus-final-test.log`.
+
+Podsumowanie zachowuje grupy zwykłych dni roboczych, weekendów, dni nietypowych i wszystkich zwykłych dób. Główną miarą pozostaje średnia dobowych RMSE średniej prognozy po 30 replikacjach. Osobne wyniki replikacji są zapisane w partycjach dobowych.
+
+Po wszystkich ośmiu dobach polecenie `uv run python tools/reports/publish_final_test.py` weryfikuje wspólne liczebności i kompletność replikacji, a następnie zapisuje `docs/results/FINAL_TEST_MODELI.md`, tabele w `docs/benchmarks/final-v1` i wykres w `docs/figures/final-v1`. Zliczenie najniższych RMSE na liniach używa wspólnej próby zwykłych dób i uwzględnia remisy. Dla bieżącego obliczenia uruchomiono publikację po uzyskaniu kompletu wyników; jej stan jest w `comparison-test/report-progress.json`. Układ raportu i wykres sprawdzono na kontrolnych danych CALIB.
