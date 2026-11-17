@@ -137,11 +137,13 @@ def run(args):
     baseline_path, training = root / "baselines", root / "training"
     baseline = verify_snapshot(baseline_path)["metadata"]
     split = verify_snapshot(root / "cohort-inputs")["metadata"]["cohorts"]
-    registry_path = args.registry or (
-        ROOT / "configs/final/v1/spatial"
-        if args.calib_day
-        else root / "local-fits/registry"
-    )
+    if args.registry:
+        registry_path = args.registry
+    elif args.calib_day:
+        registry_path = ROOT / "configs/final/v1/spatial"
+    else:
+        local = json.loads((root / "local-fits/progress.json").read_text())
+        registry_path = Path(local["registry"])
     registry_path = registry_path.resolve()
     verify_snapshot(registry_path)
     registry = ModelRegistry.load(registry_path)

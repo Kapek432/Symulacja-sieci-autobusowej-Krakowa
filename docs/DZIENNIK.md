@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-17 - poprawny punkt startowy dla dopasowań 290 i 608
+
+**Kto:** Kacper Lipiec
+**Commity:** `(fix) ponów dwie linie z poprawnym punktem startowym`.
+
+Zrobione:
+- Ustalono, że błędy 290 i 608 wystąpiły przed pierwszą próbą optymalizacji. Startowy model grupowy dawał nieokreśloną cechę korelacji między końcem poprzedniego i początkiem następnego kursu.
+- Sprawdzono na CALIB jeden punkt początkowy z dodatnią średnią i większą zmiennością szumu startu. Następnie uruchomiono dwa restarty po 64 próby dla każdej linii, w osobnym katalogu `local-retry-v1`.
+- Dodano publikację nowego rejestru po ukończeniu obu restartów obu linii. Skrypt SELECT pobiera ścieżkę ukończonego rejestru z aktualnego pliku postępu.
+
+Decyzje:
+- Początkowe `loop.delta_mean_s` i `loop.delta_sd_s` wynoszą po 60 s. Wybór powstał na CALIB, w dotychczasowych granicach. Pozostałe wartości początkowe pochodzą z grupy, a wszystkie osiem parametrów lokalnych podlega dalszej optymalizacji.
+- Funkcja celu nadal obejmuje korelację. Niepoprawne próby są zapisywane i wliczane do budżetu. Wybór modelu wymaga dwóch pełnych restartów na tej samej funkcji celu.
+
+Sprawdzone:
+- W diagnozie nieokreślona była tylko cecha `chain/290/correlation` lub `chain/608/correlation`. Nowe wartości początkowe dały skończony cel odpowiednio 2,6556 i 3,8296. Obie rzeczywiste optymalizacje rozpoczęły poprawne próby.
+- Pełny zestaw: 998 testów zaliczonych w 186,68 s. Testy punktu początkowego potwierdzają tożsamość warstw wspólnych i grupowych, zachowanie pozostałych parametrów oraz odrzucenie publikacji przy nieudanym restarcie. Ruff i formatowanie poprawne. [Decyzja i SHA](benchmarks/final-v1/local-retry-decision.json).
+
+Otwarte / dalej:
+- Dokończenie 2x64 dla obu linii, kontrola rejestru 155 modeli, następnie SELECT i końcowy TEST. Trzy lokalne zmiany Unity pozostają poza zakresem.
+
+
 ## 2026-11-16 - porównanie pełnej sieci i przygotowanie scenariuszy
 
 **Kto:** Kacper Lipiec
