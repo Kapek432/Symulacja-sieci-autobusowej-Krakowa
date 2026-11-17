@@ -101,5 +101,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Przygotować wznawialne porównanie dla dziewięciu zwykłych dób SELECT i sprawdzić je w pełnej sieci na CALIB. Audyt rozkładu sprawdził ekspozycję odcinków, przerwy 301 i ofertę rezerwy. [Polecenia i kryterium wyboru](../data/FINAL_ZAMROZENIE.md#uruchomienie-porównania-na-select).
 - [x] Wybrać i zamrozić końcowy model na CALIB/SELECT. Pełny DES wybrano według średniego dobowego RMSE średniej prognozy na dziewięciu dobach SELECT.
 - [x] Wykonać końcowy TEST. Ukończono pięć zwykłych i trzy nietypowe doby z wyborem i modelami utrwalonymi przed oceną. [Raport, wyniki i ograniczenia](../results/FINAL_TEST_MODELI.md).
-- [ ] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne.
+- [ ] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne. Uruchomiono końcowe sześć lokalizacji z dawkami 2/5/10 min oraz zapas 0/2/5/8 min na 301: pięć zwykłych dób TEST, po 30 sparowanych powtórzeń. Komplet i publikacja wyników pozostają do potwierdzenia.
 - [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.

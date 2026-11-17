@@ -162,3 +162,23 @@ Ocena TEST zakończyła się 17 listopada o 23:49. Wszystkie osiem partycji oraz
 Dla zwykłych dób średni dobowy RMSE średniej prognozy wynosi 205,12 s dla wybranego pełnego DES, 209,76 s dla rozkładu i 231,36 s dla AR. MAE pełnego DES jest wyższy od rozkładu (136,58 vs 132,79 s). W dni robocze pełny DES ma niższy RMSE i MAE od rozkładu, a w weekendy obie miary są wyższe. Wariant z rozciętymi obiegami osiągnął najniższy RMSE zwykłego TEST, 192,39 s; jest to wynik ablacji mechanizmu obiegów przy wcześniej dopasowanych parametrach. Pełny DES zachowuje status wariantu wybranego na SELECT przed otwarciem TEST.
 
 Raport i wykres sprawdzono po wygenerowaniu. Poprawiono formatowanie liczb w skrypcie publikacji, które usuwało przecinki z tekstu i zamieniało kropki kończące zdania na przecinki. Ponowna publikacja zachowała wyniki obliczeń; plik `test-complete.json` zawiera aktualne sumy raportu, figury i skryptu publikacji.
+
+## Końcowe scenariusze zakłóceń i przerw
+
+Oba przebiegi korzystają z niezmiennej decyzji `configs/final/v1/selected-model.yaml` i pełnego rejestru `data/processed/final-v1/selected-model/models`. Obejmują pięć zwykłych dób TEST oraz po 30 sparowanych seedów na dobę. Nie dopasowują parametrów. Wyniki zapisują osobno dla doby i seeda; ponowne wykonanie tego samego polecenia wznawia wyłącznie zgodne, zweryfikowane partie.
+
+```bash
+uv run python tools/calibration/run_final_disruptions.py
+uv run python tools/calibration/run_final_buffer_301.py
+```
+
+Stan znajduje się odpowiednio w `data/processed/final-v1/scenario-disruptions/progress.json` i `data/processed/final-v1/scenario-buffer-301/progress.json`. Licznik `completed_pairs` oznacza liczbę ukończonych par doba/seed z planowanych 150; każda zawiera 18 interwencji zakłóceń albo cztery warianty przerwy. Manifest `run.json` przypina model, źródła, podział, reguły i kod.
+
+Publikacja odmawia działania przy brakujących wynikach. Po ukończeniu:
+
+```bash
+uv run python tools/reports/publish_final_disruptions.py
+uv run python tools/reports/publish_final_buffer_301.py
+```
+
+Raporty docelowe: `docs/results/FINAL_ZAKLOCENIA.md` i `docs/results/FINAL_PRZERWY_301.md`; wykresy i tabele trafiają do podkatalogów `final-v1`. Raport zakłóceń rozdziela kursy bezpośrednie i kolejne, a raport 301 odróżnia punktualność względem przesuniętego planu od faktycznej zmiany godziny przyjazdu. Samego uruchomienia nie traktujemy jako ukończenia eksperymentu.

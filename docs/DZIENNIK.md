@@ -33,6 +33,30 @@ Zasady:
 
 
 
+## 2026-11-18 - końcowe scenariusze zakłóceń i przerw 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przelicz końcowe zakłócenia i przerwy 301`.
+
+Zrobione:
+- Uruchomiono sześć historycznie wybranych lokalizacji na pięciu zwykłych dobach TEST, z dawkami 2/5/10 min, oknem 16:30-17:00 i progiem dodatkowego opóźnienia 60 s. Plan obejmuje 150 par doba/seed i 2700 interwencji względem wspólnych kontroli.
+- Uruchomiono zapas 0/2/5/8 min w obiegach 301, z przesunięciem planu i następnych kursów, na tych samych pięciu dobach i 30 seedach. Osobno liczymy spóźnienie względem własnego planu, rzeczywistą zmianę godziny przyjazdu i zajętość pojazdów.
+- Dodano publikację raportów, tabel i wykresów po sprawdzeniu kompletności. Ukończone partycje są niezmienne, a wznowienie wymaga identycznych źródeł, kodu, modelu i protokołu.
+
+Decyzje:
+- Wszystkie scenariusze korzystają z pełnego DES wybranego na SELECT. Wyniki TEST nie służą ponownemu dopasowaniu parametrów.
+- Zachowano wcześniejszy wybór odcinków. Obecna ekspozycja wynika z rozkładu każdej doby. Seedy 60101-60130 są przekształcane na seedy dobowe tak samo jak w końcowej ocenie modeli.
+- Agregacja nadaje dobom równe wagi; wykres zakłóceń pokazuje też zmienność między pięcioma dobami. Dwie doby robocze i trzy weekendowe ograniczają zakres wniosków.
+
+Sprawdzone:
+- Testy zachowania kontroli przy dawce zerowej, przekazania skutku wyłącznie w obiegu, zgodności silników oraz rozdzielenia zmiany rozkładu od rzeczywistego przyjazdu. Publikacja odrzuca brakujące seedy lub warianty.
+- Pierwsze produkcyjne partycje obu eksperymentów zapisują się poprawnie. Kontrole sprawdzają fizyczną chronologię i niezmienione trajektorie niepowiązanych obiegów. Ruff i formatowanie sprawdzone.
+
+Otwarte / dalej:
+- Oba przebiegi są w toku. Po ukończeniu zweryfikować raporty i obejrzeć właściwe wykresy; nie przedstawiać uruchomienia jako gotowych wyników.
+- Autobus rezerwowy, linia do Areny, diagnostyki i aktualizacja dokumentu końcowego oraz scen Unity.
+
+
 ## 2026-11-17 - komplet wyników TEST i raport porównania modeli
 
 **Kto:** Kacper Lipiec
