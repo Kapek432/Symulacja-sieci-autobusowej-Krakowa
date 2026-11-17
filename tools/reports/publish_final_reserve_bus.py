@@ -136,7 +136,7 @@ def publish(source):
     report = [
         "# Końcowe porównanie reguł autobusu rezerwowego",
         "",
-        "Sprawdziliśmy, na którą linię wysłać jeden dostępny autobus rezerwowy z Os. Podwawelskiego po zakłóceniu Muzeum Narodowe -> Jubilat. Incydent dodaje pięć minut jazdy przy planowych odjazdach z odcinka między 16:30 a 17:00. O 17:00 podejmujemy decyzję dla jednej z trzech ofert: 124, 300 albo 708, z tym samym kierunkiem i terminalem co we wcześniejszym studium.",
+        "Sprawdziliśmy, na którą linię wysłać jeden dostępny autobus rezerwowy z Os. Podwawelskiego po zakłóceniu Muzeum Narodowe -> Jubilat. Incydent dodaje pięć minut jazdy przy planowych odjazdach z odcinka między 16:30 a 17:00. O 17:00 podejmujemy decyzję dla jednej z trzech ofert odjeżdżających ze słupka Os. Podwawelskie 01: linii 124 do TAURON Areny Kraków Al. Pokoju 03, linii 300 do Kraków Airport 01 albo linii 708 do Bronowic Małych 08.",
         "",
         "Reguła opóźnienia wybiera linię z największym prognozowanym opóźnieniem następnego odjazdu. Reguła przerwy wybiera najdłuższy prognozowany odstęp między poprzednim a następnym odjazdem. Prognoza korzysta z rozkładu i wykonanych do 17:00 zdarzeń. Pozostałą jazdę poprzednika szacuje według planu. Nie zna przyszłych opóźnień. Przy remisie wybieramy niższy numer linii.",
         "",
@@ -163,7 +163,13 @@ def publish(source):
         report.append(
             f"| {row.reaction_min} | {LABELS[row.policy]} | {f(row.mean_wait_s)} | {f(row.wait_change_s)} | {f(row.gap_change_s)} | {f(row.extra_departures * 100)} |"
         )
+    gap2 = overall.loc[overall.reaction_min.eq(2) & overall.policy.eq("gap")].iloc[0]
+    gap5 = overall.loc[overall.reaction_min.eq(5) & overall.policy.eq("gap")].iloc[0]
     report += [
+        "",
+        "## Co wynika z porównania",
+        "",
+        f"W badanej próbie obie reguły dają bardzo zbliżone wyniki. Przy reakcji 2 min wybór według najdłuższej przerwy zmniejsza średni czas do odjazdu o {f(-gap2.wait_change_s)} s, a największą część przerwy o {f(-gap2.gap_change_s)} s. Przy reakcji 5 min średni czas do odjazdu zmniejsza się o {f(-gap5.wait_change_s)} s, lecz skrócenie największej części przerwy jest mniejsze. To różne cele: najlepszy moment dodatkowego odjazdu zależy także od wybranej miary, nie tylko od szybkości reakcji. Mały wpływ na średnią uwzględnia wszystkie trzy linie i całą godzinę, podczas gdy autobus dodajemy tylko raz do jednej oferty.",
         "",
         "## Różnice decyzji",
         "",

@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-18 - komplet wyników autobusu rezerwowego
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe wyniki autobusu rezerwowego`; narzędzia `2391eccd`.
+
+Zrobione:
+- Ukończono wszystkie 150 symulacji incydentu i 1350 ocen oferty. [Raport z tabelą i wykresem](results/FINAL_AUTOBUS_REZERWOWY.md) rozdziela obie reguły oraz czas reakcji 2/5/10 min.
+- Reguły wybrały różne linie tylko w dwóch ze 150 par dla reakcji 2 min; dla 5 i 10 min decyzje były takie same. Dla reguły przerwy przy reakcji 2 min największa część przerwy zmalała średnio o 283,8 s, a średni czas do odjazdu o 4,5 s. Przy 5 min zmiany wyniosły odpowiednio 219,3 s i 6,2 s.
+- Raport wskazuje konkretne kierunki, słupki, definicje miar i ograniczenie do dodatkowego odjazdu na jednym terminalu.
+
+Decyzje:
+- Interpretujemy osobno ograniczenie największej przerwy i średni czas do odjazdu. Uśrednienie trzech linii i całej godziny daje mały efekt pojedynczego dodatkowego odjazdu; nie jest to miara liczby obsłużonych pasażerów.
+- Zachowano wszystkie replikacje i doby z równymi wagami. Nie dopasowano reguł ani modelu do końcowych wyników.
+
+Sprawdzone:
+- Kompletność kluczy i SHA 150 partycji oraz podsumowania `b6cff625ab10a14900ce18440b560e922b0ece357bb9d4cc42f7b640ab7de4fa`. Ukończenie i publikacja mają osobne manifesty.
+- Obejrzano wykres i sprawdzono raport. Nazwy słupków potwierdzono w zamrożonym GTFS. Sześć testów adaptera, reguł i publikacji zaliczonych; Ruff i formatowanie poprawne.
+
+Otwarte / dalej:
+- Zakłócenia sześciu lokalizacji nadal się liczą. Pozostają linia do Areny, rankingi i diagnostyki, aktualizacja końcowego dokumentu i Unity.
+
+
 ## 2026-11-18 - końcowe porównanie reguł autobusu rezerwowego
 
 **Kto:** Kacper Lipiec
