@@ -33,6 +33,30 @@ Zasady:
 
 
 
+## 2026-11-18 - końcowe porównanie reguł autobusu rezerwowego
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przelicz reguły autobusu rezerwowego na końcowym modelu`.
+
+Zrobione:
+- Uruchomiono 150 sparowanych symulacji incydentu Muzeum Narodowe -> Jubilat na pięciu zwykłych dobach TEST i 30 seedach. Dla każdej porównujemy brak rezerwy oraz reguły największego opóźnienia i najdłuższej przerwy, z reakcją po 2/5/10 min.
+- Zachowano terminal Os. Podwawelskie i trzy wcześniejsze oferty 124/300/708. Decyzja powstaje o 17:00, wyłącznie z rozkładu i wykonanych zdarzeń. Przyszłe odjazdy służą dopiero ocenie oferty.
+- Dodano publikację pełnej siatki 1350 ocen, wyników dobowych, wyboru linii i wykresów, po kontroli kompletności wszystkich partycji.
+
+Decyzje:
+- Autobus i kierowca są dostępni na terminalu w chwili decyzji. Każda reguła osobno korzysta z tego samego jednego zasobu. Przy braku odpowiedniej przerwy rezerwa pozostaje na miejscu.
+- Jest to studium dodatkowego odjazdu na jednym terminalu. Nie symulujemy trasy i powrotu nowego pojazdu; planowy czas jednokierunkowej usługi nie jest pełnym kosztem dyżuru.
+- Średni czas do odjazdu zakłada równomierne przychodzenie między 17:00 a 18:00 i równe wagi trzech linii. Nie zastępuje oceny z liczbą pasażerów.
+
+Sprawdzone:
+- Test zmienia przyszłe czasy zdarzeń i potwierdza te same prognozy oraz wybory linii; ocena końcowego skutku może się zmienić. Sprawdzono pojedynczy zasób, dwa różne wybory oraz odrzucenie niepełnych wyników przez publikację.
+- Sześć testów adaptera, istniejących reguł i publikacji zaliczonych. Ruff i formatowanie sprawdzone. Pierwsze produkcyjne partie są poprawne.
+
+Otwarte / dalej:
+- Ukończyć serię i zweryfikować właściwy raport oraz wykres. Zakłócenia sześciu lokalizacji również nadal się liczą.
+- Linia do Areny, rankingi, pozostałe diagnostyki, raport końcowy i Unity.
+
+
 ## 2026-11-18 - wyniki końcowego eksperymentu z przerwami 301
 
 **Kto:** Kacper Lipiec

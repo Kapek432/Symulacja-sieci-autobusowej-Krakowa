@@ -9,7 +9,7 @@ import pytest
 from krakbus.validation.artifacts import open_run, write_partition
 
 
-@pytest.mark.parametrize("kind", ["disruptions", "buffer_301"])
+@pytest.mark.parametrize("kind", ["disruptions", "buffer_301", "reserve_bus"])
 def test_report_requires_every_seed_and_variant(tmp_path, monkeypatch, kind):
     path = (
         Path(__file__).resolve().parents[2] / f"tools/reports/publish_final_{kind}.py"
@@ -23,6 +23,8 @@ def test_report_requires_every_seed_and_variant(tmp_path, monkeypatch, kind):
         "days": ["2026-11-07"],
         "seeds": [60101],
         "buffers_min": [0, 2, 5, 8],
+        "reaction_minutes": [2, 5, 10],
+        "policies": ["control", "delay", "gap"],
         "doses_s": [120, 300, 600],
         "locations": [{"id": "P1"}],
     }
@@ -37,6 +39,8 @@ def test_report_requires_every_seed_and_variant(tmp_path, monkeypatch, kind):
             "id": ["P1"],
             "dose_s": [120],
             "buffer_min": [0],
+            "reaction_min": [2],
+            "policy": ["control"],
         }
     )
     write_partition(source, "2026-11-07-s60101", {"pairs.parquet": frame})
