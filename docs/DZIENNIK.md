@@ -33,6 +33,26 @@ Zasady:
 
 
 
+## 2026-11-17 - ukończenie SELECT i zamrożenie wyboru DES
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) zamroź wybór DES po ukończeniu SELECT`.
+
+Zrobione:
+- Ukończono dziewięć dób SELECT, sześć wariantów i 30 replikacji na wspólnych 1 249 259 przyjazdach. [Ranking i definicja miary](data/FINAL_ZAMROZENIE.md#ukończony-wybór-na-select).
+- Pełny DES wygrał z wariantem bez wspólnych zakłóceń według średniej dobowej RMSE średniej prognozy (293,63 vs 295,80 s). W całym porównaniu najniższy RMSE uzyskał AR (273,94 s).
+- Zamrożono model DES przed TEST, kopiując wszystkie warstwy i modele lokalne, ranking i manifesty dobowych wyników. SHA decyzji i modeli: `f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189`.
+
+Decyzje:
+- Zastosowano kryterium określone przed SELECT. Wybór porównuje dwa warianty DES. Pełny ranking obejmuje również pozostałe modele odniesienia.
+
+Sprawdzone:
+- Każda z dziewięciu partycji i podsumowanie przeszły kontrolę SHA. Potwierdzono jednakowe liczby zdarzeń między wariantami i replikacjami oraz 155 modeli w rejestrze.
+
+Otwarte / dalej:
+- Końcowa ocena TEST i eksperymenty z zamrożonym wyborem.
+
+
 ## 2026-11-17 - poprawny punkt startowy dla dopasowań 290 i 608
 
 **Kto:** Kacper Lipiec
