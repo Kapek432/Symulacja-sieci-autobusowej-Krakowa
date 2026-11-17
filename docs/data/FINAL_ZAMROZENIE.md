@@ -192,3 +192,16 @@ Końcowe wyniki 301 są [opublikowane i zweryfikowane](../results/FINAL_PRZERWY_
 Po ukończeniu `uv run python tools/reports/publish_final_reserve_bus.py` zapisuje `docs/results/FINAL_AUTOBUS_REZERWOWY.md`, wykres oraz tabele `reserve-bus-*` w katalogu końcowych benchmarków. Publikacja sprawdza wszystkie partycje i siatkę 1350 ocen. Reguły korzystają z informacji do 17:00; pełna przyszłość jest wykorzystywana dopiero do oceny. Zakres to dodatkowy odjazd z Os. Podwawelskiego, przy założeniu dostępnego jednego autobusu, bez ruchu nowego pojazdu po całej trasie i bez modelu liczby pasażerów.
 
 Końcowe [wyniki rezerwy](../results/FINAL_AUTOBUS_REZERWOWY.md) są ukończone i sprawdzone: 150 symulacji incydentu, komplet 1350 ocen. Wyniki obu reguł są zbliżone. Raport oddziela wpływ na największą przerwę od średniego czasu do odjazdu i zachowuje ograniczenie do oferty trzech linii na jednym terminalu.
+
+## Końcowy eksperyment linii do Areny
+
+Adapter korzysta z wybranego pełnego DES i niezmiennych profili `scenario-arena-gtfs`. Porównuje 13 wariantów na dobę/seed: baseline, nową linię co 10/15/20 min z parametrami frequent/139/124 oraz wzmocnienie istniejących 139/124 przy zbliżonej zajętości pojazdów. Dozwolony błąd dopasowania planowego budżetu wynosi 5%. Zaplanowane 360 s obrotu spełnia minima końcowych modeli dawców.
+
+```bash
+uv run python tools/calibration/run_final_arena.py --mode smoke
+uv run python tools/calibration/run_final_arena.py --mode full --smoke-reference data/processed/final-v1/scenario-arena-smoke
+```
+
+Smoke obejmuje wszystkie pięć zwykłych dób TEST i pierwszy seed; full obejmuje te same doby i 30 seedów, łącznie 1950 wariantów przebiegów. Full wymaga zgodnych modeli, źródeł, ustawień, kodu i wszystkich dziennych partycji smoke. Każda symulacja sprawdza chronologię oraz niezmienność trajektorii oryginalnych kursów względem kontroli. Wspólne losowania zachowanych zdarzeń są identyczne między ofertami.
+
+Postęp: `data/processed/final-v1/scenario-arena-smoke/progress.json` i `scenario-arena-full/progress.json`. Po ukończeniu `checks.json` zawiera listę zweryfikowanych partycji oraz największą różnicę trajektorii oryginałów. Oceniane są bezpośrednie relacje między określonymi słupkami, z oknem 07:00-19:00; nie zastępują one historycznego porównania podróży Studio-Arena z dojściami i przesiadkami.

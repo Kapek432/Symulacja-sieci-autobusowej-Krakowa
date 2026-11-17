@@ -33,6 +33,30 @@ Zasady:
 
 
 
+## 2026-11-18 - uruchomienie końcowej symulacji linii do Areny
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) uruchom końcowy eksperyment linii do Areny`.
+
+Zrobione:
+- Przygotowano adapter końcowego modelu dla baseline, nowej linii z odstępem 10/15/20 min i wzmocnienia 139/124 o porównywalnym koszcie. Nowa linia ma trzy warianty transferu parametrów: grupa frequent, linia 139 i linia 124.
+- Profile przejazdów pochodzą wyłącznie z 19 dób CALIB i wcześniejszej niezmiennej migawki przygotowania. Geometria, słupki i punkty dojścia pozostają bez zmian. Obecny eksperyment DES mierzy relacje bezpośrednie, nie pełne podróże z przesiadkami.
+- Uruchomiono smoke: pięć zwykłych dób TEST, po jednym seedzie i 13 wariantach. Pełna seria 5x30 może uruchomić się dopiero po zgodnej i kompletnej próbie technicznej.
+
+Decyzje:
+- Finalne minima obrotu dawców wynoszą około 98,0 s (frequent), 73,8 s (124) i 1,9 s (139). Przyjęte 360 s spełnia wszystkie minima, więc przygotowany audyt planowego kosztu zachowuje ważność.
+- Seedy 60101-60130 i mapowanie na dobę są wspólne z oceną końcową. Transfer dodaje parametry tylko nowej linii i nie zmienia istniejących modeli.
+- Próba techniczna sprawdza chronologię, minimalne czasy jazdy i obrotu, budżet oraz identyczność trajektorii wszystkich oryginalnych kursów. Wynik smoke nie jest końcową analizą niepewności.
+
+Sprawdzone:
+- Test transferu zachowuje oryginalne modele i odrzuca dawcę bez lokalnego dopasowania. Bramka full odrzuca deklarację ukończenia smoke z brakującymi partycjami dni.
+- Łącznie 21 testów adaptera, istniejącego mechanizmu nowej linii i wspólnych szumów zaliczonych. Ruff i formatowanie poprawne.
+
+Otwarte / dalej:
+- Potwierdzić pięć kompletnych dób smoke, uruchomienie pełnej serii, następnie opracować jej wyniki. Sześć lokalizacji zakłóceń nadal się liczy.
+- Rankingi i pozostałe diagnostyki, raport końcowy oraz Unity.
+
+
 ## 2026-11-18 - komplet wyników autobusu rezerwowego
 
 **Kto:** Kacper Lipiec
