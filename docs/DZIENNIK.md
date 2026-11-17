@@ -48,11 +48,11 @@ Decyzje:
 - Funkcja celu nadal obejmuje korelację. Niepoprawne próby są zapisywane i wliczane do budżetu. Wybór modelu wymaga dwóch pełnych restartów na tej samej funkcji celu.
 
 Sprawdzone:
-- W diagnozie nieokreślona była tylko cecha `chain/290/correlation` lub `chain/608/correlation`. Nowe wartości początkowe dały skończony cel odpowiednio 2,6556 i 3,8296. Obie rzeczywiste optymalizacje rozpoczęły poprawne próby.
+- W diagnozie nieokreślona była tylko cecha `chain/290/correlation` lub `chain/608/correlation`. Nowe wartości początkowe dały skończony cel odpowiednio 2,6556 i 3,8296. Obie rzeczywiste optymalizacje ukończyły po dwa restarty 64. Nowy rejestr przeszedł kontrolę SHA i zamrożenia LOO; 290 i 608 mają modele lokalne z df>=5. [Końcowe potwierdzenie](benchmarks/final-v1/local-fit-completion.json).
 - Pełny zestaw: 998 testów zaliczonych w 186,68 s. Testy punktu początkowego potwierdzają tożsamość warstw wspólnych i grupowych, zachowanie pozostałych parametrów oraz odrzucenie publikacji przy nieudanym restarcie. Ruff i formatowanie poprawne. [Decyzja i SHA](benchmarks/final-v1/local-retry-decision.json).
 
 Otwarte / dalej:
-- Dokończenie 2x64 dla obu linii, kontrola rejestru 155 modeli, następnie SELECT i końcowy TEST. Trzy lokalne zmiany Unity pozostają poza zakresem.
+- Oba ponowienia zakończono o 22:27. Kontrola potwierdziła 155 modeli i zgodne zamrożenie LOO. Uruchomiono SELECT na gotowym rejestrze, następnie pozostaje wybór konfiguracji i końcowy TEST. Trzy lokalne zmiany Unity pozostają poza zakresem.
 
 
 ## 2026-11-16 - porównanie pełnej sieci i przygotowanie scenariuszy

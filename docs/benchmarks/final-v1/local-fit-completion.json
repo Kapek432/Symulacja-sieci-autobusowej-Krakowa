@@ -1,0 +1,21 @@
+{
+  "registry_sha256": "586902babb13ffc4350598f15f6f5f52cd431757f9d7e16355b1f8540ddb7125",
+  "accepted_routes": 155,
+  "retry_selected": [
+    {
+      "best_value": 1.0020233700921441,
+      "route_id": "290",
+      "selected_seed": 40301,
+      "status": "ok",
+      "trials_per_restart": 64
+    },
+    {
+      "best_value": 1.6424774154201787,
+      "route_id": "608",
+      "selected_seed": 40301,
+      "status": "ok",
+      "trials_per_restart": 64
+    }
+  ],
+  "retry_selection_sha256": "7f5d8d050d8c3aa3517658a6abdd41b7650ef8fe4a1f37339193c25c654efffe"
+}

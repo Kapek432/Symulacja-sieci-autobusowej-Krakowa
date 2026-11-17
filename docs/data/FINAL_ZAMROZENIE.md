@@ -31,7 +31,7 @@ Dwa zwykłe dni robocze ograniczają ocenę generalizacji. Zgodnie z decyzją o 
 - [x] Zamrożony podział i osobne dni nietypowe.
 - [x] Osobna konfiguracja CLI; brak dziedziczenia ról ze starego podziału.
 - [x] Wejścia kalibracji wszystkich linii z wyłączeniem chronionych linii z banku warunków brzegowych. Usunięto 8510 takich rekordów; training zawiera wyłącznie 19 dób CALIB i puste `valid`.
-- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono wspólne 2x256, diagnostykę, kontrolę interakcji i grupy 2x96. Zamrożono warstwy oraz prognozy przestrzenne 20x30. Trwają lokalne 2x64 dla 155 kwalifikujących się linii. Końcowy wybór konfiguracji i oceny pozostają otwarte.
+- [ ] Końcowe dopasowania, wybór konfiguracji, test i scenariusze. Ukończono wspólne 2x256, diagnostykę, kontrolę interakcji i grupy 2x96. Zamrożono warstwy oraz prognozy przestrzenne 20x30. Ukończono lokalne 2x64 dla 155 kwalifikujących się linii, w tym kontrolowane ponowienie dwóch nieudanych punktów startowych. Uruchomiono porównanie na SELECT. Końcowy wybór konfiguracji i ocena TEST pozostają otwarte.
 
 Do danych kalibracyjnych trafiły obserwacje 162 linii. To liczba przed kwalifikacją do indywidualnego fitu, a nie liczba zakończonych dopasowań.
 
@@ -135,3 +135,5 @@ Pierwsza seria lokalna rozliczyła wszystkie 155 kwalifikujących się linii i z
 Dla obu linii przyjęto jeden jawny punkt początkowy z `loop.delta_mean_s=60` i `loop.delta_sd_s=60` (sekundy). Pozostałe wartości początkowe pochodzą z grupy. Na tym samym celu CALIB uzyskano skończone odległości 2,6556 dla 290 i 3,8296 dla 608. Oba zmienione parametry pozostają dopasowywane w ramach dotychczasowych granic. Próby z nieokreśloną korelacją są zapisywane jako nieudane w budżecie badania.
 
 Polecenie `uv run python tools/calibration/retry_final_locals.py` uruchamia dwa restarty po 64 próby dla każdej linii, z tymi samymi seedami 40301/40302. [Decyzja i tożsamość punktu startowego](../benchmarks/final-v1/local-retry-decision.json). Wyniki są w `local-retry-v1`. Po obu pełnych restartach i sprawdzeniu zgodności celu skrypt łączy zwycięskie modele z 153 wcześniej zaakceptowanymi. Powstaje nowy rejestr `local-retry-v1/registry`, a `local-fits/progress.json` wskazuje jego ścieżkę. Skrypt SELECT pobiera aktualny rejestr z tego pliku.
+
+Ponowienie obu linii ukończono 17 listopada o 22:27. W rejestrze zaakceptowano wszystkie 155 modeli lokalnych. [Wybrane restarty i SHA rejestru](../benchmarks/final-v1/local-fit-completion.json). Wznowienie fity lokalne wskazuje status `complete`, pustą listę błędów oraz rejestr `local-retry-v1/registry`. Uruchomiono porównanie SELECT poleceniem `uv run python tools/calibration/run_final_selection.py`; log jest w `/tmp/krakbus-final-selection.log`, a ukończone doby w `comparison-selection/partitions`.

@@ -24,5 +24,43 @@
   ],
   "trials_per_restart": 64,
   "initial_registry_sha256": "21e7bfe0352c0e46187c4486f802585781b75f4a7cb0c532406dd392db8a8bb4",
-  "used_future_GPS": false
+  "used_future_GPS": false,
+  "initial_point_diagnostics": [
+    {
+      "route_id": "290",
+      "loop_pairs": 111,
+      "seed": 101,
+      "departure_delay_sd_s": 0.0
+    },
+    {
+      "route_id": "290",
+      "loop_pairs": 111,
+      "seed": 202,
+      "departure_delay_sd_s": 2.0812319227144673
+    },
+    {
+      "route_id": "290",
+      "loop_pairs": 111,
+      "seed": 303,
+      "departure_delay_sd_s": 0.22393311233119853
+    },
+    {
+      "route_id": "608",
+      "loop_pairs": 18,
+      "seed": 101,
+      "departure_delay_sd_s": 153.2310895900689
+    },
+    {
+      "route_id": "608",
+      "loop_pairs": 18,
+      "seed": 202,
+      "departure_delay_sd_s": 0.0
+    },
+    {
+      "route_id": "608",
+      "loop_pairs": 18,
+      "seed": 303,
+      "departure_delay_sd_s": 0.0
+    }
+  ]
 }
