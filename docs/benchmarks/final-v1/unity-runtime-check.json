@@ -545,5 +545,29 @@
     "Camera images exclude overlay UI.",
     "No manual clicking of panels or focused-window FPS benchmark performed.",
     "No claim of traffic realism from replay alone."
+  ],
+  "pairing_review_check": [
+    {
+      "scene": "BusReplayNowaLinia",
+      "variants": 2,
+      "console_errors": 0
+    },
+    {
+      "scene": "BusReplayReserveBus",
+      "variants": 3,
+      "console_errors": 0
+    },
+    {
+      "scene": "BusReplayCityIncident",
+      "variants": 2,
+      "console_errors": 0
+    }
+  ],
+  "python_tests_after_review": 1052,
+  "pairing_families": [
+    "city-incident",
+    "line-179",
+    "arena-frequency",
+    "reserve-decision"
   ]
 }

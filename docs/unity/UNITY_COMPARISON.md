@@ -1,5 +1,7 @@
 # Porównanie GPS i DES - linia 179
 
+**Instrukcja historyczna.** Aktualne sceny `BusReplayComparison179` i `BusReplayComparison179Calibrated` korzystają z 9 listopada 2026 r., seeda 60101 i [końcowych pakietów](UNITY_FINAL.md). Poniższe daty, ścieżki i polecenia dotyczą wcześniejszych pokazów; nie przygotowują danych obecnych scen.
+
 Issue #9 dodaje osobną scenę `Assets/Scenes/BusReplayComparison179.unity`: obserwacje GPS i symulacja DES są odtwarzane na jednym zegarze Unix UTC, w tym samym układzie przestrzennym. Pozostałe sceny, w tym samodzielny pilot `BusReplayDes179`, pozostają dostępne. To porównanie wizualne; ocena statystyczna i dobór parametrów nie odbywają się w Unity.
 
 ## Pokaz po ponownym dopasowaniu - 12.11.2026

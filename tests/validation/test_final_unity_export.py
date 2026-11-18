@@ -61,9 +61,36 @@ def test_export_preserves_pair_identity_required_by_unity_switch(tmp_path):
     events, network, _ = helper.fixture()
     sources = {"selected_model_sha256": "frozen-model", "network_sha256": "network"}
     export = module().export_events
-    export(events, network, load_sim_config().model, tmp_path, "control", sources)
-    export(events, network, load_sim_config().model, tmp_path, "incident", sources)
+    export(
+        events,
+        network,
+        load_sim_config().model,
+        tmp_path,
+        "control",
+        sources,
+        family="city-incident",
+    )
+    export(
+        events,
+        network,
+        load_sim_config().model,
+        tmp_path,
+        "incident",
+        sources,
+        family="city-incident",
+    )
     control = json.loads((tmp_path / "control.meta.json").read_text())
     incident = json.loads((tmp_path / "incident.meta.json").read_text())
     assert control["scenario_pair_id"]
     assert control["scenario_pair_id"] == incident["scenario_pair_id"]
+    export(
+        events,
+        network,
+        load_sim_config().model,
+        tmp_path,
+        "reserve",
+        sources,
+        family="reserve-decision",
+    )
+    reserve = json.loads((tmp_path / "reserve.meta.json").read_text())
+    assert reserve["scenario_pair_id"] != control["scenario_pair_id"]

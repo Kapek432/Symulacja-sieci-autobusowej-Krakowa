@@ -146,6 +146,7 @@ def main():
                 "geometry_sha256": sha256(geo),
                 "hypothetical": True,
             },
+            family="arena-frequency",
             step=5,
         )
     shutil.copyfile(Path(__file__), output / "producer.py")

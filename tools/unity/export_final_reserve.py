@@ -122,6 +122,7 @@ def main():
                 "network_sha256": sha256(source),
                 "reserve_motion": "illustrative_schedule_only_not_validated_DES_trajectory",
             },
+            family="reserve-decision",
             step=10,
         )
         rows = rows.loc[rows.t.between(epoch + helper.DECISION - 600, epoch + 64800)]

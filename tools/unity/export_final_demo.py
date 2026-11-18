@@ -91,7 +91,7 @@ def geometry(schedule, net, static):
     return result
 
 
-def export_events(events, network, model, folder, name, sources, *, step=90):
+def export_events(events, network, model, folder, name, sources, *, family, step=90):
     """Zapisuje trajektorie, zachowując czasy i identyfikatory zamrożonej symulacji."""
     validate_events(events)
     folder.mkdir(parents=True, exist_ok=True)
@@ -99,7 +99,7 @@ def export_events(events, network, model, folder, name, sources, *, step=90):
         "run_id": f"final-v1-{DAY}-{name}-s{SEED}",
         "service_date": DAY,
         "seed": SEED,
-        "scenario_pair_id": f"final-v1:{sources['selected_model_sha256']}:{sources['network_sha256']}:{DAY}:{SEED}",
+        "scenario_pair_id": f"final-v1:{family}:{sources['selected_model_sha256']}:{sources['network_sha256']}:{DAY}:{SEED}",
         "day_seed": CalibrationContext.day_seed(SEED, DAY),
         "model_variant": model.variant,
         "model": asdict(model),
@@ -111,7 +111,9 @@ def export_events(events, network, model, folder, name, sources, *, step=90):
         or meta["diagnostics"]["invalid_trips"]
     ):
         raise ValueError("utrata kursów przy eksporcie")
-    meta.update(sources, illustrative_replication=True, n_early_starts=0)
+    meta.update(
+        sources, scenario_family=family, illustrative_replication=True, n_early_starts=0
+    )
     write_replay(rows, meta, folder, name)
     return rows, meta
 
@@ -229,7 +231,15 @@ def main():
         ("des-city", events),
         ("des-179", events.loc[events.route_id.eq("179")]),
     ]:
-        export_events(subset, network, model, output, name, sources)
+        export_events(
+            subset,
+            network,
+            model,
+            output,
+            name,
+            sources,
+            family="line-179" if name == "des-179" else "city-incident",
+        )
         logger.info("Wyeksportowano %s", name)
     protocol = json.loads((root / "scenario-disruptions/run.json").read_text())[
         "identity"
@@ -240,7 +250,9 @@ def main():
         net, selected, apply_shocks(noise, net, model, (shock,)), model, starts
     )
     changed = to_events(net, selected, incident, "final-incident", SEED)
-    export_events(changed, network, model, output, "incident", sources)
+    export_events(
+        changed, network, model, output, "incident", sources, family="city-incident"
+    )
     export_gps(root, net, schedule, network, output, sources)
     shutil.copyfile(Path(__file__), output / "producer.py")
     manifest = {

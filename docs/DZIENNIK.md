@@ -39,6 +39,28 @@ Zasady:
 
 
 
+## 2026-11-18 - poprawki po końcowym przeglądzie czterech etapów
+
+**Kto:** Kacper Lipiec
+**Commity:** `(fix) rozdziel pary scenariuszy i zabezpiecz publikację Unity`.
+
+Zrobione:
+- Rozdzielono identyfikatory eksperymentów miasta, 179, Areny i rezerwy. Zamierzone warianty nadal współdzielą parę; przypadkowe wczytanie wycinka lub innego eksperymentu nie spełnia jej tożsamości.
+- Publikator buduje kompletną kopię w katalogu tymczasowym i podmienia zarządzany cel z odzyskiwaniem poprzedniej generacji. Źródła pozostają niezmienne; awaria kopiowania i ponowienie mają regresję.
+- Aktywne odnośniki 179 kierują do końcowych pakietów. Dawna instrukcja jest wyraźnie historyczna. Usunięto obietnicę wyboru scenariusza w scenie bez wariantów.
+
+Decyzje:
+- Zmiana dotyczy metadanych i sposobu publikacji. Próbki, czasy DES, parametry i wyniki badań pozostają identyczne. Żadnego ponownego dopasowania po TEST.
+- Zakres przeglądu nie obejmuje nowej rekonstrukcji GPS i nowego fitu, ręcznego klikania paneli ani FPS. Ograniczenia pozostają opisane w raporcie i instrukcji.
+
+Sprawdzone:
+- Dwa testy odtworzyły kolizję par i zmianę źródła przed aktualizacją manifestu, a po poprawce przechodzą. Test eksportera sprawdza również różne rodziny przy tym samym modelu i sieci. Cały zestaw: 1052 testy zaliczone, Ruff poprawny.
+- Rzeczywiste opublikowane nagłówki mają cztery odrębne tożsamości; wznowiona publikacja zachowuje poprawne manifesty źródeł. Ponownie sprawdzono wszystkie warianty Areny, rezerwy i incydentu w Unity, zero błędów konsoli.
+
+Otwarte / dalej:
+- Szerszy plan: audyt liczników/postojów, wygodny pakiet odtworzenia, literatura i końcowa redakcja. Cztery uzgodnione etapy są ukończone; branch pozostaje lokalnie do integracji.
+
+
 ## 2026-11-18 - końcowe paczki i sceny Unity
 
 **Kto:** Kacper Lipiec
