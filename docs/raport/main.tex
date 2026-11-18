@@ -39,14 +39,14 @@
 \chapter{Odtwarzalność wyników}
 
 \section{Źródła danych i wersje rozkładów}
-Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy lokalnie poza repozytorium. Podział dób, kontrola kompletności i tożsamość źródeł są zapisane w \texttt{docs/data/FINAL\_ZAMROZENIE.md}. Indeks końcowych analiz znajduje się w \texttt{docs/results/FINAL\_WYNIKI.md}.
+Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy lokalnie poza repozytorium. Podział dób, kontrola kompletności i tożsamość źródeł są zapisane w \path{docs/data/FINAL_ZAMROZENIE.md}. Indeks końcowych analiz znajduje się w \path{docs/results/FINAL_WYNIKI.md}.
 
 \section{Wersje kodu, konfiguracje i ziarna losowe}
-Manifest \texttt{docs/benchmarks/final-v1/test-complete.json} identyfikuje wybrany model, przebieg oraz wszystkie osiem partycji TEST. Dodatkowe analizy zachowują własne manifesty źródeł. Główne porównania używają seedów 60101--60130; dodatkowe losowania diagnostyczne opisano w ich raportach. Nie zmieniamy zamrożonych parametrów po otwarciu TEST.
+Manifest \path{docs/benchmarks/final-v1/test-complete.json} identyfikuje wybrany model, przebieg oraz wszystkie osiem partycji TEST. Dodatkowe analizy zachowują własne manifesty źródeł. Główne porównania używają seedów 60101--60130; dodatkowe losowania diagnostyczne opisano w ich raportach. Nie zmieniamy zamrożonych parametrów po otwarciu TEST.
 
 \section{Polecenia odtworzenia tabel i wykresów}
-Indeks końcowych wyników podaje polecenie publikacji każdej analizy. Uruchomienie wymaga lokalnych artefaktów \texttt{data/processed/final-v1}. Sumy kontrolne tabel, figur i raportów zawiera \texttt{docs/benchmarks/final-v1/publication-index.json}. Kompilacja dokumentu: \texttt{tectonic --keep-logs main.tex} w katalogu \texttt{docs/raport}.
+Indeks końcowych wyników podaje polecenie publikacji każdej analizy. Uruchomienie wymaga lokalnych artefaktów \path{data/processed/final-v1}. Sumy kontrolne tabel, figur i raportów zawiera \path{docs/benchmarks/final-v1/publication-index.json}. Kompilacja dokumentu: \texttt{tectonic --keep-logs main.tex} w katalogu \path{docs/raport}.
 
 \section{Uzupełniające wyprowadzenia i wyniki}
-Wyprowadzenia i założenia opisuje \texttt{docs/model/MATEMATYKA\_PROJEKTU.md}. Do uzupełnienia pozostaje wybór wyprowadzeń do ostatecznego dodatku, wraz z kontrolą zgodności odnośników z wersją kodu oddawanego projektu.
+Wyprowadzenia i założenia opisuje \path{docs/model/MATEMATYKA_PROJEKTU.md}. Do uzupełnienia pozostaje wybór wyprowadzeń do ostatecznego dodatku, wraz z kontrolą zgodności odnośników z wersją kodu oddawanego projektu.
 \end{document}

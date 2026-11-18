@@ -144,13 +144,13 @@ Każdy scenariusz ma własny baseline na tym samym rozkładzie, modelu, dobie i 
 
 ## 8. Unity, wykresy i sprawozdanie
 
-- [ ] Ponownie wyeksportować GPS, rozkład i DES dla miejskiego replayu, porównania miejskiego oraz pokazu 179. Sceny `BusReplayCity`, `BusReplayDesCity`, `BusReplayComparisonCity` i odpowiedniki 179 muszą wskazywać końcowe paczki z tym samym zegarem.
-- [ ] Odświeżyć paczki `BusReplayCityIncident`, `BusReplayReserveBus` i `BusReplayNowaLinia` po powtórzeniu odpowiednich scenariuszy. Dni i seedy do pokazu wybrać jawnie jako ilustracje, bez przedstawiania ich jako całej oceny.
+- [x] Ponownie wyeksportować GPS, rozkład i DES dla miejskiego replayu, porównania miejskiego oraz pokazu 179. Sceny `BusReplayCity`, `BusReplayDesCity`, `BusReplayComparisonCity` i odpowiedniki 179 muszą wskazywać końcowe paczki z tym samym zegarem.
+- [x] Odświeżyć paczki `BusReplayCityIncident`, `BusReplayReserveBus` i `BusReplayNowaLinia` po powtórzeniu odpowiednich scenariuszy. Dni i seedy do pokazu wybrać jawnie jako ilustracje, bez przedstawiania ich jako całej oceny.
 - [ ] Powtórzyć audyt liczników GPS/DES, klasyfikacji postojów i wspólnych odcinków. Liczba widocznych pojazdów nie jest bezpośrednio miarą dopasowania czasów przyjazdu.
 - [ ] Sprawdzić Play, konsolę, zmianę wariantów, etykiety, przystanki i zgodność manifestu sceny z finalnym modelem. Dostępność połączenia z Unity trzeba sprawdzić przy wykonaniu.
-- [ ] Podmienić aktualne tabele, figury, opisy danych i wnioski w `docs/raport/chapters/`, materiałach spotkania, raportach wynikowych i planie badawczym. W publikacji przedstawiać finalny model i jego odniesienia, bez porównań do odrzuconych dopasowań.
-- [ ] Wykonać kontrolę wszystkich wartości i jednostek względem maszynowego indeksu wyników. Oddzielić RMSE prognozy od RMSE realizacji oraz procenty, liczebności i jednostki czasu.
-- [ ] Skompilować istniejące `docs/raport/main.tex`, obejrzeć zmienione strony i sprawdzić kompletność odnośników do figur. Zachować strukturę wzoru AGH i fizyczne akapity Markdown/TeX bez automatycznego zawijania.
+- [x] Podmienić aktualne tabele, figury, opisy danych i wnioski w `docs/raport/chapters/`, materiałach spotkania, raportach wynikowych i planie badawczym. W publikacji przedstawiać finalny model i jego odniesienia, bez porównań do odrzuconych dopasowań.
+- [x] Wykonać kontrolę wszystkich wartości i jednostek względem maszynowego indeksu wyników. Oddzielić RMSE prognozy od RMSE realizacji oraz procenty, liczebności i jednostki czasu.
+- [x] Skompilować istniejące `docs/raport/main.tex`, obejrzeć zmienione strony i sprawdzić kompletność odnośników do figur. Zachować strukturę wzoru AGH i fizyczne akapity Markdown/TeX bez automatycznego zawijania.
 
 Modele autobusów, przystanków, teren, ortofotomapa, budynki, fotogrametria i wyszukiwarka przystanków nie wymagają przebudowy z powodu nowego fitu. Aktualizujemy je tylko, jeśli zmieniła się geometria/obszar albo wykryto osobny błąd. Nie zmieniamy lokalnych materiałów i fontów Unity przy pracach nad danymi.
 
@@ -173,3 +173,7 @@ Przed uruchomieniem potrzebne są: synchronizacja wszystkich źródeł, zatwierd
 Do uzgodnienia przy aktualizacji #92: usunięcie wymogu publikacji porównania poprzedniego i końcowego zestawu parametrów, zgodnie z decyzją o prezentowaniu aktualnego modelu. Wewnętrzne artefakty pozostają dostępne do audytu; dokument przedstawia wyniki końcowe, modele odniesienia i ograniczenia.
 
 Zamrożenie uznajemy za domknięte, gdy wszystkie etapy mają kompletne artefakty, wszystkie linie rozliczony status, nie istnieje ukryta nakładka parametrów w eksporcie, test nie wpłynął na model, wszystkie końcowe liczby są aktualne i można je odtworzyć bez sięgania po zmieniające się katalogi robocze. Kolejny dopływ danych uruchamia ocenę out-of-time, a nie automatyczny refit tej wersji.
+
+## Wykonanie czterech uzgodnionych etapów - 18.11.2026
+
+Ukończono audyt źródeł GPS i wsparcia CALIB na 40 dobach, szczegółowe porównanie sześciu modeli na ośmiu dobach TEST, aktualizację sprawozdania/materiałów oraz pakietów i dziewięciu scen Unity. [Indeks końcowej serii](../../results/FINAL_WYNIKI.md), [instrukcja Unity i zakres kontroli](../../unity/UNITY_FINAL.md). Sześć głównych scen sprawdzono w Play po wczytaniu mapy, z przełączaniem wszystkich wariantów i zerem błędów konsoli. Paneli nie klikano ręcznie; 255 testów EditMode i 1050 testów Python zaliczonych. Szerszy plan nadal ma osobne punkty audytu liczników/postojów, pakietu odtworzenia oraz finalnej redakcji. Niepowtórzone skany historyczne są jawnie wyłączone z końcowych wniosków liczbowych.

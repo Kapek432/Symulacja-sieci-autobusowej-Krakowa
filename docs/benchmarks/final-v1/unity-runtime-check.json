@@ -1,0 +1,549 @@
+{
+  "service_date": "2026-11-09",
+  "seed": 60101,
+  "unity_version": "6000.6.6f1",
+  "mode": "persistent_batch_editor",
+  "editmode_tests": {
+    "Total": 255,
+    "Passed": 255,
+    "Failed": 0,
+    "Skipped": 0,
+    "Inconclusive": 0
+  },
+  "runtime": [
+    {
+      "scene": "BusReplayComparison179",
+      "city_ready": {
+        "state": "met",
+        "met": true,
+        "timedOut": false,
+        "member": "Ready",
+        "op": "equals",
+        "value": true,
+        "initialValue": false,
+        "elapsedMs": 216,
+        "framesObserved": 3
+      },
+      "first": {
+        "frame": 1,
+        "t": 1794196750.2858105,
+        "layers": 2,
+        "gps": 0,
+        "secondary": 0,
+        "error": null,
+        "cityReady": false,
+        "cityError": null
+      },
+      "before": {
+        "frame": 753,
+        "t": 1794222001.904479,
+        "layers": 2,
+        "gps": 10,
+        "secondary": 15,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "after": {
+        "frame": 959,
+        "t": 1794222013.028524,
+        "layers": 2,
+        "gps": 10,
+        "secondary": 15,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "scenarios": [],
+      "console_errors": {
+        "entries": [],
+        "cursor": 66,
+        "session": "fde5a035ea7344b087add22316afc43d",
+        "returned": 0,
+        "dropped": false,
+        "reset": false,
+        "counts": {
+          "error": 0,
+          "warn": 0,
+          "log": 3
+        },
+        "groundTruth": {
+          "sampledUtc": "2026-11-18T17:36:02.004917Z",
+          "ageMs": 156,
+          "compilationFailed": false,
+          "compiling": false,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "consoleLogs": 3,
+          "seeded": true
+        }
+      },
+      "capture": {
+        "width": 1280,
+        "height": 720,
+        "encoding": "png",
+        "bytes": 189234,
+        "source": "camera:Main Camera",
+        "savedPath": "local-camera-capture/BusReplayComparison179.png"
+      }
+    },
+    {
+      "scene": "BusReplayNowaLinia",
+      "city_ready": {
+        "state": "met",
+        "met": true,
+        "timedOut": false,
+        "member": "Ready",
+        "op": "equals",
+        "value": true,
+        "initialValue": false,
+        "elapsedMs": 3060,
+        "framesObserved": 30
+      },
+      "first": {
+        "frame": 1,
+        "t": 1794204000.8815513,
+        "layers": 1,
+        "gps": 0,
+        "secondary": 0,
+        "error": null,
+        "cityReady": false,
+        "cityError": null
+      },
+      "before": {
+        "frame": 831,
+        "t": 1794222006.389156,
+        "layers": 1,
+        "gps": 7,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "after": {
+        "frame": 976,
+        "t": 1794222042.9116268,
+        "layers": 1,
+        "gps": 7,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "scenarios": [
+        {
+          "frame": 1166,
+          "t": 1794222133.3397963,
+          "layers": 1,
+          "gps": 7,
+          "secondary": 0,
+          "error": null,
+          "cityReady": true,
+          "cityError": null
+        },
+        {
+          "frame": 1323,
+          "t": 1794222202.9767635,
+          "layers": 1,
+          "gps": 6,
+          "secondary": 0,
+          "error": null,
+          "cityReady": true,
+          "cityError": null
+        }
+      ],
+      "console_errors": {
+        "entries": [],
+        "cursor": 69,
+        "session": "fde5a035ea7344b087add22316afc43d",
+        "returned": 0,
+        "dropped": false,
+        "reset": false,
+        "counts": {
+          "error": 0,
+          "warn": 0,
+          "log": 3
+        },
+        "groundTruth": {
+          "sampledUtc": "2026-11-18T17:36:18.475227Z",
+          "ageMs": 137,
+          "compilationFailed": false,
+          "compiling": false,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "consoleLogs": 3,
+          "seeded": true
+        }
+      },
+      "capture": {
+        "width": 1280,
+        "height": 720,
+        "encoding": "png",
+        "bytes": 1630769,
+        "source": "camera:Main Camera",
+        "savedPath": "local-camera-capture/BusReplayNowaLinia.png"
+      }
+    },
+    {
+      "scene": "BusReplayReserveBus",
+      "city_ready": {
+        "state": "met",
+        "met": true,
+        "timedOut": false,
+        "member": "Ready",
+        "op": "equals",
+        "value": true,
+        "initialValue": false,
+        "elapsedMs": 2542,
+        "framesObserved": 25
+      },
+      "first": {
+        "frame": 1,
+        "t": 1794239400.2854407,
+        "layers": 1,
+        "gps": 0,
+        "secondary": 0,
+        "error": null,
+        "cityReady": false,
+        "cityError": null
+      },
+      "before": {
+        "frame": 646,
+        "t": 1794239402.6939335,
+        "layers": 1,
+        "gps": 2,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "after": {
+        "frame": 711,
+        "t": 1794239415.4220507,
+        "layers": 1,
+        "gps": 8,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "scenarios": [
+        {
+          "frame": 791,
+          "t": 1794239420.1467557,
+          "layers": 1,
+          "gps": 8,
+          "secondary": 0,
+          "error": null,
+          "cityReady": true,
+          "cityError": null
+        },
+        {
+          "frame": 850,
+          "t": 1794239425.0337462,
+          "layers": 1,
+          "gps": 8,
+          "secondary": 0,
+          "error": null,
+          "cityReady": true,
+          "cityError": null
+        },
+        {
+          "frame": 932,
+          "t": 1794239431.9217477,
+          "layers": 1,
+          "gps": 8,
+          "secondary": 0,
+          "error": null,
+          "cityReady": true,
+          "cityError": null
+        }
+      ],
+      "console_errors": {
+        "entries": [],
+        "cursor": 71,
+        "session": "fde5a035ea7344b087add22316afc43d",
+        "returned": 0,
+        "dropped": false,
+        "reset": false,
+        "counts": {
+          "error": 0,
+          "warn": 0,
+          "log": 2
+        },
+        "groundTruth": {
+          "sampledUtc": "2026-11-18T17:36:25.54186Z",
+          "ageMs": 158,
+          "compilationFailed": false,
+          "compiling": false,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "consoleLogs": 2,
+          "seeded": true
+        }
+      },
+      "capture": {
+        "width": 1280,
+        "height": 720,
+        "encoding": "png",
+        "bytes": 1119647,
+        "source": "camera:Main Camera",
+        "savedPath": "local-camera-capture/BusReplayReserveBus.png"
+      }
+    },
+    {
+      "scene": "BusReplayComparisonCity",
+      "city_ready": {
+        "state": "met",
+        "met": true,
+        "timedOut": false,
+        "member": "Ready",
+        "op": "equals",
+        "value": true,
+        "initialValue": false,
+        "elapsedMs": 3763,
+        "framesObserved": 36
+      },
+      "first": {
+        "frame": 1,
+        "t": 1794178930.269321,
+        "layers": 2,
+        "gps": 0,
+        "secondary": 0,
+        "error": null,
+        "cityReady": false,
+        "cityError": null
+      },
+      "before": {
+        "frame": 475,
+        "t": 1794222002.2902358,
+        "layers": 2,
+        "gps": 324,
+        "secondary": 484,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "after": {
+        "frame": 488,
+        "t": 1794222015.697921,
+        "layers": 2,
+        "gps": 324,
+        "secondary": 484,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "scenarios": [],
+      "console_errors": {
+        "entries": [],
+        "cursor": 74,
+        "session": "fde5a035ea7344b087add22316afc43d",
+        "returned": 0,
+        "dropped": false,
+        "reset": false,
+        "counts": {
+          "error": 0,
+          "warn": 0,
+          "log": 3
+        },
+        "groundTruth": {
+          "sampledUtc": "2026-11-18T17:37:15.836921Z",
+          "ageMs": 119,
+          "compilationFailed": false,
+          "compiling": false,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "consoleLogs": 3,
+          "seeded": true
+        }
+      },
+      "capture": {
+        "width": 1280,
+        "height": 720,
+        "encoding": "png",
+        "bytes": 171992,
+        "source": "camera:Main Camera",
+        "savedPath": "local-camera-capture/BusReplayComparisonCity.png"
+      }
+    },
+    {
+      "scene": "BusReplayDesCity",
+      "city_ready": {
+        "state": "met",
+        "met": true,
+        "timedOut": false,
+        "member": "Ready",
+        "op": "equals",
+        "value": true,
+        "initialValue": false,
+        "elapsedMs": 3423,
+        "framesObserved": 33
+      },
+      "first": {
+        "frame": 1,
+        "t": 1794189600.606598,
+        "layers": 1,
+        "gps": 0,
+        "secondary": 0,
+        "error": null,
+        "cityReady": false,
+        "cityError": null
+      },
+      "before": {
+        "frame": 454,
+        "t": 1794222002.2057965,
+        "layers": 1,
+        "gps": 484,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "after": {
+        "frame": 472,
+        "t": 1794222014.0028872,
+        "layers": 1,
+        "gps": 484,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "scenarios": [],
+      "console_errors": {
+        "entries": [],
+        "cursor": 77,
+        "session": "fde5a035ea7344b087add22316afc43d",
+        "returned": 0,
+        "dropped": false,
+        "reset": false,
+        "counts": {
+          "error": 0,
+          "warn": 0,
+          "log": 3
+        },
+        "groundTruth": {
+          "sampledUtc": "2026-11-18T17:37:50.333625Z",
+          "ageMs": 101,
+          "compilationFailed": false,
+          "compiling": false,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "consoleLogs": 3,
+          "seeded": true
+        }
+      },
+      "capture": {
+        "width": 1280,
+        "height": 720,
+        "encoding": "png",
+        "bytes": 224638,
+        "source": "camera:Main Camera",
+        "savedPath": "local-camera-capture/BusReplayDesCity.png"
+      }
+    },
+    {
+      "scene": "BusReplayCityIncident",
+      "city_ready": {
+        "state": "met",
+        "met": true,
+        "timedOut": false,
+        "member": "Ready",
+        "op": "equals",
+        "value": true,
+        "initialValue": false,
+        "elapsedMs": 3983,
+        "framesObserved": 38
+      },
+      "first": {
+        "frame": 1,
+        "t": 1794189600.2875476,
+        "layers": 1,
+        "gps": 0,
+        "secondary": 0,
+        "error": null,
+        "cityReady": false,
+        "cityError": null
+      },
+      "before": {
+        "frame": 458,
+        "t": 1794222002.586968,
+        "layers": 1,
+        "gps": 484,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "after": {
+        "frame": 481,
+        "t": 1794222017.7871091,
+        "layers": 1,
+        "gps": 484,
+        "secondary": 0,
+        "error": null,
+        "cityReady": true,
+        "cityError": null
+      },
+      "scenarios": [
+        {
+          "frame": 531,
+          "t": 1794222348.9577715,
+          "layers": 1,
+          "gps": 477,
+          "secondary": 0,
+          "error": null,
+          "cityReady": true,
+          "cityError": null
+        },
+        {
+          "frame": 546,
+          "t": 1794222649.7037282,
+          "layers": 1,
+          "gps": 473,
+          "secondary": 0,
+          "error": null,
+          "cityReady": true,
+          "cityError": null
+        }
+      ],
+      "console_errors": {
+        "entries": [],
+        "cursor": 80,
+        "session": "fde5a035ea7344b087add22316afc43d",
+        "returned": 0,
+        "dropped": false,
+        "reset": false,
+        "counts": {
+          "error": 0,
+          "warn": 0,
+          "log": 3
+        },
+        "groundTruth": {
+          "sampledUtc": "2026-11-18T17:39:29.494609Z",
+          "ageMs": 141,
+          "compilationFailed": false,
+          "compiling": false,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "consoleLogs": 3,
+          "seeded": true
+        }
+      },
+      "capture": {
+        "width": 1280,
+        "height": 720,
+        "encoding": "png",
+        "bytes": 1122751,
+        "source": "camera:Main Camera",
+        "savedPath": "local-camera-capture/BusReplayCityIncident.png"
+      }
+    }
+  ],
+  "limits": [
+    "Camera images exclude overlay UI.",
+    "No manual clicking of panels or focused-window FPS benchmark performed.",
+    "No claim of traffic realism from replay alone."
+  ]
+}

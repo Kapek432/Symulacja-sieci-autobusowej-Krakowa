@@ -39,6 +39,28 @@ Zasady:
 
 
 
+## 2026-11-18 - końcowe paczki i sceny Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) odśwież sceny Unity końcowymi danymi TEST`.
+
+Zrobione:
+- Przygotowano paczki miasta, 179, incydentu, Areny i rezerwy na pierwszej zwykłej roboczej dobie TEST 9.11 i pierwszym seedzie 60101. Miasto: 155 linii, 10 280 kursów, 573 obiegi; osobny plan zdarzeń zachowuje te same godziny rozkładowe. [Instrukcja i zakres](unity/UNITY_FINAL.md).
+- Zapisano ścieżki i opisy w dziewięciu istniejących scenach. Miasto odtwarza zapisane zdarzenia TEST do 1e-6 s; Arena i rezerwa odtwarzają własne końcowe metryki. Dalsza jazda rezerwy jest jawnie oznaczoną ilustracją według planu.
+- Dodano manifesty danych i [dowody kontroli](benchmarks/final-v1/unity-runtime-check.json). Uzupełniono identyfikator pary wymagany przy zmianie scenariusza, z regresją odtwarzającą brak przed poprawką.
+
+Decyzje:
+- Data i seed są pierwszymi według protokołu, bez wyboru najlepszego obrazu względem GPS. Przykład jednej replikacji nie zastępuje średniej prognozy z 30 powtórzeń.
+- Kontrola w trwałej sesji bez okna obejmuje ruch, warstwy, warianty, gotowość mapy i konsolę. Obrazy kamery nie obejmują paneli UI; nie wykonano ręcznego klikania ani pomiaru FPS aktywnego okna.
+
+Sprawdzone:
+- 1050 testów Python i 255 testów EditMode zaliczonych; Ruff i formatowanie poprawne. Sześć scen w Play po pełnym wczytaniu mapy: widoczne autobusy, rosnące klatki i zegar, wszystkie warianty, zero błędów konsoli. Obejrzano obrazy kamery 179, Areny, miasta i terminalu.
+- Zachowano dokładną treść trzech wcześniejszych lokalnych materiałów/fontu. Dane pozostają poza Git. Kompilacja istniejącego sprawozdania przez edytor oraz Tectonic poprawna.
+
+Otwarte / dalej:
+- Końcowy przegląd zmian; pełny audyt liczników/postojów na nowej dobie i pojedyncze polecenie odtwarzania całego archiwum pozostają osobnymi punktami szerszego planu zamrożenia. Literatura i redakcja raportu nadal do uzupełnienia.
+
+
 ## 2026-11-18 - końcowe wyniki w sprawozdaniu i materiale na spotkanie
 
 **Kto:** Kacper Lipiec

@@ -31,7 +31,7 @@ Najpierw uśredniamy prognozy każdego przyjazdu, następnie liczymy MAE i RMSE 
 Medianę i 90. percentyl bezwzględnego odchylenia od rozkładu liczymy oddzielnie dla GPS i DES. Przykładowo 90. percentyl równy 600 s oznacza, że około 90\% przyjazdów odbiegało od rozkładu o najwyżej 10 min. Zestawienie tych wartości pokazuje, czy model odtwarza skalę odchyleń od planu. MAE opisuje zgodność czasów tych samych przyjazdów.
 
 \subsection{Wizualizacja i odtwarzanie przebiegów w Unity}
-Unity odtwarza wcześniej zapisane trajektorie. W scenie porównawczej warstwy GPS i DES używają tego samego zegara i tej samej mapy. Koła oznaczają obserwacje GPS, a romby pojazdy symulowane. W obu warstwach licznik obejmuje dostępne w danej chwili pozycje na mapie, w tym pojazdy na postoju. Porównanie na mapie pomaga obejrzeć przebieg ruchu. Do oceny dokładności używamy czasów przyjazdów dla tych samych kursów i przystanków.
+Unity odtwarza wcześniej zapisane trajektorie. Główne sceny prezentują 9 listopada 2026 r. i seed 60101, pierwszą replikację pierwszej zwykłej doby roboczej TEST. Scena miasta obejmuje 155 linii, 10\,280 kursów i 573 obiegi. Ten przykład nie jest średnią prognozą używaną w tabelach błędów. W scenie porównawczej warstwy GPS i DES używają tego samego zegara i tej samej mapy. Koła oznaczają obserwacje GPS, a romby pojazdy symulowane. W obu warstwach licznik obejmuje dostępne w danej chwili pozycje na mapie, w tym pojazdy na postoju. Porównanie na mapie pomaga obejrzeć przebieg ruchu. Do oceny dokładności używamy czasów przyjazdów dla tych samych kursów i przystanków.
 
 \section{Projekt eksperymentów}
 

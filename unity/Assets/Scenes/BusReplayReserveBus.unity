@@ -384,23 +384,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 322a7a06d1252ef40bfed8d362931f00, type: 3}
   m_Name:
   m_EditorClassIdentifier: BusReplay::BusReplay.ReplayApp
-  networkFile: m6_reserve_bus/network.json
-  positionsFile: m6_reserve_bus/control.jsonl
+  networkFile: final_v1_reserve/network.json
+  positionsFile: final_v1_reserve/control.jsonl
   comparisonFile:
   scenarios:
   - name: Bez rezerwy
-    file: m6_reserve_bus/control.jsonl
-    description: "Zakłócenie na odcinku Muzeum Narodowe - Jubilat. Żaden dodatkowy autobus nie odjeżdża z pętli."
-  - name: Rezerwa na linię 300
-    file: m6_reserve_bus/delay.jsonl
-    description: "Odjazd rezerwy o 17:02. Wybrano linię z największym prognozowanym opóźnieniem."
-  - name: Rezerwa na linię 124
-    file: m6_reserve_bus/gap.jsonl
-    description: "Odjazd rezerwy o 17:02. Wybrano linię z najdłuższą prognozowaną przerwą."
-  sceneNotice: "Autobus rezerwowy | Os. Podwawelskie"
-  reserveDemoFile: m6_reserve_bus/departures.json
+    file: final_v1_reserve/control.jsonl
+    description:
+  - name: "Najwi\u0119ksze op\xF3\u017Anienie"
+    file: final_v1_reserve/delay.jsonl
+    description:
+  - name: "Najd\u0142u\u017Csza przerwa"
+    file: final_v1_reserve/gap.jsonl
+    description:
+  sceneNotice: "9 listopada 2026 r. - decyzja 17:00, reakcja 2 min. Ocena dotyczy odjazdu z p\u0119tli; dalsza jazda rezerwy jest planow\u0105 ilustracj\u0105."
+  reserveDemoFile: final_v1_reserve/departures.json
+  presentationMode: 0
+  focusNetworkOnStart: 0
+  useGenericStopPoles: 0
+  reviewRoute: {fileID: 0}
   speed: 10
   busDisplayScale: 1
+  busPrefab: {fileID: 0}
+  busModels: []
   loadTerrain: 1
   loadCity: 1
   cityFile: city_krakow/city.json

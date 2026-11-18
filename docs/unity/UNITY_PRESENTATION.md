@@ -1,5 +1,7 @@
 # Sceny Unity, kadry i zaznaczenie autobusu
 
+Aktualne pakiety i pochodzenie końcowych przebiegów opisuje [Unity po zamrożeniu](UNITY_FINAL.md). Główne sceny używają 9 listopada 2026 r. i pierwszej replikacji końcowego TEST. Starsze pomiary oraz instrukcje niżej mają własne daty i zakres.
+
 ## Sceny do pokazu
 
 W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki odtwarzania i mapy przygotuj zgodnie z podlinkowanymi instrukcjami.
@@ -16,7 +18,7 @@ W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki
 - `BusReplay` - podstawowe odtwarzanie bez terenu. [Dane replayu](EXPORT_UNITY.md)
 - `BusReplayTerrain` i `BusReplayCity` - odtwarzanie GPS z terenem i warstwami mapy na małym wycinku albo w całym Krakowie. [Wycinek](UNITY_TERRAIN.md) · [Całe miasto](UNITY_CITY.md)
 - `BusReplayDes179` - sam DES linii 179. [Dane replayu](EXPORT_UNITY.md)
-- `BusReplayComparison179Calibrated` - GPS z 26.10 i DES po ponownym dopasowaniu, z czekaniem na początku kursu. [Dane i uruchomienie](UNITY_COMPARISON.md#pokaz-po-ponownym-dopasowaniu---12112026)
+- `BusReplayComparison179Calibrated` - drugie wejście do końcowego porównania GPS i DES 179 z 9.11. [Dane i uruchomienie](UNITY_COMPARISON.md#pokaz-po-ponownym-dopasowaniu---12112026)
 - `BusReplayMixedFleetDemo` - demonstracja wariantów autobusów i wyposażenia przystanków. [Modele i uruchomienie](UNITY_MODEL_VARIANTS.md)
 
 ## Sterowanie
