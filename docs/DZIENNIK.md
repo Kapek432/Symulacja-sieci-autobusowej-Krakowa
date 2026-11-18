@@ -32,6 +32,24 @@ Zasady:
 ---
 
 
+## 2026-11-18 - fotogrametryczny widok MSIP w pokazie Unity
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) dodaj fotogrametryczny widok MSIP do pokazu Unity`.
+
+Zrobione:
+- Dodano panoramę oraz zbliżenie okolic Muzeum Narodowego z działającej sceny MSIP do sprawozdania i filmu.
+- Podano źródło modelu i datę demonstracyjnego replayu DES.
+
+Sprawdzone:
+- Sprawdzono kadry, kompilację dokumentu i odczyt zaktualizowanego filmu.
+
+Otwarte / dalej:
+- Przekazanie PDF i filmu z materiałami projektu.
+
+
+
 ## 2026-11-18 - pokaz interfejsu i scen Unity
 
 **Kto:** Kacper Lipiec

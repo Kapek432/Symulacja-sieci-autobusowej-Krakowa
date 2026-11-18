@@ -132,4 +132,4 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [x] Uzupełnić abstrakt, kontekst literaturowy z [dowodami źródłowymi](../raport/ZRODLA_I_DOWODY.md), rzeczywiste ustawienia zasobów, audyt Unity i wyprowadzenia w dodatku. Niewykonane badania opisano jako dalszą pracę; pozostaje końcowy przegląd autorów.
 
-- [x] Pokazać interfejs Unity w sprawozdaniu i dołączyć film z działającymi scenami. Siedem zrzutów w rozdziale realizacji praktycznej oraz plik `unity-demo.mp4` w lokalnym komplecie materiałów.
+- [x] Pokazać interfejs Unity w sprawozdaniu i dołączyć film z działającymi scenami. Zrzuty w rozdziale realizacji praktycznej, w tym panorama i zbliżenie modelu MSIP, oraz plik `unity-demo.mp4` w lokalnym komplecie materiałów.
