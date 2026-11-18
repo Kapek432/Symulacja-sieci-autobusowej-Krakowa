@@ -3,14 +3,14 @@
 Model obejmuje kursy, pojazdy, przystanki i skierowane odcinki między kolejnymi przystankami. Zaplanowany obieg określa, które kursy wykonuje dany pojazd. Sieć dla każdej doby tworzymy z obowiązującego rozkładu. Stan kursu opisujemy opóźnieniem względem rozkładu. Zdarzenie identyfikujemy przez dobę obsługi, kurs i pozycję przystanku w kursie.
 
 \subsection{Zdarzenia i skala czasowa}
-\emph{Do uzupełnienia.}
+Czas liczymy w sekundach względem początku doby obsługi, dopuszczając zdarzenia po północy. Zdarzenia przyjazdu i odjazdu zachowują kolejność przystanków. Czas jazdy odcinka ma minimum 1 s; jest to ograniczenie czasu jazdy, nie minimalnego opóźnienia.
 
 \subsection{Wejścia i wyniki symulacji}
 Wejściem jest plan jednej doby obsługi, parametry modelu i ziarno losowania. Plan wskazuje czasy, kolejność przystanków i następstwo kursów w obiegu. Z symulacji otrzymujemy czasy przyjazdu i odjazdu dla kolejnych przystanków. Zestawiamy je z GPS przy walidacji lub z innym przebiegiem symulacji przy ocenie zakłóceń.
 
 \section{Przyrosty opóźnienia}
 \subsection{Dryf, efekt dnia i składniki losowe}
-\emph{Do aktualizacji: wskazać, które wyniki dotyczą podstawowej wersji modelu, a które wersji z ograniczeniami chronologii.}
+Wszystkie końcowe przebiegi DES zachowują chronologię przejazdu i oczekiwanie na rozkład na początku kursu. Liczba stopni swobody szumu wynosi co najmniej pięć. Dodatni ogon rozkładu pozostaje nieograniczony; nie obcinamy dużych losowań.
 
 Na odcinku opóźnienie zmienia się o dryf zależny od linii, okresu doby i zaplanowanego czasu jazdy, efekt dnia $e_d$, wspólne zakłócenie $u_{s,w}$ oraz szum indywidualny $\eta$. Efekt dnia jest losowany raz na dobę, a pole $u$ jest wspólne dla pojazdów przejeżdżających ten sam skierowany odcinek w danym oknie. Jego zależność czasowa ma postać stacjonarnego AR(1). Szum indywidualny ma rozkład Studenta ze skalą i liczbą stopni swobody określonymi przez parametry lokalne. Przy bazowym $\gamma=0$ przyrost ma postać
 \[
@@ -27,10 +27,10 @@ Dla opóźnienia końca poprzedniego kursu $D$, zaplanowanego postoju $L$, wymag
 \[
  D_{\mathrm{odj}}=\max(0,D+L_{\min}-L,\delta).
 \]
-Zero w maksimum oznacza, że każdy kurs rozpoczyna się najwcześniej o godzinie rozkładowej. Ograniczenie obejmuje również początki obiegów i kursy z warunkiem brzegowym. Nie wprowadzamy dodatkowego czekania do rozkładu na przystankach pośrednich. Kolejność kursów i zaplanowany postój między nimi odczytujemy z pełnego rozkładu jazdy. Wymagany postój jest większą z dwóch wartości: minimum obrotu linii i pełnego planowego postoju początkowego. Zapewnia to dostępność pojazdu i zachowanie tego postoju we wszystkich silnikach. Wyniki po nowym dopasowaniu odróżniamy od historycznych przebiegów bez ograniczenia zerem.
+Zero w maksimum oznacza, że każdy kurs rozpoczyna się najwcześniej o godzinie rozkładowej. Ograniczenie obejmuje również początki obiegów i kursy z warunkiem brzegowym. Nie wprowadzamy dodatkowego czekania do rozkładu na przystankach pośrednich. Kolejność kursów i zaplanowany postój między nimi odczytujemy z pełnego rozkładu jazdy. Wymagany postój jest większą z dwóch wartości: minimum obrotu linii i pełnego planowego postoju początkowego. Zapewnia to dostępność pojazdu i zachowanie tego postoju we wszystkich silnikach.
 
 \subsection{Warunki brzegowe}
-Jeśli poprzedni kurs leży poza zakresem symulacji, potrzebujemy opóźnienia na jego końcu. W ocenie bezwarunkowej losujemy je z obserwacji z dni kalibracyjnych. Składniki losowe generujemy dla całej sieci przed wyborem symulowanego zakresu, dzięki czemu porównywane warianty korzystają z tych samych losowań.
+W głównej ocenie symulujemy pełną sieć i całe obiegi. Początek obiegu korzysta z losowej poprawki modelu; nie podajemy opóźnienia z GPS ocenianej doby. W osobnym badaniu sześciu linii transferowanych poprzednik spoza zakresu korzysta z zamrożonego banku opóźnień z CALIB. Składniki losowe generujemy dla całej sieci przed wyborem symulowanego zakresu, dzięki czemu porównywane warianty korzystają z tych samych losowań.
 
 \section{Interakcje i hierarchia parametrów}
 \subsection{Sprzężenie od odstępu między pojazdami}
@@ -40,4 +40,4 @@ Parametr $\gamma$ opisuje wpływ odchylenia od planowanego odstępu między auto
 Zestaw parametrów zapisujemy w rejestrze. Przy uruchomieniu symulacji rejestr określa, które wartości są wspólne dla sieci, które dotyczą grupy linii, a które dopasowano do konkretnej linii. Rozszerzenie kalibracji polega na dodawaniu takich indywidualnych dopasowań. Parametry lokalne mają pierwszeństwo przed grupowymi, a grupowe przed wspólnymi dla całej sieci. Dla linii bez własnego dopasowania stosujemy parametry jej grupy.
 
 \section{Modele odniesienia i warianty uproszczone}
-Sam rozkład przewiduje przyjazd o planowanej godzinie. Model autoregresyjny (AR) uzależnia opóźnienie na następnym przystanku od opóźnienia na poprzednim. Model empiryczny losuje przyrosty opóźnienia z danych kalibracyjnych. Te warianty służą jako punkty odniesienia przy ocenie dokładności przyjazdów. Porównujemy też warianty DES, w których osobno wyłączamy przekazywanie opóźnienia między kursami lub wspólne zakłócenia na odcinkach.
+Sam rozkład przewiduje przyjazd o planowanej godzinie. Model autoregresyjny (AR) wyznacza opóźnienie na następnym przystanku na podstawie poprzedniego opóźnienia generowanego przez ten model. Nie otrzymuje rzeczywistego poprzedniego opóźnienia z TEST. Model empiryczny losuje przyrosty opóźnienia z danych kalibracyjnych. Te warianty służą jako punkty odniesienia przy ocenie dokładności przyjazdów. Porównujemy też warianty DES, w których osobno wyłączamy przekazywanie opóźnienia między kursami lub wspólne zakłócenia na odcinkach.

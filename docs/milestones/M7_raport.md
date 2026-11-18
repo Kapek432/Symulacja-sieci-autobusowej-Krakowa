@@ -119,3 +119,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Ukończyć [audyt chronologii i źródeł GPS](../results/FINAL_AUDYT_CHRONOLOGII.md) na 40 przyjętych dobach, z niepewnością czasu, przecięciem wsparcia CALIB i 18 dowodami źródłowymi. Oddzielna ocena wrażliwości modeli nadal trwa.
 
 - [x] Ukończyć [szczegółowe porównanie sześciu modeli](../results/FINAL_POROWNANIE_SZCZEGOLOWE.md): 160 linii, godziny, kierunki i części kursu, cztery wspólne maski jakości oraz bootstrap dni. Osiem dób odtwarza główny TEST; 1047 testów zaliczonych.
+
+- [x] Zastąpić pilotażowe liczby w sprawozdaniu i istniejącym materiale spotkania końcową serią: [indeks](../results/FINAL_WYNIKI.md), sześć modeli, jakość GPS, mechanizmy i scenariusze. Zachować oddzielne historyczne podróże do Areny i jawne braki. Kompilacja i kontrola PDF wykonane; eksporty Unity pozostają otwarte.

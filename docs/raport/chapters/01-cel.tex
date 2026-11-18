@@ -1,5 +1,5 @@
 \chapter{CEL I ZAKRES PROJEKTU}
-\noindent\textbf{Wersja robocza sprawozdania.} Obecne wyniki, tabele, wykresy i wnioski opierają się głównie na analizach pilotażowych. Po zamrożeniu zestawu danych przeprowadzimy końcową kalibrację i ponownie przeliczymy główne analizy na ustalonych dobach. Przedstawione wartości i wnioski mogą się wtedy zmienić. Niezależnie od końcowego zamrożenia danych rozpoczęliśmy już ponowne dopasowanie DES po wprowadzeniu odjazdu z pierwszego przystanku nie wcześniej niż według rozkładu. Porównania dokładności modeli i przenoszenia opóźnień między kursami uwzględniają już tę korektę i nowe dopasowanie. Wyniki pozostałych scenariuszy DES pozostają historyczne do czasu zakończenia ich przeliczeń.
+\noindent\textbf{Sprawozdanie w trakcie redakcji.} Główne wyniki pochodzą z zamrożonego zestawu danych z granicą doby obsługi 14 listopada 2026 r. Parametry dopasowano na CALIB, wariant wybrano na SELECT, a końcowe porównania wykonano na TEST bez dalszego dopasowania. Historyczne studium planowych podróży do Areny opisujemy osobno. Do uzupełnienia pozostają przegląd literatury, redakcja i wskazane w tekście badania, których nie wykonano w końcowej serii.
 
 \section{Cel projektu}
 Celem projektu jest zbadanie, jak opóźnienia autobusów rozchodzą się w sieci Krakowa, oraz ocena, z jaką dokładnością symulacja zdarzeń dyskretnych odtwarza rzeczywiste przyjazdy, rozkłady opóźnień i zależności między kursami. Model uwzględnia następstwo kursów tego samego pojazdu, zapas czasu na pętli i zakłócenia wspólne dla linii korzystających z tych samych odcinków.
@@ -7,7 +7,7 @@ Celem projektu jest zbadanie, jak opóźnienia autobusów rozchodzą się w siec
 Parametry modelu dopasowujemy do przyjazdów i odjazdów odtworzonych z danych GPS. Dokładność oceniamy na osobnych dniach, porównując symulowane i obserwowane przyjazdy dla tych samych kursów i przystanków. Punktem odniesienia jest rozkład jazdy.
 
 \subsection{Zakres projektu}
-Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalibrację, walidację i wizualizację. Symulację zdarzeń dyskretnych oznaczamy dalej skrótem DES, od angielskiego \emph{discrete-event simulation}. Badanie zaczynamy od sześciu linii korytarza, na których porównujemy modele w szczegółowych przekrojach. Następnie oceniamy DES na całej sieci autobusowej. Osobne studium przypadku dotyczy hipotetycznej linii przez Miasteczko Studenckie AGH do TAURON Areny.
+Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalibrację, walidację i wizualizację. Symulację zdarzeń dyskretnych oznaczamy dalej skrótem DES, od angielskiego \emph{discrete-event simulation}. Badanie obejmuje pełną sieć autobusową. Sześć wcześniej wybranych linii pokazujemy jako przykłady, a błędy analizujemy także według godziny, kierunku i pozycji przystanku w kursie. Osobne studium przypadku dotyczy hipotetycznej linii przez Miasteczko Studenckie AGH do TAURON Areny.
 
 \subsection{Pytania badawcze}
 \begin{enumerate}
@@ -18,4 +18,4 @@ Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalib
 \end{enumerate}
 
 \section{Oczekiwane rezultaty}
-\emph{Do uzupełnienia.}
+Rezultatem jest odtwarzalny zestaw danych i konfiguracji, model DES, ocena sześciu wariantów prognozowania oraz scenariusze zakłóceń, zmian rozkładu i dodatkowej oferty. Unity służy do oglądania zapisanych przebiegów; ocenę dokładności opieramy na sparowanych przyjazdach.

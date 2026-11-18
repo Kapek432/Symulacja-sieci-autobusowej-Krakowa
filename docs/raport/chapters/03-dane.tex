@@ -20,7 +20,9 @@ Za przybliżony czas przyjazdu przyjmujemy pierwszy raport postoju, a za czas od
 \subsection{Pokrycie, luki i kryteria włączenia obserwacji}
 Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do oceny, jeśli oszacowana niepewność mieści się w przyjętym progu i udało się dopasować je do rozkładu. Postój przed pierwszym odjazdem z pętli może dać wiarygodny czas odjazdu. Ocena przyjazdów zaczyna się od następnego przystanku.
 
-\emph{Do uzupełnienia: progi jakości i liczebności dla końcowego zestawu danych.}
+Próg niepewności czasu wynosi 30 s. Przerwa między raportami przekraczająca 600 s rozdziela epizody. Odrzucamy odchylenia przekraczające 1800 s oraz kursy z niejednoznacznym przypisaniem pojazdu. Zwykłe doby TEST dostarczyły 524\,511 ocenialnych przyjazdów, a doby nietypowe 345\,485.
+
+Dodatkowy audyt pokazał ograniczenie tych filtrów. W zwykłym TEST 90 z 20\,515 par tego samego pojazdu miało odtworzony odjazd następcy wcześniejszy od przyjazdu poprzednika; 87 pozostawało niespójnych po uwzględnieniu niepewności obu czasów. W całych ośmiu dobach było 159 odwróceń. Zmiany etykiet kursu i numeru przystanku w raportach przy terminalu mogą wyznaczać pozorne granice postoju. Niewielki odstęp między raportami nie potwierdza fizycznego odjazdu. Takie przypadki występują również w kalibracji: 625 z 91\,122 par zapisanych we wsparciu funkcji celu, z czego 596 ma rozłączne przedziały niepewności. GPS traktujemy zatem jako rekonstrukcję zdarzeń z kontrolą jakości, a nie bezbłędny pomiar przyjazdu.
 
 \subsection{Parowanie przyjazdów i kolejnych kursów}
 W ocenie dokładności porównujemy przyjazdy dla tej samej doby obsługi, kursu i pozycji przystanku. Do analizy przenoszenia opóźnień najpierw ustalamy kolejność kursów z planowanego obiegu. Następnie łączymy przyjazd na koniec pierwszego kursu z odjazdem następnego i sprawdzamy, czy w obu obserwacjach występuje ten sam pojazd.
@@ -28,23 +30,21 @@ W ocenie dokładności porównujemy przyjazdy dla tej samej doby obsługi, kursu
 Identyfikator kursu z raportu GPS wskazuje kurs w GTFS, a numer pozycji przystanku pozwala odnaleźć jego planowy czas. Ten numer rozróżnia także kolejne wizyty na tym samym przystanku w obrębie jednego kursu. Identyfikator pojazdu pozwala śledzić raporty tego samego autobusu podczas odtwarzania postoju i sprawdzić zgodność pojazdu w parze kolejnych kursów.
 
 \section{Podział eksperymentu}
-Dni kalibracyjne służą do doboru parametrów. Na osobnych dobach oceniamy błędy symulacji bez dalszego dopasowania. Badanie korytarza obejmuje linie 124, 144, 169, 173, 174 i 179, a porównanie całej sieci wykorzystuje pięć późniejszych dni roboczych. Oddzielnie sprawdzamy, jak model radzi sobie na liniach, dla których w momencie sporządzania prognozy miał wyłącznie parametry wspólne i grupowe.
+Podział chronologiczny utrwalono przed końcową oceną. CALIB służy dopasowaniu parametrów, SELECT wyborowi wariantu, a TEST jego ocenie. Osobno oznaczamy doby nietypowe. Nie wykorzystujemy pomiarów z ocenianego dnia do inicjalizacji opóźnień ani poprawiania prognozy.
 
 \subsection{Kalibracja i walidacja czasowa}
-\emph{Do uzupełnienia: daty kalibracji i walidacji czasowej, liczba ocenianych linii i przyjazdów po kontroli jakości oraz liczba obserwacji końca kursu użytych do wyznaczenia warunków brzegowych.}
+CALIB obejmuje 19 zwykłych dób od 5 do 24 października 2026 r., bez wykluczonej doby 23 października. SELECT obejmuje dziewięć zwykłych dób: 26--30 października oraz 3--6 listopada. Zgodnie z protokołem wybraliśmy pełny DES na podstawie średniego dobowego RMSE średniej prognozy. Parametry i wybór utrwalono przed TEST.
 
 \subsection{Weekendy i ocena na późniejszych danych}
-\emph{Do uzupełnienia: daty i liczba dób weekendowych oraz późniejszych dób objętych oceną, z osobnym wskazaniem dni specjalnych i wykluczeń z powodu braków danych.}
+Zwykły TEST obejmuje 7, 8, 9, 13 i 14 listopada: dwa dni robocze (9 i 13) i trzy weekendowe. Doby 10--12 listopada są osobną grupą nietypową. Niedziela 25 października należy do osobnej grupy nietypowej CALIB. Manifest rozróżnia również nietypowe doby SELECT. Zbiór został zamknięty przez autorów; ocena nie obejmuje planowanych wcześniej pięciu późniejszych dni roboczych. Doby 4 i 23 października oraz 15 listopada pozostają wykluczone. Krótki TEST nie reprezentuje sezonu ani przeciętnego tygodnia.
 
 \subsection{Linie spoza kalibracji}
-\emph{Do aktualizacji: lista linii i wersja prognoz użytych w końcowej walidacji przestrzennej.}
-
-Na liniach 123, 138, 139, 194, 494 i 704 sprawdzamy, jak model radzi sobie bez parametrów dopasowanych do konkretnej linii. Do porównania wykorzystujemy prognozy zapisane przed kalibracją tych linii, przygotowane z parametrów wspólnych i grupowych.
+Linie 123, 138, 139, 194, 494 i 704 wyłączono jednocześnie podczas uczenia warstw wspólnej i grupowej. Prognozy transferowane zamrożono przed ich indywidualną kalibracją. Oba warianty porównujemy na tym samym zakresie linii i z tym samym bankiem opóźnień poprzedników z CALIB. To osobny eksperyment od pełnosieciowej symulacji całych obiegów.
 
 \section{Dane do studium nowej linii}
 
 \subsection{Rozkłady autobusów i tramwajów}
-Porównanie obejmuje rozkłady autobusów i tramwajów obowiązujące 6, 8 i 14 października 2026 r. Hipotetyczna linia prowadzi z pętli przy Przybyszewskiego przez Miasteczko Studenckie AGH do TAURON Areny przy al. Pokoju. Przebieg obu kierunków przedstawia rys.~\ref{fig:arena-trasa}.
+Historyczne studium planowych podróży, niezależne od końcowej oceny DES, obejmuje rozkłady autobusów i tramwajów obowiązujące 6, 8 i 14 października 2026 r. Hipotetyczna linia prowadzi z pętli przy Przybyszewskiego przez Miasteczko Studenckie AGH do TAURON Areny przy al. Pokoju. Przebieg obu kierunków przedstawia rys.~\ref{fig:arena-trasa}.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{../figures/s6/wybrana-trasa.png}

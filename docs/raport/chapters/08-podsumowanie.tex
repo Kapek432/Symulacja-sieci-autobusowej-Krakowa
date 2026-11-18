@@ -1,27 +1,22 @@
 \chapter{PODSUMOWANIE}
 \section{Zrealizowany zakres projektu}
-Opracowaliśmy metodę przygotowania danych, symulacji, kalibracji i oceny. Zachowaliśmy osobne zbiory do kalibracji i walidacji oraz prognozy dla linii ocenianych przed ich indywidualną kalibracją. Symulacja obejmuje korytarz i pełną sieć rozkładową. Dla każdej linii zapisujemy, z których parametrów korzysta model.
+Przygotowaliśmy archiwum własnych pomiarów GTFS-RT, rekonstrukcję zdarzeń, model DES i odtwarzalne porównania. Oddzieliliśmy CALIB, SELECT i TEST. Zaakceptowaliśmy 155 modeli indywidualnych, porównaliśmy sześć wariantów prognoz na wspólnych przyjazdach oraz przeprowadziliśmy scenariusze z kontrolą i wspólnymi losowaniami. Unity służy do oglądania zapisanych trajektorii.
 
 \section{Odpowiedzi na pytania badawcze}
-
 \subsection{Przenoszenie opóźnienia na kolejny kurs}
-W trzech dobach GPS, gdy autobus przyjechał od 5 do mniej niż 10 min po czasie, następny kurs ruszał co najmniej 2 min po czasie w 26,2\% par z planowaną przerwą od 5 do mniej niż 10 min i w 3,9\% par z przerwą co najmniej 15 min. Po wyłączeniu linii 704 oba odsetki się utrzymały. Wynik opisuje zależność w istniejącym rozkładzie. Skutek wydłużenia konkretnej przerwy wymaga osobnego porównania scenariuszy.
+Po kontroli chronologii, przy spóźnieniu poprzednika co najmniej 10 min, następny odjazd jest spóźniony o co najmniej 2 min w 94,6\% par z przerwą 5--10 min, 29,3\% z przerwą 10--15 min i 7,8\% z przerwą co najmniej 15 min. Są to zależności obserwacyjne, wrażliwe na skład linii i jakość rekonstrukcji. Nie wyznaczają samego skutku zmiany rozkładu.
 
 \subsection{Dokładność DES}
-\emph{Wnioski wstępne. Podsumowanie trzeba zaktualizować po końcowym porównaniu modeli.}
-
-Po ponownym dopasowaniu z czekaniem na początku kursów pełny DES miał MAE 312,3 s, a rozkład 312,4 s na tych samych 704\,844 obserwacjach na 151 liniach (podrozdział~\ref{sec:porownanie-z-rozkladem}). Najniższy MAE uzyskał DES bez wspólnych zakłóceń: 298,7 s, o 13,8 s mniej niż rozkład. AR był najbliżej GPS pod względem skali dużych odchyleń od planu. Wynik dotyczy pięciu odłożonych dób; nie gwarantuje podobnej dokładności w innych okresach.
-
-Na sześciu liniach korytarza pełny DES miał niższy RMSE niż rozkład na pięciu liniach. Spośród wszystkich wariantów model autoregresyjny wypadał najlepiej na pięciu liniach, a pełny DES na linii 179.
+Na 524\,511 przyjazdach pięciu zwykłych dób średni dobowy RMSE pełnego DES wynosi 205,12 s, a rozkładu 209,76 s. MAE wynosi odpowiednio 136,58 i 132,79 s. Przedział różnicy RMSE obejmuje zero. Pełny DES nie jest jednoznacznie dokładniejszy od rozkładu, a wynik zależy od rodzaju dnia, linii i godziny. Rozkład losowych opóźnień pozostaje zbyt szeroki w porównaniu z GPS.
 
 \subsection{Znaczenie obiegów i wspólnych zakłóceń}
-Zachowanie obiegów przybliżyło częstość opóźnionych odjazdów do GPS, szczególnie przy krótkiej przerwie między kursami. W osobnym porównaniu wyłączenie wspólnego składnika czasu jazdy obniżyło średni błąd korelacji względem GPS w zestawieniu czterech par linii i zmniejszyło błąd czasów przyjazdu w całej sieci. Po nowym dopasowaniu wariant bez wspólnych zakłóceń miał niższy średni błąd korelacji w każdej z czterech ocenionych par.
+Najniższy średni dobowy RMSE ma wariant z rozciętymi obiegami: 192,39 s. Bez wspólnych zakłóceń wynosi 200,21 s. Na wspólnych odcinkach pełny model generuje zbyt silną korelację także po kontroli poziomów odcinka. Mechanizmy są przydatne do opisu propagacji, lecz ich obecna parametryzacja nie poprawia wszystkich miar zgodności z GPS.
 
 \subsection{Podatność sieci i zasięg zakłóceń}
-Skutki pośrednie rosły wraz z dodatkowym czasem jazdy, a ich skala zależała od odcinka i rozkładu. Dwa odcinki z jednakową liczbą bezpośrednio objętych kursów nadal różniły się liczbą pośrednio opóźnionych kursów w rozszerzonym eksperymencie. Wskaźnik z obiegów był bliżej rankingu DES dla zakłócenia o 10 min. Przy 2 i 5 min przypisał wszystkim odcinkom tę samą ocenę.
+Przy dawce 5 min Muzeum Narodowe - Jubilat powoduje średnio 12,2 dalszego opóźnionego kursu na powtórzenie i dobę. Dwa odcinki z taką samą liczbą bezpośrednich przejazdów dają różne skutki pośrednie. Zasięg zależy od obiegów, przerw, doby i dawki. Ranking zapasu rozróżnia lokalizacje dopiero przy największej badanej dawce. Wyniki opisują scenariusze w modelu, bez potwierdzenia rzeczywistym incydentem.
 
 \section{Wnioski ze studium przypadku}
-W badanej relacji Klub Studio - Arena nowa linia co 15 min skracała planową podróż częściej niż dodatkowe kursy 139 i 124 przy podobnym wykorzystaniu pojazdów. Dla obu ofert mediana zmiany względem obowiązującego rozkładu wyniosła zero. O korzyści z nowej linii decydowały miejsce i godzina rozpoczęcia podróży.
+Historyczne porównanie Studio - Arena pokazuje korzyść nowej linii tylko dla części godzin wyjścia: skrócenie 339 z 864 planowych podróży, przy medianie zmiany zero. W końcowym DES nowa linia co 15 min wymaga średnio 82,4 pojazdogodziny na dobę i siedmiu pojazdów w szczycie. Na wspólnych fragmentach obniża miarę oczekiwania względem kontroli i dopasowanego wzmocnienia. Nie jest to prognoza popytu ani efektu dla wszystkich podróży mieszkańców.
 
 \section{Dalsze prace}
-Pozostaje walidacja linii 195, 301 i 610 na nowych pełnych dobach oraz zestawienie wyników z literaturą. Porównanie symulowanych skutków z rzeczywistym zakłóceniem wymaga udokumentowanego incydentu i odpowiedniego pokrycia GPS.
+Najważniejsze kierunki to poprawa rekonstrukcji granic postojów i osobna wersja kalibracji, identyfikacja wspólnych zakłóceń, ocena niepewności parametrów oraz dłuższy niezależny okres testowy. Do uzupełnienia pozostają przegląd literatury, walidacja odstępów i ewentualne porównanie z udokumentowanym incydentem. Bieżący TEST zachowujemy bez dostrajania na podstawie jego wyników.

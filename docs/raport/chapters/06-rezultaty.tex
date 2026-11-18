@@ -1,246 +1,197 @@
 \chapter{REZULTATY SYMULACJI}
-Najpierw pokazujemy, co w danych GPS dzieje się z opóźnieniem między dwoma kursami tego samego autobusu. Potem sprawdzamy dokładność DES na korytarzu i w całej sieci oraz oceniamy rolę poszczególnych mechanizmów modelu. Na końcu przedstawiamy dwa zastosowania: symulację zakłóceń i porównanie planowych podróży po dodaniu linii do Areny.
+Wyniki obejmują zamrożone dane i parametry. Najpierw opisujemy zależności widoczne w GPS, następnie dokładność sześciu modeli i rolę mechanizmów DES. Scenariusze dotyczą pięciu zwykłych dób TEST: 7, 8, 9, 13 i 14 listopada 2026 r., po 30 sparowanych powtórzeń. Historyczne porównanie planowych podróży do Areny pozostaje odrębnym studium, z jawnym okresem i innymi miarami.
 
 \section{Przenoszenie opóźnień między kursami w danych GPS}
-
 \subsection{Zależność od zapasu na pętli}
-W danych GPS z 6, 8 i 14 października 2026 r. znaleźliśmy 16\,289 par kolejnych kursów ze zgodnym identyfikatorem pojazdu na końcu pierwszego i na początku drugiego kursu. Planowaną przerwę obliczyliśmy jako różnicę między rozkładowym odjazdem drugiego kursu a rozkładowym przyjazdem pierwszego na ostatni przystanek.
+Na zwykłym TEST znaleźliśmy 20\,515 par kolejnych kursów ze zgodnym pojazdem i dwoma ocenialnymi końcami. Stanowi to około 56\% planowych połączeń między kursami. W 90 parach odtworzony odjazd następcy poprzedza przyjazd poprzednika; po ich odłożeniu zostaje 20\,425 par. Odtworzona kolejność jest dodatkowym warunkiem jakości, a nie wynikiem działania modelu.
 
-Na rys.~\ref{fig:zapas-gps} oś pozioma pokazuje długość tej przerwy, a kolory oznaczają, z jakim opóźnieniem autobus zakończył poprzedni kurs. Wysokość słupka to odsetek par, w których kolejny kurs ruszył co najmniej 2 min po czasie. Nad słupkami podajemy odsetki z dokładnością do 0,1 punktu procentowego. Tabela pod wykresem podaje liczbę wszystkich par w każdej grupie. Wiersze odpowiadają opóźnieniu poprzedniego przyjazdu, a kolumny długości planowanej przerwy.
-
-Gdy autobus przyjechał 5 do mniej niż 10 min po czasie, przy przerwie od 5 do mniej niż 10 min odsetek opóźnionych odjazdów wyniósł 26,2\% (158 z 603). Przy przerwie co najmniej 15 min było to 3,9\% (79 z 2023). W poszczególnych dobach wartości mieściły się odpowiednio w zakresach 21,2--30,7\% i 2,7--5,2\%. Rysunek~\ref{fig:zapas-gps} pokazuje też, że przy przyjeździe opóźnionym o co najmniej 10 min odsetek opóźnionych odjazdów po przerwie wynoszącej co najmniej kwadrans wyniósł 14,4\%.
+Dla poprzedniego przyjazdu spóźnionego co najmniej 10 min odsetek następnych odjazdów spóźnionych o co najmniej 2 min wynosi 94,6\% przy przerwie od 5 do mniej niż 10 min (148 par), 29,3\% przy przerwie od 10 do mniej niż 15 min (460 par) i 7,8\% przy przerwie co najmniej 15 min (2014 par). Dłuższa przerwa wiąże się z rzadszym późnym odjazdem, ale różnice składu linii i pór dnia uniemożliwiają interpretację tych odsetków jako skutku samego wydłużenia postoju.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/loop-propagation/zapas-gps.png}
-\caption{Odsetek kolejnych kursów z opóźnieniem odjazdu co najmniej 2 min według planowanej przerwy i opóźnienia poprzedniego przyjazdu. Dane GPS z 6, 8 i 14 października 2026 r.}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/gps-propagation-test.png}
+\caption{Odsetki późnych odjazdów i liczebności w pierwotnej próbie TEST porównywalnej z CALIB. Wykres obejmuje 90 niespójnych par; podane w tekście wyniki po kontroli chronologii dotyczą osobnego podzbioru.}
 \label{fig:zapas-gps}
 \end{figure}
 
 \subsection{Sprawdzenie wyniku bez linii 704}
-Par z linią 704 było 549 na 16\,289, czyli 3,4\% całej próby. W grupie z planowaną przerwą krótszą niż 5 min było ich jednak 527 na 1129, czyli prawie połowa. Sprawdziliśmy więc, jak bardzo wynik dla krótkich przerw zależy od tej jednej linii. W głównym zestawieniu zachowaliśmy wszystkie pary. W dodatkowym przeliczeniu odłożyliśmy pary, w których którykolwiek z dwóch kursów należał do linii 704. Zostało 15\,740 par.
-
-Wyniki dla przyjazdów spóźnionych od 5 do mniej niż 10 min przy przerwach od 5 min wzwyż pozostały takie same. Różnicę widać przy najkrótszych przerwach. Gdy przyjazd był opóźniony o mniej niż 5 min, a przerwa trwała według rozkładu mniej niż 5 min, odsetek spóźnionych odjazdów zmalał z 50,3\% do 31,1\%. W tej grupie po wyłączeniu linii 704 zostało 570 z 925 par.
+Kontrolę zaplanowano ze względu na duży udział linii 704 w krótkich przerwach CALIB. Z pierwotnej próby TEST usuwamy parę, gdy którykolwiek kurs należy do tej linii. Pozostaje 19\,987 par. Przy przerwie poniżej 5 min i poprzednim spóźnieniu poniżej 5 min odsetek późnych odjazdów zmienia się z 47,0\% (1313 par) na 31,2\% (847 par). Zależność najkrótszych przerw silnie zależy więc od składu próby. Wyłączenie jednej linii nie usuwa błędów rekonstrukcji czasów.
 
 \section{Dokładność DES poza kalibracją}
-Na korytarzu porównujemy średnie prognozy DES i prostszych modeli, używając RMSE. W rozszerzonym porównaniu dla całej sieci oceniamy każdy przebieg osobno i podajemy MAE, RMSE oraz skalę dużych odchyleń od rozkładu. Wyniki korytarza i całej sieci dotyczą różnych dób i sposobów liczenia błędu.
-
-
 \subsection{Błąd przyjazdów na korytarzu}
-\emph{Wyniki wstępne. Tabele uwzględniają nowe dopasowanie i czekanie na początku kursu; ponownie ocenimy je po zamrożeniu końcowych danych.}
+Główna ocena obejmuje całą sieć. Sześć dawniej badanych linii pokazujemy jako przykłady tej samej oceny. Tabela podaje RMSE średniej prognozy z 30 replikacji na przyjazdach pięciu zwykłych dób TEST. Tutaj każdy przyjazd ma równą wagę, a niższa wartość oznacza mniejszy błąd. AR przewiduje kolejne opóźnienia na podstawie własnego stanu, bez rzeczywistego opóźnienia z ocenianego dnia. Warianty DES różnią się pojedynczym mechanizmem; parametry pozostają ustalone.
 
-Pierwsza tabela obejmuje trzy dni robocze (6, 8 i 14 października 2026 r.), a druga weekend (10 i 11 października). Wiersz odpowiada jednej linii, a każda kolumna podaje błąd innego wariantu. Rozkład to planowe godziny przyjazdu, AR to model autoregresyjny, a model empiryczny korzysta z przyrostów opóźnień z danych kalibracyjnych. Wszystkie modele oceniliśmy na tych samych obserwacjach GPS w obrębie danej linii i doby.
+\begin{table}[H]
+\centering\small
+\caption{Przykłady RMSE przyjazdów [s]. DES: pełny; bez u: bez wspólnego składnika; bez ob.: rozcięte obiegi.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Linia & Rozkład & DES & Bez u & Bez ob. & AR & Emp. \\
+\midrule
+124 & 176,29 & 157,82 & 155,80 & 157,26 & 150,95 & 263,50 \\
+144 & 274,60 & 211,71 & 209,23 & 209,39 & 198,42 & 325,23 \\
+169 & 217,00 & 265,17 & 253,51 & 240,32 & 224,73 & 232,75 \\
+173 & 262,53 & 165,72 & 164,45 & 165,04 & 203,67 & 249,40 \\
+174 & 361,83 & 296,88 & 293,13 & 294,45 & 275,53 & 362,88 \\
+179 & 227,69 & 188,84 & 183,64 & 185,05 & 218,86 & 251,67 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Wartości w tabelach to RMSE, czyli pierwiastek ze średniej kwadratów błędów przyjazdu, w sekundach. Większe pomyłki mają w tej mierze większą wagę, a niższa wartość oznacza dokładniejsze przyjazdy. Najpierw uśredniliśmy prognozy z powtórzeń dla każdego przyjazdu. Następnie policzyliśmy RMSE osobno dla każdej doby i uśredniliśmy wyniki z równą wagą dla każdej doby.
-
-\input{generated/results.tex}
-
-Model autoregresyjny miał najniższy RMSE na pięciu liniach w dni robocze i na czterech w weekend. Pełny DES wygrał na linii 179 w obu próbach oraz na linii 124 w weekend. Na linii 179 w dni robocze RMSE wyniósł 195,87 s w pełnym DES i 221,88 s w modelu autoregresyjnym. W weekend było to odpowiednio 275,24 s i 306,77 s.
-
-\begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{generated/rmse.png}
-\caption{Wyniki wstępne do aktualizacji. RMSE po uśrednieniu prognoz z powtórzeń symulacji. Punkty pokazują średnie z trzech dni walidacyjnych, a przedziały opisują zmienność w tej próbie.}
-\end{figure}
+Na 160 ocenialnych liniach najniższy RMSE uzyskały: DES bez wspólnych zakłóceń na 39, AR na 38, DES z rozciętymi obiegami na 33, model empiryczny na 22, rozkład na 17 i pełny DES na 11. Nie wystąpiły remisy numeryczne w tolerancji $10^{-6}$ s, lecz na 35 liniach różnica dwóch najniższych błędów nie przekraczała 1 s. Na 135 liniach z co najmniej 200 przyjazdami i trzema dobami odpowiednie liczby wynoszą 36, 31, 26, 20, 13 i 9. Są to opisowe liczby zwycięstw, a nie testy istotności.
 
 \subsection{Zmienność odstępów między kursami}
-Sprawdziliśmy też, czy symulacja odtwarza rozrzut odstępów między autobusami na linii 179. Dla dwóch kolejnych kursów bierzemy różnicę między odstępem ich przyjazdów na ten sam przystanek a odstępem przewidzianym w rozkładzie. Na wykresie oś pozioma oznacza kolejne części trasy, wyznaczone według pozycji przystanków w kursie. Oś pionowa pokazuje odchylenie standardowe błędu odstępu w sekundach. Wartości bliższe krzywej GPS lepiej odtwarzają obserwowany rozrzut.
+W końcowej serii rozdzielamy błąd przyjazdu od regularności oferty. Porównanie odstępów nowej linii znajduje się w studium Areny. Historycznych skanów odstępów linii 179 nie traktujemy jako końcowej oceny po zamrożeniu; pełna walidacja odstępów istniejących linii pozostaje do wykonania.
+
+\subsection{Przenoszenie parametrów na inne linie}
+\label{sec:przenoszenie-linii}
+Sześć linii 123, 138, 139, 194, 494 i 704 wyłączono wspólnie z uczenia warstw wspólnej i grupowej. Porównanie zamrożonego transferu i parametrów lokalnych obejmuje 64\,696 przyjazdów w zwykłym TEST. Oba warianty korzystają z tego samego treningowego banku opóźnień poprzedników. Średni dobowy RMSE wynosi 222,0 s dla transferu, 218,5 s dla dopasowania lokalnego i 201,0 s dla rozkładu. Nie należy porównywać tych wartości wprost z pełnosieciowym przebiegiem, który zachowuje całe obiegi.
+
+Lokalne dopasowanie zmniejszyło łączny RMSE linii względem transferu na trzech z sześciu linii: 123, 139 i 494. Różnica średnich dobowych RMSE wynosi $-3{,}6$ s, z opisowym 95-procentowym przedziałem od $-16{,}3$ do $7{,}9$ s. Wynik nie rozstrzyga jednolitej przewagi dopasowania lokalnego.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{generated/position-179.png}
-\caption{Wyniki wstępne do aktualizacji. Odchylenie standardowe błędu odstępu między kursami w kolejnych częściach trasy linii 179. Wszystkie warianty porównano na tym samym zbiorze obserwacji, a wyniki dla obu kierunków uśredniono w obrębie każdej doby.}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/spatial-comparison.png}
+\caption{RMSE na sześciu wyłączonych liniach przy wspólnych warunkach brzegowych. Każdy punkt linii łączy jej przyjazdy zwykłego TEST.}
 \end{figure}
-
-\subsection{Porównanie z prostszymi modelami}
-\emph{Wynik wstępny. Przewaga jednego modelu może się zmienić po porównaniu na nowych dniach i liniach.}
-
-Model autoregresyjny (AR) uzyskał niższy RMSE na pięciu z sześciu badanych linii. Na linii 179 niższy RMSE uzyskał pełny model DES. Rozkłady opóźnień, duże odchylenia i zależności między kursami oceniamy osobnymi miarami. Przy bazowym $\gamma=0$ wyłączenie interakcji daje ten sam model. Warianty z dodatnimi interakcjami porównano jako osobno skalibrowane modele.
-
-\subsection{Przenoszenie modelu na inne linie}
-\label{sec:przenoszenie-linii}
-Aby sprawdzić, czy DES działa także bez indywidualnego dopasowania danej linii, wyłączyliśmy z kalibracji wspólnej i grupowej linie 123, 138, 139, 194, 494 i 704. Ich prognozy zapisano przed lokalnym dopasowaniem tych linii. Po korekcie początkowych odjazdów oceniliśmy 55\,185 poprawnych przyjazdów z 6, 8 i 14 października. Osobno porównaliśmy prognozy po lokalnym dopasowaniu na dniach treningowych. Oba warianty korzystają z tych samych trzech zamrożonych ziaren i obserwacji GPS. Miara to RMSE średniej prognozy, następnie uśredniony z równą wagą trzech dób.
-
-\begin{table}[H]
-\centering
-\caption{Przenoszenie DES na inne linie po korekcie startów. RMSE średniej prognozy przyjazdu w sekundach.}
-\begin{tabular}{rrrr}
-\toprule
-Linia & Rozkład & DES bez danych linii & DES po dopasowaniu \\
-\midrule
-123 & 254,7 & 276,9 & 273,6 \\
-138 & 345,1 & 297,1 & 367,3 \\
-139 & 395,3 & 308,4 & 268,8 \\
-194 & 415,2 & 332,1 & 310,2 \\
-494 & 393,0 & 341,9 & 299,5 \\
-704 & 488,2 & 378,9 & 434,4 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-DES bez danych ocenianej linii miał niższy błąd niż rozkład na pięciu z sześciu linii, z wyjątkiem 123. Lokalne dopasowanie zmniejszyło błąd na czterech liniach, ale pogorszyło wynik na 138 i 704. Na 139 zmiana wyniosła -39,6 s, z opisowym przedziałem 95\% od -54,0 do -30,7 s. Na 138 było to +70,1 s (59,9 do 84,6), a na 704 +55,5 s (36,3 do 77,7). Dla pozostałych trzech linii przedział zmiany obejmował zero. Przedziały z bootstrapu całych dób opisują tylko tę krótką próbę. Model optymalizuje szerszy zestaw statystyk niż RMSE; ukończony lokalny fit nie gwarantuje dokładniejszych przyjazdów poza treningiem.
 
 \subsection{Dokładność i duże odchylenia w całej sieci}
-\label{sec:porownanie-rejestrow}
-Po poprawieniu reguły początkowego odjazdu ponownie dopasowaliśmy parametry wspólne, grupowe i indywidualne DES. Każdy kurs rusza najwcześniej o godzinie rozkładowej. Na przystankach pośrednich nie dodaliśmy czekania. Kalibracja korzystała wyłącznie z 5, 7, 9, 12 i 13 października 2026 r. Rejestr zawiera 148 indywidualnych dopasowań, obejmujących 99,94\% poprawnych przyjazdów treningowych. Linie bez dostatecznej próby korzystają z nowych parametrów grupowych.
-
-Po poprawce ponownie dopasowaliśmy parametry i przeliczyliśmy wyniki. Poniższe porównania obejmują aktualny model DES, jego ablację oraz modele odniesienia.
-
-\subsection{Porównanie modeli przyjazdów w całej sieci}
 \label{sec:porownanie-z-rozkladem}
-Porównaliśmy te same 704\,844 przyjazdy GPS na 151 liniach z 28--30 października i 3--4 listopada. AR i model empiryczny również dopasowaliśmy wyłącznie na pięciu dniach kalibracyjnych. DES zachowuje obiegi pojazdów i minimum 1 s jazdy na odcinku; wszystkie jego warianty korzystają z tych samych dziesięciu ziaren na dobę. Wariant bez wspólnych zakłóceń wyłącza wyłącznie składnik wspólny dla autobusów na tym samym odcinku, przy tych samych pozostałych parametrach i losowaniach.
-
-Najpierw liczyliśmy błąd bezwzględny i kwadrat błędu dla każdego przyjazdu w każdej replikacji. Uśredniliśmy wyniki po replikacjach, a potem po dobach z wagami równymi liczbie obserwacji. RMSE jest pierwiastkiem z tak obliczonego średniego kwadratu błędu. Ostatnia kolumna tabeli podaje średnią z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu. W tej kolumnie doby mają równe wagi.
+\label{sec:porownanie-rejestrow}
+Chcemy rozdzielić dwa pytania: jak trafnie model przewiduje konkretny przyjazd i czy odtwarza zmienność opóźnień. Pierwsze sprawdzamy na średnich prognozach, a drugie na rozkładzie losowych realizacji. Próba zwykła obejmuje 524\,511 przyjazdów. Każda z pięciu dób ma równą wagę w tabeli. Pełny DES wybrano wcześniej na SELECT; wyniki uproszczeń na TEST służą analizie, bez zmiany wyboru.
 
 \begin{table}[H]
-\centering
-\caption{Wyniki po ponownym dopasowaniu DES z czekaniem na początku kursu. Błąd przyjazdów względem GPS i skala odchyleń od rozkładu w pięciu dobach.}
-\label{tab:blad-przyjazdu-rozklad}
-\begin{tabular}{lrrr}
+\centering\small
+\caption{Błąd średniej prognozy względem GPS, średnia dobowych miar [s].}
+\begin{tabular}{lrr}
 \toprule
-Wariant & MAE [s] & RMSE [s] & 90. percentyl [s] \\
+Wariant & RMSE & MAE \\
 \midrule
-Rozkład & 312,4 & 1355,4 & 0,0 \\
-AR & 324,4 & 1366,0 & 599,9 \\
-Model empiryczny & 389,6 & 1387,7 & 481,3 \\
-Pełny DES & 312,3 & 1353,0 & 456,3 \\
-DES bez wspólnych zakłóceń & 298,7 & 1350,1 & 412,5 \\
-Obserwacje GPS & - & - & 633,4 \\
+DES z rozciętymi obiegami & 192,39 & 125,81 \\
+DES bez wspólnych zakłóceń & 200,21 & 131,67 \\
+Pełny DES & 205,12 & 136,58 \\
+Rozkład & 209,76 & 132,79 \\
+AR & 231,36 & 174,97 \\
+Model empiryczny & 234,87 & 157,03 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Pełny DES miał MAE 312,3 s, a rozkład 312,4 s. Opisowy przedział 95\% różnicy wyniósł od $-12{,}0$ do +13,5 s i obejmuje zero. Najmniejszy MAE uzyskał DES bez wspólnych zakłóceń: 298,7 s, o 13,8 s mniej niż rozkład, z przedziałem różnicy od $-25{,}0$ do $-1{,}5$ s. Przedziały obliczyliśmy przez losowanie całych dób z zachowaniem sparowania wariantów. Opisują pięć badanych dni, bez oceny stabilności sezonowej ani niepewności kalibracji.
+Pełny DES ma RMSE o 4,64 s niższy od rozkładu, ale MAE o 3,79 s wyższy. Bootstrap całych sparowanych dni daje przedział różnicy RMSE od $-24{,}97$ do $24{,}63$ s. Obejmuje zero. Nie ma podstaw do ogólnego stwierdzenia, że pełny DES przewiduje przyjazdy lepiej od rozkładu.
 
-Oba warianty DES zaniżały skalę dużych odchyleń. Najbliżej GPS był AR: średnia z dobowych 90. percentyli wyniosła 599,9 s wobec 633,4 s w obserwacjach. Wyniki dotyczą wybranych dni i mogą się zmienić po zamrożeniu końcowego zestawu danych. Nowe przebiegi pełnego DES i wariantu bez wspólnych zakłóceń nie miały żadnego przedwczesnego odjazdu na początku kursu.
+W dwóch zwykłych dniach roboczych RMSE pełnego DES wynosi 226,37 s wobec 249,10 s rozkładu, a w trzech weekendowych 190,96 s wobec 183,53 s. W osobnej grupie 10--12 listopada oceniono 345\,485 przyjazdów: RMSE 246,94 s dla pełnego DES i 264,30 s rozkładu. Tych grup nie łączymy w reprezentatywny tydzień.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m6/scheduled-refit-models.png}
-\caption{Po lewej średni błąd przyjazdów względem GPS. Po prawej średnia z dobowych 90. percentyli bezwzględnego odchylenia od rozkładu.}
-\label{fig:przyjazdy-a-rozklad}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/test-model-comparison.png}
+\caption{RMSE i MAE średnich prognoz na TEST, z oddzielnymi rodzajami dni.}
 \end{figure}
+
+W rozkładzie realizacji pełnego DES średnia dobowych 90. percentyli bezwzględnego odchylenia wynosi 438,4 s wobec 303,2 s w GPS; 99. percentyli 861,0 s wobec 772,2 s. Przyjazdy ponad 10 min po czasie stanowią 4,0\% wobec 2,2\% w GPS, a ponad minutę przed czasem 12,4\% wobec 0,8\%. Te liczby dotyczą realizacji, nie rozkładu uśrednionej prognozy. Czekanie na rozkład na początku kursu nie zabrania przyjazdu przed czasem na przystanku pośrednim.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/test-delay-distributions.png}
+\caption{Rozkłady odchyleń od rozkładu na wspólnych przyjazdach. Losowe realizacje i średnie prognozy są oceniane oddzielnie.}
+\end{figure}
+
+Przewaga modeli zależy od godziny. Dla przyjazdów planowych w godzinie 16 RMSE pełnego DES wynosi 298,7 s wobec 360,4 s rozkładu; w godzinie 23 odpowiednio 206,0 i 115,1 s. Błąd DES wzrasta od 137,4 s w pierwszej piątej kursu do 288,9 s w ostatniej. Różny skład linii i pokrycie GPS nie pozwalają przypisać tego wzrostu wyłącznie kumulacji opóźnienia.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/test-detailed-errors.png}
+\caption{Błędy według planowej godziny i części sekwencji przystanków. Pokazano komórki z co najmniej 200 przyjazdami i trzema dobami.}
+\end{figure}
+
+Po odłożeniu obu kursów każdej niespójnej pary pozostaje 520\,961 przyjazdów. RMSE pełnego DES zmienia się z 205,12 do 204,95 s, a rozkładu z 209,76 do 209,51 s. Kolejność sześciu modeli się nie zmienia. Jest to kontrola oceny tych samych prognoz. Obecność podobnych przypadków w CALIB oznacza, że nie potwierdziliśmy w ten sposób stabilności parametrów po nowej rekonstrukcji i kalibracji.
 
 \subsection{Walidacja na późniejszych danych}
-Osobną ocenę zaplanowaliśmy dla linii 195, 301 i 610. Ma sprawdzić na nowych danych, jak działa wariant chronologiczny po indywidualnym dopasowaniu tych linii. Doby wybieramy według jakości danych przed obliczeniem błędów. Dni robocze i weekendy oceniamy oddzielnie.
-
-\emph{Do uzupełnienia po zebraniu kompletu dób i przeliczeniu walidacji.}
+Zamknięcie zbioru na 14 listopada zastąpiło wcześniejszy zamiar gromadzenia kolejnych dób. Linie 195, 301 i 610 są objęte końcową oceną w miarę dostępnego GPS, ale nie przedstawiamy jej jako realizacji wcześniejszego protokołu pięciu nowych dni roboczych i dwóch weekendowych. Kolejny niezależny test wymagałby nowego okresu danych.
 
 \section{Wpływ obiegów i wspólnych zakłóceń}
-
 \subsection{Porównanie z wariantem z rozciętymi obiegami}
-W trzech dobach roboczych z badania korytarza (6, 8 i 14 października) na liniach 124, 144, 169, 173, 174 i 179 wybraliśmy 1074 pary, w których GPS wskazywał opóźnienie przyjazdu co najmniej 5 min. Na tych samych parach porównaliśmy odjazdy w GPS oraz w dwóch wariantach DES. W drugim wariancie każdy kurs rozpoczynał nowy łańcuch. Oba warianty symulowały własne czasy przyjazdu. Warunek 5 min służył wyłącznie do wyboru par z danych GPS.
-
-Przy planowanej przerwie krótszej niż 15 min kolejny odjazd był opóźniony o co najmniej 2 min w 28,7\% par w GPS, średnio w 18,0\% par w DES z obiegami i w 3,0\% par po rozcięciu obiegów. Przy przerwie wynoszącej co najmniej 15 min odsetki wyniosły odpowiednio 7,2\%, 8,9\% i 6,5\%. Na rys.~\ref{fig:zapas-gps-des} kreski przy słupkach pokazują najmniejszy i największy odsetek z dziesięciu powtórzeń symulacji dla tych samych par.
-
-\begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/loop-propagation/scheduled-start-v2/zapas-gps-des.png}
-\caption{Opóźnienie kolejnego odjazdu w GPS i dwóch wariantach DES, dla par z przyjazdem spóźnionym o co najmniej 5 min w obserwacjach GPS.}
-\label{fig:zapas-gps-des}
-\end{figure}
+Rozcięcie obiegów oznacza, że każdy kurs rozpoczyna nowy łańcuch. Przy tych samych parametrach i zdarzeniach średni dobowy RMSE spada z 205,12 do 192,39 s. Zachowanie fizycznego następstwa pojazdu jest potrzebne do scenariuszy propagacji, ale w tej konfiguracji nie poprawia błędu średniej prognozy. Nie jest to dowód braku propagacji w rzeczywistych danych. Warunkowego porównania odsetków GPS i DES dla tych samych spóźnionych poprzedników nie powtórzono w końcowej serii.
 
 \paragraph{Korelacja między liniami w całej sieci.}
-\emph{Wynik wstępny. Po rozszerzeniu próby trzeba sprawdzić liczebności oraz różnicę korelacji między wariantami.}
-
-Po ponownym dopasowaniu sprawdziliśmy, czy obiegi powodują podobne zmiany opóźnienia na dwóch liniach, gdy część kursów wykonują te same pojazdy. Porównaliśmy pełny DES z wariantem rozcinającym obiegi na granicach między liniami. Wykonaliśmy 60 przebiegów całej sieci: trzy doby, dwa warianty i dziesięć powtórzeń, łącznie ponad 13 mln zdarzeń. Przy wymaganiu pięciu wspólnych okien dwugodzinnych skończony wynik we wszystkich trzech dobach uzyskaliśmy tylko dla pary 229--310. Pełny DES miał średnią korelację 0,351, wariant rozcięty 0,349, a GPS 0,843. Różnica między wariantami wyniosła 0,0022, z opisowym przedziałem od 0,0005 do 0,0042. Obie konfiguracje słabo odtwarzały obserwowaną zależność, a wpływ rozcięcia był bardzo mały. Trzy dni i jedna para nie pozwalają uogólnić wyniku na sieć.
+Odrębna ocena zależności wynikających wyłącznie ze zmiany linii w obiegu pozostaje do wykonania. Historyczna analiza jednej pary nie stanowi końcowego potwierdzenia tego mechanizmu.
 
 \subsection{Porównanie z wariantem bez wspólnych zakłóceń}
-W pięciu dobach odłożonych do oceny porównaliśmy pełny DES chronologiczny z wariantem, w którym wyzerowaliśmy wspólny składnik czasu jazdy. Zachowaliśmy ten sam rejestr parametrów, rozkład, obiegi i losowania. Przyrost opóźnienia na odcinku pomniejszyliśmy o medianę z danych kalibracyjnych. Następnie obliczyliśmy korelację średnich reszt dwóch linii w tych samych komórkach odcinek i dwugodzinne okno rozkładowe. Do oceny dopuściliśmy 19 zestawień pary linii i doby z co najmniej dziesięcioma wspólnymi komórkami.
+Dla 390 par linii wybranych na CALIB (105 linii) sprawdziliśmy przyrosty opóźnień na wspólnych skierowanych odcinkach w oknach 15-minutowych. W zwykłym TEST średnia korelacja wynosi 0,335 w GPS, 0,754 w pełnym DES i 0,451 bez wspólnego składnika. Średni bezwzględny błąd korelacji wynosi odpowiednio 0,436 i 0,292; różnica 0,144 ma przedział od 0,125 do 0,165.
 
-Po ponownym dopasowaniu z czekaniem na początku kursu średni bezwzględny błąd korelacji względem GPS wyniósł 0,516 dla pełnego DES i 0,418 po wyłączeniu składnika. Różnica wyniosła 0,097, a opisowy 95-procentowy przedział bootstrapowy obejmował wartości od 0,085 do 0,108. Wariant bez wspólnych zakłóceń miał niższy średni błąd dla każdej z czterech par i niższy błąd w 16 z 19 zestawień pary i doby.
+Po odjęciu stałych poziomów odcinka w danej dobie nadmierna korelacja pełnego modelu pozostaje: GPS 0,243, pełny DES 0,726, wariant bez składnika 0,286. W tej próbie wspólny składnik synchronizuje przyrosty zbyt silnie. Kontrola jednakowego składu par zachowuje kierunek wyniku; braki wystarczającego wspólnego wsparcia pozostają jawne w tabelach.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m6/scheduled-refit-shared.png}
-\caption{Korelacje przyrostów opóźnień po odjęciu median kalibracyjnych. Punkty DES oznaczają średnie z dziesięciu replikacji. Liczba $n$ to liczba komórek odcinek i okno, w których odnotowano obie linie.}
-\label{fig:wspolne-zaklocenia}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/shared-correlation-errors.png}
+\caption{Błąd odtwarzania współzmienności na wspólnych odcinkach, w tym kontrola poziomów odcinka i składu par.}
 \end{figure}
-
-Na 704\,844 obserwacjach przyjazdu MAE wyniósł 312,3 s dla pełnego DES i 298,7 s po wyłączeniu składnika. Różnica wyniosła 13,7 s, z opisowym 95-procentowym przedziałem bootstrapowym od 13,1 do 14,3 s. Przedziały wyznaczyliśmy przez losowanie całych indeksów sparowanych replikacji, zachowując zestaw badanych dób.
 
 \section{Podatność sieci na zakłócenia}
-
 \subsection{Liczba pośrednio opóźnionych kursów i czas utrzymywania się skutków}
-W każdym scenariuszu dodaliśmy 5 min jazdy na jednym z sześciu odcinków w oknie 16:30--17:00. Skutki mierzyliśmy względem symulacji z tym samym rozkładem i losowaniami. Kurs liczyliśmy jako dotknięty pośrednio, jeśli sam nie przejeżdżał przez odcinek w badanym oknie, a przez obieg pojazdu co najmniej jeden jego przyjazd nastąpił o 60 s lub więcej później niż w przebiegu kontrolnym.
+Na jednym odcinku naraz dodajemy 2, 5 albo 10 min jazdy przejazdom z planowym odjazdem między 16:30 a 17:00. Kurs przekracza próg skutku, gdy choć jeden przyjazd jest późniejszy o co najmniej 60 s od kontroli z tymi samymi losowaniami. Kursy bezpośrednie przejeżdżają odcinek w oknie, a dalsze przejmują opóźnienie przez obieg. Łącznie oceniono 2700 interwencji.
 
-Po ponownym dopasowaniu z czekaniem na początku kursu największy skutek pośredni w dobie 6 listopada 2026 r. dał odcinek Rondo Grunwaldzkie - Konopnickiej. Średnio na powtórzenie próg 60 s przekroczyło 12,4 dalszego kursu; opisowy przedział 95\% dla średniej wyniósł od 11,3 do 13,6. Dla Muzeum Narodowego - Jubilatu było to 11,2 kursu (10,3--12,3). Zmiana modelu zmieniła więc kolejność lokalizacji względem wcześniejszego wyniku.
+\begin{table}[H]
+\centering\small
+\caption{Średnie liczby kursów na powtórzenie i dobę przy dodaniu 5 min jazdy.}
+\begin{tabular}{lrr}
+\toprule
+Odcinek & Bezpośrednie & Dalsze \\
+\midrule
+Muzeum Narodowe - Jubilat & 26,6 & 12,2 \\
+Rondo Grunwaldzkie - Konopnickiej & 19,2 & 10,8 \\
+Plac Inwalidów - AGH / UR & 19,2 & 5,9 \\
+Rondo Ofiar Katynia - Bronowice SKA & 10,0 & 3,4 \\
+Góra Borkowska - Borek Fałęcki & 9,4 & 2,9 \\
+Nowy Kleparz - Radio Kraków & 13,6 & 2,6 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Odcinki Rondo Grunwaldzkie - Konopnickiej oraz Plac Inwalidów - AGH / UR miały po 24 planowe przejazdy w oknie, ale średnia liczba pośrednio dotkniętych kursów wyniosła odpowiednio 12,4 i 2,3 na powtórzenie. Rysunek~\ref{fig:zaklocenia} pokazuje wszystkie lokalizacje. Ranking zależy także od dalszych obiegów i dostępnych przerw. W 180 porównaniach 192 końce bloków nadal przekraczały próg skutku, a w jednym wariancie skutek sięgnął po północy. Obserwacja kończy się więc czasem przed pełnym wygaszeniem opóźnienia.
-
-\begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m6/scheduled-refit-disruption-map.png}
-\caption{Lokalizacje zakłóceń i średnia liczba pośrednio dotkniętych kursów w symulacji doby 6 listopada 2026 r.}
-\label{fig:zaklocenia}
-\end{figure}
+Przy tej samej liczbie 19,2 bezpośrednio opóźnionego kursu Rondo Grunwaldzkie i Plac Inwalidów powodują średnio 10,8 i 5,9 dalszego kursu ze skutkiem. Sama liczba przejazdów nie określa więc pełnego zasięgu. Ułamkowa liczba oznacza średnią z powtórzeń i dób, nie część pojedynczego kursu.
 
 \subsection{Wrażliwość na wielkość zakłócenia i dobę obsługi}
-Na tych samych sześciu odcinkach wykonaliśmy symulacje dla 30 października oraz 3 i 4 listopada 2026 r. Z wcześniej zweryfikowanych dni roboczych wybraliśmy trzy najnowsze, w których każdy odcinek obsługiwały co najmniej dwie linie w oknie 16:30--17:00. Dla każdego odcinka i każdej doby dodawaliśmy do czasu jazdy osobno 2, 5 i 10 min. Każdy wariant porównaliśmy z przebiegiem bez zakłócenia przy 30 wspólnych losowaniach.
-
-Na odcinku Muzeum Narodowe - Jubilat 30 października średnia liczba pośrednio dotkniętych kursów rosła od 8,6 przy 2 min przez 11,1 przy 5 min do 17,0 przy 10 min. Przy zakłóceniu o 5 min odcinek Rondo Grunwaldzkie - Konopnickiej miał w badanych dobach średnio 13,2--13,8 pośrednio dotkniętego kursu na powtórzenie, a Plac Inwalidów - AGH / UR miał 2,3--2,4. Oba odcinki miały po 24 planowe przejazdy w oknie.
-
-Czas ostatniego skutku zależał od doby. Dla Góry Borkowskiej - Borku Fałęckiego przy zakłóceniu o 10 min ostatni przyjazd przekraczający próg wypadał średnio 230 min po 17:00 w rozkładzie z 30 października i 129 min w rozkładach listopadowych. Rozkłady z 3 i 4 listopada miały te same czasy przystankowe i połączenia między kursami. Przy wspólnych losowaniach dały identyczne wyniki dla każdej kombinacji odcinka i dawki.
+Przy 5 min największy skutek pośredni ma Muzeum Narodowe - Jubilat, a przy 10 min Rondo Grunwaldzkie - Konopnickiej: 18,7 dalszego kursu. Wynik zależy od dawki i rozkładu doby. Jeśli skutek trwa przy końcu obiegu, nie znamy jego późniejszego czasu zaniku. Przedziały losowania pięciu całych dób nie opisują niepewności parametrów ani całego sezonu.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m6/scheduled-refit-sensitivity.png}
-\caption{Średnia liczba pośrednio dotkniętych kursów i średni czas ostatniego przyjazdu opóźnionego względem kontroli o co najmniej minutę. Pasy pokazują 95-procentowe przedziały bootstrapowe dla średniej w obrębie doby.}
-\label{fig:wrazliwosc-zaklocenia}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/disruptions-dose.png}
+\caption{Liczba dalszych opóźnionych kursów przy trzech dawkach; szare linie oznaczają doby, a pas opisowy bootstrap dni.}
 \end{figure}
 
 \subsection{Porównanie rankingów podatności}
-Pierwszy ranking opierał się na liczbie planowych przejazdów w oknie. W drugim od dodatkowego opóźnienia odejmowaliśmy planowaną przerwę przed następnym kursem w obiegu. Liczyliśmy kursy bez bezpośredniej ekspozycji, do których przechodziło co najmniej 60 s. Dla każdej doby i wielkości zakłócenia zmierzyliśmy zgodność obu rankingów z DES korelacją rang Spearmana na sześciu odcinkach. Wartość bliższa jedności oznacza większą zgodność kolejności odcinków z rankingiem z symulacji.
+Pierwszy wskaźnik liczy planowe przejazdy, a drugi przekazuje dodatkowe opóźnienie po wykorzystaniu planowych przerw. Zachowano wcześniej ustalone wzory, lecz ich liczbowe przeliczenie na końcowych dobach jest retrospektywne. Nie przedstawiamy go jako nowego testu z rankingami liczbowymi zamrożonymi przed oceną.
 
-Przy 2 i 5 min uproszczony wskaźnik zapasu dał zero dla wszystkich odcinków, więc jego korelacja jest nieokreślona. Ranking liczby przejazdów uzyskał w tych wariantach od 0,35 do 0,53. Przy 10 min wskaźnik zapasu uzyskał 0,88 wobec 0,26 dla liczby przejazdów w rozkładzie z 30 października oraz 0,94 wobec 0,38 w obu rozkładach listopadowych. Lepsza zgodność z DES dotyczy największej dawki, a nie wszystkich scenariuszy.
+Korelacja Spearmana rankingu przejazdów z DES wynosi 0,727, 0,750 i 0,675 dla dawek 2, 5 i 10 min. Wskaźnik zapasu przy 2 i 5 min ma tę samą wartość na wszystkich odcinkach, więc korelacja jest nieokreślona. Przy 10 min wynosi 0,793. Uproszczony rachunek zapasu jest pomocny przy największej dawce, ale nie rozróżnia małych zakłóceń.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/disruption-rankings.png}
+\caption{Zgodność wcześniej ustalonych wskaźników z rankingiem skutków DES na sześciu odcinkach.}
+\end{figure}
 
 \section{Zapas między kursami, kaskady i regularność odstępów}
 \label{sec:ponowione-skany}
-Po ponownym dopasowaniu DES powtórzyliśmy trzy serie eksperymentów na 6, 8 i 14 października, po 30 powtórzeń na dobę. Porównania zachowują wcześniejsze siatki interwencji i definicje miar. Osobno sprawdzamy całą sieć i pierwotny panel 27 linii, którego nie rozszerzamy wraz z rejestrem parametrów. Wyniki opisują reakcję modelu; nie są pomiarem skutku interwencji w rzeczywistym ruchu.
-
 \subsection{Zapas między kursami i koszt przesunięcia oferty}
-Zmienialiśmy planową przerwę ponad wymagane minimum między kursami, przesuwając dalszy plan tego samego pojazdu. Mnożnik 1 normalizuje za krótkie przerwy do minimum, więc nie jest dokładnie oryginalnym rozkładem. Nie zmienialiśmy czasów jazdy i postoju w kursie. Na trzech ustalonych odcinkach dodawaliśmy od 0 do 10 min czasu jazdy. Szok pozostaje przypisany do tych samych zdarzeń po przesunięciu planu, zamiast stale działać w jednym miejscu o tej samej godzinie. Losowe przyrosty tła są wspólne między wariantami.
-
-Siatka obejmuje 21\,600 realizacji. Nowy silnik macierzowy porównano ze skalarnym w 54 przypadkach kontrolnych, uzyskując zgodność do $10^{-6}$ s. Dla dawki 5 min i progu dodatkowego opóźnienia 30 s odcinek Radio Kraków - Plac Inwalidów dawał średnio 98,4 dotkniętego kursu przy ćwierci zapasu, 13,3 przy kontroli i 13,0 przy podwojeniu. Obejmuje to kursy bezpośrednio i pośrednio dotknięte. Większy zapas wymaga jednak przesunięcia godzin oferty i zwiększa zajęcie pojazdów; mniejsza liczba opóźnionych kursów sama nie uzasadnia takiej zmiany.
+Dla 301 przesuwamy wybrane odjazdy między 15:00 a 19:00 i dalsze kursy tego samego pojazdu o dodatkowy zapas 0, 2, 5 albo 8 min. Nie skracamy jazdy. Średnie dodatnie spóźnienie względem własnego planu wynosi odpowiednio 107,7, 108,1, 108,7 i 109,1 s. Przy +5 min autobusy przyjeżdżają średnio o 276 s później, a zajętość wzrasta o 1,2 pojazdogodziny na dobę. Miary przyjazdu obejmują wszystkie kursy 301. W tym scenariuszu dodatkowy zapas nie poprawia punktualności i przesuwa dojazd pasażerów na później.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m5/scheduled-start-v2/reserve-city-c4.png}
-\caption{Odsetek kursów z dodatkowym przyrostem przyjazdu co najmniej 30 s po zmianie zapasu. Nowe dopasowanie DES, trzy doby i 30 powtórzeń na dobę. Pasma opisują zmienność Monte Carlo przy ustalonych danych.}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/buffer-301.png}
+\caption{Wpływ przesunięcia rozkładu 301: spóźnienie wobec własnego planu, zmiana rzeczywistego przyjazdu i zajętość pojazdów.}
 \end{figure}
 
 \subsection{Zasięg pojedynczego zakłócenia}
-Dla każdego panelu i dnia wybraliśmy po 100 różnych kursów, a następnie jeden odcinek każdego kursu. Wybór poprzedza ocenę skutków. Dodawaliśmy 5 min do jednego odcinka i porównywaliśmy go z kontrolą przy tym samym zapasie i losowaniach. Wykonano 54\,000 sparowanych szoków, czyli 108\,000 realizacji. Rozmiar kaskady $S$ to liczba kursów z dodatkowym opóźnieniem co najmniej 30 s, łącznie z kursem źródłowym, jeśli przekroczył próg.
-
-\begin{table}[H]
-\centering
-\caption{Kaskady w całej sieci po ponownym dopasowaniu. Przedziały uwzględniają wspólne losowania tła i powtarzane źródła.}
-\begin{tabular}{rrrr}
-\toprule
-Zapas & Średnia $S$ [95\% CI] & $P(S\geq 2)$ [\%] & $P(S\geq 10)$ [\%] \\
-\midrule
-0,25 & 5,85 [5,37; 6,41] & 81,92 & 20,77 \\
-1,00 & 1,33 [1,28; 1,39] & 29,60 & 0,00 \\
-2,00 & 1,14 [1,11; 1,18] & 13,93 & 0,00 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Koniec dostępnego obiegu ogranicza obserwowany zasięg. Jeśli efekt utrzymuje się przy ostatnim zapisanym kursie, nie potwierdza to naturalnego wygaszenia. Brak dużych kaskad w skończonej próbie nie dowodzi zerowego ryzyka. Kształt wykresu log-log również nie wystarcza do stwierdzenia prawa potęgowego.
-
-\begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m5/scheduled-start-v2/cascade-ccdf.png}
-\caption{Rozkłady wielkości kaskad po ponownym dopasowaniu, z ograniczeniem przez dostępną historię obiegów. Mniejszy panel zachowuje oryginalne 27 linii.}
-\end{figure}
+Końcową ocenę zasięgu ograniczamy do sześciu lokalizacji i progu 60 s opisanych wyżej. Historycznych losowych skanów kaskad nie włączono do końcowych wniosków ilościowych. Skończone obiegi ograniczają obserwację, a wykres log-log sam nie potwierdza prawa potęgowego.
 
 \subsection{Sprzężenie i zbijanie autobusów}
-Dodatnie sprzężenie $\gamma$ wzmacnia różnicę opóźnienia dwóch kolejnych autobusów; przykładowo $\gamma=0{,}01$ przy różnicy 100 s dodaje 1 s do czasu następnego odcinka. To uproszczony mechanizm bez modelu liczby pasażerów i wymiany na przystanku. Porównaliśmy siedem wartości $\gamma$ od 0 do 0,5 na sześciu liniach korytarza i osobno na 179, dla poprzednika na tej samej linii albo na całym przystanku.
+Wybrany model ma $\gamma=0$. Końcowa seria nie identyfikuje progu zbijania autobusów ani wpływu popytu pasażerskiego. Skan dodatniego sprzężenia pozostaje historyczną analizą pomocniczą, bez końcowych wniosków liczbowych.
 
-Wykonano 2520 przebiegów. Na 179 przy poprzedniku tej samej linii współczynnik zmienności odstępu wzrósł z 0,1774 dla $\gamma=0$ do 0,1988 dla $\gamma=0{,}01$, a udział bliskich par z 0,0139\% do 0,1420\%. Bliska para ma odstęp poniżej ćwierci planowej mediany; pary tego samego pojazdu są wykluczone. Całość korzysta z tej samej kohorty przystanków i pór dnia.
+\subsection{Autobus rezerwowy po incydencie}
+Po zakłóceniu Muzeum Narodowe - Jubilat o 5 min o godzinie 17:00 wybieramy jedną z trzech ofert na Os. Podwawelskim: 124 do Areny, 300 do lotniska albo 708 do Bronowic Małych. Reguły największego opóźnienia i najdłuższej przerwy korzystają tylko z informacji dostępnych do decyzji; nie znają przyszłych opóźnień. Oceniono 150 symulacji incydentu i 1350 ocen ofert.
 
-Limit opóźnienia jednej doby przekroczyło 1429 przebiegów. Odrzucamy wtedy cały przebieg; nie obcinamy czasu ani nie oceniamy tylko poprawnego fragmentu. Wśród kompletnych przebiegów największe opóźnienie wyniosło 23,68 h, co również ogranicza ich realistyczność. Wynik nie wyznacza rzeczywistego progu zbijania. Wariant odniesienia ma $\gamma=0$, a dodatnie wartości służą analizie wrażliwości.
+Dla reguły przerwy i reakcji 2 min średni czas do odjazdu zmniejsza się o 4,5 s, a największa część przerwy otaczającej 17:00 o 283,8 s. Przy reakcji 5 min poprawy wynoszą 6,2 i 219,3 s. Obie reguły dają podobne wyniki. Średnia obejmuje trzy linie i godzinę 17:00--18:00, więc pojedynczy dodatkowy odjazd ma niewielki wpływ na całość. Badanie dotyczy oferty odjazdów z jednego terminalu, bez symulowania pełnej jazdy rezerwy i kosztu jej dyżuru.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/m5/scheduled-start-v2/bunching-gamma.png}
-\caption{Regularność odstępów i przekroczenia domeny. Osobno pokazano linię 179 i korytarz sześciu linii, dla poprzednika tej samej linii lub wspólnego przystanku. Osie gamma przy miarach regularności obejmują zakres kompletnych wariantów.}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/reserve-bus.png}
+\caption{Skutek reguły i czasu reakcji rezerwy. Wartość ujemna oznacza poprawę względem incydentu bez rezerwy.}
 \end{figure}
 
 \section{Studium przypadku linii AGH - Arena}
-W tym studium porównujemy, ile według rozkładu trwałaby podróż po dodaniu nowej linii lub po zwiększeniu częstotliwości istniejących linii 139 i 124. Oba rozszerzenia zestawiamy przy podobnej liczbie godzin zajęcia pojazdów. Porównanie obejmuje także dojście, oczekiwanie i przesiadki.
+Rozdzielamy historyczne wyszukiwanie podróży z dojściami i przesiadkami od końcowej symulacji oferty bezpośredniej. Pierwsze odpowiada na pytanie o czas od drzwi do drzwi według określonych rozkładów. Drugie opisuje regularność autobusów przy wybranych parametrach, bez modelu liczby pasażerów.
 
 \subsection{Czas podróży i składowe podróży}
-Dla relacji Klub Studio - Arena porównaliśmy po 864 planowe podróże w każdym wariancie: 144 godziny wyjścia, dwa kierunki i trzy dni. Przy odjazdach nowej linii co 15 min podróż względem obowiązującego rozkładu skróciła się w 339 przypadkach (39,2\%). Dodatkowe kursy 139 i 124 skróciły podróż w 72 przypadkach (8,3\%). Mediana zmiany wyniosła 0 min dla obu rozszerzeń. W bezpośrednim porównaniu nowa linia dała krótszą podróż w 303 przypadkach, dodatkowe kursy w 57, a w 504 różnica mieściła się w granicy 1 s.
+W osobnym historycznym studium rozkładów z 6, 8 i 14 października 2026 r. dla relacji Klub Studio - Arena porównaliśmy po 864 planowe podróże w każdym wariancie: 144 godziny wyjścia, dwa kierunki i trzy dni. Przy odjazdach nowej linii co 15 min podróż względem obowiązującego rozkładu skróciła się w 339 przypadkach (39,2\%). Dodatkowe kursy 139 i 124 skróciły podróż w 72 przypadkach (8,3\%). Mediana zmiany wyniosła 0 min dla obu rozszerzeń. W bezpośrednim porównaniu nowa linia dała krótszą podróż w 303 przypadkach, dodatkowe kursy w 57, a w 504 różnica mieściła się w granicy 1 s.
 
 Na rys.~\ref{fig:arena-czas} pokazano jeden dzień i jeden kierunek. Rysunek~\ref{fig:arena-skladniki} pokazuje, skąd wynika różnica. Tego dnia w ofercie z nową linią krótsze dojście i oczekiwanie częściowo równoważyły dłuższy czas jazdy. Przykładowo 6 października o 17:00 planowy czas podróży z Klubu Studio wyniósł 42 min 27 s w obowiązującym rozkładzie i 41 min 24 s w ofercie z nową linią.
 
@@ -256,22 +207,16 @@ Na rys.~\ref{fig:arena-czas} pokazano jeden dzień i jeden kierunek. Rysunek~\re
 \label{fig:arena-skladniki}
 \end{figure}
 
-\subsection{Koszt oferty i porównanie z dodatkowymi kursami 139 i 124}
-Przy częstotliwości 15 min obsługa nowej linii zajmowała 82,39 godziny pojazdów na dobę, a dodatkowe kursy 139 i 124 zajmowały 82,86 godziny. Jest to miara czasu wykorzystania taboru, obejmująca również przerwy w obiegach. Rysunek~\ref{fig:arena-koszt} pokazuje koszt porównywanych ofert dla trzech częstotliwości.
 
-\begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/s6/scheduled-start-v2/koszt-oferty.png}
-\caption{Godziny zajęcia pojazdów na dobę dla nowej linii i dodatkowych kursów 139 i 124 przy porównywalnym budżecie.}
-\label{fig:arena-koszt}
-\end{figure}
+\subsection{Koszt oferty i porównanie z dodatkowymi kursami 139 i 124}
+W końcowym DES profile jazdy i postoju pochodzą z 19 dób CALIB. Osobna flota obsługuje nową linię, z minimum sześciu minut obrotu. Dla taktów 10, 15 i 20 min średni koszt wynosi 118,2, 82,4 i 70,0 pojazdogodziny na dobę, a dopasowane wzmocnienie 139/124 odpowiednio 121,1, 84,2 i 70,2. Szczyt floty nowej linii wynosi 10, 7 i 6 pojazdów. Koszt uwzględnia przerwy w obiegu, bez zajezdni, dyżuru i kosztu finansowego.
 
 \subsection{Regularność oferty w symulacji DES}
-Osobno od planowych podróży sprawdziliśmy regularność odjazdów nowej linii. Po ponownym dopasowaniu DES wykonaliśmy 30 sparowanych powtórzeń dla każdej z trzech dób. Dla taktu 15 min z parametrami grupy częstych linii wskaźnik oczekiwania $W=\sum h^2/(2\sum h)$ wyniósł średnio 7,726 min w stronę Areny i 7,519 min w stronę Miasteczka AGH. Obejmuje pokrycie pełnych odstępów, bez skrajnych części okna, dojścia i przesiadek.
+Wykonano 1950 przebiegów: pięć zwykłych dób, 30 seedów i 13 wariantów. Oryginalne kursy zachowują identyczne trajektorie z kontrolą do $10^{-6}$ s. Dla nieistniejącej linii sprawdzono trzy transfery parametrów: grupy częstych linii oraz modeli 139 i 124, bez dostrajania na TEST.
 
-Na wspólnym fragmencie Plac Inwalidów - Arena nowa linia zmniejszyła W względem dotychczasowej oferty o 223,3 s, a dodatkowe kursy 139/124 o 88,8 s. Na pozostałych trzech badanych podrelacjach kierunek porównania był taki sam. Wzmocnienie dostarcza jednak ofertę także poza tym zestawem relacji. Wynik nie jest oceną korzyści wszystkich pasażerów, a nowa linia korzysta z przeniesionych parametrów.
+Dla taktu 15 min i grupy częstych linii miara oczekiwania $W=\sum h^2/(2\sum h)$ wynosi 7,7 min z Miasteczka AGH do Areny i 7,5 min w powrocie. Zakłada równomierne przychodzenie między pierwszym i ostatnim odjazdem, bez uciętych brzegów okna. Na odcinku Plac Inwalidów - Arena wynosi 10,1 min bez zmiany, 6,4 min po wzmocnieniu i 5,6 min z nową linią; w powrocie 9,8, 6,1 i 5,3 min. Brak bezpośredniej relacji w ofercie nie oznacza braku podróży z przesiadką. Tych wartości nie interpretujemy jako czasu od drzwi do drzwi.
 
 \begin{figure}[H]
-\centering\includegraphics[width=\textwidth]{../figures/s6/scheduled-start-v2/wspolne-relacje.png}
-\caption{Spadek wskaźnika oczekiwania na czterech wspólnych relacjach. Wyniki DES po nowym dopasowaniu, takt 15 min i parametry grupy częstych linii. Przedziały opisują losowość powtórzeń przy ustalonych trzech dobach.}
-\label{fig:arena-regularnosc-des}
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/arena-direct-wait.png}
+\caption{Oczekiwanie na bezpośrednią nową linię dla trzech transferów parametrów i taktów, bez dojść i przesiadek.}
 \end{figure}

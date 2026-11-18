@@ -12,9 +12,9 @@ Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}
 
 \section{Szczegóły implementacji}
 \subsection{Kalibracja i odtwarzalność}
-\emph{Ustawienia wstępne. Liczbę prób i próg pokrycia trzeba sprawdzić po ustaleniu końcowej konfiguracji.}
+Warstwę wspólną dopasowano w dwóch restartach po 256 prób, grupową w dwóch po 96 prób, a każdą lokalną w dwóch po 64 próby. Zaakceptowano modele indywidualne 155 linii. Linie bez własnych parametrów korzystają z warstwy grupowej. Liczba dopasowań nie jest liczbą linii ocenionych na TEST.
 
-Dla każdej linii sprawdzamy 64 zestawy parametrów. Kolejność kalibracji ustalamy na podstawie liczby wiarygodnych przyjazdów w dniach kalibracyjnych. Pokrycie to udział zdarzeń kalibracyjnych z linii, dla których ukończono i sprawdzono indywidualne dopasowanie. Na pierwszym etapie kalibracji celem było objęcie indywidualnym dopasowaniem linii odpowiadających za co najmniej 50\% przyjazdów w próbie kalibracyjnej. Parametry lokalne zapisujemy osobno, aby można było powtórzyć porównanie z wcześniejszym modelem grupowym.
+Każde dopasowanie lokalne ma osiem parametrów: trzy dryfy zależne od pory dnia [s/min], skalę szumu odcinka [s], liczbę stopni swobody szumu, minimalny obrót [s] oraz średnią i odchylenie standardowe losowej poprawki odjazdu [s]. Dwa restarty pozwalają sprawdzić zgodność optymalizacji, ale nie wyznaczają przedziału niepewności parametrów.
 
 Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików. Zachowujemy wersję kodu używaną do kalibracji, żeby móc wznowić przerwane obliczenia. Wyniki za dobę publikujemy dopiero po zakończeniu zapisu. Każdy ukończony przebieg zachowuje własny identyfikator.
 
@@ -22,11 +22,11 @@ Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wers
 Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolejności danych, warunki brzegowe oraz rozdział danych kalibracyjnych i walidacyjnych. Przy $\gamma=0$ sprawdzamy też zgodność wyników szybszej metody obliczeń z wynikami silnika SimPy. Do oceny wymagamy prognozy dla każdej obserwacji objętej porównaniem.
 
 \subsection{Metryki i protokół walidacji}
-\emph{Do aktualizacji: zestaw miar i sposób podsumowania wyników w końcowej walidacji.}
+W każdej ocenianej dobie wykonujemy 30 replikacji, z seedami 60101--60130. Prognozą podstawową jest średni czas przyjazdu z tych replikacji. Błędy pojedynczych realizacji i rozkład opóźnień zapisujemy oddzielnie.
 
 Błąd przyjazdu to czas przewidywany pomniejszony o czas odtworzony z GPS, w sekundach. Ujemny średni błąd oznacza, że model przewiduje średnio wcześniejszy przyjazd. Średni błąd bezwzględny (MAE) pokazuje przeciętną wielkość pomyłki bez względu na jej kierunek. Pierwiastek ze średniego błędu kwadratowego (RMSE) silniej uwzględnia duże pomyłki.
 
-W analizie korytarza najpierw uśredniliśmy prognozy z powtórzeń dla każdego przyjazdu, następnie policzyliśmy dobowy RMSE i uśredniliśmy wyniki dób z równymi wagami. W porównaniu rozkładu i chronologicznego DES dla całej sieci liczyliśmy MAE dla każdej replikacji i uśrednialiśmy błędy, a przy łączeniu dób uwzględnialiśmy liczbę ocenianych przyjazdów w każdej dobie.
+Najpierw uśredniamy prognozy każdego przyjazdu, następnie liczymy MAE i RMSE osobno w każdej dobie. Główny wynik jest średnią dobowych błędów z równymi wagami dób. W rankingu linii i przekrojach godzin łączymy sumy błędów wszystkich przyjazdów, z równą wagą zdarzeń. Tych dwóch agregacji nie zamieniamy. Opisowe przedziały różnic wyznaczamy przez losowanie całych sparowanych dób, a nie traktowanie przyjazdów jako niezależnych prób.
 
 Medianę i 90. percentyl bezwzględnego odchylenia od rozkładu liczymy oddzielnie dla GPS i DES. Przykładowo 90. percentyl równy 600 s oznacza, że około 90\% przyjazdów odbiegało od rozkładu o najwyżej 10 min. Zestawienie tych wartości pokazuje, czy model odtwarza skalę odchyleń od planu. MAE opisuje zgodność czasów tych samych przyjazdów.
 
@@ -39,9 +39,9 @@ Unity odtwarza wcześniej zapisane trajektorie. W scenie porównawczej warstwy G
 Aby sprawdzić rolę obiegów, porównujemy pełny DES z przebiegiem, w którym każdy kurs rozpoczyna nowy łańcuch. W osobnym eksperymencie pozostawiamy obiegi i wyłączamy wspólny składnik czasu jazdy. W obu porównaniach korzystamy z tych samych obserwacji GPS dla pełnego i uproszczonego wariantu.
 
 \subsection{Zakłócenia i przebiegi kontrolne}
-Dla doby 6 listopada 2026 r. wybraliśmy sześć skierowanych odcinków. Każdy obsługiwały co najmniej dwie linie w oknie 16:30--17:00. Odcinki wybieraliśmy według liczby planowych przejazdów, a ich środki musiały być oddalone od siebie o co najmniej 750 m. W każdym wariancie dodaliśmy 300 s do składnika czasu jazdy na jednym odcinku. Zmiana dotyczyła kursów z planowym odjazdem z pierwszego przystanku odcinka w wyznaczonym oknie.
+Zachowaliśmy sześć skierowanych odcinków wybranych we wcześniejszym protokole dla 6 listopada 2026 r. Końcowe oceny wykonujemy na pięciu zwykłych dobach TEST. Każdy obsługiwały co najmniej dwie linie w oknie 16:30--17:00. Odcinki wybieraliśmy według liczby planowych przejazdów, a ich środki musiały być oddalone od siebie o co najmniej 750 m. W osobnych wariantach dodaliśmy 120, 300 albo 600 s do składnika czasu jazdy na jednym odcinku. Zmiana dotyczyła kursów z planowym odjazdem z pierwszego przystanku odcinka w wyznaczonym oknie.
 
-Dla każdej lokalizacji przeprowadziliśmy 30 porównań z przebiegiem kontrolnym. W każdej parze zachowaliśmy rozkład, obiegi i te same losowania. Użyliśmy wariantu z minimalnym czasem jazdy 1 s na odcinek i wyłączonym sprzężeniem między pojazdami ($\gamma=0$). Kurs liczyliśmy jako dotknięty zakłóceniem, jeśli na dowolnym przystanku przyjechał co najmniej 60 s później niż w kontroli. Osobno liczyliśmy kursy zaplanowane na badanym odcinku w tym oknie oraz pozostałe kursy, na które opóźnienie przeszło przez obiegi.
+Dla każdej lokalizacji, dawki i doby przeprowadziliśmy 30 porównań z przebiegiem kontrolnym. W każdej parze zachowaliśmy rozkład, obiegi i te same losowania. Użyliśmy wariantu z minimalnym czasem jazdy 1 s na odcinek i wyłączonym sprzężeniem między pojazdami ($\gamma=0$). Kurs liczyliśmy jako dotknięty zakłóceniem, jeśli na dowolnym przystanku przyjechał co najmniej 60 s później niż w kontroli. Osobno liczyliśmy kursy zaplanowane na badanym odcinku w tym oknie oraz pozostałe kursy, na które opóźnienie przeszło przez obiegi.
 
 \subsection{Rankingi podatności odcinków}
 Porównaliśmy dwa sposoby wskazywania odcinków, na których zakłócenie może opóźnić dalsze kursy. Pierwszy porządkuje odcinki według liczby planowych przejazdów w czasie zakłócenia. Drugi uwzględnia planowane przerwy między kursami tego samego pojazdu. Z opóźnienia na końcu kursu odejmujemy czas przerwy. Jeżeli opóźnienie przekracza zapas, pozostałe sekundy przechodzą na następny kurs. W rankingu liczymy kursy spoza grupy bezpośrednio dotkniętej, do których w ten sposób przechodzi co najmniej 60 s opóźnienia.
@@ -49,6 +49,6 @@ Porównaliśmy dwa sposoby wskazywania odcinków, na których zakłócenie może
 Dla każdej doby i dawki zakłócenia porównujemy oba rankingi z kolejnością odcinków według średniej liczby pośrednio dotkniętych kursów w DES. Zgodność kolejności mierzymy korelacją rang Spearmana. Jeżeli wszystkie odcinki dostały ten sam wynik, korelacja dla takiego rankingu jest nieokreślona.
 
 \subsection{Nowa linia i wariant dodatkowych kursów 139 i 124}
-Porównaliśmy trzy oferty: obowiązujący rozkład, rozkład z hipotetyczną linią i rozkład z dodatkowymi kursami 139 i 124. Sprawdziliśmy warianty nowej linii z odjazdami co 10, 15 i 20 min. Dla każdej częstotliwości koszt obu rozszerzeń różnił się o mniej niż 2\% w godzinach zajęcia pojazdów, z uwzględnieniem przerw w obiegach.
+Porównaliśmy trzy oferty: obowiązujący rozkład, rozkład z hipotetyczną linią i rozkład z dodatkowymi kursami 139 i 124. Sprawdziliśmy warianty nowej linii z odjazdami co 10, 15 i 20 min. W historycznym studium rozkładowym koszt obu rozszerzeń różnił się o mniej niż 2\%. Końcowa symulacja DES stosuje osobną ofertę wyznaczoną z 19 dób CALIB i tolerancję kosztu 5\% osobno dla każdej doby i częstotliwości. Koszt oznacza godziny zajęcia pojazdów z przerwami w obiegach.
 
 Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.

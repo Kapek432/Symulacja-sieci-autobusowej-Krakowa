@@ -39,6 +39,26 @@ Zasady:
 
 
 
+## 2026-11-18 - końcowe wyniki w sprawozdaniu i materiale na spotkanie
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) zaktualizuj sprawozdanie i spotkanie po zamrożeniu danych`.
+
+Zrobione:
+- Zastąpiono pilotażowe wyniki w rozdziałach danych, modelu, realizacji, wyników, dyskusji i podsumowania. Dodano jakość źródła GPS, 160 linii, sześć wariantów, przekroje, transfer, korelacje, diagnostykę, zakłócenia, 301, rezerwę i Arenę.
+- Zaktualizowano istniejący materiał spotkania, plan badawczy i instrukcję kompilacji. [Indeks końcowej serii](results/FINAL_WYNIKI.md) rozdziela zachowane wyniki od historycznych analiz i wskazuje polecenia publikacji oraz manifest.
+
+Decyzje:
+- Historyczne planowe podróże Studio-Arena pozostają osobnym studium z dojściami i przesiadkami; nie mieszamy ich z bezpośrednią ofertą DES. Niepowtórzone skany gamma, kaskad i odstępów nie stanowią końcowych wniosków liczbowych.
+- Krótki TEST, jakość rekonstrukcji, ograniczenia parametrów oraz niewykonany wcześniejszy protokół nowych dni są jawne. Nie dopasowujemy na TEST. Literatura i wskazane analizy nadal pozostają do uzupełnienia.
+
+Sprawdzone:
+- Kompilacja istniejącego dokumentu przez wbudowany edytor z katalogiem projektu docs oraz Tectonic. Obejrzano strony PDF z tabelami, sprawdzono odnośniki figur i lokalne linki. Zachowano autorów, wzorzec AGH, strukturę i położenie figur/tabel [H].
+
+Otwarte / dalej:
+- Odświeżenie danych i weryfikacja scen Unity, następnie końcowy przegląd zmian. Trzy wcześniejsze zasoby Unity pozostają poza commitem.
+
+
 ## 2026-11-18 - szczegółowa ocena sześciu modeli po zamrożeniu
 
 **Kto:** Kacper Lipiec
