@@ -107,3 +107,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Opracować [diagnostykę historii i granic](../results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md): 310 restartów, 155 modeli, zakresy liniowe i logarytmiczne, jawne ograniczenia budżetu i identyfikacji. Parametry pozostają bez zmian.
 
 - [x] Porównać [rankingi podatności](../results/FINAL_RANKINGI_PODATNOSCI.md) z końcowymi efektami sześciu lokalizacji i trzech dawek. Stałe rankingi oraz retrospektywny charakter przeliczenia są jawnie opisane; nie dopasowano wzoru do wyników.
+
+- [x] Sprawdzić [stabilność Monte Carlo i ogony](../results/FINAL_STABILNOSC_MC.md): 3090 przebiegów na trzech dobach CALIB, po 1000 dodatkowych seedów, 10 wybranych linii, wspólne wsparcie GPS i jawne ograniczenia referencji. Bez zmiany głównego TEST.

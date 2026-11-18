@@ -232,3 +232,14 @@ Zwykłe doby: 64 696 przyjazdów; nietypowe: 39 394. Wszystkie warianty i seedy 
 ## Rankingi podatności
 
 `uv run python tools/reports/final_disruption_rankings.py` sprawdza historyczną wersję wzoru, wyznacza wskaźniki z zamrożonego GTFS i zapisuje oddzielną migawkę `diagnostics-rankings-plan`, a następnie zestawia je ze skutkami DES. [Raport](../results/FINAL_RANKINGI_PODATNOSCI.md) zachowuje braki dla stałego rankingu. Jest to retrospektywne sprawdzenie wcześniejszych, stałych wzorów, nie nowy eksperyment z liczbowymi prognozami zamrożonymi przed końcowym TEST.
+
+## Stabilność Monte Carlo i ogony opóźnień
+
+```bash
+uv run python tools/calibration/run_final_mc.py
+uv run python tools/reports/publish_final_mc.py
+```
+
+Ukończono [diagnostykę](../results/FINAL_STABILNOSC_MC.md) 3090 przebiegów w `data/processed/final-v1/diagnostics-mc`. Z góry wybrano pierwsze poniedziałek, sobotę i niedzielę w CALIB oraz linie korytarza, 195/301/610 i największy liczebnie fallback CALIB z co najmniej trzema dniami. Oryginalne 30 seedów porównano z 1000 dodatkowymi, rozłącznymi seedami 71001-72000. Zakres to 10 celowo wybranych linii, nie pełna ocena całego miasta.
+
+Checkpointy co 10 seedów są niezmienne i umożliwiają wznowienie przy identycznych źródłach i kodzie. Każdy zawiera sumę prognoz oraz statystyki wszystkich losowań; nie obcina się skrajności. Publikacja weryfikuje wszystkie 315 partycji i odróżnia szum eta, czas przejazdu, opóźnienie przyjazdu oraz błąd Monte Carlo średniej prognozy. Główny TEST i wybrane parametry pozostają niezmienione.

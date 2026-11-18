@@ -33,6 +33,31 @@ Zasady:
 
 
 
+## 2026-11-18 - stabilność Monte Carlo i skrajne opóźnienia
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) sprawdź stabilność Monte Carlo i ogony opóźnień`; pozostałe diagnostyki `d3d4897a`, `7e6423a0`.
+
+Zrobione:
+- Ukończono 3090 przebiegów: na każdej z trzech dób CALIB 30 oryginalnych i 1000 dodatkowych seedów. [Raport i wykres](results/FINAL_STABILNOSC_MC.md).
+- Z góry przyjęto pierwsze poniedziałek, sobotę i niedzielę CALIB oraz linie 124/144/169/173/174/179/195/301/610 i fallback 476, wybrany według liczebności CALIB. Dobór nie korzysta z wyników TEST.
+- Oryginalne 30 losowań daje średnią różnicę prognozy względem referencji 1000 około 20,7-23,4 s na przyjazd. Dla dodatkowych 100 różnica wynosi około 11,0-11,9 s, a dla 300 około 5,6-7,4 s.
+- W dodatkowej próbie nie wystąpiły szumy eta ani czasy jazdy odcinka ponad godzinę. Maksymalne dodatnie eta wyniosło 764,5 s; największy czas odcinka 928,9 s. Zachowano wszystkie realizacje i skrajności.
+
+Decyzje:
+- Referencja 1000 sama ma błąd Monte Carlo; podzbiory są w niej zagnieżdżone, a oryginalne 30 seedów jest osobnym porównaniem. Różnica średnich prognoz nie jest błędem względem GPS ani niepewnością sparowanej różnicy modeli.
+- Symulujemy pełne obiegi, z zachowaniem pełnosieciowych losowań. Dla pierwszego oryginalnego i dodatkowego seeda każdej doby sprawdzono zgodność projekcji z pełną symulacją do 1e-6 s.
+- Nie zmieniamy parametrów, wyboru modelu ani głównej oceny TEST. Brak godzinnych losowań nie dowodzi ograniczonego ogona ani dobrego dopasowania dużych opóźnień: m.in. 301 zaniża ich skalę względem GPS w badanych dobach.
+
+Sprawdzone:
+- Wszystkie 315 niezmiennych partycji wejść, checkpointów i stabilności oraz komplet seedów i linii. Skończone prognozy na wspólnych przyjazdach GPS; braki 476 w weekendy pozostają jawne.
+- Test uwzględnienia ekstremalnego wyniku, mapowania GPS na fizyczną kolejność tablic sieci i odrzucenia braków publikacji. Pięć testów trzech diagnostyk zaliczonych; pełny zestaw 1016 testów zaliczonych w 172,96 s. Ruff i formatowanie poprawne.
+- Obejrzano wszystkie trzy właściwe wykresy i sprawdzono SHA raportów oraz figur. Odrębne dane i definicje pozostały bez zmian.
+
+Otwarte / dalej:
+- Przenieść ukończone analizy do sprawozdania i materiałów, odświeżyć paczki Unity oraz domknąć pozostałe kontrole całej końcowej serii.
+
+
 ## 2026-11-18 - ranking podatności sześciu odcinków
 
 **Kto:** Kacper Lipiec
