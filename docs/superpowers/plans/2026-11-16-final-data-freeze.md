@@ -104,7 +104,7 @@ Podział ma obejmować całe doby obsługi. Nie losujemy pojedynczych komunikat�
 - [ ] Liczyć osobno podobieństwo rozkładu opóźnień: mediana, 90. percentyl, duże odchylenia, udział spóźnień i przyjazdów przed czasem. Wspólne pole u i efekt dnia to różne składniki; wyłączenie u nie usuwa wszystkich zależności między autobusami.
 - [ ] Ponowić analizę przejścia opóźnienia na następny kurs, warunkową względem zapasu i opóźnienia przyjazdu, wraz z liczebnościami, zgodnością pojazdu i czułością na wyłączenie 704.
 - [ ] Ponowić ocenę współzmienności linii na wspólnych odcinkach, z kontrolą liczby wspólnych okien i stałych różnic między odcinkami. Sam błąd przyjazdu nie odpowiada na to pytanie.
-- [ ] Ocenić zamrożony model leave-line-out i modele lokalne na tych samych kwalifikujących się liniach i dniach TEST. Nie zamieniać tej analizy w ocenę modelu przestrzennego wyuczonego już na tych liniach.
+- [x] Ocenić zamrożony model leave-line-out i modele lokalne na tych samych kwalifikujących się liniach i dniach TEST. Nie zamieniać tej analizy w ocenę modelu przestrzennego wyuczonego już na tych liniach.
 - [ ] Pokazać wyniki według doby, linii, pory dnia, kierunku i położenia w kursie przy dostatecznym N. Osobno zwykłe dni robocze, weekendy i dni specjalne.
 - [ ] Ponownie zliczyć zwycięstwa modeli według jawnego kryterium i wspólnej ocenialnej próby. Podać także remisy, liczebności, wielkość różnic i liczbę linii bez wyniku; zwycięstwo punktowe nie oznacza istotnej przewagi.
 

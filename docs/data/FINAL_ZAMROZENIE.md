@@ -213,3 +213,14 @@ Próba techniczna Areny jest [zaliczona](../benchmarks/final-v1/arena-smoke-comp
 Docelowy raport Areny to `docs/results/FINAL_LINIA_ARENA.md`, a wykres `docs/figures/final-v1/arena-direct-wait.png`. Tabele `arena-direct-*` zawierają miary relacji i pokrycie okna, a `arena-resources-*` koszt oraz dodatkową flotę. Pliki mają powstać dopiero po ukończeniu pełnej serii; wykresy użyte do kontroli układu na smoke nie są jej wynikami.
 
 Pełna [seria Areny](../results/FINAL_LINIA_ARENA.md) jest ukończona i zweryfikowana: 150 par doba/seed, 1950 przebiegów, 23 400 wierszy miar, identyczne trajektorie oryginalnych kursów i brak naruszeń chronologii. Raport zawiera wyłącznie właściwe wyniki full. Kontrola nie zastępuje odświeżenia paczek Unity ani historycznego porównania podróży z przesiadkami.
+
+## Ocena przenoszenia na linie wyłączone z kalibracji
+
+```bash
+uv run python tools/calibration/score_final_spatial.py
+uv run python tools/reports/publish_final_spatial.py
+```
+
+Ukończona ocena znajduje się w `data/processed/final-v1/comparison-spatial-test`, a [raport](../results/FINAL_TRANSFER_LINII.md) zawiera wynik transferu grupowego, istniejących parametrów indywidualnych i rozkładu. Prognozy przestrzenne pozostają niezmienione. Dla lokalnych modeli zastosowano ten sam bank CALIB i zakres sześciu linii, a nie pełnosieciowe obiegi. Bank nie zawiera żadnej z sześciu linii kontrolnych. Osiem dobowych partycji przechowuje oddzielnie błąd średniej prognozy i błędy poszczególnych replikacji oraz pokrycie GPS.
+
+Zwykłe doby: 64 696 przyjazdów; nietypowe: 39 394. Wszystkie warianty i seedy mają identyczne przyjazdy w danej dobie. Pierwszy seed transferu został odtworzony dla każdej doby z dokładnością 1e-6 s. Wynik ma zakres sześciu linii wyłączonych jednocześnie z treningu wspólnych warstw, nie pełnego przeglądu każdej linii miasta.

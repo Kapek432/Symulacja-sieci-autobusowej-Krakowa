@@ -33,6 +33,31 @@ Zasady:
 
 
 
+## 2026-11-18 - ocena transferu modelu na sześć wyłączonych linii
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) oceń transfer modelu na wyłączone linie`.
+
+Zrobione:
+- Oceniono zamrożone prognozy linii 123/138/139/194/494/704 oraz indywidualne modele i rozkład na wspólnych przyjazdach. Ukończono osiem dób TEST, trzy warianty i 30 seedów. Zwykłe doby obejmują 64 696 przyjazdów, nietypowe 39 394. [Raport, wykres i wyniki](results/FINAL_TRANSFER_LINII.md).
+- Dla prognoz lokalnych zastosowano dokładnie ten sam bank CALIB i zakres sześciu linii co w zamrożonej ocenie przestrzennej. Pierwszy seed transferu w każdej dobie odtworzono do tolerancji 1e-6 s.
+- Na zwykłych dobach średni dobowy RMSE wynosi 222,0 s dla transferu, 218,5 s dla parametrów indywidualnych i 201,0 s dla rozkładu. Indywidualny model ma niższy RMSE od transferu na trzech z sześciu linii przy agregacji przyjazdów danej linii.
+
+Decyzje:
+- Sześć linii wyłączono jednocześnie z uczenia wspólnych warstw i banku startów. To ustalony test przenoszenia na zbiór kontrolny, nie sześć osobnych ponownych dopasowań warstw.
+- Zachowano wszystkie zamrożone prognozy. Nie dopasowano modeli po TEST. Do porównania wygenerowano wyłącznie prognozy istniejących parametrów lokalnych ze zgodnymi warunkami brzegowymi.
+- Pełnosieciowa ocena całych obiegów i ocena wybranego zakresu z bankiem poprzedników są osobnymi eksperymentami. Rozdzielono także średnią dobowych RMSE od wyniku po wszystkich przyjazdach linii.
+- Sparowana różnica lokalny minus transfer wynosi -3,6 s, a 95% przedział z losowania dób od -16,3 do +7,9 s. Próba nie rozstrzyga jednolitej przewagi indywidualnego dopasowania.
+
+Sprawdzone:
+- Wszystkie osiem partycji, zgodność modeli wspólnych, CALIB banku, identyczne liczebności przyjazdów dla wariantów i seedów. Linia 494 jest ocenialna tylko w dwóch zwykłych dobach; brak GPS nie jest zerowym błędem.
+- Test wspólnego banku i zakresu, odrzucenie brakujących dób oraz regresja porównania Int64/int64. Publikacja pierwotnie odrzucała identyczne liczebności o różnych typach całkowitych; poprawiono porównanie wartości i sprawdzono rzeczywisty błąd liczebności.
+- Jedenaście testów adaptera, metryk i mechanizmu przestrzennego zaliczonych; Ruff i formatowanie poprawne. Właściwy wykres obejrzany, legenda i opisy nie zasłaniają wartości. Pełny zestaw: 1011 testów zaliczonych w 174,47 s.
+
+Otwarte / dalej:
+- Rankingi podatności, ogony opóźnień, stabilność losowań i diagnostyki dopasowania, aktualizacja końcowego dokumentu oraz Unity.
+
+
 ## 2026-11-18 - komplet końcowej symulacji linii do Areny
 
 **Kto:** Kacper Lipiec
