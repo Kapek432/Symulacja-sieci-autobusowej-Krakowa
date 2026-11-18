@@ -36,6 +36,32 @@ Zasady:
 
 
 
+
+## 2026-11-18 - końcowe korelacje wspólnych odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** narzędzie `04229837`; `(feat) opublikuj korelacje wspólnych odcinków TEST`.
+
+Zrobione:
+- Ukończono osiem dób TEST x 30 seedów pełnego DES/no_u, przy zamrożonych 390 parach obejmujących 105 linii. [Raport z wykresem i przedziałami](results/FINAL_WSPOLNE_ODCINKI.md).
+- Na pięciu zwykłych dobach po centrach CALIB średnia korelacja wynosi GPS 0,335, pełny DES 0,754, bez u 0,451. Bezwzględny błąd korelacji to odpowiednio 0,436 i 0,292 dla modeli; różnica pełny minus bez u +0,144, 95% bootstrapu dni [+0,125; +0,165].
+- Po usunięciu średnich każdego odcinka danej doby różnica błędów wynosi +0,247 [+0,236; +0,260]. Kontrola stałego składu 146 par dla profilu CALIB i 145 dla wariantu wewnątrz odcinka zachowuje kierunek wyniku.
+- Opublikowano pokrycie, wszystkie pary/doby, braki i wyniki kontroli. Liczba par GPS na zwykłą dobę wynosi 176-343 lub 175-340 zależnie od definicji; braki nie dostały korelacji równej zero.
+
+Decyzje:
+- Wynik wskazuje na zbyt silne powiązanie przyrostów w pełnym DES w tej próbie. Nie dowodzi braku rzeczywistych wspólnych zakłóceń. Nie dokonujemy nowego wyboru ani fitu na TEST.
+- Błąd korelacji jest średnią błędów poszczególnych realizacji, nie błędem średniej korelacji. Pary mają równą wagę w dobie, doby w grupie. Bootstrap losuje całe doby, nie traktuje par ani seedów jak niezależnych dni.
+- Kontrola wewnątrz odcinka może też usunąć stały składnik rzeczywistego zakłócenia, dlatego nie zastępuje głównego profilu CALIB. Fallbacki centrów dotyczą jawnie wszystkich obserwowanych odcinków, nie tylko kwalifikowanych par.
+
+Sprawdzone:
+- Całość ośmiu partycji i zamrożenie CALIB, siatki par/metod/seedów, zgodność komórek modeli oraz sumy kontrolne publikacji. Wszystkie n/MAE/RMSE/bias każdej linii, replikacji i średniej prognozy odtworzone dokładnie względem głównego TEST (maksymalna różnica 0 s).
+- Pełny zestaw 1031 testów zaliczony w 177,62 s; po dodaniu testu całej publikacji zaliczono dziewięć testów tej ścieżki. Obejmują też uszkodzenie artefaktu i zakaz usuwania niedostępnych replikacji z porównania. Ruff i formatowanie poprawne.
+- Właściwy wykres obejrzany i dopracowany; niezależny przegląd bez uwag. Trzy niezwiązane zmiany Unity pozostają poza commitami.
+
+Otwarte / dalej:
+- Rozliczenie pozostałych utrzymanych analiz oraz aktualizacja dokumentu LaTeX, materiałów spotkania i eksportów Unity. Całe zamrożenie pozostaje otwarte.
+
+
 ## 2026-11-18 - ścieżka oceny wspólnych odcinków
 
 **Kto:** Kacper Lipiec

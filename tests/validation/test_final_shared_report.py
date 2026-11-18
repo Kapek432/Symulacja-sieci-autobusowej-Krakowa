@@ -82,3 +82,85 @@ def test_balanced_support_requires_all_planned_days():
     balanced = daily.loc[daily.support == "balanced"]
     assert set(available.n_pairs) == {1, 2}
     assert balanced.n_pairs.eq(1).all()
+
+
+def test_full_publication_checks_artifacts_and_writes_uncertainty(
+    tmp_path, monkeypatch
+):
+    import json
+
+    from krakbus.calib.snapshot import sha256
+    from krakbus.validation.artifacts import write_partition
+
+    tool = module()
+    monkeypatch.setattr(tool, "ROOT", tmp_path)
+    (tmp_path / "docs/results").mkdir(parents=True)
+    source, reference = tmp_path / "run", tmp_path / "comparison-test"
+    source.mkdir()
+    reference.mkdir()
+    days = {
+        f"2026-11-{d:02}": "special_test" if d in [10, 11, 12] else "test"
+        for d in [7, 8, 9, 10, 11, 12, 13, 14]
+    }
+    seeds = list(range(60101, 60131))
+    (reference / "run.json").write_text(
+        json.dumps({"identity": {"days": days, "seeds": seeds}})
+    )
+    (source / "run.json").write_text(
+        json.dumps(
+            {
+                "identity": {
+                    "days": days,
+                    "seeds": seeds,
+                    "reference_run_sha256": sha256(reference / "run.json"),
+                }
+            }
+        )
+    )
+    pairs = pd.DataFrame({"route_a": ["A", "A"], "route_b": ["B", "C"]})
+    write_partition(source, "calib-support", {"pairs.parquet": pairs})
+    template = rows().loc[lambda d: d.day.eq("2026-11-07")]
+    for day, cohort in days.items():
+        values = [template.loc[template.variant.eq("gps")]]
+        for seed in seeds:
+            values.append(
+                template.loc[~template.variant.eq("gps") & template.seed.eq(1)].assign(
+                    seed=seed
+                )
+            )
+        frame = pd.concat(values).assign(day=day, cohort=cohort)
+        write_partition(
+            source,
+            day,
+            {
+                "scores.parquet": frame,
+                "reproduction.parquet": pd.DataFrame(
+                    {
+                        "variant": ["m3", "no_u"],
+                        "max_error_s": [0.0, 0.0],
+                        "n_arrivals": [100, 100],
+                    }
+                ),
+                "coverage.parquet": pd.DataFrame(
+                    {
+                        "n_segments_observed": [100],
+                        "n_cells": [100],
+                        "centre_fallback_n": [10],
+                    }
+                ),
+            },
+        )
+    tool.publish(source)
+    folder = tmp_path / "docs/benchmarks/final-v1"
+    summary = pd.read_csv(folder / "shared-summary.csv")
+    ordinary = summary.loc[summary.group.eq("ordinary")]
+    assert ordinary.n_days.eq(5).all()
+    assert ordinary.n_pairs_min.eq(2).all()
+    assert np.allclose(ordinary.delta, -0.7)
+    proof = json.loads((folder / "shared-sources.json").read_text())
+    assert all(
+        sha256(tmp_path / name) == digest for name, digest in proof["files"].items()
+    )
+    (source / "partitions/2026-11-07/scores.parquet").write_bytes(b"corrupted")
+    with pytest.raises(ValueError):
+        tool.publish(source)

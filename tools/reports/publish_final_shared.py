@@ -299,15 +299,15 @@ def publish(source):
                     ax.annotate(
                         f"{value:.3f}",
                         (i + offset, value),
-                        xytext=(0, 9 if variant == "m3" else -16),
+                        xytext=(8, 9 if variant == "m3" else -16),
                         textcoords="offset points",
-                        ha="center",
+                        ha="left",
                         fontsize=8,
                         color=color,
                     )
         ax.set(xticks=np.arange(4), xticklabels=labels, title=title)
         ax.grid(alpha=0.2)
-        ax.margins(y=0.25)
+        ax.margins(x=0.16, y=0.25)
     axes[0].set_ylabel("Średni bezwzględny błąd korelacji względem GPS")
     fig.legend(
         *axes[0].get_legend_handles_labels(), loc="outside upper center", ncols=2
@@ -331,13 +331,27 @@ def publish(source):
         balanced_lines.append(
             f"| {label} | {int(balance.n_pairs_min)} | {balance.error_m3:.3f} | {balance.error_no_u:.3f} | {balance.delta:+.3f} [{balance.delta_lo:+.3f}; {balance.delta_hi:+.3f}] |"
         )
+    primary = main.loc["calib_centred"]
+    controlled = main.loc["within_segment"]
+    if main.delta_lo.gt(0).all():
+        conclusion = "W obu metodach przedziały różnicy błędów leżą powyżej zera: na tych dobach wyłączenie u lepiej odtwarza korelację GPS."
+    elif main.delta_hi.lt(0).all():
+        conclusion = "W obu metodach przedziały różnicy błędów leżą poniżej zera: na tych dobach pełny DES lepiej odtwarza korelację GPS."
+    else:
+        conclusion = "Przedziały różnic nie wskazują zgodnej przewagi tego samego wariantu w obu metodach."
+    if balanced.delta_lo.gt(0).all():
+        balance_conclusion = "Wniosek o mniejszym błędzie bez u utrzymuje się również przy stałym składzie par."
+    elif balanced.delta_hi.lt(0).all():
+        balance_conclusion = "Wniosek o mniejszym błędzie pełnego DES utrzymuje się również przy stałym składzie par."
+    else:
+        balance_conclusion = "Kontrola stałego składu par nie daje jednoznacznej przewagi tego samego wariantu w obu metodach."
     report = f"""# Wspólne zmiany opóźnień na tych samych odcinkach
 
 Dwa autobusy mogą mieć podobne opóźnienie, bo przejeżdżają przez ten sam korek. Samo dopasowanie średnich czasów przyjazdu nie mówi, czy symulacja odtwarza takie wspólne zmiany. Sprawdziliśmy więc przyrost opóźnienia dwóch linii jadących tym samym skierowanym odcinkiem w tym samym 15-minutowym oknie planowego odjazdu. Porównanie obejmuje pełny DES i ten sam model po wyłączeniu wspólnego pola zakłóceń u, na ośmiu dobach końcowego TEST i 30 seedach 60101-60130.
 
 ## Dobór par i wspólne wsparcie
 
-Wybraliśmy wszystkie {len(calib)} par linii, które na co najmniej trzech zwykłych dobach CALIB miały po co najmniej 30 wspólnych komórek odcinek/okno i 10 różnych okien. Dobór nie korzystał z korelacji TEST ani wyników modeli. Okno 900 s odpowiada zamrożonemu polu u. Jest to dodatkowa diagnostyka zaplanowana po innych ocenach TEST, a nie nowe niezależne prospektywne potwierdzenie. Parametry i wybór modelu pozostają zamrożone.
+Wybraliśmy wszystkie {len(calib)} par obejmujących {len(set(calib.route_a) | set(calib.route_b))} linii, które na co najmniej trzech zwykłych dobach CALIB miały po co najmniej 30 wspólnych komórek odcinek/okno i 10 różnych okien. Dobór nie korzystał z korelacji TEST ani wyników modeli. Okno 900 s odpowiada zamrożonemu polu u. Jest to dodatkowa diagnostyka zaplanowana po innych ocenach TEST, a nie nowe niezależne prospektywne potwierdzenie. Parametry i wybór modelu pozostają zamrożone.
 
 Przyrost to opóźnienie przyjazdu na koniec odcinka minus opóźnienie odjazdu z jego początku [s]. Obie obserwacje muszą dotyczyć sąsiednich pozycji tego samego kursu; brakującego przystanku nie przeskakujemy. Wszystkie warianty korzystają z dokładnie tych samych obserwowanych przejazdów. W komórce linii uśredniamy jej przejazdy; każda wspólna komórka ma równą wagę. GPS wyznacza dostępność danych, a nie wartości prognoz. Pary z niedostatecznym GPS, stałym szeregiem albo brakiem wyniku modelu pozostają oznaczone w tabelach. Brak nie jest korelacją równą zero.
 
@@ -357,6 +371,10 @@ Dla każdej pary i doby liczymy bezwzględną różnicę między korelacją poje
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 {chr(10).join(lines)}
 
+Po odjęciu profilu CALIB średnia korelacja GPS wynosi {primary.gps_r:.3f}, pełnego DES {primary.mean_r_m3:.3f}, a wariantu bez u {primary.mean_r_no_u:.3f}. Po kontroli wewnątrz odcinka są to odpowiednio {controlled.gps_r:.3f}, {controlled.mean_r_m3:.3f} i {controlled.mean_r_no_u:.3f}. Pełny model wiąże więc zmiany silniej niż GPS w tej próbie. {conclusion}
+
+To ograniczenie zamrożonego modelu, a nie dowód, że w rzeczywistości nie ma wspólnych zakłóceń. Wynik nie służy do ponownego wyboru modelu na TEST; wybór pozostaje oparty na wcześniej ustalonym kryterium SELECT. Nie modyfikujemy parametrów po tej ocenie.
+
 Ujemna różnica błędów przemawia za pełnym DES na tej miarze, dodatnia za wariantem bez u. Przedziały to bootstrap 5000 prób całych sparowanych dób, seed 69006. Trzydzieści symulacji nie zastępuje pięciu zaobserwowanych dni. To nie jest dowód przyczynowego wpływu korków ani ocena niepewności dopasowanych parametrów.
 
 ![Błąd odtworzenia korelacji i przedziały bootstrapu dni](../figures/final-v1/shared-correlation-errors.png)
@@ -370,6 +388,8 @@ Poniżej pozostawiamy tylko pary ocenialne w obu modelach na wszystkich pięciu 
 | Metoda | Stały zestaw par | Błąd DES | Błąd bez u | Różnica [95% CI] |
 | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(balanced_lines)}
+
+{balance_conclusion}
 
 ## Ograniczenia i odtwarzalność
 
