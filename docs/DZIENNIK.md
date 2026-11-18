@@ -35,6 +35,30 @@ Zasady:
 
 
 
+
+## 2026-11-18 - ścieżka oceny wspólnych odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) oceń wspólne zmiany opóźnień na odcinkach`.
+
+Zrobione:
+- Przygotowano dobór wszystkich par na zwykłych dobach CALIB: zakwalifikowano 390 par z co najmniej 30 wspólnymi komórkami i 10 różnymi oknami na co najmniej trzech dobach. Okno ma 900 s, jak zamrożone pole u.
+- Uruchomiono pełny DES/no_u na ośmiu dobach TEST i 30 seedach. Oba warianty korzystają z identycznych komórek GPS; kontrolujemy odtworzenie metryk wszystkich linii względem głównego TEST.
+- Przygotowano dwa profile korelacji: po centrach CALIB oraz po dodatkowym centrowaniu wewnątrz odcinka danej doby. Publikacja rozlicza brakujące wyniki i stały skład par, z bootstrapem całych sparowanych dób.
+
+Decyzje:
+- Progi i definicje zapisano w [planie](superpowers/plans/2026-11-16-final-data-freeze.md) przed obliczeniem nowych korelacji TEST. To dodatkowa diagnostyka po innych ocenach TEST, bez ponownego fitu lub wyboru modelu.
+- Nie zastępujemy nieokreślonej korelacji zerem. Dla porównania modeli wymagamy wszystkich 30 replikacji obu wariantów na tym samym wsparciu.
+- Pierwsze przygotowanie zatrzymało się przed zapisem partycji: factorize nie zachował nazw kolumn komórek. Po teście regresyjnym przywrócono nazwy jawnie i rozpoczęto nowy katalog `comparison-shared-test-v2`; pierwotny zachowano jako zastąpiony.
+
+Sprawdzone:
+- Osiem testów obejmuje mylącą korelację między odcinkami, brak wyniku przy stałej i małej próbie, dobór par, kierunek/okno i uśrednianie komórek, komplet replikacji oraz brak ich wybiórczego usuwania.
+- Dwie pierwsze doby ukończone z poprawnym odtworzeniem głównego TEST. Na pierwszej dobie GPS kwalifikuje 179 par dla profilu CALIB i 178 dla kontroli. Pozostałe doby nadal trwają.
+
+Otwarte / dalej:
+- Ukończyć pełną serię, opublikować wyniki i obejrzeć właściwy wykres. Całe zamrożenie i aktualizacja LaTeX/Unity pozostają otwarte.
+
+
 ## 2026-11-18 - ukończone rozkłady opóźnień całej sieci
 
 **Kto:** Kacper Lipiec
