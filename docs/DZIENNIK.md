@@ -39,6 +39,26 @@ Zasady:
 
 
 
+## 2026-11-18 - szczegółowa ocena sześciu modeli po zamrożeniu
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) uzupełnij końcowe porównanie modeli i kontrolę jakości GPS`.
+
+Zrobione:
+- Oceniono osiem dób TEST, sześć modeli i 30 seedów. Dodano zliczenie najniższych RMSE dla 160 linii, przekroje godzin, kierunków i pozycji w kursie oraz cztery wspólne maski jakości GPS. [Raport](results/FINAL_POROWNANIE_SZCZEGOLOWE.md).
+- W pełnej próbie najniższy RMSE ma: rozkład na 17 liniach, pełny DES na 11, DES bez wspólnych zakłóceń na 39, DES z rozciętymi obiegami na 33, AR na 38 i model empiryczny na 22. Osobno pokazano 135 linii z co najmniej 200 przyjazdami i trzema dobami.
+
+Decyzje:
+- Ranking linii waży przyjazdy, główny wynik sieci waży doby. Nie utożsamiamy liczby zwycięstw z istotnością statystyczną. Parametry i wybór SELECT pozostają zamrożone.
+- Usunięcie obu kursów niespójnych par zmienia RMSE pełnego DES z 205,12 na 204,95 s i nie zmienia kolejności modeli. To kontrola oceny ustalonych prognoz, bez dowodu stabilności parametrów po nowym dopasowaniu.
+
+Sprawdzone:
+- Wszystkie osiem partycji odtwarza metryki głównego TEST z tolerancją 1e-6 s. Obejrzano figurę, wykonano testy integracyjne publikacji; pełna seria: 1047 testów zaliczonych. Ruff poprawny.
+
+Otwarte / dalej:
+- Aktualizacja istniejącego sprawozdania i materiałów, następnie pakietów i scen Unity. Trzy wcześniejsze lokalne zmiany zasobów Unity pozostają poza commitem.
+
+
 ## 2026-11-18 - audyt źródeł chronologii we wszystkich kohortach
 
 **Kto:** Kacper Lipiec
