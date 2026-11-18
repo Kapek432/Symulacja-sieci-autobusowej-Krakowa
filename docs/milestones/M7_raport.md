@@ -131,3 +131,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Dodać wspólne [verify/report i lokalne archiwum](../data/ODTWARZANIE_FINAL.md): 15 publikatorów, 81 identycznych tabel i figur, fizyczna izolacja publikacji i kontrola SHA.
 
 - [x] Uzupełnić abstrakt, kontekst literaturowy z [dowodami źródłowymi](../raport/ZRODLA_I_DOWODY.md), rzeczywiste ustawienia zasobów, audyt Unity i wyprowadzenia w dodatku. Niewykonane badania opisano jako dalszą pracę; pozostaje końcowy przegląd autorów.
+
+- [x] Pokazać interfejs Unity w sprawozdaniu i dołączyć film z działającymi scenami. Siedem zrzutów w rozdziale realizacji praktycznej oraz plik `unity-demo.mp4` w lokalnym komplecie materiałów.

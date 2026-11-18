@@ -32,6 +32,26 @@ Zasady:
 ---
 
 
+## 2026-11-18 - pokaz interfejsu i scen Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) pokaż interfejs i sceny Unity w sprawozdaniu`.
+
+Zrobione:
+- Dodano siedem zrzutów z działającego Unity: panoramę OSM, wyszukiwarkę, ortofotomapę z budynkami, widok linii 179, panel pojazdu, zakłócenie i nową linię do Areny.
+- Złożono nagranie MP4 pokazujące ruch, zmianę kamery oraz przełączenie wariantów zakłócenia i rezerwy. W rozdziale realizacji praktycznej dodano odsyłacz do pliku filmu.
+
+Decyzje:
+- Film pokazuje interfejs w działaniu bez dodatkowych napisów, narracji ani plansz. Plik dołączono lokalnie obok PDF.
+
+Sprawdzone:
+- Obejrzano zrzuty oraz aktywne warianty scenariuszy. Sprawdzono kompilację i układ figur w PDF oraz odczyt całego MP4.
+
+Otwarte / dalej:
+- Przekazanie PDF i filmu wraz z materiałami do oddania.
+
+
+
 ## 2026-11-18 - pakiet odtwarzania i uzupełnienie sprawozdania
 
 **Kto:** Kacper Lipiec
