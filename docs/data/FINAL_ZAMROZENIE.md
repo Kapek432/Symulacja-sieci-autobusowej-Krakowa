@@ -228,3 +228,7 @@ Zwykłe doby: 64 696 przyjazdów; nietypowe: 39 394. Wszystkie warianty i seedy 
 ## Diagnostyka dopasowania
 
 `uv run python tools/reports/final_fit_diagnostics.py` odczytuje zamrożone historie prób i wybrany rejestr. [Raport](../results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md) rozlicza 310 restartów, późną poprawę celu, osiem parametrów każdej linii i odległość od granic w odpowiedniej skali. To ocena ograniczeń obecnego dopasowania; nie uruchamia kolejnych prób. Tabele mają prefiks `fit-*` w końcowych benchmarkach.
+
+## Rankingi podatności
+
+`uv run python tools/reports/final_disruption_rankings.py` sprawdza historyczną wersję wzoru, wyznacza wskaźniki z zamrożonego GTFS i zapisuje oddzielną migawkę `diagnostics-rankings-plan`, a następnie zestawia je ze skutkami DES. [Raport](../results/FINAL_RANKINGI_PODATNOSCI.md) zachowuje braki dla stałego rankingu. Jest to retrospektywne sprawdzenie wcześniejszych, stałych wzorów, nie nowy eksperyment z liczbowymi prognozami zamrożonymi przed końcowym TEST.

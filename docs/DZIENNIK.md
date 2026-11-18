@@ -33,6 +33,29 @@ Zasady:
 
 
 
+## 2026-11-18 - ranking podatności sześciu odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) oceń historyczne rankingi podatności odcinków`.
+
+Zrobione:
+- Porównano dwa wcześniej istniejące wskaźniki z końcowymi efektami DES, osobno dla pięciu dób i dawek 2/5/10 min. [Raport i wykres](results/FINAL_RANKINGI_PODATNOSCI.md).
+- Liczba przejazdów daje średnie korelacje rang około 0,727 / 0,750 / 0,675. Wskaźnik przerw i obiegów jest stały przy 2 i 5 min, więc nie ma określonej korelacji; przy 10 min średnia wynosi 0,793.
+- Wartości wskaźników z GTFS zapisano w osobnej niezmiennej migawce, bez odczytu efektów DES do ich obliczenia.
+
+Decyzje:
+- Zachowano dokładnie historyczną implementację z commita bdc80c3d. Nowe wartości są przeliczone retrospektywnie; nie przedstawiamy tego jako nowego prospektywnie zamrożonego eksperymentu.
+- Stały ranking ma brak korelacji, zamiast zera. Tabela podaje liczbę ocenialnych dób, a wykres pokazuje również poszczególne doby.
+- Uproszczony wskaźnik nie odwzorowuje losowego stanu przed incydentem ani minimum obrotu. Jego zerowa wartość nie wyklucza skutków w DES. Zgodność z DES nie potwierdza przewidywania rzeczywistych incydentów.
+
+Sprawdzone:
+- Wersja pliku wzoru jest bajtowo zgodna z historycznym commitem; rozkłady odpowiadają zamrożonemu scenariuszowi. Komplet 90 przypadków lokalizacja/dawka/doba.
+- Test remisów i stałego rankingu zaliczony; braki pozostają jawne. Właściwy wykres i tabela sprawdzone, Ruff poprawny.
+
+Otwarte / dalej:
+- Przenieść wnioski i ograniczenia do dokumentu końcowego, bez dopasowania nowej heurystyki do tych samych wyników.
+
+
 ## 2026-11-18 - diagnostyka historii i granic parametrów
 
 **Kto:** Kacper Lipiec

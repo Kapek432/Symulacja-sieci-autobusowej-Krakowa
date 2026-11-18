@@ -105,3 +105,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.
 
 - [x] Opracować [diagnostykę historii i granic](../results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md): 310 restartów, 155 modeli, zakresy liniowe i logarytmiczne, jawne ograniczenia budżetu i identyfikacji. Parametry pozostają bez zmian.
+
+- [x] Porównać [rankingi podatności](../results/FINAL_RANKINGI_PODATNOSCI.md) z końcowymi efektami sześciu lokalizacji i trzech dawek. Stałe rankingi oraz retrospektywny charakter przeliczenia są jawnie opisane; nie dopasowano wzoru do wyników.
