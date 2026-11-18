@@ -59,3 +59,16 @@ def test_full_rejects_smoke_claim_with_missing_day_partitions(tmp_path):
     )
     with pytest.raises(ValueError, match="smoke"):
         tool.require_smoke({**identity, "mode": "full"}, output)
+
+
+def test_public_report_refuses_technical_smoke(tmp_path):
+    from krakbus.validation.artifacts import open_run
+
+    path = Path(__file__).resolve().parents[2] / "tools/reports/publish_final_arena.py"
+    spec = importlib.util.spec_from_file_location("final_arena_report", path)
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    output = tmp_path / "smoke"
+    open_run(output, {"mode": "smoke"}, resume=False)
+    with pytest.raises(ValueError, match="full"):
+        tool.publish(output)

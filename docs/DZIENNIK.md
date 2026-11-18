@@ -33,6 +33,31 @@ Zasady:
 
 
 
+## 2026-11-18 - zaliczony smoke i pełna seria Areny
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przygotuj publikację końcowej serii Areny`; adapter `a0bce2fa`.
+
+Zrobione:
+- Ukończono pięć dób smoke i wszystkie 65 przebiegów. Różnica trajektorii oryginalnych kursów wynosi dokładnie 0 s, nie ma naruszeń jazdy ani obrotu. Wszystkie porównania planowego budżetu mieszczą się w 5%; największa różnica wynosi 4,4891%.
+- Potwierdzono, że koszty odtwarzają wcześniejszy audyt przygotowania profili. Zapisano publiczną [kontrolę techniczną](benchmarks/final-v1/arena-smoke-complete.json).
+- Po zaliczeniu bramki wystartowała pełna seria: pięć dób, 30 seedów, 13 wariantów. Dodano publikację pełnych wyników, kosztów i wykresu oczekiwania w dwóch kierunkach. Publikacja odrzuca smoke oraz niekompletną siatkę.
+
+Decyzje:
+- Brak bezpośredniej oferty pozostaje brakiem miary oczekiwania, zamiast zerem. Wzmocnienie 139/124 może poprawiać fragmenty podróży bez tworzenia bezpośredniego kursu całej relacji.
+- Uśredniamy najpierw replikacje w dobie, potem doby z równymi wagami. Przedział dla miary oczekiwania losuje całe doby i ma zakres pięciu wskazanych dni.
+- Miara oczekiwania wykorzystuje pełne odstępy między pierwszym i ostatnim odjazdem w oknie; czas pokrycia pozostaje w tabelach. Nie jest to cała podróż od drzwi do drzwi.
+
+Sprawdzone:
+- Wszystkie dzienne plany i replikacje smoke oraz ich SHA, identyczność kosztów z przygotowaniem do tolerancji 1e-9 h.
+- Publikację i układ wykresu sprawdzono na osobnej, jawnie oznaczonej kopii smoke w `/tmp`; te liczby i pliki nie są publikowane jako końcowa seria. Przy tej kontroli poprawiono tworzenie katalogu raportu.
+- Zestaw 32 testów adaptera, metryk, wspólnych szumów i publikacji zaliczony; Ruff i formatowanie poprawne. Pełny zestaw po dodaniu adapterów: 1008 testów zaliczonych w 148,47 s.
+
+Otwarte / dalej:
+- Pełna seria trwa. Po komplecie ma automatycznie powstać właściwy raport; następnie trzeba sprawdzić jego wyniki i wykres.
+- Rankingi podatności i pozostałe diagnostyki, sprawozdanie końcowe oraz Unity.
+
+
 ## 2026-11-18 - komplet końcowych zakłóceń w sześciu lokalizacjach
 
 **Kto:** Kacper Lipiec
@@ -45,7 +70,7 @@ Zrobione:
 
 Decyzje:
 - Każda doba ma równą wagę. Przedziały bootstrapowe losują całe doby, zachowując parowanie lokalizacji; nie służą twierdzeniom o stabilności sezonowej.
-- Kolejność średnich skutków zmienia się wraz z dawką. Nie utożsamiamy wyższej średniej z rozstrzygającą przewagą przy nakładających się przedziałach.
+- Kolejność średnich skutków zmienia się wraz z dawką. Wyższa średnia przy nakładających się przedziałach nie rozstrzyga przewagi lokalizacji.
 
 Sprawdzone:
 - SHA wszystkich 150 partycji i podsumowania `7bed7caa5c81c787e073ec79ba471113e1e8a3bd079a811ca52c77da313d7519`, pełna siatka 2700 kluczy i skończone wyniki.
