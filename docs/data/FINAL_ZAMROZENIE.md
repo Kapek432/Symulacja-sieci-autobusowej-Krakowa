@@ -224,3 +224,7 @@ uv run python tools/reports/publish_final_spatial.py
 Ukończona ocena znajduje się w `data/processed/final-v1/comparison-spatial-test`, a [raport](../results/FINAL_TRANSFER_LINII.md) zawiera wynik transferu grupowego, istniejących parametrów indywidualnych i rozkładu. Prognozy przestrzenne pozostają niezmienione. Dla lokalnych modeli zastosowano ten sam bank CALIB i zakres sześciu linii, a nie pełnosieciowe obiegi. Bank nie zawiera żadnej z sześciu linii kontrolnych. Osiem dobowych partycji przechowuje oddzielnie błąd średniej prognozy i błędy poszczególnych replikacji oraz pokrycie GPS.
 
 Zwykłe doby: 64 696 przyjazdów; nietypowe: 39 394. Wszystkie warianty i seedy mają identyczne przyjazdy w danej dobie. Pierwszy seed transferu został odtworzony dla każdej doby z dokładnością 1e-6 s. Wynik ma zakres sześciu linii wyłączonych jednocześnie z treningu wspólnych warstw, nie pełnego przeglądu każdej linii miasta.
+
+## Diagnostyka dopasowania
+
+`uv run python tools/reports/final_fit_diagnostics.py` odczytuje zamrożone historie prób i wybrany rejestr. [Raport](../results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md) rozlicza 310 restartów, późną poprawę celu, osiem parametrów każdej linii i odległość od granic w odpowiedniej skali. To ocena ograniczeń obecnego dopasowania; nie uruchamia kolejnych prób. Tabele mają prefiks `fit-*` w końcowych benchmarkach.

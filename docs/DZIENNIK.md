@@ -33,6 +33,29 @@ Zasady:
 
 
 
+## 2026-11-18 - diagnostyka historii i granic parametrów
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) opisz diagnostykę końcowego dopasowania`.
+
+Zrobione:
+- Sprawdzono 310 pełnych restartów po 64 próby, osiem parametrów 155 wybranych modeli i historie warstw wspólnych. [Raport i wykres](results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md).
+- Na 99 liniach najlepszą próbę znaleziono w ostatnich 16 próbach. Na 71 wybranych historiach cel poprawiał się w ostatniej ćwiartce o ponad 2%; 81 modeli ma co najmniej jeden parametr w skrajnych 5% zakresu.
+- Odległości dla zakresów logarytmicznych liczone są w skali logarytmicznej. Źródłowe tabele zachowują osobno rozrzut restartów i każdą granicę parametru.
+
+Decyzje:
+- To diagnoza ograniczeń ukończonego budżetu, bez ponownego dopasowania lub rozszerzania granic po TEST. Późna poprawa celu nie dowodzi poprawy na nowych danych.
+- Dla wspólnych warstw rozdzielono końcową ćwiartkę budżetu od wcześniejszej bramki ostatnich 16 prób. Rozrzut parametrów nie jest przedziałem ich niepewności.
+
+Sprawdzone:
+- Każda lokalna historia odpowiada SHA zamrożonego raportu fitu, a wybrane pliki parametrów odpowiadają końcowemu rejestrowi. Historie wspólne czytane są z zamrożonych kapsuł stabilności i grup.
+- Robocza historia korytarza zawiera dodatkową kolumnę details względem kapsuły stabilności; sprawdzono różnicę schematu i do audytu użyto wersji zamrożonej. Bez zmiany prób ani parametrów.
+- Test późnej poprawy i skali logarytmicznej zaliczony; Ruff poprawny, właściwy wykres obejrzany.
+
+Otwarte / dalej:
+- Zestawić diagnostykę z dodatkowymi losowaniami i rankingiem, następnie przenieść ograniczenia do końcowego dokumentu.
+
+
 ## 2026-11-18 - ocena transferu modelu na sześć wyłączonych linii
 
 **Kto:** Kacper Lipiec
