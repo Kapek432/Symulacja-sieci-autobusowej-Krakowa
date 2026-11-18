@@ -1,0 +1,25 @@
+{
+  "run_sha256": "2f5746ea1e43275b87232dafa556d4242565be1f8d988d7af25df5248ee411d3",
+  "partitions": {
+    "2026-11-07": "33e309640b7df5a2874ef9bcb8bfffb82b576af8e673844fdee006bd77944314",
+    "2026-11-08": "b7261be66bad5a4daa7a25b00f39e958a16d12ce24fd2e11a4bafc12eae00959",
+    "2026-11-09": "83fa49f928326e7e65dd3221c11000712e91de0695a0256d16d16adf9dfe3647",
+    "2026-11-10": "c25c3bf9dba9787971b67ca61a7096fdb0f01378fc89a2e7654b544f1f0def11",
+    "2026-11-11": "983974358346dce6c59c74c5837fe9e97b41dc662ae0a4f05883c5a0e71c562a",
+    "2026-11-12": "96c2d932caa4b3a55d98a5064c9ef61eb411fca7cf1c3dc587a3300238e6f977",
+    "2026-11-13": "2cfecaa9652ffaa75f23ef0d0d002a9b600685e95dcd2abcb5f163532b4bbec5",
+    "2026-11-14": "9f43e055d180cc68f0e3fc04227b4147b6986800a32021a1c430f7bdad601967"
+  },
+  "publisher_sha256": "179e67dfcc57ad0aa985cbaa9054b7b496b5512d3f595b9715f1f7eff1c79289",
+  "files": {
+    "docs/results/FINAL_ROZKLADY_OPOZNIEN.md": "17f839dbe5645d1355a02f065528ae531d7a06c26b70ff4883cafd86fc96d9d5",
+    "docs/figures/final-v1/test-delay-distributions.png": "a032310fa571c1b764fc8be032559697a8399073ca93a72c033c80a43e4c7f20",
+    "docs/benchmarks/final-v1/distributions-daily.csv": "c4a461dd88e64cb5ce1807e573b87216c4e65639fdf6c6a2623ef5483f6b53b5",
+    "docs/benchmarks/final-v1/distributions-summary.csv": "9da7fb23864e7245c75ca53ef27360bf97203fe09d23a3a8e6e904097dfa08f4",
+    "docs/benchmarks/final-v1/distributions-wholecity.csv": "ad66f22403dbb1eb64d5fb31ec2ad8529e62ff5192bc70d838ff9b1b14dcdb6b",
+    "docs/benchmarks/final-v1/distributions-gaps.csv": "1ef7990fbefcfdae4cb91b0244ed67d2522e4ba239c79aedaf86ceff36d3585c",
+    "docs/benchmarks/final-v1/distributions-replications.csv": "4b9d3fef48e57f9086eb7ec9a9dae08b11bc3a55ac2ecc2f7680ce1f3f8cce9b",
+    "docs/benchmarks/final-v1/distributions-reproduction.csv": "98dd75488a0a41b4798b12853aabfbd5cc99c6c841065098b4ab695d2792444e",
+    "docs/benchmarks/final-v1/distributions-coverage.csv": "581d49b51aa277487968186773284c1b1d537a6087780b742799d79382d00ae4"
+  }
+}

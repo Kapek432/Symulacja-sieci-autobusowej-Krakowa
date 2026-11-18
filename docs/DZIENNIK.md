@@ -34,6 +34,30 @@ Zasady:
 
 
 
+
+## 2026-11-18 - ukończone rozkłady opóźnień całej sieci
+
+**Kto:** Kacper Lipiec
+**Commity:** narzędzie `597b3c64`; `(feat) opublikuj końcowe rozkłady opóźnień sieci`.
+
+Zrobione:
+- Ukończono osiem dób TEST, sześć wariantów i 30 seedów. Wspólne wsparcie obejmuje 524 511 przyjazdów w pięciu zwykłych dobach oraz 345 485 w trzech nietypowych. [Raport i wykres](results/FINAL_ROZKLADY_OPOZNIEN.md).
+- Opublikowano mediany, P90/P99, przekroczenia progów i przyjazdy przed czasem dla całej sieci i linii. Osobne agregaty dotyczą dni roboczych, weekendów i dni nietypowych. Rozkład realizacji i rozkład średniej prognozy pozostają oddzielne.
+- Na zwykłych dobach pełny DES ma średni dobowy P90 bezwzględnego odchylenia 438,4 s wobec 303,2 s w GPS. Spóźnienia ponad 10 minut to 4,0% wobec 2,2%, a przyjazdy ponad minutę przed planem 12,4% wobec 0,8%.
+
+Decyzje:
+- Wyniki opisują zamrożony model; nie zmieniamy parametrów ani wyboru modelu po TEST. Niższy błąd średniej prognozy nie oznacza zgodności rozkładu realizacji.
+- Każda doba ma równą wagę. Percentyle agregatu są średnimi percentyli dobowych, nie percentylami całej połączonej próby. Odsetki w różnicach mają jednostkę punktów procentowych.
+- Statystyka przyjazdów przed czasem nie oznacza odjazdów przed planem. Czekanie obowiązuje na początku każdego kursu, bez dodatkowego czekania na przystankach pośrednich.
+
+Sprawdzone:
+- Wszystkie osiem niezmiennych partycji i siatki modeli, reprezentacji, seedów oraz liczebności. Odtworzenie n/MAE/RMSE/bias głównego TEST dla każdej linii i replikacji oraz średniej prognozy; maksymalna różnica poniżej 1e-12 s.
+- Pełny zestaw 1023 testów zaliczony w 171,76 s, w tym test całej publikacji z figurą i sumami kontrolnymi. Ruff i kontrola formatowania poprawne. Obejrzano właściwy wykres.
+
+Otwarte / dalej:
+- Współzmienność opóźnień na wspólnych odcinkach, rozliczenie pozostałych analiz historycznych oraz aktualizacja LaTeX, materiałów spotkania i eksportów Unity. Całe zamrożenie nie jest jeszcze zamknięte.
+
+
 ## 2026-11-18 - odtwarzanie rozkładów opóźnień TEST
 
 **Kto:** Kacper Lipiec

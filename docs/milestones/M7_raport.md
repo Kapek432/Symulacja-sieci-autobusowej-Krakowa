@@ -110,4 +110,4 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [x] Sprawdzić [stabilność Monte Carlo i ogony](../results/FINAL_STABILNOSC_MC.md): 3090 przebiegów na trzech dobach CALIB, po 1000 dodatkowych seedów, 10 wybranych linii, wspólne wsparcie GPS i jawne ograniczenia referencji. Bez zmiany głównego TEST.
 
-- [ ] Opracować rozkłady opóźnień ośmiu dób końcowego TEST: mediana, P90/P99, spóźnienia ponad 5/10 minut i przyjazdy przed czasem. Uruchomiono ocenę sześciu modeli na tych samych 30 seedach; publikacja wymaga zgodności z głównymi metrykami TEST.
+- [x] Opracować [rozkłady opóźnień](../results/FINAL_ROZKLADY_OPOZNIEN.md) ośmiu dób końcowego TEST: mediana, P90/P99, spóźnienia ponad 5/10 minut i przyjazdy przed czasem. Ukończono sześć modeli i 30 seedów, potwierdzono zgodność wszystkich metryk z głównym TEST; rozkład realizacji i średniej prognozy pozostają oddzielne.
