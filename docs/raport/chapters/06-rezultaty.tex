@@ -16,7 +16,7 @@ Dla poprzedniego przyjazdu spóźnionego co najmniej 10 min odsetek następnych 
 \subsection{Sprawdzenie wyniku bez linii 704}
 Kontrolę zaplanowano ze względu na duży udział linii 704 w krótkich przerwach CALIB. Z pierwotnej próby TEST usuwamy parę, gdy którykolwiek kurs należy do tej linii. Pozostaje 19\,987 par. Przy przerwie poniżej 5 min i poprzednim spóźnieniu poniżej 5 min odsetek późnych odjazdów zmienia się z 47,0\% (1313 par) na 31,2\% (847 par). Zależność najkrótszych przerw silnie zależy więc od składu próby. Wyłączenie jednej linii nie usuwa błędów rekonstrukcji czasów.
 
-\section{Dokładność DES poza kalibracją}
+\section{Ocena dokładności DES na danych TEST}
 \subsection{Błąd przyjazdów na korytarzu}
 Główna ocena obejmuje całą sieć. Sześć dawniej badanych linii pokazujemy jako przykłady tej samej oceny. Tabela podaje RMSE średniej prognozy z 30 replikacji na przyjazdach pięciu zwykłych dób TEST. Tutaj każdy przyjazd ma równą wagę, a niższa wartość oznacza mniejszy błąd. AR przewiduje kolejne opóźnienia na podstawie własnego stanu, bez rzeczywistego opóźnienia z ocenianego dnia. Warianty DES różnią się pojedynczym mechanizmem; parametry pozostają ustalone.
 
@@ -120,7 +120,8 @@ Po odjęciu stałych poziomów odcinka w danej dobie nadmierna korelacja pełneg
 \caption{Błąd odtwarzania współzmienności na wspólnych odcinkach, w tym kontrola poziomów odcinka i składu par.}
 \end{figure}
 
-\section{Podatność sieci na zakłócenia}
+\section{Eksperyment scenariuszowy: podatność sieci na zakłócenia}
+Od tego miejsca przedstawiamy wyniki zmian wprowadzanych w symulacji po zamrożeniu modelu. Ocena dokładności porównywała przyjazdy z GPS. W eksperymentach scenariuszowych zestawiamy przebiegi z symulacją kontrolną, aby oszacować skutek zakłócenia lub zmiany oferty w modelu.
 \subsection{Liczba pośrednio opóźnionych kursów i czas utrzymywania się skutków}
 Na jednym odcinku naraz dodajemy 2, 5 albo 10 min jazdy przejazdom z planowym odjazdem między 16:30 a 17:00. Kurs przekracza próg skutku, gdy choć jeden przyjazd jest późniejszy o co najmniej 60 s od kontroli z tymi samymi losowaniami. Kursy bezpośrednie przejeżdżają odcinek w oknie, a dalsze przejmują opóźnienie przez obieg. Łącznie oceniono 2700 interwencji.
 

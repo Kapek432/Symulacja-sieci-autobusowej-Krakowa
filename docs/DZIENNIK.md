@@ -31,6 +31,23 @@ Zasady:
 
 ---
 
+## 2026-11-18 - rozdzielenie etapów badania w sprawozdaniu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) rozdziel kalibrację, ocenę i scenariusze`.
+
+Zrobione:
+- Dodano schemat etapów z wyraźną granicą zamrożenia oraz nazwano podział danych, ocenę na GPS i eksperymenty scenariuszowe w nagłówkach.
+- Porównania wariantów DES przeniesiono do opisu oceny modelu. W scenariuszach wskazano przebieg kontrolny i zakres wspólnych dób TEST.
+
+Sprawdzone:
+- Kompilacja sprawozdania i układ schematu w PDF.
+
+Otwarte / dalej:
+- Przegląd sprawozdania przez autorów.
+
+
 
 ## 2026-11-18 - fotogrametryczny widok MSIP w pokazie Unity
 

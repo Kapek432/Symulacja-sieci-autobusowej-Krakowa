@@ -6,6 +6,28 @@ Celem projektu jest zbadanie, jak opóźnienia autobusów rozchodzą się w siec
 
 Parametry modelu dopasowujemy do przyjazdów i odjazdów odtworzonych z danych GPS. Dokładność oceniamy na osobnych dniach, porównując symulowane i obserwowane przyjazdy dla tych samych kursów i przystanków. Punktem odniesienia jest rozkład jazdy.
 
+\subsection{Etapy badania}
+Etap doboru modelu kończy się przed użyciem danych TEST. Od tego miejsca prowadzimy dwa rodzaje analiz. W ocenie dokładności porównujemy ustalony model z obserwacjami GPS. W eksperymentach scenariuszowych mierzymy różnicę między symulacją ze zmienionymi warunkami a odpowiadającym jej przebiegiem kontrolnym.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{c}
+\textbf{Dobór modelu} \\
+Kalibracja parametrów (CALIB) $\longrightarrow$ Wybór wariantu (SELECT) \\[3pt]
+$\downarrow$ \\
+\fbox{\textbf{Zamrożenie parametrów i wariantu}} \\[4pt]
+$\swarrow\hspace{6em}\searrow$
+\end{tabular}
+
+\smallskip
+\begin{tabular}{c@{\hspace{1.3em}}c}
+\textbf{Ocena na TEST} & \textbf{Eksperymenty scenariuszowe} \\
+Porównanie przyjazdów z GPS &  Porównanie scenariusza z kontrolą
+\end{tabular}
+\caption{Etapy badania. Zamrożenie modelu wyznacza granicę między doborem parametrów a analizą wyników.}
+\label{fig:etapy-badania}
+\end{figure}
+
 \subsection{Zakres projektu}
 Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalibrację, walidację i wizualizację. Symulację zdarzeń dyskretnych oznaczamy dalej skrótem DES, od angielskiego \emph{discrete-event simulation}. Badanie obejmuje pełną sieć autobusową. Sześć wcześniej wybranych linii pokazujemy jako przykłady, a błędy analizujemy także według godziny, kierunku i pozycji przystanku w kursie. Osobne studium przypadku dotyczy hipotetycznej linii przez Miasteczko Studenckie AGH do TAURON Areny.
 
