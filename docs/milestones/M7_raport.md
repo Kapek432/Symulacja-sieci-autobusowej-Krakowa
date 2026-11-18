@@ -115,3 +115,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Opracować [współzmienność przyrostów na wspólnych odcinkach](../results/FINAL_WSPOLNE_ODCINKI.md): 390 par CALIB, osiem dób TEST x 30 seedów pełnego DES/no_u, kontrola stałych poziomów i składu par. Publikacja zweryfikowana, z jawnym ograniczeniem zbyt silnej korelacji pełnego DES.
 
 - [x] Uzupełnić [empiryczną propagację GPS na TEST](../results/FINAL_PROPAGACJA_TEST.md): osiem dób, zgodność pojazdu i następstwa, 704 po obu stronach pary, przedziały bootstrapu dni i jawne małe próby. Nie jest to jeszcze ocena warunkowej propagacji DES.
+
+- [x] Ukończyć [audyt chronologii i źródeł GPS](../results/FINAL_AUDYT_CHRONOLOGII.md) na 40 przyjętych dobach, z niepewnością czasu, przecięciem wsparcia CALIB i 18 dowodami źródłowymi. Oddzielna ocena wrażliwości modeli nadal trwa.

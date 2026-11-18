@@ -38,6 +38,31 @@ Zasady:
 
 
 
+
+## 2026-11-18 - audyt źródeł chronologii we wszystkich kohortach
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) wyjaśnij źródła niespójnej chronologii GPS`.
+
+Zrobione:
+- Ukończono audyt wszystkich 40 przyjętych dób CALIB/SELECT/TEST i ich osobnych grup nietypowych. Każdy odstęp sprawdzono względem czasów oryginalnych epizodów: nie wystąpił błąd arytmetyki różnicy ani przesunięcie strefy czasowej. [Raport i źródłowy wykres](results/FINAL_AUDYT_CHRONOLOGII.md).
+- W CALIB znaleziono 631 odwróceń punktowych w 91 356 parach tego samego pojazdu; 600 ma rozłączne przedziały niepewności. W faktycznie zapisanym wsparciu funkcji celu jest 625 i 596 takich par na 91 122, odpowiednio około 0,69% i 0,65%.
+- Prześledzono po trzy największe przypadki z sześciu kohort. Oba wyznaczone czasy w każdym z 18 przypadków występują dosłownie w surowych raportach. W 14 cofa się numer przystanku następcy, w 7 kolejny raport po wyznaczonym odjeździe leży do 5 m od jego pozycji, w 2 pojawiają się sprzeczne stany dla tego samego czasu pojazdu.
+- Źródłowy przykład 304 z 13.11 pokazuje zmianę etykiet kursu i numeru przystanku podczas pobytu przy terminalu; sama mała luka do kolejnego raportu nie dowodzi odjazdu. Opisano ograniczenie obecnej rekonstrukcji granic epizodów.
+
+Decyzje:
+- Nie poprawiamy kolejności samym sortowaniem ani strefą czasową. Niewielkie odwrócenia zgodne z przedziałami niepewności są oddzielone od rzeczywiście rozłącznych przedziałów.
+- Źródła, model i wcześniejsze oceny pozostają niezmiennymi wersjami. Nie twierdzimy, że parametry po ponownym fitowaniu byłyby identyczne; audyt dowodzi przecięcia problemu ze wsparciem CALIB. Ocena wrażliwości tych samych modeli na pełnej próbie oraz po wyłączeniu końców/całych kursów jest osobnym krokiem.
+- Przebudowa rekonstrukcji GPS wymagałaby osobnej wersji danych i procesu dopasowania. W obecnym sprawozdaniu GPS opisujemy jako rekonstrukcję zdarzeń z raportów, z jawną jakością i ograniczeniami.
+
+Sprawdzone:
+- Wszystkie 40 partycji i partycja przecięcia wsparcia, manifesty źródeł i sumy kontrolne publikacji. Obejrzano wykres rzeczywistych stanów raportów, odtworzono obecność obu czasów w surowych danych.
+- Trzy testy audytu i jeden test dowodu źródłowego zaliczone; Ruff poprawny. Produkcyjny kod `src` i trzy lokalne zasoby Unity pozostają poza zmianami.
+
+Otwarte / dalej:
+- Trwa szczegółowe porównanie sześciu modeli na ośmiu dobach TEST z czterema wspólnymi maskami jakości; następnie aktualizacja LaTeX/materiałów i eksportów Unity zgodnie z zaakceptowaną kolejnością.
+
+
 ## 2026-11-18 - propagacja GPS w końcowym TEST
 
 **Kto:** Kacper Lipiec
