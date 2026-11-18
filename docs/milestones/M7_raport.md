@@ -113,3 +113,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Opracować [rozkłady opóźnień](../results/FINAL_ROZKLADY_OPOZNIEN.md) ośmiu dób końcowego TEST: mediana, P90/P99, spóźnienia ponad 5/10 minut i przyjazdy przed czasem. Ukończono sześć modeli i 30 seedów, potwierdzono zgodność wszystkich metryk z głównym TEST; rozkład realizacji i średniej prognozy pozostają oddzielne.
 
 - [x] Opracować [współzmienność przyrostów na wspólnych odcinkach](../results/FINAL_WSPOLNE_ODCINKI.md): 390 par CALIB, osiem dób TEST x 30 seedów pełnego DES/no_u, kontrola stałych poziomów i składu par. Publikacja zweryfikowana, z jawnym ograniczeniem zbyt silnej korelacji pełnego DES.
+
+- [x] Uzupełnić [empiryczną propagację GPS na TEST](../results/FINAL_PROPAGACJA_TEST.md): osiem dób, zgodność pojazdu i następstwa, 704 po obu stronach pary, przedziały bootstrapu dni i jawne małe próby. Nie jest to jeszcze ocena warunkowej propagacji DES.

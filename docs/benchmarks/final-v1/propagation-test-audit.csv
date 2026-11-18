@@ -1,0 +1,9 @@
+day,n_planned_links,n_nonnegative_links,n_good_endpoints,n_missing_endpoints,n_same_vehicle,n_different_vehicle,n_missing_vehicle,n_observed_sequence,n_ambiguous_trips_excluded,cohort,n_negative_gap_same_vehicle,n_negative_gap_observed_sequence,n_chronological_vehicle,min_actual_gap_s
+2026-11-07,5819,5819,3181,2638,3180,1,0,3171,44,test,10,10,3170,-53.0
+2026-11-08,5638,5638,3003,2635,3001,2,0,2987,41,test,9,8,2992,-52.0
+2026-11-09,9707,9707,5414,4293,5390,24,0,5374,68,test,31,28,5359,-919.0
+2026-11-10,9707,9707,5152,4555,5123,29,0,5110,75,special_test,32,32,5091,-105.0
+2026-11-11,5646,5646,2879,2767,2878,1,0,2869,188,special_test,6,6,2872,-658.0
+2026-11-12,9713,9713,5356,4357,5340,16,0,5320,147,special_test,31,30,5309,-402.0
+2026-11-13,9719,9719,5613,4106,5597,16,0,5575,71,test,28,28,5569,-1064.0
+2026-11-14,5816,5816,3351,2465,3347,4,0,3334,25,test,12,12,3335,-253.0

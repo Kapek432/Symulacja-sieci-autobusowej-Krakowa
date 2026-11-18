@@ -2,6 +2,7 @@
 
 **Trwa ponowne dopasowanie DES z czekaniem na początku każdego kursu.** Dotychczasowe wyniki DES mają status historyczny do czasu zastąpienia zgodnymi przeliczeniami. [Zakres, zależności i postęp](PRZELICZENIE_STARTOW_DES.md).
 
+- [Przenoszenie opóźnienia GPS na końcowym TEST](FINAL_PROPAGACJA_TEST.md) - przerwy między kursami, odsetki i liczebności, zgodność pojazdu oraz kontrola bez 704.
 - [Końcowe korelacje wspólnych odcinków](FINAL_WSPOLNE_ODCINKI.md) - 390 par linii wybranych na CALIB, pełny DES/no_u, kontrola różnic między odcinkami i zmiennego pokrycia GPS.
 - [Końcowe rozkłady opóźnień całej sieci](FINAL_ROZKLADY_OPOZNIEN.md) - osiem dób TEST, sześć modeli, mediana, P90/P99, spóźnienia i przyjazdy przed czasem; rozkład realizacji oddzielony od średniej prognozy.
 - [Kontrola nowej reguły startu i ponowne dopasowanie](PRZELICZENIE_STARTOW_DES.md#kontrola-samej-reguły-startu---ukończone-porównanie) - izolowany efekt czekania, tabela, wykres i stan nowej kalibracji.

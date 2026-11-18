@@ -37,6 +37,35 @@ Zasady:
 
 
 
+
+## 2026-11-18 - propagacja GPS w końcowym TEST
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) opublikuj propagację opóźnień GPS na TEST`.
+
+Zrobione:
+- Odtworzono osiem dób TEST z zamrożonych rozkładów i zdarzeń, bez symulacji i bez dopasowywania parametrów. [Raport, wykres odsetków i przedziały](results/FINAL_PROPAGACJA_TEST.md).
+- W pięciu zwykłych dobach z 36 699 planowych połączeń uzyskano 20 562 pary z dobrymi końcami i 20 515 z tym samym niepustym pojazdem. Dodatkowe potwierdzenie kolejności w dostępnych raportach zachowuje 20 441 par.
+- Przegląd wykazał 159 par z ujemnym rzeczywistym odstępem w ośmiu dobach, w tym 90 w zwykłych. Opublikowano osobny wariant z poprawną chronologią (20 425 par): odsetki 94,6%, 29,3% i 7,8% przy przerwach 5-<10/10-<15/>=15 min i poprzednim spóźnieniu >=10 min. Porównywalna z CALIB próba pozostaje jawnie oznaczona.
+- Przy spóźnieniu poprzednika >=10 min odsetek kolejnych odjazdów >=2 min po planie wynosi 94,7% przy przerwie 5-<10 min (150 par), 27,9% przy 10-<15 min (487 par) i 7,6% przy >=15 min (2071 par). Komórka <5 min zawiera tylko trzy pary i ma jawną etykietę małej próby.
+- Bez 704 po obu stronach zostaje 19 987 par. Dla przerwy <5 min i spóźnienia poprzednika <5 min odsetek zmienia się z 47,0% (1313 par) do 31,2% (847 par). Potwierdzenie następstwa w raportach zmienia odsetki o najwyżej 0,091 pp w komórkach obu prób mających N>=30.
+
+Decyzje:
+- Zachowano definicję CALIB wymagającą zgodnego pojazdu; następstwo w raportach stanowi dodatkową kontrolę. Brakujących kursów ani końcowych przystanków nie zastępujemy widocznymi sąsiadami.
+- Główny odsetek jest ilorazem sum par jak w CALIB, osobno zapisano średnie dobowych odsetków. Bootstrap 5000 razy losuje całe doby (seed 69007), zachowując parowanie zakresów 704; puste mianowniki są jawne i wyłączają publikację przedziału, zamiast dawać 0%.
+- Zgodność pojazdu i następstwo kursów w raportach nie gwarantują chronologii końców. Dodano audyt liczebności i największego odwrócenia (1064 s) oraz osobne pełne przeliczenie `chronological_vehicle`, bez zmiany zamrożonych wejść i metryk modeli.
+- Zależność przerw i późnych odjazdów ma charakter obserwacyjny. Nie przypisujemy jej przyczynowo wydłużeniu przerwy ani nie twierdzimy, że ta analiza GPS potwierdza warunkową propagację DES.
+
+Sprawdzone:
+- Wszystkie osiem niezmiennych partycji i zgodność wejść z głównym TEST, pełne siatki przedziałów oraz zgodność liczników z audytem jakości.
+- Pełny zestaw 1038 testów zaliczony po poprawkach w 152,07 s; sześć testów tej ścieżki obejmuje też chronologię, brak mutacji pierwotnych par i całą publikację. Test regresyjny wykazał błędne odrzucenie takich samych kluczy przy różnych porządkach categorical/tekstowym; porównujemy teraz zbiory kluczy i osobno odrzucamy duplikaty. Nie zmieniano wyliczonych par ani liczebności.
+- Ruff, formatowanie, sumy kontrolne publikacji i odnośniki sprawdzone; obejrzano właściwy wykres. Niezależny przegląd wykrył brak audytu chronologii; poprawkę i pełną analizę wrażliwości zaakceptowano w ponownym przeglądzie. Szczegółowe pary i identyfikatory pojazdów pozostają lokalnie, publikacja zawiera agregaty.
+
+Otwarte / dalej:
+- Ustalić przyczynę odwróconych czasów na poziomie źródłowych znaczników i rekonstrukcji końców; obecny raport jawnie dokumentuje problem i czułość wyniku.
+- Rozliczenie pozostałych analiz i definicji końcowych wyników, aktualizacja LaTeX, materiałów spotkania i eksportów Unity. Całe zamrożenie pozostaje otwarte.
+
+
 ## 2026-11-18 - końcowe korelacje wspólnych odcinków
 
 **Kto:** Kacper Lipiec
