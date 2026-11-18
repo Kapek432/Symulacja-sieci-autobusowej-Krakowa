@@ -146,7 +146,7 @@ Każdy scenariusz ma własny baseline na tym samym rozkładzie, modelu, dobie i 
 
 - [x] Ponownie wyeksportować GPS, rozkład i DES dla miejskiego replayu, porównania miejskiego oraz pokazu 179. Sceny `BusReplayCity`, `BusReplayDesCity`, `BusReplayComparisonCity` i odpowiedniki 179 muszą wskazywać końcowe paczki z tym samym zegarem.
 - [x] Odświeżyć paczki `BusReplayCityIncident`, `BusReplayReserveBus` i `BusReplayNowaLinia` po powtórzeniu odpowiednich scenariuszy. Dni i seedy do pokazu wybrać jawnie jako ilustracje, bez przedstawiania ich jako całej oceny.
-- [ ] Powtórzyć audyt liczników GPS/DES, klasyfikacji postojów i wspólnych odcinków. Liczba widocznych pojazdów nie jest bezpośrednio miarą dopasowania czasów przyjazdu.
+- [x] Powtórzyć audyt liczników GPS/DES, klasyfikacji postojów i wspólnych odcinków. Liczba widocznych pojazdów nie jest bezpośrednio miarą dopasowania czasów przyjazdu.
 - [ ] Sprawdzić Play, konsolę, zmianę wariantów, etykiety, przystanki i zgodność manifestu sceny z finalnym modelem. Dostępność połączenia z Unity trzeba sprawdzić przy wykonaniu.
 - [x] Podmienić aktualne tabele, figury, opisy danych i wnioski w `docs/raport/chapters/`, materiałach spotkania, raportach wynikowych i planie badawczym. W publikacji przedstawiać finalny model i jego odniesienia, bez porównań do odrzuconych dopasowań.
 - [x] Wykonać kontrolę wszystkich wartości i jednostek względem maszynowego indeksu wyników. Oddzielić RMSE prognozy od RMSE realizacji oraz procenty, liczebności i jednostki czasu.

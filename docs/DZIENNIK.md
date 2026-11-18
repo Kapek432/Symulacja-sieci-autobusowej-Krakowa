@@ -39,6 +39,27 @@ Zasady:
 
 
 
+## 2026-11-18 - końcowy audyt liczników, postojów i czasów odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) sprawdź końcowe liczniki i postoje GPS oraz DES`.
+
+Zrobione:
+- Zmierzono 1758 chwil, w tym pełną wspólną oś 1581 minut oraz pięć kontroli rzeczywistego BusFleet. Niezależna rekonstrukcja JSONL zgadza się z próbkowaniem Unity i flagami. [Raport](results/FINAL_AUDYT_LICZNIKOW.md).
+- O ustalonej przed audytem godzinie 12:00: 325 GPS i 484 DES; z flagą przerwy 79 i 231, bez flagi 246 i 253. Pokaz odtwarza 9.11 i seed 60101. Opisano luki, filtr terenu i etapy dopasowania raportów.
+- Sparowano 122 325 czasów jazdy i 135 121 postojów wewnątrz kursu; mediany różnicy DES minus GPS wynoszą +15,9 i -11,0 s. Wyłączono 570 niejednoznacznych kluczy epizodów.
+
+Decyzje:
+- Flaga przerwy nie mierzy rzeczywistego ruchu. Liczniki GPS i DES mają inne tożsamości; wynik nie wyznacza udziału błędu modelu w ich różnicy. Teren i mosty mają ustalony stan pokrycia.
+- Nie zmieniono parametrów ani wejść TEST. Nowy audyt jest osobną niezmienną migawką; publikacja nie wymaga działającego Unity.
+
+Sprawdzone:
+- Trzy testy granicy 120 s, duplikatów czasu, przyszłych raportów oraz niejednoznacznych/ujemnych postojów zaliczone. Ruff poprawny. Obejrzano figurę, sprawdzono pięć rzeczywistych liczników i 1758 zgodności próbkowania. Trzy lokalne zasoby Unity pozostają niezmienione.
+
+Otwarte / dalej:
+- Pakiet odtwarzania verify/report i redakcja sprawozdania, zgodnie z poleceniem kontynuacji szerszego planu.
+
+
 ## 2026-11-18 - poprawki po końcowym przeglądzie czterech etapów
 
 **Kto:** Kacper Lipiec

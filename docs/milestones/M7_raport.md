@@ -125,3 +125,5 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Odświeżyć i sprawdzić końcowe paczki miasta/179/incydentu/Areny/rezerwy w Unity: [instrukcja](../unity/UNITY_FINAL.md), manifesty i dowody Play, 255 EditMode oraz 1050 Python. Pozostałe punkty odtwarzalności i finalnej redakcji są rozliczane oddzielnie.
 
 - [x] Domknąć przegląd czterech końcowych etapów: rozdział eksperymentów w metadanych Unity, publikacja bez mutowania źródeł i odnośniki 179. Po poprawkach 1052 testy Python oraz ponowne przełączenie wszystkich wariantów Areny/rezerwy/incydentu bez błędów.
+
+- [x] Powtórzyć końcowy [audyt liczników, postojów i wspólnych czasów odcinków](../results/FINAL_AUDYT_LICZNIKOW.md): 1758 chwil, pięć kontroli BusFleet i sparowane zdarzenia tej samej doby.

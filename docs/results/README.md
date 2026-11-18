@@ -2,6 +2,7 @@
 
 Główne wyniki po zamrożeniu danych są w [indeksie końcowej serii](FINAL_WYNIKI.md). Starsze raporty poniżej opisują własne okresy i wersje modelu; nie zastępują końcowej oceny.
 
+- [Końcowy audyt liczników i postojów](FINAL_AUDYT_LICZNIKOW.md) - rzeczywiste próbkowanie Unity, dostępność raportów i czasy na tych samych odcinkach.
 - [Szczegółowa końcowa ocena sześciu modeli](FINAL_POROWNANIE_SZCZEGOLOWE.md) - 160 linii, przekroje błędów i wspólne maski jakości GPS.
 - [Audyt chronologii GPS i danych kalibracyjnych](FINAL_AUDYT_CHRONOLOGII.md) - 40 dób, przedziały niepewności, źródłowy przykład oraz wpływ na wsparcie CALIB.
 - [Przenoszenie opóźnienia GPS na końcowym TEST](FINAL_PROPAGACJA_TEST.md) - przerwy między kursami, odsetki i liczebności, zgodność pojazdu oraz kontrola bez 704.
