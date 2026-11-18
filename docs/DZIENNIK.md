@@ -33,6 +33,28 @@ Zasady:
 
 
 
+## 2026-11-18 - komplet końcowej symulacji linii do Areny
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcową symulację linii do Areny`; adapter `a0bce2fa`, publikacja `16f72cfd`.
+
+Zrobione:
+- Ukończono pięć dób, 30 powtórzeń i 13 wariantów: 1950 przebiegów oraz 23 400 wierszy miar. [Raport z wykresem i tabelami](results/FINAL_LINIA_ARENA.md).
+- Przy odjazdach co 15 min miara oczekiwania bezpośredniej nowej linii wynosi około 7,7 min do Areny i 7,5 min w przeciwnym kierunku dla parametrów grupy częstych linii. Na fragmentach trasy porównano także baseline i wzmocnienie 139/124.
+- Koszt nowej linii wynosi średnio 118,25 / 82,39 / 69,95 pojazdogodziny na dobę przy odjazdach co 10/15/20 min, ze szczytem floty 10/7/6 pojazdów.
+
+Decyzje:
+- Brak bezpośredniego kursu baseline lub wzmocnienia pozostaje brakiem miary, bez twierdzenia o braku możliwości podróży z przesiadką. Miary dotyczą określonych słupków i pełnych odstępów w oknie.
+- Wyniki są warunkowe względem trzech wariantów transferu parametrów i pięciu dób. Nie prognozują liczby pasażerów ani opłacalności finansowej.
+
+Sprawdzone:
+- Wszystkie 155 partycji planów i wyników, ich SHA, komplet siatki wariantów i relacji. Różnica trajektorii oryginałów wynosi dokładnie 0 s, bez naruszeń chronologii.
+- Właściwy wykres obejrzany; raport i jego dane sprawdzone. Manifest kontroli SHA `45769284f4fdb61513f9510d910de3ded23494f61c3994e26bd82e6e7c2465f9`.
+
+Otwarte / dalej:
+- Ocena linii wyłączonych z kalibracji, rankingi i pozostałe diagnostyki, sprawozdanie oraz Unity.
+
+
 ## 2026-11-18 - zaliczony smoke i pełna seria Areny
 
 **Kto:** Kacper Lipiec
