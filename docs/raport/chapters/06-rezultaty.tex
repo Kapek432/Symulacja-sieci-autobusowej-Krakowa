@@ -220,3 +220,13 @@ Dla taktu 15 min i grupy częstych linii miara oczekiwania $W=\sum h^2/(2\sum h)
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/arena-direct-wait.png}
 \caption{Oczekiwanie na bezpośrednią nową linię dla trzech transferów parametrów i taktów, bez dojść i przesiadek.}
 \end{figure}
+
+\section{Liczniki i czasy odcinków w Unity}
+Liczba pozycji widocznych na mapie zależy od dostępności próbek, postojów i zasięgu wczytanego terenu. Aby wyjaśnić różnice między GPS a DES, sprawdziliśmy 1758 chwil 9 listopada, przy ustalonym ziarnie 60101, oraz zgodność pięciu chwil z rzeczywistymi obiektami sceny. O godzinie 12:00 widocznych było 325 pozycji GPS i 484 DES. Flagę postoju miało odpowiednio 79 i 231 pozycji; bez tej flagi pozostawało 246 i 253. Flaga opisuje sposób prezentacji przerwy między kursami, a jej brak nie oznacza ciągłego ruchu. Wynik jednej realizacji nie jest oceną liczby autobusów faktycznie jadących po mieście.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/replay-counts.png}
+\caption{Widoczne pozycje GPS i DES oraz podział według flagi postoju w wybranej dobie i realizacji.}
+\end{figure}
+
+Osobno porównaliśmy te same kursy i odcinki. Dla 122\,325 sparowanych czasów jazdy mediana różnicy DES minus GPS wyniosła +15,9 s, a średni błąd bezwzględny 49,3 s. Dla 135\,121 postojów wewnątrz kursu mediany wyniosły 11 s w GPS i 0 s w DES. Różnica liczników wynika więc w dużej części z prezentacji postojów, ale zgodność liczby pozycji bez flagi nie usuwa różnic czasów przejazdu i obsługi przystanków. Pełne reguły dostępności i parowania zapisano w \path{docs/results/FINAL_AUDYT_LICZNIKOW.md}.

@@ -18,7 +18,7 @@
   {\Huge\bfseries Abstract\par}
 \end{center}
 \vspace{60pt}
-\emph{Do uzupełnienia.}
+We developed a discrete-event simulation of the Kraków bus network using GTFS schedules and continuously collected GTFS Realtime records. The model represents vehicle duties, trip connections and random travel-time disturbances. Unity provides synchronized playback of observed and simulated trajectories. Calibration, model selection and testing use separate service days; 155 lines have individual parameter sets. On five ordinary test days, covering 524,511 observed arrivals, the full model achieved a mean daily arrival-time RMSE of 205.12 s, compared with 209.76 s for the timetable. The interval for the difference includes zero, and simpler simulation variants obtained lower errors. Separate analyses examine delay distributions, propagation, shared-segment dependence and observation quality. Paired scenarios explore disruptions, timetable slack, a reserve bus and a hypothetical route through the AGH campus to the arena. Their effects describe the frozen model rather than verified operational benefits. The short test period, uncertain layover boundaries and incomplete representation of stop dwell times limit the conclusions. Results, source identities and reproduction instructions accompany the report.
 \clearpage
 \pagenumbering{arabic}
 \pagestyle{ssd}
@@ -45,8 +45,20 @@ Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy lokalnie poza repozytor
 Manifest \path{docs/benchmarks/final-v1/test-complete.json} identyfikuje wybrany model, przebieg oraz wszystkie osiem partycji TEST. Dodatkowe analizy zachowują własne manifesty źródeł. Główne porównania używają seedów 60101--60130; dodatkowe losowania diagnostyczne opisano w ich raportach. Nie zmieniamy zamrożonych parametrów po otwarciu TEST.
 
 \section{Polecenia odtworzenia tabel i wykresów}
-Indeks końcowych wyników podaje polecenie publikacji każdej analizy. Uruchomienie wymaga lokalnych artefaktów \path{data/processed/final-v1}. Sumy kontrolne tabel, figur i raportów zawiera \path{docs/benchmarks/final-v1/publication-index.json}. Kompilacja dokumentu: \texttt{tectonic --keep-logs main.tex} w katalogu \path{docs/raport}.
+Wspólne polecenie \texttt{uv run python} \path{tools/reproduce_final.py} \texttt{--phase verify} sprawdza tożsamość źródeł i analiz. Tryb \texttt{--phase report} z argumentem \texttt{--output KATALOG} odtwarza publikacje w nowym katalogu, bez zmiany danych i bieżącego dokumentu. Instrukcja \path{docs/data/ODTWARZANIE_FINAL.md} opisuje lokalne archiwum i zakres kontroli. Dane pozostają poza Git. Sumy kontrolne zawiera \path{docs/benchmarks/final-v1/reproduction-manifest.json}. Kompilacja dokumentu: \texttt{tectonic --keep-logs main.tex} w katalogu \path{docs/raport}.
 
 \section{Uzupełniające wyprowadzenia i wyniki}
-Wyprowadzenia i założenia opisuje \path{docs/model/MATEMATYKA_PROJEKTU.md}. Do uzupełnienia pozostaje wybór wyprowadzeń do ostatecznego dodatku, wraz z kontrolą zgodności odnośników z wersją kodu oddawanego projektu.
+Dla obserwacji $y$ i $K$ realizacji prognozy $\hat y_k$, przy $\bar y=K^{-1}\sum_k\hat y_k$, zachodzi
+\[
+\frac{1}{K}\sum_{k=1}^{K}(\hat y_k-y)^2=(\bar y-y)^2+\frac{1}{K}\sum_{k=1}^{K}(\hat y_k-\bar y)^2.
+\]
+Po zapisaniu $\hat y_k-y=(\hat y_k-\bar y)+(\bar y-y)$ składnik mieszany znika, ponieważ suma odchyleń od średniej jest zerowa. Błąd średniej prognozy i średni błąd realizacji opisują więc różne wielkości; drugi zawiera dodatkowo zmienność losowań.
+
+Przy równomiernym czasie przyjścia pasażera i pełnych odstępach $h_i$ między odjazdami oczekiwanie spełnia
+\[
+E[W]=\frac{\sum_i h_i^2}{2\sum_i h_i}.
+\]
+Prawdopodobieństwo trafienia w odstęp wynosi $h_i/\sum_j h_j$, a średni pozostały czas w tym odstępie to $h_i/2$. Miara nie wymaga modelu liczby pasażerów, lecz jej interpretacja zależy od założenia równomiernego napływu i sposobu obsługi granic okna. Scenariusz rezerwy stosuje własne jawnie zdefiniowane okno i reguły brzegowe.
+
+Dla planowej przerwy $L$ i odchyleń od planu $D_{\mathrm{arr}}$ oraz $D_{\mathrm{dep}}$ rzeczywista przerwa wynosi $G=L+D_{\mathrm{dep}}-D_{\mathrm{arr}}$. Wszystkie składniki mają jednostkę sekund. Ujemny wynik wskazuje odwróconą chronologię albo niepewne granice zdarzeń; nie jest czasem fizycznego postoju. Rozwinięcie założeń zawiera \path{docs/model/MATEMATYKA_PROJEKTU.md}.
 \end{document}

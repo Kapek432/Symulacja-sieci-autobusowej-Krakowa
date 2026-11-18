@@ -8,6 +8,10 @@ Od próby na linii 179 przeszliśmy do całej sieci i spójnego porównania mode
 
 Z rozkładu budujemy pełny plan doby i następstwo kursów tego samego pojazdu, również przy zmianie linii. DES wyznacza czasy przyjazdów i odjazdów, a Unity odtwarza zapisane trajektorie. Koła oznaczają GPS, romby DES, obie warstwy korzystają ze wspólnego zegara. Liczba widocznych pozycji nie mierzy dokładności: GPS może nie raportować autobusu podczas postoju, podczas gdy DES zachowuje przerwę w obiegu. Dokładność mierzymy na tych samych kursach i przystankach.
 
+Sprawdziliśmy też, skąd bierze się różnica liczników. **9 listopada o 12:00** mapa pokazywała **325 pozycji GPS i 484 DES**. Po odjęciu pozycji z flagą postoju pozostało **246 i 253**. Dużą część różnicy wyjaśnia sposób odtwarzania przerw między kursami, ale podobne liczniki nie oznaczają identycznych czasów jazdy: na sparowanych odcinkach mediana różnicy DES minus GPS wyniosła +15,9 s. To ilustracja jednej doby i realizacji. [Pełny audyt](../../results/FINAL_AUDYT_LICZNIKOW.md).
+
+![Liczniki GPS i DES oraz pozycje z flagą postoju](../../figures/final-v1/replay-counts.png)
+
 Indywidualne parametry ma **155 linii**. Linie bez własnego dopasowania korzystają z grup. Każde dopasowanie lokalne obejmuje osiem parametrów:
 
 - **Dryf w szczycie porannym [s/min]** - przeciętny przyrost lub spadek opóźnienia na minutę planowej jazdy rano.

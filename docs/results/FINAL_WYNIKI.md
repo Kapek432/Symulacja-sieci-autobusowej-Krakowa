@@ -38,3 +38,7 @@ Historycznych skanów mnożników zapasu, losowych kaskad, dodatniego sprzężen
 Audyt ujawnił niespójne granice epizodów GPS również w CALIB. Maski jakości mają mały wpływ na błędy tych samych ustalonych prognoz, lecz nie dowodzą stabilności parametrów po nowej rekonstrukcji. Ewentualna poprawa rekonstrukcji wymaga osobnej wersji danych, dopasowania i oceny. Pięć zwykłych dni TEST nie potwierdza stabilności sezonowej. Dodatkowe analizy tych samych dób są diagnostyką, nie nową niezależną walidacją.
 
 Sprawozdanie i materiał na spotkanie korzystają z tej serii. Przegląd literatury, rzeczywisty incydent, walidacja odstępów i pełna jazda rezerwy pozostają jawnie nieukończone. [Końcowe pakiety i kontrola scen Unity](../unity/UNITY_FINAL.md) są ukończone w zakresie opisanym w instrukcji: bez ręcznej próby paneli i bez benchmarku FPS. Pełny audyt liczników/postojów oraz pojedyncze polecenie odtworzenia archiwum pozostają odrębnymi punktami szerszego planu.
+
+## Audyt replayu i odtwarzalność
+
+[Liczniki, flagi postoju i sparowane czasy odcinków](FINAL_AUDYT_LICZNIKOW.md) odtwarza `uv run python tools/reports/publish_final_replay_audit.py`. [Wspólna instrukcja verify/report](../data/ODTWARZANIE_FINAL.md) opisuje 15 publikatorów i lokalne archiwum analiz. Kontrola 81 tabel i figur potwierdziła identyczne SHA-256.

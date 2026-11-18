@@ -4,7 +4,7 @@ Dłuższe planowe przerwy wiążą się z rzadszym spóźnieniem następnego odj
 
 Kontrola chronologii odrzuca 90 par zwykłego TEST, lecz zachowuje kierunek zależności. Audyt źródeł wskazuje ograniczenie odtwarzania granic postoju: zmiana etykiety kursu lub numeru przystanku może wystąpić przed rzeczywistym odjazdem. Ponieważ 625 takich par występuje też we wsparciu CALIB, możliwy jest wpływ na dopasowane parametry. Mała zmiana błędu ustalonych prognoz po wyłączeniu kursów nie wyklucza tego wpływu.
 
-\emph{Do uzupełnienia: porównanie wyników z literaturą.}
+Rozróżnienie kosztu zapasu i regularności jest zgodne z problemem opisanym przez Daganzo i Pilachowskiego \cite{daganzo2009}. Wynik naszej zmiany rozkładu 301 nie sprawdza jednak ich strategii regulacji. Podobnie ranking opóźnień sześciu odcinków nie zastępuje analizy utraty spójności sieci Candelieriego i współautorów \cite{candelieri2019}. Zakres walidacji ograniczamy do warunków i miar rzeczywiście sprawdzonych, zgodnie z rozróżnieniem Sargenta \cite{sargent2013}.
 
 \section{Dokładność modelu i zakres generalizacji}
 \subsection{Dni robocze, weekendy i późniejsze doby}
@@ -52,7 +52,7 @@ Scenariusze mierzą zmianę względem kontroli przy identycznych losowaniach. Ic
 
 Zmiana rozkładu 301 z +5 min zapasu przesuwa przyjazdy średnio o 276 s i nie zmniejsza spóźnienia względem własnego planu. Celem nie powinno więc być samo zwiększenie zapasu. Rezerwa zmniejsza jedną długą przerwę, lecz ma mały wpływ na średnie oczekiwanie trzech ofert w całej godzinie. Koszt zasobu i pełna jazda rezerwy pozostają poza badaniem.
 
-\emph{Do uzupełnienia: porównanie z udokumentowanym rzeczywistym incydentem, jeśli dostępne będą miejsce, czas i wystarczające dane GPS.}
+Nie wykonaliśmy porównania z rzeczywistym incydentem. Taka ocena wymaga udokumentowanego miejsca i czasu zdarzenia oraz wystarczającego pokrycia GPS. Pozostaje kierunkiem dalszej walidacji scenariuszy.
 
 \subsection{Zakres wniosków dla nowej linii}
 Historyczne studium rozkładowe obejmuje dojście, oczekiwanie i przesiadki w trzech październikowych dobach. Końcowy DES ocenia odjazdy bezpośrednie w listopadowym TEST. Mniejsza miara oczekiwania na wspólnym fragmencie nie oznacza krótszej podróży każdego pasażera. Nowa linia nie ma własnego GPS, więc wyniki zależą od transferu parametrów. Wykonalność całej trasy, warunki eksploatacyjne, popyt i zapełnienie wymagają osobnego potwierdzenia.

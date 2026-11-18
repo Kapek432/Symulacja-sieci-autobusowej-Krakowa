@@ -3,9 +3,7 @@
 Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane cechy ruchu. Zestaw statystyk używanych do tego porównania oznaczamy przez $S$. Statystyki odniesienia, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważone różnice między znormalizowanymi statystykami symulacji i obserwacji. Następnie oceniamy ustalony model na dniach walidacyjnych. Dla linii odłożonych do walidacji przestrzennej zapisujemy prognozy przed rozpoczęciem ich indywidualnej kalibracji.
 
 \section{Komponenty sprzętowe}
-\emph{Do aktualizacji: sprzęt i ustawienia użyte w końcowych obliczeniach.}
-
-Obliczenia wykonaliśmy lokalnie. Przy kalibracji trzy procesy równolegle wykonywały powtórzenia symulacji. Czasy w logach dotyczą tego środowiska i tych uruchomień.
+Obliczenia wykonaliśmy lokalnie na komputerze z 16 GiB pamięci. Rejestr zasobów końcowej kalibracji zapisuje dwa równoległe zadania. Dobór współbieżności uwzględniał połowę dostępnej pamięci i zapas względem pomiaru próbnego. Ustawienia zachowano w \path{data/processed/final-v1/local-fits/resources.json}. Czasy logów odnoszą się do tych uruchomień; nie stanowią porównania wydajności komputerów. Wersje zależności określa \path{uv.lock}, a ziarna losowe i konfiguracje zapisano przy wynikach.
 
 \section{Oprogramowanie}
 Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta.

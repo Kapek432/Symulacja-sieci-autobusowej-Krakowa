@@ -65,6 +65,8 @@
     "docs/benchmarks/final-v1/rankings-complete.json": "c950422a9173f368b148e4adddc73e16560576e6becfcfe009744eadae029549",
     "docs/benchmarks/final-v1/rankings-daily.csv": "19a36be3f93ccaddbf4dfb0117440469ece80cf3f3dbee32b8c1189938f93537",
     "docs/benchmarks/final-v1/rankings-summary.csv": "e4bc70c7c1ff131369cc4385a489e39c68af79df071d31684412d2c1b33d9584",
+    "docs/benchmarks/final-v1/replay-counts-complete.json": "5f2439fed8f24f2d5c9a95bd2ad74d2727f4e880d0a5a054ca09ff6b347b276d",
+    "docs/benchmarks/final-v1/replay-counts.csv": "8b875849651a383533388299ca868e30b4e1db28bdc520b44a424a21c9c1f544",
     "docs/benchmarks/final-v1/reserve-bus-choices.csv": "590a86f773c5994d50cfd82652c9d9117690ad61dc95e507ef48fcece795f197",
     "docs/benchmarks/final-v1/reserve-bus-complete.json": "129c44bf3a0a611c3b1cd34224b71774adda8cab7bbe5305e143608b5ee929ac",
     "docs/benchmarks/final-v1/reserve-bus-daily.csv": "c325e9bc377355869467bc25d74fb3eb9a2f2402b3fe927f55c44340422df503",
@@ -104,6 +106,7 @@
     "docs/figures/final-v1/gps-propagation-test.png": "b40da678382f915469d1ee07c421f56ebd5f12795eb68ea156024c16e4467fde",
     "docs/figures/final-v1/gps-source-chronology.png": "58342050cd9b77322e25f7972d66ca186cb344c6a92a3364bf6a7d46cc121057",
     "docs/figures/final-v1/mc-stability-tails.png": "e2a786e44ee2ba7dc41852d0a6797cb0c63b085173ca5286b74209bee12c3ed3",
+    "docs/figures/final-v1/replay-counts.png": "d28db27c1f6cea0edbbc6170c1300fdb08aaf2aaf2d0dcaa2401b60b60d4a412",
     "docs/figures/final-v1/reserve-bus.png": "6fb47fbe88228527537639258ce0bdd96db712eab6ec8350911cbcd0910f261f",
     "docs/figures/final-v1/shared-correlation-errors.png": "e5cf71938edbd653a897ab7b33a79af0d0770ecbf10651c351195e88665e4693",
     "docs/figures/final-v1/spatial-comparison.png": "c23347cd502857e57e354cbebaeb3124e38cf87a64b54cf93bf836bdaf933fe0",
@@ -111,6 +114,7 @@
     "docs/figures/final-v1/test-detailed-errors.png": "648165dfb9acff0114016c425c6b63b20c1dc8d52fa240c8426829df72b82719",
     "docs/figures/final-v1/test-model-comparison.png": "ad432f1b6327fdf64b3fbdc75896a79cef8a29115b4d7ed8c433d99d89915dce",
     "docs/results/FINAL_AUDYT_CHRONOLOGII.md": "a8baa3e69087e414e7aeff73a85169e6c3d73b8948de9294ff5bdec37fa6785a",
+    "docs/results/FINAL_AUDYT_LICZNIKOW.md": "6084085085ee4df1b140a9ed5235e8ef7abbc3861870bee286c6c014181e2485",
     "docs/results/FINAL_AUTOBUS_REZERWOWY.md": "8dadbf8c4d725ed21c1381c56c1d4f887b427f94f335454ec7b03c54b8b1ce8f",
     "docs/results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md": "48917404daa26dfbf6027e99678ba8c454d6325b8698924519cf6da33e765aa6",
     "docs/results/FINAL_LINIA_ARENA.md": "a25b06c91efefd9b32d04ae083e2df2bbfa81ce6c07b7d10cca27b2a94c609e7",
@@ -124,7 +128,7 @@
     "docs/results/FINAL_TEST_MODELI.md": "059ee8c239a28091a093a6c48810ed1c3abb8616c5f62085a4f18eaccfeb2c96",
     "docs/results/FINAL_TRANSFER_LINII.md": "a0cf0e08f994e4957c71ebad044f843dec895371c3861dfacccc8ba50c738367",
     "docs/results/FINAL_WSPOLNE_ODCINKI.md": "a7edc14b32a02e8ff3c4adf85ad19d1238fa5c2abc0874438d4d7fc7a139a3e4",
-    "docs/results/FINAL_WYNIKI.md": "8cb53add3853260c06ac49cd9b02f109e49bd7ceecb08575ec7b499cd7df3315",
+    "docs/results/FINAL_WYNIKI.md": "90f5e9ed63fa8d9b695f09370d9e5b8dd0c383a2ec445457eda8adb96d2824f2",
     "docs/results/FINAL_ZAKLOCENIA.md": "d55b91ef0155b3c66d8d37d24e52e4e3cdcf5f20b1619aef9885475f4722d62c"
   }
 }

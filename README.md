@@ -40,3 +40,7 @@ Kod pakietu: `src/krakbus/` (`ingest/` rozkład GTFS i surowe partycje, `observe
 uv run pytest
 uv run ruff check .
 ```
+
+## Odtworzenie zamrożonej serii
+
+[Instrukcja verify/report i lokalnego archiwum](docs/data/ODTWARZANIE_FINAL.md). Kontrola: `uv run python tools/reproduce_final.py --phase verify`. Dane analiz pozostają poza Git; `--public-only` sprawdza wyłącznie część publiczną.

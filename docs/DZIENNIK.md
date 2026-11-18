@@ -32,6 +32,27 @@ Zasady:
 ---
 
 
+## 2026-11-18 - pakiet odtwarzania i uzupełnienie sprawozdania
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przygotuj pakiet odtwarzania i uzupełnij sprawozdanie`.
+
+Zrobione:
+- Dodano wspólne verify/report/bundle: inwentarz SHA, 15 publikatorów w fizycznej kopii i lokalne archiwum kodu oraz analiz. Wszystkie 81 porównanych tabel CSV i figur PNG odtworzono identycznie. [Instrukcja](data/ODTWARZANIE_FINAL.md).
+- Uzupełniono abstrakt, przegląd literatury i zakres porównań, rzeczywiste ustawienia zasobów, wyniki audytu liczników oraz wyprowadzenia w dodatku. [Dowody pełnotekstowe źródeł](raport/ZRODLA_I_DOWODY.md). Materiał spotkania zawiera krótkie wyjaśnienie liczników i figurę.
+
+Decyzje:
+- Archiwum obejmuje analizy, nie projekt Unity i mapy; dane pozostają poza Git i nie zostały wysłane do zewnętrznego serwisu. Brak pomiarów incydentu i walidacji odstępów opisano jako ograniczenia, bez wyników zastępczych.
+- Publikacja odrzuca wyjście wewnątrz źródeł przed tworzeniem katalogów. Poprawkę potwierdzono dwoma testami odtwarzającymi błąd po niezależnym przeglądzie.
+
+Sprawdzone:
+- Siedem testów narzędzia odtwarzania, kontrola SHA wszystkich 81 tabel/figur, Ruff i formatowanie; pełna seria testów rozliczona w końcowej weryfikacji.
+- Wbudowana kompilacja i Tectonic: PDF 50 stron, bez niezdefiniowanych odnośników i przepełnienia linii; obejrzano zmienione strony. Trzy wcześniejsze lokalne materiały/font Unity zachowały swoje SHA.
+
+Otwarte / dalej:
+- Końcowy przegląd autorów, przekazanie lokalnego archiwum zespołowi i ręczny pokaz interfejsu Unity. Rzeczywisty incydent, walidacja odstępów i dłuższy niezależny TEST wymagają dalszych danych/badań. Bez zmiany parametrów na podstawie TEST.
+
+
 
 
 

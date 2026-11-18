@@ -177,3 +177,10 @@ Zamrożenie uznajemy za domknięte, gdy wszystkie etapy mają kompletne artefakt
 ## Wykonanie czterech uzgodnionych etapów - 18.11.2026
 
 Ukończono audyt źródeł GPS i wsparcia CALIB na 40 dobach, szczegółowe porównanie sześciu modeli na ośmiu dobach TEST, aktualizację sprawozdania/materiałów oraz pakietów i dziewięciu scen Unity. [Indeks końcowej serii](../../results/FINAL_WYNIKI.md), [instrukcja Unity i zakres kontroli](../../unity/UNITY_FINAL.md). Sześć głównych scen sprawdzono w Play po wczytaniu mapy, z przełączaniem wszystkich wariantów i zerem błędów konsoli. Paneli nie klikano ręcznie; 255 testów EditMode i 1050 testów Python zaliczonych. Szerszy plan nadal ma osobne punkty audytu liczników/postojów, pakietu odtworzenia oraz finalnej redakcji. Niepowtórzone skany historyczne są jawnie wyłączone z końcowych wniosków liczbowych.
+
+## Domknięcie szerszego zakresu - 18.11.2026
+
+- [x] Audyt liczników, postojów i sparowanych czasów odcinków Unity: 1758 chwil i pięć kontroli rzeczywistej sceny.
+- [x] Wspólne verify/report, izolowana publikacja i lokalny pakiet analiz z integralnością SHA: [instrukcja](../../data/ODTWARZANIE_FINAL.md). Wszystkie 81 porównanych tabel i figur odtworzono identycznie.
+- [x] Redakcja możliwych do uzupełnienia części sprawozdania: abstrakt, literatura, zasoby, audyt replayu i dodatek matematyczny. Niewykonanych badań nie zastąpiono wynikami.
+- [ ] Końcowy przegląd autorów, ręczny pokaz paneli i przekazanie archiwum pozostałym autorom. Rzeczywisty incydent i walidacja odstępów pozostają dalszymi badaniami.
