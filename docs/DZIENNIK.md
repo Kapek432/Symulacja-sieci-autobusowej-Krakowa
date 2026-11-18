@@ -33,6 +33,28 @@ Zasady:
 
 
 
+
+## 2026-11-18 - odtwarzanie rozkładów opóźnień TEST
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) odtwórz rozkłady opóźnień końcowego TEST`.
+
+Zrobione:
+- Dodano wznawialną ocenę rozkładów całej sieci na ośmiu dobach TEST, sześciu wariantach i tych samych 30 seedach co w głównej ocenie. Przygotowano publikację mediany, P90/P99, spóźnień ponad 5/10 minut i przyjazdów przed czasem.
+- Oddzielono rozkład 30 realizacji od rozkładu średniej prognozy. Agregaty nadają równą wagę dobom; braki GPS nie są zerami.
+
+Decyzje:
+- Parametry i główne metryki TEST pozostają zamrożone. Każda doba musi odtworzyć liczebności i błędy wszystkich linii, modeli i seedów do 1e-6 s przed zapisem wyników.
+- Pierwsze uruchomienie przerwano przed publikacją doby po wykryciu niezgodności typów nullable Pandas z NumPy w kontroli metryk. Poprawiono wyłącznie adapter porównania liczb i uruchomiono nowy katalog `comparison-distributions-test-v2`; stary artefakt zachowano z oznaczeniem zastąpienia.
+
+Sprawdzone:
+- Sześć testów obejmuje progi, zachowanie skrajności, różnicę między średnią a mieszaniną, typy nullable, równe wagi dni, braki linii i odrzucenie niepełnych publikacji. Ruff i kontrola formatowania poprawne.
+- Pierwsze dwie ukończone doby odtworzyły główne metryki z maksymalną różnicą poniżej 6e-13 s. Pozostałe doby i pełna publikacja nadal trwają.
+
+Otwarte / dalej:
+- Ukończyć osiem dób, opublikować rzeczywiste wyniki i obejrzeć wykres. Następnie ocena współzmienności oraz aktualizacja dokumentu i eksportów Unity.
+
+
 ## 2026-11-18 - stabilność Monte Carlo i skrajne opóźnienia
 
 **Kto:** Kacper Lipiec
