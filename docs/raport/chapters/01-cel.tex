@@ -9,19 +9,22 @@ Etap doboru modelu kończy się przed użyciem danych TEST. Od tego miejsca prow
 
 \begin{figure}[H]
 \centering
-\begin{tabular}{c}
-\textbf{Dobór modelu} \\
-\shortstack{Dopasowanie parametrów\\na danych CALIB} $\longrightarrow$ \shortstack{Wybór wersji DES\\na osobnych danych SELECT} \\[3pt]
-$\downarrow$ \\
-\fbox{\textbf{Zamrożenie parametrów i wariantu}} \\[4pt]
-$\swarrow\hspace{6em}\searrow$
-\end{tabular}
-
-\smallskip
-\begin{tabular}{c@{\hspace{1.3em}}c}
-\textbf{Ocena na TEST} & \textbf{Eksperymenty scenariuszowe} \\
-Porównanie przyjazdów z GPS &  Porównanie scenariusza z kontrolą
-\end{tabular}
+\begin{tikzpicture}[
+    stage/.style={draw=black!42, fill=black!3, rounded corners=2pt, align=center, minimum width=5.70cm, minimum height=1.22cm, inner sep=4pt, font=\small},
+    flow/.style={->, draw=black!72, line width=0.65pt},
+    branch/.style={draw=black!72, line width=0.65pt}
+]
+\node[stage] (calib) at (-3.18,0) {\textbf{Dopasowanie parametrów}\\na danych CALIB};
+\node[stage] (select) at (3.18,0) {\textbf{Wybór wersji DES}\\na osobnych danych SELECT};
+\node[stage, fill=black!12, draw=black!65, minimum width=7.2cm, minimum height=0.86cm] (freeze) at (0,-1.82) {\textbf{Zamrożenie parametrów i wariantu}};
+\node[stage] (test) at (-3.18,-3.70) {\textbf{Ocena na TEST}\\Porównanie przyjazdów z GPS};
+\node[stage] (scenarios) at (3.18,-3.70) {\textbf{Eksperymenty scenariuszowe}\\Porównanie scenariusza z kontrolą};
+\draw[flow] (calib.east) -- (select.west);
+\draw[flow] (select.south) -- (3.18,-0.93) -| (freeze.north);
+\draw[branch] (freeze.south) -- (0,-2.66);
+\draw[flow] (0,-2.66) -| (test.north);
+\draw[flow] (0,-2.66) -| (scenarios.north);
+\end{tikzpicture}
 \caption{Etapy badania. Zamrożenie modelu wyznacza granicę między doborem parametrów a analizą wyników.}
 \label{fig:etapy-badania}
 \end{figure}
