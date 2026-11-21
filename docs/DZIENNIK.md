@@ -31,6 +31,19 @@ Zasady:
 
 ---
 
+## 2026-11-21 - polskie streszczenie sprawozdania
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) napisz streszczenie sprawozdania po polsku`.
+
+Zrobione:
+- Zmieniono nagłówek i wpis w spisie treści na „Streszczenie”. Opis celu, etapów i głównych wyników zapisano po polsku.
+
+Sprawdzone:
+- Kompilacja sprawozdania i polski wpis w spisie treści.
+
+
 ## 2026-11-18 - rozdzielenie etapów badania w sprawozdaniu
 
 **Kto:** Kacper Lipiec

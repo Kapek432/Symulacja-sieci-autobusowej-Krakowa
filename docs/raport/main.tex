@@ -13,12 +13,16 @@
 \tableofcontents
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{Abstract}
+\addcontentsline{toc}{chapter}{Streszczenie}
 \begin{center}
-  {\Huge\bfseries Abstract\par}
+  {\Huge\bfseries Streszczenie\par}
 \end{center}
 \vspace{60pt}
-We developed a discrete-event simulation of the Kraków bus network using GTFS schedules and continuously collected GTFS Realtime records. The model represents vehicle duties, trip connections and random travel-time disturbances. Unity provides synchronized playback of observed and simulated trajectories. Calibration, model selection and testing use separate service days; 155 lines have individual parameter sets. On five ordinary test days, covering 524,511 observed arrivals, the full model achieved a mean daily arrival-time RMSE of 205.12 s, compared with 209.76 s for the timetable. The interval for the difference includes zero, and simpler simulation variants obtained lower errors. Separate analyses examine delay distributions, propagation, shared-segment dependence and observation quality. Paired scenarios explore disruptions, timetable slack, a reserve bus and a hypothetical route through the AGH campus to the arena. Their effects describe the frozen model rather than verified operational benefits. The short test period, uncertain layover boundaries and incomplete representation of stop dwell times limit the conclusions. Results, source identities and reproduction instructions accompany the report.
+Opracowaliśmy symulację zdarzeń dyskretnych (DES) dla krakowskiej sieci autobusowej. Wykorzystaliśmy rozkłady GTFS oraz samodzielnie zbierane komunikaty GTFS Realtime. Model odwzorowuje następstwo kursów tego samego pojazdu oraz losowe zakłócenia czasu jazdy. W Unity można odtwarzać pozycje obserwowane i symulowane ze wspólnym zegarem.
+
+Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na pięciu zwykłych dobach testowych, obejmujących 524\,511 przyjazdów, średni dobowy błąd RMSE czasów przyjazdu wyniósł 205,12 s dla pełnego DES oraz 209,76 s dla rozkładu. Przedział różnicy obejmuje zero, a uproszczone warianty DES uzyskały niższy RMSE od pełnego modelu. Osobno zbadaliśmy rozkłady opóźnień, ich przenoszenie między kursami, zależności na wspólnych odcinkach i jakość obserwacji.
+
+Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakłóceń, zmian zapasu w rozkładzie, wykorzystania autobusu rezerwowego i uruchomienia nowej linii przez Miasteczko Studenckie AGH do TAURON Areny. Wyniki opisują skutki tych zmian w modelu. Zakres wniosków ograniczają krótki okres testowy, niepewność momentów rozpoczęcia i zakończenia postojów oraz uproszczony opis postojów na przystankach.
 \clearpage
 \pagenumbering{arabic}
 \pagestyle{ssd}
