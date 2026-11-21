@@ -13,9 +13,11 @@ Doba obsługi wynika z rozkładu jazdy. Jeśli autobus rusza o 23:55 i kończy k
 \section{Przygotowanie i jakość danych}
 
 \subsection{Rekonstrukcja przyjazdów i odjazdów}
-Z raportów pozycji pojazdów GTFS-RT odrzucamy rekordy bez znacznika czasu, identyfikatora kursu, pozycji przystanku w kursie lub statusu pojazdu. Dla tego samego pojazdu i znacznika czasu zachowujemy jeden raport. Kolejne raporty ze statusem postoju grupujemy według pojazdu, kursu i pozycji przystanku. Dłuższa przerwa między raportami rozdziela epizody postoju.
+Żeby odtworzyć postój, potrzebujemy czterech informacji z raportu GTFS-RT: czasu pomiaru, numeru kursu, miejsca przystanku w kolejności kursu oraz statusu pojazdu, który mówi, czy autobus stoi na przystanku. Pomijamy raporty bez tych informacji. Gdy jeden autobus ma kilka raportów z tą samą godziną pomiaru, zostawiamy jeden.
 
-Za przybliżony czas przyjazdu przyjmujemy pierwszy raport postoju, a za czas odjazdu ostatni raport tego samego epizodu. Czas od poprzedniego raportu do pierwszego raportu postoju wyznacza szerokość przedziału niepewności przyjazdu. Analogicznie dla odjazdu korzystamy z czasu do następnego raportu. Opóźnienie liczymy jako różnicę między odtworzonym czasem zdarzenia i odpowiadającym mu czasem w rozkładzie.
+Kolejne raporty o postoju tego samego autobusu podczas tej samej wizyty na przystanku łączymy w jeden postój. Dłuższa przerwa między raportami rozdziela postoje. Za przybliżony czas przyjazdu przyjmujemy godzinę pierwszego raportu o postoju, a za przybliżony czas odjazdu godzinę ostatniego.
+
+Jeśli o 08:10:00 autobus jeszcze jechał, a o 08:10:05 stał już na przystanku, przyjmujemy przyjazd o 08:10:05 z przedziałem niepewności długości 5 s. Dla odjazdu przedział biegnie od ostatniego raportu postoju do następnego raportu. Opóźnienie obliczamy, odejmując czas z rozkładu od oszacowanego czasu przyjazdu lub odjazdu.
 
 \subsection{Pokrycie, luki i kryteria włączenia obserwacji}
 Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do oceny, jeśli oszacowana niepewność mieści się w przyjętym progu i udało się dopasować je do rozkładu. Wiarygodny czas odjazdu z pierwszego przystanku pozwala sprawdzić, ile opóźnienia autobus przejął z poprzedniego kursu i jak zmieniło się ono do następnego przystanku. Od tego następnego przystanku zaczynamy ocenę przyjazdów.
