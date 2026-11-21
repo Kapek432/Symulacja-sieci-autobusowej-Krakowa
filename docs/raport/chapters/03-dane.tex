@@ -13,7 +13,7 @@ Doba obsługi wynika z rozkładu jazdy. Jeśli autobus rusza o 23:55 i kończy k
 \section{Przygotowanie i jakość danych}
 
 \subsection{Rekonstrukcja przyjazdów i odjazdów}
-Żeby odtworzyć postój, potrzebujemy czterech informacji z raportu GTFS-RT: czasu pomiaru, numeru kursu, miejsca przystanku w kolejności kursu oraz statusu pojazdu, który mówi, czy autobus stoi na przystanku. Pomijamy raporty bez tych informacji. Gdy jeden autobus ma kilka raportów z tą samą godziną pomiaru, zostawiamy jeden.
+Do odtworzenia postoju potrzebujemy czterech informacji z raportu GTFS-RT: czasu pomiaru, numeru kursu, miejsca przystanku w kolejności kursu oraz statusu pojazdu, który mówi, czy autobus stoi na przystanku. Pomijamy raporty bez tych informacji. Gdy jeden autobus ma kilka raportów z tą samą godziną pomiaru, zostawiamy jeden.
 
 Kolejne raporty o postoju tego samego autobusu podczas tej samej wizyty na przystanku łączymy w jeden postój. Dłuższa przerwa między raportami rozdziela postoje. Za przybliżony czas przyjazdu przyjmujemy godzinę pierwszego raportu o postoju, a za przybliżony czas odjazdu godzinę ostatniego.
 
