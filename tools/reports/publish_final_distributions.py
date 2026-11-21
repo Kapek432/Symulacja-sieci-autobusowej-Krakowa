@@ -166,7 +166,6 @@ def publish(source):
         sha256(reference_path) != contract["reference_run_sha256"]
         or reference["days"] != contract["days"]
         or reference["seeds"] != contract["seeds"]
-        or len(contract["days"]) != 8
         or len(contract["seeds"]) != 30
         or set(contract["variants"]) != set(LABELS) - {"gps"}
     ):
@@ -209,7 +208,7 @@ def publish(source):
         bars = axes[0].bar(x + offset, main[col] / 60, width=0.34, label=label)
         axes[0].bar_label(bars, fmt="%.1f", fontsize=9, padding=3)
     axes[0].set_ylabel("Bezwzględne odchylenie od rozkładu [min]")
-    axes[0].set_title("Skala dużych odchyleń - średnie dobowe, pięć zwykłych dób TEST")
+    axes[0].set_title("Skala dużych odchyleń - zwykłe doby TEST")
     for offset, col, label in [
         (-0.25, "late_over5min_pct", "Spóźnienie >5 min"),
         (0, "late_over10min_pct", "Spóźnienie >10 min"),
@@ -287,17 +286,20 @@ def publish(source):
         & whole.representation.eq("mean_forecast")
     ].iloc[0]
     n_ordinary = f"{int(main.loc['gps', 'n_arrivals']):,}".replace(",", " ")
+    ordinary_days = sorted(d for d, c in contract["days"].items() if c == "test")
+    ordinary_text = ", ".join(ordinary_days)
+    weekday_n = sum(pd.Timestamp(day).dayofweek < 5 for day in ordinary_days)
     report = f"""# Rozkłady opóźnień w końcowym TEST
 
 Czy model odtwarza także duże spóźnienia i przyjazdy przed czasem? Błąd średniej prognozy względem GPS nie odpowiada na to pytanie: uśrednianie wielu losowań zmniejsza rozrzut. Dlatego na tych samych przyjazdach co w [głównej ocenie TEST](FINAL_TEST_MODELI.md) porównaliśmy rozkłady pojedynczych realizacji sześciu modeli z GPS.
 
 ## Dane i sposób porównania
 
-Zwykłe doby to 7, 8, 9, 13 i 14 listopada 2026 r. ({n_ordinary} przyjazdów GPS, dwie doby robocze i trzy weekendowe). Osobno oceniamy 10-12 listopada jako doby nietypowe. Wszystkie modele korzystają z identycznego wsparcia GPS w danej dobie; brak obserwacji nie jest zerowym opóźnieniem. Symulujemy pełną sieć i pełne obiegi. Parametry, wybór modelu i seedy 60101-60130 pozostają zgodne z zamrożeniem przed TEST, bez ponownego dopasowania.
+Zwykłe doby TEST ({ordinary_text}) obejmują {n_ordinary} przyjazdów GPS w {weekday_n} dobach roboczych i {len(ordinary_days) - weekday_n} weekendowych. Osobno oceniamy 10-12 listopada jako doby nietypowe. Wszystkie modele korzystają z identycznego wsparcia GPS w danej dobie; brak obserwacji nie jest zerowym opóźnieniem. Symulujemy pełną sieć i pełne obiegi. Parametry, wybór modelu i seedy 60101-60130 pozostają zgodne z zamrożeniem przed TEST, bez ponownego dopasowania.
 
 Dla modelu łączymy opóźnienia wszystkich ocenialnych przyjazdów z 30 realizacji w danej dobie, nadając równą wagę każdej parze przyjazd/realizacja. GPS zawiera jedną wartość opóźnienia na oceniany przyjazd. Trzydzieści losowań nie oznacza trzydziestokrotnie większej liczby niezależnych obserwacji rzeczywistości. Oddzielnie zapisujemy rozkład średniej prognozy na przyjazd (`mean_forecast`), który służy innemu pytaniu i nie zastępuje rozkładu realizacji (`predictive`).
 
-Tabela i wykres pokazują średnie statystyk dobowych, z równą wagą pięciu dni. P90/P99 oznaczają tutaj średnią dobowych percentyli bezwzględnego odchylenia od rozkładu, a nie percentyl po połączeniu całego miesiąca. Mediana dotyczy podpisanego opóźnienia: wynik ujemny oznacza przyjazd przed czasem. Progi są ścisłe: >300 s, >600 s oraz <-60 s.
+Tabela i wykres pokazują średnie statystyk dobowych, z równą wagą zwykłych dób. P90/P99 oznaczają tutaj średnią dobowych percentyli bezwzględnego odchylenia od rozkładu, a nie percentyl po połączeniu całego miesiąca. Mediana dotyczy podpisanego opóźnienia: wynik ujemny oznacza przyjazd przed czasem. Progi są ścisłe: >300 s, >600 s oraz <-60 s.
 
 ## Cała sieć - zwykłe doby
 
@@ -329,7 +331,7 @@ Porównania dni roboczych (2), weekendów (3) i dni nietypowych (3) są w tabela
 
 ## Odtwarzalność
 
-Każda z ośmiu dób przechodzi kontrolę zgodności liczebności, MAE, RMSE i obciążenia ze wszystkimi liniami, sześcioma modelami i 30 seedami głównego TEST, również dla średniej prognozy. Tolerancja wynosi 0,000001 s. Publikacja odmawia pracy z brakującą lub uszkodzoną partycją.
+Każda doba przechodzi kontrolę zgodności liczebności, MAE, RMSE i obciążenia ze wszystkimi liniami, sześcioma modelami i 30 seedami głównego TEST, również dla średniej prognozy. Tolerancja wynosi 0,000001 s. Publikacja odmawia pracy z brakującą lub uszkodzoną partycją.
 
 Uruchomienie: `uv run python tools/calibration/run_final_distributions.py --jobs 2`, następnie `uv run python tools/reports/publish_final_distributions.py`. Niezmienne wyniki lokalne: `data/processed/final-v1/comparison-distributions-test-v2`. Manifest i sumy kontrolne publikacji: [distributions-sources.json](../benchmarks/final-v1/distributions-sources.json).
 

@@ -10,21 +10,25 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
+from extended_test_inputs import (
+    build_network,
+    evaluation_index,
+    reuse_prior_days,
+    source_lineage,
+)
 
 from krakbus.calib.context import CalibrationContext
 from krakbus.calib.fit import exclusive_run
 from krakbus.calib.registry import ModelRegistry
 from krakbus.calib.snapshot import sha256, verify_snapshot
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
 from krakbus.logger import setup_logging
-from krakbus.observed.events import index_schedule
 from krakbus.observed.manifest import atomic_write_bytes
 from krakbus.scenarios.protocol import SegmentShock
 from krakbus.scenarios.shocks import apply_shocks, shock_exposure
 from krakbus.sim.chronological import chronological_boundary, run_chronological
 from krakbus.sim.model import trip_l_min
-from krakbus.sim.network import build_network, select_trips
+from krakbus.sim.network import select_trips
 from krakbus.sim.noise import draw_noise
 from krakbus.validation.artifacts import (
     completed_partition,
@@ -125,11 +129,7 @@ def run(root, decision_path, output):
     cohort = root / "cohort-inputs"
     cohorts = verify_snapshot(cohort)["metadata"]["cohorts"]
     raw = root / "raw-inputs"
-    if (
-        sha256(cohort / "snapshot.json") != selection["cohorts"]
-        or sha256(raw / "snapshot.json") != selection["raw"]
-    ):
-        raise ValueError("zmieniony podział lub źródła")
+    sources = source_lineage(root, selection)
     for name, checksum in selection["runtime"].items():
         if sha256(ROOT / name) != checksum:
             raise ValueError("zmieniony kod oceny: " + name)
@@ -156,8 +156,8 @@ def run(root, decision_path, output):
             "dose_s": shock.delay_s,
         },
         "model": sha256(frozen / "snapshot.json"),
-        "raw": selection["raw"],
-        "cohorts": selection["cohorts"],
+        "raw": sources["raw"],
+        "cohorts": sources["cohorts"],
         "reference_protocol_sha256": sha256(source),
         "runtime": runtime_fingerprint(
             ROOT,
@@ -170,8 +170,25 @@ def run(root, decision_path, output):
     }
     with exclusive_run(output):
         open_run(output, identity, resume=True)
+        reuse_prior_days(
+            root,
+            output,
+            identity,
+            (
+                "seeds",
+                "model",
+                "reference_protocol_sha256",
+                "policies",
+                "reaction_minutes",
+                "origin_stop",
+                "services",
+                "incident",
+                "decision_s",
+                "evaluation_end_s",
+            ),
+        )
         verify_snapshot(raw)
-        index = index_schedule(load_schedule(raw / "static"))
+        index = evaluation_index(root)
         registry = ModelRegistry.load(registry_path)
         total = len(identity["days"]) * len(identity["seeds"])
         done = sum(

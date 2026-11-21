@@ -13,12 +13,9 @@ import pandas as pd
 
 from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
-from krakbus.observed.events import index_schedule
 from krakbus.scenarios.protocol import SegmentShock
 from krakbus.scenarios.shock_metrics import descendants
 from krakbus.scenarios.shocks import shock_exposure
-from krakbus.sim.network import build_network
 from krakbus.validation.artifacts import completed_partition
 
 matplotlib.use("Agg")
@@ -44,7 +41,7 @@ def rank_correlation(predicted, actual):
     return float(pred.corr(obs))
 
 
-def run(root):
+def run(root, *, plan_only=False):
     """Najpierw odtwarza predyktory z GTFS, potem porównuje je z efektami DES."""
     source = root / "scenario-disruptions"
     contract = json.loads((source / "run.json").read_text())["identity"]
@@ -57,7 +54,12 @@ def run(root):
     verify_snapshot(raw)
     if sha256(raw / "snapshot.json") != contract["raw"]:
         raise ValueError("inne źródła GTFS")
-    index = index_schedule(load_schedule(raw / "static"))
+    import sys
+
+    sys.path.insert(0, str(ROOT / "tools/calibration"))
+    from extended_test_inputs import build_network, evaluation_index
+
+    index = evaluation_index(root)
     rows = []
     for day in contract["days"]:
         net = build_network(index, day, "Europe/Warsaw")
@@ -96,6 +98,8 @@ def run(root):
             "raw.json": raw / "snapshot.json",
         },
     )
+    if plan_only:
+        return plan
     if not completed_partition(source, "summary"):
         raise ValueError("brak efektów DES")
     actual = pd.read_parquet(source / "partitions/summary/daily.parquet")
@@ -181,7 +185,7 @@ def run(root):
         "",
         "## Ograniczenia",
         "",
-        "Sześć lokalizacji i pięć dób to mała próba. Heurystyka obiegów i DES współdzielą strukturę planu, więc ich zgodność nie potwierdza przewidywania rzeczywistych incydentów. Wskaźnik nie uwzględnia minimum obrotu ani losowych składników modelu. Nie zmieniamy jego wzoru, progów ani lokalizacji po obejrzeniu wyników.",
+        "Wynik dotyczy sześciu lokalizacji i uwzględnionych dób obsługi. Heurystyka obiegów i DES współdzielą strukturę planu, więc ich zgodność nie potwierdza przewidywania rzeczywistych incydentów. Wskaźnik nie uwzględnia minimum obrotu ani losowych składników modelu. Nie zmieniamy jego wzoru, progów ani lokalizacji po obejrzeniu wyników.",
         "",
         "[Wartości wskaźników i efekty](../benchmarks/final-v1/rankings-cases.csv), [korelacje dobowe](../benchmarks/final-v1/rankings-daily.csv). Brak statystycznego dowodu uniwersalnej przewagi jednego rankingu; wyniki opisują te rozkłady, dawki i lokalizacje.",
         "",
@@ -203,4 +207,6 @@ def run(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT / "data/processed/final-v1")
-    run(parser.parse_args().root.resolve())
+    parser.add_argument("--plan-only", action="store_true")
+    args = parser.parse_args()
+    run(args.root.resolve(), plan_only=args.plan_only)

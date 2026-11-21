@@ -271,7 +271,7 @@ def publish(source):
         "",
         "## Zmienność między dniami",
         "",
-        f"Różnica RMSE parametrów indywidualnych względem transferu grupowego wynosi {f(delta['local_minus_spatial_rmse_s'])} s. Wartość ujemna oznacza mniejszy błąd modeli indywidualnych. Empiryczny 95% przedział z losowania całych sparowanych dób wynosi od {f(delta['day_bootstrap_low'])} do {f(delta['day_bootstrap_high'])} s. Przy pięciu dobach, w tym tylko dwóch roboczych, jest to opis tej próby, a nie ocena stabilności sezonowej.",
+        f"Różnica RMSE parametrów indywidualnych względem transferu grupowego wynosi {f(delta['local_minus_spatial_rmse_s'])} s. Wartość ujemna oznacza mniejszy błąd modeli indywidualnych. Empiryczny 95% przedział z losowania całych sparowanych dób wynosi od {f(delta['day_bootstrap_low'])} do {f(delta['day_bootstrap_high'])} s. Przedział opisuje zmienność między ocenianymi dobami.",
         "",
         "Przedział obejmuje zero, więc ta próba nie rozstrzyga jednolitej przewagi modeli indywidualnych nad transferem grupowym.",
         "",

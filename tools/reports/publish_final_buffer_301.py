@@ -59,7 +59,7 @@ def publish(source):
             overall[column],
             "o-",
             color="#126e82",
-            label="Średnia z pięciu dób",
+            label="Średnia z dób TEST",
         )
         ax.axhline(0, color="black", lw=0.7)
         ax.set(
@@ -108,7 +108,7 @@ def publish(source):
         "",
         "Zajętość oznacza czas od pierwszego odjazdu do ostatniego przyjazdu w obiegu, łącznie z przerwami. Jej przyrost opisuje koszt przesuniętego planu w modelu; nie wyznacza liczby dodatkowych autobusów potrzebnych do zachowania pierwotnych godzin odjazdu.",
         "",
-        "Wyniki dotyczą pięciu ustalonych dób: dwóch roboczych i trzech weekendowych. Nie obejmują zachowania pasażerów, reakcji dyspozytora ani zmiany popytu po przesunięciu rozkładu. [Wyniki dobowe](../benchmarks/final-v1/buffer-301-daily.csv) i [pełne podsumowanie](../benchmarks/final-v1/buffer-301-summary.csv).",
+        "Wyniki dotyczą zwykłych dób TEST. Nie obejmują zachowania pasażerów, reakcji dyspozytora ani zmiany popytu po przesunięciu rozkładu. [Wyniki dobowe](../benchmarks/final-v1/buffer-301-daily.csv) i [pełne podsumowanie](../benchmarks/final-v1/buffer-301-summary.csv).",
         "",
     ]
     path = ROOT / "docs/results/FINAL_PRZERWY_301.md"

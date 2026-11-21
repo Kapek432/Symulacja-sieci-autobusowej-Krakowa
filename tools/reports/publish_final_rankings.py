@@ -115,13 +115,25 @@ def run(root):
                 "nan", "brak (stały ranking)"
             )
         )
+    results = []
+    for row in avg.itertuples():
+        dose = row.dose_s // 60
+        if row.reserve_days == 0:
+            results.append(
+                f"Przy dawce {dose} min wskaźnik przerw i obiegów daje stały ranking we wszystkich dobach."
+            )
+        else:
+            results.append(
+                f"Przy dawce {dose} min jego średnia korelacja wynosi {row.reserve_rho:.3f} w {row.reserve_days} z {len(contract['days'])} dób."
+            )
     report += [
         "",
-        "Dla dawek 2 i 5 min wskaźnik przerw i obiegów wskazuje zero dalszych kursów we wszystkich lokalizacjach, więc nie tworzy rankingu. DES nadal pokazuje skutki pośrednie: prosty wskaźnik pomija losowe opóźnienie istniejące przed incydentem i minimum obrotu. Przy 10 min wskaźnik staje się zróżnicowany i ma wyższą średnią korelację niż liczba przejazdów. To wynik tych przypadków, nie uniwersalna przewaga bardziej złożonego wzoru.",
+        " ".join(results)
+        + " Wskaźnik pomija losowe opóźnienie istniejące przed incydentem i minimalny czas obrotu.",
         "",
         "## Ograniczenia",
         "",
-        "Sześć lokalizacji i pięć dób to mała próba. Heurystyka obiegów i DES współdzielą strukturę planu, więc ich zgodność nie potwierdza przewidywania rzeczywistych incydentów. Wskaźnik nie uwzględnia minimum obrotu ani losowych składników modelu. Nie zmieniamy jego wzoru, progów ani lokalizacji po obejrzeniu wyników.",
+        "Wynik dotyczy sześciu lokalizacji i uwzględnionych dób obsługi. Heurystyka obiegów i DES współdzielą strukturę planu, więc ich zgodność nie potwierdza przewidywania rzeczywistych incydentów. Wskaźnik nie uwzględnia minimum obrotu ani losowych składników modelu. Nie zmieniamy jego wzoru, progów ani lokalizacji po obejrzeniu wyników.",
         "",
         "[Wartości wskaźników i efekty](../benchmarks/final-v1/rankings-cases.csv), [korelacje dobowe](../benchmarks/final-v1/rankings-daily.csv). Brak statystycznego dowodu uniwersalnej przewagi jednego rankingu; wyniki opisują te rozkłady, dawki i lokalizacje.",
         "",

@@ -9,6 +9,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
+from extended_test_inputs import (
+    build_network,
+    evaluation_index,
+    reuse_prior_days,
+    source_lineage,
+)
 from run_final_selection import score_stream
 
 from krakbus.calib.context import CalibrationContext
@@ -19,11 +25,8 @@ from krakbus.calib.registry import ModelRegistry, require_loo_freeze
 from krakbus.calib.snapshot import sha256, verify_snapshot
 from krakbus.calib.summary import KEY
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
 from krakbus.logger import setup_logging
-from krakbus.observed.events import index_schedule
 from krakbus.observed.manifest import atomic_write_bytes
-from krakbus.sim.network import build_network
 from krakbus.validation.artifacts import (
     completed_partition,
     open_run,
@@ -84,11 +87,7 @@ def run(root, spatial_path, decision_path, output):
     cohort = root / "cohort-inputs"
     cohorts = verify_snapshot(cohort)["metadata"]["cohorts"]
     raw = root / "raw-inputs"
-    if (
-        sha256(cohort / "snapshot.json") != selection["cohorts"]
-        or sha256(raw / "snapshot.json") != selection["raw"]
-    ):
-        raise ValueError("zmienione kohorty lub źródła")
+    sources = source_lineage(root, selection)
     if prediction["provenance"]["cohort_sha256"] != selection["cohorts"]:
         raise ValueError("prognoza dotyczy innej kohorty")
     bank_table = pd.read_parquet(predictions / "bank.parquet")
@@ -118,8 +117,8 @@ def run(root, spatial_path, decision_path, output):
         "spatial_artifact": sha256(artifact / "snapshot.json"),
         "predictions": sha256(predictions / "snapshot.json"),
         "selected_model": sha256(selected / "snapshot.json"),
-        "raw": selection["raw"],
-        "cohorts": selection["cohorts"],
+        "raw": sources["raw"],
+        "cohorts": sources["cohorts"],
         "boundary_bank": sha256(predictions / "bank.parquet"),
         "boundary": "same_empirical_CALIB_bank",
         "network_scope": "six_protected_routes_with_external_predecessors_from_bank",
@@ -137,8 +136,22 @@ def run(root, spatial_path, decision_path, output):
         logger.info("Zamrożony artefakt przestrzenny zweryfikowany")
     with exclusive_run(output):
         open_run(output, identity, resume=True)
+        reuse_prior_days(
+            root,
+            output,
+            identity,
+            (
+                "seeds",
+                "routes",
+                "spatial_artifact",
+                "predictions",
+                "selected_model",
+                "boundary_bank",
+                "variants",
+            ),
+        )
         verify_snapshot(raw)
-        index = index_schedule(load_schedule(raw / "static"))
+        index = evaluation_index(root)
         for day, cohort_name in sorted(dates.items()):
             if completed_partition(output, day):
                 continue
@@ -152,10 +165,6 @@ def run(root, spatial_path, decision_path, output):
                 output / "progress.json",
                 (json.dumps(progress, indent=2) + "\n").encode(),
             )
-            part = root / "spatial-parts" / day
-            verify_snapshot(part)
-            if sha256(part / "snapshot.json") != prediction["parts"][day]:
-                raise ValueError("zmieniona dzienna prognoza")
             net = build_network(index, day, "Europe/Warsaw")
             events = pd.read_parquet(cohort / "events" / f"{day}.parquet")
             observed = _observation(events, plan_frame(net))
@@ -166,28 +175,38 @@ def run(root, spatial_path, decision_path, output):
             ]
             if observed.empty:
                 raise ValueError("brak GPS chronionych linii dla " + day)
-            forecast = pd.read_parquet(part / "events.parquet")
-            # Sprawdzamy odtworzenie pierwszego zamrożonego seeda, nie zastępujemy prognozy.
             spatial_cfg, _ = spatial.resolve(routes, leave_line_out=True)
-            reproduced = next(
-                local_frames(net, spatial_cfg, routes, bank, identity["seeds"][:1])
-            )
-            frozen_first = (
-                forecast.loc[forecast.replication.eq(identity["seeds"][0])]
-                .set_index(KEY)
-                .arr_delay_s
-            )
-            replica = reproduced.set_index(KEY).arr_delay_s.reindex(frozen_first.index)
-            np.testing.assert_allclose(replica, frozen_first, atol=1e-6, rtol=0)
+            if day in prediction["parts"]:
+                part = root / "spatial-parts" / day
+                verify_snapshot(part)
+                if sha256(part / "snapshot.json") != prediction["parts"][day]:
+                    raise ValueError("zmieniona dzienna prognoza")
+                forecast = pd.read_parquet(part / "events.parquet")
+                reproduced = next(
+                    local_frames(net, spatial_cfg, routes, bank, identity["seeds"][:1])
+                )
+                frozen_first = (
+                    forecast.loc[forecast.replication.eq(identity["seeds"][0])]
+                    .set_index(KEY)
+                    .arr_delay_s
+                )
+                replica = reproduced.set_index(KEY).arr_delay_s.reindex(
+                    frozen_first.index
+                )
+                np.testing.assert_allclose(replica, frozen_first, atol=1e-6, rtol=0)
+                spatial_frames = (
+                    forecast.loc[forecast.replication.eq(seed)]
+                    for seed in identity["seeds"]
+                )
+            elif sources["cohorts"] != selection["cohorts"] and day in cohorts["test"]:
+                spatial_frames = local_frames(
+                    net, spatial_cfg, routes, bank, identity["seeds"]
+                )
+            else:
+                raise ValueError("brak zamrożonej prognozy dla " + day)
             means, runs = [], []
             for variant, frames in [
-                (
-                    "spatial",
-                    (
-                        forecast.loc[forecast.replication.eq(seed)]
-                        for seed in identity["seeds"]
-                    ),
-                ),
+                ("spatial", spatial_frames),
                 (
                     "local_matched",
                     local_frames(net, local_cfg, routes, bank, identity["seeds"]),

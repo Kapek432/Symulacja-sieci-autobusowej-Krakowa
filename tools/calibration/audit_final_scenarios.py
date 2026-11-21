@@ -6,15 +6,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from extended_test_inputs import build_network, evaluation_index
 
 from krakbus.calib.snapshot import create_snapshot, sha256, verify_snapshot
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
-from krakbus.observed.events import index_schedule
 from krakbus.scenarios.protocol import SegmentShock
 from krakbus.scenarios.shock_metrics import descendants
 from krakbus.scenarios.shocks import shock_exposure
-from krakbus.sim.network import build_network
 
 
 def check_day(net, shocks, reserve):
@@ -117,7 +115,7 @@ def run(root):
     }
     shocks = json.loads(sources["disruptions.json"].read_text())
     reserve = json.loads(sources["starts-301.json"].read_text())
-    index = index_schedule(load_schedule(raw / "static"))
+    index = evaluation_index(root)
     groups = [[], [], []]
     for cohort_name in ("selection", "test", "special_test"):
         for day in dates[cohort_name]:

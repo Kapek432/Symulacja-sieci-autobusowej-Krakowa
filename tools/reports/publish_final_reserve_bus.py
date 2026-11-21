@@ -154,7 +154,7 @@ def publish(source):
         "",
         "![Wpływ reguły i czasu reakcji na ofertę trzech linii](../figures/final-v1/reserve-bus.png)",
         "",
-        "Wartości ujemne oznaczają poprawę względem kontroli z incydentem, bez rezerwy. Pas pokazuje 95% przedział bootstrapowy z losowania całych pięciu dób, przy zachowaniu parowania reguł. Wynik ma zakres tych dwóch dni roboczych i trzech weekendowych.",
+        "Wartości ujemne oznaczają poprawę względem kontroli z incydentem, bez rezerwy. Pas pokazuje 95% przedział bootstrapowy z losowania całych dób, przy zachowaniu parowania reguł. Wynik dotyczy rozkładów i symulacji w badanych dobach.",
         "",
         "| Reakcja [min] | Reguła | Czas do odjazdu [s] | Zmiana czasu do odjazdu [s] | Zmiana największej części przerwy [s] | Wysłanie rezerwy [%] |",
         "| ---: | --- | ---: | ---: | ---: | ---: |",

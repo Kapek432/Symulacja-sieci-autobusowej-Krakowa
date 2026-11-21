@@ -7,11 +7,14 @@ from tests.sim.conftest import zero_model
 from tests.sim.operational_fixtures import operational_net
 
 
-def test_final_disruption_uses_actual_exposure_and_propagates_only_in_block():
+def test_final_disruption_uses_actual_exposure_and_propagates_only_in_block(
+    monkeypatch,
+):
     path = (
         Path(__file__).resolve().parents[2]
         / "tools/calibration/run_final_disruptions.py"
     )
+    monkeypatch.syspath_prepend(str(path.parent))
     spec = importlib.util.spec_from_file_location("final_disruptions", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

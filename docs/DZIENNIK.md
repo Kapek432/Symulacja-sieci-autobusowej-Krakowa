@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-11-21 - rozszerzenie końcowego TEST
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(feat) rozszerz ocenę zamrożonego modelu o pięć dób`.
+
+Zrobione:
+- Dodano 15-19 listopada do jednego TEST i uruchomiono przeliczenie zależnych analiz. Główne zestawienie obejmuje 10 zwykłych dób, 1 157 284 poprawnych przyjazdów i 30 powtórzeń dla każdego wariantu. Osobna grupa 10-12 listopada nadal ma trzy doby.
+- Przeliczono audyt chronologii, propagację GPS i transfer parametrów. Sprawdzono rozkłady dla nowych dób pod kątem ekspozycji na zakłócenia, kursów 301 i linii dostępnych dla rezerwy.
+
+Decyzje:
+- Zachowano CALIB, SELECT, wybrany model i seedy. Wcześniejsze doby zachowały przypisane wersje GTFS. Doba 20 listopada nie spełnia wymagań pokrycia nocnego i ma lukę 36 min. Szczegóły kwalifikacji i kontrola pochodzenia są w [planie rozszerzenia](superpowers/plans/2026-11-21-rozszerzony-test.md).
+
+Sprawdzone:
+- Zgodność istniejących wejść z migawką SELECT i pełna wspólna próba przyjazdów dla sześciu wariantów. Rozszerzony TEST powstał poleceniem `uv run python tools/calibration/run_extended_test.py` z wejściem `data/processed/test-extension-2026-11-21` i wyjściem `data/processed/final-v1-extended-test`.
+
+Otwarte:
+- Ukończenie scenariuszy i publikacja spójnego zestawu tabel, wykresów, sprawozdania i materiału na spotkanie.
+
 ## 2026-11-21 - polskie streszczenie sprawozdania
 
 **Kto:** Kacper Lipiec

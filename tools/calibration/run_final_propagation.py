@@ -7,17 +7,15 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from extended_test_inputs import build_network, evaluation_index, reuse_prior_days
 
 from krakbus.calib.fit import exclusive_run
 from krakbus.calib.leave_line_out import plan_frame
 from krakbus.calib.snapshot import sha256, verify_snapshot
 from krakbus.calib.summary import KEY
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
 from krakbus.logger import setup_logging
-from krakbus.observed.events import index_schedule
 from krakbus.observed.manifest import atomic_write_bytes
-from krakbus.sim.network import build_network
 from krakbus.validation.artifacts import (
     completed_partition,
     open_run,
@@ -162,12 +160,9 @@ def run(root, output):
     }
     with exclusive_run(output):
         open_run(output, identity, resume=True)
+        reuse_prior_days(root, output, identity, ("threshold_s", "scopes", "bins"))
         pending = [d for d in reference["days"] if not completed_partition(output, d)]
-        index = (
-            index_schedule(load_schedule(root / "raw-inputs/static"))
-            if pending
-            else None
-        )
+        index = evaluation_index(root) if pending else None
         for day in pending:
             net = build_network(index, day, "Europe/Warsaw")
             plan = plan_frame(net).join(

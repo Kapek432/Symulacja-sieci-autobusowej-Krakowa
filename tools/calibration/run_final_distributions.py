@@ -12,6 +12,12 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 import yaml
+from extended_test_inputs import (
+    build_network,
+    evaluation_index,
+    reuse_prior_days,
+    source_lineage,
+)
 from run_final_selection import VARIANTS
 from run_final_test import validate_decision
 
@@ -22,11 +28,8 @@ from krakbus.calib.registry import ModelRegistry
 from krakbus.calib.snapshot import sha256, verify_snapshot
 from krakbus.calib.summary import KEY
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
 from krakbus.logger import setup_logging
-from krakbus.observed.events import index_schedule
 from krakbus.observed.manifest import atomic_write_bytes
-from krakbus.sim.network import build_network
 from krakbus.validation.artifacts import (
     completed_partition,
     open_run,
@@ -84,7 +87,7 @@ def _init_worker(root):
     fitted["assignments"] = registry.assignments
     meta = json.loads((root / "baselines/snapshot.json").read_text())["metadata"]
     _CACHE.update(
-        index=index_schedule(load_schedule(root / "raw-inputs/static")),
+        index=evaluation_index(root),
         registry=registry,
         fitted=fitted,
         min_n=meta["min_training_n"],
@@ -310,9 +313,10 @@ def run(root, output, jobs):
     dates = validate_decision(decision, record["metadata"], selection, cohorts)
     verify_snapshot(frozen_path / "models")
     verify_snapshot(root / "baselines")
+    sources = source_lineage(root, selection)
     for folder, expected in [
-        (root / "raw-inputs", selection["raw"]),
-        (root / "cohort-inputs", selection["cohorts"]),
+        (root / "raw-inputs", sources["raw"]),
+        (root / "cohort-inputs", sources["cohorts"]),
         (root / "baselines", selection["baselines"]),
         (frozen_path / "models", decision["registry_sha256"]),
     ]:
@@ -334,8 +338,8 @@ def run(root, output, jobs):
         "variants": list(VARIANTS),
         "reference_run_sha256": sha256(root / "comparison-test/run.json"),
         "model_selection_sha256": sha256(frozen_path / "snapshot.json"),
-        "raw": selection["raw"],
-        "cohorts": selection["cohorts"],
+        "raw": sources["raw"],
+        "cohorts": sources["cohorts"],
         "baselines": selection["baselines"],
         "runtime": runtime_fingerprint(
             ROOT,
@@ -358,6 +362,22 @@ def run(root, output, jobs):
     }
     with exclusive_run(output):
         open_run(output, identity, resume=True)
+        reuse_prior_days(
+            root,
+            output,
+            identity,
+            (
+                "seeds",
+                "variants",
+                "baselines",
+                "model_selection_sha256",
+                "distribution_definition",
+                "threshold_rule",
+                "thresholds_s",
+                "uv_lock",
+                "libraries",
+            ),
+        )
         pending = [day for day in dates if not completed_partition(output, day)]
         if pending:
             verify_snapshot(root / "raw-inputs")

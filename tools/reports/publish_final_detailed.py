@@ -387,13 +387,15 @@ def publish(source):
     position_comment = "Wyniki położenia należy oceniać razem z pokryciem części kursu."
     if {"0", "4"}.issubset(position.index):
         position_comment = f"RMSE pełnego DES wynosi {position.loc['0', 'm3']:.1f} s w pierwszej piątej kursu i {position.loc['4', 'm3']:.1f} s w ostatniej."
+    ordinary_days = sorted(d for d, c in contract["days"].items() if c == "test")
+    ordinary_text = ", ".join(ordinary_days)
     report = f"""# Szczegółowa końcowa ocena modeli i kontrola jakości GPS
 
-Porównaliśmy te same sześć zamrożonych modeli na ośmiu dobach TEST i tych samych 30 seedach. Uzupełniamy [główną ocenę](FINAL_TEST_MODELI.md) o zliczenie najniższych błędów linii, godziny, kierunki i części kursu. Osobno sprawdzamy wpływ par o niespójnych czasach GPS opisanych w [audycie chronologii](FINAL_AUDYT_CHRONOLOGII.md). Nie zmieniamy parametrów ani wyboru dokonanego na SELECT.
+Porównaliśmy te same sześć zamrożonych modeli na {len(contract["days"])} dobach TEST i tych samych 30 seedach. Uzupełniamy [główną ocenę](FINAL_TEST_MODELI.md) o zliczenie najniższych błędów linii, godziny, kierunki i części kursu. Osobno sprawdzamy wpływ par o niespójnych czasach GPS opisanych w [audycie chronologii](FINAL_AUDYT_CHRONOLOGII.md). Nie zmieniamy parametrów ani wyboru dokonanego na SELECT.
 
 ## Który model ma najniższy RMSE na liniach
 
-Dla każdej linii łączymy błędy średnich prognoz z pięciu zwykłych dób TEST (7, 8, 9, 13, 14 listopada), nadając równą wagę każdemu przyjazdowi. RMSE liczymy z sum kwadratów i liczby przyjazdów; nie uśredniamy bez wag RMSE dni o różnych liczebnościach. W tej tabeli jednostką zliczenia jest linia. W głównym rankingu całej sieci jednostką ważenia pozostaje doba, więc oba rankingi mogą mieć inną kolejność.
+Dla każdej linii łączymy błędy średnich prognoz ze zwykłych dób TEST ({ordinary_text}), nadając równą wagę każdemu przyjazdowi. RMSE liczymy z sum kwadratów i liczby przyjazdów; nie uśredniamy bez wag RMSE dni o różnych liczebnościach. W tej tabeli jednostką zliczenia jest linia. W głównym rankingu całej sieci jednostką ważenia pozostaje doba, więc oba rankingi mogą mieć inną kolejność.
 
 Pełne wyniki sześciu wariantów ma {len(ranks)} linii. Dla {qualified} z nich próba obejmuje co najmniej 200 przyjazdów i trzy różne zwykłe doby; pokazujemy tę kontrolę oddzielnie, bez ukrywania pozostałych linii. Liczba linii z rozkładów zwykłego TEST bez ocenialnego GPS wynosi {no_gps}. Próg remisu numerycznego wynosi 0,000001 s i nie oznacza równoważności statystycznej. Remisy dotyczą {n_ties} linii, a różnica między dwoma najniższymi wynikami nie przekracza jednej sekundy na {near} liniach.
 
@@ -425,7 +427,7 @@ W tabeli `detailed-strata.csv` są też godziny, kierunki i położenia osobno d
 
 ## Wrażliwość oceny na niespójną chronologię GPS
 
-Każdy wariant otrzymuje dokładnie te same maski, wyznaczone bez patrzenia na błędy modeli. Usuwamy kolejno tylko podejrzane przyjazdy końcowe albo oba całe kursy każdej odwróconej pary. Ostatni wariant usuwa oba kursy tylko wtedy, gdy przedziały niepewności końców są rozłączne. Wartości poniżej to średnie dobowe RMSE średniej prognozy [s], tak samo jak w głównej ocenie; N jest łączną liczbą przyjazdów pięciu zwykłych dób.
+Każdy wariant otrzymuje dokładnie te same maski, wyznaczone bez patrzenia na błędy modeli. Usuwamy kolejno tylko podejrzane przyjazdy końcowe albo oba całe kursy każdej odwróconej pary. Ostatni wariant usuwa oba kursy tylko wtedy, gdy przedziały niepewności końców są rozłączne. Wartości poniżej to średnie dobowe RMSE średniej prognozy [s], tak samo jak w głównej ocenie; N jest łączną liczbą przyjazdów zwykłych dób TEST.
 
 | Próba | Przyjazdy N | Rozkład | Pełny DES | Bez wspólnych zakłóceń | Rozcięte obiegi | AR | Empiryczny |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

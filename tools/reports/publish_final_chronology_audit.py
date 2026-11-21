@@ -252,7 +252,7 @@ def publish(root, source):
     n_conflicting = int(examples.raw_time_conflicts.gt(0).sum())
     report = f"""# Audyt chronologii GPS i wpływu na kalibrację
 
-Sprawdziliśmy wszystkie 40 przyjętych dób CALIB, SELECT i TEST, razem z osobnymi dobami nietypowymi. Celem było ustalenie, czy odwrócona kolejność końca i początku kolejnych kursów wynika z obliczeń czasu, niepewności pomiaru czy oznaczeń dostawcy GPS. Nie zmienialiśmy zamrożonych danych ani parametrów modelu.
+Sprawdziliśmy wszystkie {len(contract["days"])} przyjęte doby CALIB, SELECT i TEST, razem z osobnymi dobami nietypowymi. Celem było ustalenie, czy odwrócona kolejność końca i początku kolejnych kursów wynika z obliczeń czasu, niepewności pomiaru czy oznaczeń dostawcy GPS. Nie zmienialiśmy zamrożonych danych ani parametrów modelu.
 
 ## Skala problemu
 
@@ -264,7 +264,7 @@ Przyjazd jest przybliżony pierwszym raportem postoju, a odjazd ostatnim. Moment
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 {chr(10).join(lines)}
 
-`calib` oznacza 19 zwykłych dni treningowych, `selection` dziewięć zwykłych dni wyboru, `test` pięć zwykłych dni oceny. Doby `special_*` są osobne. Nie łączymy ich automatycznie z treningiem ani głównym testem.
+`calib` oznacza 19 zwykłych dni treningowych, `selection` dziewięć zwykłych dni wyboru, `test` {sum(c == "test" for c in contract["days"].values())} zwykłych dni oceny. Doby `special_*` są osobne. Nie łączymy ich automatycznie z treningiem ani głównym testem.
 
 ## Co pokazują raporty źródłowe
 
@@ -286,7 +286,7 @@ Przebudowa rekonstrukcji wymagałaby określenia i sprawdzenia reguł fizycznego
 
 ## Odtwarzalność
 
-Wejścia, 40 partycji i zapisane wsparcie CALIB mają manifesty SHA. Identyfikatory kursów i surowe raporty pozostają lokalnie; w repo są agregaty i anonimowe przypadki opisane datą oraz linią. Polecenia: `uv run python tools/calibration/audit_final_chronology.py` oraz `uv run python tools/reports/publish_final_chronology_audit.py`.
+Wejścia, partycje dobowe i zapisane wsparcie CALIB mają manifesty SHA. Identyfikatory kursów i surowe raporty pozostają lokalnie; w repo są agregaty i anonimowe przypadki opisane datą oraz linią. Polecenia: `uv run python tools/calibration/audit_final_chronology.py` oraz `uv run python tools/reports/publish_final_chronology_audit.py`.
 
 [Kohorty](../benchmarks/final-v1/chronology-cohorts.csv), [doby i linie](../benchmarks/final-v1/chronology-daily.csv), [przecięcie wsparcia CALIB](../benchmarks/final-v1/chronology-fit-support.csv), [18 przykładów źródłowych](../benchmarks/final-v1/chronology-source-examples.csv), [manifest publikacji](../benchmarks/final-v1/chronology-sources.json).
 """

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from extended_test_inputs import build_network, evaluation_index, reuse_prior_days
 
 from krakbus.calib.context import CalibrationContext
 from krakbus.calib.fit import exclusive_run
@@ -17,11 +18,8 @@ from krakbus.calib.registry import ModelRegistry
 from krakbus.calib.snapshot import sha256, verify_snapshot
 from krakbus.calib.summary import KEY
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
 from krakbus.logger import setup_logging
-from krakbus.observed.events import index_schedule
 from krakbus.observed.manifest import atomic_write_bytes
-from krakbus.sim.network import build_network
 from krakbus.validation.artifacts import (
     completed_partition,
     open_run,
@@ -216,7 +214,7 @@ def _init_worker(root, output):
     root, output = Path(root), Path(output)
     path = output / "partitions/calib-support"
     _CACHE.update(
-        index=index_schedule(load_schedule(root / "raw-inputs/static")),
+        index=evaluation_index(root),
         registry=ModelRegistry.load(root / "selected-model/models"),
         pairs=pd.read_parquet(path / "pairs.parquet"),
         centres=pd.read_parquet(path / "centres.parquet"),
@@ -435,6 +433,21 @@ def run(root, output, jobs, prepare_only=False):
     }
     with exclusive_run(output):
         open_run(output, identity, resume=True)
+        reuse_prior_days(
+            root,
+            output,
+            identity,
+            (
+                "seeds",
+                "variants",
+                "settings",
+                "training_sha256",
+                "baselines_sha256",
+                "model_sha256",
+                "numpy",
+                "pandas",
+            ),
+        )
         prepare(root, output)
         if prepare_only:
             atomic_write_bytes(

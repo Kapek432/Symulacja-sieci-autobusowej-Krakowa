@@ -10,8 +10,9 @@ from krakbus.sim.params import RouteParams
 from tests.sim.conftest import zero_model
 
 
-def test_bundles_preserve_original_routes_and_require_local_donors():
+def test_bundles_preserve_original_routes_and_require_local_donors(monkeypatch):
     path = Path(__file__).resolve().parents[2] / "tools/calibration/run_final_arena.py"
+    monkeypatch.syspath_prepend(str(path.parent))
     spec = importlib.util.spec_from_file_location("final_arena", path)
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
@@ -35,13 +36,14 @@ def test_bundles_preserve_original_routes_and_require_local_donors():
         tool.bundles_for(base, registry, {"124": "group", "139": "route"}, "ARENA")
 
 
-def test_full_rejects_smoke_claim_with_missing_day_partitions(tmp_path):
+def test_full_rejects_smoke_claim_with_missing_day_partitions(tmp_path, monkeypatch):
     import json
 
     from krakbus.calib.snapshot import sha256
     from krakbus.validation.artifacts import open_run
 
     path = Path(__file__).resolve().parents[2] / "tools/calibration/run_final_arena.py"
+    monkeypatch.syspath_prepend(str(path.parent))
     spec = importlib.util.spec_from_file_location("final_arena_gate", path)
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)

@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 import run_final_distributions as base
+from extended_test_inputs import build_network, reuse_prior_days
 from run_final_distributions import verify_errors
 from run_final_selection import VARIANTS
 
@@ -22,7 +23,6 @@ from krakbus.calib.summary import KEY
 from krakbus.config import ROOT
 from krakbus.logger import setup_logging
 from krakbus.observed.manifest import atomic_write_bytes
-from krakbus.sim.network import build_network
 from krakbus.validation.artifacts import (
     completed_partition,
     open_run,
@@ -282,6 +282,12 @@ def run(root, output, audit, jobs):
     }
     with exclusive_run(output):
         open_run(output, identity, resume=True)
+        reuse_prior_days(
+            root,
+            output,
+            identity,
+            ("seeds", "variants", "position_bins", "uv_lock", "numpy", "pandas"),
+        )
         pending = [d for d in reference["days"] if not completed_partition(output, d)]
 
         def progress(status):

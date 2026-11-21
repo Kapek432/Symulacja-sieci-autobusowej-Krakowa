@@ -90,6 +90,24 @@ def test_archive_roundtrip_includes_manifest_and_preserves_existing_output(tmp_p
         module().make_archive(repo, data, output, record)
 
 
+def test_extended_archive_keeps_both_generations_separate(tmp_path):
+    tool = module()
+    repo, base, extended = (tmp_path / key for key in ("repo", "base", "extended"))
+    (repo / tool.MANIFEST).parent.mkdir(parents=True)
+    base.mkdir()
+    (extended / "queue-logs").mkdir(parents=True)
+    (base / "results.json").write_text("base")
+    (extended / "results.json").write_text("extended")
+    (extended / "queue-logs/worker.log").write_text("worker")
+    (extended / "inherited").symlink_to(base, target_is_directory=True)
+    record = tool.lock(repo, base, extended)
+    assert list(record["data_files"]) == ["results.json"]
+    assert list(record["extended_data_files"]) == ["results.json"]
+    output = tmp_path / "extended.tar.gz"
+    tool.make_archive(repo, base, output, record, extended=extended)
+    assert tool.verify_archive(output)["files"] == 3
+
+
 @pytest.mark.parametrize("location", ["docs/reproduced", "data/output"])
 def test_report_rejects_output_inside_sources_before_creating_files(tmp_path, location):
     repo = tmp_path / "repo"

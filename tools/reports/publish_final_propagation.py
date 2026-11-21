@@ -169,7 +169,6 @@ def publish(source):
     if (
         sha256(ref_path) != contract["reference_run_sha256"]
         or ref["days"] != contract["days"]
-        or len(contract["days"]) != 8
     ):
         raise ValueError("niezgodny główny TEST")
     frames, audits, manifests = [], [], {}
@@ -290,7 +289,7 @@ def publish(source):
         )
     axes[0].set_ylabel("Opóźnienie poprzedniego przyjazdu [min]")
     fig.suptitle(
-        "Odjazd kolejnego kursu co najmniej 2 min po planie\nGPS, pięć zwykłych dób TEST, ten sam pojazd"
+        "Odjazd kolejnego kursu co najmniej 2 min po planie\nGPS, zwykłe doby TEST, ten sam pojazd"
     )
     fig.colorbar(scale, ax=axes, label="Odsetek odjazdów [%]", shrink=0.8)
     figure = ROOT / "docs/figures/final-v1/gps-propagation-test.png"
@@ -377,15 +376,17 @@ def publish(source):
     sequence_reversed = int(audit.n_negative_gap_observed_sequence.sum())
     n_chronological = int(ordinary_audit.n_chronological_vehicle.sum())
     min_gap = float(audit.min_actual_gap_s.min())
+    ordinary_days = sorted(d for d, c in contract["days"].items() if c == "test")
+    ordinary_text = ", ".join(ordinary_days)
     report = f"""# Przenoszenie opóźnienia na następny kurs - końcowy TEST GPS
 
-Sprawdziliśmy, jak często autobus rusza w kolejny kurs co najmniej dwie minuty po planie, zależnie od spóźnienia poprzedniego przyjazdu i długości planowanej przerwy. Analiza obejmuje pięć zwykłych dób TEST: 7, 8, 9, 13 i 14 listopada 2026 r. Doby 10-12 listopada oceniamy osobno. To obserwacje GPS, bez symulacji i bez ponownego dopasowania modelu.
+Sprawdziliśmy, jak często autobus rusza w kolejny kurs co najmniej dwie minuty po planie, zależnie od spóźnienia poprzedniego przyjazdu i długości planowanej przerwy. Analiza obejmuje {len(ordinary_days)} zwykłych dób TEST ({ordinary_text}). Doby 10-12 listopada oceniamy osobno. To obserwacje GPS, bez symulacji i bez ponownego dopasowania modelu.
 
 ## Co oznacza para kursów
 
 Poprzednika wyznacza obieg GTFS. Potrzebujemy dobrego przyjazdu na rzeczywisty ostatni przystanek poprzednika i dobrego odjazdu z pierwszego przystanku następcy. Nie zastępujemy brakującego końca ostatnim widocznym przystankiem ani nie przeskakujemy niewidocznego kursu. Główna próba wymaga tego samego niepustego identyfikatora pojazdu na obu końcach pary, zgodnie z [wcześniejszą analizą CALIB](FINAL_PROPAGACJA_GPS.md). Kursy z niejednoznacznym pojazdem odrzuca już normalizacja zdarzeń.
 
-W pięciu zwykłych dobach znaleźliśmy {int(totals["planned_endpoints"])} par z oboma dobrymi końcami; {int(totals["same_vehicle"])} potwierdziło ten sam pojazd. W dodatkowej kontroli {int(totals["observed_sequence"])} par było również kolejnymi kursami tego pojazdu w dostępnych raportach GPS, ze zgodnością z następnikiem GTFS. Brak raportów może jednak ukryć pośredni kurs. Plan zawiera {planned_total} połączeń z nieujemną przerwą; oba dobre końce obserwowaliśmy w {coverage_pct:.1f}% z nich. Dokładny audyt braków i podmian pojazdu znajduje się w tabeli źródłowej.
+W zwykłych dobach TEST znaleźliśmy {int(totals["planned_endpoints"])} par z oboma dobrymi końcami; {int(totals["same_vehicle"])} potwierdziło ten sam pojazd. W dodatkowej kontroli {int(totals["observed_sequence"])} par było również kolejnymi kursami tego pojazdu w dostępnych raportach GPS, ze zgodnością z następnikiem GTFS. Brak raportów może jednak ukryć pośredni kurs. Plan zawiera {planned_total} połączeń z nieujemną przerwą; oba dobre końce obserwowaliśmy w {coverage_pct:.1f}% z nich. Dokładny audyt braków i podmian pojazdu znajduje się w tabeli źródłowej.
 
 ## Odsetki według przerwy i spóźnienia
 
@@ -393,11 +394,11 @@ Wykres i pierwsza tabela zachowują definicję porównywalną z CALIB. Ta próba
 
 ![Odsetki i liczebności par GPS w zwykłych dobach TEST](../figures/final-v1/gps-propagation-test.png)
 
-Każda komórka pokazuje odsetek odjazdów opóźnionych o co najmniej 120 s oraz liczbę par n. Przykładowo 40% oznacza cztery takie odjazdy na dziesięć par o wskazanej przerwie i spóźnieniu przyjazdu. Wynik jest ilorazem sum liczników wszystkich par w pięciu dobach, jak w analizie CALIB. Nie jest średnią dobowych odsetków; tę zapisaliśmy oddzielnie. Brak par nie oznacza odsetka 0%. Komórki z n<30 są oznaczone jako mała próba.
+Każda komórka pokazuje odsetek odjazdów opóźnionych o co najmniej 120 s oraz liczbę par n. Przykładowo 40% oznacza cztery takie odjazdy na dziesięć par o wskazanej przerwie i spóźnieniu przyjazdu. Wynik jest ilorazem sum liczników wszystkich par w zwykłych dobach TEST, jak w analizie CALIB. Nie jest średnią dobowych odsetków; tę zapisaliśmy oddzielnie. Brak par nie oznacza odsetka 0%. Komórki z n<30 są oznaczone jako mała próba.
 
 Przedziały są lewostronnie domknięte: 5-<10 min oznacza od 5 do mniej niż 10 minut. Przyjazdy poniżej 5 min obejmują także przyjazdy przed czasem. Planowana przerwa oznacza różnicę między planowym przyjazdem poprzednika i odjazdem następcy; nie jest dodatkowym czasem odpoczynku ponad wymagane minimum obrotu.
 
-Poniższa tabela rozwija wiersz przyjazdów spóźnionych co najmniej 10 minut. Przedziały 95% pochodzą z 5000 losowań całych dób z powtórzeniami (seed 69007), z ponownym liczeniem ilorazu sum par. Jeśli choć jedno losowanie ma pusty mianownik, przedział pozostaje niedostępny; liczba takich losowań jest jawna w CSV. Kolumna dni mówi, ile z pięciu dób zawierało pary danej komórki.
+Poniższa tabela rozwija wiersz przyjazdów spóźnionych co najmniej 10 minut. Przedziały 95% pochodzą z 5000 losowań całych dób z powtórzeniami (seed 69007), z ponownym liczeniem ilorazu sum par. Jeśli choć jedno losowanie ma pusty mianownik, przedział pozostaje niedostępny; liczba takich losowań jest jawna w CSV. Kolumna dni mówi, ile dób zawierało pary danej komórki.
 
 | Zakres | Planowana przerwa [min] | Pary n | Odjazd >=2 min po planie | 95% przedział [%] | Dni z parami |
 | --- | --- | ---: | ---: | --- | ---: |
@@ -413,7 +414,7 @@ Dla przerw krótszych niż 5 min i poprzedniego przyjazdu opóźnionego o mniej 
 
 ## Kontrola chronologii końców
 
-Sam identyfikator pojazdu nie gwarantuje, że czasy końców są spójne. Rzeczywisty odstęp między przyjazdem i następnym odjazdem liczymy jako planowana przerwa + opóźnienie odjazdu - opóźnienie poprzedniego przyjazdu. Wynik ujemny oznacza, że odjazd wypada przed przyjazdem. W pięciu zwykłych dobach dotyczy to {reversed_ordinary} z {int(totals["same_vehicle"])} par, a w całych ośmiu dobach {reversed_all}. Największe odwrócenie wynosi {-min_gap:.0f} s. Nawet {sequence_reversed} z tych par w ośmiu dobach przechodzi kontrolę kolejności kursów w raportach, więc sama ta kontrola nie rozwiązuje problemu.
+Sam identyfikator pojazdu nie gwarantuje, że czasy końców są spójne. Rzeczywisty odstęp między przyjazdem i następnym odjazdem liczymy jako planowana przerwa + opóźnienie odjazdu - opóźnienie poprzedniego przyjazdu. Wynik ujemny oznacza, że odjazd wypada przed przyjazdem. W zwykłym TEST dotyczy to {reversed_ordinary} z {int(totals["same_vehicle"])} par, a w całym TEST {reversed_all}. Największe odwrócenie wynosi {-min_gap:.0f} s. Nawet {sequence_reversed} z tych par w całym TEST przechodzi kontrolę kolejności kursów w raportach, więc sama ta kontrola nie rozwiązuje problemu.
 
 Zachowaliśmy pierwotną definicję dla porównania z CALIB i policzyliśmy osobno wariant `chronological_vehicle`, który wymaga tego samego pojazdu oraz nieujemnego rzeczywistego odstępu. To dodatkowa kontrola jakości po wykryciu problemu; nie zmienia zamrożonych zdarzeń, kalibracji ani wcześniejszych ocen modeli. W zwykłych dobach pozostaje {n_chronological} par. Tabela dotyczy poprzedniego przyjazdu spóźnionego co najmniej 10 minut.
 
@@ -433,7 +434,7 @@ To zależność obserwacyjna. Dłuższe przerwy mogą występować na innych lin
 
 ## Odtwarzalność
 
-Osiem dobowych partycji wskazuje dokładnie te same zamrożone obserwacje i rozkłady co główny TEST. Nie zmieniono produkcyjnego kodu przetwarzania ani poprzednich wyników. Szczegółowe pary i identyfikatory pojazdów pozostają lokalnie w `data/processed/final-v1/gps-propagation-test`; publikujemy wyłącznie agregaty.
+Zestaw dobowych partycji wskazuje dokładnie te same zamrożone obserwacje i rozkłady co główny TEST. Nie zmieniono produkcyjnego kodu przetwarzania ani poprzednich wyników. Szczegółowe pary i identyfikatory pojazdów pozostają lokalnie w `data/processed/final-v1/gps-propagation-test`; publikujemy wyłącznie agregaty.
 
 Polecenia: `uv run python tools/calibration/run_final_propagation.py`, następnie `uv run python tools/reports/publish_final_propagation.py`. [Komórki dobowe](../benchmarks/final-v1/propagation-test-daily.csv), [grupy i przedziały](../benchmarks/final-v1/propagation-test-summary.csv), [różnice bez 704](../benchmarks/final-v1/propagation-test-without704.csv), [audyt jakości](../benchmarks/final-v1/propagation-test-audit.csv), [manifest publikacji](../benchmarks/final-v1/propagation-test-sources.json).
 """

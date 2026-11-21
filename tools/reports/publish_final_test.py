@@ -107,10 +107,15 @@ def publish(run, decision_path):
     rank = scores.loc[scores.group.eq("ordinary_test")].sort_values("mean_daily_rmse_s")
     model_sha = decision["selected_model_snapshot_sha256"]
     arrival_count = f"{int(selected.n_arrivals):,}".replace(",", " ")
+    ordinary_days = [d for d, group in sorted(days.items()) if group == "test"]
+    special_days = [d for d, group in sorted(days.items()) if group == "special_test"]
+    weekday_n = sum(pd.Timestamp(day).dayofweek < 5 for day in ordinary_days)
+    ordinary_text = ", ".join(ordinary_days)
+    special_text = ", ".join(special_days)
     text = [
         "# Końcowa ocena modeli na TEST",
         "",
-        f"Po wyborze konfiguracji DES na SELECT oceniliśmy zamrożony model na pięciu zwykłych dobach TEST: 7, 8, 9, 13 i 14 listopada 2026 r. Próba obejmuje {arrival_count} poprawnych przyjazdów GPS. Dni 9 i 13 listopada są zwykłymi dniami roboczymi, a 7, 8 i 14 listopada weekendami. Doby 10-12 listopada tworzą osobną kohortę nietypową. W każdym wariancie i dobie użyliśmy 30 replikacji oraz identycznych kluczy przyjazdów GPS.",
+        f"Po wyborze konfiguracji DES na SELECT oceniliśmy zamrożony model na {len(ordinary_days)} zwykłych dobach TEST ({ordinary_text}). Próba obejmuje {arrival_count} poprawnych przyjazdów GPS. Osobną grupę dób nietypowych tworzą {special_text}. W każdym wariancie i dobie użyliśmy 30 replikacji oraz identycznych kluczy przyjazdów GPS.",
         "",
         "Podstawową prognozą jest średnia opóźnienia danego przyjazdu po 30 replikacjach. RMSE i MAE obliczamy z błędów tych średnich. W obrębie doby każde zdarzenie ma równą wagę, a w wyniku całej kohorty każda doba waży tyle samo. Tabele dobowych replikacji pozwalają również ocenić błędy losowych przebiegów.",
         "",
@@ -181,11 +186,11 @@ def publish(run, decision_path):
         f"Wybrany na SELECT pełny DES osiągnął RMSE {rmse_text} s i MAE {mae_text} s na zwykłych dobach TEST. RMSE DES jest o {gain_text}% {change} od RMSE rozkładu. Różnica RMSE DES minus AR wynosi {ar_difference} s.",
         "",
         *[line for paragraph in interpretation for line in [paragraph, ""]],
-        f"Wariant z rozciętymi obiegami uzyskał na zwykłym TEST RMSE {ablated_rmse} s. Ten wynik pokazuje, że przekazywanie opóźnień między kursami w ocenianej konfiguracji podnosiło błąd średniej prognozy. Pełny DES pozostaje wariantem wybranym wcześniej na SELECT. Wynik ablacji jest częścią oceny mechanizmów modelu.",
+        f"Wariant z rozciętymi obiegami uzyskał na zwykłym TEST RMSE {ablated_rmse} s. Porównanie z pełnym DES pozwala ocenić wpływ przekazywania opóźnień na błąd średniej prognozy. Pełny DES pozostaje wariantem wybranym wcześniej na SELECT. Wynik ablacji jest częścią oceny mechanizmów modelu.",
         "",
-        f"Pełny DES ma wyższy MAE od rozkładu w połączonej grupie zwykłych dni ({mae_text} s wobec {schedule_mae} s). Niższy RMSE i wyższy MAE opisują różne własności błędu: RMSE silniej uwzględnia duże odchylenia.",
+        f"MAE pełnego DES i rozkładu w zwykłych dniach wynosi odpowiednio {mae_text} s i {schedule_mae} s. RMSE silniej uwzględnia duże odchylenia.",
         "",
-        "Próba obejmuje dwa zwykłe dni robocze i trzy weekendowe. Wyniki opisują te obserwowane doby. Porównanie linii waży wszystkie zdarzenia zwykłego TEST jednakowo; liczba zwycięstw modeli według tej miary może różnić się od rankingu z równą wagą dób.",
+        f"Próba obejmuje {weekday_n} zwykłych dni roboczych i {len(ordinary_days) - weekday_n} weekendowych. Wyniki opisują te obserwowane doby. Porównanie linii waży wszystkie zdarzenia zwykłego TEST jednakowo; liczba zwycięstw modeli według tej miary może różnić się od rankingu z równą wagą dób.",
         "",
         f"Model i decyzję utrwalono przed otwarciem TEST w migawce o SHA `{model_sha}`. Wariant DES został wybrany z porównania pełnego DES i wariantu bez wspólnych zakłóceń na SELECT. Ocena TEST użyła także AR, modelu empirycznego, rozkładu i wariantu z rozciętymi obiegami.",
         "",

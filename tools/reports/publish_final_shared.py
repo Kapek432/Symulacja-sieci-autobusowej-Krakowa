@@ -165,7 +165,6 @@ def publish(source):
         sha256(reference) != contract["reference_run_sha256"]
         or ref["days"] != contract["days"]
         or ref["seeds"] != contract["seeds"]
-        or len(contract["days"]) != 8
         or len(contract["seeds"]) != 30
     ):
         raise ValueError("niezgodny główny TEST")
@@ -345,9 +344,12 @@ def publish(source):
         balance_conclusion = "Wniosek o mniejszym błędzie pełnego DES utrzymuje się również przy stałym składzie par."
     else:
         balance_conclusion = "Kontrola stałego składu par nie daje jednoznacznej przewagi tego samego wariantu w obu metodach."
+    ordinary_days = sorted(d for d, c in contract["days"].items() if c == "test")
+    ordinary_text = ", ".join(ordinary_days)
+    weekday_n = sum(pd.Timestamp(day).dayofweek < 5 for day in ordinary_days)
     report = f"""# Wspólne zmiany opóźnień na tych samych odcinkach
 
-Dwa autobusy mogą mieć podobne opóźnienie, bo przejeżdżają przez ten sam korek. Samo dopasowanie średnich czasów przyjazdu nie mówi, czy symulacja odtwarza takie wspólne zmiany. Sprawdziliśmy więc przyrost opóźnienia dwóch linii jadących tym samym skierowanym odcinkiem w tym samym 15-minutowym oknie planowego odjazdu. Porównanie obejmuje pełny DES i ten sam model po wyłączeniu wspólnego pola zakłóceń u, na ośmiu dobach końcowego TEST i 30 seedach 60101-60130.
+Dwa autobusy mogą mieć podobne opóźnienie, bo przejeżdżają przez ten sam korek. Samo dopasowanie średnich czasów przyjazdu nie mówi, czy symulacja odtwarza takie wspólne zmiany. Sprawdziliśmy więc przyrost opóźnienia dwóch linii jadących tym samym skierowanym odcinkiem w tym samym 15-minutowym oknie planowego odjazdu. Porównanie obejmuje pełny DES i ten sam model po wyłączeniu wspólnego pola zakłóceń u, na {len(contract["days"])} dobach końcowego TEST i 30 seedach 60101-60130.
 
 ## Dobór par i wspólne wsparcie
 
@@ -363,7 +365,7 @@ Przyrost to opóźnienie przyjazdu na koniec odcinka minus opóźnienie odjazdu 
 
 Korelacja Pearsona jest bez jednostki. Kowariancję [s²] zapisaliśmy osobno, aby skontrolować także skalę wspólnego rozrzutu: dla profilu CALIB dzielimy sumę iloczynów przez N-1, a dla kontroli przez N minus liczbę średnich odcinków. Stały szereg nie ma zdefiniowanej korelacji.
 
-## Wyniki - pięć zwykłych dób TEST
+## Wyniki - zwykłe doby TEST
 
 Dla każdej pary i doby liczymy bezwzględną różnicę między korelacją pojedynczej realizacji modelu a GPS, potem średnią po 30 seedach. Nie porównujemy wyłącznie średniej korelacji modelu: zawyżenia i zaniżenia nie mogą się wzajemnie skasować. Pary mają równą wagę w dobie, a doby równą wagę w grupie. Liczba ocenialnych par na dobę wynosi {int(main.loc["calib_centred", "n_pairs_min"])}-{int(main.loc["calib_centred", "n_pairs_max"])} dla profilu CALIB oraz {int(main.loc["within_segment", "n_pairs_min"])}-{int(main.loc["within_segment", "n_pairs_max"])} dla kontroli. Sumy komórek między parami wielokrotnie obejmują te same przejazdy i nie są liczbą niezależnych obserwacji.
 
@@ -375,15 +377,15 @@ Po odjęciu profilu CALIB średnia korelacja GPS wynosi {primary.gps_r:.3f}, pe�
 
 To ograniczenie zamrożonego modelu, a nie dowód, że w rzeczywistości nie ma wspólnych zakłóceń. Wynik nie służy do ponownego wyboru modelu na TEST; wybór pozostaje oparty na wcześniej ustalonym kryterium SELECT. Nie modyfikujemy parametrów po tej ocenie.
 
-Ujemna różnica błędów przemawia za pełnym DES na tej miarze, dodatnia za wariantem bez u. Przedziały to bootstrap 5000 prób całych sparowanych dób, seed 69006. Trzydzieści symulacji nie zastępuje pięciu zaobserwowanych dni. To nie jest dowód przyczynowego wpływu korków ani ocena niepewności dopasowanych parametrów.
+Ujemna różnica błędów przemawia za pełnym DES na tej miarze, dodatnia za wariantem bez u. Przedziały to bootstrap 5000 prób całych sparowanych dób, seed 69006. Trzydzieści symulacji nie zastępuje zaobserwowanych dni. To nie jest dowód przyczynowego wpływu korków ani ocena niepewności dopasowanych parametrów.
 
 ![Błąd odtworzenia korelacji i przedziały bootstrapu dni](../figures/final-v1/shared-correlation-errors.png)
 
-Wykres rozdziela pięć zwykłych dób (7, 8, 9, 13, 14 listopada), dwie zwykłe robocze, trzy weekendowe i trzy nietypowe (10-12 listopada). Punkty to średnie dobowe, kreski oznaczają 95% przedziały bootstrapu dni. Grupy mają mało dni; ich wyniki nie określają stabilności sezonowej.
+Wykres rozdziela {len(ordinary_days)} zwykłych dób ({ordinary_text}), w tym {weekday_n} roboczych i {len(ordinary_days) - weekday_n} weekendowych i trzy nietypowe (10-12 listopada). Punkty to średnie dobowe, kreski oznaczają 95% przedziały bootstrapu dni. Grupy mają mało dni; ich wyniki nie określają stabilności sezonowej.
 
 ## Kontrola zmiennego składu par
 
-Poniżej pozostawiamy tylko pary ocenialne w obu modelach na wszystkich pięciu zwykłych dobach. Taki skład jest stały między dniami, ale pomija linie z gorszym pokryciem. Różnica między tą tabelą a główną oceną pokazuje wrażliwość na dostępność GPS; żadnej nie wybieramy według lepszego wyniku modelu.
+Poniżej pozostawiamy tylko pary ocenialne w obu modelach na wszystkich zwykłych dobach. Taki skład jest stały między dniami, ale pomija linie z gorszym pokryciem. Różnica między tą tabelą a główną oceną pokazuje wrażliwość na dostępność GPS; żadnej nie wybieramy według lepszego wyniku modelu.
 
 | Metoda | Stały zestaw par | Błąd DES | Błąd bez u | Różnica [95% CI] |
 | --- | ---: | ---: | ---: | ---: |

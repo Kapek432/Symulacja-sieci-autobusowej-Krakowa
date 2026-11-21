@@ -10,22 +10,25 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 import yaml
+from extended_test_inputs import (
+    build_network,
+    evaluation_index,
+    reuse_prior_days,
+    source_lineage,
+)
 
 from krakbus.calib.context import CalibrationContext
 from krakbus.calib.fit import exclusive_run
 from krakbus.calib.registry import ModelRegistry
 from krakbus.calib.snapshot import sha256, verify_snapshot
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
 from krakbus.logger import setup_logging
-from krakbus.observed.events import index_schedule
 from krakbus.observed.manifest import atomic_write_bytes
 from krakbus.scenarios.new_line_audit import audit_trajectory
 from krakbus.scenarios.new_line_noise import extend_base_noise, remap_new_line_noise
 from krakbus.scenarios.new_line_profiles import load_new_line_design
 from krakbus.scenarios.new_line_runner import _materialize, _score, _settings
 from krakbus.sim.chronological import run_chronological
-from krakbus.sim.network import build_network
 from krakbus.sim.noise import draw_noise
 from krakbus.validation.artifacts import (
     completed_partition,
@@ -157,11 +160,7 @@ def run(root, decision_path, output, mode, smoke_reference=None):
     cohort = root / "cohort-inputs"
     cohorts = verify_snapshot(cohort)["metadata"]["cohorts"]
     raw = root / "raw-inputs"
-    if (
-        sha256(cohort / "snapshot.json") != selection["cohorts"]
-        or sha256(raw / "snapshot.json") != selection["raw"]
-    ):
-        raise ValueError("zmieniony podział lub źródła")
+    sources = source_lineage(root, selection)
     for name, checksum in selection["runtime"].items():
         if sha256(ROOT / name) != checksum:
             raise ValueError("zmieniony kod oceny: " + name)
@@ -197,8 +196,8 @@ def run(root, decision_path, output, mode, smoke_reference=None):
         "seeds": decision["seeds"],
         "settings": settings,
         "model": sha256(frozen / "snapshot.json"),
-        "raw": selection["raw"],
-        "cohorts": selection["cohorts"],
+        "raw": sources["raw"],
+        "cohorts": sources["cohorts"],
         "preparation": sha256(prepared / "snapshot.json"),
         "config": sha256(config),
         "design": sha256(design_path),
@@ -213,9 +212,24 @@ def run(root, decision_path, output, mode, smoke_reference=None):
         identity["smoke_sha256"] = require_smoke(identity, smoke_reference)
     with exclusive_run(output):
         open_run(output, identity, resume=True)
+        reuse_prior_days(
+            root,
+            output,
+            identity,
+            (
+                "seeds",
+                "model",
+                "design",
+                "settings",
+                "config",
+                "mode",
+                "boundary",
+                "day_seed",
+            ),
+        )
         verify_snapshot(raw)
         registry = ModelRegistry.load(registry_path)
-        index = index_schedule(load_schedule(raw / "static"))
+        index = evaluation_index(root)
         seeds = identity["seeds"][:1] if mode == "smoke" else identity["seeds"]
         total = len(identity["days"]) * len(seeds)
         done = sum(

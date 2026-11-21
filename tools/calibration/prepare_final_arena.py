@@ -6,11 +6,10 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
+from extended_test_inputs import build_network, evaluation_index
 
 from krakbus.calib.snapshot import create_snapshot, load_network, verify_snapshot
 from krakbus.config import ROOT
-from krakbus.ingest.gtfs_versions import load_schedule
-from krakbus.observed.events import index_schedule
 from krakbus.scenarios.new_line_audit import resource_record
 from krakbus.scenarios.new_line_budget import match_budget
 from krakbus.scenarios.new_line_profiles import (
@@ -18,7 +17,6 @@ from krakbus.scenarios.new_line_profiles import (
     load_new_line_design,
 )
 from krakbus.scenarios.new_line_schedule import assign_added_blocks, build_new_line
-from krakbus.sim.network import build_network
 
 
 def run(root):
@@ -43,7 +41,7 @@ def run(root):
         design["pieces"],
         bin_s=settings["bin_s"],
     )
-    index = index_schedule(load_schedule(raw / "static"))
+    index = evaluation_index(root)
     minimum = settings["min_turnaround_s"]
     results = []
     for day in days["test"]:
