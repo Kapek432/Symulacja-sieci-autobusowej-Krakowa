@@ -8,7 +8,7 @@ Ruch autobusów odtwarzamy na podstawie czasu pomiaru podanego w raporcie pojazd
 \subsection{Dobór wersji rozkładu i granice doby obsługi}
 Kolejne pakiety rozkładowe obejmują przesuwający się zakres dat i mogą zawierać różne wersje usług. Dla danego identyfikatora kursu wybieramy najnowszą dostępną wersję jego rozkładu. Kalendarz dnia pochodzi z najnowszej wersji zawierającej wpis na ten dzień. Przed porównaniem sprawdzamy zgodność identyfikatorów, kolejności przystanków i zaplanowanych czasów.
 
-Dla każdej doby obsługi odczytujemy komunikaty z trzech dat UTC: poprzedniej, bieżącej i następnej. Zdarzenia po północy przypisujemy do doby obsługi właściwej dla kursu. Braki danych, niepewne przypisania pojazdów i błędne pomiary pomijamy w obliczeniach, które wymagają tych informacji. Na początku kursu wystarczy wiarygodny czas odjazdu, by obliczyć zmianę opóźnienia na pierwszym odcinku lub przeanalizować przejście między kursami.
+Doba obsługi wynika z rozkładu jazdy. Jeśli autobus rusza o 23:55 i kończy kurs o 00:15, oba zdarzenia należą do tej samej doby obsługi. Ponieważ archiwum dzieli komunikaty według dat UTC, odczytujemy także pliki z poprzedniej i następnej daty. Dzięki temu zbieramy raporty z granic doby i przypisujemy je do odpowiednich kursów.
 
 \section{Przygotowanie i jakość danych}
 
@@ -18,7 +18,7 @@ Z raportów pozycji pojazdów GTFS-RT odrzucamy rekordy bez znacznika czasu, ide
 Za przybliżony czas przyjazdu przyjmujemy pierwszy raport postoju, a za czas odjazdu ostatni raport tego samego epizodu. Czas od poprzedniego raportu do pierwszego raportu postoju wyznacza szerokość przedziału niepewności przyjazdu. Analogicznie dla odjazdu korzystamy z czasu do następnego raportu. Opóźnienie liczymy jako różnicę między odtworzonym czasem zdarzenia i odpowiadającym mu czasem w rozkładzie.
 
 \subsection{Pokrycie, luki i kryteria włączenia obserwacji}
-Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do oceny, jeśli oszacowana niepewność mieści się w przyjętym progu i udało się dopasować je do rozkładu. Postój przed pierwszym odjazdem z pętli może dać wiarygodny czas odjazdu. Ocena przyjazdów zaczyna się od następnego przystanku.
+Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do oceny, jeśli oszacowana niepewność mieści się w przyjętym progu i udało się dopasować je do rozkładu. Wiarygodny czas odjazdu z pierwszego przystanku pozwala sprawdzić, ile opóźnienia autobus przejął z poprzedniego kursu i jak zmieniło się ono do następnego przystanku. Od tego następnego przystanku zaczynamy ocenę przyjazdów.
 
 Próg niepewności czasu wynosi 30 s. Przerwa między raportami przekraczająca 600 s rozdziela epizody. Odrzucamy odchylenia przekraczające 1800 s oraz kursy z niejednoznacznym przypisaniem pojazdu. Zwykłe doby TEST dostarczyły 524\,511 ocenialnych przyjazdów, a doby nietypowe 345\,485.
 
