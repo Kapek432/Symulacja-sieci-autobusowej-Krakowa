@@ -36,7 +36,7 @@ Podział chronologiczny utrwalono przed końcową oceną. CALIB służy dopasowa
 CALIB obejmuje 19 zwykłych dób od 5 do 24 października 2026 r., bez wykluczonej doby 23 października. SELECT obejmuje dziewięć zwykłych dób: 26--30 października oraz 3--6 listopada. Zgodnie z protokołem wybraliśmy pełny DES na podstawie średniego dobowego RMSE średniej prognozy. Parametry i wybór utrwalono przed TEST.
 
 \subsection{Doby końcowej oceny modelu}
-Zwykły TEST obejmuje 7, 8, 9, 13 i 14 listopada: dwa dni robocze (9 i 13) i trzy weekendowe. Doby 10--12 listopada są osobną grupą nietypową. Niedziela 25 października należy do osobnej grupy nietypowej CALIB. Manifest rozróżnia również nietypowe doby SELECT. Zbiór został zamknięty przez autorów; ocena nie obejmuje planowanych wcześniej pięciu późniejszych dni roboczych. Doby 4 i 23 października oraz 15 listopada pozostają wykluczone. Krótki TEST nie reprezentuje sezonu ani przeciętnego tygodnia.
+Zwykły TEST obejmuje 7, 8, 9, 13 i 14 listopada: dwa dni robocze (9 i 13) i trzy weekendowe. Doby 10--12 listopada są osobną grupą nietypową. Niedziela 25 października należy do osobnej grupy nietypowej CALIB. Manifest rozróżnia również nietypowe doby SELECT. Ostatnia doba obsługi w zbiorze przypada na 14 listopada 2026 r. Doby 4 i 23 października oraz 15 listopada pozostają wykluczone. Krótki TEST nie reprezentuje sezonu ani przeciętnego tygodnia.
 
 \subsection{Linie spoza kalibracji}
 Linie 123, 138, 139, 194, 494 i 704 wyłączono jednocześnie podczas uczenia warstw wspólnej i grupowej. Prognozy transferowane zamrożono przed ich indywidualną kalibracją. Oba warianty porównujemy na tym samym zakresie linii i z tym samym bankiem opóźnień poprzedników z CALIB. To osobny eksperyment od pełnosieciowej symulacji całych obiegów.

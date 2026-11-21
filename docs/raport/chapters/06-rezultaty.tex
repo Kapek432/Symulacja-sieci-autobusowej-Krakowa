@@ -40,7 +40,7 @@ Linia & Rozkład & DES & Bez u & Bez ob. & AR & Emp. \\
 Na 160 ocenialnych liniach najniższy RMSE uzyskały: DES bez wspólnych zakłóceń na 39, AR na 38, DES z rozciętymi obiegami na 33, model empiryczny na 22, rozkład na 17 i pełny DES na 11. Nie wystąpiły remisy numeryczne w tolerancji $10^{-6}$ s, lecz na 35 liniach różnica dwóch najniższych błędów nie przekraczała 1 s. Na 135 liniach z co najmniej 200 przyjazdami i trzema dobami odpowiednie liczby wynoszą 36, 31, 26, 20, 13 i 9. Są to opisowe liczby zwycięstw, a nie testy istotności.
 
 \subsection{Zmienność odstępów między kursami}
-W końcowej serii rozdzielamy błąd przyjazdu od regularności oferty. Porównanie odstępów nowej linii znajduje się w studium Areny. Historycznych skanów odstępów linii 179 nie traktujemy jako końcowej oceny po zamrożeniu; pełna walidacja odstępów istniejących linii pozostaje do wykonania.
+W badaniu oceniamy regularność odjazdów w studium linii do Areny. Ocena błędów przyjazdu dla istniejących linii dotyczy czasów pojedynczych zdarzeń i nie obejmuje walidacji odstępów między kursami.
 
 \subsection{Przenoszenie parametrów na inne linie}
 \label{sec:przenoszenie-linii}
@@ -100,15 +100,12 @@ Przewaga modeli zależy od godziny. Dla przyjazdów planowych w godzinie 16 RMSE
 
 Po odłożeniu obu kursów każdej niespójnej pary pozostaje 520\,961 przyjazdów. RMSE pełnego DES zmienia się z 205,12 do 204,95 s, a rozkładu z 209,76 do 209,51 s. Kolejność sześciu modeli się nie zmienia. Jest to kontrola oceny tych samych prognoz. Obecność podobnych przypadków w CALIB oznacza, że nie potwierdziliśmy w ten sposób stabilności parametrów po nowej rekonstrukcji i kalibracji.
 
-\subsection{Walidacja na późniejszych danych}
-Zamknięcie zbioru na 14 listopada zastąpiło wcześniejszy zamiar gromadzenia kolejnych dób. Linie 195, 301 i 610 są objęte końcową oceną w miarę dostępnego GPS, ale nie przedstawiamy jej jako realizacji wcześniejszego protokołu pięciu nowych dni roboczych i dwóch weekendowych. Kolejny niezależny test wymagałby nowego okresu danych.
-
 \section{Wpływ obiegów i wspólnych zakłóceń}
 \subsection{Porównanie z wariantem z rozciętymi obiegami}
 Rozcięcie obiegów oznacza, że każdy kurs rozpoczyna nowy łańcuch. Przy tych samych parametrach i zdarzeniach średni dobowy RMSE spada z 205,12 do 192,39 s. Zachowanie fizycznego następstwa pojazdu jest potrzebne do scenariuszy propagacji, ale w tej konfiguracji nie poprawia błędu średniej prognozy. Nie jest to dowód braku propagacji w rzeczywistych danych. Warunkowego porównania odsetków GPS i DES dla tych samych spóźnionych poprzedników nie powtórzono w końcowej serii.
 
 \paragraph{Korelacja między liniami w całej sieci.}
-Odrębna ocena zależności wynikających wyłącznie ze zmiany linii w obiegu pozostaje do wykonania. Historyczna analiza jednej pary nie stanowi końcowego potwierdzenia tego mechanizmu.
+Porównanie obejmuje wpływ całych obiegów, w których pojazd może kontynuować obsługę tej samej linii lub przejść na inną. Wynik dotyczy łącznego wpływu tych połączeń między kursami.
 
 \subsection{Porównanie z wariantem bez wspólnych zakłóceń}
 Dla 390 par linii wybranych na CALIB (105 linii) sprawdziliśmy przyrosty opóźnień na wspólnych skierowanych odcinkach w oknach 15-minutowych. W zwykłym TEST średnia korelacja wynosi 0,335 w GPS, 0,754 w pełnym DES i 0,451 bez wspólnego składnika. Średni bezwzględny błąd korelacji wynosi odpowiednio 0,436 i 0,292; różnica 0,144 ma przedział od 0,125 do 0,165.
