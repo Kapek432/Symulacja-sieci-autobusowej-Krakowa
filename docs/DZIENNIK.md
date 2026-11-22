@@ -31,6 +31,28 @@ Zasady:
 
 ---
 
+## 2026-11-22 - pokrycie statusem 1 a odstępy i postoje (#21, M1 E)
+
+**Kto:** trojancoding
+**Commity:** brak - zmiany lokalne na branchu `feat/status1-headway-coverage`.
+
+Zrobione:
+- Dodano `uv run audit-headway-coverage`: stałe pary z aktywnego GTFS przed dołączeniem obserwacji, normalizacja jakości, deduplikacja GPS także między plikami, agregaty dnia/linii/pory/odstępu, trzy wykresy i manifest SHA. Parametry w `configs/config.yaml`; dane wejściowe, split i DES pozostają bez zmian.
+- Przeliczono osiem pełnych dni roboczych 05-09 i 12-14.10.2026: 1 482 166 wewnętrznych wizyt, 142 linie; 746 998 / 1 435 036 par ma dobre oba przyjazdy (52,05%). W 135 502 / 884 437 odstępów dostępnych obserwacji pominięto nieobserwowane wizyty planowe (15,32%); 5638 par z niezgodną kolejnością jest osobną kohortą. [Wyniki, filtry i odtworzenie](data/POKRYCIE_STATUSU_1.md), [mały JSON](benchmarks/headway_coverage_2026-11-22.json).
+- Dodano publikator zweryfikowanych agregatów i figur `tools/reports/publish_headway_coverage.py`, instrukcję i checklistę M1. Szczegółowe Parquety i pełny manifest 1583 wejść są lokalnie w `data/processed/headway_coverage/2026-11-22-v3/`.
+
+Decyzje:
+- Nie zastępujemy nieobserwowanego poprzednika wcześniejszym dostępnym autobusem. Udział statusu 1 ma mianownik wszystkich dopasowanych raportów, a pokrycie par mianownik par planowych; to różne wielkości.
+- Wyprzedzony, ale zaobserwowany autobus nie jest brakiem. Porównanie rozkładów odstępów wyłącza kohortę zmian kolejności; braku raportu nie utożsamiamy z niewykonaniem kursu. Statystyki postojów pozostają warunkowe względem obserwowalności i jakości.
+- Kontrola przed/po analizie obejmuje wejścia, kod i zależności; dane i publikacje nie są nadpisywane. Surowe GPS zachowują oryginalne trip_id, a przepięcia obecnych zdarzeń są raportowanym ograniczeniem.
+
+Sprawdzone:
+- Bazowe 971 testów, następnie 16 nowych testów rdzenia i odczytu oraz pełny zestaw 987/987. Oba potwierdzone ustalenia niezależnego przeglądu (wyprzedzenie zaliczone do braków i hashe kodu pobierane dopiero po obliczeniach) odtworzono jako nieprzechodzące testy, poprawiono i sprawdzono ponownie.
+- Pełny przebieg CLI, publikacja z kontrolą SHA, Ruff `check src tests` i publikatora oraz formatowanie produkcji i zmienionych testów. Obejrzano wszystkie trzy wykresy; skorygowano zakres nieujemnych odstępów i dodano zakres dni do figur.
+
+Otwarte / dalej:
+- #19 (`move_ts`) pozostaje oddzielnym zadaniem. Nie wyznaczono prawdziwych przyjazdów nieobserwowanych autobusów ani korekty błędu postojów. Nowsze dane, niezależne potwierdzenie wykonania kursu i rozdzielenie przyczyn braków wymagają osobnych analiz.
+
 
 
 ## 2026-11-12 - całe MSIP Krakowa z pełną flotą i pomiarem płynności

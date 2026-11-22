@@ -99,7 +99,7 @@ Zrobione 16.10: `src/krakbus/observed/chains.py`, wynik `data/processed/chains/Y
 ### E. Jak będzie czas (nie blokuje M1 Done)
 
 - [ ] Interpolacja luk na `shapes.txt` tylko dla brakujących przystanków, z flagą gorszej jakości
-- [ ] Pokrycie statusem 1 vs wielkość odstępu
+- [x] #21: pokrycie statusem 1 vs wielkość odstępu na ośmiu pełnych dniach roboczych 05-14.10; podział według dnia/linii/pory i odstępu planowego oraz dostępnego obserwowanego. Stały poprzednik rozkładowy, rozdzielenie braków i zmian kolejności, liczniki jakości postojów, manifest SHA i trzy figury; [wyniki i odtworzenie](../data/POKRYCIE_STATUSU_1.md) (22.11.2026).
 
 ## Pliki, których to dotyczy
 
