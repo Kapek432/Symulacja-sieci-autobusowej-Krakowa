@@ -48,6 +48,13 @@ chains:
   # (60 s = najlepsze dopasowanie w sekcji 6 week_analysis, 16.10)
   l_min_s: 60
 
+# #21: diagnostyka obserwacji, bez zmiany zdarzeń i podziału calib/valid.
+headway_coverage:
+  start_s: 18000
+  end_s: 82800
+  window_s: 7200
+  headway_bins_s: [0, 180, 300, 600, 900, 1800, 3600, 86400]
+
 days:
   # odstep miedzy migawkami loggera uznawany za dziure
   logger_gap_s: 120

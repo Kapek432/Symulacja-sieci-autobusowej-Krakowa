@@ -19,6 +19,7 @@ dependencies = [
 [project.scripts]
 build-events = "krakbus.observed.pipeline:main"
 events-quality = "krakbus.observed.quality:main"
+audit-headway-coverage = "krakbus.observed.coverage_audit:main"
 route-ranking = "krakbus.observed.routes:main"
 propose-split = "krakbus.observed.split:main"
 simulate = "krakbus.sim.run:main"

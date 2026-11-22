@@ -34,6 +34,8 @@ uv run sandbox/gtfs-experiments/week_analysis.py 179
 
 Kod pakietu: `src/krakbus/` (`ingest/` rozkład GTFS i surowe partycje, `observed/` zdarzenia i rejestr dni), progi w `configs/config.yaml`.
 
+Diagnostyka pokrycia raportami postoju: `uv run audit-headway-coverage` analizuje lokalne pełne dni robocze, zapisując liczniki, odstępy, wykresy i manifest bez zmiany wejść. [Wyniki i odtworzenie #21](docs/data/POKRYCIE_STATUSU_1.md).
+
 ## Testy i lint
 
 ```
