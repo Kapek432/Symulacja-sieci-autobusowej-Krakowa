@@ -1,25 +1,30 @@
 {
-  "run_sha256": "361eac94da118f5e4a7cdcba5096b8c2d7a58c003b0d561ff4cb55ad8506ae9d",
+  "run_sha256": "21b7164386e59bfc02c55eef79deda0ba12c2327f17693587faf6387014f394c",
   "partitions": {
-    "2026-11-07": "5cef1618be1541a32ee3076da324b258f2dcc71766c5a03b81094d23af9d7224",
-    "2026-11-08": "4c1ddd81cf96899ce0f4b4b7f768d89d643793455dfbd87a3ec93f6435b11efb",
-    "2026-11-09": "2152c1cda679d50f57f1e28b582c9f5645ef9bd61f525d9b3b253ed12486a5eb",
-    "2026-11-10": "2d90e20f4f2daa413163c81d631250e7bed576f544d9241561bf88cfb7cc5bc4",
-    "2026-11-11": "4dd6336a2770308159ffcbb4eea656a7959fd1a27104f566cd8f89ceb6279b25",
-    "2026-11-12": "7d363a2673ecfb6d7cdb7ad0691c8c2136af6a306c8332022ac7936e87779aa1",
-    "2026-11-13": "d2f5044c23398efd82966053d344a0d11f591623ef12fe63dfffa10d50ff6b47",
-    "2026-11-14": "e4e11b61d8649ac902e12a9be06b7650005f77802748d5d6e5231d236b51cd55"
+    "2026-11-07": "705749c57c0cebc564a0b56aed6790a3b0dc0a9c6e336c57c67c6d1108ce106c",
+    "2026-11-08": "fa38d48e901c50509deeddd55af8e2c7bbddce8f9ee293c35bb9c72539237346",
+    "2026-11-09": "62a1820104a9964946cc3d47e1a3df61099da718f081d8c0539b3714bca1a811",
+    "2026-11-10": "c878912bd9bad4d4bb9feb5dcbbde17d8b58eaed1a6a1bbe55cfe32e2c3e8534",
+    "2026-11-11": "265e1e8c95c5ac1e20c04f2a8fb54cea81f476a6aa879d1bc48032bd98b5702e",
+    "2026-11-12": "bf92f4207cde400b2eb39302268fc15edd67ec50a4a297c9fc146bbe9c093c4a",
+    "2026-11-13": "d0a30cd28cff58a98ac71ce215b4402b3e9d3cebd8c8c68acc2459cd721b3322",
+    "2026-11-14": "1ce73be2e564f9ec2f8f7efef4e9dd518c6b05fa38b10165636b0ac5d93bd8a9",
+    "2026-11-15": "15ce596420579dff1a509070782d4cabb68dbc41c19bb8ab72bdda59cb3a8812",
+    "2026-11-16": "3cb5aa5bb0e6808108c9dba196db84714d0c6ca8a5fcf1efdd70f999e68f77c7",
+    "2026-11-17": "9fdefd5168ded823ac1d62e523cb750bc42c180145ca3710fce4b3a969bdfbaa",
+    "2026-11-18": "a5527f074f277eac0137b7c8814d25cf0a02547a7675b05dd10250a41a4d6766",
+    "2026-11-19": "f2c86d469441369d395073f7fc6d2aa526175c7a7bf088a4585d905d5ae94e19"
   },
-  "publisher_sha256": "637e187ebf3d401124e457695be4b22f1c97727880923edfd3464d7d4fdcf7ec",
+  "publisher_sha256": "ea9fc3e542839701bb1279ef23bab18c1ded8435c316a0c0cb6864a1cbc918a0",
   "files": {
-    "docs/results/FINAL_POROWNANIE_SZCZEGOLOWE.md": "82125a5b48af62007cd11ac349c1dc28cbeb260320028d51bb1501133204b32c",
-    "docs/figures/final-v1/test-detailed-errors.png": "648165dfb9acff0114016c425c6b63b20c1dc8d52fa240c8426829df72b82719",
-    "docs/benchmarks/final-v1/detailed-strata.csv": "f81e3c564a2efd811c7feb2f0cd772e344749047461739bf6a765c612544f882",
-    "docs/benchmarks/final-v1/detailed-line-ranks.csv": "ff43ce39a759ef7fac84e829b12038f62cdbdf27f271cfa842c8a611c3a5b296",
-    "docs/benchmarks/final-v1/detailed-wins.csv": "780bb7d8cb7bb1326cd5c6bc16f2b80bb6c9ab67723595b075f66fecf71dfd39",
-    "docs/benchmarks/final-v1/detailed-quality.csv": "6ddbfa089cfe0755c95a6663c7c340711f5daa7ccbb03ab66a94d69a0cfb58a6",
-    "docs/benchmarks/final-v1/detailed-quality-intervals.csv": "dc64b7d725202068c685802bd01bd12c22512288e9fd1438ef16943946729de5",
-    "docs/benchmarks/final-v1/detailed-reproduction.csv": "8063399afda44002375f9fc3b11b8dac75e1b934c2b79c7759d1c744a432e57e",
-    "docs/benchmarks/final-v1/detailed-coverage.csv": "5debfd727aca209f66ac02283e9871dff2a11621b5d6f936525d95d67a630b3c"
+    "docs/results/FINAL_POROWNANIE_SZCZEGOLOWE.md": "114818ed6b6e67ee1b057080da392768609507e7e0d55562dcbe9cd0934cb22c",
+    "docs/figures/final-v1/test-detailed-errors.png": "951130175db337f3a22545cad262ac8b63abcf8db6d9d79e15588d7b16653db5",
+    "docs/benchmarks/final-v1/detailed-strata.csv": "b6f773b66072729c42438adb91b8f93a16448a094c0c93962821b25f031f7902",
+    "docs/benchmarks/final-v1/detailed-line-ranks.csv": "22bcdad2b13d0962c9678f09865ec182c74f6d0b23b9a9f74b1322b955a14611",
+    "docs/benchmarks/final-v1/detailed-wins.csv": "2ecb0cf03933e8aaa9a00fcbbf129928edef6570a11ae1a76b85f0a5c4be492a",
+    "docs/benchmarks/final-v1/detailed-quality.csv": "d6f7ee6cd8b63aeaf77027459dbdc6533ea44e5ccb19fe17ba021f6fb69ea618",
+    "docs/benchmarks/final-v1/detailed-quality-intervals.csv": "c2fde7bfbd0cf51c327acf5b4593d9a49d9fcac4ee5b783a3c31449b0520402f",
+    "docs/benchmarks/final-v1/detailed-reproduction.csv": "bf7ab4d9cd89d992bea52f5c5915cd05f5ec1c321c52c233cac0f7de07a7c8f0",
+    "docs/benchmarks/final-v1/detailed-coverage.csv": "fcbc1769a2d615080d706e222b2b76dd0eadb0fe7211d73a63693a50b82e621d"
   }
 }

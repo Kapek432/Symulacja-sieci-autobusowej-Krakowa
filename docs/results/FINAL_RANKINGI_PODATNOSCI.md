@@ -12,14 +12,14 @@ Punkty pokazują poszczególne doby, linie średnią z ocenialnych korelacji. Li
 
 | Dawka [min] | Liczba przejazdów: średnia rho | Przerwy i obiegi: średnia rho | Ocenialne doby wskaźnika obiegów |
 | ---: | ---: | ---: | ---: |
-| 2 | 0.727 | brak (stały ranking) | 0 |
-| 5 | 0.750 | brak (stały ranking) | 0 |
-| 10 | 0.675 | 0.793 | 5 |
+| 2 | 0.671 | brak (stały ranking) | 0 |
+| 5 | 0.688 | brak (stały ranking) | 0 |
+| 10 | 0.630 | 0.808 | 10 |
 
-Dla dawek 2 i 5 min wskaźnik przerw i obiegów wskazuje zero dalszych kursów we wszystkich lokalizacjach, więc nie tworzy rankingu. DES nadal pokazuje skutki pośrednie: prosty wskaźnik pomija losowe opóźnienie istniejące przed incydentem i minimum obrotu. Przy 10 min wskaźnik staje się zróżnicowany i ma wyższą średnią korelację niż liczba przejazdów. To wynik tych przypadków, nie uniwersalna przewaga bardziej złożonego wzoru.
+Przy dawce 2 min wskaźnik przerw i obiegów daje stały ranking we wszystkich dobach. Przy dawce 5 min wskaźnik przerw i obiegów daje stały ranking we wszystkich dobach. Przy dawce 10 min jego średnia korelacja wynosi 0.808 w 10 z 10 dób. Wskaźnik pomija losowe opóźnienie istniejące przed incydentem i minimalny czas obrotu.
 
 ## Ograniczenia
 
-Sześć lokalizacji i pięć dób to mała próba. Heurystyka obiegów i DES współdzielą strukturę planu, więc ich zgodność nie potwierdza przewidywania rzeczywistych incydentów. Wskaźnik nie uwzględnia minimum obrotu ani losowych składników modelu. Nie zmieniamy jego wzoru, progów ani lokalizacji po obejrzeniu wyników.
+Wynik dotyczy sześciu lokalizacji i uwzględnionych dób obsługi. Heurystyka obiegów i DES współdzielą strukturę planu, więc ich zgodność nie potwierdza przewidywania rzeczywistych incydentów. Wskaźnik nie uwzględnia minimum obrotu ani losowych składników modelu. Nie zmieniamy jego wzoru, progów ani lokalizacji po obejrzeniu wyników.
 
 [Wartości wskaźników i efekty](../benchmarks/final-v1/rankings-cases.csv), [korelacje dobowe](../benchmarks/final-v1/rankings-daily.csv). Brak statystycznego dowodu uniwersalnej przewagi jednego rankingu; wyniki opisują te rozkłady, dawki i lokalizacje.

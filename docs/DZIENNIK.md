@@ -31,15 +31,33 @@ Zasady:
 
 ---
 
+## 2026-11-22 - wyniki rozszerzonego TEST w sprawozdaniu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) opublikuj wyniki rozszerzonego TEST`.
+
+Zrobione:
+- Ukończono ocenę według linii, godzin i jakości GPS, analizę wspólnych odcinków oraz wszystkie scenariusze. Na dziesięciu zwykłych dobach wykonano 5400 porównań zakłóceń i 3900 przebiegów bezpośredniej oferty do Areny.
+- Zaktualizowano sprawozdanie, tabele, wykresy i materiał na spotkanie. Manifest rozszerzenia zapisuje kwalifikację nowych dób, źródła i kontrolę trajektorii w próbie technicznej Areny.
+
+Decyzje:
+- Październikowe studium podróży do Areny, diagnostyka Monte Carlo na CALIB i pokaz Unity z 9 listopada zachowują swoje ustalone zakresy.
+
+Sprawdzone:
+- Zgodność dat, wspólnej próby 1 157 284 zwykłych przyjazdów i odtworzenia metryk głównego TEST przez analizy szczegółowe. Różnica RMSE pełnego DES względem rozkładu wynosi -21,29 s, a przedział różnicy od -43,28 do 4,46 s. [Wyniki, źródła i zakres](results/FINAL_WYNIKI.md).
+- Kompilacja PDF w edytorze i w Tectonic. Sprawdzono strony ze streszczeniem, tabelą błędów, wynikami zakłóceń i studium Areny.
+
 ## 2026-11-21 - rozszerzenie końcowego TEST
 
 **Kto:** Kacper Lipiec
 
-**Commity:** `(feat) rozszerz ocenę zamrożonego modelu o pięć dób`.
+**Commity:** `7fb6eb76`.
 
 Zrobione:
 - Dodano 15-19 listopada do jednego TEST i uruchomiono przeliczenie zależnych analiz. Główne zestawienie obejmuje 10 zwykłych dób, 1 157 284 poprawnych przyjazdów i 30 powtórzeń dla każdego wariantu. Osobna grupa 10-12 listopada nadal ma trzy doby.
 - Przeliczono audyt chronologii, propagację GPS i transfer parametrów. Sprawdzono rozkłady dla nowych dób pod kątem ekspozycji na zakłócenia, kursów 301 i linii dostępnych dla rezerwy.
+- Przeliczono rozkłady opóźnień oraz oba scenariusze dotyczące zapasu 301 i rezerwy. Próba techniczna Areny objęła 130 przebiegów, z zerową różnicą trajektorii istniejących kursów.
 
 Decyzje:
 - Zachowano CALIB, SELECT, wybrany model i seedy. Wcześniejsze doby zachowały przypisane wersje GTFS. Doba 20 listopada nie spełnia wymagań pokrycia nocnego i ma lukę 36 min. Szczegóły kwalifikacji i kontrola pochodzenia są w [planie rozszerzenia](superpowers/plans/2026-11-21-rozszerzony-test.md).

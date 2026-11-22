@@ -21,7 +21,7 @@
 \vspace{60pt}
 Opracowaliśmy symulację zdarzeń dyskretnych (DES) dla krakowskiej sieci autobusowej. Wykorzystaliśmy rozkłady GTFS oraz samodzielnie zbierane komunikaty GTFS Realtime. Model odwzorowuje następstwo kursów tego samego pojazdu oraz losowe zakłócenia czasu jazdy. W Unity można odtwarzać pozycje obserwowane i symulowane ze wspólnym zegarem.
 
-Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na pięciu zwykłych dobach testowych, obejmujących 524\,511 przyjazdów, średni dobowy błąd RMSE czasów przyjazdu wyniósł 205,12 s dla pełnego DES oraz 209,76 s dla rozkładu. Przedział różnicy obejmuje zero, a uproszczone warianty DES uzyskały niższy RMSE od pełnego modelu. Osobno zbadaliśmy rozkłady opóźnień, ich przenoszenie między kursami, zależności na wspólnych odcinkach i jakość obserwacji.
+Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na dziesięciu zwykłych dobach testowych, obejmujących 1\,157\,284 przyjazdów, średni dobowy RMSE wyniósł 235,93 s dla pełnego DES i 257,22 s dla rozkładu. Przedział różnicy obejmuje zero. Osobno zbadaliśmy rozkłady opóźnień, ich przenoszenie między kursami, zależności na wspólnych odcinkach i jakość obserwacji.
 
 Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakłóceń, zmian zapasu w rozkładzie, wykorzystania autobusu rezerwowego i uruchomienia nowej linii przez Miasteczko Studenckie AGH do TAURON Areny. Wyniki opisują skutki tych zmian w modelu. Zakres wniosków ograniczają niepewność momentów rozpoczęcia i zakończenia postojów oraz uproszczony opis postojów na przystankach.
 \clearpage
@@ -47,7 +47,7 @@ Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakł
 Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy lokalnie poza repozytorium. Podział dób, kontrola kompletności i tożsamość źródeł są zapisane w \path{docs/data/FINAL_ZAMROZENIE.md}. Indeks końcowych analiz znajduje się w \path{docs/results/FINAL_WYNIKI.md}.
 
 \section{Wersje kodu, konfiguracje i ziarna losowe}
-Manifest \path{docs/benchmarks/final-v1/test-complete.json} identyfikuje wybrany model, przebieg oraz wszystkie osiem partycji TEST. Dodatkowe analizy zachowują własne manifesty źródeł. Główne porównania używają seedów 60101--60130; dodatkowe losowania diagnostyczne opisano w ich raportach. Nie zmieniamy zamrożonych parametrów po otwarciu TEST.
+Manifest \path{docs/benchmarks/final-v1/test-complete.json} identyfikuje wybrany model, przebieg oraz wszystkie 13 partycji TEST. Dodatkowe analizy zachowują własne manifesty źródeł. Główne porównania używają seedów 60101--60130; dodatkowe losowania diagnostyczne opisano w ich raportach. Nie zmieniamy zamrożonych parametrów po otwarciu TEST.
 
 \section{Polecenia odtworzenia tabel i wykresów}
 Wspólne polecenie \texttt{uv run python} \path{tools/reproduce_final.py} \texttt{--phase verify} sprawdza tożsamość źródeł i analiz. Tryb \texttt{--phase report} z argumentem \texttt{--output KATALOG} odtwarza publikacje w nowym katalogu, bez zmiany danych i bieżącego dokumentu. Instrukcja \path{docs/data/ODTWARZANIE_FINAL.md} opisuje lokalne archiwum i zakres kontroli. Dane pozostają poza Git. Sumy kontrolne zawiera \path{docs/benchmarks/final-v1/reproduction-manifest.json}. Kompilacja dokumentu: \texttt{tectonic --keep-logs main.tex} w katalogu \path{docs/raport}.

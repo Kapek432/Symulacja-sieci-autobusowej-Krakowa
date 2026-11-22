@@ -1,16 +1,21 @@
 {
-  "source": "data/processed/final-v1/scenario-disruptions",
-  "run_sha256": "1788ac4be5b8a0db9812b6af98c42b9054764d5b4a18b8c299d5bcce86844805",
-  "summary_sha256": "7bed7caa5c81c787e073ec79ba471113e1e8a3bd079a811ca52c77da313d7519",
-  "producer_sha256": "1aba914c6edecd7a0cdc9ad6919bbf7aad39721a551a29a5f8e81adb92c8eb3a",
-  "pairs": 2700,
+  "source": "data/processed/final-v1-extended-test/scenario-disruptions",
+  "run_sha256": "36621488bcad0cffcbdf3b060e18875261aac5034edb7d295acbaa846cee07b6",
+  "summary_sha256": "6f485a256d236d40d01db0ad1f7729558707da2babceec7b8a68e6203556f763",
+  "producer_sha256": "404f5549fcbe8632437c0321de903677966a0c6890ddfb048e8798709af9369e",
+  "pairs": 5400,
   "days": [
     "2026-11-07",
     "2026-11-08",
     "2026-11-09",
     "2026-11-13",
-    "2026-11-14"
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19"
   ],
-  "report_sha256": "d55b91ef0155b3c66d8d37d24e52e4e3cdcf5f20b1619aef9885475f4722d62c",
-  "figure_sha256": "4403058b75020805c3545a0f3bbbdf94f390a9c738297cebdb6da6ad5f867238"
+  "report_sha256": "6f434e6bc93671b96e4cfb775e927611cdd4b099d7e47596faaa5ad6b1ee265e",
+  "figure_sha256": "ea367e5c67d833b646930163252efb59e76eb569147272f84f01be70ce978cf5"
 }

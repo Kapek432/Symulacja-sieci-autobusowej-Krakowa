@@ -1,5 +1,17 @@
 # Końcowe zamrożenie danych - final-v1
 
+## Zakres końcowej oceny po imporcie listopadowym
+
+Końcowy TEST obejmuje 10 zwykłych dób (7-9 i 13-19 listopada 2026 r.) oraz trzy osobno oceniane doby nietypowe (10-12 listopada). Po otrzymaniu danych z 15-20 listopada oceniliśmy ich kompletność na podstawie pokrycia i dostępności rozkładów, przed obliczeniem błędów modeli. Do TEST weszło pięć dób: 15 listopada jako dzień weekendowy oraz 16-19 listopada jako dni robocze. Dobę 20 listopada pominięto z powodu luki 36 min i braku pełnego pokrycia nocnego. Szczegóły kwalifikacji i sumy kontrolne są w [manifeście rozszerzenia](../benchmarks/final-v1/test-extension-coverage.json).
+
+Doby CALIB i SELECT, dopasowane parametry, wybrany wariant, seedy i wcześniej użyte wersje GTFS utrzymano bez zmian. Nowe doby przeliczono tym samym protokołem, a wyniki zbiorcze, wykresy i przedziały ponownie wyznaczono z całego TEST. Wcześniejsze partie użyto po kontroli tożsamości wersji danych, modeli i protokołu. Rozkłady dla nowych dat pochodzą z uzupełnionego archiwum GTFS. Do symulacji scenariuszy wchodzą zwykłe doby po audycie rozkładów.
+
+Surowy import jest w `data/raw_A/imports/2026-11-15-20`, a kwalifikacja i odtworzone zdarzenia w `data/processed/test-extension-2026-11-21`. Obliczenia rozszerzonego TEST są w `data/processed/final-v1-extended-test`. [Plan i polecenia przeliczenia](../superpowers/plans/2026-11-21-rozszerzony-test.md), [aktualne wyniki](../results/FINAL_WYNIKI.md), [odtworzenie publikacji i archiwum](ODTWARZANIE_FINAL.md).
+
+## Pierwotna migawka i historia obliczeń
+
+Poniższy zapis dotyczy pierwotnego podziału do 14 listopada, zachowanego w `data/processed/final-v1`. Polecenia uruchamiane na tym katalogu odwołują się do pierwotnych artefaktów. Bieżące raporty pod odnośnikami zawierają rozszerzoną ocenę.
+
 Decyzja użytkownika z 16 listopada 2026 r.: zbiór jest zamknięty, bez kolejnych dostaw dni. Surowe dane skopiowano do niezmiennej migawki `data/processed/final-v1/raw-inputs`; dotychczasowe katalogi robocze i modele pozostają nienaruszone. Zdarzenia i powiązania kursów przetworzono od początku w osobnym katalogu.
 
 ## Źródła i kompletność

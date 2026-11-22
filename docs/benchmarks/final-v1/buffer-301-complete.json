@@ -1,16 +1,21 @@
 {
-  "source": "data/processed/final-v1/scenario-buffer-301",
-  "run_sha256": "02fa2acb3f244d370d4fab14608726be23be76799e2abd4551e3e7bfeb44015f",
-  "summary_sha256": "3b5373a1c15d2ee7daa58859a492698a5173ba164c6b106414c0179ed6956b3a",
-  "producer_sha256": "6c4ea783aa9276dd7a834436edf9019f94fb11d8a8352ceab9b6eea6ba740344",
-  "pairs": 600,
+  "source": "data/processed/final-v1-extended-test/scenario-buffer-301",
+  "run_sha256": "c128f675f0267a3270c01608bd9d4f4e23cd9fd531908d19108d1518e0c1f5dc",
+  "summary_sha256": "3ae862f73fa9eb6822ad877f6ee67a82012eb9859afa7095fb3a91ebd18cdcc1",
+  "producer_sha256": "98fae62d121276f1379080a0f26f7085345813b8de01eeb623e8b498a38d1d5e",
+  "pairs": 1200,
   "days": [
     "2026-11-07",
     "2026-11-08",
     "2026-11-09",
     "2026-11-13",
-    "2026-11-14"
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19"
   ],
-  "report_sha256": "b8b93aa020e685befcab395b0876cd9da3a921d7d93245df142ac3037cf160e0",
-  "figure_sha256": "552ddf47f25773e848c1935ec7961ff71fa71ef545e69258315a1e0e6b277e7a"
+  "report_sha256": "7be307a15a9c5466b75850b41c075c36a4e50dd5d07d4eb091f936e25fc93f7e",
+  "figure_sha256": "44c9f777e2d4295173278f134a267deb5ef3328b86dbf1d1435dfb4f8ef865af"
 }

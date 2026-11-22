@@ -3,8 +3,8 @@
 Główne wyniki po zamrożeniu danych są w [indeksie końcowej serii](FINAL_WYNIKI.md). Starsze raporty poniżej opisują własne okresy i wersje modelu; nie zastępują końcowej oceny.
 
 - [Końcowy audyt liczników i postojów](FINAL_AUDYT_LICZNIKOW.md) - rzeczywiste próbkowanie Unity, dostępność raportów i czasy na tych samych odcinkach.
-- [Szczegółowa końcowa ocena sześciu modeli](FINAL_POROWNANIE_SZCZEGOLOWE.md) - 160 linii, przekroje błędów i wspólne maski jakości GPS.
-- [Audyt chronologii GPS i danych kalibracyjnych](FINAL_AUDYT_CHRONOLOGII.md) - 40 dób, przedziały niepewności, źródłowy przykład oraz wpływ na wsparcie CALIB.
+- [Szczegółowa końcowa ocena sześciu modeli](FINAL_POROWNANIE_SZCZEGOLOWE.md) - Linie, przekroje błędów i wspólne maski jakości GPS.
+- [Audyt chronologii GPS i danych kalibracyjnych](FINAL_AUDYT_CHRONOLOGII.md) - 45 dób, przedziały niepewności, źródłowy przykład oraz wpływ na wsparcie CALIB.
 - [Przenoszenie opóźnienia GPS na końcowym TEST](FINAL_PROPAGACJA_TEST.md) - przerwy między kursami, odsetki i liczebności, zgodność pojazdu oraz kontrola bez 704.
 - [Końcowe korelacje wspólnych odcinków](FINAL_WSPOLNE_ODCINKI.md) - 390 par linii wybranych na CALIB, pełny DES/no_u, kontrola różnic między odcinkami i zmiennego pokrycia GPS.
 - [Końcowe rozkłady opóźnień całej sieci](FINAL_ROZKLADY_OPOZNIEN.md) - osiem dób TEST, sześć modeli, mediana, P90/P99, spóźnienia i przyjazdy przed czasem; rozkład realizacji oddzielony od średniej prognozy.

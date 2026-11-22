@@ -117,7 +117,7 @@ def trace_case(root, case):
 
 
 def publish(root, source):
-    """Sprawdza 40 dób i zapisuje raport jakości oraz jawną próbę dowodów źródłowych."""
+    """Sprawdza zadeklarowane doby i zapisuje raport jakości oraz jawną próbę dowodów źródłowych."""
     contract = json.loads((source / "run.json").read_text())["identity"]
     verify_snapshot(root / "raw-inputs")
     if sha256(root / "raw-inputs/snapshot.json") != contract["raw_sha256"]:
@@ -286,7 +286,7 @@ Przebudowa rekonstrukcji wymagałaby określenia i sprawdzenia reguł fizycznego
 
 ## Odtwarzalność
 
-Wejścia, partycje dobowe i zapisane wsparcie CALIB mają manifesty SHA. Identyfikatory kursów i surowe raporty pozostają lokalnie; w repo są agregaty i anonimowe przypadki opisane datą oraz linią. Polecenia: `uv run python tools/calibration/audit_final_chronology.py` oraz `uv run python tools/reports/publish_final_chronology_audit.py`.
+Wejścia, partycje dobowe i zapisane wsparcie CALIB mają manifesty SHA. Identyfikatory kursów i surowe raporty pozostają lokalnie; w repo są agregaty i anonimowe przypadki opisane datą oraz linią. [Odtworzenie publikacji końcowej](../data/ODTWARZANIE_FINAL.md).
 
 [Kohorty](../benchmarks/final-v1/chronology-cohorts.csv), [doby i linie](../benchmarks/final-v1/chronology-daily.csv), [przecięcie wsparcia CALIB](../benchmarks/final-v1/chronology-fit-support.csv), [18 przykładów źródłowych](../benchmarks/final-v1/chronology-source-examples.csv), [manifest publikacji](../benchmarks/final-v1/chronology-sources.json).
 """

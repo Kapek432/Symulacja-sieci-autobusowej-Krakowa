@@ -24,9 +24,9 @@ Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do 
 
 Do oceny przyjmujemy zdarzenia, dla których przedział niepewności ma najwyżej 30 s. Przerwa dłuższa niż 10 min między raportami rozdziela postoje. Pomijamy zdarzenia, których czas różni się od rozkładu o ponad 30 min, oraz kursy, do których nie udało się jednoznacznie przypisać pojazdu.
 
-Zwykłe doby testowe to dwa dni robocze (9 i 13 listopada) i trzy dni weekendowe (7, 8 i 14 listopada). Po zastosowaniu filtrów pozostało w nich 524\,511 przyjazdów. Osobno analizujemy trzy doby nietypowe (10--12 listopada), czyli święto 11 listopada oraz dzień przed nim i dzień po nim. W tej grupie pozostało 345\,485 przyjazdów.
+Zwykłe doby testowe obejmują sześć dni roboczych i cztery weekendowe. Po zastosowaniu filtrów pozostało w nich 1\,157\,284 przyjazdów wspólnych dla wszystkich modeli. W trzech dobach nietypowych (10--12 listopada) takich przyjazdów było 345\,485. Daty podajemy w sekcji o podziale danych.
 
-Dodatkowy audyt pokazał ograniczenie tych filtrów. W zwykłym TEST 90 z 20\,515 par tego samego pojazdu miało odtworzony odjazd następcy wcześniejszy od przyjazdu poprzednika; 87 pozostawało niespójnych po uwzględnieniu niepewności obu czasów. W całych ośmiu dobach było 159 odwróceń. Zmiany etykiet kursu i numeru przystanku w raportach przy terminalu mogą wyznaczać pozorne granice postoju. Niewielki odstęp między raportami nie potwierdza fizycznego odjazdu. Takie przypadki występują również w kalibracji: 625 z 91\,122 par zapisanych we wsparciu funkcji celu, z czego 596 ma rozłączne przedziały niepewności.
+Sprawdziliśmy również kolejność przyjazdu na koniec kursu i odjazdu na początek następnego kursu tego samego pojazdu. W zwykłym TEST odtworzone czasy były odwrócone w 238 z 45\,392 par. W 231 parach przedziały niepewności obu czasów były rozłączne. Razem z dniami nietypowymi wykryliśmy 307 odwróceń. Zmiany kursu lub numeru przystanku w raportach mogą wyznaczać pozorne granice postoju. Podobne przypadki występują we wsparciu kalibracji: 625 z 91\,122 par, w tym 596 z rozłącznymi przedziałami.
 
 \subsection{Parowanie przyjazdów i kolejnych kursów}
 W ocenie dokładności porównujemy przyjazdy dla tej samej doby obsługi, kursu i pozycji przystanku. Do analizy przenoszenia opóźnień najpierw ustalamy kolejność kursów z planowanego obiegu. Następnie łączymy przyjazd na koniec pierwszego kursu z odjazdem następnego i sprawdzamy, czy w obu obserwacjach występuje ten sam pojazd.
@@ -40,7 +40,7 @@ Podział chronologiczny utrwalono przed końcową oceną. CALIB służy dopasowa
 CALIB obejmuje 19 zwykłych dób od 5 do 24 października 2026 r., bez wykluczonej doby 23 października. SELECT obejmuje dziewięć zwykłych dób: 26--30 października oraz 3--6 listopada. Zgodnie z protokołem wybraliśmy pełny DES na podstawie średniego dobowego RMSE średniej prognozy. Parametry i wybór utrwalono przed TEST.
 
 \subsection{Doby końcowej oceny modelu}
-Zwykły TEST obejmuje 7, 8, 9, 13 i 14 listopada: dwa dni robocze (9 i 13) i trzy weekendowe. Doby 10--12 listopada są osobną grupą nietypową. Niedziela 25 października należy do osobnej grupy nietypowej CALIB. Manifest rozróżnia również nietypowe doby SELECT. Ostatnia doba obsługi w zbiorze przypada na 14 listopada 2026 r. Doby 4 i 23 października oraz 15 listopada pozostają wykluczone. Krótki TEST nie reprezentuje sezonu ani przeciętnego tygodnia.
+Zwykły TEST obejmuje doby 7--9 oraz 13--19 listopada, w tym sześć dni roboczych i cztery weekendowe. Doby 10--12 listopada tworzą osobną grupę wokół święta 11 listopada. Niedziela 25 października należy do grupy nietypowej CALIB. W rejestrze oznaczono też doby nietypowe SELECT. Dobę 20 listopada wyłączyliśmy z powodu przerwy w raportowaniu i braku pełnych danych nocnych.
 
 \subsection{Linie spoza kalibracji}
 Linie 123, 138, 139, 194, 494 i 704 wyłączono jednocześnie podczas uczenia warstw wspólnej i grupowej. Prognozy transferowane zamrożono przed ich indywidualną kalibracją. Oba warianty porównujemy na tym samym zakresie linii i z tym samym bankiem opóźnień poprzedników z CALIB. To osobny eksperyment od pełnosieciowej symulacji całych obiegów.

@@ -157,7 +157,7 @@ def summarize(daily):
 
 
 def publish(source):
-    """Weryfikuje osiem dób, publikuje pokrycie, korelacje, przedziały i wykres."""
+    """Weryfikuje zadeklarowane doby, publikuje pokrycie, korelacje, przedziały i wykres."""
     contract = json.loads((source / "run.json").read_text())["identity"]
     reference = source.parent / "comparison-test/run.json"
     ref = json.loads(reference.read_text())["identity"]
@@ -259,10 +259,10 @@ def publish(source):
     figure.parent.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(1, 2, figsize=(12, 5), sharey=True, layout="constrained")
     labels = [
-        "Zwykłe\n5 dób",
-        "Robocze\n2 doby",
-        "Weekendy\n3 doby",
-        "Nietypowe\n3 doby",
+        f"{label}\n(n={len(groups[group])} dób)"
+        for group, label in zip(
+            groups, ("Zwykłe", "Robocze", "Weekendy", "Nietypowe"), strict=True
+        )
     ]
     for ax, method, title in zip(
         axes,
@@ -399,7 +399,7 @@ Ocena dotyczy wspólnych odcinków między słupkami, nie dokładnego położeni
 
 Pełną sieć symulowano bez danych GPS ocenianej doby na wejściu modelu. Dla każdej linii, modelu i seeda oraz średniej prognozy potwierdzono n/MAE/RMSE/bias zgodne z głównym TEST do 1e-6 s. Publikacja wymaga kompletu wszystkich par, metod i replikacji; nie usuwa gorszych seedów. Niezmienne wejścia i wyniki lokalne są w `data/processed/final-v1/comparison-shared-test-v2`.
 
-Polecenia: `uv run python tools/calibration/run_final_shared.py --jobs 2`, następnie `uv run python tools/reports/publish_final_shared.py`. [Pary CALIB](../benchmarks/final-v1/shared-pairs.csv), [każda para i doba](../benchmarks/final-v1/shared-pair-days.csv), [średnie dobowe](../benchmarks/final-v1/shared-daily.csv), [grupy i przedziały](../benchmarks/final-v1/shared-summary.csv), [statusy braków](../benchmarks/final-v1/shared-statuses.csv), [pokrycie i centra](../benchmarks/final-v1/shared-coverage.csv), [kontrola zgodności TEST](../benchmarks/final-v1/shared-reproduction.csv), [manifest publikacji](../benchmarks/final-v1/shared-sources.json).
+[Odtworzenie publikacji końcowej](../data/ODTWARZANIE_FINAL.md). [Pary CALIB](../benchmarks/final-v1/shared-pairs.csv), [każda para i doba](../benchmarks/final-v1/shared-pair-days.csv), [średnie dobowe](../benchmarks/final-v1/shared-daily.csv), [grupy i przedziały](../benchmarks/final-v1/shared-summary.csv), [statusy braków](../benchmarks/final-v1/shared-statuses.csv), [pokrycie i centra](../benchmarks/final-v1/shared-coverage.csv), [kontrola zgodności TEST](../benchmarks/final-v1/shared-reproduction.csv), [manifest publikacji](../benchmarks/final-v1/shared-sources.json).
 """
     report_path = ROOT / "docs/results/FINAL_WSPOLNE_ODCINKI.md"
     report_path.write_text(report)

@@ -114,7 +114,7 @@ def summarize(frame):
 
 
 def publish(source):
-    """Sprawdza osiem dób i zapisuje tabele, wykres oraz raport końcowego TEST."""
+    """Sprawdza wszystkie zadeklarowane doby i zapisuje tabele, wykres oraz raport końcowego TEST."""
     contract = json.loads((source / "run.json").read_text())["identity"]
     frames, reps, checks, coverage, manifests = [], [], [], [], {}
     for day, cohort in contract["days"].items():
@@ -327,13 +327,13 @@ Dla porównania P90 bezwzględnego odchylenia średniej prognozy pełnego DES na
 
 Pełny DES uwzględnia losowe czasy jazdy, wspólne zakłócenia i przekazywanie opóźnienia między kursami pojazdu. Wariant `no_u` wyłącza wspólne zakłócenia odcinków, zachowując pozostałe składniki, w tym efekt doby. Wariant `no_chains` wyłącza przekazywanie między kursami. AR rekurencyjnie korzysta z własnej wcześniejszej prognozy opóźnienia; model empiryczny losuje zmiany z banku CALIB. Żaden wariant nie wykorzystuje ocenianego GPS do prognozowania.
 
-Porównania dni roboczych (2), weekendów (3) i dni nietypowych (3) są w tabelach źródłowych; tak małe grupy nie uzasadniają wniosków o stabilności sezonowej. Wiersze linii zawierają liczbę dni i przyjazdów, ponieważ pokrycie GPS jest nierówne. Wyniki odnoszą się do obserwowanych przyjazdów autobusów i nie dowodzą reprezentatywności wszystkich kursów. Nie obcięto skrajnych realizacji. Pełne statystyki pojedynczych realizacji według linii pozostają w lokalnych niezmiennych partycjach; publiczna tabela realizacji obejmuje agregaty całej sieci. Rozkład marginalny nie opisuje jeszcze współzależności opóźnień na wspólnych odcinkach ani niepewności dopasowanych parametrów.
+Wyniki według rodzaju dnia są w tabelach źródłowych. Do oceny stabilności sezonowej potrzeba dłuższego okresu obserwacji. Wiersze linii zawierają liczbę dni i przyjazdów, ponieważ pokrycie GPS jest nierówne. Wyniki odnoszą się do obserwowanych przyjazdów autobusów i nie dowodzą reprezentatywności wszystkich kursów. Nie obcięto skrajnych realizacji. Pełne statystyki pojedynczych realizacji według linii pozostają w lokalnych niezmiennych partycjach; publiczna tabela realizacji obejmuje agregaty całej sieci. Rozkład marginalny nie opisuje jeszcze współzależności opóźnień na wspólnych odcinkach ani niepewności dopasowanych parametrów.
 
 ## Odtwarzalność
 
 Każda doba przechodzi kontrolę zgodności liczebności, MAE, RMSE i obciążenia ze wszystkimi liniami, sześcioma modelami i 30 seedami głównego TEST, również dla średniej prognozy. Tolerancja wynosi 0,000001 s. Publikacja odmawia pracy z brakującą lub uszkodzoną partycją.
 
-Uruchomienie: `uv run python tools/calibration/run_final_distributions.py --jobs 2`, następnie `uv run python tools/reports/publish_final_distributions.py`. Niezmienne wyniki lokalne: `data/processed/final-v1/comparison-distributions-test-v2`. Manifest i sumy kontrolne publikacji: [distributions-sources.json](../benchmarks/final-v1/distributions-sources.json).
+[Odtworzenie publikacji końcowej](../data/ODTWARZANIE_FINAL.md). Manifest i sumy kontrolne publikacji: [distributions-sources.json](../benchmarks/final-v1/distributions-sources.json).
 
 W tabeli różnic wartości dodatnie oznaczają większą statystykę modelu niż GPS. Różnice kolumn z odsetkami są w punktach procentowych; różnice czasów pozostają w sekundach.
 

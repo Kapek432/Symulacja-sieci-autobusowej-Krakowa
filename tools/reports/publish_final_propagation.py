@@ -162,7 +162,7 @@ def summarize(counts, groups):
 
 
 def publish(source):
-    """Sprawdza komplet ośmiu dób i publikuje wyłącznie agregaty bez identyfikatorów pojazdów."""
+    """Sprawdza komplet zadeklarowanych dób i publikuje wyłącznie agregaty bez identyfikatorów pojazdów."""
     contract = json.loads((source / "run.json").read_text())["identity"]
     ref_path = source.parent / "comparison-test/run.json"
     ref = json.loads(ref_path.read_text())["identity"]
@@ -404,7 +404,7 @@ Poniższa tabela rozwija wiersz przyjazdów spóźnionych co najmniej 10 minut. 
 | --- | --- | ---: | ---: | --- | ---: |
 {chr(10).join(lines)}
 
-Wśród przyjazdów spóźnionych co najmniej 10 minut kolejny odjazd był spóźniony o co najmniej dwie minuty w {percentage(delayed_rows.loc["5-<10", "percent"])} par z przerwą 5-<10 min, {percentage(delayed_rows.loc["10-<15", "percent"])} z przerwą 10-<15 min i {percentage(delayed_rows.loc["15+", "percent"])} z przerwą co najmniej 15 min. W badanych rozkładach dłuższe przerwy wiążą się z rzadszym przenoszeniem dużych spóźnień. Wynik 100% przy przerwie krótszej niż 5 min dotyczy zaledwie {int(delayed_rows.loc["0-<5", "n_pairs"])} par i nie wyznacza ogólnej reguły.
+Wśród przyjazdów spóźnionych co najmniej 10 minut kolejny odjazd był spóźniony o co najmniej dwie minuty w {percentage(delayed_rows.loc["5-<10", "percent"])} par z przerwą 5-<10 min, {percentage(delayed_rows.loc["10-<15", "percent"])} z przerwą 10-<15 min i {percentage(delayed_rows.loc["15+", "percent"])} z przerwą co najmniej 15 min. W badanych rozkładach dłuższe przerwy wiążą się z rzadszym przenoszeniem dużych spóźnień. Dla przerwy krótszej niż 5 min otrzymaliśmy {percentage(delayed_rows.loc["0-<5", "percent"])} na {int(delayed_rows.loc["0-<5", "n_pairs"])} parach.
 
 ## Dlaczego osobno bez linii 704
 
@@ -426,15 +426,15 @@ Wniosek o rzadszych późnych odjazdach przy dłuższych przerwach pozostaje pod
 
 ## Kontrola następstwa i ograniczenia
 
-W tabeli wyników tryb `planned_endpoints` obejmuje same dobre końce planowej pary, `same_vehicle` dodatkowo potwierdza pojazd, a `observed_sequence` także następstwo w dostępnych raportach. Kontrola następstwa nie zastępuje po cichu definicji użytej w CALIB. Osobne grupy `weekday`, `weekend` i `special` pokazują dwie zwykłe doby robocze, trzy weekendowe i trzy nietypowe.
+W tabeli wyników tryb `planned_endpoints` obejmuje same dobre końce planowej pary, `same_vehicle` dodatkowo potwierdza pojazd, a `observed_sequence` także następstwo w dostępnych raportach. Kontrola następstwa nie zastępuje po cichu definicji użytej w CALIB. Osobne grupy `weekday`, `weekend` i `special` odpowiadają dniom roboczym, weekendowym i nietypowym.
 
 Po potwierdzeniu następstwa w raportach zostaje {int(totals["observed_sequence"])} z {int(totals["same_vehicle"])} par. W komórkach obu definicji mających co najmniej 30 par największa zmiana odsetka wynosi {max_sequence_delta:.2f} punktu procentowego. Kontrola zachowuje podobny wzorzec odsetków w tych dobach; nie jest to test równoważności statystycznej. Kontrola kolejności kursów i kontrola chronologii końców sprawdzają różne własności danych.
 
-To zależność obserwacyjna. Dłuższe przerwy mogą występować na innych liniach, terminalach i o innych godzinach, więc różnica odsetków nie jest skutkiem przyczynowym wydłużenia przerwy. Jakość i kompletność GPS ograniczają dobór par. Pary jednego pojazdu i tej samej doby są zależne; bootstrap losuje doby, nie pojedyncze pary. Pięć dni nie określa stabilności sezonowej. Analiza ocenia zachowanie rzeczywistych odjazdów i nie przesądza jeszcze, czy DES odtwarza tę warunkową zależność.
+To zależność obserwacyjna. Dłuższe przerwy mogą występować na innych liniach, terminalach i o innych godzinach, więc różnica odsetków nie jest skutkiem przyczynowym wydłużenia przerwy. Jakość i kompletność GPS ograniczają dobór par. Pary jednego pojazdu i tej samej doby są zależne; bootstrap losuje doby, nie pojedyncze pary. Stabilność sezonowa wymagałaby dłuższej obserwacji. Analiza ocenia zachowanie rzeczywistych odjazdów i nie przesądza jeszcze, czy DES odtwarza tę warunkową zależność.
 
 ## Odtwarzalność
 
-Zestaw dobowych partycji wskazuje dokładnie te same zamrożone obserwacje i rozkłady co główny TEST. Nie zmieniono produkcyjnego kodu przetwarzania ani poprzednich wyników. Szczegółowe pary i identyfikatory pojazdów pozostają lokalnie w `data/processed/final-v1/gps-propagation-test`; publikujemy wyłącznie agregaty.
+Zestaw dobowych partycji wskazuje dokładnie te same zamrożone obserwacje i rozkłady co główny TEST. Nie zmieniono produkcyjnego kodu przetwarzania ani poprzednich wyników. Szczegółowe pary i identyfikatory pojazdów pozostają lokalnie w `{source.relative_to(ROOT)}`; publikujemy wyłącznie agregaty.
 
 Polecenia: `uv run python tools/calibration/run_final_propagation.py`, następnie `uv run python tools/reports/publish_final_propagation.py`. [Komórki dobowe](../benchmarks/final-v1/propagation-test-daily.csv), [grupy i przedziały](../benchmarks/final-v1/propagation-test-summary.csv), [różnice bez 704](../benchmarks/final-v1/propagation-test-without704.csv), [audyt jakości](../benchmarks/final-v1/propagation-test-audit.csv), [manifest publikacji](../benchmarks/final-v1/propagation-test-sources.json).
 """

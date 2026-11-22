@@ -4,19 +4,19 @@ Przygotowaliśmy archiwum własnych pomiarów GTFS-RT, rekonstrukcję zdarzeń, 
 
 \section{Odpowiedzi na pytania badawcze}
 \subsection{Przenoszenie opóźnienia na kolejny kurs}
-Po kontroli chronologii, przy spóźnieniu poprzednika co najmniej 10 min, następny odjazd jest spóźniony o co najmniej 2 min w 94,6\% par z przerwą 5--10 min, 29,3\% z przerwą 10--15 min i 7,8\% z przerwą co najmniej 15 min. Są to zależności obserwacyjne, wrażliwe na skład linii i jakość rekonstrukcji. Nie wyznaczają samego skutku zmiany rozkładu.
+Po kontroli chronologii i przy spóźnieniu poprzedniego przyjazdu o co najmniej 10 min, następny odjazd jest spóźniony o co najmniej 2 min w 97,7\% par z przerwą 5--10 min, 44,6\% par z przerwą 10--15 min oraz 11,5\% par z przerwą co najmniej 15 min. Odsetki opisują zależność w obserwowanych danych i zależą także od składu linii oraz pór dnia.
 
 \subsection{Dokładność DES}
-Na 524\,511 przyjazdach pięciu zwykłych dób średni dobowy RMSE pełnego DES wynosi 205,12 s, a rozkładu 209,76 s. MAE wynosi odpowiednio 136,58 i 132,79 s. Przedział różnicy RMSE obejmuje zero. Pełny DES nie jest jednoznacznie dokładniejszy od rozkładu, a wynik zależy od rodzaju dnia, linii i godziny. Rozkład losowych opóźnień pozostaje zbyt szeroki w porównaniu z GPS.
+Na 1\,157\,284 przyjazdach z dziesięciu zwykłych dób średni dobowy RMSE wynosi 235,93 s dla pełnego DES i 257,22 s dla rozkładu. MAE wynosi odpowiednio 153,31 i 162,39 s. Przedział różnicy RMSE obejmuje zero.
 
 \subsection{Znaczenie obiegów i wspólnych zakłóceń}
-Najniższy średni dobowy RMSE ma wariant z rozciętymi obiegami: 192,39 s. Bez wspólnych zakłóceń wynosi 200,21 s. Na wspólnych odcinkach pełny model generuje zbyt silną korelację także po kontroli poziomów odcinka. Mechanizmy są przydatne do opisu propagacji, lecz ich obecna parametryzacja nie poprawia wszystkich miar zgodności z GPS.
+Najniższy średni dobowy RMSE ma wariant z rozciętymi obiegami: 229,09 s. Bez wspólnych zakłóceń wynosi 233,14 s. Na wspólnych odcinkach pełny model generuje zbyt silną korelację także po kontroli poziomów odcinka. Mechanizmy są przydatne do opisu propagacji, lecz ich obecna parametryzacja nie poprawia wszystkich miar zgodności z GPS.
 
 \subsection{Podatność sieci i zasięg zakłóceń}
-Przy dawce 5 min Muzeum Narodowe - Jubilat powoduje średnio 12,2 dalszego opóźnionego kursu na powtórzenie i dobę. Dwa odcinki z taką samą liczbą bezpośrednich przejazdów dają różne skutki pośrednie. Zasięg zależy od obiegów, przerw, doby i dawki. Ranking zapasu rozróżnia lokalizacje dopiero przy największej badanej dawce. Wyniki opisują scenariusze w modelu, bez potwierdzenia rzeczywistym incydentem.
+Przy dodaniu 5 min jazdy najwięcej dalszych kursów opóźnia odcinek Muzeum Narodowe - Jubilat. W jednym przebiegu było to średnio 13,9 kursu. Na zasięg skutków wpływają rozkład, obiegi i dostępne przerwy. Potwierdzenie wyników wymaga porównania z rzeczywistym incydentem.
 
 \section{Wnioski ze studium przypadku}
-Historyczne porównanie Studio - Arena pokazuje korzyść nowej linii tylko dla części godzin wyjścia: skrócenie 339 z 864 planowych podróży, przy medianie zmiany zero. W końcowym DES nowa linia co 15 min wymaga średnio 82,4 pojazdogodziny na dobę i siedmiu pojazdów w szczycie. Na wspólnych fragmentach obniża miarę oczekiwania względem kontroli i dopasowanego wzmocnienia. Nie jest to prognoza popytu ani efektu dla wszystkich podróży mieszkańców.
+W październikowym porównaniu nowa linia skracała 339 z 864 planowych podróży. Mediana zmiany wynosiła zero. W listopadowym DES oferta z odjazdami co 15 min wymaga średnio 82,4 pojazdogodziny na dobę i do 7 autobusów w szczycie. Porównanie bezpośredniej oferty dotyczy oczekiwania między odjazdami, na wybranych przystankach.
 
 \section{Dalsze prace}
 Najważniejsze kierunki to poprawa rekonstrukcji granic postojów i osobna wersja kalibracji, identyfikacja wspólnych zakłóceń, ocena niepewności parametrów oraz dłuższy niezależny okres testowy. Dalszych badań wymagają walidacja odstępów i porównanie z udokumentowanym incydentem. Bieżący TEST zachowujemy bez dostrajania na podstawie jego wyników.

@@ -1,0 +1,127 @@
+{
+  "ordinary_test": [
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19"
+  ],
+  "special_test": [
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12"
+  ],
+  "intake_qualification": [
+    {
+      "service_date": "2026-11-15",
+      "status": "complete",
+      "cohort": "test",
+      "day_type": "weekend",
+      "reason": "",
+      "n_events": "82922",
+      "n_routes": "128",
+      "max_gap_min": "0.8",
+      "data_until": "2026-11-17T00:51:52+01:00",
+      "calendar_stamp": "20261119_183239"
+    },
+    {
+      "service_date": "2026-11-16",
+      "status": "complete",
+      "cohort": "test",
+      "day_type": "weekday",
+      "reason": "",
+      "n_events": "151329",
+      "n_routes": "151",
+      "max_gap_min": "0.5",
+      "data_until": "2026-11-18T00:53:33+01:00",
+      "calendar_stamp": "20261119_183239"
+    },
+    {
+      "service_date": "2026-11-17",
+      "status": "complete",
+      "cohort": "test",
+      "day_type": "weekday",
+      "reason": "",
+      "n_events": "150095",
+      "n_routes": "152",
+      "max_gap_min": "0.4",
+      "data_until": "2026-11-19T00:55:38+01:00",
+      "calendar_stamp": "20261119_183239"
+    },
+    {
+      "service_date": "2026-11-18",
+      "status": "complete",
+      "cohort": "test",
+      "day_type": "weekday",
+      "reason": "",
+      "n_events": "154939",
+      "n_routes": "150",
+      "max_gap_min": "0.6",
+      "data_until": "2026-11-20T00:58:34+01:00",
+      "calendar_stamp": "20261119_183239"
+    },
+    {
+      "service_date": "2026-11-19",
+      "status": "complete",
+      "cohort": "test",
+      "day_type": "weekday",
+      "reason": "",
+      "n_events": "150973",
+      "n_routes": "149",
+      "max_gap_min": "6.5",
+      "data_until": "2026-11-21T00:20:44+01:00",
+      "calendar_stamp": "20261119_183239"
+    },
+    {
+      "service_date": "2026-11-20",
+      "status": "provisional",
+      "cohort": "excluded",
+      "day_type": "weekday",
+      "reason": "niekompletne okno nocne",
+      "n_events": "104614",
+      "n_routes": "143",
+      "max_gap_min": "36.3",
+      "data_until": "2026-11-21T00:20:44+01:00",
+      "calendar_stamp": "20261119_183239"
+    }
+  ],
+  "test_run_sha256": "a35ef6b903b8da11c60d9a51d4138ade8d3cda510b0e7079ce3ddbd858287cb0",
+  "raw_sha256": "f5ed7a5daef5110ae59d4c3277f0d4ca8b831877fd2ef8ec2ff89d457beb1fcf",
+  "cohorts_sha256": "c59b7e7d1fe580c7d78de9d7fd70aef8a8aa059f09d07a98085ec3c894cac2f2",
+  "base_test_sha256": "4ea365e2875465dbb752e581b0737cd732218589b5233c2e7a51aa1003a9c78d",
+  "reused_partitions": {
+    "2026-11-07": "813bfae44ebed120d58d7db8f873f95c3b59cf9e8fcd9605ab8c537c73999034",
+    "2026-11-08": "33387a619d97fc6db12c165e2a13d3608186a1adb736150fc6dd77bc1b25eb32",
+    "2026-11-09": "318bc06501f00d0a7deca5fc719c4e3f4fca25c070e138791615a3a0fb03516b",
+    "2026-11-10": "88efde696e683b49d9f477bef5aa0470fb086259e5ca0ad1f9ff13f8363ff8ca",
+    "2026-11-11": "4e50b1d9ed5775f294eb25194a0623bd216e2828930f7588854a875cf6690299",
+    "2026-11-12": "ba87d501e354983cc0ab5277daeb1fcc3adf389db34947a7d746bdd39065ced6",
+    "2026-11-13": "b934aaeefad3f26d40cb32eb26e581124d53c0303e27a90cda9dd92a903ba864",
+    "2026-11-14": "b0726717810abcc3deea054c87ca0f4e7621a0c13e28759060819e26edd9d808"
+  },
+  "scenario_gtfs_audit_sha256": "064ab16c92011f7c6c627ab65a59404fa2e24f0285c43f7956f360a134359b46",
+  "arena_smoke": {
+    "simulations": 130,
+    "days": [
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19"
+    ],
+    "seed": 60101,
+    "checks_sha256": "1396e8ff6d940f0249ee65eb11e7f19f47e95da1a712789ed25a5216eb2dcb7d",
+    "preparation_sha256": "9aeb362dac190b25fee83d03c5dcae43863946b1826fe26e473eae8dc2cbf2fd",
+    "original_trajectory_max_error_s": 0.0
+  }
+}

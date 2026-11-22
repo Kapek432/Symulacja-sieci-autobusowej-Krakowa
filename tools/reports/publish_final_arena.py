@@ -253,7 +253,7 @@ def publish(source):
         "",
         "## Zakres wniosków",
         "",
-        "To warunkowa ocena działania zaprojektowanej oferty w modelu. Nie prognozuje liczby pasażerów, zapełnienia, przychodów ani skutków dla ruchu samochodów. Dwa dni robocze i trzy weekendowe ograniczają reprezentatywność próby. Historyczne porównanie podróży Studio-Arena z dojściami i przesiadkami jest osobną analizą; tych miar nie należy z nim utożsamiać.",
+        "To warunkowa ocena działania zaprojektowanej oferty w modelu. Nie prognozuje liczby pasażerów, zapełnienia, przychodów ani skutków dla ruchu samochodów. Wyniki dotyczą sprawdzonych rozkładów. Ocena reprezentatywności wymagałaby porównania z innymi okresami. Historyczne porównanie podróży Studio-Arena z dojściami i przesiadkami jest osobną analizą; tych miar nie należy z nim utożsamiać.",
         "",
         "[Wyniki relacji według doby](../benchmarks/final-v1/arena-direct-daily.csv), [pełne podsumowanie](../benchmarks/final-v1/arena-direct-summary.csv), [koszty dobowe](../benchmarks/final-v1/arena-resources-daily.csv). Przedziały z prób technicznych nie są końcową oceną niepewności.",
         "",
