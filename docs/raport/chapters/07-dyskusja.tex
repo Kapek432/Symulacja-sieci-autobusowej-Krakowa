@@ -2,7 +2,7 @@
 \section{Interpretacja obserwacji GPS i porównanie z literaturą}
 Dłuższe planowe przerwy wiążą się z rzadszym spóźnieniem następnego odjazdu. Kontrola linii 704 pokazuje, że skład próby może mocno zmienić odsetek dla krótkich przerw. To zależności obserwacyjne. Nie pozwalają obliczyć skutku dowolnego wydłużenia postoju bez uwzględnienia rozkładu i wcześniejszych opóźnień.
 
-Kontrola chronologii odrzuca 238 par zwykłego TEST. Dłuższej przerwie nadal towarzyszy mniejszy odsetek późnych odjazdów. Zmiana oznaczenia kursu lub przystanku w raportach GPS może wyznaczyć pozorną granicę postoju. Występowanie podobnych przypadków w próbie kalibracyjnej pozostawia otwarte pytanie o ich wpływ na dopasowane parametry.
+Zależność od długości przerwy utrzymała się po wyłączeniu par o niespójnej chronologii. Podobne niespójności wystąpiły w danych kalibracyjnych, więc ich wpływ na dopasowane parametry pozostaje otwartym pytaniem.
 
 Rozróżnienie kosztu zapasu i regularności jest zgodne z problemem opisanym przez Daganzo i Pilachowskiego \cite{daganzo2009}. Wynik naszej zmiany rozkładu 301 nie sprawdza jednak ich strategii regulacji. Podobnie ranking opóźnień sześciu odcinków nie zastępuje analizy utraty spójności sieci Candelieriego i współautorów \cite{candelieri2019}. Zakres walidacji ograniczamy do warunków i miar rzeczywiście sprawdzonych, zgodnie z rozróżnieniem Sargenta \cite{sargent2013}.
 
@@ -10,12 +10,14 @@ Rozróżnienie kosztu zapasu i regularności jest zgodne z problemem opisanym pr
 \subsection{Dni robocze, weekendy i późniejsze doby}
 Zwykły TEST obejmuje sześć dni roboczych i cztery weekendowe. RMSE pełnego DES względem rozkładu jest niższy w dni robocze i wyższy w weekendy. Przedział różnicy RMSE z losowania całych dób obejmuje zero. Wnioski dotyczą badanych dni i dostępnych obserwacji.
 
-Pełny DES zbyt często odtwarza przyjazdy ponad minutę przed czasem. Średni dobowy 90. percentyl bezwzględnego odchylenia od rozkładu to 441,3 s dla DES i 388,7 s dla GPS. Dla 99. percentyla otrzymujemy odpowiednio 855,9 i 964,5 s. Ocena średniej godziny przyjazdu i ocena skrajnych odchyleń odpowiadają na różne pytania.
+Pełny DES zbyt często odtwarza przyjazdy ponad minutę przed czasem. Średni dobowy 90. percentyl bezwzględnego odchylenia od rozkładu to 441,3 s dla DES i 388,7 s dla GPS. Dla 99. percentyla otrzymujemy odpowiednio 855,9 i 964,5 s.
 
-\subsection{Stabilność losowych zakłóceń na linii 301}
-Końcową diagnostykę rozszerzono do dziesięciu celowo wybranych linii i trzech dób CALIB: 5, 10 i 11 października. Wykonano 3090 przebiegów: 30 podstawowych i 1000 dodatkowych na dobę. Średnia prognoza z podstawowych seedów różni się od referencji z 1000 średnio o 20,7--23,4 s na przyjazd. Dodatkowe podzbiory 100 i 300 zmniejszają różnicę odpowiednio do 11,0--11,9 i 5,6--7,4 s. Podzbiory są zagnieżdżone w referencji, która również ma błąd losowań.
+\subsection{Stabilność prognoz i skrajne losowania}
+Prognoza przyjazdu jest średnią z 30 losowych przebiegów. Żeby ocenić, jak bardzo zależy od liczby powtórzeń, porównaliśmy ją ze średnią z 1000 dodatkowych przebiegów. Analizę wykonaliśmy na dziesięciu liniach, w tym na linii 301, dla pierwszego poniedziałku, soboty i niedzieli w CALIB (5, 10 i 11 października). Łącznie wykonaliśmy 3090 przebiegów.
 
-Nie wystąpił szum odcinka o bezwzględnej wartości ponad godzinę. Największy dodatni szum wyniósł 764,5 s, a czas jazdy odcinka 928,9 s. Nie obcięto szumu ani nie usunięto przebiegów. Rozkład nadal ma nieograniczony ogon. Wynik trzech dób treningowych i celowej próby linii nie dowodzi stabilności całej sieci ani dokładności na nowych danych.
+Średnie z podstawowych 30 powtórzeń różniły się od średnich z 1000 powtórzeń przeciętnie o 20,7--23,4 s na przyjazd, zależnie od doby. Po uśrednieniu 100 lub 300 spośród dodatkowych powtórzeń różnice wyniosły odpowiednio 11,0--11,9 s i 5,6--7,4 s. Te liczby pokazują wpływ losowania na prognozę dla ustalonego modelu. Porównanie dla 100 i 300 przebiegów korzysta z części tych samych losowań co średnia z 1000.
+
+Nie wystąpił szum odcinka o bezwzględnej wartości ponad godzinę. Największy dodatni szum wyniósł 764,5 s, a czas jazdy odcinka 928,9 s. Nie obcięto szumu ani nie usunięto przebiegów. Rozkład nadal ma nieograniczony ogon.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/mc-stability-tails.png}
@@ -23,36 +25,36 @@ Nie wystąpił szum odcinka o bezwzględnej wartości ponad godzinę. Największ
 \end{figure}
 
 \subsection{Rozdzielenie mechanizmów modelu}
-Wspólny składnik i obiegi mają uzasadnienie w opisie ruchu, ale nie gwarantują poprawy prognozy przyjętym modelem. Rozcięcie obiegów i wyłączenie wspólnych zakłóceń zmniejszają RMSE średniej prognozy. Na 390 parach wybranych na CALIB pełny DES koreluje przyrosty zbyt silnie także po kontroli stałych poziomów odcinka. Wyniki wskazują, które mechanizmy wymagają dalszej identyfikacji; nie służą do dostrojenia parametrów na TEST.
+Wspólny składnik i obiegi mają uzasadnienie w opisie ruchu, ale nie gwarantują poprawy prognozy przyjętym modelem. Rozcięcie obiegów i wyłączenie wspólnych zakłóceń zmniejszają RMSE średniej prognozy. Na 390 parach wybranych na CALIB pełny DES koreluje przyrosty zbyt silnie także po kontroli stałych poziomów odcinka.
 
-Dwa restarty lokalne nie wyznaczają niepewności ośmiu parametrów. Na 99 ze 155 linii najlepszą próbę znaleziono w ostatniej ćwiartce budżetu; na 71 nastąpiła wtedy poprawa celu ponad 2\%. Na 81 liniach co najmniej jeden parametr leży w skrajnych 5\% zakresu. Nie jest to dowód błędu ani gwarancja poprawy po rozszerzeniu poszukiwania, lecz ograniczenie budżetu i identyfikowalności.
+Żeby ocenić, czy poszukiwanie parametrów zakończyliśmy w momencie, gdy wyniki się ustabilizowały, przejrzeliśmy przebieg optymalizacji. Na 99 ze 155 linii najlepszy zestaw parametrów pojawił się w ostatniej ćwiartce prób. Na 71 liniach wynik funkcji celu poprawił się wtedy o ponad 2\%. Na 81 liniach co najmniej jeden parametr leży blisko dolnej lub górnej granicy zakresu dopuszczonego w kalibracji (w skrajnych 5\% tego zakresu). W tych przypadkach wartość parametru może zależeć od limitu prób lub od przyjętych granic.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/fit-diagnostics.png}
 \caption{Historie optymalizacji i parametry blisko granic dopuszczalnych zakresów. Funkcja celu opisuje statystyki CALIB, nie RMSE na TEST.}
 \end{figure}
 
-\subsection{Ocena warunkowa i bezwarunkowa}
-Końcowy TEST jest bezwarunkowy: losuje efekty modelu bez znajomości opóźnień ocenianej doby. W pełnej sieci początek obiegu korzysta z losowej poprawki modelu. Osobny transfer sześciu linii wykorzystuje bank CALIB dla poprzedników poza zakresem. Wprowadzenie obserwacji ocenianego dnia do inicjalizacji odpowiadałoby na inne pytanie i nie byłoby porównywalne z tą oceną.
+\subsection{Symulacja całej doby i prognoza w trakcie kursu}
+W końcowej ocenie uruchamiamy symulację od początku doby na podstawie rozkładu i parametrów modelu. Opóźnienie na początku obiegu wynika z losowania. GPS z tej doby służy do porównania gotowych wyników symulacji z tym, co wydarzyło się na przystankach. Takie podejście pozwala ocenić, na ile model odtwarza przebieg całej doby.
 
-\subsection{Generalizacja na inne linie}
-W ocenie transferu modele indywidualne mają niższy RMSE na 4 z sześciu linii. Opisowy przedział różnicy średnich dobowych RMSE obejmuje zero. Wnioski dotyczą badanych linii i przyjętych warunków brzegowych.
+W prognozie dla pasażera autobus może być już w trasie. Punktem wyjścia byłoby wtedy aktualne położenie pojazdu i jego opóźnienie na ostatnim przystanku. Dokładność takiej prognozy można byłoby mierzyć na kolejnych przystankach, w zależności od tego, z jakim wyprzedzeniem podano czas przyjazdu.
+
+\subsection{Przydatność parametrów przeniesionych z innych linii}
+Dla linii bez własnych danych można użyć parametrów dopasowanych na innych liniach. W próbie sześciu linii takie podejście dało średni dobowy RMSE o około 11 s niższy niż sam rozkład (sekcja~\ref{sec:przenoszenie-linii}). Indywidualna kalibracja dała niższy błąd na czterech z sześciu linii. Średnia poprawa wyniosła 8 s, a przedział różnicy obejmował zero. Wyniki pokazują, że wspólne i grupowe parametry mogą być punktem wyjścia, kiedy brakuje danych do osobnej kalibracji. Wielkość korzyści z indywidualnego dopasowania zależała od linii.
 
 \section{Ograniczenia danych i modelu}
-Krótki i nierówny kalendarz TEST, brak obserwacji części zdarzeń, niepewne granice postojów i możliwe zmiany etykiet w źródle ograniczają wnioski. Dodatkowe analizy tych samych dni nie tworzą nowych niezależnych testów. Zamrożenie zapewnia odtwarzalność, lecz nie usuwa ograniczeń danych.
+Obserwacje obejmują około półtora miesiąca jesienią 2026 r. W tym okresie możemy porównać działanie modelu w dni robocze i weekendy. Ocena, czy model zachowuje podobną dokładność w innych porach roku i w kolejnych latach, wymagałaby danych z dłuższego okresu.
 
 Liczby dopasowanych linii i ocenialnych linii oznaczają różne rzeczy: 155 linii ma parametry indywidualne, a 160 ma wspólne wyniki sześciu modeli na zwykłym TEST. Pokrycie nie jest miarą trafności. Prognozy dla linii bez własnych parametrów korzystają z grup. Nie modelujemy liczby pasażerów, zapełnienia, reakcji dyspozytora ani przenoszenia korków na sąsiednie odcinki.
 
 \subsection{Hipoteza zbijania się autobusów}
-Końcowy model ma $\gamma=0$. Badanie interakcji zależnych od odstępu wymagałoby wiarygodnych pomiarów regularności, danych o wymianie pasażerów i osobnej walidacji. Nie wyznaczamy progu zbijania na podstawie historycznych skanów modelu.
+W GPS krótkie odstępy występowały rzadko. Jeśli dało się śledzić oba autobusy dalej, zwykle utrzymywały się przez kolejne przystanki (sekcja~\ref{sec:krotkie-odstepy-gps}). W późniejszym porównaniu małe sprzężenie nieznacznie poprawiło zgodność obu miar w całej sieci (sekcja~\ref{sec:sprzezenie-odstepy-gps}). Model nadal odtwarzał krótkie odstępy wyraźnie rzadziej niż GPS, szczególnie na linii 179. Silniejsze sprzężenie prowadziło do skrajnych opóźnień. W modelu końcowym pozostawiliśmy $\gamma=0$, ustalone wcześniej na SELECT. Wynik dla małego sprzężenia uzyskaliśmy po analizie TEST, więc przed zmianą modelu warto byłoby powtórzyć porównanie na niezależnych danych.
 
 \section{Interpretacja scenariuszy i ich koszty}
-\subsection{Zakłócenia symulowane i możliwość porównania z incydentem}
+\subsection{Skutki zakłóceń w symulacji}
 Scenariusze mierzą zmianę względem kontroli przy identycznych losowaniach. Ich wnioski dotyczą działania zamrożonego modelu, nie rzeczywistej skuteczności interwencji. Wybór sześciu odcinków poprzedza końcowy ranking skutków. Wzory rankingów zachowano, ale liczbowe wskaźniki dla końcowych dób przeliczono retrospektywnie.
 
 Na linii 301 po dodaniu 5 min zapasu przyjazdy przesuwają się średnio o 271,8 s, a średnie spóźnienie względem własnego planu zmienia się o 0,9 s. Wyniki rezerwy dotyczą oczekiwania na odjazd na trzech liniach z jednego terminalu. Koszt dyżuru i dalszą jazdę rezerwy trzeba byłoby ocenić osobno.
-
-Nie wykonaliśmy porównania z rzeczywistym incydentem. Taka ocena wymaga udokumentowanego miejsca i czasu zdarzenia oraz wystarczającego pokrycia GPS. Pozostaje kierunkiem dalszej walidacji scenariuszy.
 
 \subsection{Zakres wniosków dla nowej linii}
 Historyczne studium rozkładowe obejmuje dojście, oczekiwanie i przesiadki w trzech październikowych dobach. Końcowy DES ocenia odjazdy bezpośrednie w listopadowym TEST. Mniejsza miara oczekiwania na wspólnym fragmencie nie oznacza krótszej podróży każdego pasażera. Nowa linia nie ma własnego GPS, więc wyniki zależą od transferu parametrów. Wykonalność całej trasy, warunki eksploatacyjne, popyt i zapełnienie wymagają osobnego potwierdzenia.

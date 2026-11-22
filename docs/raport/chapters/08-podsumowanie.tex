@@ -7,16 +7,20 @@ Przygotowaliśmy archiwum własnych pomiarów GTFS-RT, rekonstrukcję zdarzeń, 
 Po kontroli chronologii i przy spóźnieniu poprzedniego przyjazdu o co najmniej 10 min, następny odjazd jest spóźniony o co najmniej 2 min w 97,7\% par z przerwą 5--10 min, 44,6\% par z przerwą 10--15 min oraz 11,5\% par z przerwą co najmniej 15 min. Odsetki opisują zależność w obserwowanych danych i zależą także od składu linii oraz pór dnia.
 
 \subsection{Dokładność DES}
-Na 1\,157\,284 przyjazdach z dziesięciu zwykłych dób średni dobowy RMSE wynosi 235,93 s dla pełnego DES i 257,22 s dla rozkładu. MAE wynosi odpowiednio 153,31 i 162,39 s. Przedział różnicy RMSE obejmuje zero.
+Na 1\,157\,284 przyjazdach z dziesięciu zwykłych dób najniższe średnie dobowe błędy uzyskał DES z rozciętymi obiegami (RMSE 229,09 s, MAE 145,74 s). Za nim znalazły się DES bez wspólnych zakłóceń (233,14 i 149,56 s) i pełny DES (235,93 i 153,31 s). Wszystkie trzy warianty miały w tej próbie niższy RMSE i MAE od rozkładu (257,22 i 162,39 s). Przedział różnicy RMSE między pełnym DES a rozkładem obejmuje zero, więc przewaga pełnego modelu może zależeć od zestawu ocenianych dób.
 
 \subsection{Znaczenie obiegów i wspólnych zakłóceń}
-Najniższy średni dobowy RMSE ma wariant z rozciętymi obiegami: 229,09 s. Bez wspólnych zakłóceń wynosi 233,14 s. Na wspólnych odcinkach pełny model generuje zbyt silną korelację także po kontroli poziomów odcinka. Mechanizmy są przydatne do opisu propagacji, lecz ich obecna parametryzacja nie poprawia wszystkich miar zgodności z GPS.
+Obiegi pozwalają w pełnym DES prześledzić, jak spóźnienie przechodzi na następny kurs tego samego autobusu. Wspólny składnik pozwala kilku autobusom doświadczyć tego samego zakłócenia, ale w symulacji przyrosty ich opóźnień były silniej skorelowane niż w GPS. Niższe błędy uproszczonych wariantów pokazują, że uwzględnienie obu mechanizmów w obecnej postaci nie daje lepszych prognoz przyjazdu.
 
 \subsection{Podatność sieci i zasięg zakłóceń}
-Przy dodaniu 5 min jazdy najwięcej dalszych kursów opóźnia odcinek Muzeum Narodowe - Jubilat. W jednym przebiegu było to średnio 13,9 kursu. Na zasięg skutków wpływają rozkład, obiegi i dostępne przerwy. Potwierdzenie wyników wymaga porównania z rzeczywistym incydentem.
+Przy dodaniu 5 min jazdy najwięcej dalszych kursów opóźnia odcinek Muzeum Narodowe - Jubilat, średnio 13,9 kursu na przebieg. Gdy dodaliśmy 10 min, najwyżej znalazł się odcinek Rondo Grunwaldzkie - Konopnickiej. Przy tym większym utrudnieniu ranking uwzględniający obiegi i przerwy lepiej zgadzał się z DES niż ranking oparty na samej liczbie przejazdów.
 
 \section{Wnioski ze studium przypadku}
 W październikowym porównaniu nowa linia skracała 339 z 864 planowych podróży. Mediana zmiany wynosiła zero. W listopadowym DES oferta z odjazdami co 15 min wymaga średnio 82,4 pojazdogodziny na dobę i do 7 autobusów w szczycie. Porównanie bezpośredniej oferty dotyczy oczekiwania między odjazdami, na wybranych przystankach.
 
-\section{Dalsze prace}
-Najważniejsze kierunki to poprawa rekonstrukcji granic postojów i osobna wersja kalibracji, identyfikacja wspólnych zakłóceń, ocena niepewności parametrów oraz dłuższy niezależny okres testowy. Dalszych badań wymagają walidacja odstępów i porównanie z udokumentowanym incydentem. Bieżący TEST zachowujemy bez dostrajania na podstawie jego wyników.
+\section{Możliwości dalszego rozwoju}
+\begin{itemize}
+\item Dane z innych pór roku pozwoliłyby ocenić, czy dokładność modelu i różnice między wariantami utrzymują się w dłuższym okresie.
+\item Dokładniejsze odtworzenie początku i końca postojów z GPS pozwoliłoby sprawdzić, jak błędy pomiaru wpływają na wyniki kalibracji. Powtórzenie dopasowania na różnych zestawach dni pokazałoby, jak stabilne są wyznaczone parametry.
+\item Połączenie obserwowanych krótkich odstępów z czasem jazdy, długością postoju i danymi o ruchu drogowym pomogłoby ustalić, co sprzyja zbliżaniu się autobusów i kiedy na wspólnym odcinku doświadczają tego samego zakłócenia.
+\end{itemize}

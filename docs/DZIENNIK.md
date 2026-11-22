@@ -31,6 +31,63 @@ Zasady:
 
 ---
 
+## 2026-11-23 - sprzężenie między autobusami a krótkie odstępy GPS
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj krótkie odstępy GPS i DES oraz zaktualizuj sprawozdanie.
+
+Zrobione:
+- Porównano gamma 0, 0,001 i 0,01 na tych samych grupach przyjazdów co GPS, na dziesięciu zwykłych dobach TEST z dziesięcioma wspólnymi losowaniami. Wynik i wniosek opisano w sprawozdaniu. [Plan i wyniki](superpowers/plans/2026-11-22-des-krotkie-odstepy.md).
+
+Decyzje:
+- Małe dodatnie sprzężenie spełniło robocze kryteria na całej sieci, ale zmiany częstości odstępów były niewielkie. W końcowym modelu pozostawiono gamma 0. Cztery przebiegi przy gamma 0,01 przekroczyły próg 24 godzin.
+
+Sprawdzone:
+- Zgodność silników przy gamma 0 na pierwszym losowaniu każdej doby, kompletność 300 prób i zgodność liczników GPS z analizą obserwacji. Wykonano 42 testy związane z interakcjami, początkiem kursu i krótkimi odstępami.
+- Odtworzenie: `uv run python tools/reports/compare_des_gps_headways.py data/processed/final-v1-extended-test data/processed/final-v1-extended-test/headway-interactions-v1`.
+
+Otwarte / dalej:
+- Ewentualna decyzja o włączeniu małego sprzężenia wymaga potwierdzenia na niezależnych dobach.
+
+## 2026-11-22 - utrzymywanie się krótkich odstępów między autobusami
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj krótkie odstępy GPS i DES oraz zaktualizuj sprawozdanie.
+
+Zrobione:
+- Prześledzono pary z krótkim odstępem na wspólnych przystankach w zwykłych dobach TEST 7-9 i 13-19 listopada. Na następnym przystanku krótki odstęp utrzymał się w 408 z 466 przypadków, które można było ocenić. [Wyniki według linii i doby](benchmarks/final-v1/gps-headway-persistence-daily.csv).
+
+Decyzje:
+- Porównano te same kursy na sąsiednich przystankach, gdy oba miały kompletne obserwacje w tej samej grupie. Dwa autobusy musiały przyjechać kolejno, żeby para nadal spełniała kryterium krótkiego odstępu.
+
+Sprawdzone:
+- Poprzednie agregaty częstości odtworzono bez zmian. Na przykładzie kontrolnym sprawdzono zamianę kolejności autobusów, wjazd innego pojazdu pomiędzy nie i brak obserwacji.
+- Odtworzenie: `uv run python tools/reports/analyze_gps_headways.py data/processed/final-v1-extended-test /tmp/krakbus-headways-check.csv --persistence-output /tmp/krakbus-headways-persistence.csv`.
+
+Otwarte / dalej:
+- Ustalenie przyczyn zbliżania się autobusów wymaga osobnej analizy.
+
+## 2026-11-22 - krótkie odstępy między autobusami w GPS
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj krótkie odstępy GPS i DES oraz zaktualizuj sprawozdanie.
+
+Zrobione:
+- Obliczono częstość krótkich odstępów dla wszystkich linii z dostateczną liczbą przyjazdów w zwykłych dobach TEST 7-9 i 13-19 listopada. W pełnych grupach wystąpiło 676 krótkich odstępów na 184 190 par GPS. Wyniki dodano do sprawozdania i zapisano [agregaty dobowe według linii](benchmarks/final-v1/gps-headways-daily.csv).
+
+Decyzje:
+- Użyto progu i podziału na grupy ze scenariusza sprzężenia. Główne porównanie z rozkładem oparto na pełnych grupach, w których każdy planowy przyjazd miał poprawną obserwację.
+
+Sprawdzone:
+- Zgodność skrótów wejściowych rozkładów i obserwacji, dat z rejestrem TEST i sum w agregatach. Kontrola na przykładzie z brakującą obserwacją objęła wykluczenie niepełnej grupy z porównania.
+- Odtworzenie: `uv run python tools/reports/analyze_gps_headways.py data/processed/final-v1-extended-test /tmp/krakbus-gps-headways.csv`.
+
+Otwarte / dalej:
+- Ustalenie przyczyn krótkich odstępów wymaga osobnej analizy.
+
 ## 2026-11-22 - wyniki rozszerzonego TEST w sprawozdaniu
 
 **Kto:** Kacper Lipiec

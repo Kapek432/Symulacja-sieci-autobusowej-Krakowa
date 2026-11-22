@@ -123,6 +123,10 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 
 [Pełne wyniki](../results/M5_35_ZBIJANIE.md): na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221 i udział bliskich par 0,028%->0,225%. Korytarz przy 0.01 ma po 2/90 przekroczenia domeny w obu scope; od 0.05 odrzucenia dominują. Nie liczymy średnich z wybranych poprawnych replikacji nieważnego wariantu i nie ogłaszamy krytycznej gamma. Bank i modele pozostają zamrożone; 742 testy regresji, dodatkowe kontrole chronologii, SHA i wznowienia. #35 na GitHubie pozostaje otwarte do scalenia przyszłego PR. Finalny pokaz jest z Pythona, bez rozszerzenia Unity i bez wykonania #75.
 
+- [x] Uzupełniono ocenę odstępów o obserwacje GPS z dziesięciu zwykłych dób końcowego TEST. Zachowano próg jednej czwartej mediany rozkładowej. W porównaniu z rozkładem uwzględniono grupy z pełnym pokryciem przyjazdów. [Wyniki według linii i doby](../benchmarks/final-v1/gps-headways-daily.csv).
+- [x] Sprawdzono, czy krótkie odstępy utrzymywały się na kolejnych wspólnych przystankach. [Wyniki utrzymywania się odstępów według linii i doby](../benchmarks/final-v1/gps-headway-persistence-daily.csv).
+- [x] Porównano sprzężenie wyłączone i dwa słabe ustawienia dodatnie na tych samych grupach przyjazdów co GPS. [Plan porównania](../superpowers/plans/2026-11-22-des-krotkie-odstepy.md), [wyniki przebiegów](../benchmarks/final-v1/des-gps-headway-replications.csv).
+
 ### Synteza efektów i kosztów - 05.11.2026
 
 Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5_SYNTEZA.md), z odnośnikami do szczegółowych wyników i lokalnych tabel. Historyczne S1-S3 pozostają rozpoznawalne jako starsze konteksty; algebraiczny zapas nie stanowi wykonalnej interwencji, a C4 i nowsze modele chronologiczne mają własne ograniczenia. Nie łączymy modeli ani zakresów w ranking. Zakończenie tej checklisty oznacza opis wykonanych analiz i ich kompromisów, nie usunięcie ograniczeń jakości predykcji, pełną walidację city-wide ani realizację nowej linii. Następny odrębny eksperyment to S6 (#75), z własnym projektem przed obliczeniem efektów.
