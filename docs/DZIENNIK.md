@@ -34,7 +34,7 @@ Zasady:
 ## 2026-11-22 - pokrycie statusem 1 a odstępy i postoje (#21, M1 E)
 
 **Kto:** trojancoding
-**Commity:** brak - zmiany lokalne na branchu `feat/status1-headway-coverage`.
+**Commity:** `3b8418e` - implementacja, testy i wyniki; bieżący commit dokumentacji - aktualizacja tego odnośnika. Branch `feat/status1-headway-coverage`.
 
 Zrobione:
 - Dodano `uv run audit-headway-coverage`: stałe pary z aktywnego GTFS przed dołączeniem obserwacji, normalizacja jakości, deduplikacja GPS także między plikami, agregaty dnia/linii/pory/odstępu, trzy wykresy i manifest SHA. Parametry w `configs/config.yaml`; dane wejściowe, split i DES pozostają bez zmian.
