@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-23 - kontrola rozkładu używanego w audycie odstępów (#21)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (fix) sprawdź zgodność GTFS w audycie odstępów.
+
+Zrobione:
+- Audyt sprawdza zgodność poprawnych zdarzeń GPS z aktywnym rozkładem i przerywa obliczenia przed zapisem przy rozbieżności.
+
+Decyzje:
+- Porównanie korzysta z pełnego planu doby, także wtedy, gdy raport ma obejmować wybrane linie.
+
+Sprawdzone:
+- Odtworzono rozbieżności godzin przyjazdu, godzin odjazdu i słupków oraz potwierdzono odmowę zapisu. Rozkłady i zdarzenia były zgodne dla ośmiu opublikowanych dób 5-9 i 12-14 października 2026 r.
+
+Otwarte / dalej:
+- Brak.
+
 ## 2026-11-22 - pokrycie statusem 1 a odstępy i postoje (#21, M1 E)
 
 **Kto:** trojancoding

@@ -15,6 +15,7 @@ import pandas as pd
 import yaml
 from matplotlib.figure import Figure
 
+from krakbus.calib.leave_line_out import check_schedule
 from krakbus.calib.snapshot import sha256
 from krakbus.config import DEFAULT_CONFIG, ROOT, load_config
 from krakbus.ingest.gtfs_versions import load_schedule
@@ -247,8 +248,8 @@ def run_audit(
     Raises:
         FileExistsError: Katalog wyjściowy już istnieje.
         FileNotFoundError: Brakuje rejestru, manifestu, GTFS, zdarzeń lub raportów.
-        ValueError: Niepoprawne dni, progi, obca data w zdarzeniach lub brak
-            wybranych linii we wszystkich analizowanych dniach.
+        ValueError: Niepoprawne dni lub progi, zdarzenia niezgodne z dniem lub
+            aktywnym GTFS albo brak wybranych linii w dniach analizy.
     """
     if output.exists():
         raise FileExistsError(f"wybierz nowy katalog wyników: {output}")
@@ -277,18 +278,24 @@ def run_audit(
     for day in selected:
         logger.info("Analiza pokrycia %s", day)
         net = build_network(idx, day, cfg.data.timezone)
-        plan = net.stop_times.merge(
+        day_plan = net.stop_times.merge(
             net.trips[["route_id", "direction_id"]], left_on="trip_id", right_index=True
+        ).assign(service_date=day)
+        plan = (
+            day_plan if routes is None else day_plan.loc[day_plan.route_id.isin(routes)]
         )
-        plan["service_date"] = day
-        if routes is not None:
-            plan = plan.loc[plan.route_id.isin(routes)]
         if plan.empty:
             diagnostics[day] = {"no_selected_routes": True}
             continue
         ev = pd.read_parquet(day_path(cfg.data.processed_dir, day))
         if set(ev.service_date.dropna()) - {day}:
             raise ValueError(f"obca data w zdarzeniach {day}")
+        # Zapisane opóźnienia odnoszą się do planu użytego przy budowie zdarzeń.
+        # Kontrola korzysta z pełnego planu, również przy ograniczeniu raportu do wybranych linii.
+        try:
+            check_schedule(ev, day_plan)
+        except ValueError as error:
+            raise ValueError(f"{day}: {error}") from error
         reports, counts = read_reports(
             raw_paths[day],
             net.day_start + settings["start_s"],

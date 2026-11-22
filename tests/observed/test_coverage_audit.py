@@ -181,3 +181,23 @@ def test_code_change_during_run_prevents_publication(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="kod.*zmieni"):
         run_audit(config, tmp_path / "changed_code")
     assert not (tmp_path / "changed_code").exists()
+
+
+@pytest.mark.parametrize("field", ["arr_s", "dep_s", "stop_id"])
+def test_audit_rejects_events_from_incompatible_schedule(tmp_path, field):
+    config, _, processed = make_inputs(tmp_path)
+    event_path = processed / "events" / f"{DAY}.parquet"
+    observations = pd.read_parquet(event_path)
+    middle_bus = observations.trip_id.eq("b")
+    if field == "stop_id":
+        observations.loc[middle_bus, field] = "former-stop"
+    else:
+        observations.loc[middle_bus, field] -= 300
+        delay = field.replace("_s", "_delay_s")
+        observations.loc[middle_bus, delay] += 300
+    observations.to_parquet(event_path, index=False)
+
+    output = tmp_path / "different_schedule"
+    with pytest.raises(ValueError, match="GTFS.*(czas rozkładowy|metadane)"):
+        run_audit(config, output, routes=["179"])
+    assert not output.exists()
