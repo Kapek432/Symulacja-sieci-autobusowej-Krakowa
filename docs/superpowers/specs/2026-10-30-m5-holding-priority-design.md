@@ -1,6 +1,6 @@
 # M5 S4/S5 - holding i priorytet na odcinkach
 
-Data: 30.10.2026. Zakres: issue #32. Status: projekt zaakceptowany przez użytkownika 30.10.2026; bez implementacji i wyników na etapie akceptacji. [Plan wykonania](../plans/2026-10-30-m5-holding-priority.md) przygotowano do osobnego przeglądu przed kodowaniem. Użytkownik zaakceptował kierunek wcześniejszej propozycji: najpierw wyrównywanie odstępów przez przytrzymywanie autobusów, następnie priorytet na odcinkach. S6 pozostaje osobnym rozszerzeniem planu.
+Data: 30.10.2026. Zakres: issue #32. Status: projekt zaakceptowany przez użytkownika 30.10.2026; bez implementacji i wyników na etapie akceptacji. Użytkownik zaakceptował kierunek wcześniejszej propozycji: najpierw wyrównywanie odstępów przez przytrzymywanie autobusów, następnie priorytet na odcinkach. S6 pozostaje osobnym rozszerzeniem planu.
 
 ## Cel i granice
 

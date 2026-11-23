@@ -80,7 +80,7 @@ Osobny projekt `morris-positive-domain-v1` bada szerokie granice przy delta_sd �
 
 ### Pilotaż profilu u.rho
 
-- Artefakt: `calib_profiles/u-rho-v1/report` (pod `data/processed/`), [wykres](../../data/processed/calib_profiles/u-rho-v1/report/profile.png). Projekt: [profile globalne](../superpowers/plans/2026-10-18-m3-global-profiles.md).
+- Artefakt: `calib_profiles/u-rho-v1/report` (pod `data/processed/`), [wykres](../../data/processed/calib_profiles/u-rho-v1/report/profile.png).
 - Źródło refinement617-v1, te same granice i frozen objective; 50 pozostałych parametrów wolnych. Trzy wartości × restarty 817/818 × 48 prób = 288 COMPLETE, zero FAIL. Seedy samplera jak w profilu sigma, więc osobnych profili nie traktujemy jako dodatkowych niezależnych restartów tego samego problemu.
 - Wartości rho: 0.463423 / 0.618311 / 0.653423; minima d: 3.841460 / 3.871966 / 3.879653. Bez reoptymalizacji: 3.883872 / 3.902795 / 3.907675. Gorsze wyniki restartów: 3.848922 / 3.897567 / 3.907675; rozstępy 0.00746 / 0.02560 / 0.02802.
 - Wniosek: oba ograniczone restarty w najniższym punkcie dały mniejsze d niż oba restarty w pozostałych punktach. Minimum znajduje się na dolnej granicy badanego lokalnego zakresu; nie ustala to optimum poza nim ani nie wyznacza CI. Różnica minimum środka względem dolnego punktu wynosi 0.03051.
