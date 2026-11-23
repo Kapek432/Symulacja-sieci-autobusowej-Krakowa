@@ -1,12 +1,12 @@
 # Symulacja sieci autobusowej Krakowa
 
-## Materiał na spotkanie po zamrożeniu danych
+## Materiał na spotkanie 27.11.2026
 
 Od poprzedniego spotkania zamknęliśmy zbiór obserwacji, przeliczyliśmy końcową ocenę modeli oraz eksperymenty na rozszerzonym zbiorze testowym. Wyniki zebraliśmy we wstępnej wersji końcowego sprawozdania.
 
 ## 1. Zamrożenie danych i liczebności
 
-Dane o ruchu zbieraliśmy sami z komunikatów GTFS Realtime. Z zapisanych raportów odtworzyliśmy czasy przyjazdów i odjazdów, a z GTFS Schedule wzięliśmy obowiązujące rozkłady. Ostatnią uwzględnioną dobą obsługi jest **19 listopada 2026 r.**
+Dane o ruchu zbieraliśmy z komunikatów GTFS Realtime. Z zapisanych raportów odtworzyliśmy czasy przyjazdów i odjazdów, a z GTFS Schedule wzięliśmy obowiązujące rozkłady. Ostatnią uwzględnioną dobą obsługi jest **19 listopada 2026 r.**
 
 | Zbiór | Zwykłe doby | Okres | Zastosowanie |
 | --- | ---: | --- | --- |
@@ -37,9 +37,9 @@ Dane o ruchu zbieraliśmy sami z komunikatów GTFS Realtime. Z zapisanych raport
 
 ### Eksperymenty scenariuszowe
 
-- **Zakłócenia na sześciu odcinkach.** W symulacji wydłużaliśmy jazdę na jednym odcinku naraz. Porównywaliśmy kursy jadące przez spowolniony odcinek oraz dalsze kursy obsługiwane przez te same autobusy z przebiegiem bez utrudnienia. Sprawdziliśmy też, czy z samego rozkładu da się przewidzieć, gdzie opóźnienie dotknie najwięcej kursów.
-- **Dłuższa przerwa na linii 301.** Dodawaliśmy czas przed wybranymi kursami, przesuwając ich odjazdy i dalsze kursy tych samych pojazdów. Porównaliśmy punktualność względem zmienionego rozkładu, faktyczne przesunięcie przyjazdów i dodatkowy czas zajęcia pojazdów.
-- **Autobus rezerwowy po zakłóceniu.** Sprawdziliśmy dwie zasady wyboru linii dla dodatkowego odjazdu. Pierwsza wybiera linię z największym przewidywanym opóźnieniem, a druga linię z najdłuższą przewidywaną przerwą między odjazdami. Porównaliśmy różne czasy reakcji i ich wpływ na czas oczekiwania na autobus na pętli Os. Podwawelskie.
+- **Zakłócenia na sześciu odcinkach.** W każdej symulacji utrudnienie dotyczyło tylko jednego odcinka, np. Muzeum Narodowe - Jubilat. Do czasu jazdy dodawaliśmy 2, 5 albo 10 minut autobusom, które według rozkładu miały wjechać na ten odcinek między 16:30 a 17:00. Śledziliśmy, czy spóźniony autobus zdąży na swój następny kurs, także na innej linii. Porównując z symulacją bez utrudnienia, osobno liczyliśmy opóźnione kursy na badanym odcinku i dalsze kursy tych samych autobusów. Sprawdziliśmy też, czy miejsca o największym zasięgu skutków da się wskazać z samego rozkładu, na podstawie liczby przejazdów oraz zapasu czasu między kursami.
+- **Dłuższa przerwa na linii 301.** Wybraliśmy linię 301, bo w rankingu z pięciu wcześniej badanych dni roboczych miała najwyższe średnie spóźnienie przyjazdów według GPS. Na pętli dodawaliśmy 2, 5 albo 8 minut przerwy przed wybranymi kursami popołudniowymi. Przykładowo przy dodatkowych 5 minutach planowy odjazd o 17:00 przesuwał się na 17:05, a kolejne kursy tego samego autobusu również przesuwały się w rozkładzie. Chcieliśmy ocenić, ile daje taki zapas. Porównaliśmy, czy autobus przyjeżdża punktualniej względem nowego rozkładu, o której pasażer dociera na przystanek w porównaniu z pierwotną ofertą oraz jak długo autobus jest zajęty.
+- **Autobus rezerwowy po zakłóceniu.** Po spowolnieniu na odcinku Muzeum Narodowe - Jubilat o 17:00 mieliśmy do dyspozycji jeden dodatkowy autobus na pętli Os. Podwawelskie. Mógł wykonać dodatkowy odjazd na linii 124, 300 albo 708. W jednej wersji wybieraliśmy linię, której najbliższy autobus miał według prognozy największe spóźnienie. W drugiej wybieraliśmy linię, na której groziła najdłuższa przerwa między kolejnymi odjazdami. Sprawdzaliśmy, jak odjazd rezerwy po 2, 5 albo 10 minutach zmienia najdłuższą przerwę i średni czas oczekiwania w porównaniu z przebiegiem bez rezerwy.
 - **Nowa linia przez Miasteczko AGH do Areny.** Porównaliśmy obecną ofertę, nową linię i dodatkowe kursy 139 i 124. W analizie rozkładów liczyliśmy cały czas podróży z dojściami i przesiadkami. W osobnej symulacji sprawdziliśmy regularność bezpośrednich odjazdów i ile autobusów potrzeba do obsługi oferty.
 
 ### Kontrole uzupełniające
