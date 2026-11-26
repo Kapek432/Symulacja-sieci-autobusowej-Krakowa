@@ -47,7 +47,7 @@ export function App({ data }: { data: PanelData }) {
           <div className="hero-heading">
             <img className="agh-logo" src={aghLogo} alt="Akademia Górniczo-Hutnicza w Krakowie" width={471} height={744} />
             <div>
-              <p className="brand">Kraków <span aria-hidden="true">/</span> Symulacja sieci autobusowej</p>
+              <p className="brand">Symulacja sieci autobusowej Krakowa</p>
               <h1>Walidacja modeli</h1>
               <p className="intro">Porównanie modelowanych czasów przyjazdu z obserwacjami GPS.</p>
             </div>

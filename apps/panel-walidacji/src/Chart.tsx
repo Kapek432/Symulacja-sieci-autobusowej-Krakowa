@@ -1,12 +1,12 @@
 import type { compare, Metric, Model, PanelData } from "./metrics";
 
 export const COLORS: Record<Model, string> = {
-  schedule: "#556473",
-  m3: "#087d6a",
+  schedule: "var(--agh-black)",
+  m3: "var(--agh-green)",
   no_chains: "#3057bc",
   no_u: "#8546a4",
   ar: "#ab5412",
-  empirical: "#ac3657",
+  empirical: "var(--agh-red)",
 };
 
 export const DASHES: Partial<Record<Model, string>> = {
@@ -48,11 +48,11 @@ export function Chart({ result, models, visible, metric, date }: Props) {
         <svg viewBox={`0 0 ${width} ${height}`} className="graph" role="img" aria-labelledby="graph-title graph-desc">
           <title id="graph-title">{metric.toUpperCase()} w kolejnych dobach [s]</title>
           <desc id="graph-desc">Przerwy na wykresie oznaczają dni bez danych. Dokładne wartości są w tabeli pod wykresem.</desc>
-          {selected >= 0 && <rect x={x(selected) - 12} y={top} width={24} height={bottom - top} rx={4} fill="#e1efea" />}
+          {selected >= 0 && <rect x={x(selected) - 12} y={top} width={24} height={bottom - top} rx={4} className="selected-day-band" />}
           <text x="13" y="15" className="axis-label">[s]</text>
           {[0, 1, 2, 3, 4].map((tick) => (
             <g key={tick}>
-              <line x1={left} x2={right} y1={y(tick * step)} y2={y(tick * step)} stroke="#dce5e3" />
+              <line x1={left} x2={right} y1={y(tick * step)} y2={y(tick * step)} className="grid-line" />
               <text x={left - 9} y={y(tick * step) + 4} textAnchor="end" className="axis-label">{tick * step}</text>
             </g>
           ))}
