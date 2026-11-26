@@ -13,6 +13,5 @@
 ## 27.11.2026
 
 - [Materiał dla prowadzącego po zamrożeniu danych](spotkanie-3/README.md).
-- [Konspekt pokazu na 10 minut](spotkanie-2/KONSPEKT.md).
 
 Powrót do [indeksu dokumentacji](../README.md).
