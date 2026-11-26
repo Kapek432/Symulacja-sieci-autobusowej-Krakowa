@@ -9,4 +9,4 @@ cd docs/raport
 tectonic --keep-logs main.tex
 ```
 
-Przy kompilowaniu w edytorze z ograniczonym dostępem do plików ustaw katalog projektu na `docs`, a plik główny na `raport/main.tex`, aby obrazy z `docs/figures` należały do tego samego projektu. Nie trzeba kopiować figur ani tworzyć drugiego dokumentu. Wszystkie tabele i figury używają `[H]`. Puste elementy są jawnie oznaczone; przegląd literatury i końcowa redakcja nadal pozostają do uzupełnienia.
+Przy kompilowaniu w edytorze z ograniczonym dostępem do plików ustaw katalog projektu na `docs`, a plik główny na `raport/main.tex`, aby obrazy z `docs/figures` należały do tego samego projektu. Nie trzeba kopiować figur ani tworzyć drugiego dokumentu. Wszystkie tabele i figury używają `[H]`. Wstępna wersja końcowego sprawozdania zawiera przegląd literatury i [zestawienie źródeł oraz dowodów](ZRODLA_I_DOWODY.md). Końcowy przegląd autorów i próba prezentacji pozostają otwarte. [Materiał na spotkanie 27.11.2026](../meetings/spotkanie-3/README.md) streszcza zakres i wnioski.

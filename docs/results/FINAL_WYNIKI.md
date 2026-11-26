@@ -8,6 +8,7 @@ Pełny DES wybrano na SELECT i utrwalono przed TEST. Zaakceptowano 155 modeli in
 
 Analizy zależne od TEST odtwarza wspólne polecenie `uv run python tools/reproduce_final.py --phase report --output data/processed/final-v1-extended-report-nowy`. Odczytuje wyniki z rozszerzonego TEST i migawki bazowej. [Instrukcja i weryfikacja](../data/ODTWARZANIE_FINAL.md).
 
+- [Krótkie odstępy i dodatkowe porównanie sprzężenia](FINAL_KROTKIE_ODSTEPY.md) - diagnostyka po TEST, selekcja pełnych grup GPS i otwarta kontrola wznawiania.
 - [FINAL_TEST_MODELI](FINAL_TEST_MODELI.md) - Główne sześć modeli, RMSE i MAE średnich prognoz.
 - [FINAL_POROWNANIE_SZCZEGOLOWE](FINAL_POROWNANIE_SZCZEGOLOWE.md) - Linie, godziny, kierunki, części kursu i maski jakości.
 - [FINAL_AUDYT_CHRONOLOGII](FINAL_AUDYT_CHRONOLOGII.md) - 45 dób i 18 źródłowych przykładów; przecięcie CALIB.

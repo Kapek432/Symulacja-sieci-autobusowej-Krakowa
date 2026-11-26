@@ -1,6 +1,8 @@
 # Symulacja sieci autobusowej Krakowa
 
-## Materiały na spotkanie - aktualizacja po zamrożeniu danych
+## Szczegółowe materiały po zamrożeniu danych
+
+Krótki [materiał na spotkanie 27.11.2026](../spotkanie-3/README.md) zbiera zakres prac i trzy główne wnioski. Ten dokument zawiera rozwinięcie wyników i wykresy; [konspekt](KONSPEKT.md) opisuje pokaz Unity.
 
 Od próby na linii 179 przeszliśmy do porównania modeli dla całej sieci. Parametry dopasowaliśmy na dobach CALIB, a wariant wybraliśmy na SELECT. Końcowa ocena na TEST sięga 19 listopada 2026 r. Październikowe porównanie planowych podróży do Areny korzysta z osobnych rozkładów.
 
@@ -50,7 +52,7 @@ Zwykły TEST obejmuje **1 157 284 przyjazdy** z **10 dób: sześciu roboczych i 
 
 ### Na ilu liniach każdy model ma najniższy błąd?
 
-Sześć modeli ma wspólne wyniki dla **160 linii**. Dla każdej linii wszystkie przyjazdy mają tę samą wagę. Osobno pokazujemy 152 linii z co najmniej 200 przyjazdami w co najmniej trzech dobach. Na 42 liniach dwa najlepsze wyniki różnią się o najwyżej sekundę. Remisy dokładne: 0.
+Sześć modeli ma wspólne wyniki dla **160 linii**. Dla każdej linii wszystkie przyjazdy mają tę samą wagę. Osobno pokazujemy 152 linie z co najmniej 200 przyjazdami w co najmniej trzech dobach. Na 42 liniach dwa najlepsze wyniki różnią się o najwyżej sekundę. Remisy dokładne: 0.
 
 | Model | Najniższy RMSE: wszystkie 160 linii | Próba 152 linii z lepszym pokryciem |
 | --- | ---: | ---: |
@@ -135,12 +137,12 @@ Poniższe wykresy pokazują jeden dzień, **6 października 2026 r.**, i jeden k
 
 ![Średni czas marszu, czekania i jazdy w każdym wariancie](../../figures/s83/studio-arena-skladniki-czasu.png)
 
-**Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu
+**Przykład podróży.** 6 października o 17:00 pasażer wychodzi z Klubu Studio, wsiada w 511 i przesiada się przy Rondzie Mogilskim. W dotychczasowym rozkładzie jedzie dalej tramwajem 49 i dochodzi z Wieczystej do wejścia Areny. W wariancie z nową linią przesiada się do nowego autobusu i wysiada bliżej wejścia, przy ul. Lema. Cała podróż skraca się z **42 min 27 s do 41 min 24 s**, mimo dłuższego czasu jazdy, bo pasażer krócej idzie i czeka. Są to czasy planowe z rozkładu.
 
 
 ### Końcowa symulacja bezpośredniej oferty
 
-W symulacji bezpośredniej oferty wykonaliśmy **3 900 przebiegów DES** w 10 zwykłych dobach TEST. Przy odjazdach nowej linii co 15 min i parametrach grupy częstych linii średnie oczekiwanie między odjazdami wynosi **7,7 min do Areny i 7,5 min w powrocie**. Miara zakłada równomierne przychodzenie między odjazdami.
+W symulacji bezpośredniej oferty wykonaliśmy **3 900 przebiegów DES** w 10 zwykłych dobach TEST. Przy odjazdach nowej linii co 15 min i parametrach grupy częstych linii średnie oczekiwanie między odjazdami wynosi **7,7 min do Areny i 7,5 min w powrocie**. Miara zakłada równomierne przychodzenie między pierwszym i ostatnim dostępnym odjazdem w oknie 07:00-19:00, bez uciętych odstępów na brzegach. Nie obejmuje dojść ani przesiadek. [Definicja i pełne wyniki](../../results/FINAL_LINIA_ARENA.md).
 
 Na odcinku Plac Inwalidów -> Arena oczekiwanie wynosi **9,7 min w ofercie bez zmian, 6,7 min z dodatkowymi kursami 139 i 124 oraz 5,5 min z nową linią**. Przy takcie 15 min nowa linia wymaga średnio **82,4 pojazdogodziny na dobę i do 7 pojazdów w szczycie**. Dodatkowe kursy 139 i 124 zajmują średnio 83,8 pojazdogodziny.
 

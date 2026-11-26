@@ -4,7 +4,7 @@ Główne sceny korzystają z **9 listopada 2026 r.**, pierwszej zwykłej doby ro
 
 ## Sceny i zakres
 
-- `BusReplayComparisonCity`: GPS i pełny DES, wspólny zegar, 155 linii i 10 280 planowych kursów w 573 obiegach tej doby. Liczba 160 ocenialnych linii dotyczy wszystkich pięciu zwykłych dób TEST, a 155 dopasowań to jeszcze inna wielkość.
+- `BusReplayComparisonCity`: GPS i pełny DES, wspólny zegar, 155 linii i 10 280 planowych kursów w 573 obiegach tej doby. Liczba 160 ocenialnych linii dotyczy wszystkich 10 zwykłych dób TEST, a 155 dopasowań to jeszcze inna wielkość.
 - `BusReplayDesCity`: ten sam przebieg całej sieci, bez warstwy GPS.
 - `BusReplayCity`: GPS tej samej doby. Raporty zachowują własne czasy; do pokazu zachowujemy jedną próbkę na 30 s oraz granice kursów i luk. To inna reprezentacja niż odtworzone przyjazdy oceniane w raporcie.
 - `BusReplayComparison179` i `BusReplayComparison179Calibrated`: dwa wejścia do aktualnego porównania 179. DES jest wycinkiem pełnosieciowego przebiegu, zachowuje poprzedników i losowania. Historyczna nazwa drugiej sceny nie oznacza już osobnego dopasowania.

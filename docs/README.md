@@ -5,14 +5,16 @@
 - [Temat projektu](../TEMAT.md) - zakres przedstawiony prowadzącemu.
 - [Plan realizacji](PLAN_REALIZACJI.md) i [kamienie milowe](milestones/README.md) - zadania, kolejność i status prac.
 - [Dziennik](DZIENNIK.md) - historia zmian, decyzji i sprawdzeń.
+- [Aktualny materiał na spotkanie 27.11.2026](meetings/spotkanie-3/README.md), [szczegółowe wyniki z wykresami](meetings/spotkanie-2/README.md) i [konspekt pokazu](meetings/spotkanie-2/KONSPEKT.md).
+- [Końcowa seria wyników](results/FINAL_WYNIKI.md) - dane do 19.11.2026, ocena TEST i scenariusze.
 - [Materiał dla prowadzącego na 30.10.2026](meetings/2026-10-30/README.md) i [wewnętrzny konspekt](meetings/2026-10-30/KONSPEKT.md).
 
 ## Instrukcje i wyniki
 
 - [Model i eksperymenty](model/README.md) - kalibracja, walidacja, scenariusze i wariant chronologiczny.
 - [Matematyka projektu od podstaw](model/MATEMATYKA_PROJEKTU.md) - obszerny przewodnik po danych, równaniach, kalibracji, walidacji, scenariuszach i geometrii wizualizacji, z przykładami oraz odnośnikami do kodu.
-- [Wyniki badań](results/README.md) - podsumowania M3-M6.
-- [Dane przestrzenne](data/README.md) - pozyskiwanie NMT i ortofotomapy.
+- [Wyniki badań](results/README.md) - końcowa seria oraz historyczne podsumowania M3-M6.
+- [Dane przestrzenne](data/README.md) - zamrożenie obserwacji, odtwarzanie wyników, audyt pokrycia oraz pozyskiwanie NMT i ortofotomapy.
 - [Unity](unity/README.md) - eksport, sceny, modele, budynki, odtwarzanie i wydajność.
 - [Raport](raport/README.md) - robocze źródła LaTeX i generowanie wyników.
 - [Wzorzec AGH SSD](templates/README.md) - oryginalne materiały do sprawozdania.
