@@ -235,13 +235,16 @@ def publish(source):
             f"| {group_labels[row.group]} | {LABELS[row.variant]} | {f(row.rmse_s)} | {f(row.mae_s)} | {row.n_days} | {row.n_arrivals} |"
         )
     ordinary = summary.loc[summary.group.eq("ordinary")].set_index("variant")
+    best_rmse = ordinary.rmse_s.idxmin()
+    best_mae = ordinary.mae_s.idxmin()
     report += [
         "",
-        "W tym zbiorze kontrolnym na zwykłych dobach najniższy łączny błąd średniej prognozy ma rozkład. Parametry indywidualne dają średni dobowy RMSE "
-        + f(ordinary.loc["local_matched", "rmse_s"])
-        + " s, a transfer grupowy "
-        + f(ordinary.loc["spatial", "rmse_s"])
-        + " s. Średnia poprawa po dopasowaniu indywidualnym jest więc niewielka i zależy od linii oraz rodzaju dnia.",
+        (
+            f"Na zwykłych dobach najniższy średni dobowy RMSE uzyskał wariant „{LABELS[best_rmse]}” ({f(ordinary.loc[best_rmse, 'rmse_s'])} s), "
+            f"a najniższy średni dobowy MAE wariant „{LABELS[best_mae]}” ({f(ordinary.loc[best_mae, 'mae_s'])} s). "
+            f"Średni dobowy RMSE wyniósł {f(ordinary.loc['local_matched', 'rmse_s'])} s dla parametrów indywidualnych "
+            f"i {f(ordinary.loc['spatial', 'rmse_s'])} s dla transferu grupowego."
+        ),
         "",
         "## Wyniki poszczególnych linii",
         "",

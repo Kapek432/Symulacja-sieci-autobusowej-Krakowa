@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-26 - odtwarzanie wniosku o transferze parametrów (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (fix) odtwarzaj poprawny wniosek o transferze parametrów.
+
+Zrobione:
+- Generator raportu transferu wyznacza osobno wariant o najniższym średnim dobowym RMSE i wariant o najniższym średnim dobowym MAE. Raport i manifest publikacji odtworzono z zapisanych wyników rozszerzonego TEST.
+
+Decyzje:
+- Wniosek pochodzi z tej samej tabeli co wyniki, więc odtworzenie raportu zachowuje zgodność opisu z miarami.
+
+Sprawdzone:
+- Odtworzone tabele i wykres mają identyczną zawartość. Sumy źródłowego przebiegu i jego partycji się zgadzają. Polecenie odtworzenia podaje indeks końcowej serii w sekcji publikacji.
+
+Otwarte / dalej:
+- Brak w zakresie generatora raportu transferu.
+
 ## 2026-11-26 - przegląd PR #102 i materiały na spotkanie (M7)
 
 **Kto:** trojancoding
