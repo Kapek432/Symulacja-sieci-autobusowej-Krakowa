@@ -1,46 +1,42 @@
-# Konspekt prezentującego - drugie spotkanie
+# Konspekt prezentującego - wyniki po zamrożeniu danych
 
-**Wyniki po ponownym dopasowaniu DES.** Porównanie modeli, liczniki, lokalne zakłócenia i oba pokazy 179 uwzględniają już nowy DES z czekaniem na początku kursu. Pełny operacyjny eksperyment nowej linii obejmuje już po 30 powtórzeń na każdą z trzech dób; scena korzysta z nowych eksportów. Rozkładowe porównanie podróży do Areny pozostaje niezależne od tej zmiany. [Stan prac](../../results/PRZELICZENIE_STARTOW_DES.md).
+Materiał pomocniczy do [szczegółowego omówienia wyników](README.md). Na spotkanie **27.11.2026** użyj [krótszego materiału dla prowadzącego](../spotkanie-3/README.md). Oba dokumenty korzystają z [końcowej serii](../../results/FINAL_WYNIKI.md): 10 zwykłych dób TEST, trzy doby nietypowe osobno, model wybrany na SELECT. Główna ocena dotyczy średniej z 30 realizacji, a Unity pokazuje pojedynczy przebieg z 9 listopada, seed 60101.
 
-Otwórz obok Unity [materiał dla prowadzącego](README.md), wykresy oraz zrzut trasy. Pokaz obejmuje trzy sceny. Skalę całej sieci i audyt liczników omawiamy w tym samym przebiegu sceny porównawczej.
+Otwórz obok Unity materiał dla prowadzącego i wykresy. Poniższy wariant pokazu zajmuje 10 minut i obejmuje trzy sceny. Rezerwę, zapas 301 i szczegóły modeli zachowaj do pytań.
 
 ## 0:00-2:15 | Cała sieć i GPS/DES
 
-- **Przed spotkaniem** uruchom `BusReplayComparisonCity` w Play, poczekaj na teren i obie warstwy, ustaw widok całego miasta i zatrzymaj zegar w okolicach 11:58. W tej scenie pełne wczytanie obu flot trwało około 40 s w jednym pomiarze. [Instrukcja uruchomienia](../../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
-- Pokaż koła GPS i romby DES w tym samym kadrze. Wyłącz i włącz jedną warstwę, żeby uwidocznić różnicę. Wspomnij o 158 liniach i 10 292 kursach.
-- Podaj wartości z audytu o 11:58:04, nawet jeżeli suwak zatrzymał się na sąsiedniej sekundzie. Liczby 250 i 254 pochodzą z raportu, a scena pokazuje łączny licznik. Wyjaśnij flagę postoju w jednym zdaniu. [Wykres zastępczy](../../figures/m6/scheduled-refit-replay-counts.png)
-- Po przejeździe GPS i DES pokaż tabelę dni roboczych. Wskaż, że na liniach 174 i 179 najmniejszy błąd miał DES bez wspólnych zakłóceń, a na pozostałych czterech model autoregresyjny. [Tabela porównawcza](README.md#2-jak-dokładnie-des-rozkład-i-pozostałe-modele-odtwarzają-przyjazdy)
-  - **AR (model autoregresyjny).** Opóźnienie na następnym przystanku wylicza z własnej prognozy opóźnienia na poprzednim. Z danych kalibracyjnych uczy się, jaka część tego opóźnienia zwykle się utrzymuje, i dodaje losową poprawkę z błędów dopasowania.
-  - **Model empiryczny.** Do bieżącego opóźnienia dodaje wylosowaną zmianę, którą wcześniej zaobserwowano między odjazdem z jednego przystanku a przyjazdem na następny. W pierwszej kolejności losuje z danych dla tej samej linii, odcinka i godziny. Gdy obserwacji jest za mało, korzysta z szerszej puli.
-  - **Różnica względem DES.** AR i model empiryczny zaczynają każdy kurs od osobno wylosowanego opóźnienia. DES łączy kursy tego samego pojazdu w obieg, więc krótki postój na pętli może przenieść część opóźnienia na następny kurs. [Szczegóły modeli odniesienia](../../model/MATEMATYKA_PROJEKTU.md#baseline-ablacje-i-przenoszenie-na-nowe-linie)
-  - **Pełny i uproszczony DES.** W porównaniu całej sieci oba warianty uwzględniają obiegi pojazdów i losowe zmiany czasu jazdy poszczególnych autobusów. W pełnym DES autobusy jadące tym samym odcinkiem, w tym samym kierunku i oknie rozkładowym dostają dodatkowo tę samą losową zmianę czasu jazdy. W uproszczonym DES wyzerowaliśmy tylko ten wspólny składnik. [Porównanie wariantów](../../results/WSPOLNE_ZAKLOCENIA_DES.md)
-- Przy tabeli dla 151 linii: pełny DES i rozkład miały praktycznie taki sam MAE (312,3 i 312,4 s), a wariant bez wspólnych zakłóceń mniejszy (298,7 s). AR najwierniej odtwarzał skalę dużych odchyleń od planu. [Tabela całej sieci](README.md#porównanie-całej-sieci)
-- Przy pytaniu o inne linie: w sprawdzianie sześciu linii DES bez ich danych miał mniejszy błąd niż rozkład na pięciu. Lokalny fit poprawił cztery, pogorszył dwie. Wynik zależy od miary i dni; więcej parametrów nie gwarantuje dokładniejszych przyjazdów. [Szczegóły](../../results/PRZENOSZENIE_DES_NA_INNE_LINIE.md)
-- Przejdź do sceny incydentu. W czasie ładowania miej pod ręką mapę i ranking.
+- Przed spotkaniem uruchom `BusReplayComparisonCity` w Play, poczekaj na teren i obie warstwy, ustaw całe miasto i zatrzymaj zegar na **12:00 dnia 9 listopada**. Pakiet obejmuje **155 linii, 10 280 kursów i 573 obiegi**. Liczba 155 dopasowań lokalnych dotyczy rejestru modeli, a 160 ocenialnych linii całych 10 zwykłych dób TEST. [Bieżące sceny i pakiety](../../unity/UNITY_FINAL.md#sceny-i-zakres).
+- Pokaż koła GPS i romby DES na wspólnym zegarze. O 12:00 audyt podaje **325 GPS i 484 DES**, w tym **246 i 253 bez flagi przerwy między kursami**. Ta ostatnia kategoria obejmuje też postoje w trakcie kursu. Jeśli zatrzymasz zegar w innej sekundzie, podaj liczby z audytu z ich godziną. [Audyt](../../results/FINAL_AUDYT_LICZNIKOW.md#przykład-o-1200), [wykres zastępczy](../../figures/final-v1/replay-counts.png).
+- Pokaż tabelę dokładności: pełny DES **235,93 s**, rozkład **257,22 s**, wariant z rozciętymi obiegami **229,09 s** średniego dobowego RMSE. Przedział różnicy pełnego DES względem rozkładu obejmuje zero; w weekendy pełny DES ma większy błąd od rozkładu. Pełny DES wybrano wcześniej na SELECT. [Ocena i rodzaje dni](../../results/FINAL_TEST_MODELI.md).
+- Przy przykładach linii: AR ma najniższy RMSE na 124, 144, 169 i 174, pełny DES na 173, a DES bez wspólnych zakłóceń na 179. To wyniki z jednakową wagą przyjazdów, podczas gdy główna tabela waży doby jednakowo. [Tabela porównawcza](README.md#na-ilu-liniach-każdy-model-ma-najniższy-błąd).
+- W razie pytania o modele: AR korzysta z własnego poprzedniego prognozowanego opóźnienia, a model empiryczny losuje przyrosty z CALIB. DES łączy kursy pojazdu w obieg. Ablacja bez wspólnych zakłóceń wyłącza składnik odcinka, a ablacja z rozciętymi obiegami zachowuje go i rozdziela kursy. [Definicje wariantów](README.md#2-jak-dokładnie-modele-odtwarzają-przyjazdy).
+- Przy pytaniu o transfer: lokalne dopasowanie ma niższy RMSE od transferu grupowego na czterech z sześciu linii, ale przedział różnicy średnich dobowych RMSE obejmuje zero. [Wyniki transferu](../../results/FINAL_TRANSFER_LINII.md).
 
-## 2:15-5:45 | Incydent i kaskady
+## 2:15-5:45 | Incydent i dalsze kursy
 
-- Zacznij od mapy. Wskaż dwa miejsca z 24 planowymi przejazdami i wynik 12,4 wobec 2,3 pośrednio opóźnionego kursu na próbę. Wyjaśnij, że część opóźnienia przechodzi na następne kursy tego samego pojazdu. [Mapa i ranking](../../figures/m6/scheduled-refit-disruption-map.png)
-- W `BusReplayCityIncident` zatrzymaj zegar około 16:42. Zacznij od **Bez zakłócenia**, wybierz **Z zakłóceniem** i kliknij **Wczytaj**. Pokaż, że zegar pozostał na tej samej godzinie. W próbie w obu wariantach wczytało się 35 tych samych bloków. W tym pokazie obserwujemy położenie autobusów, a liczby dla wszystkich replikacji pochodzą z rankingu. [Uruchomienie sceny](../../results/M6_MAPA_ZAKLOCEN.md#odtworzenie)
-- Przejdź do sceny hipotetycznej linii. Podczas ładowania pokaż w dokumencie przebieg trasy.
+- Pokaż [wykres trzech dawek zakłócenia](../../figures/final-v1/disruptions-dose.png). Przy +5 min Rondo Grunwaldzkie -> Konopnickiej oraz Plac Inwalidów -> AGH / UR mają średnio po **20,8 bezpośrednio opóźnionego kursu**, ale **12,4 i 5,4 dalszego kursu** na przebieg. To średnie z 10 dób i 30 powtórzeń na dobę; próg skutku wynosi 60 s względem kontroli.
+- Największy średni zasięg dalszych kursów dla +5 min ma Muzeum Narodowe -> Jubilat (**13,9**), a dla +10 min Rondo Grunwaldzkie -> Konopnickiej (**21,1**). Ranking zależy od dawki, obiegów i zapasu; nie dowodzi skutków rzeczywistego incydentu. [Wyniki i ograniczenia](../../results/FINAL_ZAKLOCENIA.md).
+- W `BusReplayCityIncident` zatrzymaj zegar około 16:42. Przełącz **Bez zakłócenia** / **Z zakłóceniem** i kliknij **Wczytaj**. Oba warianty dotyczą Muzeum Narodowego -> Jubilat, +5 min, tej samej doby i losowania. Ten pokaz ilustruje jeden przebieg, a liczby zbiorcze pochodzą z raportu. [Instrukcja końcowych scen](../../unity/UNITY_FINAL.md).
 
 ## 5:45-8:45 | Nowa linia do Areny
 
-- W `BusReplayNowaLinia` pokaż **Całą trasę**, potem kliknij **Miasteczko AGH** i **Arena**. Zostań na takcie 15 min, do którego odnoszą się główne wyniki. [Sterowanie sceną](../../unity/UNITY_S6.md#uruchomienie)
-- Pokaż [mapę punktów dojścia](../../figures/s83-inputs/wejscia-osm.png) i powiedz w jednym zdaniu, że liczymy czas od wejścia do wejścia po chodnikach i przejściach.
-- W dokumencie pokaż **39,2% vs 8,3%** poprawionych zapytań przy podobnym koszcie. Powiedz, że mediana zmiany wyniosła zero. Pokaż [wykres czasu podróży według godziny wyjścia](../../figures/s83/studio-arena-czas-podrozy.png). Jeśli zostaje czas, użyj przykładu 42 min 27 s -> 41 min 24 s i wskaż krótsze dojście do Areny. [Przykład podróży](../../audits/S83_WYNIKI.md#przykład-podróży)
-- Gdy scena się ładuje, przebieg i oba końce można omówić na [zrzucie całej trasy](../../figures/s84/s6-widok-trasy.jpg) oraz [zbliżeniu Miasteczka AGH](../../figures/s84/s6-miasteczko-ortofoto.jpg).
+- W `BusReplayNowaLinia` pokaż **Całą trasę**, **Miasteczko AGH** i **Arenę**. Pozostań przy takcie 15 min i parametrach grupy częstych linii. Scena odtwarza końcowy wariant z 9 listopada. [Sterowanie](../../unity/UNITY_S6.md#uruchomienie), [źródła końcowego pakietu](../../unity/UNITY_FINAL.md).
+- Końcowe DES obejmuje **3900 przebiegów** w 10 dobach. Miara oczekiwania na nową bezpośrednią linię wynosi **7,7 min do Areny i 7,5 min w powrocie**; nie obejmuje dojść i przesiadek. Zajętość nowej oferty co 15 min to średnio **82,4 pojazdogodziny/dobę**, a wzmocnienia 139/124 **83,8**. [Wyniki i zakres miary](../../results/FINAL_LINIA_ARENA.md).
+- Osobno pokaż historyczne porównanie podróży z **6, 8 i 14 października**: nowa linia skróciła **39,2%** z 864 zapytań, wzmocnienie **8,3%**, mediana zmiany w obu wariantach wyniosła zero. Są to planowe podróże z marszem i przesiadkami, bez opóźnień DES. [Wyniki pasażerskie](../../audits/S83_WYNIKI.md), [wykres](../../figures/s83/studio-arena-czas-podrozy.png).
+- Gdy scena się ładuje, pokaż [przebieg](../../figures/s84/s6-widok-trasy.jpg) i [punkty dojścia](../../figures/s83-inputs/wejscia-osm.png). Niebieski kolor oznacza fragmenty wymagające sprawdzenia; symulacja nie zatwierdza przejezdności.
 
-## 8:45-10:00 | Podsumowanie i pytania
+## 8:45-10:00 | Wnioski i pytania
 
-W podsumowaniu wróć do dwóch wyników: incydent o tej samej dawce ma różny zasięg zależnie od miejsca w sieci, a nowa linia poprawia część podróży przy koszcie zbliżonym do wzmocnienia istniejących linii. Szczegóły rezerwy na pętli, zbijania autobusów i matematyki zachowaj do pytań.
+Wróć do trzech wniosków z [materiału na 27.11](../spotkanie-3/README.md#4-trzy-główne-wnioski): dokładność średniej prognozy i propagacja po obiegach odpowiadają na różne pytania, krótkie odstępy oceniono na wybranej próbie z kompletem GPS, a zasięg incydentu zależy od dalszych zadań pojazdów. Słabe dodatnie sprzężenie sprawdzono po analizie TEST; końcowy model nadal ma gamma=0.
 
-## Dodatkowy pokaz - nowy widok miasta
+## Dodatkowy pokaz - widok MSIP
 
-- Uruchom lokalną scenę `Assets/LocalMsipProbe/MsipCity.unity`. Pokaż całe miasto, przybliż Muzeum klawiszem `F`, wybierz autobus, zmień wielkość ×1/×2/×4 oraz tempo ×1/×10/×60. To teksturowany model MSIP 2023 z istniejącym replayem DES 06.11.2026, 07:30-08:00. [Opis do spotkania](README.md#nowy-widok-miasta-w-unity).
-- Przygotuj scenę i lokalne paczki `msip_city` przed pokazem; start ma przycięcie i trwa około 6 s. Scena oraz paczki są lokalne i nie są dołączone do repozytorium. [Przygotowanie i obsługa](../../unity/UNITY_MSIP_CITY.md).
+- Widok MSIP jest warstwą prezentacyjną miasta. [Historyczny pokaz z 6 listopada](../../unity/UNITY_MSIP_CITY.md) i jego pomiary wydajności nie są oceną końcowego DES. Przed wystąpieniem sprawdź datę i źródło replayu w otwartej scenie.
+- [Zrzuty końcowego interfejsu](../../figures/unity-demo/miasto.png) i [widoku MSIP](../../figures/unity-demo/msip-panorama.png) można wykorzystać podczas wczytywania scen.
 
 ## Przygotowanie stanowiska
 
-- Do jednej instalacji projektu Unity z wszystkimi trzema scenami przygotuj lokalne katalogi `city_krakow`, `m6_city`, `m6_incident` i `s6_hypothetical` w `unity/Assets/StreamingAssets/data/`. W razie korzystania z dwóch checkoutów sprawdź wcześniej, który edytor ma otwartą którą scenę i gdzie znajdują się dane.
-- Przećwicz kolejno uruchomienie scen i przybliżone ustawienie godzin. Zatrzymaj zegar w każdej scenie przed omawianiem liczników lub przełączaniem wariantu. Otwórz wcześniej mapę rankingu i zrzuty w osobnym oknie na czas przejść.
+- Sprawdź lokalne pakiety `final_v1`, `final_v1_arena` i `final_v1_reserve` w `unity/Assets/StreamingAssets/data/` oraz mapę wymaganą przez sceny. [Przygotowanie pakietów](../../unity/UNITY_FINAL.md#odtworzenie-pakietów). Dane pozostają lokalne, poza Git.
+- Przećwicz wczytanie i przełączenia wariantów oraz ustawienie daty i godziny. Zatrzymuj zegar przed omawianiem liczników. Pomiary dawnych paczek nie określają czasu startu aktualnego pokazu.
+- Przy pytaniu o rezerwę zaznacz, że badanie mierzy dodatkowy odjazd z jednego terminalu, a dalsza jazda rezerwy w Unity jest ilustracją według planu. Próba zespołowa z timerem pozostaje do wykonania.

@@ -1,8 +1,14 @@
 # Punkty do wykorzystania w materiale na kolejne spotkanie
 
-Stan zestawienia: 12.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
+Stan zestawienia bieżącego: 26.11.2026. Dokument zbiera wyniki i odnośniki, które można wybrać przy późniejszym składaniu finalnego materiału na spotkanie. Zakres będzie uzupełniany w miarę dalszych prac. Nie ustala kolejności, czasu wystąpienia ani terminu spotkania.
 
-## Bieżące wyniki po korekcie startów
+## Aktualny wybór na spotkanie 27.11.2026
+
+Bieżący [materiał dla prowadzącego](../meetings/spotkanie-3/README.md), [szczegółowe wyniki](../meetings/spotkanie-2/README.md) i [konspekt pokazu](../meetings/spotkanie-2/KONSPEKT.md) korzystają z [końcowej serii](../results/FINAL_WYNIKI.md): dane do 19 listopada, 10 zwykłych dób TEST i trzy nietypowe osobno, 155 dopasowań lokalnych. Dodatkowa [analiza krótkich odstępów](../results/FINAL_KROTKIE_ODSTEPY.md) ma własną próbę GPS i ograniczenia odtwarzania. Historyczne planowe podróże do Areny pozostają osobnym studium z 6, 8 i 14 października.
+
+Poniższe zestawienie zachowuje stan z 12 listopada i wcześniejszych prac. Służy jako archiwum, a jego odnośników do raportów nie należy odczytywać jako identyfikacji końcowego modelu.
+
+## Archiwum: wyniki po korekcie startów (12.11.2026)
 
 Aktywny materiał na spotkanie jest w [spotkanie-2/README.md](../meetings/spotkanie-2/README.md). Modele, zakłócenia, rezerwę, przykład 301, operacyjną nową linię i eksporty Unity przeliczono po ponownym dopasowaniu z czekaniem na początku kursu. [Stan i ograniczenia](../results/PRZELICZENIE_STARTOW_DES.md).
 
@@ -15,7 +21,7 @@ Pełny eksperyment nowej linii obejmuje po 30 powtórzeń w trzech dobach. Przy 
 
 ## Nowy widok 3D miasta w Unity
 
-- Teksturowany model MSIP Kraków 2023 w widoku z góry, z doczytywaniem szczegółów przy zbliżeniu i pełnym interfejsem wyboru autobusu, podświetlania linii, powiększenia i tempa odtwarzania. Pokaz DES 06.11.2026, 07:30-08:00 obejmuje 539 trajektorii i 141 linii. [Punkt w materiale spotkania](../meetings/spotkanie-2/README.md#nowy-widok-miasta-w-unity).
+- Teksturowany model MSIP Kraków 2023 w widoku z góry, z doczytywaniem szczegółów przy zbliżeniu i pełnym interfejsem wyboru autobusu, podświetlania linii, powiększenia i tempa odtwarzania. Pokaz DES 06.11.2026, 07:30-08:00 obejmuje 539 trajektorii i 141 linii. [Punkt w materiale spotkania](../meetings/spotkanie-2/README.md#widok-miasta-w-unity).
 - Na M1 Pro: mediana klatki 12,4 ms dla całego miasta i 5,8 ms podczas przesuwania/zoomu. Start około 6 s z przycięciem; pokrycie MSIP nie obejmuje całego zasięgu podmiejskiego. [Instrukcja i ograniczenia](../unity/UNITY_MSIP_CITY.md), [raport pomiarów](../benchmarks/msip_city_2026-11-12.json).
 
 ## Archiwalne zestawienie sprzed korekty startów
@@ -95,7 +101,7 @@ Poniższe wyniki DES pozostają historią wcześniejszego modelu; nie są oceną
 ## Czas podróży pasażera do TAURON Areny
 
 - Przy odjazdach co 15 min nowa linia skróciła planowy czas podróży Klub Studio - wejście nr 1 Areny w 339 z 864 porównań (39,2%), a wzmocnienie istniejących linii w 72 (8,3%). Zapytania obejmują oba kierunki. Mediana sparowanej zmiany względem obecnej siatki wyniosła zero dla całej relacji. [Porównanie i przykład z przesiadką](../audits/S83_WYNIKI.md).
-- Przy częstotliwości 15 min nowa linia kosztuje 82,39 pojazdogodziny dziennie, a wzmocnienie 82,86. Przy 20 min odpowiednio 69,95 i 71,06. To planowe godziny zajęcia pojazdów wraz z przerwami w obiegach. [Koszt nowej oferty i wzmocnienia](../results/M5_S6_NOWA_LINIA.md#koszt-nowej-oferty-i-kontroli).
+- Przy częstotliwości 15 min nowa linia kosztuje 82,39 pojazdogodziny dziennie, a wzmocnienie 82,86. Przy 20 min odpowiednio 69,95 i 71,06. To planowe godziny zajęcia pojazdów wraz z przerwami w obiegach. [Koszt nowej oferty i wzmocnienia](../results/M5_S6_NOWA_LINIA.md#koszt-oferty).
 - Porównanie uwzględnia marsz, oczekiwanie, autobusy, tramwaje i przesiadki. Dotyczy planowego rozkładu. Rozkład popytu, opóźnienia i zapełnienie pojazdów nie są w nim modelowane.
 
 ## Pokaz nowej linii w Unity

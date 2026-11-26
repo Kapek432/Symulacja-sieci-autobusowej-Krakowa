@@ -134,3 +134,12 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Uzupełnić abstrakt, kontekst literaturowy z [dowodami źródłowymi](../raport/ZRODLA_I_DOWODY.md), rzeczywiste ustawienia zasobów, audyt Unity i wyprowadzenia w dodatku. Niewykonane badania opisano jako dalszą pracę; pozostaje końcowy przegląd autorów.
 
 - [x] Pokazać interfejs Unity w sprawozdaniu i dołączyć film z działającymi scenami. Zrzuty w rozdziale realizacji praktycznej, w tym panorama i zbliżenie modelu MSIP, oraz plik `unity-demo.mp4` w lokalnym komplecie materiałów.
+
+## Przegląd dokumentacji przed spotkaniem 27.11.2026
+
+- [x] Uzgodnić [materiał spotkania](../meetings/spotkanie-3/README.md), [konspekt](../meetings/spotkanie-2/KONSPEKT.md) i indeksy z końcowym TEST: aktualne liczby, wagi metryk i pakiety Unity; odróżnić historyczne podróże do Areny.
+- [x] Doprecyzować próbę krótkich odstępów, diagnostykę po TEST i rzeczywisty zakres badania rezerwy; poprawić wniosek RMSE/MAE transferu zgodnie z tabelą źródłową.
+- [x] Uzgodnić generator raportu transferu z tabelą wyników i odtworzyć raport wraz z jego sumą kontrolną.
+- [ ] Domknąć kontrolę kodu produkcyjnego przy wznawianiu dodatkowego porównania sprzężenia; [ustalenie przeglądu PR #102](../results/FINAL_KROTKIE_ODSTEPY.md#odtwarzanie-i-otwarte-ustalenie-przeglądu).
+
+Próba prezentacji i końcowy przegląd sprawozdania przez autorów pozostają otwarte.

@@ -31,6 +31,47 @@ Zasady:
 
 ---
 
+## 2026-11-26 - odtwarzanie wniosku o transferze parametrów (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (fix) odtwarzaj poprawny wniosek o transferze parametrów.
+
+Zrobione:
+- Generator raportu transferu wyznacza osobno wariant o najniższym średnim dobowym RMSE i wariant o najniższym średnim dobowym MAE. Raport i manifest publikacji odtworzono z zapisanych wyników rozszerzonego TEST.
+
+Decyzje:
+- Wniosek pochodzi z tej samej tabeli co wyniki, więc odtworzenie raportu zachowuje zgodność opisu z miarami.
+
+Sprawdzone:
+- Odtworzone tabele i wykres mają identyczną zawartość. Sumy źródłowego przebiegu i jego partycji się zgadzają. Polecenie odtworzenia podaje indeks końcowej serii w sekcji publikacji.
+
+Otwarte / dalej:
+- Brak w zakresie generatora raportu transferu.
+
+## 2026-11-26 - przegląd PR #102 i materiały na spotkanie (M7)
+
+**Kto:** trojancoding
+**Commity:** bieżący commit `(docs) uzgodnij materiały spotkania i dokumentację PR 102`; gałąź `docs/pr102-review`, baza PR `5696a8b`.
+
+Zrobione:
+- Uzgodniono materiał na 27.11, szczegółowe wyniki i konspekt z 10 zwykłymi dobami końcowego TEST. Zaktualizowano liczniki, przykłady linii, dawki zakłóceń i pakiety Unity; stare zestawienie punktów oznaczono jako archiwum.
+- Poprawiono wniosek transferu: najniższy średni dobowy RMSE mają parametry indywidualne, a MAE rozkład. Doprecyzowano zakres badania rezerwy i różnicę między średnią prognozą a pojedynczym replayem.
+- Dodano [opis dodatkowej analizy krótkich odstępów](results/FINAL_KROTKIE_ODSTEPY.md), źródła liczb oraz ograniczenia próby i wznawiania. Zaktualizowano indeksy i checklistę M7.
+
+Decyzje:
+- Zachowano dane, modele, tabele, figury i źródła LaTeX. Poprawki dotyczą opisu wyników; diagnoza po TEST nie zmienia wcześniej wybranego gamma=0.
+- Odświeżono tylko publiczny inwentarz zmienionej dokumentacji i indeks publikacji; identyfikacja prywatnych danych pozostaje bez zmian. Nie uruchamiano `--phase lock` bez lokalnych danych.
+
+Sprawdzone:
+- Ruff `check src tests`, formatowanie `--check src`, 15 testów oceny TEST/wyboru/odtwarzania oraz kontrola publicznego manifestu `uv run python tools/reproduce_final.py --phase verify --public-only`.
+- Lokalne linki i kotwice w zmienionych materiałach, liczby z CSV dla zwykłego TEST 7-9 i 13-19.11: 676/184190 krótkich odstępów, 408/466 utrzymanych na następnym przystanku, 300 prób sprzężenia i cztery przekroczenia domeny. Zgodność zwycięzców RMSE/MAE z `spatial-summary.csv`.
+- Niezależny przegląd kodu PR według instrukcji Bugbot; dedykowany typ Bugbot nie był dostępny, użyto dostępnego agenta przeglądowego.
+
+Otwarte / dalej:
+- P2: porównanie sprzężenia nie przypina bieżącego kodu produkcyjnego w tożsamości wznawianego eksperymentu. Po zmianie silnika może zmieszać partycje starego i nowego kodu; [szczegóły](results/FINAL_KROTKIE_ODSTEPY.md#odtwarzanie-i-otwarte-ustalenie-przeglądu).
+- Brak lokalnych prywatnych artefaktów końcowej serii uniemożliwia pełne przeliczenie i potwierdzenie pochodzenia dodatkowych prób. Próba prezentacji i końcowy przegląd autorów pozostają otwarte.
+
 ## 2026-11-23 - sprzężenie między autobusami a krótkie odstępy GPS
 
 **Kto:** Kacper Lipiec

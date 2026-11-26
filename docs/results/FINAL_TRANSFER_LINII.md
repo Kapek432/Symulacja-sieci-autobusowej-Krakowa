@@ -25,7 +25,7 @@ Dla każdego przyjazdu uśredniamy 30 prognoz, a potem liczymy błąd tej średn
 | Weekend | Rozkład | 179,0 | 116,1 | 4 | 41644 |
 | Weekend | Transfer grupowy | 233,6 | 178,0 | 4 | 41644 |
 
-W tym zbiorze kontrolnym na zwykłych dobach najniższy łączny błąd średniej prognozy ma rozkład. Parametry indywidualne dają średni dobowy RMSE 242,3 s, a transfer grupowy 250,3 s. Średnia poprawa po dopasowaniu indywidualnym jest więc niewielka i zależy od linii oraz rodzaju dnia.
+Na zwykłych dobach najniższy średni dobowy RMSE uzyskał wariant „Parametry indywidualne” (242,3 s), a najniższy średni dobowy MAE wariant „Rozkład” (170,8 s). Średni dobowy RMSE wyniósł 242,3 s dla parametrów indywidualnych i 250,3 s dla transferu grupowego.
 
 ## Wyniki poszczególnych linii
 
