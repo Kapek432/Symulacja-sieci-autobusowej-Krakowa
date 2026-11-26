@@ -50,6 +50,8 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 ### C. Prezentacja
 
+- [x] [Lokalny panel walidacji](../../apps/panel-walidacji/README.md) do porównania sześciu modeli na zamrożonym TEST według linii, rodzaju dnia i doby.
+
 - [ ] Konspekt: problem → dane → model → kalibracja per linia / cała sieć → walidacja → scenariusze → Unity
 - [ ] FAQ przygotowane:
   - Dlaczego to nie „rozkład + szum”?

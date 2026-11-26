@@ -43,10 +43,17 @@ def test_report_runs_in_copy_and_does_not_overwrite_checkout(tmp_path):
     publisher.write_text(
         "from pathlib import Path\np=Path('docs/results/result.md')\np.write_text('regenerated')\n"
     )
+    panel = repo / "apps/panel-walidacji"
+    (panel / "src").mkdir(parents=True)
+    (panel / "src/main.tsx").write_text("panel")
+    (panel / "dist").mkdir()
+    (panel / "dist/index.html").write_text("local build")
     out = tmp_path / "report"
     module().report_stage(repo, tmp_path / "data", out, ["demo.py"])
     assert original.read_text() == "original"
     assert (out / "docs/results/result.md").read_text() == "regenerated"
+    assert (out / "apps/panel-walidacji/src/main.tsx").read_text() == "panel"
+    assert not (out / "apps/panel-walidacji/dist").exists()
     with pytest.raises(FileExistsError):
         module().report_stage(repo, tmp_path / "data", out, ["demo.py"])
 
@@ -130,3 +137,16 @@ def test_public_inventory_excludes_local_latex_build_outputs(tmp_path):
     assert "docs/raport/main.tex" in files
     assert "docs/raport/main.pdf" not in files
     assert "docs/raport/generated/results.tex" not in files
+
+
+def test_public_inventory_includes_panel_sources_only(tmp_path):
+    prefix = "apps/panel-walidacji/"
+    sources = ["package-lock.json", "src/main.tsx", "src/style.css"]
+    local = ["node_modules/react/package.json", "dist/index.html"]
+    for name in sources + local:
+        path = tmp_path / (prefix + name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    assert set(dict(module().public_files(tmp_path))) == {
+        prefix + name for name in sources
+    }

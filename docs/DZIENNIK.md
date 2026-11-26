@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-27 - panel walidacji modeli (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) dodaj lokalny panel walidacji modeli.
+
+Zrobione:
+- Panel w React i TypeScript porównuje sześć modeli względem GPS. Wyświetla MAE, RMSE, różnicę względem rozkładu, liczebność próby i wykres błędów z wyborem linii, rodzaju dnia i doby.
+
+Decyzje:
+- Vite udostępnia panel lokalnie na potrzeby pokazu. Eksport z podsumowania TEST zawiera sumy błędów dla linii i dób. Zestawienie sieci waży równo doby, a zestawienie linii waży równo przyjazdy, zgodnie z opublikowanymi wynikami.
+
+Sprawdzone:
+- `npm --prefix apps/panel-walidacji test` porównuje cztery grupy dób i wyniki wszystkich linii z tabelami zamrożonego TEST. Zwykłe doby mają 1 157 284 ocenione przyjazdy. Sprawdzono kompilację i przebieg pokazu w Chrome przy zablokowanych żądaniach zewnętrznych.
+
+Otwarte / dalej:
+- Osobna porównywarka scenariuszy pozostaje opcją rozbudowy.
+
 ## 2026-11-26 - odtwarzanie wniosku o transferze parametrów (M7)
 
 **Kto:** Kacper Lipiec

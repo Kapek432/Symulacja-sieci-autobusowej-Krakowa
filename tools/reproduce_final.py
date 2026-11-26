@@ -18,6 +18,7 @@ MANIFEST = "docs/benchmarks/final-v1/reproduction-manifest.json"
 INDEX = "docs/benchmarks/final-v1/publication-index.json"
 BASE_LOCATION = "data/processed/final-v1"
 EXTENDED_LOCATION = "data/processed/final-v1-extended-test"
+PANEL_LOCATION = "apps/panel-walidacji"
 BASE_PUBLISHERS = [
     "publish_final_mc.py",
     "final_fit_diagnostics.py",
@@ -65,6 +66,32 @@ def verify_files(root, files):
             raise ValueError("Niezgodny lub brakujący plik: " + name)
 
 
+def panel_files(root):
+    """Wybiera pliki potrzebne do uruchomienia panelu bez lokalnych buildów."""
+    panel = root / PANEL_LOCATION
+    if panel.is_symlink() or panel.parent.is_symlink():
+        return
+    for pattern in (
+        ".gitignore",
+        "README.md",
+        "index.html",
+        "metrics.test.mjs",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/*.ts",
+        "src/*.tsx",
+        "src/*.css",
+    ):
+        for path in sorted(panel.glob(pattern)):
+            if (
+                path.is_file()
+                and not path.is_symlink()
+                and not path.parent.is_symlink()
+            ):
+                yield str(path.relative_to(root)), path
+
+
 def public_files(root):
     """Wybiera źródła, testy, konfiguracje i dokumentację potrzebne w pakiecie analiz."""
     skip = {MANIFEST, INDEX}
@@ -99,6 +126,7 @@ def public_files(root):
                 and not rel.startswith("docs/raport/generated/")
             ):
                 yield rel, path
+    yield from panel_files(root)
     for name in [
         "README.md",
         "AGENTS.md",
@@ -186,6 +214,10 @@ def report_stage(repo, data, output, publishers=None, *, extended=None):
                 stage / folder,
                 ignore=shutil.ignore_patterns("__pycache__", "*.log", "*.aux", "*.xdv"),
             )
+        for name, path in panel_files(repo):
+            target = stage / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
         view = stage / "data/processed"
         view.mkdir(parents=True)
         frozen = stage / BASE_LOCATION
