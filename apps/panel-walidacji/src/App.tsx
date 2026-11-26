@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Chart, COLORS, DASHES, seconds, shortDate } from "./Chart";
 import { compare, DAY_TYPES, MODEL_IDS } from "./metrics";
 import type { Group, Metric, Model, PanelData } from "./metrics";
+import aghLogo from "./agh-logo.jpg";
 
 const descriptions: Record<Model, string> = {
   schedule: "Planowana godzina przyjazdu",
@@ -43,9 +44,14 @@ export function App({ data }: { data: PanelData }) {
     <>
       <header className="hero">
         <div className="shell">
-          <p className="brand">Kraków <span aria-hidden="true">/</span> Symulacja sieci autobusowej</p>
-          <h1>Walidacja modeli</h1>
-          <p className="intro">Porównanie modelowanych czasów przyjazdu z obserwacjami GPS.</p>
+          <div className="hero-heading">
+            <img className="agh-logo" src={aghLogo} alt="Akademia Górniczo-Hutnicza w Krakowie" width={471} height={744} />
+            <div>
+              <p className="brand">Kraków <span aria-hidden="true">/</span> Symulacja sieci autobusowej</p>
+              <h1>Walidacja modeli</h1>
+              <p className="intro">Porównanie modelowanych czasów przyjazdu z obserwacjami GPS.</p>
+            </div>
+          </div>
           <div className="filters">
             <div className="filter">
               <label htmlFor="route">Linia</label>

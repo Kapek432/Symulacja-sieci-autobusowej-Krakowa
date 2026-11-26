@@ -309,7 +309,7 @@
     "tools/reports/render_shared_ablation.py": "4814b837161a2ccfff1edd027fbd21f221b2ef58778956ef2946b8551f8ca1c5",
     "tools/reports/summarize_scheduled_301.py": "4c3b3442fd1191c17d09da5a7c3c665ec5e1a2c301e486762f74a82d9b158c80",
     "tools/reports/write_scheduled_scans_report.py": "57668ca194ca1567a807162ff2562a6023aa0261c6f4453e37a14506fc74985e",
-    "tools/reproduce_final.py": "1803885210f4d5db3140542c4a3e2716059930c789a18fd62b4525c4dfb97ddd",
+    "tools/reproduce_final.py": "7eb9b3c8f3c55890812163ab89bd31dfa39addd468eca827be32e9009f542a74",
     "tools/unity/MsipBusDemo.cs": "2ad4b09f4627323588f9926fc25011f7cff9268e4167496a88db4062dc681017",
     "tools/unity/MsipCorridorDemo.cs": "f5c1606294859e2be961346885a0a18784fc793852eea82902947a59507a2c7a",
     "tools/unity/MsipLodComparisonControls.cs": "0fbbfb0ffbe7769483f1ed71e2bbe2477681b6fb9eaf7d1b8c0006326ade9bd8",
@@ -1304,10 +1304,11 @@
     "apps/panel-walidacji/package-lock.json": "4f6c79812c68e119dc50b1e5a7d0360827a451cbd1d714eec6ea49416d5d2829",
     "apps/panel-walidacji/tsconfig.json": "88c03a23d204655f0993adef41c130bd06594f982ee0b60bae3bf45470bfe431",
     "apps/panel-walidacji/src/metrics.ts": "c5f0444605193138bb36c2a34a7f8e77aabfb1fcb7f60539cf301f5522e298ce",
-    "apps/panel-walidacji/src/App.tsx": "429c6d9ea3a5d4fd5171b6f61f8dc8ec5ab9436cc5f5bde7e4c28a0dd97c68cf",
+    "apps/panel-walidacji/src/App.tsx": "48c80c0bc0bf45cb089525d5cbea92ab5f2c6311836a1ccc9e6bd056f8d67ec5",
     "apps/panel-walidacji/src/Chart.tsx": "732d68be474ce5a8a6ae8a2bcfe2def39d0c9dbe3e706ba613ae2aeff69928a7",
     "apps/panel-walidacji/src/main.tsx": "6a13e3d02b11e9f1b3e7233b9e28f835c1008c84cec3eba4050503934567425d",
-    "apps/panel-walidacji/src/style.css": "d12fdc18aa09ba81ee4fea0a49f3270a0b98a690770c50e5de8776bdef0b6a20"
+    "apps/panel-walidacji/src/style.css": "cf7791807e0b0dd5738975b7f80f75ad960a765c7023e138618aed00fd627bab",
+    "apps/panel-walidacji/src/agh-logo.jpg": "863666d6f07935dd00fb60038c0c64f67e1559a1ba064cafdec2fbf76c9f1c91"
   },
   "data_files": {
     ".chronology-audit-v1.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

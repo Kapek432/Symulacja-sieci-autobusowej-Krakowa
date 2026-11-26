@@ -82,6 +82,7 @@ def panel_files(root):
         "src/*.ts",
         "src/*.tsx",
         "src/*.css",
+        "src/agh-logo.jpg",
     ):
         for path in sorted(panel.glob(pattern)):
             if (
