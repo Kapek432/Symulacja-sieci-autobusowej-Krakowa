@@ -1,0 +1,13 @@
+support_scope,variant,n_sole_wins,n_tied_wins,n_lines
+all_complete,schedule,9,0,160
+all_complete,m3,19,0,160
+all_complete,no_u,27,0,160
+all_complete,no_chains,28,0,160
+all_complete,ar,60,0,160
+all_complete,empirical,17,0,160
+qualified,schedule,6,0,152
+qualified,m3,18,0,152
+qualified,no_u,27,0,152
+qualified,no_chains,24,0,152
+qualified,ar,60,0,152
+qualified,empirical,17,0,152

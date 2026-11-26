@@ -1,8 +1,15 @@
 # Wyniki badań
 
-**Trwa ponowne dopasowanie DES z czekaniem na początku każdego kursu.** Dotychczasowe wyniki DES mają status historyczny do czasu zastąpienia zgodnymi przeliczeniami. [Zakres, zależności i postęp](PRZELICZENIE_STARTOW_DES.md).
+Główne wyniki po zamrożeniu danych są w [indeksie końcowej serii](FINAL_WYNIKI.md). Starsze raporty poniżej opisują własne okresy i wersje modelu; nie zastępują końcowej oceny.
 
-- [Kontrola nowej reguły startu i ponowne dopasowanie](PRZELICZENIE_STARTOW_DES.md#kontrola-samej-reguły-startu---ukończone-porównanie) - izolowany efekt czekania, tabela, wykres i stan nowej kalibracji.
+- [Krótkie odstępy GPS i porównanie sprzężenia](FINAL_KROTKIE_ODSTEPY.md) - dodatkowa diagnostyka po TEST, pokrycie próby i ograniczenia odtwarzania.
+- [Końcowy audyt liczników i postojów](FINAL_AUDYT_LICZNIKOW.md) - rzeczywiste próbkowanie Unity, dostępność raportów i czasy na tych samych odcinkach.
+- [Szczegółowa końcowa ocena sześciu modeli](FINAL_POROWNANIE_SZCZEGOLOWE.md) - Linie, przekroje błędów i wspólne maski jakości GPS.
+- [Audyt chronologii GPS i danych kalibracyjnych](FINAL_AUDYT_CHRONOLOGII.md) - 45 dób, przedziały niepewności, źródłowy przykład oraz wpływ na wsparcie CALIB.
+- [Przenoszenie opóźnienia GPS na końcowym TEST](FINAL_PROPAGACJA_TEST.md) - przerwy między kursami, odsetki i liczebności, zgodność pojazdu oraz kontrola bez 704.
+- [Końcowe korelacje wspólnych odcinków](FINAL_WSPOLNE_ODCINKI.md) - 390 par linii wybranych na CALIB, pełny DES/no_u, kontrola różnic między odcinkami i zmiennego pokrycia GPS.
+- [Końcowe rozkłady opóźnień całej sieci](FINAL_ROZKLADY_OPOZNIEN.md) - 10 zwykłych dób TEST i trzy nietypowe osobno, sześć modeli, mediana, P90/P99, spóźnienia i przyjazdy przed czasem; rozkład realizacji oddzielony od średniej prognozy.
+- [Kontrola nowej reguły startu i ponowne dopasowanie](PRZELICZENIE_STARTOW_DES.md#kod-i-ochrona-przed-mieszaniem-wersji) - izolowany efekt czekania, tabela, wykres i stan nowej kalibracji.
 - [Początki kursów 301 i interwencje w oryginalnych obiegach](STARTY_301.md) - wspólna próba GPS/DES, czekanie do planowej godziny i faktyczne czasy przyjazdu.
 - [Pilotaż zapasu i skrócenia jazdy na 301](PILOT_301.md) - sparowane porównanie efektów, kosztów i ograniczeń modelu.
 - [Ranking spóźnień w GPS](RANKING_OPOZNIEN_GPS.md) - pierwsza dziesiątka, zmienność dobowa i odcinki do sprawdzenia na liniach 301, 204 i 307.

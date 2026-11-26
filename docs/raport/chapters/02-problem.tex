@@ -3,15 +3,20 @@
 Opóźnienie kursu może pochodzić zarówno z bieżącego przejazdu, jak i z poprzedniego kursu tego samego pojazdu. Zaplanowany postój na pętli pozwala pochłonąć część opóźnienia. Linie korzystające ze wspólnych odcinków mogą jednocześnie doświadczać podobnych zakłóceń, nawet jeśli nie współdzielą pojazdów. Zmienność opóźnień wpływa też na odstępy między autobusami tej samej linii. Gdy jeden pojazd opóźnia się bardziej niż następny, ten drugi może go dogonić. Takie zmniejszenie odstępu nazywamy zbijaniem się autobusów.
 
 \section{Obserwacja ruchu i odtworzenie przyjazdów}
-Z GTFS Schedule pobieramy kursy, kolejność przystanków i planowane godziny. Komunikaty GTFS Realtime opisują przebieg ruchu \cite{gtfs}. Obserwacje przypisujemy do właściwej wersji rozkładu. Komunikaty dotyczące tego samego przyjazdu łączymy w jedną obserwację i sprawdzamy jej jakość.
+Rozkłady w formacie GTFS Schedule podają, jakie kursy zaplanowano, w jakiej kolejności autobusy obsługują przystanki i o której mają na nie przyjechać. Czasy przyjazdów odtwarzamy z raportów o położeniu i statusie autobusów przesyłanych w komunikatach GTFS Realtime \cite{gtfsrt}. Raporty z tego samego postoju łączymy w jedną obserwację. Po sprawdzeniu jej jakości porównujemy odtworzony czas przyjazdu z godziną z rozkładu obowiązującego dla danego kursu.
 
 \section{Stan badań}
+Wcześniejsze badania pomagają wyjaśnić, dlaczego opóźnienie jednego autobusu może wpłynąć na inne kursy oraz kiedy lokalne utrudnienie staje się problemem dla większej części sieci. W odniesieniu do Krakowa interesuje nas, ile opóźnienia przejmuje następny kurs tego samego pojazdu i po zakłóceniu na których odcinkach spóźnia się najwięcej dalszych kursów. Osobne prace metodologiczne pomagają ustalić, jak opisać założenia symulacji i sprawdzić jej zgodność z obserwacjami.
 
-\subsection{Obiegi pojazdów, zapas na pętli i zbijanie się autobusów}
-\emph{Do uzupełnienia.}
+\subsection{Przenoszenie opóźnień między kursami i pojazdami}
+Opóźnienie może przejść na następny kurs, gdy ten sam autobus wraca na trasę po zbyt krótkiej przerwie. Furth i Muller analizują, jak podzielić zapas czasu między przejazd i postój na pętli, żeby opóźnienia nie narastały w kolejnych obiegach. Uwzględniają przy tym koszty dla pasażerów i przewoźnika \cite{furthmuller2009}. W danych z Krakowa sprawdzamy, jak często następny kurs tego samego pojazdu rusza po czasie przy różnych długościach przerwy. W symulacji linii 301 dodatkowo mierzymy wpływ zmiany rozkładu na punktualność, godziny przyjazdów i czas zajęcia autobusów.
+
+Opóźnienie może też zmienić odstęp między dwoma autobusami tej samej linii. Daganzo i Pilachowski pokazują, jak większy odstęp przed autobusem może zwiększyć liczbę oczekujących pasażerów i wydłużyć obsługę przystanku. Proponują regulację prędkości na podstawie odstępu do pojazdu z przodu i z tyłu \cite{daganzo2009}. Ten mechanizm wyjaśnia, dlaczego regularność odjazdów jest ważna obok punktualności pojedynczego kursu. W naszym modelu obsługa pasażerów nie wpływa na czasy postoju, więc analizę tego mechanizmu pozostawiamy poza zakresem.
 
 \subsection{Podatność sieci na zakłócenia}
-\emph{Do uzupełnienia.}
+Znaczenie miejsca utrudnienia można ocenić przez pomiar jego skutków w innych częściach sieci. Candelieri i współautorzy wyłączają wybrane stacje w grafie transportu publicznego i mierzą, jak zmieniają się spójność i efektywność połączeń \cite{candelieri2019}. W naszym badaniu utrudnienie polega na wydłużeniu przejazdu dostępnego odcinka. Jego zasięg oceniamy według tego, ile dalszych kursów przejęło opóźnienie przez obieg pojazdu i jak długo utrzymuje się skutek. Tak uzyskany ranking pozwala sprawdzić, czy planowane przerwy i obiegi pomagają wskazać podatne odcinki.
 
 \subsection{Opis i walidacja modeli symulacyjnych}
-Opis modelu korzysta ze schematu ODD (ang. \emph{Overview, Design concepts, Details}) \cite{odd}. Schemat pomaga uporządkować informacje o obiektach, procesach, danych wejściowych i składnikach losowych potrzebnych do odtworzenia symulacji. Silnik referencyjny korzysta z biblioteki SimPy do symulacji zdarzeń dyskretnych \cite{simpy}.
+Przed użyciem modelu do badania zakłóceń trzeba sprawdzić, czy program wykonuje przyjęte reguły i jak dokładnie model odtwarza badane zjawisko. Sargent określa te dwa zadania jako weryfikację implementacji i walidację modelu w określonym zastosowaniu \cite{sargent2013}. Weryfikację prowadzimy przez testy symulatora, a dokładność oceniamy przez porównanie przyjazdów z GPS w dniach spoza kalibracji. Wyniki scenariuszy opisują skutki zmian w symulacji. Ich ocenę w rzeczywistym ruchu umożliwiłyby obserwacje z porównywalnych zdarzeń.
+
+Grimm i współautorzy opracowali protokół ODD (ang. \emph{Overview, Design concepts, Details}), który porządkuje opis modelu, aby czytelnik mógł zrozumieć jego założenia i odtworzyć symulację \cite{odd}. Z protokołu zaczerpnęliśmy sposób przedstawienia obiektów, przebiegu zdarzeń, danych wejściowych i źródeł losowości w rozdziale o modelu.

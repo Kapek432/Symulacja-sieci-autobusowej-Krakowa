@@ -1,0 +1,21 @@
+{
+  "source": "data/processed/final-v1-extended-test/scenario-reserve-bus",
+  "run_sha256": "a215e11e425a3bee3ceaeeaee35b31c9dd7ba8568939bfe5adb44275b43c2a4a",
+  "summary_sha256": "fe0e5b0b3f83d7844a8830dc318fe5b0be6c907252f86e5374a5db8fba02150c",
+  "producer_sha256": "1ea8ed0630ce32a69a4f782ae56aa4756a0c730f215dd8b977b3083bee4ddafb",
+  "evaluations": 2700,
+  "days": [
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19"
+  ],
+  "report_sha256": "1d83fa7b0e7200077f0a16dfb4ed85dbace3fb29a9382ba744d5761580a32a5f",
+  "figure_sha256": "5399d9ffb5c45c36d538efb02e476d8f6b8fed101e9e4d0b1118a1c4506bac99"
+}

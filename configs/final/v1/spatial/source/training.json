@@ -1,0 +1,1561 @@
+{
+  "files": {
+    "boundary.parquet": "32708e7d6345074b60375d617a54c8e3fbc4ad1037eaddcad63745e94040b9ee",
+    "config.yaml": "d8019b487c05cb31b5d6c537b13d0ee2dac654df186f3f752dd8a36de6d76c1f",
+    "network/2026-10-05/segments.parquet": "c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a",
+    "network/2026-10-05/stop_times.parquet": "5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002",
+    "network/2026-10-05/trips.parquet": "73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c",
+    "network/2026-10-06/segments.parquet": "c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a",
+    "network/2026-10-06/stop_times.parquet": "5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002",
+    "network/2026-10-06/trips.parquet": "73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c",
+    "network/2026-10-07/segments.parquet": "c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a",
+    "network/2026-10-07/stop_times.parquet": "5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002",
+    "network/2026-10-07/trips.parquet": "73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c",
+    "network/2026-10-08/segments.parquet": "f36af19f3e87a756dd65eb8cd31c20adbc666f1ffea6256336110014c0c0ab73",
+    "network/2026-10-08/stop_times.parquet": "29a654f9129f3dbab088174d6c897836cf2335c3a7608705a123fc47ff5af12c",
+    "network/2026-10-08/trips.parquet": "2c7143e8da0f41485677c2d00e370bc72cc8f8cea0289cf1541461e7bfcc9826",
+    "network/2026-10-09/segments.parquet": "80a048806b95822cf9e7a0ddb97b9f51806042985e1255ff592df7489fe6a9b7",
+    "network/2026-10-09/stop_times.parquet": "b101fcc8a82c2a521671665af1c00649599ba4af8dfc9d9e784a7245a767b7be",
+    "network/2026-10-09/trips.parquet": "46a44e93af22b210bb044783688972d53963af98fa45f644136a551dc6f957da",
+    "network/2026-10-10/segments.parquet": "d2a880ac8b77c4958be5bbbc1b9ac887ed02024c1f77c07f3e3dfd747c701762",
+    "network/2026-10-10/stop_times.parquet": "81b583497d93c6d8642576cdb44fa11c9d38686068c2f294dfd8d559557211bc",
+    "network/2026-10-10/trips.parquet": "e1be7ddae0f747f21383fc2b8649e259f0eb16ad10b696404f7bc813d2ea0251",
+    "network/2026-10-11/segments.parquet": "525cca405ea27cd52a5b088798143cfd5e3e3af341a73c3909aadf74024990a1",
+    "network/2026-10-11/stop_times.parquet": "ec4c25ea545f73eb2ef19cc05c8d6b0483b83ccc3ca2d6c5930da05268812abd",
+    "network/2026-10-11/trips.parquet": "daa6849522344296d01323134b4368b7c6c31b89d264cc15c70562f3e64b3815",
+    "network/2026-10-12/segments.parquet": "2eed5044857ee132a4b1da33208c840f16b8305b874d0547f0c9c1cb623b3a75",
+    "network/2026-10-12/stop_times.parquet": "43da1f570e6fde6f035c0631b222ad92e2000960e1e77a4f1910d09423f7d34d",
+    "network/2026-10-12/trips.parquet": "3aaa64e1fdeddd0b6a3e925857f8fa88183a463213cfb8c5ad4b4f979139a029",
+    "network/2026-10-13/segments.parquet": "be8f8431ad4cdbc5c6be60473773f3197b019a692b6f9d2636adb182d753ef27",
+    "network/2026-10-13/stop_times.parquet": "5c9c31b84ee74eccc42ec73bbc379f76eb2f94d2427537d031639234aa3ebc3e",
+    "network/2026-10-13/trips.parquet": "35216ccfcb82e8541827a942657b6ac51fe616e0c6550b81a429878f7b5bef0b",
+    "network/2026-10-14/segments.parquet": "be8f8431ad4cdbc5c6be60473773f3197b019a692b6f9d2636adb182d753ef27",
+    "network/2026-10-14/stop_times.parquet": "5c9c31b84ee74eccc42ec73bbc379f76eb2f94d2427537d031639234aa3ebc3e",
+    "network/2026-10-14/trips.parquet": "35216ccfcb82e8541827a942657b6ac51fe616e0c6550b81a429878f7b5bef0b",
+    "network/2026-10-15/segments.parquet": "48b42fe00cab85b8b5735115f398cfcabb68361dc9c6519f755228339d85cb46",
+    "network/2026-10-15/stop_times.parquet": "871c746d18a304f7022049587a9ad2426b438fa2b3cacea862ec80da861a03b6",
+    "network/2026-10-15/trips.parquet": "0b4ab2979693e6fd2d6b1e6a18871be19b1571f1e9fb38a91c5ef46671b39f64",
+    "network/2026-10-16/segments.parquet": "3c85afdabbf314ce1b17c96a22e2ee0002f3e30aca2be3c767422f58dfbe5800",
+    "network/2026-10-16/stop_times.parquet": "d05931a220f079910fbf76540d743d0e46085afd380bd81fc3648caeba399d7f",
+    "network/2026-10-16/trips.parquet": "6999d3a2a39c6ea90bfb5d8e48d5cf213702f507d259bb94030a808abd33ae36",
+    "network/2026-10-17/segments.parquet": "79dad6f2e49d4b9aa27cc1a94f1da1fcf65293fcfec253005e11cf620142c7e3",
+    "network/2026-10-17/stop_times.parquet": "8d30aa980885a2c1e8578b425976774a6718eb4bc84f571f6a2fb378b7add84c",
+    "network/2026-10-17/trips.parquet": "9d18992457686eccee75a850aa450fb03ed30e818442eb0e3759c6b76412eea3",
+    "network/2026-10-18/segments.parquet": "237c5ebc84a6b0b7a64f42563e5611d194038c928256c86bb38e266d5c012549",
+    "network/2026-10-18/stop_times.parquet": "605a2bd08526c5df75aa0870b5df2fba8f1921959a9da9d349f79fe7ead855b3",
+    "network/2026-10-18/trips.parquet": "de9c04ec3d87393d035c495c98e301f701405f4ee6f2cd8ef4329ffa9f8083e6",
+    "network/2026-10-19/segments.parquet": "74cf64667e294c8b7e3ed6f22e0a441ddb8efd3b3b166a7fc9850027adfdf7e5",
+    "network/2026-10-19/stop_times.parquet": "2185de68d12919f6cb86ae24ebac13ebda779561ffbe997b27d0d2ed4df09e79",
+    "network/2026-10-19/trips.parquet": "42a685d266901e1baff7c6823f4314382bba3018a6c78cc31a54b742cab7f443",
+    "network/2026-10-20/segments.parquet": "5cc1f282e1c6ae5efc24d3660b37a68aa5da222e2c7531c3cd9ed5fad417e0ac",
+    "network/2026-10-20/stop_times.parquet": "8884433cda6edec3a77344d24f78b586f807e0f9ae52142ec73a4556c5c01df7",
+    "network/2026-10-20/trips.parquet": "7a8e56b04515df43914a08b43f385efe66269409d7f1a48975e97eda13f4b8d7",
+    "network/2026-10-21/segments.parquet": "5cc1f282e1c6ae5efc24d3660b37a68aa5da222e2c7531c3cd9ed5fad417e0ac",
+    "network/2026-10-21/stop_times.parquet": "da1be351a57b0b241c5e2f86ab0b8b45e06dd57f578018632b1a95a935fbca4e",
+    "network/2026-10-21/trips.parquet": "d1ba8481fa092e4c43488aa80939dfeaa59868af5d8b228bc14875b86e879234",
+    "network/2026-10-22/segments.parquet": "8db2ff882d6e65e21120be7e386ef44b3274b8c016218df2e40a53528e649921",
+    "network/2026-10-22/stop_times.parquet": "13282439eda9a3ef154e6d9b4c586c969eabbe30a0cfe66116915480969c3c60",
+    "network/2026-10-22/trips.parquet": "271932918a6f09d3bf27d5a67a9f15456cfac2ce8cd577529e4ecccffea986bf",
+    "network/2026-10-24/segments.parquet": "a389728bb907c99a3386dc43f23ed6df3bce5707a4c817901ed81ba5a708c43a",
+    "network/2026-10-24/stop_times.parquet": "973a2f5f696e0cf463ab15088f36eb2901c75144b8e275459541532f6e01493c",
+    "network/2026-10-24/trips.parquet": "da1b85d32f42a999c00d27d7dcbf820a755c7c175372c15cd822ae9aa8815092",
+    "observed.parquet": "6c95cb72d4e1e45037fbe5137db1aa4b9e3423eaca6791dd34548e90d408a142",
+    "plan.parquet": "c6278d100942dc3ae11a25711a643268c98a31b60c100f027832e2707e6f0a2a",
+    "raw/chains/2026-10-05.parquet": "ff5341642e85fdaf9bbd2426f1f1be6818451e07e9c66c4745f9e6bbb6e2917c",
+    "raw/chains/2026-10-06.parquet": "dbd2121a0332f22d44e099710753b23351c58e5d3ead1e093cf30d424cc40aff",
+    "raw/chains/2026-10-07.parquet": "503d08d8e71a58060af579e4766cfbb98c88642a752d960d453d8b36362ad81a",
+    "raw/chains/2026-10-08.parquet": "b664f3208134d69ae13e548dee943262a16f068a772d30bca7f7727fd96f43ea",
+    "raw/chains/2026-10-09.parquet": "f8011fb6fa043fc24cc362e752e611fb2081a9cc72b7500d6cc76e35353da0a7",
+    "raw/chains/2026-10-10.parquet": "37d7b0b8e2d2619241c391e3aa39df83ce6023a3861ba79b94bbd5c3f8364e9f",
+    "raw/chains/2026-10-11.parquet": "945f0439140744d520d889ae819048abbb74abfe03ac7fcd6f22ff193c70150e",
+    "raw/chains/2026-10-12.parquet": "4b5b47ed2ba9eb9120ecb76f447845ea69863bdc7c7065277f366faecb5b996a",
+    "raw/chains/2026-10-13.parquet": "ca8ca149cba38b8fa7fb01ee8691d0c62542f0bac2fdd3582b8dab3593642cbd",
+    "raw/chains/2026-10-14.parquet": "ee6d783bbc890639dbb30899b43092836332e8766954e8bc60ace32d2f6b5d80",
+    "raw/chains/2026-10-15.parquet": "38cde46f2dd49b6e4da783bea7c3787a53ca16e10b38f5aeb5b3ec47b213ed5e",
+    "raw/chains/2026-10-16.parquet": "4e88e74c968e2860cbe1d234ea4131497ee2b399ca4d138c4d80481c98dfbf2c",
+    "raw/chains/2026-10-17.parquet": "13c7c205b5b6c62f78ec4e5b15abfca47121194bc4db12e83f61dfa977246809",
+    "raw/chains/2026-10-18.parquet": "7a330e001357f51f0b06f437de8f0c7b83d667210091e6506c39b19fa71caf9d",
+    "raw/chains/2026-10-19.parquet": "abadd65adeae2d08e7a760ffcaa349bb5201576dc1fef4c2e2f1ec7c23182b01",
+    "raw/chains/2026-10-20.parquet": "e2e2e9d545cd9141781a9bdbd017e6a1aa5a55de485d0fafa980ca63ad134810",
+    "raw/chains/2026-10-21.parquet": "31f5807d90fbce992678d5a99076752bf849a4b4b797c60222271717e8ab493b",
+    "raw/chains/2026-10-22.parquet": "00e30f17727afd20e53155c1cdaae95222544da16cff9af9cc6527e5475a6472",
+    "raw/chains/2026-10-24.parquet": "fcdd2dfcad39ec93390e03393c62210dc02fa6d7adae0ff5c91f0d9799b4e9cf",
+    "raw/events/2026-10-05.parquet": "6fcca50b096bed1cb00dd27b10a64c2213fe5a26e4f87188776ad32cfe060a0d",
+    "raw/events/2026-10-06.parquet": "84711336b2f5dde86f30a40de39782cfe8897e816fc6743bc54832cd321da6a5",
+    "raw/events/2026-10-07.parquet": "1a418aa8d24049ffa216b5f245e22d70085a1d3d7455c06a57072ac1079588bf",
+    "raw/events/2026-10-08.parquet": "3180692f926aa8d3d3cc1f99c1160ce9cceae4ab2b32bf50177874b652f9416e",
+    "raw/events/2026-10-09.parquet": "b590241ecaf1b121c40ad2f29bd68980eb252a59eb0f129a54999fbb94db290d",
+    "raw/events/2026-10-10.parquet": "945e093e52f4a7cd709acb2221094802b30a351986d1ddbdd4dd1537f559a90c",
+    "raw/events/2026-10-11.parquet": "0839a4112cdcb27456ef7d23abb9a61ce2d3253040d68c19bba6abe25cb4c38d",
+    "raw/events/2026-10-12.parquet": "7646e050eee7be5ee5fba58fe483c12ff60b6d18366c1b1b4bc8169cc2e085f5",
+    "raw/events/2026-10-13.parquet": "01295b2f51d56a5f87e214bb5d3fae74a8d5a9e4056446abe7819e427bbb48d3",
+    "raw/events/2026-10-14.parquet": "c6beca482dbb2c04a0381e8c3ee0d9d30cbc4346d3ae155199e1345b38a46425",
+    "raw/events/2026-10-15.parquet": "76ecc280523a65f54e703ee5d7b008197ca09dad43e0ddc7b9afcc7ddf04ce57",
+    "raw/events/2026-10-16.parquet": "9f2e3f1fe16166c69a7a0d8f9be9ecc2371900c89e3b945990af4708aab5471d",
+    "raw/events/2026-10-17.parquet": "56fa0c19ec374c90dfc24e731459336cdf4e9e408d63481bd06cc0b459af789d",
+    "raw/events/2026-10-18.parquet": "2148a93df7ec7f42d367317346fb9fdb534bc8ef0a68d585d0138a631ac10861",
+    "raw/events/2026-10-19.parquet": "8860e15f0289f2933d9ca0bdea36357eb2ff41e949a973c3ea570872534e1128",
+    "raw/events/2026-10-20.parquet": "5e887d388f9fdd74946eb47be3a6d30bd4e08c6c60e18d3894fb67b728faeadc",
+    "raw/events/2026-10-21.parquet": "8ac2668a5c74ee18243abab482f0226077beb80e7be02b432b0fdd6cb5717596",
+    "raw/events/2026-10-22.parquet": "a2e041c8bd29b7e4b5667b8e21628e9e5237848e30f27ceb0624412c43a34055",
+    "raw/events/2026-10-24.parquet": "81c75a5a01b5ce6fdd8b9e5f288040a5e9622cb486a1da4f06d05c807a30892a",
+    "sim.yaml": "3a02624715b9a5a251f43a3e7403ad770842dbc7fa6090a7d6af58d619f4efd4",
+    "summary.parquet": "cfe92968eb089bdaa92147c302ca98b17afa338dc5066fcb32fd3b4bf47dab0b",
+    "support/loops.parquet": "0da8a46bb276324c3a0ffdbe74f9256a47accf64e074a8bf213e29073d0412a1",
+    "support/segments.parquet": "363bd3f4112da8ed54544af593689685ac0754993776162df146facc2b6caf64"
+  },
+  "metadata": {
+    "code": {
+      "src/krakbus/__init__.py": "ab6c7f7bef2d7852368f07413f99686754b97870df716ad78ca97c2488cbddac",
+      "src/krakbus/calib/__init__.py": "04de95418da9096e8aef7308a8997e1da52afe702575d18cd706a239f7c8c535",
+      "src/krakbus/calib/batch.py": "73e0e3cd19deac4c63ffa23aaeea37297934feaaf950f442bb0b3c4e37b116b6",
+      "src/krakbus/calib/check.py": "817309b5e718d3d9404f0320046b7bc45e41294412d263310723c5a319d94d2a",
+      "src/krakbus/calib/context.py": "b9e00c036ba42930d80403d416229d34fcf720d503135188da00936d32080075",
+      "src/krakbus/calib/corridor.py": "4e1c8014b8325d4c83e4f35538f98c3dd9cbd158b3b6584948965c8c11ff536e",
+      "src/krakbus/calib/empirical_boundary.py": "ff4adb47735a3be3451ca453f5986327f35cd526f7a392604ea8485403f39707",
+      "src/krakbus/calib/fit.py": "768a89cd02a82a99ab8a6118aebdfea5173f3e4105ac0434fea933a43679c571",
+      "src/krakbus/calib/freeze.py": "9c7b4bc131744807b0c7648c46c715489342d39d92c0b1e359759f936583c2ef",
+      "src/krakbus/calib/group_fit.py": "b2ecaf1b780c92a7b022d19de024a37d4f29b68ccc0d58ade92cb25b96ff9b67",
+      "src/krakbus/calib/groups.py": "40b2626f720ad01080490112b8e45020081897a3d7045594b63fc87f03138b8b",
+      "src/krakbus/calib/interaction_fit.py": "001492556e6abdce41bb3b5bbe1a791237147cc9053a8b5eecfc52477d131cc6",
+      "src/krakbus/calib/interaction_report.py": "28bda20beba15d37065844e85981238d92b16f7a15721cd1daed6645cca0c9b7",
+      "src/krakbus/calib/interaction_study.py": "3bf7481e810a915e4ea6837ac6ea05ea1e30b0cd805a8c133c48bf935085ba6d",
+      "src/krakbus/calib/interactions.py": "b93cf79fb47f4a0d9e5f4c79e0e79ee88b818f10b4b0b53e78d02181bcd530e2",
+      "src/krakbus/calib/leave_line_out.py": "3eea03a30e0057d75c9a26d6d3916ff691277da8e39abea6e16e5f9778b5abac",
+      "src/krakbus/calib/loo_metrics.py": "4e2b043dcff71f8f34c47df3714d2fcf218f7a65edd228ca0c69f8f24d456970",
+      "src/krakbus/calib/objective.py": "b226ef6c827926639c69534f9118c7055b0191a431e25f8d4c0cbaa2d82d1a2d",
+      "src/krakbus/calib/prepare.py": "6727648dbe26869ad2e0bb02891dce33b3aaa89cca7ce530fbea576c29e88a9a",
+      "src/krakbus/calib/profiles.py": "83200042ea25eb477815d8edb856148df146813c0a61b4ae4ac8841de3c6b4ab",
+      "src/krakbus/calib/refinement.py": "e3370f63b325e464026fafb34e71bf6f5af82c608e28407a80a9bf63094ad88d",
+      "src/krakbus/calib/registry.py": "d99fd265527674264df4266e584803270440f6293771dbca2c0e1682a1315883",
+      "src/krakbus/calib/route_api.py": "9fb48c231bdfb434686960d7e9f1e260631522aef78f7079b7f8478c8505fd1c",
+      "src/krakbus/calib/route_cli.py": "537fa57045707f4b85ef954710bc7973ab736135ece874b600c5ec96aff61995",
+      "src/krakbus/calib/sensitivity.py": "70ace240c43bc2723833e942458cb27c43cfdb41390eae99b5ab686ddd2430a9",
+      "src/krakbus/calib/sensitivity_design.py": "7e90bcf3fd9c8b594eee3469e481b707d244b6775043c92e982f74d5c8d50a8a",
+      "src/krakbus/calib/sensitivity_stability.py": "610af1de0ef4ec231b773b7f907cb7bf80cfc7485090846a72f19b252c5cb1fb",
+      "src/krakbus/calib/snapshot.py": "d2f842beff99b5a6b46b0e3e53fe483cf48d8250a47f5475780369a35a8252d2",
+      "src/krakbus/calib/sobol.py": "1b005c753a57ced38d36d1479361bf0300a78c11773cb93f400c7fe18e9e462f",
+      "src/krakbus/calib/sobol_report.py": "d5762b44ec1932f7c78c9548e428ebebf02cba529588278f0728f0a4733af830",
+      "src/krakbus/calib/split.py": "f10d2d18b9cedcaf03fbcdb73badcb222c4d4920fddb2a824a388ec5b33f247f",
+      "src/krakbus/calib/stability.py": "e94346c63f12fdacfa6dbe220c25262c52053cd4e7c0d29bd3267fc39fe6658b",
+      "src/krakbus/calib/stability_metrics.py": "68d8274ac7e3a8ba159b9585ad4c89a4ed01b32e87a2968aa17c64c7026a842e",
+      "src/krakbus/calib/summary.py": "c173d27a86427dcae01bf2faa0b1a5c5ad4e4e5cd8521157c9d0fd10c0638fa1",
+      "src/krakbus/calib/validation.py": "b8a267364a8bdfd23a2e998e1dde1eda9457f7c8a92bd19ccef2e4baeaf57000",
+      "src/krakbus/calib/warm_start.py": "e51065d0896e6d4fcd36afd06e0217ab3da2f0ce64f99bf579c4cf63e9b8af14",
+      "src/krakbus/config.py": "ff3b84625e99e641f4517dc1be15b625603d71630bd529aa1192f1d7ac6c1974",
+      "src/krakbus/ingest/__init__.py": "0bb2e9bd0f930728aa97dba2d22d30f0d3429caeb165bc3bc222957625ba6976",
+      "src/krakbus/ingest/geoportal.py": "923f528e618a54f4788b7a02f2fddc03466de4e94a5ca1519d87c514cea5f2f2",
+      "src/krakbus/ingest/gtfs_versions.py": "0c10c6bc802007d703c224381a8b14f48dd1a4020eb86ebd255a051a3d7ad346",
+      "src/krakbus/ingest/lod1.py": "1816a4f47ade4c34e2ee8541f3d777be1ba6c11506fe19f118c84c53ae2d9f71",
+      "src/krakbus/ingest/osm.py": "af5771ec551834ae1bc887d2b653c8bfb1310ba63f7a9029eff9832c9646efea",
+      "src/krakbus/ingest/raw.py": "4e5677090a7011032eb0c909dd474dd3294900e1ceed0462ea8cdfc4acd26d1a",
+      "src/krakbus/journeys/__init__.py": "0c43ffe824909e0aa52e82b37a90e204c6616ee27f5f8df14fd6fe2cb18d1614",
+      "src/krakbus/journeys/cli.py": "f692bd633910aacdab854fdbeae44745d4fe1d25c2b71980f01f95e517b957fb",
+      "src/krakbus/journeys/codec.py": "1c383005690339aa5ac01d296f6df03043203b8f35a07539f1a23089981c65a5",
+      "src/krakbus/journeys/gtfs.py": "3f16212fd875f7a61ddeb6161e8bcaa589de3aa443a7bea14fe85c7dada646b9",
+      "src/krakbus/journeys/inputs.py": "d3b6ee61a4a1a5830c8e663d0cad67c790c16b5ed4fc27a1f92b8fabbac771aa",
+      "src/krakbus/journeys/models.py": "79f3f61f0877a0a4a79cf74010001a5eb615c491c82408a29197526f8c248330",
+      "src/krakbus/journeys/normalize.py": "7a29572ad79a804ce00e748afa2088149ad62b8b1346a4486a911f41e29f8c4b",
+      "src/krakbus/journeys/report.py": "9eb2315d02863eb3fc33b032b74650de8b812a568d551d30bf627488b403a25c",
+      "src/krakbus/journeys/router.py": "c9bd5b9b8216c3305db4d34ef0d41c3257e8fadc7a919a0b522678b389134351",
+      "src/krakbus/journeys/runner.py": "7c5d4f629739b74abdbbfa0614cf9675da0b3429c1bffc54ebb54fe580297eac",
+      "src/krakbus/journeys/walk_audit.py": "15dbe1e25a538beec2654d9fa2cd044ca7e43c77362d22b9155b414e11439125",
+      "src/krakbus/journeys/walking.py": "fc43f5fbcd854f981c9469520d4b656c340e25d96105c410410304a5e82ad0eb",
+      "src/krakbus/logger.py": "73577cab582e1ff9c84cfcce75a4cd0737f07b3dc9bddd2a0e135acc98dae91e",
+      "src/krakbus/observed/__init__.py": "627b04fa33b8eb9a16a31b6dbdc79cf1b59f9dc58f28bd98bbaa96fbf9713128",
+      "src/krakbus/observed/chains.py": "76516dd777991564954a9fed948fe42b442a62aad3713c276eec3c378ebf0438",
+      "src/krakbus/observed/days.py": "1c0681f3a1cf903e85b5d8cd6d70952e3bbc20692cc0cacd4b12b10402425fef",
+      "src/krakbus/observed/events.py": "3e3a2f202c1c7439eca52733a7e1ad742bfb991bc20d03773da597b3d2763feb",
+      "src/krakbus/observed/manifest.py": "5b3dbf636c3c0ff3f05f73eb3bc1a3f3624507d39936fe8b0cd6e9754631abec",
+      "src/krakbus/observed/pipeline.py": "03e3983a1fca239b3426771b0079b227e162ec36eb55bbffee56088aee4a40de",
+      "src/krakbus/observed/quality.py": "95ca84c19aaa22d52b8e3c6ad5d6fee2ad6ece12b8883676154161ad16e4a311",
+      "src/krakbus/observed/routes.py": "0668dd09fa9455181808a8c6cabde00fbb11c0d873cc5bede49760308df9a394",
+      "src/krakbus/observed/split.py": "8d5312c156f33f244a1bed00ec9afa4e545ed4f431a36732b7903b62b539dfc3",
+      "src/krakbus/observed/store.py": "8fa0dd082d2348ec44cc4bbd27cdc02aca645026527889e4576ea55a7bef44f1",
+      "src/krakbus/observed/wrong_day.py": "4cabd3901795b4b4c03362934872399f0f955b607b4fba3921a07e57a4710a20",
+      "src/krakbus/scenarios/__init__.py": "96603c590ed1f8a9cb736971324e244d31902290fd32f81a27895afa2d38d268",
+      "src/krakbus/scenarios/bunching_metrics.py": "572294195948462d8ad4008125f8ef16b8a82a7df0c84beb45dd2c9b7d5564c1",
+      "src/krakbus/scenarios/bunching_report.py": "c8f32e0420ec01bf2dc82ac8f51d54b1ba8638e8785bbc54a1c235850ea6d6d8",
+      "src/krakbus/scenarios/bunching_runner.py": "ed602fe0aeca7ee5d5388d1c1d985c3a83d9e2179bf3f7c0d8a96f0b9e209add",
+      "src/krakbus/scenarios/cascade_core.py": "4892333ac832b9c82cfa3c8e9ac7b98b9abd252f28a1259bf4d35b9d4f239a5e",
+      "src/krakbus/scenarios/cascade_report.py": "0e84ea98decea509b6e4bd069063edef3a982af658ad9ee5fef67d15ee649c18",
+      "src/krakbus/scenarios/cascade_runner.py": "65b2c4eec1cb6467e7da7cddf61401ab8a61fbd491877d3bdc6967580a2e3870",
+      "src/krakbus/scenarios/cascade_stats.py": "6dc34fd57ec555aa78551837782bee86bbbc2eb16950b7923e30a2c6bbe509b3",
+      "src/krakbus/scenarios/chronology_baseline.py": "b544dbc7e23f0a54f42a44e2d60973cf562c2faeb2ae7bac06987748260981fc",
+      "src/krakbus/scenarios/cli.py": "17bfbb03f029ce949cce736cbbdddb64b1bef7a9d35e4037edddf28ab8b37ae3",
+      "src/krakbus/scenarios/fixed_grid.py": "ffdbca3436e223f850e8e0d119d4ef2f2f36ef0d44bb09da262bdf67335d504d",
+      "src/krakbus/scenarios/fixed_source.py": "346407a65dba8e03c3c70a556ccb25ad693ff5e21fd2564e1b830324b92d3779",
+      "src/krakbus/scenarios/fixed_source_runner.py": "6f34c5b13c309cebdf066e5176f9e21c5b552b8f48db7a15378d1fe7b5a41eae",
+      "src/krakbus/scenarios/frequency.py": "45176595262ec0ee49f3cfa86d1b0546c385dbf05d3bf1ec3e87a77ec8aefe4b",
+      "src/krakbus/scenarios/frequency_blocks.py": "8f8937ad5dd848ae36f5371f73d446d43ecc0ad4542e3e96431a08fedeaa8a31",
+      "src/krakbus/scenarios/frequency_noise.py": "7e4c4e248bd81b917409c44b405274461530bbf78f1bd8064177250829814fe6",
+      "src/krakbus/scenarios/frequency_report.py": "06b3ad66ba1cfdb5ea4ed245b72afd273d98de02545696540833d499f56876fb",
+      "src/krakbus/scenarios/frozen_inputs.py": "6ea425f585974744c6af22605fc6c1a18f4fb9c3edd8ef0ce0ad6084fb1774ae",
+      "src/krakbus/scenarios/full_fixed_report.py": "1f6a5d38ba7d642e6c51ae8ec9a6eac4697da2435f2c173bf48bb05194ef5aba",
+      "src/krakbus/scenarios/full_fixed_runner.py": "c2382abecb6340d1dc0eb50c255ccc70ff75775d8c2ef4835eba0d4cdec466fd",
+      "src/krakbus/scenarios/inputs.py": "94074f27478c94bb578b1457d09d5743f1fa41d292c8b43d90c0d1aa41f119c0",
+      "src/krakbus/scenarios/interventions.py": "2d611d4f72e3cdf347e7518d3530ab312f81155bcaac13431bfcedbb7323401f",
+      "src/krakbus/scenarios/metrics.py": "e8e33d628b3e2c07a6405d57b2f8be512c5dffbbc84d92265a4b66a2d243a968",
+      "src/krakbus/scenarios/new_line_audit.py": "a76622c9eb605dad0e239e8f16a7af68c5d2046367ded4b74a62b280ff9eb91f",
+      "src/krakbus/scenarios/new_line_budget.py": "ceb72f9e198cee6f26e190e32586a4b55ed7a3d07d864412fe6ff75ef2cb6a19",
+      "src/krakbus/scenarios/new_line_metrics.py": "2332076ba6384483281e605d1fee576355f2a35a4ffd2b29fab951f99842e5bf",
+      "src/krakbus/scenarios/new_line_noise.py": "59ff79380bbb1dddf9c10cd0435da61e8e21d9410ab2c5c25c450ff6a51cbf52",
+      "src/krakbus/scenarios/new_line_profiles.py": "830ae6dca3758b2868de35275e9fd326ef6865d30035221566eb381589c2119b",
+      "src/krakbus/scenarios/new_line_report.py": "2d76e80bad719fb4ace41a4363e474f08441d42469222eab1421dbc9f24afccb",
+      "src/krakbus/scenarios/new_line_runner.py": "daa1a47aaf3d816fd8137483bf06d80ab5e987580c3c4c7f7fadda953676e9fb",
+      "src/krakbus/scenarios/new_line_schedule.py": "2302f6549fd91bb2eaa048e357599746e01a24d2beea22624349e9e446d6c22c",
+      "src/krakbus/scenarios/operational_metrics.py": "886f5d7dde9048492331d1fcb20ea24dfd12f93e87ad60243fb0f50c59e03b05",
+      "src/krakbus/scenarios/operational_report.py": "127d7a957ae04bc558b2fa3e7dce48e1d72fdb15a68d4daf7a7b7f317f35c4de",
+      "src/krakbus/scenarios/priority.py": "43c6a092ff90fe496b52d7b868ef5f709ff16a4d5fd002c55dfaa3bad51646eb",
+      "src/krakbus/scenarios/protocol.py": "3a08c1a1e6ab1bd0bca1cd3447349e5de2620d3d0de5e68fb49a5c20852d6a0e",
+      "src/krakbus/scenarios/report.py": "0bbc8391ad058802e45a46b3494a1753373846f3b89bce5758ce722cf14ee87e",
+      "src/krakbus/scenarios/reserve_audit.py": "3a48a5228893968996e3b229a7843720a73c6203e2ed81a5a7bdf490c27b101f",
+      "src/krakbus/scenarios/reserve_schedule.py": "0fbbb96c907a8af8e220cc082eefb4deaa2daf1ef8f7d8c1aea6baa95d12b306",
+      "src/krakbus/scenarios/reserve_smoke.py": "13a6b1a3338bc862bc35c6d981e737db7d3dc46c01f1c085772d9ec9060da02b",
+      "src/krakbus/scenarios/runner.py": "d1104a59af7ad71b29dd19b0c82f4eecf988440bff613ba619481631957e21ca",
+      "src/krakbus/scenarios/shock_metrics.py": "62760ef8c7ec196c183a39b86074db6c64a2b452644dea464bdb77d30dfe23b0",
+      "src/krakbus/scenarios/shock_report.py": "17faafd695d9f2d5e6bcf8d6de56e1cd0d32d5c5a0683dfc98e756d176c7da61",
+      "src/krakbus/scenarios/shocks.py": "737c4c7ad17e5968c60c55a81b2c65f48fd24dcb9673541f9103ec0e2669360c",
+      "src/krakbus/scenarios/threshold_inputs.py": "1eaf81e1aa71c0e4cd367fe2c99b551e2917a03fd9d2a56f579ac566bc390707",
+      "src/krakbus/scenarios/threshold_metrics.py": "21be1c0450c0c03b2941c82c9de3b5686ed1a3bfe1ae048c9afe9e475617f32d",
+      "src/krakbus/scenarios/threshold_report.py": "5e9ccfc4654619ce07cd280c4a1db45421a1796cfd3b8ecd1cc98a028ba2b0df",
+      "src/krakbus/scenarios/threshold_runner.py": "d54c5cc320b7e6c0956895e662d46a36ff1412a91ca414c5f48483349a21ca20",
+      "src/krakbus/scenarios/uncertainty.py": "2c4f68949e9c22fb0a19023c3be389086c576b9b841b5eda226150067ed188c3",
+      "src/krakbus/sim/__init__.py": "f053f557b52e3c03f89db39546356a5171b8f4ac1d6e69b3e3904f6a82006cf3",
+      "src/krakbus/sim/boundary.py": "d300558ad94f7552fb3ed55b3a5ba4c13ecc9fd302f700efa25449c4cc014a64",
+      "src/krakbus/sim/chronological.py": "64e131c728d90a8b1dffc45ee6c32bafdbe466ba51eb1fcb977167263366a74c",
+      "src/krakbus/sim/chronological_interactions.py": "9fe2c5a47af12145b1d3118c126d460384f6742eccd49363e09a5b32fc5a21c1",
+      "src/krakbus/sim/engine.py": "d563506d3460d0fad5e35abeb9a99f8aba3c5cc30594cba705af3ca634c2ecdd",
+      "src/krakbus/sim/fast.py": "11905fb4191634bc2d2f1dc9544f3ea3cc759dad40b2ff83230a9994a054fe56",
+      "src/krakbus/sim/holding.py": "1bbb4be88646e5388913a5e25c451e2bb3e0b2bbe5fcfb5b001584d8603ca544",
+      "src/krakbus/sim/interactions.py": "bc4e030cf6d70979c8478e1823f0f662a3c33820e6df6f8924a249e29cb33663",
+      "src/krakbus/sim/model.py": "b7d3d2b1554d8eb8b89110e076b95be5d67262ad4289e42ce4c665fb8492aef6",
+      "src/krakbus/sim/network.py": "d441e9d7f7a6daa2502e13328c515f253d97fc14617c3f07b56b5da07818e138",
+      "src/krakbus/sim/noise.py": "ccdc0d903c029b6f90d4ba9dd51b9540e5a065e00a9dcd87e87cbf1e29e5948d",
+      "src/krakbus/sim/operational.py": "3c3ab359591ee09373e4505faa38fcf96fbe031d9898d2506e02aa5f6a8232c0",
+      "src/krakbus/sim/params.py": "cb4035b983bb1999bfb5e46c68e6c6c250fdf9d71982960d0d9393a7da41c823",
+      "src/krakbus/sim/run.py": "dbd744ae669e9488087bcf06ec07d797a271d96eb14306350b4fa5b6f8b947e7",
+      "src/krakbus/validation/__init__.py": "21a7a7a1bdc73b335fcdcc444d6d91e7df58e4df410190568edcdef7678b8e92",
+      "src/krakbus/validation/ablations.py": "0a67c4c7af8ed3958dade1efc858f230523cab9bed71cec2814e3582aeae0874",
+      "src/krakbus/validation/artifacts.py": "8646929e9f50812476790c037f3dae5b5618c65873f7ef8dbb966c74d50d94fa",
+      "src/krakbus/validation/baselines.py": "f4f829c63e3b096024226a4c9bfe1f865fdb76e56751840ab21904a6f3b5af98",
+      "src/krakbus/validation/blocks.py": "871c226660f568283e297d477a97039dea984d76c0523de16b4b07a778e4f18e",
+      "src/krakbus/validation/city.py": "35fd08b74771e9e75c2fc88492ef35769217ee62bc904f81af15df677689616c",
+      "src/krakbus/validation/cli.py": "397d8a89f5bda758f3d7ea120db74bf4bab91978961d4692f202d6848a30b07a",
+      "src/krakbus/validation/final_freeze.py": "8b6be7e1e81a8cdde574760d2b7858992829b93e8a256764585cde1e16017e98",
+      "src/krakbus/validation/inputs.py": "17ec1d76906b771b1f16f2de6af00ba4000b39dd18ba7b34620d6073e60b6e54",
+      "src/krakbus/validation/interaction_variants.py": "c5434d5c0eea6239dba1366ffb2cdc9aafa16ab69b3628b188f1c370f51a9e14",
+      "src/krakbus/validation/latex_export.py": "db777d227eb6feb83a5dcfd13fe67c8bddc8762ac199f617da0273d2d5ba3041",
+      "src/krakbus/validation/loops.py": "6b008e096973de84264ee6ab1773fa22a57a47d2a1b9a6202c761deafa016bc6",
+      "src/krakbus/validation/metrics.py": "cd1d7ed28803cbc680d925feace53518bf902ebcdfb0140e6777ad3f6ed6fe39",
+      "src/krakbus/validation/predict.py": "12ce36b153d00fe94f0ed800d1d207fd8c136e800658f0cfd1f3666e5957481e",
+      "src/krakbus/validation/profile.py": "6514f0c3a48e42af35a7d43231e3662cc8fa22d83e326a17f58f5669b2a9f9a0",
+      "src/krakbus/validation/protocol.py": "f2c497bbb85dfeab927bc5ea758090fdf846290a75d4260691b2784f1cad34fc",
+      "src/krakbus/validation/queue.py": "f826fee4ac06389aacc94b9e68dbb1d01719bf3dd99002c6d183801aa1c2c18a",
+      "src/krakbus/validation/refresh.py": "524388b51bae4a69a45f62232f62bb0004fc3ff11b81a2cede564d96db3678e3",
+      "src/krakbus/validation/report.py": "52ca31655f65232f58994e93e55dd2fd07b60604f39cbec3605dd55ec8f719dc",
+      "src/krakbus/validation/report_loops.py": "abf5225bd0c85020853c61e18d210768ec235a8a11bdfab3787268f97cdfe0ba",
+      "src/krakbus/validation/report_map.py": "afe156ff19577b6bb6a419b67cc9de0ff041fa12d1b7a9304e5d49e2c395951d",
+      "src/krakbus/validation/report_marey.py": "a9a48999314a0d1f9f8dc9154ea698be93692bf46d5369ce1a7c19514a84db88",
+      "src/krakbus/validation/rescore.py": "bf291ffa7115011d73d2c70fc88f98abbcdd231ca89a701578596c7b670c4f95",
+      "src/krakbus/validation/scaleout.py": "c1816cade3524c7f69ca69189ff6df485b10d74b628bf647dff5d55b3068d817",
+      "src/krakbus/validation/scaleout_run.py": "fb8d2bffa7b0b46e32073d09f2c9e33a8a701ba2c2f6c52e0bca24b75cf8a62f",
+      "src/krakbus/validation/scaleout_snapshot.py": "2b22b47809ffb3dc73e5fb7ef21c56c3555c479890c52e5e426d46e3298ed2e1",
+      "src/krakbus/validation/shared.py": "46677a9ac30922b042909f54799bae2fd1352e2d340b997da99288dcf7a7d7eb",
+      "src/krakbus/validation/uncertainty.py": "a93300dc41788973d5be38853dcfe0d01c83b7c151f37c198e362c936f99a271",
+      "src/krakbus/viz/__init__.py": "04e14c5c588e754449d48f38391ac30c8292ece402747b400f5eb4961ea049b5",
+      "src/krakbus/viz/buildings_ground.py": "40026f4fe56167689c30a7a367d18b25a225b5164093d1b53515139ad9fc6f07",
+      "src/krakbus/viz/city/__init__.py": "8d02e19912d46da036dc5b34831a30d84cfe1e3602da1fd39feaa2cbb867a4a6",
+      "src/krakbus/viz/city/boundary.py": "668b39196b02603858a4c68b323196dd8d4ac5b857a66b3972a0aa8869a73a28",
+      "src/krakbus/viz/city/bridges.py": "71d09adc8bd55236b83817d50325e28c2f729c4ae4ea8a1786d576c3e44d7a84",
+      "src/krakbus/viz/city/bundle.py": "20e87dc397c28a432cfd21d512c7029a989fe2edb62da25f4b170bd0a411f04a",
+      "src/krakbus/viz/city/cli.py": "4d9f0ff363a829f186b49930aac4af2ca3c9e99e84d98d72321e45ab6dd39627",
+      "src/krakbus/viz/city/corridor.py": "8091ca8d9ce22678c3dd37cdd4508123e88f25391941fadfe9f958f75ca2cb8d",
+      "src/krakbus/viz/city/layers.py": "55974e9f42e0ffba80edc31db63c6acfba396878ce049ae1abcad785b42369ca",
+      "src/krakbus/viz/city/model.py": "20a090ee8e294ab6170067e9e36a405ce17f7659c361f7ecdbef1b31954b9881",
+      "src/krakbus/viz/city/overview.py": "a9c2e50c1dc1f6a430c746c9e93a7643cf2f77ee32dbd3b960da32a165cdb67a",
+      "src/krakbus/viz/city/rasters.py": "5b127c6e608867e6081fdd2078528f497ab00350923ef5db0d0ace0e5f812952",
+      "src/krakbus/viz/des_replay.py": "7ba26e23575b3abc09523e0f2a54b049c11c9de2cc516c294f13d311b6990a18",
+      "src/krakbus/viz/export_buildings.py": "203fbcef861b470d7ec691d202a68bd72f92db24db10c70e9d403c8d34a62743",
+      "src/krakbus/viz/export_network.py": "2535304fa28a5754868106b4fd0a5278c73658432f862fd3fd6212c24bba9d43",
+      "src/krakbus/viz/export_osm.py": "43a721f95a93e801dadcd70fa1fc2b7c0ae0b4cfd52aea0285402d6fa97a56b3",
+      "src/krakbus/viz/export_terrain.py": "d498974d9696c25432d98a90fac81169dbc03e871f323432c65b68b19bedd4db",
+      "src/krakbus/viz/export_unity.py": "f4c6b73e588f5d09955ceb0a6b56f0e3a7fce931dc29f0b4986611653208f66f",
+      "src/krakbus/viz/geo.py": "11e4a1d5d17aec50468cebcaed9ea5e37c5b40616ccbc22f4e9fd4f9b38009d5",
+      "src/krakbus/viz/layers.py": "c1d8714951937ce7aa34fccc80051e17f6aeac28f3f7b25a97077c0508df0c1a",
+      "src/krakbus/viz/marey.py": "ec89f2050a5dd58058b31bfea3163acbe63286a8b85df53421e99d603e9e3615",
+      "src/krakbus/viz/msip.py": "9a14cac66f1741197e902051ae72e79f1ac0fa25f286eb1de82cc8c001b8dc35",
+      "src/krakbus/viz/osm_layers.py": "6f1b0a46a87ffae7002bcd7f38b09b669b8db206ca2481a742f1d8c0235de52f",
+      "src/krakbus/viz/polyline.py": "72b8a8b33cce473dbdc483b1faa172bab0f2af9540ecb647a4bef234fb0e2636",
+      "src/krakbus/viz/scenario_demo.py": "2ddf54134a5855c3e4a13920c14c1c389a988267ad6838b19ccbd6dc1aaf999f",
+      "src/krakbus/viz/stop_equipment.py": "eec7103d2813848ae73fffc3f899a56cc39f1225159c4117e7114d0988ce1d71",
+      "src/viz/export_unity.py": "5874dceae57f4590df9a2d7d5dbdc7657e2e2a37b48b3dc4cf90892455d76767"
+    },
+    "cohort_snapshot_sha256": "cde00c216c2e8ae4c31a95855c6b8b1ae385a66459a46fded99622809f3ffa80",
+    "config": {
+      "calibration": {
+        "batch": {
+          "default_trials": 64,
+          "min_observed_events": 200,
+          "sampler_seed": 1417,
+          "workers": 3
+        },
+        "corridor": {
+          "default_trials": 128,
+          "global_bounds": {
+            "day_effect_sd_s": {
+              "high": 6.0,
+              "low": 0.0
+            },
+            "u.rho": {
+              "high": 0.95,
+              "low": 0.0
+            },
+            "u.sigma_s": {
+              "high": 40.0,
+              "low": 0.0
+            }
+          },
+          "routes": [
+            "179",
+            "169",
+            "174",
+            "173",
+            "144",
+            "124"
+          ],
+          "sampler_seed": 40101
+        },
+        "expanded": {
+          "default_trials": 128,
+          "late_window": 32,
+          "sampler_seeds": [
+            1017,
+            1018
+          ],
+          "trial_budgets": [
+            64,
+            128
+          ]
+        },
+        "final_route_restart_seeds": [
+          40301,
+          40302
+        ],
+        "fit": {
+          "bootstrap_min_valid_fraction": 0.8,
+          "bootstrap_replicates": 100,
+          "bootstrap_seed": 421,
+          "bounds": {
+            "drift.poza": {
+              "high": 12.0,
+              "low": -12.0
+            },
+            "drift.szczyt_pop": {
+              "high": 12.0,
+              "low": -12.0
+            },
+            "drift.szczyt_rano": {
+              "high": 12.0,
+              "low": -12.0
+            },
+            "eta.df": {
+              "high": 15.0,
+              "log": true,
+              "low": 5.0
+            },
+            "eta.scale_s": {
+              "high": 80.0,
+              "log": true,
+              "low": 1.0
+            },
+            "loop.delta_mean_s": {
+              "high": 120.0,
+              "low": -120.0
+            },
+            "loop.delta_sd_s": {
+              "high": 120.0,
+              "low": 0.0
+            },
+            "loop.l_min_s": {
+              "high": 300.0,
+              "low": 0.0
+            }
+          },
+          "default_trials": 20,
+          "family_weights": {
+            "chain": 1.0,
+            "loop": 1.0,
+            "segment": 1.0,
+            "u": 1.0
+          },
+          "sampler_seed": 179,
+          "scale_floors": {
+            "correlation": 0.05,
+            "fraction": 0.05,
+            "s": 5.0
+          },
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "startup_trials": 10
+        },
+        "groups": {
+          "default_trials": 96,
+          "evaluation_seeds": [
+            404,
+            505,
+            606
+          ],
+          "sampler_seeds": [
+            40201,
+            40202
+          ],
+          "workers": 2
+        },
+        "interaction_fit": {
+          "blocking_gains": [
+            0.0,
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "clearance_window_s": 20.0,
+          "default_trials": 16,
+          "evaluation_seeds": [
+            404,
+            505,
+            606
+          ],
+          "gamma_bounds": {
+            "high": 0.1,
+            "low": 0.0
+          },
+          "material_improvement_fraction": 0.02,
+          "sampler_seeds": [
+            1117,
+            1118
+          ],
+          "startup_trials": 5,
+          "workers": 4
+        },
+        "interactions": {
+          "blocking_gap_s": 30,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 941,
+          "control_gap_max_s": 600,
+          "control_gap_min_s": 120,
+          "dwell_max_s": 900,
+          "error_clip_s": 900,
+          "excluded_routes": [
+            "194",
+            "494",
+            "139",
+            "138",
+            "123",
+            "704"
+          ],
+          "headway_max_s": 3600,
+          "min_group_n": 3,
+          "min_rows": 200,
+          "schedule_max_s": 3600,
+          "schedule_min_s": 180,
+          "short_headway_s": 120,
+          "window_s": 7200
+        },
+        "leave_line_out": {
+          "error_clip_s": 900,
+          "headway_max_s": 3600,
+          "headway_min_s": 180,
+          "min_bin_n": 10,
+          "position_bins": 5,
+          "seeds": [
+            1501,
+            1502,
+            1503
+          ]
+        },
+        "min_n": 10,
+        "ontime_tolerance_s": 60,
+        "profiles": {
+          "boundary_fraction": 0.05,
+          "late_improvement_tol": 0.02,
+          "late_window": 12,
+          "restart_seeds": [
+            817,
+            818
+          ],
+          "trials": 48,
+          "workers": 3
+        },
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9,
+          0.95
+        ],
+        "queue": {
+          "memory_fraction": 0.7,
+          "memory_per_job_gib": 2.8,
+          "route_jobs": "auto"
+        },
+        "refinement": {
+          "default_trials": 96,
+          "late_window": 24,
+          "sampler_seeds": [
+            617,
+            618
+          ],
+          "trial_budgets": [
+            48,
+            96
+          ]
+        },
+        "reserve_bins_s": [
+          0,
+          600,
+          1200,
+          2400
+        ],
+        "retry": {
+          "default_trials": 48,
+          "free_parameters": [
+            "drift.poza",
+            "drift.szczyt_rano",
+            "drift.szczyt_pop",
+            "eta.scale_s",
+            "loop.l_min_s"
+          ],
+          "min_shared_segments": 3,
+          "sampler_seed": 1517
+        },
+        "sensitivity": {
+          "bootstrap_resamples": 1000,
+          "bootstrap_seed": 732,
+          "confidence": 0.95,
+          "design_seed": 731,
+          "levels": 4,
+          "local_radius_fraction": 0.1,
+          "nondegenerate_delta_sd_floor_s": 0.001,
+          "trajectories": 8,
+          "workers": 3
+        },
+        "sensitivity_stability": {
+          "top_k": 10
+        },
+        "sobol": {
+          "base_samples": 128,
+          "bootstrap_resamples": 1000,
+          "bootstrap_seed": 952,
+          "confidence": 0.95,
+          "design_seed": 951,
+          "mandatory": [
+            "u.rho",
+            "day_effect_sd_s"
+          ],
+          "top_k": 6,
+          "workers": 6
+        },
+        "stability": {
+          "boundary_fraction": 0.05,
+          "evaluation_seeds": [
+            404,
+            505,
+            606
+          ],
+          "global_parameter_span_tol": 0.2,
+          "late_improvement_tol": 0.02,
+          "late_window": 16,
+          "sampler_seeds": [
+            517,
+            518,
+            519
+          ],
+          "score_spread_tol": 0.1,
+          "trial_budgets": [
+            32,
+            64
+          ]
+        },
+        "u_min_pairs": 5,
+        "validation_routes": [
+          "194",
+          "494",
+          "139",
+          "138",
+          "123",
+          "704"
+        ]
+      },
+      "chains": {
+        "l_min_s": 60
+      },
+      "data": {
+        "processed_dir": "data/processed/final-v1/observations",
+        "raw_dir": "data/processed/final-v1/raw-inputs",
+        "timezone": "Europe/Warsaw"
+      },
+      "days": {
+        "logger_gap_s": 120,
+        "max_gap_min": 30,
+        "min_events": 500,
+        "night_end_hour": 4,
+        "service_hours": [
+          5,
+          23
+        ],
+        "special_days_file": "data/processed/final-v1/raw-inputs/configuration/special_days.yaml",
+        "split_file": null,
+        "valid_fraction": 0.34
+      },
+      "events": {
+        "episode_gap_s": 600,
+        "outlier_s": 1800,
+        "unc_ok_s": 30,
+        "wrong_day_min_s": 43200
+      },
+      "geoportal": {
+        "attempts": 3,
+        "layers": {
+          "nmt": {
+            "coverage": "DTM_PL-EVRF2007-NH",
+            "endpoint": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModel",
+            "format": "image/x-aaigrid",
+            "resolution_m": 1,
+            "vertical_crs": "PL-EVRF2007-NH"
+          },
+          "ortho": {
+            "coverage": "Orthoimagery_StandardResolution",
+            "endpoint": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WCS/StandardResolution",
+            "format": "GEOTIFF",
+            "resolution_m": 0.5
+          }
+        },
+        "max_response_bytes": 67108864,
+        "max_tile_pixels": 4000000,
+        "max_tiles": 100,
+        "output_dir": "data/geoportal/rasters",
+        "retry_delay_s": 1,
+        "tile_size_m": 500,
+        "timeout_s": 45
+      },
+      "journeys": {
+        "budget_tolerance": 0.05,
+        "equal_time_tolerance_s": 1,
+        "expected_days": [
+          "2026-10-06",
+          "2026-10-08",
+          "2026-10-14"
+        ],
+        "limits": {
+          "access_limit_m": 1000,
+          "egress_limit_m": 1000,
+          "horizon_s": 7200,
+          "initial_buffer_s": 30,
+          "max_transfers": 2,
+          "total_walk_m": 2000,
+          "transfer_buffer_s": 60,
+          "transfer_limit_m": 600,
+          "walking_speed_m_s": 1.3
+        },
+        "primary_headway_s": 900,
+        "s6_plans_sha256": "75c34c9d8f638be0a999ced5b14c1649899a6e3e82f80cb89e63a91f346a9e44",
+        "s6_run_sha256": "f268192dc236401275117a39b6bff73c0cbad3ad7ad07f566cbd5e110e524b21",
+        "step_s": 300,
+        "window_s": [
+          25200,
+          68400
+        ]
+      },
+      "scenarios": {
+        "bootstrap_resamples": 1000,
+        "bootstrap_seed": 1421,
+        "bunching": {
+          "base_seed": 3501,
+          "bin_s": 7200,
+          "bootstrap_seed": 3521,
+          "bunching_fraction": 0.25,
+          "demo_gammas": [
+            0.0,
+            0.01,
+            0.05
+          ],
+          "demo_window_s": [
+            25200,
+            28800
+          ],
+          "dense_route": "179",
+          "gammas": [
+            0.0,
+            0.001,
+            0.01,
+            0.05,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "m3_gamma_high": 0.1,
+          "max_delay_s": 86400.0,
+          "min_events": 5,
+          "min_travel_s": 1.0,
+          "replications": 30,
+          "routes": [
+            "124",
+            "144",
+            "169",
+            "173",
+            "174",
+            "179"
+          ],
+          "scopes": [
+            "route",
+            "stop"
+          ],
+          "smoke_replications": 1,
+          "window_s": [
+            25200,
+            68400
+          ]
+        },
+        "cascades": {
+          "amplitude_s": 300.0,
+          "bootstrap_seed": 3421,
+          "factors": [
+            0.25,
+            1.0,
+            2.0
+          ],
+          "primary_threshold_s": 30,
+          "replications": 30,
+          "smoke_replications": 1,
+          "smoke_sources_per_day": 10,
+          "source_seeds": {
+            "city_active_per_day": 3401,
+            "network27": 3402
+          },
+          "source_window_s": [
+            25200,
+            68400
+          ],
+          "sources_per_day": 100,
+          "tail_bootstrap_valid_fraction": 0.95,
+          "tail_min_cases": 50,
+          "tail_min_size": 5,
+          "tail_min_sources": 20,
+          "thresholds_s": [
+            10,
+            30,
+            60
+          ]
+        },
+        "confidence": 0.95,
+        "metrics": {
+          "analysis_end_s": 82800,
+          "analysis_start_s": 18000,
+          "max_headway_s": 3600,
+          "min_headway_s": 180,
+          "min_n": 10,
+          "position_bins": 10,
+          "window_s": 7200
+        },
+        "new_line": {
+          "base_seed": 7501,
+          "bin_s": 7200,
+          "bootstrap_seed": 7521,
+          "budget_tolerance": 0.05,
+          "gamma": 0.0,
+          "headways_s": [
+            900,
+            600,
+            1200
+          ],
+          "min_travel_s": 1.0,
+          "min_turnaround_s": 360.0,
+          "model_bundles": [
+            "frequent",
+            "139",
+            "124"
+          ],
+          "replications": 30,
+          "smoke_replications": 1,
+          "strengthening_every": [
+            null,
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            12
+          ],
+          "window_s": [
+            25200,
+            68400
+          ]
+        }
+      },
+      "unity_buildings": {
+        "base_margin_m": 0.2,
+        "dataset": "Modele 3D budynkow LoD1 2024, powiat Krakow (1261)",
+        "output_dir": "unity/Assets/StreamingAssets/data/buildings_179",
+        "rendering": {
+          "hysteresis_ratio": 0.8,
+          "shadow_screen_height": 0.18,
+          "update_interval_s": 0.1,
+          "visibility_screen_height": 0.025
+        },
+        "terrain_manifest": "unity/Assets/StreamingAssets/data/terrain_179/terrain.json",
+        "tile_size_m": 250,
+        "url": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/12/1261.zip",
+        "zip_path": "data/geoportal/LoD1_Krakow_2024/1261.zip",
+        "zip_sha256": null
+      },
+      "unity_city": {
+        "corridor_margin_m": 300,
+        "download_workers": 4,
+        "height_origin_m": 200.0,
+        "levels": [
+          {
+            "grid_size": 257,
+            "texture_size": 1024
+          },
+          {
+            "grid_size": 129,
+            "texture_size": 512
+          },
+          {
+            "grid_size": 65,
+            "texture_size": 256
+          },
+          {
+            "grid_size": 33,
+            "texture_size": 128
+          }
+        ],
+        "output_dir": "unity/Assets/StreamingAssets/data/city_krakow",
+        "overview_texture_size": 256,
+        "runtime": {
+          "build_budget_ms": 4,
+          "camera_settle_s": 0.2,
+          "detail_tile_limit": 32,
+          "geometry_budget_mib": 256,
+          "hysteresis": 0.15,
+          "lod_pixels": [
+            512,
+            256,
+            128
+          ],
+          "texture_budget_mib": 256
+        },
+        "snapshot_dir": "data/osm/city",
+        "source_attempts": 3,
+        "source_dir": "data/geoportal/city",
+        "source_margin_m": 16,
+        "source_resolution_m": {
+          "nmt": 2,
+          "ortho": 1
+        },
+        "source_timeout_s": 120,
+        "tile_size_m": 1000
+      },
+      "unity_osm": {
+        "casing_m": 0.75,
+        "lane_width_m": 3.0,
+        "output_dir": "unity/Assets/StreamingAssets/data/osm_179",
+        "pbf_path": "data/osm/malopolskie-latest.osm.pbf",
+        "pbf_sha256": null,
+        "pbf_url": "https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf",
+        "snapshot_dir": "data/osm/179_muzeum",
+        "terrain_manifest": "unity/Assets/StreamingAssets/data/terrain_179/terrain.json",
+        "tile_size_m": 250,
+        "widths_m": {
+          "cycleway": 2.2,
+          "footway": 2.2,
+          "living_street": 5,
+          "path": 1.6,
+          "pedestrian": 4,
+          "platform": 3,
+          "primary": 14,
+          "primary_link": 7,
+          "residential": 6,
+          "secondary": 11,
+          "secondary_link": 7,
+          "service": 4,
+          "steps": 2.2,
+          "tertiary": 9,
+          "tertiary_link": 6,
+          "unclassified": 6
+        }
+      },
+      "unity_replay": {
+        "geometry_tolerance_m": 100,
+        "step_s": 5
+      },
+      "unity_stop_equipment": {
+        "match_max_distance_m": 5.0
+      },
+      "unity_terrain": {
+        "bbox": [
+          565800,
+          243600,
+          566800,
+          244600
+        ],
+        "grid_size": 257,
+        "height_origin_m": 200.0,
+        "input_dir": "data/geoportal/rasters/179_muzeum",
+        "output_dir": "unity/Assets/StreamingAssets/data/terrain_179",
+        "texture_size": 2048
+      },
+      "validation": {
+        "block_min_windows": 5,
+        "bootstrap_resamples": 1000,
+        "bootstrap_seed": 1421,
+        "calibration_days": [
+          "2026-10-05",
+          "2026-10-06",
+          "2026-10-07",
+          "2026-10-08",
+          "2026-10-09",
+          "2026-10-10",
+          "2026-10-11",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-17",
+          "2026-10-18",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-22",
+          "2026-10-24"
+        ],
+        "cohorts": {
+          "out_of_time": [],
+          "special": [],
+          "valid": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06"
+          ],
+          "weekend": []
+        },
+        "confidence": 0.95,
+        "control_frequency_tolerance": 0.2,
+        "controls_per_pair": 5,
+        "coverage_target": 0.5,
+        "excluded_routes": [
+          "123",
+          "138",
+          "139",
+          "194",
+          "494",
+          "704"
+        ],
+        "min_n": 10,
+        "min_training_n": 30,
+        "model_mode": "temporal_route",
+        "routes": [
+          "179",
+          "169",
+          "174",
+          "173",
+          "144",
+          "124"
+        ],
+        "schema_version": 1,
+        "seeds": [
+          404,
+          505,
+          606,
+          707,
+          808,
+          909,
+          1010,
+          1111,
+          1212,
+          1313
+        ],
+        "shared_pairs_limit": 10,
+        "variants": [
+          "m3",
+          "schedule",
+          "ar",
+          "empirical",
+          "no_chains",
+          "no_u",
+          "no_day_effect",
+          "no_cross_route_blocks",
+          "no_interactions",
+          "m3_known_day"
+        ],
+        "window_s": 7200,
+        "workers": 3
+      }
+    },
+    "coverage": {
+      "ambiguous_trips": 1278,
+      "chains_rejected": 51444,
+      "days": 19,
+      "loops": 91122,
+      "segments": 2024414
+    },
+    "fingerprints": {
+      "2026-10-05": {
+        "chains": "ff5341642e85fdaf9bbd2426f1f1be6818451e07e9c66c4745f9e6bbb6e2917c",
+        "events": "6fcca50b096bed1cb00dd27b10a64c2213fe5a26e4f87188776ad32cfe060a0d",
+        "pipeline": "013f351706f28d11"
+      },
+      "2026-10-06": {
+        "chains": "dbd2121a0332f22d44e099710753b23351c58e5d3ead1e093cf30d424cc40aff",
+        "events": "84711336b2f5dde86f30a40de39782cfe8897e816fc6743bc54832cd321da6a5",
+        "pipeline": "cdbccc695e388128"
+      },
+      "2026-10-07": {
+        "chains": "503d08d8e71a58060af579e4766cfbb98c88642a752d960d453d8b36362ad81a",
+        "events": "1a418aa8d24049ffa216b5f245e22d70085a1d3d7455c06a57072ac1079588bf",
+        "pipeline": "e7089613522613eb"
+      },
+      "2026-10-08": {
+        "chains": "b664f3208134d69ae13e548dee943262a16f068a772d30bca7f7727fd96f43ea",
+        "events": "3180692f926aa8d3d3cc1f99c1160ce9cceae4ab2b32bf50177874b652f9416e",
+        "pipeline": "7e777e9207e877ca"
+      },
+      "2026-10-09": {
+        "chains": "f8011fb6fa043fc24cc362e752e611fb2081a9cc72b7500d6cc76e35353da0a7",
+        "events": "b590241ecaf1b121c40ad2f29bd68980eb252a59eb0f129a54999fbb94db290d",
+        "pipeline": "458a3ad93fe1dc20"
+      },
+      "2026-10-10": {
+        "chains": "37d7b0b8e2d2619241c391e3aa39df83ce6023a3861ba79b94bbd5c3f8364e9f",
+        "events": "945e093e52f4a7cd709acb2221094802b30a351986d1ddbdd4dd1537f559a90c",
+        "pipeline": "f9d83e07f2e87c30"
+      },
+      "2026-10-11": {
+        "chains": "945f0439140744d520d889ae819048abbb74abfe03ac7fcd6f22ff193c70150e",
+        "events": "0839a4112cdcb27456ef7d23abb9a61ce2d3253040d68c19bba6abe25cb4c38d",
+        "pipeline": "a1c285cc40dc0634"
+      },
+      "2026-10-12": {
+        "chains": "4b5b47ed2ba9eb9120ecb76f447845ea69863bdc7c7065277f366faecb5b996a",
+        "events": "7646e050eee7be5ee5fba58fe483c12ff60b6d18366c1b1b4bc8169cc2e085f5",
+        "pipeline": "38dc1ace38a1c8e0"
+      },
+      "2026-10-13": {
+        "chains": "ca8ca149cba38b8fa7fb01ee8691d0c62542f0bac2fdd3582b8dab3593642cbd",
+        "events": "01295b2f51d56a5f87e214bb5d3fae74a8d5a9e4056446abe7819e427bbb48d3",
+        "pipeline": "ec75f6fd0aa60368"
+      },
+      "2026-10-14": {
+        "chains": "ee6d783bbc890639dbb30899b43092836332e8766954e8bc60ace32d2f6b5d80",
+        "events": "c6beca482dbb2c04a0381e8c3ee0d9d30cbc4346d3ae155199e1345b38a46425",
+        "pipeline": "c22395cb9de7066a"
+      },
+      "2026-10-15": {
+        "chains": "38cde46f2dd49b6e4da783bea7c3787a53ca16e10b38f5aeb5b3ec47b213ed5e",
+        "events": "76ecc280523a65f54e703ee5d7b008197ca09dad43e0ddc7b9afcc7ddf04ce57",
+        "pipeline": "5b4bf7e26565c104"
+      },
+      "2026-10-16": {
+        "chains": "4e88e74c968e2860cbe1d234ea4131497ee2b399ca4d138c4d80481c98dfbf2c",
+        "events": "9f2e3f1fe16166c69a7a0d8f9be9ecc2371900c89e3b945990af4708aab5471d",
+        "pipeline": "bcfa1b884e261197"
+      },
+      "2026-10-17": {
+        "chains": "13c7c205b5b6c62f78ec4e5b15abfca47121194bc4db12e83f61dfa977246809",
+        "events": "56fa0c19ec374c90dfc24e731459336cdf4e9e408d63481bd06cc0b459af789d",
+        "pipeline": "2cc293a0b68e4b0c"
+      },
+      "2026-10-18": {
+        "chains": "7a330e001357f51f0b06f437de8f0c7b83d667210091e6506c39b19fa71caf9d",
+        "events": "2148a93df7ec7f42d367317346fb9fdb534bc8ef0a68d585d0138a631ac10861",
+        "pipeline": "c8267d2a5e6c606d"
+      },
+      "2026-10-19": {
+        "chains": "abadd65adeae2d08e7a760ffcaa349bb5201576dc1fef4c2e2f1ec7c23182b01",
+        "events": "8860e15f0289f2933d9ca0bdea36357eb2ff41e949a973c3ea570872534e1128",
+        "pipeline": "5b7b9bbf4bc66bbc"
+      },
+      "2026-10-20": {
+        "chains": "e2e2e9d545cd9141781a9bdbd017e6a1aa5a55de485d0fafa980ca63ad134810",
+        "events": "5e887d388f9fdd74946eb47be3a6d30bd4e08c6c60e18d3894fb67b728faeadc",
+        "pipeline": "a5f4b553019c6ed2"
+      },
+      "2026-10-21": {
+        "chains": "31f5807d90fbce992678d5a99076752bf849a4b4b797c60222271717e8ab493b",
+        "events": "8ac2668a5c74ee18243abab482f0226077beb80e7be02b432b0fdd6cb5717596",
+        "pipeline": "d0fad2012fa5c00e"
+      },
+      "2026-10-22": {
+        "chains": "00e30f17727afd20e53155c1cdaae95222544da16cff9af9cc6527e5475a6472",
+        "events": "a2e041c8bd29b7e4b5667b8e21628e9e5237848e30f27ceb0624412c43a34055",
+        "pipeline": "8f57066627c49105"
+      },
+      "2026-10-24": {
+        "chains": "fcdd2dfcad39ec93390e03393c62210dc02fa6d7adae0ff5c91f0d9799b4e9cf",
+        "events": "81c75a5a01b5ce6fdd8b9e5f288040a5e9622cb486a1da4f06d05c807a30892a",
+        "pipeline": "bc339287b56a4bb8"
+      }
+    },
+    "networks": {
+      "2026-10-05": {
+        "day_start": 1791151200.0
+      },
+      "2026-10-06": {
+        "day_start": 1791237600.0
+      },
+      "2026-10-07": {
+        "day_start": 1791324000.0
+      },
+      "2026-10-08": {
+        "day_start": 1791410400.0
+      },
+      "2026-10-09": {
+        "day_start": 1791496800.0
+      },
+      "2026-10-10": {
+        "day_start": 1791583200.0
+      },
+      "2026-10-11": {
+        "day_start": 1791669600.0
+      },
+      "2026-10-12": {
+        "day_start": 1791756000.0
+      },
+      "2026-10-13": {
+        "day_start": 1791842400.0
+      },
+      "2026-10-14": {
+        "day_start": 1791928800.0
+      },
+      "2026-10-15": {
+        "day_start": 1792015200.0
+      },
+      "2026-10-16": {
+        "day_start": 1792101600.0
+      },
+      "2026-10-17": {
+        "day_start": 1792188000.0
+      },
+      "2026-10-18": {
+        "day_start": 1792274400.0
+      },
+      "2026-10-19": {
+        "day_start": 1792360800.0
+      },
+      "2026-10-20": {
+        "day_start": 1792447200.0
+      },
+      "2026-10-21": {
+        "day_start": 1792533600.0
+      },
+      "2026-10-22": {
+        "day_start": 1792620000.0
+      },
+      "2026-10-24": {
+        "day_start": 1792792800.0
+      }
+    },
+    "protected_boundary_rows_removed": 8510,
+    "routes": [
+      "102",
+      "104",
+      "105",
+      "107",
+      "111",
+      "112",
+      "113",
+      "116",
+      "120",
+      "121",
+      "122",
+      "123",
+      "124",
+      "125",
+      "126",
+      "127",
+      "128",
+      "130",
+      "132",
+      "134",
+      "137",
+      "138",
+      "139",
+      "140",
+      "144",
+      "146",
+      "148",
+      "149",
+      "150",
+      "151",
+      "153",
+      "155",
+      "156",
+      "158",
+      "160",
+      "161",
+      "162",
+      "163",
+      "164",
+      "168",
+      "169",
+      "171",
+      "173",
+      "174",
+      "175",
+      "176",
+      "179",
+      "182",
+      "183",
+      "191",
+      "192",
+      "194",
+      "195",
+      "199",
+      "200",
+      "202",
+      "203",
+      "204",
+      "207",
+      "209",
+      "210",
+      "211",
+      "212",
+      "214",
+      "215",
+      "217",
+      "218",
+      "219",
+      "220",
+      "221",
+      "222",
+      "223",
+      "224",
+      "225",
+      "227",
+      "228",
+      "229",
+      "230",
+      "232",
+      "233",
+      "234",
+      "235",
+      "238",
+      "239",
+      "240",
+      "242",
+      "243",
+      "244",
+      "245",
+      "247",
+      "248",
+      "249",
+      "250",
+      "253",
+      "254",
+      "255",
+      "257",
+      "258",
+      "259",
+      "260",
+      "262",
+      "264",
+      "265",
+      "267",
+      "268",
+      "269",
+      "270",
+      "271",
+      "272",
+      "274",
+      "275",
+      "277",
+      "278",
+      "279",
+      "280",
+      "283",
+      "284",
+      "285",
+      "288",
+      "290",
+      "293",
+      "297",
+      "298",
+      "300",
+      "301",
+      "304",
+      "307",
+      "310",
+      "317",
+      "337",
+      "405",
+      "420",
+      "434",
+      "469",
+      "475",
+      "476",
+      "494",
+      "502",
+      "503",
+      "513",
+      "572",
+      "601",
+      "605",
+      "608",
+      "609",
+      "610",
+      "611",
+      "662",
+      "664",
+      "669",
+      "704",
+      "708",
+      "902",
+      "903",
+      "904",
+      "910",
+      "915",
+      "917",
+      "918",
+      "937",
+      "948",
+      "LR0"
+    ],
+    "settings": {
+      "min_n": 10,
+      "ontime_tolerance_s": 60.0,
+      "periods": {
+        "szczyt_pop": [
+          15,
+          18
+        ],
+        "szczyt_rano": [
+          7,
+          9
+        ]
+      },
+      "quantiles": [
+        0.1,
+        0.5,
+        0.9,
+        0.95
+      ],
+      "reserve_bins_s": [
+        0,
+        600,
+        1200,
+        2400
+      ],
+      "u_min_pairs": 5,
+      "u_window_s": 900
+    },
+    "sim_config": {
+      "boundary": "observed",
+      "model": {
+        "day_effect_sd_s": 0.0,
+        "drift_s_per_min": {
+          "poza": 3.0,
+          "szczyt_pop": 4.5,
+          "szczyt_rano": 3.5
+        },
+        "eta": {
+          "df": 5.0,
+          "scale_s": 15.0
+        },
+        "gamma": 0.0,
+        "loop": {
+          "delta_mean_s": 20.0,
+          "delta_sd_s": 20.0,
+          "l_min_s": 60
+        },
+        "min_travel_s": 1.0,
+        "not_before_schedule": true,
+        "u": {
+          "rho": 0.7,
+          "sigma_s": 8.0,
+          "spatial": "independent",
+          "window_s": 900
+        }
+      },
+      "periods": {
+        "szczyt_pop": [
+          15,
+          18
+        ],
+        "szczyt_rano": [
+          7,
+          9
+        ]
+      },
+      "scopes": {
+        "city": null,
+        "corridor": [
+          "179",
+          "169",
+          "174",
+          "173",
+          "144",
+          "124"
+        ],
+        "pilot": [
+          "179"
+        ]
+      },
+      "seed": 0
+    },
+    "spatial_holdout_routes": [
+      "123",
+      "138",
+      "139",
+      "194",
+      "494",
+      "704"
+    ],
+    "split": {
+      "calib": [
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-10",
+        "2026-10-11",
+        "2026-10-12",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-17",
+        "2026-10-18",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-24"
+      ],
+      "excluded": [
+        "2026-10-04",
+        "2026-10-23",
+        "2026-11-15"
+      ],
+      "schema_version": 1,
+      "valid": []
+    }
+  },
+  "schema_version": 1,
+  "sources": {
+    "config.yaml": "d8019b487c05cb31b5d6c537b13d0ee2dac654df186f3f752dd8a36de6d76c1f",
+    "network/2026-10-05/segments.parquet": "c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a",
+    "network/2026-10-05/stop_times.parquet": "5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002",
+    "network/2026-10-05/trips.parquet": "73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c",
+    "network/2026-10-06/segments.parquet": "c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a",
+    "network/2026-10-06/stop_times.parquet": "5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002",
+    "network/2026-10-06/trips.parquet": "73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c",
+    "network/2026-10-07/segments.parquet": "c45bf52dc1f38fda61543463381698f8e78d55055bde7bcb3f70107d2c9e208a",
+    "network/2026-10-07/stop_times.parquet": "5f03cc00536d17d966d6a537857154bf5bb0e98c51243e547b0539fc696f1002",
+    "network/2026-10-07/trips.parquet": "73b78041bb9c62a2d1692cce5213ce91e08d8fa8aca02c96075d147c648f3e7c",
+    "network/2026-10-08/segments.parquet": "f36af19f3e87a756dd65eb8cd31c20adbc666f1ffea6256336110014c0c0ab73",
+    "network/2026-10-08/stop_times.parquet": "29a654f9129f3dbab088174d6c897836cf2335c3a7608705a123fc47ff5af12c",
+    "network/2026-10-08/trips.parquet": "2c7143e8da0f41485677c2d00e370bc72cc8f8cea0289cf1541461e7bfcc9826",
+    "network/2026-10-09/segments.parquet": "80a048806b95822cf9e7a0ddb97b9f51806042985e1255ff592df7489fe6a9b7",
+    "network/2026-10-09/stop_times.parquet": "b101fcc8a82c2a521671665af1c00649599ba4af8dfc9d9e784a7245a767b7be",
+    "network/2026-10-09/trips.parquet": "46a44e93af22b210bb044783688972d53963af98fa45f644136a551dc6f957da",
+    "network/2026-10-10/segments.parquet": "d2a880ac8b77c4958be5bbbc1b9ac887ed02024c1f77c07f3e3dfd747c701762",
+    "network/2026-10-10/stop_times.parquet": "81b583497d93c6d8642576cdb44fa11c9d38686068c2f294dfd8d559557211bc",
+    "network/2026-10-10/trips.parquet": "e1be7ddae0f747f21383fc2b8649e259f0eb16ad10b696404f7bc813d2ea0251",
+    "network/2026-10-11/segments.parquet": "525cca405ea27cd52a5b088798143cfd5e3e3af341a73c3909aadf74024990a1",
+    "network/2026-10-11/stop_times.parquet": "ec4c25ea545f73eb2ef19cc05c8d6b0483b83ccc3ca2d6c5930da05268812abd",
+    "network/2026-10-11/trips.parquet": "daa6849522344296d01323134b4368b7c6c31b89d264cc15c70562f3e64b3815",
+    "network/2026-10-12/segments.parquet": "2eed5044857ee132a4b1da33208c840f16b8305b874d0547f0c9c1cb623b3a75",
+    "network/2026-10-12/stop_times.parquet": "43da1f570e6fde6f035c0631b222ad92e2000960e1e77a4f1910d09423f7d34d",
+    "network/2026-10-12/trips.parquet": "3aaa64e1fdeddd0b6a3e925857f8fa88183a463213cfb8c5ad4b4f979139a029",
+    "network/2026-10-13/segments.parquet": "be8f8431ad4cdbc5c6be60473773f3197b019a692b6f9d2636adb182d753ef27",
+    "network/2026-10-13/stop_times.parquet": "5c9c31b84ee74eccc42ec73bbc379f76eb2f94d2427537d031639234aa3ebc3e",
+    "network/2026-10-13/trips.parquet": "35216ccfcb82e8541827a942657b6ac51fe616e0c6550b81a429878f7b5bef0b",
+    "network/2026-10-14/segments.parquet": "be8f8431ad4cdbc5c6be60473773f3197b019a692b6f9d2636adb182d753ef27",
+    "network/2026-10-14/stop_times.parquet": "5c9c31b84ee74eccc42ec73bbc379f76eb2f94d2427537d031639234aa3ebc3e",
+    "network/2026-10-14/trips.parquet": "35216ccfcb82e8541827a942657b6ac51fe616e0c6550b81a429878f7b5bef0b",
+    "network/2026-10-15/segments.parquet": "48b42fe00cab85b8b5735115f398cfcabb68361dc9c6519f755228339d85cb46",
+    "network/2026-10-15/stop_times.parquet": "871c746d18a304f7022049587a9ad2426b438fa2b3cacea862ec80da861a03b6",
+    "network/2026-10-15/trips.parquet": "0b4ab2979693e6fd2d6b1e6a18871be19b1571f1e9fb38a91c5ef46671b39f64",
+    "network/2026-10-16/segments.parquet": "3c85afdabbf314ce1b17c96a22e2ee0002f3e30aca2be3c767422f58dfbe5800",
+    "network/2026-10-16/stop_times.parquet": "d05931a220f079910fbf76540d743d0e46085afd380bd81fc3648caeba399d7f",
+    "network/2026-10-16/trips.parquet": "6999d3a2a39c6ea90bfb5d8e48d5cf213702f507d259bb94030a808abd33ae36",
+    "network/2026-10-17/segments.parquet": "79dad6f2e49d4b9aa27cc1a94f1da1fcf65293fcfec253005e11cf620142c7e3",
+    "network/2026-10-17/stop_times.parquet": "8d30aa980885a2c1e8578b425976774a6718eb4bc84f571f6a2fb378b7add84c",
+    "network/2026-10-17/trips.parquet": "9d18992457686eccee75a850aa450fb03ed30e818442eb0e3759c6b76412eea3",
+    "network/2026-10-18/segments.parquet": "237c5ebc84a6b0b7a64f42563e5611d194038c928256c86bb38e266d5c012549",
+    "network/2026-10-18/stop_times.parquet": "605a2bd08526c5df75aa0870b5df2fba8f1921959a9da9d349f79fe7ead855b3",
+    "network/2026-10-18/trips.parquet": "de9c04ec3d87393d035c495c98e301f701405f4ee6f2cd8ef4329ffa9f8083e6",
+    "network/2026-10-19/segments.parquet": "74cf64667e294c8b7e3ed6f22e0a441ddb8efd3b3b166a7fc9850027adfdf7e5",
+    "network/2026-10-19/stop_times.parquet": "2185de68d12919f6cb86ae24ebac13ebda779561ffbe997b27d0d2ed4df09e79",
+    "network/2026-10-19/trips.parquet": "42a685d266901e1baff7c6823f4314382bba3018a6c78cc31a54b742cab7f443",
+    "network/2026-10-20/segments.parquet": "5cc1f282e1c6ae5efc24d3660b37a68aa5da222e2c7531c3cd9ed5fad417e0ac",
+    "network/2026-10-20/stop_times.parquet": "8884433cda6edec3a77344d24f78b586f807e0f9ae52142ec73a4556c5c01df7",
+    "network/2026-10-20/trips.parquet": "7a8e56b04515df43914a08b43f385efe66269409d7f1a48975e97eda13f4b8d7",
+    "network/2026-10-21/segments.parquet": "5cc1f282e1c6ae5efc24d3660b37a68aa5da222e2c7531c3cd9ed5fad417e0ac",
+    "network/2026-10-21/stop_times.parquet": "da1be351a57b0b241c5e2f86ab0b8b45e06dd57f578018632b1a95a935fbca4e",
+    "network/2026-10-21/trips.parquet": "d1ba8481fa092e4c43488aa80939dfeaa59868af5d8b228bc14875b86e879234",
+    "network/2026-10-22/segments.parquet": "8db2ff882d6e65e21120be7e386ef44b3274b8c016218df2e40a53528e649921",
+    "network/2026-10-22/stop_times.parquet": "13282439eda9a3ef154e6d9b4c586c969eabbe30a0cfe66116915480969c3c60",
+    "network/2026-10-22/trips.parquet": "271932918a6f09d3bf27d5a67a9f15456cfac2ce8cd577529e4ecccffea986bf",
+    "network/2026-10-24/segments.parquet": "a389728bb907c99a3386dc43f23ed6df3bce5707a4c817901ed81ba5a708c43a",
+    "network/2026-10-24/stop_times.parquet": "973a2f5f696e0cf463ab15088f36eb2901c75144b8e275459541532f6e01493c",
+    "network/2026-10-24/trips.parquet": "da1b85d32f42a999c00d27d7dcbf820a755c7c175372c15cd822ae9aa8815092",
+    "observed.parquet": "6c95cb72d4e1e45037fbe5137db1aa4b9e3423eaca6791dd34548e90d408a142",
+    "plan.parquet": "c6278d100942dc3ae11a25711a643268c98a31b60c100f027832e2707e6f0a2a",
+    "raw/chains/2026-10-05.parquet": "ff5341642e85fdaf9bbd2426f1f1be6818451e07e9c66c4745f9e6bbb6e2917c",
+    "raw/chains/2026-10-06.parquet": "dbd2121a0332f22d44e099710753b23351c58e5d3ead1e093cf30d424cc40aff",
+    "raw/chains/2026-10-07.parquet": "503d08d8e71a58060af579e4766cfbb98c88642a752d960d453d8b36362ad81a",
+    "raw/chains/2026-10-08.parquet": "b664f3208134d69ae13e548dee943262a16f068a772d30bca7f7727fd96f43ea",
+    "raw/chains/2026-10-09.parquet": "f8011fb6fa043fc24cc362e752e611fb2081a9cc72b7500d6cc76e35353da0a7",
+    "raw/chains/2026-10-10.parquet": "37d7b0b8e2d2619241c391e3aa39df83ce6023a3861ba79b94bbd5c3f8364e9f",
+    "raw/chains/2026-10-11.parquet": "945f0439140744d520d889ae819048abbb74abfe03ac7fcd6f22ff193c70150e",
+    "raw/chains/2026-10-12.parquet": "4b5b47ed2ba9eb9120ecb76f447845ea69863bdc7c7065277f366faecb5b996a",
+    "raw/chains/2026-10-13.parquet": "ca8ca149cba38b8fa7fb01ee8691d0c62542f0bac2fdd3582b8dab3593642cbd",
+    "raw/chains/2026-10-14.parquet": "ee6d783bbc890639dbb30899b43092836332e8766954e8bc60ace32d2f6b5d80",
+    "raw/chains/2026-10-15.parquet": "38cde46f2dd49b6e4da783bea7c3787a53ca16e10b38f5aeb5b3ec47b213ed5e",
+    "raw/chains/2026-10-16.parquet": "4e88e74c968e2860cbe1d234ea4131497ee2b399ca4d138c4d80481c98dfbf2c",
+    "raw/chains/2026-10-17.parquet": "13c7c205b5b6c62f78ec4e5b15abfca47121194bc4db12e83f61dfa977246809",
+    "raw/chains/2026-10-18.parquet": "7a330e001357f51f0b06f437de8f0c7b83d667210091e6506c39b19fa71caf9d",
+    "raw/chains/2026-10-19.parquet": "abadd65adeae2d08e7a760ffcaa349bb5201576dc1fef4c2e2f1ec7c23182b01",
+    "raw/chains/2026-10-20.parquet": "e2e2e9d545cd9141781a9bdbd017e6a1aa5a55de485d0fafa980ca63ad134810",
+    "raw/chains/2026-10-21.parquet": "31f5807d90fbce992678d5a99076752bf849a4b4b797c60222271717e8ab493b",
+    "raw/chains/2026-10-22.parquet": "00e30f17727afd20e53155c1cdaae95222544da16cff9af9cc6527e5475a6472",
+    "raw/chains/2026-10-24.parquet": "fcdd2dfcad39ec93390e03393c62210dc02fa6d7adae0ff5c91f0d9799b4e9cf",
+    "raw/events/2026-10-05.parquet": "6fcca50b096bed1cb00dd27b10a64c2213fe5a26e4f87188776ad32cfe060a0d",
+    "raw/events/2026-10-06.parquet": "84711336b2f5dde86f30a40de39782cfe8897e816fc6743bc54832cd321da6a5",
+    "raw/events/2026-10-07.parquet": "1a418aa8d24049ffa216b5f245e22d70085a1d3d7455c06a57072ac1079588bf",
+    "raw/events/2026-10-08.parquet": "3180692f926aa8d3d3cc1f99c1160ce9cceae4ab2b32bf50177874b652f9416e",
+    "raw/events/2026-10-09.parquet": "b590241ecaf1b121c40ad2f29bd68980eb252a59eb0f129a54999fbb94db290d",
+    "raw/events/2026-10-10.parquet": "945e093e52f4a7cd709acb2221094802b30a351986d1ddbdd4dd1537f559a90c",
+    "raw/events/2026-10-11.parquet": "0839a4112cdcb27456ef7d23abb9a61ce2d3253040d68c19bba6abe25cb4c38d",
+    "raw/events/2026-10-12.parquet": "7646e050eee7be5ee5fba58fe483c12ff60b6d18366c1b1b4bc8169cc2e085f5",
+    "raw/events/2026-10-13.parquet": "01295b2f51d56a5f87e214bb5d3fae74a8d5a9e4056446abe7819e427bbb48d3",
+    "raw/events/2026-10-14.parquet": "c6beca482dbb2c04a0381e8c3ee0d9d30cbc4346d3ae155199e1345b38a46425",
+    "raw/events/2026-10-15.parquet": "76ecc280523a65f54e703ee5d7b008197ca09dad43e0ddc7b9afcc7ddf04ce57",
+    "raw/events/2026-10-16.parquet": "9f2e3f1fe16166c69a7a0d8f9be9ecc2371900c89e3b945990af4708aab5471d",
+    "raw/events/2026-10-17.parquet": "56fa0c19ec374c90dfc24e731459336cdf4e9e408d63481bd06cc0b459af789d",
+    "raw/events/2026-10-18.parquet": "2148a93df7ec7f42d367317346fb9fdb534bc8ef0a68d585d0138a631ac10861",
+    "raw/events/2026-10-19.parquet": "8860e15f0289f2933d9ca0bdea36357eb2ff41e949a973c3ea570872534e1128",
+    "raw/events/2026-10-20.parquet": "5e887d388f9fdd74946eb47be3a6d30bd4e08c6c60e18d3894fb67b728faeadc",
+    "raw/events/2026-10-21.parquet": "8ac2668a5c74ee18243abab482f0226077beb80e7be02b432b0fdd6cb5717596",
+    "raw/events/2026-10-22.parquet": "a2e041c8bd29b7e4b5667b8e21628e9e5237848e30f27ceb0624412c43a34055",
+    "raw/events/2026-10-24.parquet": "81c75a5a01b5ce6fdd8b9e5f288040a5e9622cb486a1da4f06d05c807a30892a",
+    "sim.yaml": "3a02624715b9a5a251f43a3e7403ad770842dbc7fa6090a7d6af58d619f4efd4",
+    "summary.parquet": "cfe92968eb089bdaa92147c302ca98b17afa338dc5066fcb32fd3b4bf47dab0b",
+    "support/loops.parquet": "0da8a46bb276324c3a0ffdbe74f9256a47accf64e074a8bf213e29073d0412a1",
+    "support/segments.parquet": "363bd3f4112da8ed54544af593689685ac0754993776162df146facc2b6caf64"
+  }
+}

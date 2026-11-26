@@ -1,12 +1,14 @@
 # Sceny Unity, kadry i zaznaczenie autobusu
 
+Aktualne pakiety i pochodzenie końcowych przebiegów opisuje [Unity po zamrożeniu](UNITY_FINAL.md). Główne sceny używają 9 listopada 2026 r. i pierwszej replikacji końcowego TEST. Starsze pomiary oraz instrukcje niżej mają własne daty i zakres.
+
 ## Sceny do pokazu
 
 W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki odtwarzania i mapy przygotuj zgodnie z podlinkowanymi instrukcjami.
 
 - `BusReplayComparisonCity` - GPS i DES dla całego Krakowa na wspólnym zegarze. Koła oznaczają GPS, a romby DES. Liczniki pokazują pozycje dostępne na mapie w bieżącej chwili, także na postoju, bez względu na kadr. GPS liczy identyfikatory pojazdów, a DES symulowane obiegi. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta) · [Audyt liczników](../results/M6_AUDYT_LICZNIKOW.md)
 - `BusReplayDesCity` - osobna scena do odtworzenia całej doby DES. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
-- `BusReplayComparison179` - zbliżenie na linię 179, porównanie GPS i DES oraz wybór scenariusza. [Uruchomienie](UNITY_COMPARISON.md)
+- `BusReplayComparison179` - porównanie końcowego GPS i DES na linii 179, bez listy scenariuszy. [Uruchomienie](UNITY_FINAL.md)
 - `BusReplayCityIncident` - porównanie przebiegu kontrolnego z zakłóceniem na odcinku Muzeum Narodowe - Jubilat. [Uruchomienie](../results/M6_MAPA_ZAKLOCEN.md)
 - `BusReplayReserveBus` - porównanie trzech decyzji o wysłaniu rezerwy z Os. Podwawelskiego z licznikiem czasu od odjazdu. [Uruchomienie](../experiments/AUTOBUS_REZERWOWY.md#pokaz-w-unity)
 - `BusReplayNowaLinia` - hipotetyczna linia przez Miasteczko Studenckie AGH do TAURON Areny, z wyborem częstotliwości. [Uruchomienie](UNITY_S6.md)
@@ -16,7 +18,7 @@ W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki
 - `BusReplay` - podstawowe odtwarzanie bez terenu. [Dane replayu](EXPORT_UNITY.md)
 - `BusReplayTerrain` i `BusReplayCity` - odtwarzanie GPS z terenem i warstwami mapy na małym wycinku albo w całym Krakowie. [Wycinek](UNITY_TERRAIN.md) · [Całe miasto](UNITY_CITY.md)
 - `BusReplayDes179` - sam DES linii 179. [Dane replayu](EXPORT_UNITY.md)
-- `BusReplayComparison179Calibrated` - GPS z 26.10 i DES po ponownym dopasowaniu, z czekaniem na początku kursu. [Dane i uruchomienie](UNITY_COMPARISON.md#pokaz-po-ponownym-dopasowaniu---12112026)
+- `BusReplayComparison179Calibrated` - drugie wejście do końcowego porównania GPS i DES 179 z 9.11. [Dane i uruchomienie](UNITY_FINAL.md)
 - `BusReplayMixedFleetDemo` - demonstracja wariantów autobusów i wyposażenia przystanków. [Modele i uruchomienie](UNITY_MODEL_VARIANTS.md)
 
 ## Sterowanie

@@ -1,0 +1,13 @@
+schema_version: 1
+version: final-v1
+status: preparing_sources
+approved_on: '2026-11-16'
+data_policy: fixed_existing_dataset_no_future_uploads
+latest_candidate_service_date: '2026-11-14'
+calib_window: ['2026-10-05', '2026-10-25']
+selection_window: ['2026-10-26', '2026-11-06']
+test_window: ['2026-11-07', '2026-11-14']
+date_eligibility: quality_before_model_scoring
+special_day_policy: separate_cohort_including_existing_check_dates
+minimum_test_days_policy: report_available_complete_days_without_adding_future_data
+model_policy: select_using_calib_and_selection_only

@@ -1,0 +1,7 @@
+variant,n_lowest_rmse,ties_included
+ar,60,True
+empirical,17,True
+m3,19,True
+no_chains,28,True
+no_u,27,True
+schedule,9,True

@@ -5,6 +5,13 @@ local/
 AGENTS.local.md
 .cursor/rules/git-commits.mdc
 
+# Plany robocze agentów
+/docs/superpowers/plans/
+/.agents/plans/
+/.claude/plans/
+/.codex/plans/
+/.cursor/plans/
+
 # Data
 data/**
 !data/geoportal/

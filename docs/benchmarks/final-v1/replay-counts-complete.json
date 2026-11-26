@@ -1,0 +1,88 @@
+{
+  "example_local": "12:00:00",
+  "frozen_map_coverage": true,
+  "inputs_sha256": {
+    "bundle-manifest.json": "be48fc78244d9ac194088775d914cc1e42d665dea59ac52b946f519f6acf5937",
+    "observed-snapshot.json": "cde00c216c2e8ae4c31a95855c6b8b1ae385a66459a46fded99622809f3ffa80",
+    "producer.py": "77167634e5223569eb3bdfdcac5cbba144529e05a5c3c557cfa3433db6e775e6",
+    "runtime/BusFleet.cs": "71c79d4fc6755edad931e80c9b30d15cd6fb96763e3e94498c922dd4bfd149ed",
+    "runtime/CitySurface.cs": "c8d231409f0df64f841ffc015e6d820a9b4cdf3a7728478935c52ac7b86f4475",
+    "runtime/VehicleTrack.cs": "698aebdc9a21e559ff0a4e362d68ef546d19a9846412be04c88675b9481adfa5",
+    "sampler.cs": "ecc012ae6ccc12a7f3b2a87a43f37c0b1d9624a01822f300c104217cb68cc210",
+    "simulated-events.parquet": "cb3b0f399f31df1caf0708874e328d2f01e8d20e34199ff1ae4577b0451e5b42",
+    "unity-counts.csv": "7bbc6a3e3a9148532fa65cc902025d54ba8072042e7c5f59a31acc6505b1438c"
+  },
+  "minute_points": 1581,
+  "not_a_vehicle_identity_matching": true,
+  "paired_stop_events": {
+    "ambiguous_observed_stop_keys": 570,
+    "dwell": {
+      "des_median_s": 0.0,
+      "eligible": 199243,
+      "gps_median_s": 11.0,
+      "mae_s": 17.912441441374767,
+      "p90_abs_s": 31.0,
+      "paired": 135121,
+      "signed_median_s": -11.0,
+      "trips": 8843
+    },
+    "negative_interior_dwell": 0,
+    "simulated_trips": 10280,
+    "travel": {
+      "des_median_s": 100.17586374282837,
+      "eligible": 209523,
+      "gps_median_s": 78.0,
+      "mae_s": 49.29929621715963,
+      "p90_abs_s": 96.48874139785767,
+      "paired": 122325,
+      "signed_median_s": 15.92314076423645,
+      "trips": 8722
+    }
+  },
+  "seed": 60101,
+  "service_date": "2026-11-09",
+  "unity_fleet_checks": 5,
+  "vehicles": {
+    "des": 573,
+    "gps": 591
+  },
+  "audit_snapshot_sha256": "2935143e446c56f3f942cf59a1ad279913f442f771aabba8215348c64a6580d3",
+  "producer_sha256": "11d25ef6c6be6192f22103eb80e7ccac9902b7a6045f6da85fc4f0257ed8faf2",
+  "daytime_mean_differences": {
+    "visible": 66.27395833333334,
+    "layover": 76.98541666666667,
+    "run": -10.711458333333333
+  },
+  "example": {
+    "t": 1794222000.0,
+    "gps_sample": 375.0,
+    "gps_terrain": 50.0,
+    "gps_run": 246.0,
+    "gps_layover": 79.0,
+    "gps_raw_run": 286.0,
+    "gps_raw_layover": 89.0,
+    "des_sample": 529.0,
+    "des_terrain": 45.0,
+    "des_run": 253.0,
+    "des_layover": 231.0,
+    "des_raw_run": 289.0,
+    "des_raw_layover": 240.0,
+    "gps_unity": 325.0,
+    "des_unity": 484.0,
+    "gps_gap": 173.0,
+    "gps_hidden": 0.0,
+    "gps_outside": 43.0,
+    "gps_visible": 325.0,
+    "des_gap": 0.0,
+    "des_hidden": 10.0,
+    "des_outside": 34.0,
+    "des_visible": 484.0,
+    "gps_reported_120s": 380.0,
+    "gps_scope_120s": 380.0,
+    "gps_eligible_120s": 380.0,
+    "gps_schedule_120s": 380.0,
+    "gps_service_day_120s": 380.0
+  },
+  "report_sha256": "6084085085ee4df1b140a9ed5235e8ef7abbc3861870bee286c6c014181e2485",
+  "figure_sha256": "d28db27c1f6cea0edbbc6170c1300fdb08aaf2aaf2d0dcaa2401b60b60d4a412"
+}

@@ -31,6 +31,66 @@ Zasady:
 
 ---
 
+## 2026-11-26 - odtwarzanie wniosku o transferze parametrów (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (fix) odtwarzaj poprawny wniosek o transferze parametrów.
+
+Zrobione:
+- Generator raportu transferu wyznacza osobno wariant o najniższym średnim dobowym RMSE i wariant o najniższym średnim dobowym MAE. Raport i manifest publikacji odtworzono z zapisanych wyników rozszerzonego TEST.
+
+Decyzje:
+- Wniosek pochodzi z tej samej tabeli co wyniki, więc odtworzenie raportu zachowuje zgodność opisu z miarami.
+
+Sprawdzone:
+- Odtworzone tabele i wykres mają identyczną zawartość. Sumy źródłowego przebiegu i jego partycji się zgadzają. Polecenie odtworzenia podaje indeks końcowej serii w sekcji publikacji.
+
+Otwarte / dalej:
+- Brak w zakresie generatora raportu transferu.
+
+## 2026-11-26 - przegląd PR #102 i materiały na spotkanie (M7)
+
+**Kto:** trojancoding
+**Commity:** bieżący commit `(docs) uzgodnij materiały spotkania i dokumentację PR 102`; gałąź `docs/pr102-review`, baza PR `5696a8b`.
+
+Zrobione:
+- Uzgodniono materiał na 27.11, szczegółowe wyniki i konspekt z 10 zwykłymi dobami końcowego TEST. Zaktualizowano liczniki, przykłady linii, dawki zakłóceń i pakiety Unity; stare zestawienie punktów oznaczono jako archiwum.
+- Poprawiono wniosek transferu: najniższy średni dobowy RMSE mają parametry indywidualne, a MAE rozkład. Doprecyzowano zakres badania rezerwy i różnicę między średnią prognozą a pojedynczym replayem.
+- Dodano [opis dodatkowej analizy krótkich odstępów](results/FINAL_KROTKIE_ODSTEPY.md), źródła liczb oraz ograniczenia próby i wznawiania. Zaktualizowano indeksy i checklistę M7.
+
+Decyzje:
+- Zachowano dane, modele, tabele, figury i źródła LaTeX. Poprawki dotyczą opisu wyników; diagnoza po TEST nie zmienia wcześniej wybranego gamma=0.
+- Odświeżono tylko publiczny inwentarz zmienionej dokumentacji i indeks publikacji; identyfikacja prywatnych danych pozostaje bez zmian. Nie uruchamiano `--phase lock` bez lokalnych danych.
+
+Sprawdzone:
+- Ruff `check src tests`, formatowanie `--check src`, 15 testów oceny TEST/wyboru/odtwarzania oraz kontrola publicznego manifestu `uv run python tools/reproduce_final.py --phase verify --public-only`.
+- Lokalne linki i kotwice w zmienionych materiałach, liczby z CSV dla zwykłego TEST 7-9 i 13-19.11: 676/184190 krótkich odstępów, 408/466 utrzymanych na następnym przystanku, 300 prób sprzężenia i cztery przekroczenia domeny. Zgodność zwycięzców RMSE/MAE z `spatial-summary.csv`.
+- Niezależny przegląd kodu PR według instrukcji Bugbot; dedykowany typ Bugbot nie był dostępny, użyto dostępnego agenta przeglądowego.
+
+Otwarte / dalej:
+- P2: porównanie sprzężenia nie przypina bieżącego kodu produkcyjnego w tożsamości wznawianego eksperymentu. Po zmianie silnika może zmieszać partycje starego i nowego kodu; [szczegóły](results/FINAL_KROTKIE_ODSTEPY.md#odtwarzanie-i-otwarte-ustalenie-przeglądu).
+- Brak lokalnych prywatnych artefaktów końcowej serii uniemożliwia pełne przeliczenie i potwierdzenie pochodzenia dodatkowych prób. Próba prezentacji i końcowy przegląd autorów pozostają otwarte.
+
+## 2026-11-23 - sprzężenie między autobusami a krótkie odstępy GPS
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj krótkie odstępy GPS i DES oraz zaktualizuj sprawozdanie.
+
+Zrobione:
+- Porównano gamma 0, 0,001 i 0,01 na tych samych grupach przyjazdów co GPS, na dziesięciu zwykłych dobach TEST z dziesięcioma wspólnymi losowaniami. Wynik i wniosek opisano w sprawozdaniu. [Plan i wyniki](superpowers/plans/2026-11-22-des-krotkie-odstepy.md).
+
+Decyzje:
+- Małe dodatnie sprzężenie spełniło robocze kryteria na całej sieci, ale zmiany częstości odstępów były niewielkie. W końcowym modelu pozostawiono gamma 0. Cztery przebiegi przy gamma 0,01 przekroczyły próg 24 godzin.
+
+Sprawdzone:
+- Zgodność silników przy gamma 0 na pierwszym losowaniu każdej doby, kompletność 300 prób i zgodność liczników GPS z analizą obserwacji. Wykonano 42 testy związane z interakcjami, początkiem kursu i krótkimi odstępami.
+- Odtworzenie: `uv run python tools/reports/compare_des_gps_headways.py data/processed/final-v1-extended-test data/processed/final-v1-extended-test/headway-interactions-v1`.
+
+Otwarte / dalej:
+- Ewentualna decyzja o włączeniu małego sprzężenia wymaga potwierdzenia na niezależnych dobach.
+
 ## 2026-11-23 - kontrola rozkładu używanego w audycie odstępów (#21)
 
 **Kto:** Kacper Lipiec
@@ -48,6 +108,61 @@ Sprawdzone:
 
 Otwarte / dalej:
 - Brak.
+
+## 2026-11-22 - utrzymywanie się krótkich odstępów między autobusami
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj krótkie odstępy GPS i DES oraz zaktualizuj sprawozdanie.
+
+Zrobione:
+- Prześledzono pary z krótkim odstępem na wspólnych przystankach w zwykłych dobach TEST 7-9 i 13-19 listopada. Na następnym przystanku krótki odstęp utrzymał się w 408 z 466 przypadków, które można było ocenić. [Wyniki według linii i doby](benchmarks/final-v1/gps-headway-persistence-daily.csv).
+
+Decyzje:
+- Porównano te same kursy na sąsiednich przystankach, gdy oba miały kompletne obserwacje w tej samej grupie. Dwa autobusy musiały przyjechać kolejno, żeby para nadal spełniała kryterium krótkiego odstępu.
+
+Sprawdzone:
+- Poprzednie agregaty częstości odtworzono bez zmian. Na przykładzie kontrolnym sprawdzono zamianę kolejności autobusów, wjazd innego pojazdu pomiędzy nie i brak obserwacji.
+- Odtworzenie: `uv run python tools/reports/analyze_gps_headways.py data/processed/final-v1-extended-test /tmp/krakbus-headways-check.csv --persistence-output /tmp/krakbus-headways-persistence.csv`.
+
+Otwarte / dalej:
+- Ustalenie przyczyn zbliżania się autobusów wymaga osobnej analizy.
+
+## 2026-11-22 - krótkie odstępy między autobusami w GPS
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj krótkie odstępy GPS i DES oraz zaktualizuj sprawozdanie.
+
+Zrobione:
+- Obliczono częstość krótkich odstępów dla wszystkich linii z dostateczną liczbą przyjazdów w zwykłych dobach TEST 7-9 i 13-19 listopada. W pełnych grupach wystąpiło 676 krótkich odstępów na 184 190 par GPS. Wyniki dodano do sprawozdania i zapisano [agregaty dobowe według linii](benchmarks/final-v1/gps-headways-daily.csv).
+
+Decyzje:
+- Użyto progu i podziału na grupy ze scenariusza sprzężenia. Główne porównanie z rozkładem oparto na pełnych grupach, w których każdy planowy przyjazd miał poprawną obserwację.
+
+Sprawdzone:
+- Zgodność skrótów wejściowych rozkładów i obserwacji, dat z rejestrem TEST i sum w agregatach. Kontrola na przykładzie z brakującą obserwacją objęła wykluczenie niepełnej grupy z porównania.
+- Odtworzenie: `uv run python tools/reports/analyze_gps_headways.py data/processed/final-v1-extended-test /tmp/krakbus-gps-headways.csv`.
+
+Otwarte / dalej:
+- Ustalenie przyczyn krótkich odstępów wymaga osobnej analizy.
+
+## 2026-11-22 - wyniki rozszerzonego TEST w sprawozdaniu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) opublikuj wyniki rozszerzonego TEST`.
+
+Zrobione:
+- Ukończono ocenę według linii, godzin i jakości GPS, analizę wspólnych odcinków oraz wszystkie scenariusze. Na dziesięciu zwykłych dobach wykonano 5400 porównań zakłóceń i 3900 przebiegów bezpośredniej oferty do Areny.
+- Zaktualizowano sprawozdanie, tabele, wykresy i materiał na spotkanie. Manifest rozszerzenia zapisuje kwalifikację nowych dób, źródła i kontrolę trajektorii w próbie technicznej Areny.
+
+Decyzje:
+- Październikowe studium podróży do Areny, diagnostyka Monte Carlo na CALIB i pokaz Unity z 9 listopada zachowują swoje ustalone zakresy.
+
+Sprawdzone:
+- Zgodność dat, wspólnej próby 1 157 284 zwykłych przyjazdów i odtworzenia metryk głównego TEST przez analizy szczegółowe. Różnica RMSE pełnego DES względem rozkładu wynosi -21,29 s, a przedział różnicy od -43,28 do 4,46 s. [Wyniki, źródła i zakres](results/FINAL_WYNIKI.md).
+- Kompilacja PDF w edytorze i w Tectonic. Sprawdzono strony ze streszczeniem, tabelą błędów, wynikami zakłóceń i studium Areny.
 
 ## 2026-11-22 - pokrycie statusem 1 a odstępy i postoje (#21, M1 E)
 
@@ -71,7 +186,963 @@ Sprawdzone:
 Otwarte / dalej:
 - #19 (`move_ts`) pozostaje oddzielnym zadaniem. Nie wyznaczono prawdziwych przyjazdów nieobserwowanych autobusów ani korekty błędu postojów. Nowsze dane, niezależne potwierdzenie wykonania kursu i rozdzielenie przyczyn braków wymagają osobnych analiz.
 
+## 2026-11-21 - rozszerzenie końcowego TEST
 
+**Kto:** Kacper Lipiec
+
+**Commity:** `7fb6eb76`.
+
+Zrobione:
+- Dodano 15-19 listopada do jednego TEST i uruchomiono przeliczenie zależnych analiz. Główne zestawienie obejmuje 10 zwykłych dób, 1 157 284 poprawnych przyjazdów i 30 powtórzeń dla każdego wariantu. Osobna grupa 10-12 listopada nadal ma trzy doby.
+- Przeliczono audyt chronologii, propagację GPS i transfer parametrów. Sprawdzono rozkłady dla nowych dób pod kątem ekspozycji na zakłócenia, kursów 301 i linii dostępnych dla rezerwy.
+- Przeliczono rozkłady opóźnień oraz oba scenariusze dotyczące zapasu 301 i rezerwy. Próba techniczna Areny objęła 130 przebiegów, z zerową różnicą trajektorii istniejących kursów.
+
+Decyzje:
+- Zachowano CALIB, SELECT, wybrany model i seedy. Wcześniejsze doby zachowały przypisane wersje GTFS. Doba 20 listopada nie spełnia wymagań pokrycia nocnego i ma lukę 36 min. Szczegóły kwalifikacji i kontrola pochodzenia są w [planie rozszerzenia](superpowers/plans/2026-11-21-rozszerzony-test.md).
+
+Sprawdzone:
+- Zgodność istniejących wejść z migawką SELECT i pełna wspólna próba przyjazdów dla sześciu wariantów. Rozszerzony TEST powstał poleceniem `uv run python tools/calibration/run_extended_test.py` z wejściem `data/processed/test-extension-2026-11-21` i wyjściem `data/processed/final-v1-extended-test`.
+
+Otwarte:
+- Ukończenie scenariuszy i publikacja spójnego zestawu tabel, wykresów, sprawozdania i materiału na spotkanie.
+
+## 2026-11-21 - polskie streszczenie sprawozdania
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) napisz streszczenie sprawozdania po polsku`.
+
+Zrobione:
+- Zmieniono nagłówek i wpis w spisie treści na „Streszczenie”. Opis celu, etapów i głównych wyników zapisano po polsku.
+
+Sprawdzone:
+- Kompilacja sprawozdania i polski wpis w spisie treści.
+
+
+## 2026-11-18 - rozdzielenie etapów badania w sprawozdaniu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) rozdziel kalibrację, ocenę i scenariusze`.
+
+Zrobione:
+- Dodano schemat etapów z wyraźną granicą zamrożenia oraz nazwano podział danych, ocenę na GPS i eksperymenty scenariuszowe w nagłówkach.
+- Porównania wariantów DES przeniesiono do opisu oceny modelu. W scenariuszach wskazano przebieg kontrolny i zakres wspólnych dób TEST.
+
+Sprawdzone:
+- Kompilacja sprawozdania i układ schematu w PDF.
+
+Otwarte / dalej:
+- Przegląd sprawozdania przez autorów.
+
+
+
+## 2026-11-18 - fotogrametryczny widok MSIP w pokazie Unity
+
+**Kto:** Kacper Lipiec
+
+**Commity:** `(docs) dodaj fotogrametryczny widok MSIP do pokazu Unity`.
+
+Zrobione:
+- Dodano panoramę oraz zbliżenie okolic Muzeum Narodowego z działającej sceny MSIP do sprawozdania i filmu.
+- Podano źródło modelu i datę demonstracyjnego replayu DES.
+
+Sprawdzone:
+- Sprawdzono kadry, kompilację dokumentu i odczyt zaktualizowanego filmu.
+
+Otwarte / dalej:
+- Przekazanie PDF i filmu z materiałami projektu.
+
+
+
+## 2026-11-18 - pokaz interfejsu i scen Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) pokaż interfejs i sceny Unity w sprawozdaniu`.
+
+Zrobione:
+- Dodano siedem zrzutów z działającego Unity: panoramę OSM, wyszukiwarkę, ortofotomapę z budynkami, widok linii 179, panel pojazdu, zakłócenie i nową linię do Areny.
+- Złożono nagranie MP4 pokazujące ruch, zmianę kamery oraz przełączenie wariantów zakłócenia i rezerwy. W rozdziale realizacji praktycznej dodano odsyłacz do pliku filmu.
+
+Decyzje:
+- Film pokazuje interfejs w działaniu bez dodatkowych napisów, narracji ani plansz. Plik dołączono lokalnie obok PDF.
+
+Sprawdzone:
+- Obejrzano zrzuty oraz aktywne warianty scenariuszy. Sprawdzono kompilację i układ figur w PDF oraz odczyt całego MP4.
+
+Otwarte / dalej:
+- Przekazanie PDF i filmu wraz z materiałami do oddania.
+
+
+
+## 2026-11-18 - pakiet odtwarzania i uzupełnienie sprawozdania
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przygotuj pakiet odtwarzania i uzupełnij sprawozdanie`.
+
+Zrobione:
+- Dodano wspólne verify/report/bundle: inwentarz SHA, 15 publikatorów w fizycznej kopii i lokalne archiwum kodu oraz analiz. Wszystkie 81 porównanych tabel CSV i figur PNG odtworzono identycznie. [Instrukcja](data/ODTWARZANIE_FINAL.md).
+- Uzupełniono abstrakt, przegląd literatury i zakres porównań, rzeczywiste ustawienia zasobów, wyniki audytu liczników oraz wyprowadzenia w dodatku. [Dowody pełnotekstowe źródeł](raport/ZRODLA_I_DOWODY.md). Materiał spotkania zawiera krótkie wyjaśnienie liczników i figurę.
+
+Decyzje:
+- Archiwum obejmuje analizy, nie projekt Unity i mapy; dane pozostają poza Git i nie zostały wysłane do zewnętrznego serwisu. Brak pomiarów incydentu i walidacji odstępów opisano jako ograniczenia, bez wyników zastępczych.
+- Publikacja odrzuca wyjście wewnątrz źródeł przed tworzeniem katalogów. Poprawkę potwierdzono dwoma testami odtwarzającymi błąd po niezależnym przeglądzie.
+
+Sprawdzone:
+- Siedem testów narzędzia odtwarzania, kontrola SHA wszystkich 81 tabel/figur, Ruff i formatowanie; pełna seria testów rozliczona w końcowej weryfikacji.
+- Wbudowana kompilacja i Tectonic: PDF 50 stron, bez niezdefiniowanych odnośników i przepełnienia linii; obejrzano zmienione strony. Trzy wcześniejsze lokalne materiały/font Unity zachowały swoje SHA.
+
+Otwarte / dalej:
+- Końcowy przegląd autorów, przekazanie lokalnego archiwum zespołowi i ręczny pokaz interfejsu Unity. Rzeczywisty incydent, walidacja odstępów i dłuższy niezależny TEST wymagają dalszych danych/badań. Bez zmiany parametrów na podstawie TEST.
+
+
+
+
+
+
+
+
+
+## 2026-11-18 - końcowy audyt liczników, postojów i czasów odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) sprawdź końcowe liczniki i postoje GPS oraz DES`.
+
+Zrobione:
+- Zmierzono 1758 chwil, w tym pełną wspólną oś 1581 minut oraz pięć kontroli rzeczywistego BusFleet. Niezależna rekonstrukcja JSONL zgadza się z próbkowaniem Unity i flagami. [Raport](results/FINAL_AUDYT_LICZNIKOW.md).
+- O ustalonej przed audytem godzinie 12:00: 325 GPS i 484 DES; z flagą przerwy 79 i 231, bez flagi 246 i 253. Pokaz odtwarza 9.11 i seed 60101. Opisano luki, filtr terenu i etapy dopasowania raportów.
+- Sparowano 122 325 czasów jazdy i 135 121 postojów wewnątrz kursu; mediany różnicy DES minus GPS wynoszą +15,9 i -11,0 s. Wyłączono 570 niejednoznacznych kluczy epizodów.
+
+Decyzje:
+- Flaga przerwy nie mierzy rzeczywistego ruchu. Liczniki GPS i DES mają inne tożsamości; wynik nie wyznacza udziału błędu modelu w ich różnicy. Teren i mosty mają ustalony stan pokrycia.
+- Nie zmieniono parametrów ani wejść TEST. Nowy audyt jest osobną niezmienną migawką; publikacja nie wymaga działającego Unity.
+
+Sprawdzone:
+- Trzy testy granicy 120 s, duplikatów czasu, przyszłych raportów oraz niejednoznacznych/ujemnych postojów zaliczone. Ruff poprawny. Obejrzano figurę, sprawdzono pięć rzeczywistych liczników i 1758 zgodności próbkowania. Trzy lokalne zasoby Unity pozostają niezmienione.
+
+Otwarte / dalej:
+- Pakiet odtwarzania verify/report i redakcja sprawozdania, zgodnie z poleceniem kontynuacji szerszego planu.
+
+
+## 2026-11-18 - poprawki po końcowym przeglądzie czterech etapów
+
+**Kto:** Kacper Lipiec
+**Commity:** `(fix) rozdziel pary scenariuszy i zabezpiecz publikację Unity`.
+
+Zrobione:
+- Rozdzielono identyfikatory eksperymentów miasta, 179, Areny i rezerwy. Zamierzone warianty nadal współdzielą parę; przypadkowe wczytanie wycinka lub innego eksperymentu nie spełnia jej tożsamości.
+- Publikator buduje kompletną kopię w katalogu tymczasowym i podmienia zarządzany cel z odzyskiwaniem poprzedniej generacji. Źródła pozostają niezmienne; awaria kopiowania i ponowienie mają regresję.
+- Aktywne odnośniki 179 kierują do końcowych pakietów. Dawna instrukcja jest wyraźnie historyczna. Usunięto obietnicę wyboru scenariusza w scenie bez wariantów.
+
+Decyzje:
+- Zmiana dotyczy metadanych i sposobu publikacji. Próbki, czasy DES, parametry i wyniki badań pozostają identyczne. Żadnego ponownego dopasowania po TEST.
+- Zakres przeglądu nie obejmuje nowej rekonstrukcji GPS i nowego fitu, ręcznego klikania paneli ani FPS. Ograniczenia pozostają opisane w raporcie i instrukcji.
+
+Sprawdzone:
+- Dwa testy odtworzyły kolizję par i zmianę źródła przed aktualizacją manifestu, a po poprawce przechodzą. Test eksportera sprawdza również różne rodziny przy tym samym modelu i sieci. Cały zestaw: 1052 testy zaliczone, Ruff poprawny.
+- Rzeczywiste opublikowane nagłówki mają cztery odrębne tożsamości; wznowiona publikacja zachowuje poprawne manifesty źródeł. Ponownie sprawdzono wszystkie warianty Areny, rezerwy i incydentu w Unity, zero błędów konsoli.
+
+Otwarte / dalej:
+- Szerszy plan: audyt liczników/postojów, wygodny pakiet odtworzenia, literatura i końcowa redakcja. Cztery uzgodnione etapy są ukończone; branch pozostaje lokalnie do integracji.
+
+
+## 2026-11-18 - końcowe paczki i sceny Unity
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) odśwież sceny Unity końcowymi danymi TEST`.
+
+Zrobione:
+- Przygotowano paczki miasta, 179, incydentu, Areny i rezerwy na pierwszej zwykłej roboczej dobie TEST 9.11 i pierwszym seedzie 60101. Miasto: 155 linii, 10 280 kursów, 573 obiegi; osobny plan zdarzeń zachowuje te same godziny rozkładowe. [Instrukcja i zakres](unity/UNITY_FINAL.md).
+- Zapisano ścieżki i opisy w dziewięciu istniejących scenach. Miasto odtwarza zapisane zdarzenia TEST do 1e-6 s; Arena i rezerwa odtwarzają własne końcowe metryki. Dalsza jazda rezerwy jest jawnie oznaczoną ilustracją według planu.
+- Dodano manifesty danych i [dowody kontroli](benchmarks/final-v1/unity-runtime-check.json). Uzupełniono identyfikator pary wymagany przy zmianie scenariusza, z regresją odtwarzającą brak przed poprawką.
+
+Decyzje:
+- Data i seed są pierwszymi według protokołu, bez wyboru najlepszego obrazu względem GPS. Przykład jednej replikacji nie zastępuje średniej prognozy z 30 powtórzeń.
+- Kontrola w trwałej sesji bez okna obejmuje ruch, warstwy, warianty, gotowość mapy i konsolę. Obrazy kamery nie obejmują paneli UI; nie wykonano ręcznego klikania ani pomiaru FPS aktywnego okna.
+
+Sprawdzone:
+- 1050 testów Python i 255 testów EditMode zaliczonych; Ruff i formatowanie poprawne. Sześć scen w Play po pełnym wczytaniu mapy: widoczne autobusy, rosnące klatki i zegar, wszystkie warianty, zero błędów konsoli. Obejrzano obrazy kamery 179, Areny, miasta i terminalu.
+- Zachowano dokładną treść trzech wcześniejszych lokalnych materiałów/fontu. Dane pozostają poza Git. Kompilacja istniejącego sprawozdania przez edytor oraz Tectonic poprawna.
+
+Otwarte / dalej:
+- Końcowy przegląd zmian; pełny audyt liczników/postojów na nowej dobie i pojedyncze polecenie odtwarzania całego archiwum pozostają osobnymi punktami szerszego planu zamrożenia. Literatura i redakcja raportu nadal do uzupełnienia.
+
+
+## 2026-11-18 - końcowe wyniki w sprawozdaniu i materiale na spotkanie
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) zaktualizuj sprawozdanie i spotkanie po zamrożeniu danych`.
+
+Zrobione:
+- Zastąpiono pilotażowe wyniki w rozdziałach danych, modelu, realizacji, wyników, dyskusji i podsumowania. Dodano jakość źródła GPS, 160 linii, sześć wariantów, przekroje, transfer, korelacje, diagnostykę, zakłócenia, 301, rezerwę i Arenę.
+- Zaktualizowano istniejący materiał spotkania, plan badawczy i instrukcję kompilacji. [Indeks końcowej serii](results/FINAL_WYNIKI.md) rozdziela zachowane wyniki od historycznych analiz i wskazuje polecenia publikacji oraz manifest.
+
+Decyzje:
+- Historyczne planowe podróże Studio-Arena pozostają osobnym studium z dojściami i przesiadkami; nie mieszamy ich z bezpośrednią ofertą DES. Niepowtórzone skany gamma, kaskad i odstępów nie stanowią końcowych wniosków liczbowych.
+- Krótki TEST, jakość rekonstrukcji, ograniczenia parametrów oraz niewykonany wcześniejszy protokół nowych dni są jawne. Nie dopasowujemy na TEST. Literatura i wskazane analizy nadal pozostają do uzupełnienia.
+
+Sprawdzone:
+- Kompilacja istniejącego dokumentu przez wbudowany edytor z katalogiem projektu docs oraz Tectonic. Obejrzano strony PDF z tabelami, sprawdzono odnośniki figur i lokalne linki. Zachowano autorów, wzorzec AGH, strukturę i położenie figur/tabel [H].
+
+Otwarte / dalej:
+- Odświeżenie danych i weryfikacja scen Unity, następnie końcowy przegląd zmian. Trzy wcześniejsze zasoby Unity pozostają poza commitem.
+
+
+## 2026-11-18 - szczegółowa ocena sześciu modeli po zamrożeniu
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) uzupełnij końcowe porównanie modeli i kontrolę jakości GPS`.
+
+Zrobione:
+- Oceniono osiem dób TEST, sześć modeli i 30 seedów. Dodano zliczenie najniższych RMSE dla 160 linii, przekroje godzin, kierunków i pozycji w kursie oraz cztery wspólne maski jakości GPS. [Raport](results/FINAL_POROWNANIE_SZCZEGOLOWE.md).
+- W pełnej próbie najniższy RMSE ma: rozkład na 17 liniach, pełny DES na 11, DES bez wspólnych zakłóceń na 39, DES z rozciętymi obiegami na 33, AR na 38 i model empiryczny na 22. Osobno pokazano 135 linii z co najmniej 200 przyjazdami i trzema dobami.
+
+Decyzje:
+- Ranking linii waży przyjazdy, główny wynik sieci waży doby. Nie utożsamiamy liczby zwycięstw z istotnością statystyczną. Parametry i wybór SELECT pozostają zamrożone.
+- Usunięcie obu kursów niespójnych par zmienia RMSE pełnego DES z 205,12 na 204,95 s i nie zmienia kolejności modeli. To kontrola oceny ustalonych prognoz, bez dowodu stabilności parametrów po nowym dopasowaniu.
+
+Sprawdzone:
+- Wszystkie osiem partycji odtwarza metryki głównego TEST z tolerancją 1e-6 s. Obejrzano figurę, wykonano testy integracyjne publikacji; pełna seria: 1047 testów zaliczonych. Ruff poprawny.
+
+Otwarte / dalej:
+- Aktualizacja istniejącego sprawozdania i materiałów, następnie pakietów i scen Unity. Trzy wcześniejsze lokalne zmiany zasobów Unity pozostają poza commitem.
+
+
+## 2026-11-18 - audyt źródeł chronologii we wszystkich kohortach
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) wyjaśnij źródła niespójnej chronologii GPS`.
+
+Zrobione:
+- Ukończono audyt wszystkich 40 przyjętych dób CALIB/SELECT/TEST i ich osobnych grup nietypowych. Każdy odstęp sprawdzono względem czasów oryginalnych epizodów: nie wystąpił błąd arytmetyki różnicy ani przesunięcie strefy czasowej. [Raport i źródłowy wykres](results/FINAL_AUDYT_CHRONOLOGII.md).
+- W CALIB znaleziono 631 odwróceń punktowych w 91 356 parach tego samego pojazdu; 600 ma rozłączne przedziały niepewności. W faktycznie zapisanym wsparciu funkcji celu jest 625 i 596 takich par na 91 122, odpowiednio około 0,69% i 0,65%.
+- Prześledzono po trzy największe przypadki z sześciu kohort. Oba wyznaczone czasy w każdym z 18 przypadków występują dosłownie w surowych raportach. W 14 cofa się numer przystanku następcy, w 7 kolejny raport po wyznaczonym odjeździe leży do 5 m od jego pozycji, w 2 pojawiają się sprzeczne stany dla tego samego czasu pojazdu.
+- Źródłowy przykład 304 z 13.11 pokazuje zmianę etykiet kursu i numeru przystanku podczas pobytu przy terminalu; sama mała luka do kolejnego raportu nie dowodzi odjazdu. Opisano ograniczenie obecnej rekonstrukcji granic epizodów.
+
+Decyzje:
+- Nie poprawiamy kolejności samym sortowaniem ani strefą czasową. Niewielkie odwrócenia zgodne z przedziałami niepewności są oddzielone od rzeczywiście rozłącznych przedziałów.
+- Źródła, model i wcześniejsze oceny pozostają niezmiennymi wersjami. Nie twierdzimy, że parametry po ponownym fitowaniu byłyby identyczne; audyt dowodzi przecięcia problemu ze wsparciem CALIB. Ocena wrażliwości tych samych modeli na pełnej próbie oraz po wyłączeniu końców/całych kursów jest osobnym krokiem.
+- Przebudowa rekonstrukcji GPS wymagałaby osobnej wersji danych i procesu dopasowania. W obecnym sprawozdaniu GPS opisujemy jako rekonstrukcję zdarzeń z raportów, z jawną jakością i ograniczeniami.
+
+Sprawdzone:
+- Wszystkie 40 partycji i partycja przecięcia wsparcia, manifesty źródeł i sumy kontrolne publikacji. Obejrzano wykres rzeczywistych stanów raportów, odtworzono obecność obu czasów w surowych danych.
+- Trzy testy audytu i jeden test dowodu źródłowego zaliczone; Ruff poprawny. Produkcyjny kod `src` i trzy lokalne zasoby Unity pozostają poza zmianami.
+
+Otwarte / dalej:
+- Trwa szczegółowe porównanie sześciu modeli na ośmiu dobach TEST z czterema wspólnymi maskami jakości; następnie aktualizacja LaTeX/materiałów i eksportów Unity zgodnie z zaakceptowaną kolejnością.
+
+
+## 2026-11-18 - propagacja GPS w końcowym TEST
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) opublikuj propagację opóźnień GPS na TEST`.
+
+Zrobione:
+- Odtworzono osiem dób TEST z zamrożonych rozkładów i zdarzeń, bez symulacji i bez dopasowywania parametrów. [Raport, wykres odsetków i przedziały](results/FINAL_PROPAGACJA_TEST.md).
+- W pięciu zwykłych dobach z 36 699 planowych połączeń uzyskano 20 562 pary z dobrymi końcami i 20 515 z tym samym niepustym pojazdem. Dodatkowe potwierdzenie kolejności w dostępnych raportach zachowuje 20 441 par.
+- Przegląd wykazał 159 par z ujemnym rzeczywistym odstępem w ośmiu dobach, w tym 90 w zwykłych. Opublikowano osobny wariant z poprawną chronologią (20 425 par): odsetki 94,6%, 29,3% i 7,8% przy przerwach 5-<10/10-<15/>=15 min i poprzednim spóźnieniu >=10 min. Porównywalna z CALIB próba pozostaje jawnie oznaczona.
+- Przy spóźnieniu poprzednika >=10 min odsetek kolejnych odjazdów >=2 min po planie wynosi 94,7% przy przerwie 5-<10 min (150 par), 27,9% przy 10-<15 min (487 par) i 7,6% przy >=15 min (2071 par). Komórka <5 min zawiera tylko trzy pary i ma jawną etykietę małej próby.
+- Bez 704 po obu stronach zostaje 19 987 par. Dla przerwy <5 min i spóźnienia poprzednika <5 min odsetek zmienia się z 47,0% (1313 par) do 31,2% (847 par). Potwierdzenie następstwa w raportach zmienia odsetki o najwyżej 0,091 pp w komórkach obu prób mających N>=30.
+
+Decyzje:
+- Zachowano definicję CALIB wymagającą zgodnego pojazdu; następstwo w raportach stanowi dodatkową kontrolę. Brakujących kursów ani końcowych przystanków nie zastępujemy widocznymi sąsiadami.
+- Główny odsetek jest ilorazem sum par jak w CALIB, osobno zapisano średnie dobowych odsetków. Bootstrap 5000 razy losuje całe doby (seed 69007), zachowując parowanie zakresów 704; puste mianowniki są jawne i wyłączają publikację przedziału, zamiast dawać 0%.
+- Zgodność pojazdu i następstwo kursów w raportach nie gwarantują chronologii końców. Dodano audyt liczebności i największego odwrócenia (1064 s) oraz osobne pełne przeliczenie `chronological_vehicle`, bez zmiany zamrożonych wejść i metryk modeli.
+- Zależność przerw i późnych odjazdów ma charakter obserwacyjny. Nie przypisujemy jej przyczynowo wydłużeniu przerwy ani nie twierdzimy, że ta analiza GPS potwierdza warunkową propagację DES.
+
+Sprawdzone:
+- Wszystkie osiem niezmiennych partycji i zgodność wejść z głównym TEST, pełne siatki przedziałów oraz zgodność liczników z audytem jakości.
+- Pełny zestaw 1038 testów zaliczony po poprawkach w 152,07 s; sześć testów tej ścieżki obejmuje też chronologię, brak mutacji pierwotnych par i całą publikację. Test regresyjny wykazał błędne odrzucenie takich samych kluczy przy różnych porządkach categorical/tekstowym; porównujemy teraz zbiory kluczy i osobno odrzucamy duplikaty. Nie zmieniano wyliczonych par ani liczebności.
+- Ruff, formatowanie, sumy kontrolne publikacji i odnośniki sprawdzone; obejrzano właściwy wykres. Niezależny przegląd wykrył brak audytu chronologii; poprawkę i pełną analizę wrażliwości zaakceptowano w ponownym przeglądzie. Szczegółowe pary i identyfikatory pojazdów pozostają lokalnie, publikacja zawiera agregaty.
+
+Otwarte / dalej:
+- Ustalić przyczynę odwróconych czasów na poziomie źródłowych znaczników i rekonstrukcji końców; obecny raport jawnie dokumentuje problem i czułość wyniku.
+- Rozliczenie pozostałych analiz i definicji końcowych wyników, aktualizacja LaTeX, materiałów spotkania i eksportów Unity. Całe zamrożenie pozostaje otwarte.
+
+
+## 2026-11-18 - końcowe korelacje wspólnych odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** narzędzie `04229837`; `(feat) opublikuj korelacje wspólnych odcinków TEST`.
+
+Zrobione:
+- Ukończono osiem dób TEST x 30 seedów pełnego DES/no_u, przy zamrożonych 390 parach obejmujących 105 linii. [Raport z wykresem i przedziałami](results/FINAL_WSPOLNE_ODCINKI.md).
+- Na pięciu zwykłych dobach po centrach CALIB średnia korelacja wynosi GPS 0,335, pełny DES 0,754, bez u 0,451. Bezwzględny błąd korelacji to odpowiednio 0,436 i 0,292 dla modeli; różnica pełny minus bez u +0,144, 95% bootstrapu dni [+0,125; +0,165].
+- Po usunięciu średnich każdego odcinka danej doby różnica błędów wynosi +0,247 [+0,236; +0,260]. Kontrola stałego składu 146 par dla profilu CALIB i 145 dla wariantu wewnątrz odcinka zachowuje kierunek wyniku.
+- Opublikowano pokrycie, wszystkie pary/doby, braki i wyniki kontroli. Liczba par GPS na zwykłą dobę wynosi 176-343 lub 175-340 zależnie od definicji; braki nie dostały korelacji równej zero.
+
+Decyzje:
+- Wynik wskazuje na zbyt silne powiązanie przyrostów w pełnym DES w tej próbie. Nie dowodzi braku rzeczywistych wspólnych zakłóceń. Nie dokonujemy nowego wyboru ani fitu na TEST.
+- Błąd korelacji jest średnią błędów poszczególnych realizacji, nie błędem średniej korelacji. Pary mają równą wagę w dobie, doby w grupie. Bootstrap losuje całe doby, nie traktuje par ani seedów jak niezależnych dni.
+- Kontrola wewnątrz odcinka może też usunąć stały składnik rzeczywistego zakłócenia, dlatego nie zastępuje głównego profilu CALIB. Fallbacki centrów dotyczą jawnie wszystkich obserwowanych odcinków, nie tylko kwalifikowanych par.
+
+Sprawdzone:
+- Całość ośmiu partycji i zamrożenie CALIB, siatki par/metod/seedów, zgodność komórek modeli oraz sumy kontrolne publikacji. Wszystkie n/MAE/RMSE/bias każdej linii, replikacji i średniej prognozy odtworzone dokładnie względem głównego TEST (maksymalna różnica 0 s).
+- Pełny zestaw 1031 testów zaliczony w 177,62 s; po dodaniu testu całej publikacji zaliczono dziewięć testów tej ścieżki. Obejmują też uszkodzenie artefaktu i zakaz usuwania niedostępnych replikacji z porównania. Ruff i formatowanie poprawne.
+- Właściwy wykres obejrzany i dopracowany; niezależny przegląd bez uwag. Trzy niezwiązane zmiany Unity pozostają poza commitami.
+
+Otwarte / dalej:
+- Rozliczenie pozostałych utrzymanych analiz oraz aktualizacja dokumentu LaTeX, materiałów spotkania i eksportów Unity. Całe zamrożenie pozostaje otwarte.
+
+
+## 2026-11-18 - ścieżka oceny wspólnych odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) oceń wspólne zmiany opóźnień na odcinkach`.
+
+Zrobione:
+- Przygotowano dobór wszystkich par na zwykłych dobach CALIB: zakwalifikowano 390 par z co najmniej 30 wspólnymi komórkami i 10 różnymi oknami na co najmniej trzech dobach. Okno ma 900 s, jak zamrożone pole u.
+- Uruchomiono pełny DES/no_u na ośmiu dobach TEST i 30 seedach. Oba warianty korzystają z identycznych komórek GPS; kontrolujemy odtworzenie metryk wszystkich linii względem głównego TEST.
+- Przygotowano dwa profile korelacji: po centrach CALIB oraz po dodatkowym centrowaniu wewnątrz odcinka danej doby. Publikacja rozlicza brakujące wyniki i stały skład par, z bootstrapem całych sparowanych dób.
+
+Decyzje:
+- Progi i definicje zapisano w [planie](superpowers/plans/2026-11-16-final-data-freeze.md) przed obliczeniem nowych korelacji TEST. To dodatkowa diagnostyka po innych ocenach TEST, bez ponownego fitu lub wyboru modelu.
+- Nie zastępujemy nieokreślonej korelacji zerem. Dla porównania modeli wymagamy wszystkich 30 replikacji obu wariantów na tym samym wsparciu.
+- Pierwsze przygotowanie zatrzymało się przed zapisem partycji: factorize nie zachował nazw kolumn komórek. Po teście regresyjnym przywrócono nazwy jawnie i rozpoczęto nowy katalog `comparison-shared-test-v2`; pierwotny zachowano jako zastąpiony.
+
+Sprawdzone:
+- Osiem testów obejmuje mylącą korelację między odcinkami, brak wyniku przy stałej i małej próbie, dobór par, kierunek/okno i uśrednianie komórek, komplet replikacji oraz brak ich wybiórczego usuwania.
+- Dwie pierwsze doby ukończone z poprawnym odtworzeniem głównego TEST. Na pierwszej dobie GPS kwalifikuje 179 par dla profilu CALIB i 178 dla kontroli. Pozostałe doby nadal trwają.
+
+Otwarte / dalej:
+- Ukończyć pełną serię, opublikować wyniki i obejrzeć właściwy wykres. Całe zamrożenie i aktualizacja LaTeX/Unity pozostają otwarte.
+
+
+## 2026-11-18 - ukończone rozkłady opóźnień całej sieci
+
+**Kto:** Kacper Lipiec
+**Commity:** narzędzie `597b3c64`; `(feat) opublikuj końcowe rozkłady opóźnień sieci`.
+
+Zrobione:
+- Ukończono osiem dób TEST, sześć wariantów i 30 seedów. Wspólne wsparcie obejmuje 524 511 przyjazdów w pięciu zwykłych dobach oraz 345 485 w trzech nietypowych. [Raport i wykres](results/FINAL_ROZKLADY_OPOZNIEN.md).
+- Opublikowano mediany, P90/P99, przekroczenia progów i przyjazdy przed czasem dla całej sieci i linii. Osobne agregaty dotyczą dni roboczych, weekendów i dni nietypowych. Rozkład realizacji i rozkład średniej prognozy pozostają oddzielne.
+- Na zwykłych dobach pełny DES ma średni dobowy P90 bezwzględnego odchylenia 438,4 s wobec 303,2 s w GPS. Spóźnienia ponad 10 minut to 4,0% wobec 2,2%, a przyjazdy ponad minutę przed planem 12,4% wobec 0,8%.
+
+Decyzje:
+- Wyniki opisują zamrożony model; nie zmieniamy parametrów ani wyboru modelu po TEST. Niższy błąd średniej prognozy nie oznacza zgodności rozkładu realizacji.
+- Każda doba ma równą wagę. Percentyle agregatu są średnimi percentyli dobowych, nie percentylami całej połączonej próby. Odsetki w różnicach mają jednostkę punktów procentowych.
+- Statystyka przyjazdów przed czasem nie oznacza odjazdów przed planem. Czekanie obowiązuje na początku każdego kursu, bez dodatkowego czekania na przystankach pośrednich.
+
+Sprawdzone:
+- Wszystkie osiem niezmiennych partycji i siatki modeli, reprezentacji, seedów oraz liczebności. Odtworzenie n/MAE/RMSE/bias głównego TEST dla każdej linii i replikacji oraz średniej prognozy; maksymalna różnica poniżej 1e-12 s.
+- Pełny zestaw 1023 testów zaliczony w 171,76 s, w tym test całej publikacji z figurą i sumami kontrolnymi. Ruff i kontrola formatowania poprawne. Obejrzano właściwy wykres.
+
+Otwarte / dalej:
+- Współzmienność opóźnień na wspólnych odcinkach, rozliczenie pozostałych analiz historycznych oraz aktualizacja LaTeX, materiałów spotkania i eksportów Unity. Całe zamrożenie nie jest jeszcze zamknięte.
+
+
+## 2026-11-18 - odtwarzanie rozkładów opóźnień TEST
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) odtwórz rozkłady opóźnień końcowego TEST`.
+
+Zrobione:
+- Dodano wznawialną ocenę rozkładów całej sieci na ośmiu dobach TEST, sześciu wariantach i tych samych 30 seedach co w głównej ocenie. Przygotowano publikację mediany, P90/P99, spóźnień ponad 5/10 minut i przyjazdów przed czasem.
+- Oddzielono rozkład 30 realizacji od rozkładu średniej prognozy. Agregaty nadają równą wagę dobom; braki GPS nie są zerami.
+
+Decyzje:
+- Parametry i główne metryki TEST pozostają zamrożone. Każda doba musi odtworzyć liczebności i błędy wszystkich linii, modeli i seedów do 1e-6 s przed zapisem wyników.
+- Pierwsze uruchomienie przerwano przed publikacją doby po wykryciu niezgodności typów nullable Pandas z NumPy w kontroli metryk. Poprawiono wyłącznie adapter porównania liczb i uruchomiono nowy katalog `comparison-distributions-test-v2`; stary artefakt zachowano z oznaczeniem zastąpienia.
+
+Sprawdzone:
+- Sześć testów obejmuje progi, zachowanie skrajności, różnicę między średnią a mieszaniną, typy nullable, równe wagi dni, braki linii i odrzucenie niepełnych publikacji. Ruff i kontrola formatowania poprawne.
+- Pierwsze dwie ukończone doby odtworzyły główne metryki z maksymalną różnicą poniżej 6e-13 s. Pozostałe doby i pełna publikacja nadal trwają.
+
+Otwarte / dalej:
+- Ukończyć osiem dób, opublikować rzeczywiste wyniki i obejrzeć wykres. Następnie ocena współzmienności oraz aktualizacja dokumentu i eksportów Unity.
+
+
+## 2026-11-18 - stabilność Monte Carlo i skrajne opóźnienia
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) sprawdź stabilność Monte Carlo i ogony opóźnień`; pozostałe diagnostyki `d3d4897a`, `7e6423a0`.
+
+Zrobione:
+- Ukończono 3090 przebiegów: na każdej z trzech dób CALIB 30 oryginalnych i 1000 dodatkowych seedów. [Raport i wykres](results/FINAL_STABILNOSC_MC.md).
+- Z góry przyjęto pierwsze poniedziałek, sobotę i niedzielę CALIB oraz linie 124/144/169/173/174/179/195/301/610 i fallback 476, wybrany według liczebności CALIB. Dobór nie korzysta z wyników TEST.
+- Oryginalne 30 losowań daje średnią różnicę prognozy względem referencji 1000 około 20,7-23,4 s na przyjazd. Dla dodatkowych 100 różnica wynosi około 11,0-11,9 s, a dla 300 około 5,6-7,4 s.
+- W dodatkowej próbie nie wystąpiły szumy eta ani czasy jazdy odcinka ponad godzinę. Maksymalne dodatnie eta wyniosło 764,5 s; największy czas odcinka 928,9 s. Zachowano wszystkie realizacje i skrajności.
+
+Decyzje:
+- Referencja 1000 sama ma błąd Monte Carlo; podzbiory są w niej zagnieżdżone, a oryginalne 30 seedów jest osobnym porównaniem. Różnica średnich prognoz nie jest błędem względem GPS ani niepewnością sparowanej różnicy modeli.
+- Symulujemy pełne obiegi, z zachowaniem pełnosieciowych losowań. Dla pierwszego oryginalnego i dodatkowego seeda każdej doby sprawdzono zgodność projekcji z pełną symulacją do 1e-6 s.
+- Nie zmieniamy parametrów, wyboru modelu ani głównej oceny TEST. Brak godzinnych losowań nie dowodzi ograniczonego ogona ani dobrego dopasowania dużych opóźnień: m.in. 301 zaniża ich skalę względem GPS w badanych dobach.
+
+Sprawdzone:
+- Wszystkie 315 niezmiennych partycji wejść, checkpointów i stabilności oraz komplet seedów i linii. Skończone prognozy na wspólnych przyjazdach GPS; braki 476 w weekendy pozostają jawne.
+- Test uwzględnienia ekstremalnego wyniku, mapowania GPS na fizyczną kolejność tablic sieci i odrzucenia braków publikacji. Pięć testów trzech diagnostyk zaliczonych; pełny zestaw 1016 testów zaliczonych w 172,96 s. Ruff i formatowanie poprawne.
+- Obejrzano wszystkie trzy właściwe wykresy i sprawdzono SHA raportów oraz figur. Odrębne dane i definicje pozostały bez zmian.
+
+Otwarte / dalej:
+- Przenieść ukończone analizy do sprawozdania i materiałów, odświeżyć paczki Unity oraz domknąć pozostałe kontrole całej końcowej serii.
+
+
+## 2026-11-18 - ranking podatności sześciu odcinków
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) oceń historyczne rankingi podatności odcinków`.
+
+Zrobione:
+- Porównano dwa wcześniej istniejące wskaźniki z końcowymi efektami DES, osobno dla pięciu dób i dawek 2/5/10 min. [Raport i wykres](results/FINAL_RANKINGI_PODATNOSCI.md).
+- Liczba przejazdów daje średnie korelacje rang około 0,727 / 0,750 / 0,675. Wskaźnik przerw i obiegów jest stały przy 2 i 5 min, więc nie ma określonej korelacji; przy 10 min średnia wynosi 0,793.
+- Wartości wskaźników z GTFS zapisano w osobnej niezmiennej migawce, bez odczytu efektów DES do ich obliczenia.
+
+Decyzje:
+- Zachowano dokładnie historyczną implementację z commita bdc80c3d. Nowe wartości są przeliczone retrospektywnie; nie przedstawiamy tego jako nowego prospektywnie zamrożonego eksperymentu.
+- Stały ranking ma brak korelacji, zamiast zera. Tabela podaje liczbę ocenialnych dób, a wykres pokazuje również poszczególne doby.
+- Uproszczony wskaźnik nie odwzorowuje losowego stanu przed incydentem ani minimum obrotu. Jego zerowa wartość nie wyklucza skutków w DES. Zgodność z DES nie potwierdza przewidywania rzeczywistych incydentów.
+
+Sprawdzone:
+- Wersja pliku wzoru jest bajtowo zgodna z historycznym commitem; rozkłady odpowiadają zamrożonemu scenariuszowi. Komplet 90 przypadków lokalizacja/dawka/doba.
+- Test remisów i stałego rankingu zaliczony; braki pozostają jawne. Właściwy wykres i tabela sprawdzone, Ruff poprawny.
+
+Otwarte / dalej:
+- Przenieść wnioski i ograniczenia do dokumentu końcowego, bez dopasowania nowej heurystyki do tych samych wyników.
+
+
+## 2026-11-18 - diagnostyka historii i granic parametrów
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) opisz diagnostykę końcowego dopasowania`.
+
+Zrobione:
+- Sprawdzono 310 pełnych restartów po 64 próby, osiem parametrów 155 wybranych modeli i historie warstw wspólnych. [Raport i wykres](results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md).
+- Na 99 liniach najlepszą próbę znaleziono w ostatnich 16 próbach. Na 71 wybranych historiach cel poprawiał się w ostatniej ćwiartce o ponad 2%; 81 modeli ma co najmniej jeden parametr w skrajnych 5% zakresu.
+- Odległości dla zakresów logarytmicznych liczone są w skali logarytmicznej. Źródłowe tabele zachowują osobno rozrzut restartów i każdą granicę parametru.
+
+Decyzje:
+- To diagnoza ograniczeń ukończonego budżetu, bez ponownego dopasowania lub rozszerzania granic po TEST. Późna poprawa celu nie dowodzi poprawy na nowych danych.
+- Dla wspólnych warstw rozdzielono końcową ćwiartkę budżetu od wcześniejszej bramki ostatnich 16 prób. Rozrzut parametrów nie jest przedziałem ich niepewności.
+
+Sprawdzone:
+- Każda lokalna historia odpowiada SHA zamrożonego raportu fitu, a wybrane pliki parametrów odpowiadają końcowemu rejestrowi. Historie wspólne czytane są z zamrożonych kapsuł stabilności i grup.
+- Robocza historia korytarza zawiera dodatkową kolumnę details względem kapsuły stabilności; sprawdzono różnicę schematu i do audytu użyto wersji zamrożonej. Bez zmiany prób ani parametrów.
+- Test późnej poprawy i skali logarytmicznej zaliczony; Ruff poprawny, właściwy wykres obejrzany.
+
+Otwarte / dalej:
+- Zestawić diagnostykę z dodatkowymi losowaniami i rankingiem, następnie przenieść ograniczenia do końcowego dokumentu.
+
+
+## 2026-11-18 - ocena transferu modelu na sześć wyłączonych linii
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) oceń transfer modelu na wyłączone linie`.
+
+Zrobione:
+- Oceniono zamrożone prognozy linii 123/138/139/194/494/704 oraz indywidualne modele i rozkład na wspólnych przyjazdach. Ukończono osiem dób TEST, trzy warianty i 30 seedów. Zwykłe doby obejmują 64 696 przyjazdów, nietypowe 39 394. [Raport, wykres i wyniki](results/FINAL_TRANSFER_LINII.md).
+- Dla prognoz lokalnych zastosowano dokładnie ten sam bank CALIB i zakres sześciu linii co w zamrożonej ocenie przestrzennej. Pierwszy seed transferu w każdej dobie odtworzono do tolerancji 1e-6 s.
+- Na zwykłych dobach średni dobowy RMSE wynosi 222,0 s dla transferu, 218,5 s dla parametrów indywidualnych i 201,0 s dla rozkładu. Indywidualny model ma niższy RMSE od transferu na trzech z sześciu linii przy agregacji przyjazdów danej linii.
+
+Decyzje:
+- Sześć linii wyłączono jednocześnie z uczenia wspólnych warstw i banku startów. To ustalony test przenoszenia na zbiór kontrolny, nie sześć osobnych ponownych dopasowań warstw.
+- Zachowano wszystkie zamrożone prognozy. Nie dopasowano modeli po TEST. Do porównania wygenerowano wyłącznie prognozy istniejących parametrów lokalnych ze zgodnymi warunkami brzegowymi.
+- Pełnosieciowa ocena całych obiegów i ocena wybranego zakresu z bankiem poprzedników są osobnymi eksperymentami. Rozdzielono także średnią dobowych RMSE od wyniku po wszystkich przyjazdach linii.
+- Sparowana różnica lokalny minus transfer wynosi -3,6 s, a 95% przedział z losowania dób od -16,3 do +7,9 s. Próba nie rozstrzyga jednolitej przewagi indywidualnego dopasowania.
+
+Sprawdzone:
+- Wszystkie osiem partycji, zgodność modeli wspólnych, CALIB banku, identyczne liczebności przyjazdów dla wariantów i seedów. Linia 494 jest ocenialna tylko w dwóch zwykłych dobach; brak GPS nie jest zerowym błędem.
+- Test wspólnego banku i zakresu, odrzucenie brakujących dób oraz regresja porównania Int64/int64. Publikacja pierwotnie odrzucała identyczne liczebności o różnych typach całkowitych; poprawiono porównanie wartości i sprawdzono rzeczywisty błąd liczebności.
+- Jedenaście testów adaptera, metryk i mechanizmu przestrzennego zaliczonych; Ruff i formatowanie poprawne. Właściwy wykres obejrzany, legenda i opisy nie zasłaniają wartości. Pełny zestaw: 1011 testów zaliczonych w 174,47 s.
+
+Otwarte / dalej:
+- Rankingi podatności, ogony opóźnień, stabilność losowań i diagnostyki dopasowania, aktualizacja końcowego dokumentu oraz Unity.
+
+
+## 2026-11-18 - komplet końcowej symulacji linii do Areny
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcową symulację linii do Areny`; adapter `a0bce2fa`, publikacja `16f72cfd`.
+
+Zrobione:
+- Ukończono pięć dób, 30 powtórzeń i 13 wariantów: 1950 przebiegów oraz 23 400 wierszy miar. [Raport z wykresem i tabelami](results/FINAL_LINIA_ARENA.md).
+- Przy odjazdach co 15 min miara oczekiwania bezpośredniej nowej linii wynosi około 7,7 min do Areny i 7,5 min w przeciwnym kierunku dla parametrów grupy częstych linii. Na fragmentach trasy porównano także baseline i wzmocnienie 139/124.
+- Koszt nowej linii wynosi średnio 118,25 / 82,39 / 69,95 pojazdogodziny na dobę przy odjazdach co 10/15/20 min, ze szczytem floty 10/7/6 pojazdów.
+
+Decyzje:
+- Brak bezpośredniego kursu baseline lub wzmocnienia pozostaje brakiem miary, bez twierdzenia o braku możliwości podróży z przesiadką. Miary dotyczą określonych słupków i pełnych odstępów w oknie.
+- Wyniki są warunkowe względem trzech wariantów transferu parametrów i pięciu dób. Nie prognozują liczby pasażerów ani opłacalności finansowej.
+
+Sprawdzone:
+- Wszystkie 155 partycji planów i wyników, ich SHA, komplet siatki wariantów i relacji. Różnica trajektorii oryginałów wynosi dokładnie 0 s, bez naruszeń chronologii.
+- Właściwy wykres obejrzany; raport i jego dane sprawdzone. Manifest kontroli SHA `45769284f4fdb61513f9510d910de3ded23494f61c3994e26bd82e6e7c2465f9`.
+
+Otwarte / dalej:
+- Ocena linii wyłączonych z kalibracji, rankingi i pozostałe diagnostyki, sprawozdanie oraz Unity.
+
+
+## 2026-11-18 - zaliczony smoke i pełna seria Areny
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przygotuj publikację końcowej serii Areny`; adapter `a0bce2fa`.
+
+Zrobione:
+- Ukończono pięć dób smoke i wszystkie 65 przebiegów. Różnica trajektorii oryginalnych kursów wynosi dokładnie 0 s, nie ma naruszeń jazdy ani obrotu. Wszystkie porównania planowego budżetu mieszczą się w 5%; największa różnica wynosi 4,4891%.
+- Potwierdzono, że koszty odtwarzają wcześniejszy audyt przygotowania profili. Zapisano publiczną [kontrolę techniczną](benchmarks/final-v1/arena-smoke-complete.json).
+- Po zaliczeniu bramki wystartowała pełna seria: pięć dób, 30 seedów, 13 wariantów. Dodano publikację pełnych wyników, kosztów i wykresu oczekiwania w dwóch kierunkach. Publikacja odrzuca smoke oraz niekompletną siatkę.
+
+Decyzje:
+- Brak bezpośredniej oferty pozostaje brakiem miary oczekiwania, zamiast zerem. Wzmocnienie 139/124 może poprawiać fragmenty podróży bez tworzenia bezpośredniego kursu całej relacji.
+- Uśredniamy najpierw replikacje w dobie, potem doby z równymi wagami. Przedział dla miary oczekiwania losuje całe doby i ma zakres pięciu wskazanych dni.
+- Miara oczekiwania wykorzystuje pełne odstępy między pierwszym i ostatnim odjazdem w oknie; czas pokrycia pozostaje w tabelach. Nie jest to cała podróż od drzwi do drzwi.
+
+Sprawdzone:
+- Wszystkie dzienne plany i replikacje smoke oraz ich SHA, identyczność kosztów z przygotowaniem do tolerancji 1e-9 h.
+- Publikację i układ wykresu sprawdzono na osobnej, jawnie oznaczonej kopii smoke w `/tmp`; te liczby i pliki nie są publikowane jako końcowa seria. Przy tej kontroli poprawiono tworzenie katalogu raportu.
+- Zestaw 32 testów adaptera, metryk, wspólnych szumów i publikacji zaliczony; Ruff i formatowanie poprawne. Pełny zestaw po dodaniu adapterów: 1008 testów zaliczonych w 148,47 s.
+
+Otwarte / dalej:
+- Pełna seria trwa. Po komplecie ma automatycznie powstać właściwy raport; następnie trzeba sprawdzić jego wyniki i wykres.
+- Rankingi podatności i pozostałe diagnostyki, sprawozdanie końcowe oraz Unity.
+
+
+## 2026-11-18 - komplet końcowych zakłóceń w sześciu lokalizacjach
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe wyniki zakłóceń`; narzędzia `92f659a0`.
+
+Zrobione:
+- Ukończono 150 par doba/seed i 2700 porównań interwencji z kontrolą, z dawkami 2/5/10 min. [Raport z wykresem i tabelą](results/FINAL_ZAKLOCENIA.md).
+- Przy pięciu minutach Muzeum Narodowe -> Jubilat daje średnio 12,2 kolejnego opóźnionego kursu. Rondo Grunwaldzkie -> Konopnickiej oraz Plac Inwalidów -> AGH / UR mają po 19,2 bezpośrednio opóźnionego kursu, ale odpowiednio 10,8 i 5,9 kolejnego kursu.
+- Raport rozdziela wpływ dawki, doby i lokalizacji oraz podaje zakres wniosków. W tabelach pozostają zasięg, czas ostatniego przekroczenia progu i skutki utrzymujące się do końca obiegu.
+
+Decyzje:
+- Każda doba ma równą wagę. Przedziały bootstrapowe losują całe doby, zachowując parowanie lokalizacji; nie służą twierdzeniom o stabilności sezonowej.
+- Kolejność średnich skutków zmienia się wraz z dawką. Wyższa średnia przy nakładających się przedziałach nie rozstrzyga przewagi lokalizacji.
+
+Sprawdzone:
+- SHA wszystkich 150 partycji i podsumowania `7bed7caa5c81c787e073ec79ba471113e1e8a3bd079a811ca52c77da313d7519`, pełna siatka 2700 kluczy i skończone wyniki.
+- Obejrzano właściwy wykres i sprawdzono opis. Po dodaniu interpretacji publikacja odtworzyła te same wyniki i wykres; zmienił się wyłącznie opis raportu.
+- Zestaw 32 testów adaptera Areny, metryk, szumów i bramek publikacji zaliczony; Ruff i formatowanie poprawne.
+
+Otwarte / dalej:
+- Pełna seria Areny jest w toku. Pozostają rankingi podatności, pozostałe diagnostyki oraz aktualizacja sprawozdania i Unity.
+
+
+## 2026-11-18 - uruchomienie końcowej symulacji linii do Areny
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) uruchom końcowy eksperyment linii do Areny`.
+
+Zrobione:
+- Przygotowano adapter końcowego modelu dla baseline, nowej linii z odstępem 10/15/20 min i wzmocnienia 139/124 o porównywalnym koszcie. Nowa linia ma trzy warianty transferu parametrów: grupa frequent, linia 139 i linia 124.
+- Profile przejazdów pochodzą wyłącznie z 19 dób CALIB i wcześniejszej niezmiennej migawki przygotowania. Geometria, słupki i punkty dojścia pozostają bez zmian. Obecny eksperyment DES mierzy relacje bezpośrednie, nie pełne podróże z przesiadkami.
+- Uruchomiono smoke: pięć zwykłych dób TEST, po jednym seedzie i 13 wariantach. Pełna seria 5x30 może uruchomić się dopiero po zgodnej i kompletnej próbie technicznej.
+
+Decyzje:
+- Finalne minima obrotu dawców wynoszą około 98,0 s (frequent), 73,8 s (124) i 1,9 s (139). Przyjęte 360 s spełnia wszystkie minima, więc przygotowany audyt planowego kosztu zachowuje ważność.
+- Seedy 60101-60130 i mapowanie na dobę są wspólne z oceną końcową. Transfer dodaje parametry tylko nowej linii i nie zmienia istniejących modeli.
+- Próba techniczna sprawdza chronologię, minimalne czasy jazdy i obrotu, budżet oraz identyczność trajektorii wszystkich oryginalnych kursów. Wynik smoke nie jest końcową analizą niepewności.
+
+Sprawdzone:
+- Test transferu zachowuje oryginalne modele i odrzuca dawcę bez lokalnego dopasowania. Bramka full odrzuca deklarację ukończenia smoke z brakującymi partycjami dni.
+- Łącznie 21 testów adaptera, istniejącego mechanizmu nowej linii i wspólnych szumów zaliczonych. Ruff i formatowanie poprawne.
+
+Otwarte / dalej:
+- Potwierdzić pięć kompletnych dób smoke, uruchomienie pełnej serii, następnie opracować jej wyniki. Sześć lokalizacji zakłóceń nadal się liczy.
+- Rankingi i pozostałe diagnostyki, raport końcowy oraz Unity.
+
+
+## 2026-11-18 - komplet wyników autobusu rezerwowego
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe wyniki autobusu rezerwowego`; narzędzia `2391eccd`.
+
+Zrobione:
+- Ukończono wszystkie 150 symulacji incydentu i 1350 ocen oferty. [Raport z tabelą i wykresem](results/FINAL_AUTOBUS_REZERWOWY.md) rozdziela obie reguły oraz czas reakcji 2/5/10 min.
+- Reguły wybrały różne linie tylko w dwóch ze 150 par dla reakcji 2 min; dla 5 i 10 min decyzje były takie same. Dla reguły przerwy przy reakcji 2 min największa część przerwy zmalała średnio o 283,8 s, a średni czas do odjazdu o 4,5 s. Przy 5 min zmiany wyniosły odpowiednio 219,3 s i 6,2 s.
+- Raport wskazuje konkretne kierunki, słupki, definicje miar i ograniczenie do dodatkowego odjazdu na jednym terminalu.
+
+Decyzje:
+- Interpretujemy osobno ograniczenie największej przerwy i średni czas do odjazdu. Uśrednienie trzech linii i całej godziny daje mały efekt pojedynczego dodatkowego odjazdu; nie jest to miara liczby obsłużonych pasażerów.
+- Zachowano wszystkie replikacje i doby z równymi wagami. Nie dopasowano reguł ani modelu do końcowych wyników.
+
+Sprawdzone:
+- Kompletność kluczy i SHA 150 partycji oraz podsumowania `b6cff625ab10a14900ce18440b560e922b0ece357bb9d4cc42f7b640ab7de4fa`. Ukończenie i publikacja mają osobne manifesty.
+- Obejrzano wykres i sprawdzono raport. Nazwy słupków potwierdzono w zamrożonym GTFS. Sześć testów adaptera, reguł i publikacji zaliczonych; Ruff i formatowanie poprawne.
+
+Otwarte / dalej:
+- Zakłócenia sześciu lokalizacji nadal się liczą. Pozostają linia do Areny, rankingi i diagnostyki, aktualizacja końcowego dokumentu i Unity.
+
+
+## 2026-11-18 - końcowe porównanie reguł autobusu rezerwowego
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przelicz reguły autobusu rezerwowego na końcowym modelu`.
+
+Zrobione:
+- Uruchomiono 150 sparowanych symulacji incydentu Muzeum Narodowe -> Jubilat na pięciu zwykłych dobach TEST i 30 seedach. Dla każdej porównujemy brak rezerwy oraz reguły największego opóźnienia i najdłuższej przerwy, z reakcją po 2/5/10 min.
+- Zachowano terminal Os. Podwawelskie i trzy wcześniejsze oferty 124/300/708. Decyzja powstaje o 17:00, wyłącznie z rozkładu i wykonanych zdarzeń. Przyszłe odjazdy służą dopiero ocenie oferty.
+- Dodano publikację pełnej siatki 1350 ocen, wyników dobowych, wyboru linii i wykresów, po kontroli kompletności wszystkich partycji.
+
+Decyzje:
+- Autobus i kierowca są dostępni na terminalu w chwili decyzji. Każda reguła osobno korzysta z tego samego jednego zasobu. Przy braku odpowiedniej przerwy rezerwa pozostaje na miejscu.
+- Jest to studium dodatkowego odjazdu na jednym terminalu. Nie symulujemy trasy i powrotu nowego pojazdu; planowy czas jednokierunkowej usługi nie jest pełnym kosztem dyżuru.
+- Średni czas do odjazdu zakłada równomierne przychodzenie między 17:00 a 18:00 i równe wagi trzech linii. Nie zastępuje oceny z liczbą pasażerów.
+
+Sprawdzone:
+- Test zmienia przyszłe czasy zdarzeń i potwierdza te same prognozy oraz wybory linii; ocena końcowego skutku może się zmienić. Sprawdzono pojedynczy zasób, dwa różne wybory oraz odrzucenie niepełnych wyników przez publikację.
+- Sześć testów adaptera, istniejących reguł i publikacji zaliczonych. Ruff i formatowanie sprawdzone. Pierwsze produkcyjne partie są poprawne.
+
+Otwarte / dalej:
+- Ukończyć serię i zweryfikować właściwy raport oraz wykres. Zakłócenia sześciu lokalizacji również nadal się liczą.
+- Linia do Areny, rankingi, pozostałe diagnostyki, raport końcowy i Unity.
+
+
+## 2026-11-18 - wyniki końcowego eksperymentu z przerwami 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe wyniki przerw linii 301`; narzędzia `92f659a0`.
+
+Zrobione:
+- Ukończono pięć zwykłych dób TEST, 30 sparowanych powtórzeń i cztery warianty planu, łącznie 600 przebiegów. [Raport z tabelą i wykresem](results/FINAL_PRZERWY_301.md).
+- Dodano podsumowanie: wariant +5 min daje średnio 108,7 s spóźnienia względem własnego planu, wobec 107,7 s w kontroli. Faktyczny przyjazd przesuwa się o 276,0 s, a zajętość pojazdów rośnie o 1,2 h na dobę.
+
+Decyzje:
+- Wynik obejmuje kursy 301 w całej dobie, z pominięciem pierwszego przystanku. Doby mają równe wagi. Przy tej definicji i w tej próbie dodanie przerw nie poprawiło średniej punktualności; nie zmieniamy parametrów po TEST.
+- Zajętość obejmuje czas między początkiem i końcem obiegu, łącznie z przerwami. Nie przedstawiamy jej jako liczby dodatkowych pojazdów potrzebnych do zachowania godzin odjazdów.
+
+Sprawdzone:
+- Wszystkie 150 niezmiennych partycji i ich manifesty, pełna siatka wariantów, skończone wyniki, zgodność modelu i kodu z zamrożonym wyborem. Podsumowanie SHA `3b5373a1c15d2ee7daa58859a492698a5173ba164c6b106414c0179ed6956b3a`.
+- Obejrzano właściwy wykres i sprawdzono opis miar. Pełny zestaw: 1003 testy zaliczone w 171,86 s. Ruff i formatowanie sprawdzone.
+
+Otwarte / dalej:
+- Zakłócenia w sześciu lokalizacjach nadal się liczą. Pozostałe scenariusze, diagnostyki oraz aktualizacja końcowego sprawozdania i Unity są osobnymi zadaniami.
+
+
+## 2026-11-18 - końcowe scenariusze zakłóceń i przerw 301
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przelicz końcowe zakłócenia i przerwy 301`.
+
+Zrobione:
+- Uruchomiono sześć historycznie wybranych lokalizacji na pięciu zwykłych dobach TEST, z dawkami 2/5/10 min, oknem 16:30-17:00 i progiem dodatkowego opóźnienia 60 s. Plan obejmuje 150 par doba/seed i 2700 interwencji względem wspólnych kontroli.
+- Uruchomiono zapas 0/2/5/8 min w obiegach 301, z przesunięciem planu i następnych kursów, na tych samych pięciu dobach i 30 seedach. Osobno liczymy spóźnienie względem własnego planu, rzeczywistą zmianę godziny przyjazdu i zajętość pojazdów.
+- Dodano publikację raportów, tabel i wykresów po sprawdzeniu kompletności. Ukończone partycje są niezmienne, a wznowienie wymaga identycznych źródeł, kodu, modelu i protokołu.
+
+Decyzje:
+- Wszystkie scenariusze korzystają z pełnego DES wybranego na SELECT. Wyniki TEST nie służą ponownemu dopasowaniu parametrów.
+- Zachowano wcześniejszy wybór odcinków. Obecna ekspozycja wynika z rozkładu każdej doby. Seedy 60101-60130 są przekształcane na seedy dobowe tak samo jak w końcowej ocenie modeli.
+- Agregacja nadaje dobom równe wagi; wykres zakłóceń pokazuje też zmienność między pięcioma dobami. Dwie doby robocze i trzy weekendowe ograniczają zakres wniosków.
+
+Sprawdzone:
+- Testy zachowania kontroli przy dawce zerowej, przekazania skutku wyłącznie w obiegu, zgodności silników oraz rozdzielenia zmiany rozkładu od rzeczywistego przyjazdu. Publikacja odrzuca brakujące seedy lub warianty.
+- Pierwsze produkcyjne partycje obu eksperymentów zapisują się poprawnie. Kontrole sprawdzają fizyczną chronologię i niezmienione trajektorie niepowiązanych obiegów. Ruff i formatowanie sprawdzone.
+
+Otwarte / dalej:
+- Oba przebiegi są w toku. Po ukończeniu zweryfikować raporty i obejrzeć właściwe wykresy; nie przedstawiać uruchomienia jako gotowych wyników.
+- Autobus rezerwowy, linia do Areny, diagnostyki i aktualizacja dokumentu końcowego oraz scen Unity.
+
+
+## 2026-11-17 - komplet wyników TEST i raport porównania modeli
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) opublikuj końcowe porównanie modeli na TEST`.
+
+Zrobione:
+- Ukończono osiem dób TEST, sześć wariantów i 30 replikacji. Zwykłe doby obejmują 524 511 przyjazdów GPS, a nietypowe 345 485.
+- Opublikowano [raport z wykresem i tabelami](results/FINAL_TEST_MODELI.md), miary według rodzaju dnia, RMSE linii oraz zliczenie najniższych wyników.
+- Dopisano interpretację różnic między dniami roboczymi i weekendami oraz wynik ablacji obiegów. Poprawiono formatowanie liczb, które nieprawidłowo zastępowało interpunkcję w zdaniach.
+
+Decyzje:
+- Pełny DES pozostaje modelem wybranym na SELECT. Wyniki TEST zachowano jako ocenę tego wyboru wraz z wcześniej określonymi modelami odniesienia i ablacjami.
+- W zwykłym TEST pełny DES ma niższy RMSE od rozkładu o 2,21%, ale wyższy MAE. W weekendy rozkład osiąga niższe wartości obu miar. Wariant z rozciętymi obiegami ma najniższy RMSE, co wskazuje ograniczenie ocenianej konfiguracji przekazywania opóźnień.
+
+Sprawdzone:
+- Weryfikacja SHA wszystkich ośmiu partycji, podsumowania, raportu i wykresu. Każdy wariant i seed ma identyczną próbę GPS w danej dobie; komplet 180 kombinacji wariantu i replikacji.
+- Obejrzano właściwy wykres TEST. Po poprawieniu publikacji sprawdzono interpunkcję i aktualne SHA. Wyniki symulacji i decyzja wyboru mają zachowane sumy kontrolne.
+
+Otwarte / dalej:
+- Końcowe scenariusze zakłóceń, przerw 301, autobusu rezerwowego i linii do Areny, pozostałe diagnostyki, aktualizacja sprawozdania i scen Unity.
+
+
+## 2026-11-17 - uruchomienie końcowej oceny TEST
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) uruchom ocenę zamrożonego modelu na TEST`.
+
+Zrobione:
+- Uruchomiono ocenę sześciu wariantów na pięciu zwykłych i trzech nietypowych dobach TEST, po 30 replikacji. Źródłem jest kopia pełnego rejestru zamrożona po SELECT.
+- Dodano kontrolę identyczności decyzji, modeli odniesienia, źródeł i kodu względem SELECT oraz rozłączności dat przed odczytem wyników TEST. Wyniki dzienne mają niezmienne partycje i kontrolowane wznowienie.
+- Przygotowano publikację raportu, tabel kohort, RMSE linii, zliczenia najniższych RMSE i wykresu po ukończeniu całej oceny. Uruchomiono dalszy etap publikacji oczekujący na komplet wyników.
+
+Decyzje:
+- Zachowano wybór pełnego DES i kryterium średniego dobowego RMSE średniej prognozy. Ocena obejmuje też wcześniej ustalone modele odniesienia i ablacje. Miary przedstawiamy dla zwykłych dni roboczych, weekendów i dób nietypowych.
+- Zliczenie najlepszych wyników linii waży zdarzenia zwykłych dób jednakowo i uwzględnia remisy. Opis raportu wyjaśnia tę agregację.
+
+Sprawdzone:
+- Pełny zestaw: 999 testów zaliczonych w 171,36 s. Nowe przypadki sprawdzają zmianę decyzji, seedów i nakładanie się dat TEST. Ruff oraz formatowanie poprawne.
+- Pierwsza doba TEST, 7 listopada, ukończyła wszystkie sześć wariantów na 81 363 przyjazdach. Kolejna doba się liczy. Publikację i render wykresu sprawdzono w osobnym katalogu kontrolnym z danymi CALIB.
+
+Otwarte / dalej:
+- Ukończenie pozostałych dób i sprawdzenie właściwego raportu TEST. Dalsze eksperymenty oraz aktualizacja raportu końcowego i Unity pozostają do wykonania.
+
+
+## 2026-11-17 - ukończenie SELECT i zamrożenie wyboru DES
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) zamroź wybór DES po ukończeniu SELECT`.
+
+Zrobione:
+- Ukończono dziewięć dób SELECT, sześć wariantów i 30 replikacji na wspólnych 1 249 259 przyjazdach. [Ranking i definicja miary](data/FINAL_ZAMROZENIE.md#ukończony-wybór-na-select).
+- Pełny DES wygrał z wariantem bez wspólnych zakłóceń według średniej dobowej RMSE średniej prognozy (293,63 vs 295,80 s). W całym porównaniu najniższy RMSE uzyskał AR (273,94 s).
+- Zamrożono model DES przed TEST, kopiując wszystkie warstwy i modele lokalne, ranking i manifesty dobowych wyników. SHA decyzji i modeli: `f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189`.
+
+Decyzje:
+- Zastosowano kryterium określone przed SELECT. Wybór porównuje dwa warianty DES. Pełny ranking obejmuje również pozostałe modele odniesienia.
+
+Sprawdzone:
+- Każda z dziewięciu partycji i podsumowanie przeszły kontrolę SHA. Potwierdzono jednakowe liczby zdarzeń między wariantami i replikacjami oraz 155 modeli w rejestrze.
+
+Otwarte / dalej:
+- Końcowa ocena TEST i eksperymenty z zamrożonym wyborem.
+
+
+## 2026-11-17 - poprawny punkt startowy dla dopasowań 290 i 608
+
+**Kto:** Kacper Lipiec
+**Commity:** `(fix) ponów dwie linie z poprawnym punktem startowym`.
+
+Zrobione:
+- Ustalono, że błędy 290 i 608 wystąpiły przed pierwszą próbą optymalizacji. Startowy model grupowy dawał nieokreśloną cechę korelacji między końcem poprzedniego i początkiem następnego kursu.
+- Sprawdzono na CALIB jeden punkt początkowy z dodatnią średnią i większą zmiennością szumu startu. Następnie uruchomiono dwa restarty po 64 próby dla każdej linii, w osobnym katalogu `local-retry-v1`.
+- Dodano publikację nowego rejestru po ukończeniu obu restartów obu linii. Skrypt SELECT pobiera ścieżkę ukończonego rejestru z aktualnego pliku postępu.
+
+Decyzje:
+- Początkowe `loop.delta_mean_s` i `loop.delta_sd_s` wynoszą po 60 s. Wybór powstał na CALIB, w dotychczasowych granicach. Pozostałe wartości początkowe pochodzą z grupy, a wszystkie osiem parametrów lokalnych podlega dalszej optymalizacji.
+- Funkcja celu nadal obejmuje korelację. Niepoprawne próby są zapisywane i wliczane do budżetu. Wybór modelu wymaga dwóch pełnych restartów na tej samej funkcji celu.
+
+Sprawdzone:
+- W diagnozie nieokreślona była tylko cecha `chain/290/correlation` lub `chain/608/correlation`. Nowe wartości początkowe dały skończony cel odpowiednio 2,6556 i 3,8296. Obie rzeczywiste optymalizacje ukończyły po dwa restarty 64. Nowy rejestr przeszedł kontrolę SHA i zamrożenia LOO; 290 i 608 mają modele lokalne z df>=5. [Końcowe potwierdzenie](benchmarks/final-v1/local-fit-completion.json).
+- Pełny zestaw: 998 testów zaliczonych w 186,68 s. Testy punktu początkowego potwierdzają tożsamość warstw wspólnych i grupowych, zachowanie pozostałych parametrów oraz odrzucenie publikacji przy nieudanym restarcie. Ruff i formatowanie poprawne. [Decyzja i SHA](benchmarks/final-v1/local-retry-decision.json).
+
+Otwarte / dalej:
+- Oba ponowienia zakończono o 22:27. Kontrola potwierdziła 155 modeli i zgodne zamrożenie LOO. Uruchomiono SELECT na gotowym rejestrze, następnie pozostaje wybór konfiguracji i końcowy TEST. Trzy lokalne zmiany Unity pozostają poza zakresem.
+
+
+## 2026-11-16 - porównanie pełnej sieci i przygotowanie scenariuszy
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) przygotuj porównanie SELECT i audyt scenariuszy`.
+
+Zrobione:
+- Dodano wznawialne porównanie dla dziewięciu zwykłych dób SELECT, po jednej replikacji w pamięci. Zachowano osobno metryki średniej prognozy, pojedynczych przebiegów i pokrycie linii.
+- Sprawdzono 17 rozkładów pod kątem sześciu odcinków zakłóceń, dodatkowych przerw 301 i oferty rezerwy z Os. Podwawelskiego. Utrwalono dzienny audyt wejść niezależnie od fitów.
+- Wyznaczono profile planowe dawców 139/124 na CALIB. We wszystkich 15 zestawieniach doby i odstępu dla linii do Areny koszt wzmocnienia 139/124 zmieścił się w tolerancji 5% przy planowym obrocie minimum 6 min.
+
+Decyzje:
+- Miara główna wyboru konfiguracji to średnia z dobowych RMSE średniej prognozy. Remis rozstrzyga średni dobowy MAE, a w razie dalszego remisu pełny DES. Porównujemy pełny DES i DES bez wspólnych zakłóceń. Rozcięcie obiegów służy diagnozie mechanizmu; rozkład, AR i model empiryczny są odniesieniami.
+- Kontrola rozkładu obejmuje zarówno dni zwykłe, jak i nietypowe TEST; odczytano plan bez oceny opóźnień GPS. Audyt rezerwy sprawdza istnienie oferty i ekspozycji, a faktyczną lukę sprawdzi późniejsza symulacja.
+
+Sprawdzone:
+- Zgodność GTFS z kluczami, przystankami i sekundami w obserwacjach wszystkich 9 dób SELECT. Próba CALIB objęła 138 221 przyjazdów na 151 liniach z GPS (154 aktywne linie). Wszystkie 6 wariantów i 30 replikacji na wariant użyły wspólnej próby. Powtórne polecenie pominęło ukończoną partycję.
+- Pełny zestaw 996 testów, w tym przypadki kolejności zdarzeń, brakującej prognozy i równej wagi dni. Ruff i formatowanie poprawne. [Wyniki kontroli](benchmarks/final-v1/selection-and-scenario-preparation.json).
+
+Otwarte / dalej:
+- Ukończyć kolejkę DES, uruchomić SELECT, zapisać wybraną konfigurację, potem ocenić TEST i efekty scenariuszy. [Polecenia i kryteria](data/FINAL_ZAMROZENIE.md).
+
+
+## 2026-11-16 - wyniki propagacji GPS i próba porównania modeli
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) udokumentuj propagację GPS i sprawdź porównanie modeli`.
+
+Zrobione:
+- Przygotowano [wykres i wnioski z propagacji GPS](results/FINAL_PROPAGACJA_GPS.md) z odsetkami i liczebnościami, w tym porównaniem po wyłączeniu linii 704.
+- Uruchomiono porównanie na linii 179 z 5 października. Wspólna próba obejmuje rozkład, AR, model empiryczny, DES, DES bez wspólnych zakłóceń i DES z rozciętymi obiegami. Zapisano osobno metryki średniej prognozy i każdego przebiegu.
+
+Decyzje:
+- Wykres GPS waży każdą obserwowaną parę jednakowo i ogranicza próbę do par z tym samym pojazdem. Wyłączenie 704 dotyczy obu stron pary.
+- Próba techniczna symuluje całą sieć dnia i ocenia linię 179 z modelami sprzed fitów lokalnych. Służy weryfikacji porównania przed SELECT i TEST.
+
+Sprawdzone:
+- Odczyt wykresu i liczb. Migawka porównania zawiera 6 wyników średniej prognozy oraz 180 wyników replikacji, każdy na tych samych 5311 przyjazdach. Przeszło 13 testów skupionych oraz Ruff i kontrola formatowania.
+
+Otwarte / dalej:
+- Podłączenie rejestru lokalnego oraz ocena SELECT i TEST po zakończeniu kolejki DES.
+
+
+## 2026-11-16 - modele odniesienia i propagacja GPS na CALIB
+
+**Kto:** Kacper Lipiec
+**Commity:** `(feat) dopasuj końcowe modele odniesienia na CALIB`.
+
+Zrobione:
+- Dopasowano AR i empiryczne pule na 19 dobach CALIB. Utrwalono 163 dopasowania AR na poziomach linii, grup i całej próby, 2 024 414 przyrostów oraz 139 850 początków kursów.
+- Zapisano dzienne liczebności par kolejnych kursów GPS i odjazdów opóźnionych o co najmniej 120 s, według przerwy i opóźnienia na końcu poprzedniego kursu. Weryfikacja tego samego pojazdu pozostawia 91 356 par, a wyłączenie 704 po obu stronach pary pozostawia 88 447.
+- Dodano metryki błędu średniej prognozy oraz błędów każdego przebiegu, z kontrolą kompletnych kluczy przyjazdów GPS.
+
+Decyzje:
+- Próg 30 obserwacji dla lokalnych pul i dopasowań odniesienia zachowano z poprzedniego porównania. Przypisania linii pochodzą z zamrożonych grup.
+
+Sprawdzone:
+- Migawka modeli odniesienia ma SHA `fe1baf22247be91d8d8da6205a90b559051ed5480858c8e94010c406cc9f0a8d`. Rozkład, AR i model empiryczny sprawdzono na tych samych 5311 przyjazdach linii 179 w jednej dobie CALIB po 30 replikacji. Testy skupione: 13 zaliczonych.
+
+Otwarte / dalej:
+- Podłączyć metryki do końcowego porównania z DES po zakończeniu fitów lokalnych. Ocena SELECT i TEST pozostaje do wykonania.
+
+
+## 2026-11-16 - zamrożenie prognoz i start pełnej kolejki lokalnej
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `2d4e57a5`; `(feat) uruchom końcową kolejkę dopasowań lokalnych`.
+
+Zrobione:
+- Ukończono prognozy sześciu chronionych linii dla 20 przyszłych dób po 30 replikacji: 12 438 720 wierszy symulacji. Zamrożono je z commitem modeli `2d4e57a5773104e9392e09dcb9673d23827950a8`; artefakt ma SHA `62566cc5665098e7e5eab895aac59d6f517cd915ec87054974671820cfa3a36a`. Nie obliczono wyników względem przyszłego GPS. [Potwierdzenie](benchmarks/final-v1/spatial-freeze.json).
+- Utworzono osobny trening lokalny, przywracając 8510 końców kursów CALIB chronionych linii. Wszystkie pozostałe pliki są identyczne z wejściami przestrzennymi; po odjęciu przywróconych wierszy otrzymujemy dokładnie poprzedni bank. Trening i prognozy modelu przestrzennego pozostają niezmienione.
+- Uruchomiono lokalne 2x64 dla 155 kwalifikujących się linii. Pilot 179 ukończył oba restarty; wygrał seed 40302 według tego samego celu CALIB. Pozostałe 154 linie są w kolejce partii po trzy.
+- Pomiar drugiego restartu 179: 1,585 GiB szczytowego RSS. Dla 16 GiB fizycznego RAM, limitu połowy pamięci, zapasu 1,5x i minimum 2,8 GiB na proces uruchomiono dwie partie równolegle. Fity wykonuje dotychczasowy silnik workera, po jednym procesie replikacji na partię.
+
+Decyzje:
+- Wybór lokalny wymaga obu pełnych budżetów, identycznej funkcji celu i zgodnych modeli. Pojedynczy udany restart nie zastępuje nieudanego; linia pozostaje `needs_retry`. Siedem linii z małą próbą zachowa grupowy fallback.
+- Przywrócony bank jest dostępny wyłącznie dla modeli lokalnych po zamrożeniu niezależnej oceny przestrzennej. Nie zwiększamy treningu o SELECT lub TEST. Ukończenie zaplanowanego budżetu nie oznacza dowodu zbieżności; po serii pozostaje diagnostyka krzywych i granic na CALIB/SELECT przed otwarciem TEST.
+
+Sprawdzone:
+- Rzeczywiste `freeze_predictions` sprawdziło zawartość commitu modeli i kompletne prognozy; `require_loo_freeze` przechodzi dla wszystkich sześciu linii. Zweryfikowano zgodność kodu i treningu bieżącej kolejki z warstwami przestrzennymi.
+- TDD RED/GREEN: przygotowanie banku i kolejki; testy potwierdzają zachowanie kopii przestrzennej, odrzucenie zmiany innych końców, niepełnego budżetu i różnych celów, brak wyboru przy nieudanym restarcie oraz przerwanie przed odczytem danych przy innym workerze. Pilot 179 potwierdził wybór z prawdziwych raportów dwóch restartów.
+- Pełny zestaw po ostatniej kontroli: 993 testy zaliczone w 190,26 s. Ruff i kontrole formatowania poprawne. Początkowy systemowy pomiar `time` nie miał dostępu do sysctl w sandboxie; ukończony fit zachowano, a właściwy pomiar wykonano przez `resource.getrusage` bez zmiany obliczeń.
+
+Otwarte / dalej:
+- Trwa pełna kolejka, w tym momencie 1/155 modeli zaakceptowany. Stan w `data/processed/final-v1/local-fits/progress.json`; wynik aktualizuje się po ukończeniu obu restartów całej partii. Po serii: ewentualne kontrolowane retry, diagnostyka, modele odniesienia i wybór na SELECT, potem TEST oraz eksperymenty. Trzy wcześniejsze zmiany Unity pozostają poza zakresem.
+
+## 2026-11-16 - zamrożone grupy i prognozy przed fitami lokalnymi
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `1feb0fba`; `(feat) zamroź warstwy i przygotuj prognozy przestrzenne`.
+
+Zrobione:
+- Ukończono grupy 2x96, wybrano seed 40202 według celu CALIB. Kontrola interakcji dała poprawę 1,06% przy progu 2%; bazowy model zachowuje gamma=0 i brak dodatkowego blokowania. [Wyniki warstw](benchmarks/final-v1/shared-layers.json).
+- Zamrożono warstwy w `configs/final/v1/spatial`, SHA `5400241fb464bcb848b771a21b59165e7935478306227b5acd0dc767ff439737`. Potwierdzono rozłączne role linii, minimum jazdy 1 s, czekanie na odjazd na początku kursu oraz df>=5 dla globalnego fallbacku i grup. Nadal nie wykonano 155 lokalnych fitów.
+- Dodano dzienne prognozy chronionych linii, ich wznowienie i strumieniowe składanie do standardowego artefaktu LOO. Przygotowanie uruchomiono dla 20 przyszłych dób po 30 replikacji. Seedy 60101-60130 są rozłączne z oceną celu treningowego, a data wyznacza osobny strumień dnia.
+- Dodano wiązanie gotowych prognoz z rzeczywistym commitem modeli przez istniejącą bramkę `freeze_predictions`. Sam kod nie omija wymogu `loo_freeze.yaml` przed lokalnymi fitami chronionych linii.
+
+Decyzje:
+- Prognozy powstają bez przyszłych opóźnień GPS; bank zawiera wyłącznie CALIB i linie dopuszczone do modelu przestrzennego. Wygenerowanie trajektorii dla TEST nie oznacza oceny testowej. Wyniki GPS pozostają nieotwarte do wyboru konfiguracji.
+- Przetwarzanie po dniu ogranicza pamięć i pozwala wznowić przerwany etap bez ponownego losowania gotowych dni. Błędy, niepełne części i zmiany pochodzenia przerywają wykonanie; nie wybieramy tylko korzystnych replikacji.
+
+Sprawdzone:
+- Rzeczywiste zamrożenie porównało modele z SQLite, budżetami 2x96, kontraktem i kodem workera. Odczyt rejestru i kontrola ograniczeń modeli poprawne.
+- TDD RED/GREEN: brak narzędzia prognoz, następnie test prawdziwego silnika dla dwóch przyszłych dni; strażnik zabrania odczytu `raw/events`, sprawdza dobę, linię i seedy, wznowienie bez ponownego liczenia, odrzucenie innych seedów i zmienionej części. Pełny zestaw: 990 testów zaliczonych w 163,62 s; testy prognoz i rejestru: 8 zaliczonych.
+
+Otwarte / dalej:
+- Dokończenie składania prognoz i powiązanie ich z tym commitem modeli, następnie pomiar zasobów i lokalne 2x64 dla 155 linii. Modele odniesienia, wybór SELECT, wynik TEST i eksperymenty pozostają otwarte. Trzy wcześniejsze zmiany Unity poza zakresem.
+
+## 2026-11-16 - ukończone rozszerzenie i naprawa uruchamiania przez dowiązanie
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `28a95ed5`; `(fix) rozwiązuj dowiązania przed uruchomieniem workera`.
+
+Zrobione:
+- Oba restarty ukończyły po 256 prób; wybrano 40102 według celu treningowego. W ostatnich 16 próbach nie było poprawy, a dodatkowe seedy CALIB zachowały ranking bez strat cech i pogorszenia względem początku. Rozrzut parametrów wspólnych pozostaje ograniczeniem, nie dowodem identyfikowalności. [Artefakty i stan](data/FINAL_ZAMROZENIE.md).
+- Naprawiono błąd ścieżki przy uruchamianiu kodu przez dowiązanie `refinement-256/worker`. Wszystkie trzy launchery rozwiązują ścieżkę przed ustawieniem `cwd` oraz `PYTHONPATH`. Nie zmieniono zamrożonego kodu symulacji, danych ani ukończonych fitów.
+- Wznowiono etap `layers`. Kontrola interakcji poprawnie utworzyła migawkę przygotowania po sprawdzeniu zgodności kodu, wartości celu i silników bazowych. Fity oraz diagnostyka 256 nie były powtarzane.
+
+Decyzje:
+- Usunięto rozbieżność ścieżek u źródła zamiast osłabiać bramki SHA lub edytować zamrożony worker. Zachowano ślad poprzedniego błędu w dopisywanym logu.
+
+Sprawdzone:
+- TDD: dwa przypadki uruchomienia warstw przez dowiązanie i launcher zamrożenia odtworzyły błąd przed poprawką; po niej 16 testów skupionych zaliczonych. Import kanonicznej ścieżki oraz rzeczywiste utworzenie migawki interakcji potwierdziły usunięcie przyczyny i zgodność z modelem 256 oraz treningiem. Pełny zestaw: 989 testów zaliczonych w 201,25 s. Ruff i formatowanie 190 plików poprawne.
+
+Otwarte / dalej:
+- Trwają interakcje, potem grupy. Nadal do wykonania zamrożenie modeli i prognoz przestrzennych, lokalne dopasowania, modele odniesienia, SELECT, TEST i eksperymenty. Trzy wcześniejsze zmiany Unity poza zakresem.
+
+## 2026-11-16 - diagnostyka wspólnego fitu i ograniczona kontynuacja
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `d6848fa2`; `(feat) kontynuuj fit wspólny po kontroli stabilności`.
+
+Zrobione:
+- Ukończono oba restarty po 128 prób. Wybrano seed 40102 według minimum celu treningowego. Dodatkowa ocena na seedach treningowych 404/505/606 zachowała ranking i nie wykazała utraty cech ani pogorszenia względem startu. [Wyniki i diagnostyka](data/FINAL_ZAMROZENIE.md#diagnostyka-wspólnego-fitu-i-rozszerzenie-budżetu).
+- Diagnostyka wskazała poprawę 2,81% w ostatnich 16 próbach drugiego restartu, przy progu 2%, oraz rozrzut parametrów wspólnych. Przyjęto jedno rozszerzenie obu restartów do 256 prób. Działa pierwszy restart w osobnej kopii; oryginalne katalogi 128 są zachowane.
+- Zatrzymano kolejkę zależną od pierwszego modelu przed grupami. Jej wykonane studia interakcji zachowano jako robocze, bez publikacji finalnego raportu. Nowa ścieżka po rozszerzeniu ponowi diagnostykę, a następnie interakcje i grupy, jeśli kontrola pozwoli.
+- Dodano narzędzie zamrożenia warstw wspólnych i grup po pełnych budżetach, kontroli pochodzenia i diagnostyki. Nie utworzono jeszcze końcowego rejestru ani prognoz przestrzennych.
+
+Decyzje:
+- Kontynuacja dodaje maksymalnie 128 prób do każdego restartu, z tym samym celem, granicami, kodem, danymi i seedami. Wyniki SELECT/TEST nie uczestniczyły w decyzji. Następny sygnał późnej poprawy lub problem dodatkowej oceny zatrzyma automatyczną kolejkę; nie ma bezterminowego zwiększania budżetu.
+- Rozrzut parametrów między restartami nie jest przedziałem ufności ani samodzielnym testem błędu predykcji. Parametrów nie opisujemy jako jednoznacznie zidentyfikowanych. Koszt dodatkowej kontroli to ponowienie zależnych obliczeń dla rozszerzonego modelu.
+
+Sprawdzone:
+- TDD RED/GREEN: brak runnera rozszerzenia i narzędzia zamrożenia; odrzucenie niepełnych grup i zmienionego wybranego modelu; odrzucenie nierozstrzygniętej diagnostyki przed zamrożeniem. Test kopii potwierdza, że dalszy zapis SQLite nie zmienia pierwotnego badania, a wznowienie nie przywraca starego stanu.
+- W rzeczywistym działającym rozszerzeniu porównano pierwsze 128 wierszy obu historii: identyczne z oryginałami. Migawki decyzji i pierwotnego wyboru poprawne. Pełny zestaw: 986 testów zaliczonych w 157,12 s; dodatkowo 13 testów skupionych po ostatniej bramce diagnostycznej. Ruff i formatowanie 190 plików poprawne.
+
+Otwarte / dalej:
+- Dokończenie rozszerzenia i ponownych kontroli, grupy, zamrożenie modeli i prognoz przestrzennych, następnie 155 lokalnych fitów z dwoma restartami oraz modele odniesienia. SELECT, TEST i eksperymenty końcowe pozostają niewykonane. Trzy lokalne zmiany Unity nadal poza zakresem.
+
+## 2026-11-16 - kwalifikacja linii do końcowych fitów lokalnych
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `a445a04c`; `(feat) zamroź kwalifikację linii do końcowych fitów`.
+
+Zrobione:
+- Zliczono skończone kanoniczne obserwacje przyjazdu w CALIB i dni ich występowania. Do fitu kwalifikuje się 155 linii; 7 ma za małą próbę i zachowa model grupowy. [Pokrycie każdej linii](benchmarks/final-v1/route-coverage.csv), [protokół](data/FINAL_ZAMROZENIE.md#kwalifikacja-do-fitów-lokalnych).
+- Utrwalono osobną migawkę planu z SHA `7e787f9a81d086a58d90171cca7d45ef8cca16fed7e0ab1c60d6b7dd87faa185`. Dwa restarty po 64 próby obejmą każdą kwalifikującą się linię, również sześć linii korytarza po zamrożeniu warstw wspólnych. Nie uruchomiono jeszcze fitów lokalnych.
+
+Decyzje:
+- Próg wynosi 200 poprawnych przyjazdów w co najmniej trzech dobach CALIB. Wymóg kilku dni ogranicza fit oparty na pojedynczej dobie, ale nie dowodzi identyfikowalności. Kwalifikacja nie korzysta z SELECT ani TEST. Fity lokalne wymagają wcześniejszego zamrożenia prognoz przestrzennych.
+
+Sprawdzone:
+- Test RED/GREEN obejmuje liczenie różnych dni, odrzucenie braków i nieskończonych opóźnień, linie bez obserwacji i przerwanie przy dniu spoza CALIB. Rzeczywiste przygotowanie i wznowienie planu dały identyczne SHA i liczebności. Pełny zestaw: 984 testy zaliczone w 208,40 s. Ruff i kontrola formatowania poprawne.
+
+Otwarte / dalej:
+- Trwa drugi restart wspólnego fitu. Kolejka `layers-queue.json` oczekuje na oba kompletne restarty, po czym uruchomi kontrolę interakcji i grupy. Dalsze etapy to zamrożenie warstw i prognoz przestrzennych, pomiar zasobów oraz 19 840 zaplanowanych prób lokalnych. Zmiany Unity pozostają poza zakresem.
+
+## 2026-11-16 - wykonanie kolejnych warstw końcowej kalibracji
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `1563e9c1`; `(feat) uruchamiaj końcową kontrolę interakcji i fit grup`.
+
+Zrobione:
+- Dodano fazę `layers` końcowego runnera. Weryfikuje pełne budżety obu restartów, wybiera minimum celu treningowego, uruchamia kontrolę interakcji i dopasowanie grup w zamrożonym workerze. Utrwala konfigurację oraz tożsamość modelu, treningu i kodu.
+- Wznowienie sprawdza gotowe raporty i ich konfiguracje. Zmiana ustawień albo raport z innej konfiguracji przerywają wykonanie. Wymagany wspólny refit interakcji zatrzymuje etap grup.
+
+Decyzje:
+- Zachowano warunek wynikający z kontroli interakcji; sama gotowość runnera nie oznacza ukończenia kalibracji. Faza nie ocenia SELECT ani TEST i nie publikuje końcowego rejestru.
+
+Sprawdzone:
+- TDD: brak fazy odtworzony przez test, następnie poprawne przekazanie wybranego fitu i zewnętrznej konfiguracji do workera. Osobna regresja odtworzyła akceptację obcego raportu i sprawdziła jego odrzucenie. Testy obejmują zatrzymanie przed fitami grup oraz wznowienie bez powtarzania ukończonych jobów. Testy skupione: 12 zaliczonych; pełny zestaw: 983 zaliczone w 194,35 s. Ruff i kontrola formatowania poprawne.
+
+Otwarte / dalej:
+- Dokończenie wspólnego fitu, wykonanie kontroli interakcji i fitu grup, zamrożenie warstw i prognoz przestrzennych przed lokalnymi dopasowaniami. Trzy wcześniejsze zmiany Unity pozostają poza zakresem.
+
+## 2026-11-16 - zamrożenie źródeł i uruchomienie końcowego fitu wspólnego
+
+**Kto:** Kacper Lipiec
+**Commity:** kontynuacja `afce009c`; `(feat) zamroź źródła i uruchom końcową kalibrację`.
+
+Zrobione:
+- Zamrożono kopię 11 912 plików (3 923 987 727 bajtów) oraz ponownie przetworzono 43 doby. Utrwalono podział: 19 CALIB, 9 SELECT, 5 TEST, a dni nietypowe osobno. [Audyt, liczebności, SHA i odtworzenie](data/FINAL_ZAMROZENIE.md).
+- Przygotowano treningowe wejścia 162 linii bez dni SELECT/TEST; z banku warunków brzegowych usunięto 8510 rekordów chronionych linii. Uruchomiono pierwszy z dwóch kolejnych restartów wspólnego fitu po 128 prób.
+- Dodano `build-events --config`, wyłączenie dziedziczenia ról dni przez `split_file: null`, kwalifikację kohort na podstawie jakości, bramki niezmienności wejść i wybór dopiero ukończonych fitów. Parametryzowany runner obsługuje źródła, obserwacje, podział, trening i korytarz.
+
+Decyzje:
+- Użytkownik zamknął zbiór bez kolejnych dni. Okno SELECT kończy się 6.11, TEST obejmuje 7-14.11. Mniejszy zakres testu zaakceptowano przed scoringiem; dwa zwykłe dni robocze i trzy weekendowe raportujemy osobno, bez twierdzeń o szerokiej generalizacji. 10-12.11 pozostają oddzielną kohortą nietypową.
+- Parametry wspólne dopasowujemy wyłącznie na CALIB, z polityką df>=5. Wyników TEST jeszcze nie obliczano; kolejnych warstw i końcowej serii scenariuszy nie oznaczamy jako ukończonych.
+
+Sprawdzone:
+- TDD odtworzyło brak flagi konfiguracji, brak obsługi `split_file: null`, błędy kwalifikacji i brak kontroli budżetu. Testy odrzucają nakładające się okna, powtórzone dni, niepełną noc i luki w dniach specjalnych. Zmiana kolumn błędów modeli nie wpływa na podział.
+- Niezależny przegląd wskazał brak powiązania treningu z zamrożonymi plikami oraz problem ścieżki zewnętrznego protokołu. Oba naprawiono z regresjami RED/GREEN; działający fit zweryfikowano wobec pierwotnych SHA. Kontrole wykrywają także niezgodne pliki wcześniej utworzonego treningu.
+- Pełny pytest po poprawkach: 981 testów zaliczonych w 195,38 s; testy skupione: 41 zaliczonych. Ruff oraz kontrola formatowania i linków poprawne. Wznowienie obserwacji zachowało identyczne SHA rejestru i manifestu.
+
+Otwarte / dalej:
+- Dokończenie dwóch restartów wspólnych, kontrola interakcji, fit grup, zamrożone LOO, fity lokalne i modelów odniesienia, SELECT i końcowy TEST oraz scenariusze. Lokalne materiały i fonty Unity pozostają poza zmianą.
+
+## 2026-11-16 - plan końcowego zamrożenia danych i przeliczeń
+
+**Kto:** Kacper Lipiec
+**Commity:** `(docs) przygotuj plan końcowego zamrożenia danych`.
+
+Zrobione:
+- Przygotowano [plan wykonawczy #92](superpowers/plans/2026-11-16-final-data-freeze.md): zamrożenie źródeł i podziału, parametryzacja narzędzi, ponowna kalibracja, ocena modeli, scenariusze, publikacja i Unity. Dodano odnośniki do planu realizacji i planu badawczego oraz checklistę w M7.
+- Zweryfikowano lokalne rejestry dni, protokoły, budżety, źródła modeli i treść #92. Najnowszy obejrzany rejestr przetwarzania kończy się na niepełnym 7 listopada, przy osobnych parametrach 301 i literalnych źródłach historycznych w części narzędzi.
+
+Decyzje:
+- Data graniczna i konkretne dni wymagają synchronizacji oraz audytu przed scoringiem. Końcowy TEST nie służy wyborowi wariantu ani ponownemu fitowi. Przygotowanie planu nie zamraża danych i nie uruchamia obliczeń.
+- Plan obejmuje fit wszystkich kwalifikujących się linii, nie kopiowanie części parametrów. Powtarzamy eksperymenty zostające w finalnym dokumencie; studium planowych podróży do Areny może zachować własne historyczne źródła.
+
+Sprawdzone:
+- Kontrola ścieżek i odnośników w nowym planie, identyfikacja istniejących oraz dopiero proponowanych narzędzi, zgodność opisu z obserwowanymi rejestrami i protokołami. Kontrola `git diff --check`.
+
+Otwarte / dalej:
+- Zatwierdzenie daty T, faktycznych kohort, polityki ogona i zakresu analiz dodatkowych. Potem przygotowanie danych i ścieżki wykonawczej. Lokalne materiały i fonty Unity pozostają poza zmianą.
 
 ## 2026-11-12 - całe MSIP Krakowa z pełną flotą i pomiarem płynności
 

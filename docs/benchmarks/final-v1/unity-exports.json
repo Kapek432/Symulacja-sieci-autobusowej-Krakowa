@@ -1,0 +1,86 @@
+{
+  "final_v1": {
+    "service_date": "2026-11-09",
+    "seed": 60101,
+    "day_seed": 887554713,
+    "purpose": "Ilustracja pierwszego seeda pierwszej zwykłej roboczej doby TEST; nie średnia prognoza.",
+    "sources": {
+      "selected_model_sha256": "f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189",
+      "reference_events_sha256": "cb3b0f399f31df1caf0708874e328d2f01e8d20e34199ff1ae4577b0451e5b42",
+      "raw_snapshot_sha256": "11cfca1eddedd300e4e4a04c657f8de1838dca020e9b57f9b6f58809bc7f38fc",
+      "network_sha256": "a771ae33b7ecfb765d579da355c3aaed3b1b5965927854b78c996ef80b46e44c",
+      "producer_sha256": "e5f86a5b1c2f400291cd4617a9d5dd6f246631a8f44d9c61836ce938ebaa44cd"
+    },
+    "n_trips": 10280,
+    "n_routes": 155,
+    "files": {
+      "des-179.jsonl": "62f8e5ec545d4fb66fe1b81c96807f967b5b9228385f5877bcbe0c7a7361840c",
+      "des-179.meta.json": "dce35fc730eb86c3351999833c3244e2cad2042c03c7e60e90d8969bfc215ee4",
+      "des-city.jsonl": "72215abe48765198c671f4fba28144c6a06b2aeb45a4a60217abc53e44509d01",
+      "des-city.meta.json": "ecb273116483e178f820aa88665edbcf9692cb2a6babc47e50198ce7c9a6ea22",
+      "gps-179.jsonl": "c6df4644e049f3a771c5b67885c2f3cf3b86abc10f1b584027f1fdffb9d36647",
+      "gps-179.meta.json": "2084b5d4e67f0a957e015430b93c411e459cf1f91213c3336e9f3869b5891deb",
+      "gps-city.jsonl": "b1f21ac2217d52fb0fc031e694472924eecfe75a2bd7ede7a2301eab2d3b32bb",
+      "gps-city.meta.json": "ac2f6642edaecf3970c45331233bb5b8c296b466cb30c0d0fe632498fede70af",
+      "incident.jsonl": "00f402e9f96d7ba3dfb49982cde6c6f83d058feb01e5b05c9f86b0bac72fb9ac",
+      "incident.meta.json": "08e726f2e95e2a4130e62732eebf9f6c883a0b491dde5d926eb19f6c76dbb114",
+      "network.json": "a771ae33b7ecfb765d579da355c3aaed3b1b5965927854b78c996ef80b46e44c",
+      "producer.py": "e5f86a5b1c2f400291cd4617a9d5dd6f246631a8f44d9c61836ce938ebaa44cd",
+      "schedule-stops.parquet": "1c154ada42d35992da3eceb4ead6489cb72d216d44228804b52b9319c58f94c0"
+    },
+    "producer_source": "producer.py",
+    "pairing_producer_sha256": "0d9dccf51d3a10e2e6664d3333c73de0d592437b0bbc22c27af7c83b13ed3e3e",
+    "source_manifest_sha256": "fb9af77c0d82d7b578e081631bf560a135d912e25c415996d8434bfeb32c5fd7",
+    "scenario_families": {
+      "des-city.meta.json": "city-incident",
+      "incident.meta.json": "city-incident",
+      "des-179.meta.json": "line-179"
+    }
+  },
+  "final_v1_arena": {
+    "service_date": "2026-11-09",
+    "seed": 60101,
+    "purpose": "Pierwsza replikacja, nie średnia.",
+    "producer_sha256": "992a1ceb9765bf648730162b3f54ca991e9536b550536ccbf866bb4fe650f20d",
+    "files": {
+      "arena_1200.jsonl": "47c5f48a73fe12c10e52ffbffbe6ed8a567082836887e043bfe819e58c8f82a4",
+      "arena_1200.meta.json": "832779cc3168d8cd05eb9b394779a52a0633634966a8a5a1f1144af283e3b92f",
+      "arena_900.jsonl": "7b8600959b3c021fea31ed8bc7ff6e88052eded9930c9b10be124440a11312f7",
+      "arena_900.meta.json": "42bf67616bb0da6290754ec47ea00e33406c8eecb7a717917670259a298ef595",
+      "network.json": "3f4600b6466cba14f8e645877e866d209606fe5e7fc8a26e12a48b39d855ffa3",
+      "producer.py": "992a1ceb9765bf648730162b3f54ca991e9536b550536ccbf866bb4fe650f20d"
+    },
+    "producer_source": "producer.py",
+    "pairing_producer_sha256": "0d9dccf51d3a10e2e6664d3333c73de0d592437b0bbc22c27af7c83b13ed3e3e",
+    "source_manifest_sha256": "d5297c81d0d3ee47ac29d481c71175bd1300c5ff1ee6dd6e6ed2ca957689201b",
+    "scenario_families": {
+      "arena_900.meta.json": "arena-frequency",
+      "arena_1200.meta.json": "arena-frequency"
+    }
+  },
+  "final_v1_reserve": {
+    "service_date": "2026-11-09",
+    "seed": 60101,
+    "producer_sha256": "c9bb3ef5fa2ad9d81f3740ff5c8af524f005137fade15fb86d272e9711873699",
+    "files": {
+      "control.jsonl": "7a4b4d2fedba6131b3468ffa60c8bd22cbbd90f408864e1a62e07ef5e3125845",
+      "control.meta.json": "e571cf905767e0d8b86bbbb05cf34227ce1c93e81c2cfbd3b0efd81ecf4e1775",
+      "delay.jsonl": "bf2bb43b540f6412663001ebcac5f34bb670e7263f73e3d8bf2345cea9956dc1",
+      "delay.meta.json": "6e1a2f5021d3194890148247c9d3cda4c2e1455ce1c1d80c543ff633b153f379",
+      "departures.json": "f62c84f31d846f0820d5d978ef4934e81386f19b5bd31f023fd3cc3253fac115",
+      "gap.jsonl": "2791c26bc3d50bf5904112e117e1f82fdbc8a905b261e1c996f444f03246ae13",
+      "gap.meta.json": "b456268d049f97335490f9f237f85288920dbc4f3ead4148fa21e9053368db71",
+      "network.json": "a771ae33b7ecfb765d579da355c3aaed3b1b5965927854b78c996ef80b46e44c",
+      "producer.py": "c9bb3ef5fa2ad9d81f3740ff5c8af524f005137fade15fb86d272e9711873699"
+    },
+    "reserve_motion": "Planowa ilustracja jazdy, ocena obejmuje tylko dodatkowy odjazd.",
+    "producer_source": "producer.py",
+    "pairing_producer_sha256": "0d9dccf51d3a10e2e6664d3333c73de0d592437b0bbc22c27af7c83b13ed3e3e",
+    "source_manifest_sha256": "5bbd37618926d4b5098665c24d8a2baf634dc60257a7dc085610e8f1be06750b",
+    "scenario_families": {
+      "control.meta.json": "reserve-decision",
+      "delay.meta.json": "reserve-decision",
+      "gap.meta.json": "reserve-decision"
+    }
+  }
+}

@@ -21,6 +21,8 @@ Dane replayu `network.json`, plik pozycji i jego `.meta.json` przygotowuje się 
 
 Po zakończeniu eksportu otwórz `BusReplayCity` w Unity 6000.6.6f1 i kliknij Play. Kamera zaczyna nad miastem; kółko przybliża, przeciąganie lewym przyciskiem i WASD przesuwają widok, prawy przycisk obraca. Przełącznik stylu pokazuje ortofotomapę albo mapę z OSM. Suwak czasu, pauza, prędkość i wybór autobusu działają jak w [replayu podstawowym](UNITY_MCP.md). Pierwsze budowanie geometrii jest widoczne stopniowo; do pokazu warto uruchomić scenę wcześniej.
 
+Końcowe pakiety głównych scen są opisane w [UNITY_FINAL.md](UNITY_FINAL.md): doba 9.11, pierwszy seed i parametry wybrane przed TEST. Poniższa instrukcja przygotowania pakietu 6.11 jest historyczna i nie podmienia danych końcowych scen.
+
 ### DES i porównanie GPS z DES dla całego miasta
 
 - `BusReplayDesCity` odtwarza całą dobę DES na mapie Krakowa.

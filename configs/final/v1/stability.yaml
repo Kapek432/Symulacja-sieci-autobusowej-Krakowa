@@ -1,0 +1,17 @@
+calibration:
+  stability:
+    sampler_seeds:
+    - 40101
+    - 40102
+    trial_budgets:
+    - 64
+    - 128
+    evaluation_seeds:
+    - 404
+    - 505
+    - 606
+    late_window: 16
+    late_improvement_tol: 0.02
+    score_spread_tol: 0.1
+    global_parameter_span_tol: 0.2
+    boundary_fraction: 0.05

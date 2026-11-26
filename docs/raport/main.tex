@@ -1,5 +1,6 @@
 \documentclass[12pt,a4paper,oneside]{report}
 \usepackage{agh_ssd}
+\usepackage{tikz}
 \title{Symulacja propagacji opóźnień w sieci autobusowej Krakowa}
 \author{Kacper Lipiec\\Bartosz Lech\\Kamil Trojan}
 \date{} % Wpisać uzgodnioną datę oddania.
@@ -13,12 +14,16 @@
 \tableofcontents
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{Abstract}
+\addcontentsline{toc}{chapter}{Streszczenie}
 \begin{center}
-  {\Huge\bfseries Abstract\par}
+  {\Huge\bfseries Streszczenie\par}
 \end{center}
 \vspace{60pt}
-\emph{Do uzupełnienia.}
+Opracowaliśmy symulację zdarzeń dyskretnych (DES) dla krakowskiej sieci autobusowej. Wykorzystaliśmy rozkłady GTFS oraz samodzielnie zbierane komunikaty GTFS Realtime. Model odwzorowuje następstwo kursów tego samego pojazdu oraz losowe zakłócenia czasu jazdy. W Unity można odtwarzać pozycje obserwowane i symulowane ze wspólnym zegarem.
+
+Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na dziesięciu zwykłych dobach testowych, obejmujących 1\,157\,284 przyjazdów, średni dobowy błąd RMSE wyniósł 235,93 s dla pełnego DES i 257,22 s dla rozkładu. Przedział dla różnicy obejmuje zero, więc wynik zależy od tego, które doby bierzemy pod uwagę. Osobno zbadaliśmy rozkłady opóźnień, ich przenoszenie między kursami, zależności na wspólnych odcinkach i jakość obserwacji.
+
+Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakłóceń, zmian zapasu w rozkładzie, wykorzystania autobusu rezerwowego i uruchomienia nowej linii przez Miasteczko Studenckie AGH do TAURON Areny. Wyniki opisują skutki tych zmian w modelu. Zakres wniosków ograniczają niepewność momentów rozpoczęcia i zakończenia postojów oraz uproszczony opis postojów na przystankach.
 \clearpage
 \pagenumbering{arabic}
 \pagestyle{ssd}
@@ -38,15 +43,24 @@
 \appendix
 \chapter{Odtwarzalność wyników}
 
-\section{Źródła danych i wersje rozkładów}
-\emph{Do uzupełnienia.}
+\section{Archiwum danych}
+Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy lokalnie poza repozytorium.
 
-\section{Wersje kodu, konfiguracje i ziarna losowe}
-\emph{Do uzupełnienia.}
-
-\section{Polecenia odtworzenia tabel i wykresów}
-\emph{Do uzupełnienia.}
+\section{Parametry i ziarna losowania}
+W głównych porównaniach użyliśmy ziaren losowania od 60101 do 60130. Parametry ustaliliśmy przed rozpoczęciem końcowej oceny.
 
 \section{Uzupełniające wyprowadzenia i wyniki}
-\emph{Do uzupełnienia.}
+Dla obserwacji $y$ i $K$ realizacji prognozy $\hat y_k$, przy $\bar y=K^{-1}\sum_k\hat y_k$, zachodzi
+\[
+\frac{1}{K}\sum_{k=1}^{K}(\hat y_k-y)^2=(\bar y-y)^2+\frac{1}{K}\sum_{k=1}^{K}(\hat y_k-\bar y)^2.
+\]
+Po zapisaniu $\hat y_k-y=(\hat y_k-\bar y)+(\bar y-y)$ składnik mieszany znika, ponieważ suma odchyleń od średniej jest zerowa. Błąd średniej prognozy i średni błąd realizacji opisują więc różne wielkości; drugi zawiera dodatkowo zmienność losowań.
+
+Przy równomiernym czasie przyjścia pasażera i pełnych odstępach $h_i$ między odjazdami oczekiwanie spełnia
+\[
+E[W]=\frac{\sum_i h_i^2}{2\sum_i h_i}.
+\]
+Prawdopodobieństwo trafienia w odstęp wynosi $h_i/\sum_j h_j$, a średni pozostały czas w tym odstępie to $h_i/2$. Miara nie wymaga modelu liczby pasażerów, lecz jej interpretacja zależy od założenia równomiernego napływu i sposobu obsługi granic okna. Scenariusz rezerwy stosuje własne jawnie zdefiniowane okno i reguły brzegowe.
+
+Dla planowej przerwy $L$ i odchyleń od planu $D_{\mathrm{arr}}$ oraz $D_{\mathrm{dep}}$ rzeczywista przerwa wynosi $G=L+D_{\mathrm{dep}}-D_{\mathrm{arr}}$. Wszystkie składniki mają jednostkę sekund. Ujemny wynik wskazuje odwróconą chronologię albo niepewne granice zdarzeń; nie jest czasem fizycznego postoju.
 \end{document}

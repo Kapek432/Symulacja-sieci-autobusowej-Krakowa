@@ -1,0 +1,15 @@
+{
+  "artifact_sha256": "62566cc5665098e7e5eab895aac59d6f517cd915ec87054974671820cfa3a36a",
+  "model_commit": "2d4e57a5773104e9392e09dcb9673d23827950a8",
+  "model_hashes": {
+    "global.yaml": "9ada6de5e70022f878a7d1eb25de40c014f807382bcf0b79491e701255e9b159",
+    "groups.yaml": "385ee202f62340eeaa915c7005e81ecda996f4f74dfee3f079254066a12a746b"
+  },
+  "prediction_sha256": "203bc651399e0c1049b7c8d84e6a6272fba38b2f185717864df5f6c385c2d1de",
+  "future_days": 20,
+  "replications_per_day": 30,
+  "simulated_event_rows": 12438720,
+  "future_outcomes_scored": false,
+  "local_training_sha256": "af1719090c61d266cc7b6c094f2dc39ac7687eebf66c74f41f716b18bd26e5e7",
+  "restored_calib_boundary_rows": 8510
+}

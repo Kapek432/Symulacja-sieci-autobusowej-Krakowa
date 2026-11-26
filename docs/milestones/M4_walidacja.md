@@ -4,7 +4,7 @@
 **Tor:** M + N (+ viz pydeck)  
 **Wymaga:** M3 (parametry, `u` korytarza, zamrożony leave-line-out, API per-route), M1, M2
 
-Projekt pipeline'u i protokołu oceny: [specyfikacja M4](../superpowers/specs/2026-10-20-m4-validation-design.md) (specyfikacja i [plan implementacji](../superpowers/plans/2026-10-20-m4-validation.md) zatwierdzone; wykonanie samodzielne w tym czacie). Wyniki i ograniczenia: [WYNIKI_M4.md](../results/WYNIKI_M4.md).
+Projekt pipeline'u i protokołu oceny: [specyfikacja M4](../superpowers/specs/2026-10-20-m4-validation-design.md). Wyniki i ograniczenia: [WYNIKI_M4.md](../results/WYNIKI_M4.md).
 
 ## Cel
 

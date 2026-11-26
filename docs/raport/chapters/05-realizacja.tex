@@ -3,52 +3,142 @@
 Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane cechy ruchu. Zestaw statystyk używanych do tego porównania oznaczamy przez $S$. Statystyki odniesienia, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważone różnice między znormalizowanymi statystykami symulacji i obserwacji. Następnie oceniamy ustalony model na dniach walidacyjnych. Dla linii odłożonych do walidacji przestrzennej zapisujemy prognozy przed rozpoczęciem ich indywidualnej kalibracji.
 
 \section{Komponenty sprzętowe}
-\emph{Do aktualizacji: sprzęt i ustawienia użyte w końcowych obliczeniach.}
-
-Obliczenia wykonaliśmy lokalnie. Przy kalibracji trzy procesy równolegle wykonywały powtórzenia symulacji. Czasy w logach dotyczą tego środowiska i tych uruchomień.
+Obliczenia wykonaliśmy lokalnie na komputerze z 16 GiB pamięci. Po próbnym pomiarze zużycia pamięci uruchomiliśmy końcową kalibrację z dwoma równoległymi zadaniami.
 
 \section{Oprogramowanie}
-Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta.
+Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji zdarzeń dyskretnych \cite{simpy}, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta.
 
 \section{Szczegóły implementacji}
-\subsection{Kalibracja i odtwarzalność}
-\emph{Ustawienia wstępne. Liczbę prób i próg pokrycia trzeba sprawdzić po ustaleniu końcowej konfiguracji.}
+\subsection{Kalibracja i zamrożenie modelu}
+Warstwę wspólną dopasowano w dwóch restartach po 256 prób, grupową w dwóch po 96 prób, a każdą lokalną w dwóch po 64 próby. Zaakceptowano modele indywidualne 155 linii. Linie bez własnych parametrów korzystają z warstwy grupowej.
 
-Dla każdej linii sprawdzamy 64 zestawy parametrów. Kolejność kalibracji ustalamy na podstawie liczby wiarygodnych przyjazdów w dniach kalibracyjnych. Pokrycie to udział zdarzeń kalibracyjnych z linii, dla których ukończono i sprawdzono indywidualne dopasowanie. Na pierwszym etapie kalibracji celem było objęcie indywidualnym dopasowaniem linii odpowiadających za co najmniej 50\% przyjazdów w próbie kalibracyjnej. Parametry lokalne zapisujemy osobno, aby można było powtórzyć porównanie z wcześniejszym modelem grupowym.
+Dla każdej linii z indywidualnym dopasowaniem dobieramy osiem parametrów.
+\begin{itemize}
+  \item \textbf{Dryf w szczycie porannym [s/min]} określa, o ile zmienia się opóźnienie na minutę planowej jazdy pod wpływem tego składnika.
+  \item \textbf{Dryf w szczycie popołudniowym [s/min]} opisuje tę samą zmianę w godzinach popołudniowego szczytu.
+  \item \textbf{Dryf poza szczytem [s/min]} dotyczy pozostałych godzin.
+  \item \textbf{Skala szumu odcinka [s]} określa rozmiar losowych zmian czasu przejazdu.
+  \item \textbf{Liczba stopni swobody szumu} wpływa na częstość skrajnych zmian czasu przejazdu. Niższa wartość oznacza częstsze skrajne losowania.
+  \item \textbf{Minimalny postój między kursami [s]} określa najkrótszą przerwę wymaganą przed rozpoczęciem następnego kursu tym samym autobusem.
+  \item \textbf{Średnia losowej poprawki odjazdu [s]} wyznacza środek rozkładu poprawki używanej przy ustalaniu godziny odjazdu na początku kursu.
+  \item \textbf{Odchylenie standardowe losowej poprawki odjazdu [s]} określa, jak bardzo wylosowane poprawki różnią się między kursami.
+\end{itemize}
+Dwa restarty pozwalają sprawdzić, czy osobne uruchomienia optymalizacji dają podobne wyniki.
 
-Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików. Zachowujemy wersję kodu używaną do kalibracji, żeby móc wznowić przerwane obliczenia. Wyniki za dobę publikujemy dopiero po zakończeniu zapisu. Każdy ukończony przebieg zachowuje własny identyfikator.
+Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików. Zachowujemy wersję kodu używaną do kalibracji, żeby móc wznowić przerwane obliczenia. Każdy ukończony przebieg zachowuje własny identyfikator.
 
 \subsection{Weryfikacja implementacji}
-Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolejności danych, warunki brzegowe oraz rozdział danych kalibracyjnych i walidacyjnych. Przy $\gamma=0$ sprawdzamy też zgodność wyników szybszej metody obliczeń z wynikami silnika SimPy. Do oceny wymagamy prognozy dla każdej obserwacji objętej porównaniem.
+Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolejności danych, warunki brzegowe oraz rozdział danych kalibracyjnych i walidacyjnych. Przy $\gamma=0$ sprawdzamy też zgodność wyników szybszej metody obliczeń z wynikami silnika SimPy.
 
-\subsection{Metryki i protokół walidacji}
-\emph{Do aktualizacji: zestaw miar i sposób podsumowania wyników w końcowej walidacji.}
+\subsection{Protokół oceny modelu na danych TEST}
+W każdej ocenianej dobie wykonujemy 30 replikacji, z seedami 60101--60130. Prognozą podstawową jest średni czas przyjazdu z tych replikacji. Błędy pojedynczych realizacji i rozkład opóźnień zapisujemy oddzielnie. W każdym modelu liczymy błąd dla tych samych przyjazdów z GPS. Przed porównaniem sprawdzamy, czy każdy model podał czas dla wszystkich przyjazdów w tej próbie.
 
 Błąd przyjazdu to czas przewidywany pomniejszony o czas odtworzony z GPS, w sekundach. Ujemny średni błąd oznacza, że model przewiduje średnio wcześniejszy przyjazd. Średni błąd bezwzględny (MAE) pokazuje przeciętną wielkość pomyłki bez względu na jej kierunek. Pierwiastek ze średniego błędu kwadratowego (RMSE) silniej uwzględnia duże pomyłki.
 
-W analizie korytarza najpierw uśredniliśmy prognozy z powtórzeń dla każdego przyjazdu, następnie policzyliśmy dobowy RMSE i uśredniliśmy wyniki dób z równymi wagami. W porównaniu rozkładu i chronologicznego DES dla całej sieci liczyliśmy MAE dla każdej replikacji i uśrednialiśmy błędy, a przy łączeniu dób uwzględnialiśmy liczbę ocenianych przyjazdów w każdej dobie.
+Najpierw uśredniamy prognozy każdego przyjazdu, następnie liczymy MAE i RMSE osobno w każdej dobie. W wyniku dla całej sieci nadajemy dobom tę samą wagę, żeby dni z większą liczbą przyjazdów nie zdominowały porównania. W rankingu linii i zestawieniu według godzin każdemu przyjazdowi w danej grupie nadajemy tę samą wagę. Przedziały dla różnic między modelami wyznaczamy, losując całe doby, ponieważ opóźnienia przyjazdów z tego samego dnia mogą być ze sobą związane. Przy każdym losowaniu porównujemy modele na tych samych wylosowanych dobach.
 
 Medianę i 90. percentyl bezwzględnego odchylenia od rozkładu liczymy oddzielnie dla GPS i DES. Przykładowo 90. percentyl równy 600 s oznacza, że około 90\% przyjazdów odbiegało od rozkładu o najwyżej 10 min. Zestawienie tych wartości pokazuje, czy model odtwarza skalę odchyleń od planu. MAE opisuje zgodność czasów tych samych przyjazdów.
 
+\subsection{Ocena roli obiegów i wspólnych zakłóceń}
+Dokładność prognoz może zależeć od tego, czy model przenosi opóźnienia między kursami tego samego autobusu i uwzględnia wspólne zakłócenia na odcinkach. Wpływ obu mechanizmów oceniamy osobno.
+
+Najpierw porównujemy pełny DES z przebiegiem, w którym każdy kurs rozpoczyna nowy łańcuch. W drugim porównaniu pozostawiamy obiegi i wyłączamy wspólny składnik czasu jazdy. Każdy wariant oceniamy na tych samych obserwacjach GPS z TEST. Modelem odniesienia dla scenariuszy pozostaje pełny DES wybrany na SELECT.
+
 \subsection{Wizualizacja i odtwarzanie przebiegów w Unity}
-Unity odtwarza wcześniej zapisane trajektorie. W scenie porównawczej warstwy GPS i DES używają tego samego zegara i tej samej mapy. Koła oznaczają obserwacje GPS, a romby pojazdy symulowane. W obu warstwach licznik obejmuje dostępne w danej chwili pozycje na mapie, w tym pojazdy na postoju. Porównanie na mapie pomaga obejrzeć przebieg ruchu. Do oceny dokładności używamy czasów przyjazdów dla tych samych kursów i przystanków.
+Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 listopada 2026 r. oraz pierwszą replikację DES dla tej doby (seed 60101). Scena miasta obejmuje 155 linii, 10\,280 kursów i 573 obiegi.
 
-\section{Projekt eksperymentów}
+\subsubsection{Interfejs i dostępne widoki}
+\begin{itemize}
+  \item \textbf{Porównanie GPS i DES.} Obie warstwy można włączać niezależnie. Korzystają ze wspólnego zegara i tej samej mapy. Koła oznaczają pozycje z GPS, a romby pozycje z symulacji. Liczniki obejmują też pojazdy na postoju. Legenda objaśnia kolory opóźnień.
+  \item \textbf{Sterowanie odtwarzaniem.} Dolny panel pozwala wstrzymać odtwarzanie, zmienić jego prędkość i przejść do wybranej godziny.
+  \item \textbf{Wyszukiwanie i nawigacja.} Przystanek można znaleźć po nazwie lub identyfikatorze słupka. Wybór wyniku przesuwa kamerę i zaznacza słupek. Przyciski nad mapą pozwalają przejść do zapisanych kadrów.
+  \item \textbf{Widoki mapy.} Mapa OpenStreetMap pokazuje sieć w skali miasta. Ortofotomapa z budynkami pozwala obejrzeć otoczenie przystanku z bliska. Osobna scena pokazuje fotogrametryczny model MSIP Krakowa z 2023 r. z terenem, budynkami i drzewami. Przy zbliżaniu aplikacja doczytuje szczegóły wokół kamery. W tym widoku odtwarzamy demonstracyjny przebieg DES z 6 listopada 2026 r.
+  \item \textbf{Szczegóły autobusu.} Po wybraniu pojazdu panel pokazuje numer linii, identyfikator kursu, źródło pozycji i aktualne odchylenie od rozkładu. Na mapie podświetla się jego trasa.
+  \item \textbf{Sceny eksperymentów.} Można przełączyć przebieg kontrolny i zakłócenie na odcinku Muzeum Narodowe - Jubilat. W scenie nowej linii można obejrzeć trasę oraz przejść do okolic Miasteczka AGH i Areny.
+\end{itemize}
 
-\subsection{Porównanie pełnego modelu z wariantami uproszczonymi}
-Aby sprawdzić rolę obiegów, porównujemy pełny DES z przebiegiem, w którym każdy kurs rozpoczyna nowy łańcuch. W osobnym eksperymencie pozostawiamy obiegi i wyłączamy wspólny składnik czasu jazdy. W obu porównaniach korzystamy z tych samych obserwacji GPS dla pełnego i uproszczonego wariantu.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/unity-demo/miasto.png}
+\caption{Widok sieci miejskiej na mapie OpenStreetMap. Zegar i suwak sterują wspólnym czasem odtwarzania GPS i DES.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/unity-demo/wyszukiwarka.png}
+\caption{Wyniki wyszukiwania przystanku Muzeum Narodowe. Identyfikatory pozwalają rozróżnić słupki o tej samej nazwie.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/unity-demo/ortofotomapa.png}
+\caption{Zbliżenie na wybrany słupek. Na ortofotomapę nałożono bryły budynków i pozycje autobusów.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/unity-demo/linia-179.png}
+\caption{Porównanie GPS i DES dla linii 179. Przyciski pozwalają przejść od widoku trasy do okolicy Jubilatu lub pętli.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/unity-demo/pojazd.png}
+\caption{Szczegóły wybranego autobusu linii 179 i podświetlona trasa.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/unity-demo/zaklocenie.png}
+\caption{Scena zakłócenia na odcinku Muzeum Narodowe - Jubilat. Lista wariantów pozwala przełączyć przebieg kontrolny i przejazd wydłużony o pięć minut.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/unity-demo/arena.png}
+\caption{Projektowana linia przez Miasteczko Studenckie AGH do Areny. Przyciski kamery pokazują całą trasę i jej wybrane punkty.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{../figures/unity-demo/msip-panorama.png}
+\includegraphics[width=0.90\linewidth]{../figures/unity-demo/msip-muzeum.png}
+\caption{Fotogrametryczny model MSIP Krakowa w Unity. U góry panorama miasta, u dołu zbliżenie na okolice Muzeum Narodowego. Źródło modelu 3D: MSIP 2023, Urząd Miasta Krakowa.}
+\end{figure}
+
+Do sprawozdania dołączono \href{run:unity-demo.mp4}{nagranie prezentujące sceny Unity}. Film pokazuje działanie scen oraz zmianę widoków i wariantów odtwarzania. Nagranie można też otworzyć bezpośrednio z folderu z materiałami.
+
+\section{Eksperymenty scenariuszowe na zamrożonym modelu}
+Po zakończeniu kalibracji i wyboru modelu zmieniamy warunki symulacji, na przykład czas jazdy na odcinku lub ofertę przewozową. Parametry zachowujemy zgodnie z zamrożoną konfiguracją, a efekt mierzymy względem symulacji kontrolnej. Scenariusze uruchamiamy na zwykłych dobach TEST z wymaganym rozkładem. W scenariuszu nowej linii korzystamy z profili przygotowanych na CALIB i sprawdzamy transfer wcześniej dopasowanych parametrów.
 
 \subsection{Zakłócenia i przebiegi kontrolne}
-Dla doby 6 listopada 2026 r. wybraliśmy sześć skierowanych odcinków. Każdy obsługiwały co najmniej dwie linie w oknie 16:30--17:00. Odcinki wybieraliśmy według liczby planowych przejazdów, a ich środki musiały być oddalone od siebie o co najmniej 750 m. W każdym wariancie dodaliśmy 300 s do składnika czasu jazdy na jednym odcinku. Zmiana dotyczyła kursów z planowym odjazdem z pierwszego przystanku odcinka w wyznaczonym oknie.
+Spowolnienie na jednym odcinku może opóźnić także późniejsze kursy tego samego autobusu. W symulacji mierzyliśmy liczbę takich kursów i czas utrzymywania się skutków.
 
-Dla każdej lokalizacji przeprowadziliśmy 30 porównań z przebiegiem kontrolnym. W każdej parze zachowaliśmy rozkład, obiegi i te same losowania. Użyliśmy wariantu z minimalnym czasem jazdy 1 s na odcinek i wyłączonym sprzężeniem między pojazdami ($\gamma=0$). Kurs liczyliśmy jako dotknięty zakłóceniem, jeśli na dowolnym przystanku przyjechał co najmniej 60 s później niż w kontroli. Osobno liczyliśmy kursy zaplanowane na badanym odcinku w tym oknie oraz pozostałe kursy, na które opóźnienie przeszło przez obiegi.
+Na podstawie rozkładu z 6 listopada 2026 r. wybraliśmy sześć odcinków, każdy w jednym kierunku. Szukaliśmy miejsc, w których między 16:30 a 17:00 były zaplanowane przejazdy co najmniej dwóch linii. Pierwszeństwo miały odcinki z największą liczbą zaplanowanych przejazdów. Środki wybranych odcinków musiały być oddalone od siebie o co najmniej 750 m. Tych samych sześciu miejsc użyliśmy w eksperymentach na dobach TEST.
+
+W jednej symulacji utrudnienie dotyczyło jednego odcinka. Dodawaliśmy 2, 5 lub 10 minut do obliczanego przez model czasu przejazdu. Zmiana obejmowała kurs, jeśli według rozkładu miał odjechać z pierwszego przystanku tego odcinka między 16:30 a 17:00. Użyliśmy pełnego DES z minimalnym czasem przejazdu odcinka równym 1 s i parametrem sprzężenia $\gamma=0$.
+
+Dla każdego odcinka, każdej wartości wydłużenia przejazdu i każdej doby wykonaliśmy 30 porównań z symulacją bez utrudnienia. W obu przebiegach z danej pary używaliśmy tego samego rozkładu, obiegów i losowań. Kurs uznawaliśmy za dotknięty zakłóceniem, jeśli na którymkolwiek przystanku przyjechał co najmniej minutę później niż w przebiegu bez utrudnienia. Osobno liczyliśmy kursy objęte utrudnieniem na odcinku oraz dalsze kursy, które przejęły opóźnienie od wcześniejszych kursów tego samego autobusu.
 
 \subsection{Rankingi podatności odcinków}
-Porównaliśmy dwa sposoby wskazywania odcinków, na których zakłócenie może opóźnić dalsze kursy. Pierwszy porządkuje odcinki według liczby planowych przejazdów w czasie zakłócenia. Drugi uwzględnia planowane przerwy między kursami tego samego pojazdu. Z opóźnienia na końcu kursu odejmujemy czas przerwy. Jeżeli opóźnienie przekracza zapas, pozostałe sekundy przechodzą na następny kurs. W rankingu liczymy kursy spoza grupy bezpośrednio dotkniętej, do których w ten sposób przechodzi co najmniej 60 s opóźnienia.
+Czy z samego rozkładu można przewidzieć, na których odcinkach utrudnienie opóźni najwięcej dalszych kursów? Aby na to odpowiedzieć, zestawiliśmy dwa rankingi oparte na rozkładzie z wynikami symulacji.
+
+Pierwszy ranking porządkuje odcinki według liczby planowych przejazdów w czasie zakłócenia. Drugi uwzględnia planowane przerwy między kursami tego samego pojazdu. Z opóźnienia na końcu kursu odejmujemy czas przerwy. Jeżeli opóźnienie przekracza zapas, pozostałe sekundy przechodzą na następny kurs. W rankingu liczymy kursy spoza grupy bezpośrednio dotkniętej, do których w ten sposób przechodzi co najmniej 60 s opóźnienia.
 
 Dla każdej doby i dawki zakłócenia porównujemy oba rankingi z kolejnością odcinków według średniej liczby pośrednio dotkniętych kursów w DES. Zgodność kolejności mierzymy korelacją rang Spearmana. Jeżeli wszystkie odcinki dostały ten sam wynik, korelacja dla takiego rankingu jest nieokreślona.
 
-\subsection{Nowa linia i wariant dodatkowych kursów 139 i 124}
-Porównaliśmy trzy oferty: obowiązujący rozkład, rozkład z hipotetyczną linią i rozkład z dodatkowymi kursami 139 i 124. Sprawdziliśmy warianty nowej linii z odjazdami co 10, 15 i 20 min. Dla każdej częstotliwości koszt obu rozszerzeń różnił się o mniej niż 2\% w godzinach zajęcia pojazdów, z uwzględnieniem przerw w obiegach.
+\subsection{Dłuższe przerwy między kursami linii 301}
+\label{sec:metoda-zapas-301}
+Dłuższa przerwa może pozwolić autobusowi nadrobić opóźnienie przed następnym kursem. Do eksperymentu wybraliśmy linię 301, która w badanych wcześniej dniach miała najwyższe średnie spóźnienie według GPS. Do wybranych przerw przed odjazdami planowanymi między 15:00 a 19:00 dodawaliśmy 2, 5 lub 8 minut. O tyle przesuwaliśmy w rozkładzie również późniejsze kursy tego samego autobusu. Każdą zmianę porównywaliśmy z symulacją pierwotnego rozkładu, mierząc punktualność, godziny przyjazdów i czas zajęcia pojazdów.
 
-Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.
+\subsection{Autobus rezerwowy po zakłóceniu}
+Po zakłóceniu na odcinku Muzeum Narodowe - Jubilat jeden autobus rezerwowy mógł wykonać dodatkowy odjazd z Osiedla Podwawelskiego. Badaliśmy, kiedy i na którą linię go wysłać, aby skrócić oczekiwanie. Linię wybieraliśmy według największego przewidywanego opóźnienia odjazdu albo najdłuższej przewidywanej przerwy między autobusami. Dla obu reguł porównaliśmy reakcję po 2, 5 i 10 minutach z przebiegiem bez rezerwy.
+
+\subsection{Nowa linia i wariant dodatkowych kursów 139 i 124}
+Rozważyliśmy dwa sposoby poprawy dojazdu do Areny. Pierwszy to nowa linia przez Miasteczko Studenckie AGH, drugi to dodatkowe kursy linii 139 i 124. Zestawiliśmy obie propozycje przy podobnym nakładzie pracy pojazdów.
+
+Punktem odniesienia był obowiązujący rozkład. Nową linię oceniliśmy dla odjazdów co 10, 15 i 20 min. W historycznym studium rozkładowym koszt obu rozszerzeń różnił się o mniej niż 2\%. Końcowa symulacja DES stosuje osobną ofertę wyznaczoną z 19 dób CALIB i tolerancję kosztu 5\% osobno dla każdej doby i częstotliwości. Koszt oznacza godziny zajęcia pojazdów z przerwami w obiegach.
+
+W historycznym studium rozkładowym miarą był czas podróży od punktu wyjścia do celu. Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.
+
+Symulacja DES pozwoliła ocenić regularność połączeń bezpośrednich. Z odstępów między odjazdami wyznaczyliśmy czas oczekiwania pasażera przychodzącego na przystanek w przypadkowym momencie między pierwszym a ostatnim odjazdem.

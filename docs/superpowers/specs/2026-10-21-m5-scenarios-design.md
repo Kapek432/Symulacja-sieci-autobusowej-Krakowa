@@ -1,6 +1,6 @@
 # M5 — runner eksperymentów, metryki i zapas na pętli
 
-Data: 2026-10-21. Zakres: issues #27, #28 i #29, w tej kolejności. Status: specyfikacja zatwierdzona przez użytkownika 2026-10-21; nie potwierdza implementacji ani ukończenia issues. Plan: [2026-10-21-m5-scenarios.md](../plans/2026-10-21-m5-scenarios.md).
+Data: 2026-10-21. Zakres: issues #27, #28 i #29, w tej kolejności. Status: specyfikacja zatwierdzona przez użytkownika 2026-10-21; nie potwierdza implementacji ani ukończenia issues.
 
 ## Cel i punkt startowy
 

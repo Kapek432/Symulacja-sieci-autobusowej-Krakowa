@@ -74,4 +74,4 @@ NMT opisuje grunt, więc nie wolno traktować dna doliny jako nawierzchni mostu.
 
 Zmiany obejmą eksportery i konfigurację geo, kontrakt i loader paczki, sampler powierzchni, odbiorców wysokości oraz zarządzanie kafelkami w Unity. Projekt uruchomiony w edytorze znajduje się w głównym checkout; przed implementacją ustalić izolację Git, zachowując jego działające dane i lokalne assety. Zastana zmiana `ShelterGlass.mat` oraz specyfikacja #31 są poza zakresem. Nie przełączać checkoutu innego agenta ani nie przenosić jego plików.
 
-Kierunek architektury i specyfikacja zostały zatwierdzone. Plan implementacji: [2026-10-21-unity-city-map.md](../plans/2026-10-21-unity-city-map.md), z kolejnością: kontrakt i testowy zestaw sąsiednich kafelków, eksport i granice, integracja Unity/LOD, komplet danych miasta, odbiór i pomiary. Mały zestaw jest etapem technicznym, nie spełnieniem celu całego Krakowa.
+Kierunek architektury i specyfikacja zostały zatwierdzone. Kolejność prac: kontrakt i testowy zestaw sąsiednich kafelków, eksport i granice, integracja Unity/LOD, komplet danych miasta, odbiór i pomiary. Mały zestaw jest etapem technicznym, nie spełnieniem celu całego Krakowa.

@@ -1,0 +1,22 @@
+{
+  "source": "data/processed/final-v1-extended-test/scenario-arena-full",
+  "run_sha256": "bd730cac6da9024b508c577d3aeeca26339dee4980ede42d214fd09283cae354",
+  "checks_sha256": "8e68fa65226e2c78c236b89db047c38c96ad9cfe364013b316726437003e6308",
+  "producer_sha256": "18d7a01a9f317cdaf596df8f0736cdfd9238be3a505929f6ebc6000a9aca32e5",
+  "simulations": 3900,
+  "metrics_rows": 46800,
+  "days": [
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19"
+  ],
+  "report_sha256": "eb76aacd61b12ec25b2c24ea9c8d03de40b4d528d21e13f3df278452428f9b7f",
+  "figure_sha256": "9961869e7576b48a02254da2ba8b869fc6894085e3d82680f30e8132027fb839"
+}

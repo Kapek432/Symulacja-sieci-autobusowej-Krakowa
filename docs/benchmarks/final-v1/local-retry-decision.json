@@ -1,0 +1,66 @@
+{
+  "routes": [
+    "290",
+    "608"
+  ],
+  "failure_stage": "initial_baseline_before_optimization",
+  "undefined_features": [
+    "chain/290/correlation",
+    "chain/608/correlation"
+  ],
+  "initial_point": {
+    "loop.delta_mean_s": 60.0,
+    "loop.delta_sd_s": 60.0
+  },
+  "other_initial_parameters": "inherited_from_frozen_group",
+  "parameter_bounds": "unchanged",
+  "initial_point_calib_distances": {
+    "290": 2.6555885389946345,
+    "608": 3.8296198840631073
+  },
+  "restart_seeds": [
+    40301,
+    40302
+  ],
+  "trials_per_restart": 64,
+  "initial_registry_sha256": "21e7bfe0352c0e46187c4486f802585781b75f4a7cb0c532406dd392db8a8bb4",
+  "used_future_GPS": false,
+  "initial_point_diagnostics": [
+    {
+      "route_id": "290",
+      "loop_pairs": 111,
+      "seed": 101,
+      "departure_delay_sd_s": 0.0
+    },
+    {
+      "route_id": "290",
+      "loop_pairs": 111,
+      "seed": 202,
+      "departure_delay_sd_s": 2.0812319227144673
+    },
+    {
+      "route_id": "290",
+      "loop_pairs": 111,
+      "seed": 303,
+      "departure_delay_sd_s": 0.22393311233119853
+    },
+    {
+      "route_id": "608",
+      "loop_pairs": 18,
+      "seed": 101,
+      "departure_delay_sd_s": 153.2310895900689
+    },
+    {
+      "route_id": "608",
+      "loop_pairs": 18,
+      "seed": 202,
+      "departure_delay_sd_s": 0.0
+    },
+    {
+      "route_id": "608",
+      "loop_pairs": 18,
+      "seed": 303,
+      "departure_delay_sd_s": 0.0
+    }
+  ]
+}

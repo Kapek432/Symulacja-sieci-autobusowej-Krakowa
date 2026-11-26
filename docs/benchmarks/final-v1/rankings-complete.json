@@ -1,0 +1,9 @@
+{
+  "producer_sha256": "43da060650818950010218bf16db2930c5e5157d3946758d1bda9dc4831b208d",
+  "plan_snapshot_sha256": "4030dd3747af6c1186771c707c299eb32c933da68261069a87f60357667f9a9b",
+  "effect_snapshot_sha256": "6f485a256d236d40d01db0ad1f7729558707da2babceec7b8a68e6203556f763",
+  "formula_commit": "bdc80c3d",
+  "formula_sha256": "c1cce8325a7788dd2771eae36bb94ac5fb6c09351b1cac3a44c3734c1b22a2ad",
+  "report_sha256": "eebebc1f91a515f8a57dfccbfd9312b1b83ed4bb683f7eba54020e0470e5be11",
+  "figure_sha256": "884333ffef7f8206fbf72ec41e96f4f985cbcbe5cd8f4d459aca82ccdaaef8cc"
+}

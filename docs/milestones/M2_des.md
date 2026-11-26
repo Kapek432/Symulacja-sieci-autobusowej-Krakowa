@@ -3,7 +3,7 @@
 **Najpóźniej:** 7.11.2026  
 **Tor:** M (+ start U i N — [U_unity_mcp.md](U_unity_mcp.md), [N_siec_krakow.md](N_siec_krakow.md))  
 **Wymaga:** sensowny graf/rozkład z GTFS (`gtfs_versions.load_schedule`); idealnie M1 Done (można zacząć szkielet wcześniej na syntetyce)  
-**Status:** Done (16.10.2026). Spec: `docs/superpowers/specs/2026-10-16-m2-des-design.md`; plany etapów 1–3 w `docs/superpowers/plans/`. Parametry modelu robocze, kalibracja w M3.
+**Status:** Done (16.10.2026). Spec: `docs/superpowers/specs/2026-10-16-m2-des-design.md`. Parametry modelu robocze, kalibracja w M3.
 
 ## Cel
 

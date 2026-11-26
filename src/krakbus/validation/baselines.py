@@ -1,6 +1,7 @@
 """Rozkład, rekurencyjny AR i empiryczne przyrosty dopasowane tylko na calib."""
 
 import hashlib
+from collections.abc import Iterator
 
 import numpy as np
 import pandas as pd
@@ -143,6 +144,27 @@ def predict_baseline(
     Raises:
         ValueError: Gdy nazwa modelu odniesienia jest nieznana.
     """
+    frames = list(iter_baseline(fitted, name, inputs, protocol))
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+def iter_baseline(
+    fitted: dict, name: str, inputs: Inputs, protocol: Protocol
+) -> Iterator[pd.DataFrame]:
+    """Generuje po jednym przebiegu modelu odniesienia, budując pule tylko raz.
+
+    Args:
+        fitted: Zamrożone parametry AR, pule przyrostów i początków kursów.
+        name: Wariant schedule, ar albo empirical.
+        inputs: Sieci GTFS indeksowane datą obsługi.
+        protocol: Doby, linie, seedy i minimalna liczebność pul.
+
+    Yields:
+        Zdarzenia jednej doby i jednego seedu z opóźnieniami w sekundach.
+
+    Raises:
+        ValueError: Nieznany wariant modelu odniesienia.
+    """
     if name not in ("schedule", "ar", "empirical"):
         raise ValueError("nieznany baseline")
     models = {(r.level, r.key): r for r in fitted["ar"].itertuples(index=False)}
@@ -156,7 +178,6 @@ def predict_baseline(
                 start_pools[(level, str(key))] = np.sort(
                     frame.initial_delay_s.to_numpy(float)
                 )
-    frames = []
     for _, days in protocol.cohorts:
         for day in days:
             net = inputs.networks[day]
@@ -229,12 +250,9 @@ def predict_baseline(
                     net, selected, delays, f"baseline-{name}-{day}-{seed}", seed
                 )
                 events["fallback"] = fallbacks[np.isfinite(delays)]
-                frames.append(
-                    events.assign(
-                        replication=seed,
-                        variant=name,
-                        cohort=protocol.cohort_for(day),
-                        model_mode=protocol.model_mode,
-                    )
+                yield events.assign(
+                    replication=seed,
+                    variant=name,
+                    cohort=protocol.cohort_for(day),
+                    model_mode=protocol.model_mode,
                 )
-    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()

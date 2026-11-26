@@ -1,0 +1,37 @@
+{
+  "source": "data/processed/final-v1-extended-test/comparison-spatial-test",
+  "run_sha256": "bd02d0e7c0fbf497968d7166b639aeaa47446a70ede063b57b2f82790054e5a9",
+  "producer_sha256": "e790d5baabae5cb2626fdf986d873b340773015b81e7e3a0f2e959e60ce29365",
+  "days": {
+    "2026-11-07": "test",
+    "2026-11-08": "test",
+    "2026-11-09": "test",
+    "2026-11-10": "special_test",
+    "2026-11-11": "special_test",
+    "2026-11-12": "special_test",
+    "2026-11-13": "test",
+    "2026-11-14": "test",
+    "2026-11-15": "test",
+    "2026-11-16": "test",
+    "2026-11-17": "test",
+    "2026-11-18": "test",
+    "2026-11-19": "test"
+  },
+  "partitions": {
+    "2026-11-07": "7924a7c44c925be471d3df9b5dad3252f0a6e4e4f5fda8cbfdc189f73f7ffa7d",
+    "2026-11-08": "9360be91bd68a73aab5a61446c9f03cfef19ba8107280e79cc9d793404e1a0c0",
+    "2026-11-09": "6109ceac23214a7ce988a052ffe338ff5779d670ad23ad6c142bc0ad206bad86",
+    "2026-11-10": "cd68cc16ad89e993d1eff75f3bfa843d4c74db9f77b1773ba1f86ff3b194d331",
+    "2026-11-11": "e0c457848e225bb6aa4868c51fe309f9af44d7afabdaab5d9c2d318cf0a28409",
+    "2026-11-12": "431ef5834fa4d4943b04d0ee9aa49a0d79a6c02aae6905bfcb294f4a8776658c",
+    "2026-11-13": "1fcb57ad9e9a486860730012ff6d45d750eb5620ae85294cbf8a30b71f9c56d6",
+    "2026-11-14": "b91284fc3cfbeb97b43c54d5cb9f68231b1025cfbd56ecae28677d4042f3b9bd",
+    "2026-11-15": "47fc27554c5683a5a30b7b86082e25a0133dc4816c5086dafcc56a3b3b750d92",
+    "2026-11-16": "12b7c883a824b279daaa6130e2bec039505c23464f51492dd19ee07c9db245aa",
+    "2026-11-17": "f16c695fbbaece980c9a28689f1d27e0bfdc2ff130178726c247a8df45d242b4",
+    "2026-11-18": "e5d223f9c4c4ebcd27beffc695bc73d76cdeaed3c78a151cef35485423a3f879",
+    "2026-11-19": "c70d2caa3172b01c568202c456d3db3aae1618b1de4d827e4d6851167b16d2e5"
+  },
+  "report_sha256": "0738349d269e6220d7c33f9441af16440464230621ab3c34dc898cd57ac5fda1",
+  "figure_sha256": "c019970362018d3107106136903ca7e305f2c97e6e68141f8af3bd57d9ff8a1b"
+}

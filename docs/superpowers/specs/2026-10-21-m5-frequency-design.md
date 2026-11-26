@@ -1,6 +1,6 @@
 # M5 S3 — częstotliwość i spójne obiegi
 
-Data: 2026-10-21. Zakres: issue #31. Status: specyfikacja zaakceptowana przez użytkownika; nie potwierdza implementacji ani ukończenia eksperymentów. Plan wykonania: [S3 — częstotliwość](../plans/2026-10-22-m5-frequency.md).
+Data: 2026-10-21. Zakres: issue #31. Status: specyfikacja zaakceptowana przez użytkownika; nie potwierdza implementacji ani ukończenia eksperymentów.
 
 ## Cel i zweryfikowany punkt startowy
 

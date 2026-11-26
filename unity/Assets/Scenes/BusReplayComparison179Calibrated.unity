@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ee155ae1082afe4ca7a992efb5da1b2, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: BusReplay::BusReplay.CameraRig
   focus: {x: 0, y: 0}
   height: 12000
@@ -336,7 +336,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -382,16 +382,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 322a7a06d1252ef40bfed8d362931f00, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: BusReplay::BusReplay.ReplayApp
-  networkFile: des_179_fit_20261027/network.json
-  positionsFile: des_179_fit_20261027/obs_179.jsonl
-  comparisonFile: des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl
-  scenarios:
-  - name: DES po ponownym dopasowaniu
-    file: des_179_fit_20261027/2026-10-26_179_fit_20261027_simpy_s0_replay_179.jsonl
-    description: "Parametry z pi\u0119ciu dni kalibracyjnych w pa\u017Adzierniku. Ka\u017Cdy kurs zaczyna si\u0119 najwcze\u015Bniej o godzinie rozk\u0142adowej."
-  sceneNotice:
+  networkFile: final_v1/network.json
+  positionsFile: final_v1/gps-179.jsonl
+  comparisonFile: final_v1/des-179.jsonl
+  scenarios: []
+  sceneNotice: "9 listopada 2026 r. - ko\u0144cowe parametry. Przyk\u0142ad jednego przebiegu, nie \u015Brednia prognoza."
   reserveDemoFile:
   presentationMode: 0
   focusNetworkOnStart: 0

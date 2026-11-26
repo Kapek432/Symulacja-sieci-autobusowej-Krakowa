@@ -384,17 +384,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 322a7a06d1252ef40bfed8d362931f00, type: 3}
   m_Name:
   m_EditorClassIdentifier: BusReplay::BusReplay.ReplayApp
-  networkFile: s6_hypothetical/network.json
-  positionsFile: s6_hypothetical/s6_900.jsonl
+  networkFile: final_v1_arena/network.json
+  positionsFile: final_v1_arena/arena_900.jsonl
   comparisonFile:
   scenarios:
-  - name: Co 15 minut
-    file: s6_hypothetical/s6_900.jsonl
-    description: "Cz\u0119stsze kursy w obu kierunkach."
-  - name: Co 20 minut
-    file: s6_hypothetical/s6_1200.jsonl
-    description: Rzadsze kursy w obu kierunkach.
-  sceneNotice: "HIPOTETYCZNA LINIA AUTOBUSOWA\nPrzybyszewskiego - Miasteczko AGH - TAURON Arena\nPomara\u0144czowy: trasa. Niebieski: odcinki do sprawdzenia."
+  - name: Odjazdy co 15 min
+    file: final_v1_arena/arena_900.jsonl
+    description: "Parametry grupy cz\u0119stych linii, trasa hipotetyczna."
+  - name: Odjazdy co 20 min
+    file: final_v1_arena/arena_1200.jsonl
+    description: Te same parametry i losowania.
+  sceneNotice: "Hipotetyczna linia - 9 listopada 2026 r. Kolor niebieski: potencjalne ograniczenia trasy. Parametry przeniesione z grupy cz\u0119stych linii."
+  reserveDemoFile:
   presentationMode: 1
   focusNetworkOnStart: 1
   useGenericStopPoles: 1

@@ -1,0 +1,24 @@
+{
+  "scope": "technical_smoke_not_final_effect_estimate",
+  "days": [
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-13",
+    "2026-11-14"
+  ],
+  "replications_per_day": 1,
+  "simulations": 65,
+  "source": "data/processed/final-v1/scenario-arena-smoke",
+  "run_sha256": "b2cd3125fa103fc765064ef0b51a58b9fd4dc369681e1ca6cb04b66dbb6e6106",
+  "checks_sha256": "cfb6aab2333f03d17b9885dc4c8c60579b5ecdc5007be6c251e0ba0b59c5fb31",
+  "model_sha256": "f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189",
+  "preparation_sha256": "b53b92272355644da3b0cf9d4bc85c386fecac6a7363a939b019239f871b7fb3",
+  "all_partitions_verified": true,
+  "original_trajectory_max_error_s": 0.0,
+  "travel_violations": 0,
+  "turnaround_violations": 0,
+  "all_budgets_matched": true,
+  "max_relative_budget_mismatch": 0.04489076814658213,
+  "prepared_costs_reproduced": true
+}

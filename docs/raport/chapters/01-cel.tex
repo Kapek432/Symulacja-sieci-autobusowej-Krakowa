@@ -1,13 +1,36 @@
 \chapter{CEL I ZAKRES PROJEKTU}
-\noindent\textbf{Wersja robocza sprawozdania.} Obecne wyniki, tabele, wykresy i wnioski opierają się głównie na analizach pilotażowych. Po zamrożeniu zestawu danych przeprowadzimy końcową kalibrację i ponownie przeliczymy główne analizy na ustalonych dobach. Przedstawione wartości i wnioski mogą się wtedy zmienić. Niezależnie od końcowego zamrożenia danych rozpoczęliśmy już ponowne dopasowanie DES po wprowadzeniu odjazdu z pierwszego przystanku nie wcześniej niż według rozkładu. Porównania dokładności modeli i przenoszenia opóźnień między kursami uwzględniają już tę korektę i nowe dopasowanie. Wyniki pozostałych scenariuszy DES pozostają historyczne do czasu zakończenia ich przeliczeń.
-
 \section{Cel projektu}
-Celem projektu jest zbadanie, jak opóźnienia autobusów rozchodzą się w sieci Krakowa, oraz ocena, z jaką dokładnością symulacja zdarzeń dyskretnych odtwarza rzeczywiste przyjazdy, rozkłady opóźnień i zależności między kursami. Model uwzględnia następstwo kursów tego samego pojazdu, zapas czasu na pętli i zakłócenia wspólne dla linii korzystających z tych samych odcinków.
+Celem projektu jest zbadanie, jak opóźnienia autobusów rozchodzą się w sieci komunikacji miejskiej Krakowa, oraz ocena, z jaką dokładnością symulacja zdarzeń dyskretnych odtwarza rzeczywiste przyjazdy, rozkłady opóźnień i zależności między kursami. Model uwzględnia następstwo kursów tego samego pojazdu, zapas czasu na pętli i zakłócenia wspólne dla linii korzystających z tych samych odcinków.
 
 Parametry modelu dopasowujemy do przyjazdów i odjazdów odtworzonych z danych GPS. Dokładność oceniamy na osobnych dniach, porównując symulowane i obserwowane przyjazdy dla tych samych kursów i przystanków. Punktem odniesienia jest rozkład jazdy.
 
+\subsection{Etapy badania}
+Etap doboru modelu kończy się przed użyciem danych TEST. Od tego miejsca prowadzimy dwa rodzaje analiz. W ocenie dokładności porównujemy ustalony model z obserwacjami GPS. W eksperymentach scenariuszowych mierzymy różnicę między symulacją ze zmienionymi warunkami a odpowiadającym jej przebiegiem kontrolnym.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    stage/.style={draw=black!42, fill=black!3, rounded corners=2pt, align=center, minimum width=5.70cm, minimum height=1.22cm, inner sep=4pt, font=\small},
+    flow/.style={->, draw=black!72, line width=0.65pt},
+    branch/.style={draw=black!72, line width=0.65pt}
+]
+\node[stage] (calib) at (-3.18,0) {\textbf{Dopasowanie parametrów}\\na danych CALIB};
+\node[stage] (select) at (3.18,0) {\textbf{Wybór wersji DES}\\na osobnych danych SELECT};
+\node[stage, fill=black!12, draw=black!65, minimum width=7.2cm, minimum height=0.86cm] (freeze) at (0,-1.82) {\textbf{Zamrożenie parametrów i wariantu}};
+\node[stage] (test) at (-3.18,-3.70) {\textbf{Ocena na TEST}\\Porównanie przyjazdów z GPS};
+\node[stage] (scenarios) at (3.18,-3.70) {\textbf{Eksperymenty scenariuszowe}\\Porównanie scenariusza z kontrolą};
+\draw[flow] (calib.east) -- (select.west);
+\draw[flow] (select.south) -- (3.18,-0.93) -| (freeze.north);
+\draw[branch] (freeze.south) -- (0,-2.66);
+\draw[flow] (0,-2.66) -| (test.north);
+\draw[flow] (0,-2.66) -| (scenarios.north);
+\end{tikzpicture}
+\caption{Etapy badania. Zamrożenie modelu wyznacza granicę między doborem parametrów a analizą wyników.}
+\label{fig:etapy-badania}
+\end{figure}
+
 \subsection{Zakres projektu}
-Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalibrację, walidację i wizualizację. Symulację zdarzeń dyskretnych oznaczamy dalej skrótem DES, od angielskiego \emph{discrete-event simulation}. Badanie zaczynamy od sześciu linii korytarza, na których porównujemy modele w szczegółowych przekrojach. Następnie oceniamy DES na całej sieci autobusowej. Osobne studium przypadku dotyczy hipotetycznej linii przez Miasteczko Studenckie AGH do TAURON Areny.
+Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalibrację, walidację i wizualizację. Symulację zdarzeń dyskretnych oznaczamy dalej skrótem DES, od angielskiego \emph{discrete-event simulation}. Badanie obejmuje pełną sieć autobusową. Sześć wcześniej wybranych linii pokazujemy jako przykłady, a błędy analizujemy także według godziny, kierunku i pozycji przystanku w kursie. Osobne studium przypadku dotyczy hipotetycznej linii przez Miasteczko Studenckie AGH do TAURON Areny.
 
 \subsection{Pytania badawcze}
 \begin{enumerate}
@@ -18,4 +41,4 @@ Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalib
 \end{enumerate}
 
 \section{Oczekiwane rezultaty}
-\emph{Do uzupełnienia.}
+Rezultatem jest odtwarzalny zestaw danych i konfiguracji, model DES, ocena sześciu wariantów prognozowania oraz scenariusze zakłóceń, zmian rozkładu i dodatkowej oferty. Unity służy do oglądania zapisanych przebiegów. Dokładność symulacji oceniamy, porównując czasy przyjazdu z DES i GPS dla tych samych kursów i tych samych wizyt na przystankach.

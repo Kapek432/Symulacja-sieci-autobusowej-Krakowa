@@ -1,0 +1,40 @@
+{
+  "files": {
+    "global.yaml": "9ada6de5e70022f878a7d1eb25de40c014f807382bcf0b79491e701255e9b159",
+    "groups.yaml": "385ee202f62340eeaa915c7005e81ecda996f4f74dfee3f079254066a12a746b",
+    "routes/124.yaml": "2ddc87d6a4465ddcc7e53d1efe0989556cca3861e4578ce94bec16ea5c80d841",
+    "routes/144.yaml": "f4901edd82db55b802f2a011845ce1b111afac9fa53f4d106e3fe6309e83db98",
+    "routes/169.yaml": "389fc6f0e2d9bf01f21db9f2ad61818cd567a95e405c6a0d13a9592f27a19955",
+    "routes/173.yaml": "99b6f288c298bdbe694b7984c86a14faaad5bffc93141de7126b10c2b88193c0",
+    "routes/174.yaml": "3d56290f8b76e20c6c0226a9d9d7e66035ca1544aeff197ea440be8d1ad567cb",
+    "routes/179.yaml": "b6175cba4f701b2940ea3ba01f32d36dad945c4fcdc7d858288de30588153ca0",
+    "source/corridor-selection.json": "e3ad33bfd8618df8980b1207fb97f86ddca56cc04358e1e78cdb6753db76f4c5",
+    "source/freeze.py": "00556f6bb5f683576f0ffa3d4857e871e176d70ab39f2ced6bd36dbd4328034e",
+    "source/groups.json": "05fe0c9a9195639e3368aca1cd6fb5c6ddd079ae8e99946ad3534f69a81a6afd",
+    "source/training.json": "9aa388d6214fe9c807cd367f56f3f19cca6c6f601dee40e982a7dd5dbaef2357",
+    "source/worker.json": "38a324b45f1ee96668a7001a9711b1aa255da4b85d3652023306c409618a4ae3"
+  },
+  "metadata": {
+    "groups_sha256": "05fe0c9a9195639e3368aca1cd6fb5c6ddd079ae8e99946ad3534f69a81a6afd",
+    "selected_seed": 40102,
+    "spatial_predictions_frozen": false,
+    "training_sha256": "9aa388d6214fe9c807cd367f56f3f19cca6c6f601dee40e982a7dd5dbaef2357",
+    "worker_sha256": "38a324b45f1ee96668a7001a9711b1aa255da4b85d3652023306c409618a4ae3"
+  },
+  "schema_version": 1,
+  "sources": {
+    "global.yaml": "9ada6de5e70022f878a7d1eb25de40c014f807382bcf0b79491e701255e9b159",
+    "groups.yaml": "385ee202f62340eeaa915c7005e81ecda996f4f74dfee3f079254066a12a746b",
+    "routes/124.yaml": "2ddc87d6a4465ddcc7e53d1efe0989556cca3861e4578ce94bec16ea5c80d841",
+    "routes/144.yaml": "f4901edd82db55b802f2a011845ce1b111afac9fa53f4d106e3fe6309e83db98",
+    "routes/169.yaml": "389fc6f0e2d9bf01f21db9f2ad61818cd567a95e405c6a0d13a9592f27a19955",
+    "routes/173.yaml": "99b6f288c298bdbe694b7984c86a14faaad5bffc93141de7126b10c2b88193c0",
+    "routes/174.yaml": "3d56290f8b76e20c6c0226a9d9d7e66035ca1544aeff197ea440be8d1ad567cb",
+    "routes/179.yaml": "b6175cba4f701b2940ea3ba01f32d36dad945c4fcdc7d858288de30588153ca0",
+    "source/corridor-selection.json": "e3ad33bfd8618df8980b1207fb97f86ddca56cc04358e1e78cdb6753db76f4c5",
+    "source/freeze.py": "00556f6bb5f683576f0ffa3d4857e871e176d70ab39f2ced6bd36dbd4328034e",
+    "source/groups.json": "05fe0c9a9195639e3368aca1cd6fb5c6ddd079ae8e99946ad3534f69a81a6afd",
+    "source/training.json": "9aa388d6214fe9c807cd367f56f3f19cca6c6f601dee40e982a7dd5dbaef2357",
+    "source/worker.json": "38a324b45f1ee96668a7001a9711b1aa255da4b85d3652023306c409618a4ae3"
+  }
+}

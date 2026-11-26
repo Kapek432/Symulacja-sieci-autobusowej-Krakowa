@@ -1,50 +1,64 @@
 \chapter{DANE PORÓWNAWCZE}
 \section{Źródła i zgodność rozkładu}
 \subsection{Rozkłady GTFS i obserwacje GPS}
-Z pakietów GTFS pobieramy rozkłady jazdy. Dane o ruchu autobusów zbieramy sami na bieżąco. Nasz program regularnie pobiera komunikaty GTFS-RT publikowane przez ZTP w Krakowie i zapisuje je w archiwum projektu. Pozycje pojazdów pobieramy w zaplanowanych odstępach około 5 sekund. Z zapisanych raportów odtwarzamy przyjazdy i odjazdy na przystankach.
+Rozkłady jazdy do badania pobraliśmy z pakietów GTFS. Dane o ruchu autobusów zbieraliśmy samodzielnie w trakcie ich kursowania. Przygotowany przez nas program pobierał komunikaty GTFS-RT z pozycjami pojazdów, publikowane przez ZTP w Krakowie, i zapisywał je w archiwum projektu. Pobrania były zaplanowane co około 5 sekund. Z zapisanych raportów odtworzyliśmy czasy przyjazdów i odjazdów na przystankach.
 
-Archiwum pozwala odtworzyć ruch z wcześniejszych dni. Zapisujemy zarówno czas pobrania komunikatu, jak i czas pomiaru podany w raporcie pojazdu. Ten sam raport może pojawić się przy kilku kolejnych pobraniach. Do odtworzenia zdarzeń używamy czasu z raportu pojazdu, a ciągłość zbierania danych sprawdzamy na podstawie czasów pobrania.
+Ruch autobusów odtwarzamy na podstawie czasu pomiaru podanego w raporcie pojazdu.
 
 \subsection{Dobór wersji rozkładu i granice doby obsługi}
 Kolejne pakiety rozkładowe obejmują przesuwający się zakres dat i mogą zawierać różne wersje usług. Dla danego identyfikatora kursu wybieramy najnowszą dostępną wersję jego rozkładu. Kalendarz dnia pochodzi z najnowszej wersji zawierającej wpis na ten dzień. Przed porównaniem sprawdzamy zgodność identyfikatorów, kolejności przystanków i zaplanowanych czasów.
 
-Dla każdej doby obsługi odczytujemy komunikaty z trzech dat UTC: poprzedniej, bieżącej i następnej. Zdarzenia po północy przypisujemy do doby obsługi właściwej dla kursu. Braki danych, niepewne przypisania pojazdów i błędne pomiary pomijamy w obliczeniach, które wymagają tych informacji. Na początku kursu wystarczy wiarygodny czas odjazdu, by obliczyć zmianę opóźnienia na pierwszym odcinku lub przeanalizować przejście między kursami.
+Doba obsługi wynika z rozkładu jazdy. Jeśli autobus rusza o 23:55 i kończy kurs o 00:15, oba zdarzenia należą do tej samej doby obsługi. Ponieważ archiwum dzieli komunikaty według dat UTC, odczytujemy także pliki z poprzedniej i następnej daty. Dzięki temu zbieramy raporty z granic doby i przypisujemy je do odpowiednich kursów.
 
 \section{Przygotowanie i jakość danych}
 
 \subsection{Rekonstrukcja przyjazdów i odjazdów}
-Z raportów pozycji pojazdów GTFS-RT odrzucamy rekordy bez znacznika czasu, identyfikatora kursu, pozycji przystanku w kursie lub statusu pojazdu. Dla tego samego pojazdu i znacznika czasu zachowujemy jeden raport. Kolejne raporty ze statusem postoju grupujemy według pojazdu, kursu i pozycji przystanku. Dłuższa przerwa między raportami rozdziela epizody postoju.
+Do odtworzenia postoju potrzebujemy czterech informacji z raportu GTFS-RT: czasu pomiaru, numeru kursu, miejsca przystanku w kolejności kursu oraz statusu pojazdu, który mówi, czy autobus stoi na przystanku. Pomijamy raporty bez tych informacji. Gdy jeden autobus ma kilka raportów z tą samą godziną pomiaru, zostawiamy jeden.
 
-Za przybliżony czas przyjazdu przyjmujemy pierwszy raport postoju, a za czas odjazdu ostatni raport tego samego epizodu. Czas od poprzedniego raportu do pierwszego raportu postoju wyznacza szerokość przedziału niepewności przyjazdu. Analogicznie dla odjazdu korzystamy z czasu do następnego raportu. Opóźnienie liczymy jako różnicę między odtworzonym czasem zdarzenia i odpowiadającym mu czasem w rozkładzie.
+Kolejne raporty o postoju tego samego autobusu podczas tej samej wizyty na przystanku łączymy w jeden postój. Dłuższa przerwa między raportami rozdziela postoje. Za przybliżony czas przyjazdu przyjmujemy godzinę pierwszego raportu o postoju, a za przybliżony czas odjazdu godzinę ostatniego.
+
+Jeśli o 08:10:00 autobus jeszcze jechał, a o 08:10:05 stał już na przystanku, przyjmujemy przyjazd o 08:10:05 z przedziałem niepewności długości 5 s. Dla odjazdu przedział biegnie od ostatniego raportu postoju do następnego raportu. Opóźnienie obliczamy, odejmując czas z rozkładu od oszacowanego czasu przyjazdu lub odjazdu.
 
 \subsection{Pokrycie, luki i kryteria włączenia obserwacji}
-Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do oceny, jeśli oszacowana niepewność mieści się w przyjętym progu i udało się dopasować je do rozkładu. Postój przed pierwszym odjazdem z pętli może dać wiarygodny czas odjazdu. Ocena przyjazdów zaczyna się od następnego przystanku.
+Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do oceny, jeśli oszacowana niepewność mieści się w przyjętym progu i udało się dopasować je do rozkładu. Wiarygodny czas odjazdu z pierwszego przystanku pozwala sprawdzić, ile opóźnienia autobus przejął z poprzedniego kursu i jak zmieniło się ono do następnego przystanku. Od tego następnego przystanku zaczynamy ocenę przyjazdów.
 
-\emph{Do uzupełnienia: progi jakości i liczebności dla końcowego zestawu danych.}
+Do oceny przyjmujemy zdarzenia, dla których przedział niepewności ma najwyżej 30 s. Przerwa dłuższa niż 10 min między raportami rozdziela postoje. Pomijamy zdarzenia, których czas różni się od rozkładu o ponad 30 min, oraz kursy, do których nie udało się jednoznacznie przypisać pojazdu.
 
-\subsection{Parowanie przyjazdów i kolejnych kursów}
-W ocenie dokładności porównujemy przyjazdy dla tej samej doby obsługi, kursu i pozycji przystanku. Do analizy przenoszenia opóźnień najpierw ustalamy kolejność kursów z planowanego obiegu. Następnie łączymy przyjazd na koniec pierwszego kursu z odjazdem następnego i sprawdzamy, czy w obu obserwacjach występuje ten sam pojazd.
+Zwykłe doby testowe obejmują sześć dni roboczych i cztery weekendowe. Po zastosowaniu filtrów pozostało w nich 1\,157\,284 przyjazdów wspólnych dla wszystkich modeli. Osobno oceniliśmy Narodowe Święto Niepodległości (11 listopada) oraz dzień przed nim i dzień po nim, ponieważ ruch w tym okresie mógł odbiegać od typowego. W tych trzech dobach do porównania zakwalifikowało się 345\,485 przyjazdów.
 
-Identyfikator kursu z raportu GPS wskazuje kurs w GTFS, a numer pozycji przystanku pozwala odnaleźć jego planowy czas. Ten numer rozróżnia także kolejne wizyty na tym samym przystanku w obrębie jednego kursu. Identyfikator pojazdu pozwala śledzić raporty tego samego autobusu podczas odtwarzania postoju i sprawdzić zgodność pojazdu w parze kolejnych kursów.
+\label{sec:kontrola-chronologii-gps}
+W zwykłych dobach TEST znaleźliśmy 45\,392 par kolejnych kursów z wiarygodnymi czasami przyjazdu i odjazdu oraz zgodnym identyfikatorem pojazdu. To około 56\% par zaplanowanych z nieujemną przerwą między kursami. W 238 parach odjazd następnego kursu wypadał przed przyjazdem z poprzedniego. W 231 z nich kolejność pozostawała odwrócona po uwzględnieniu niepewności obu czasów. Po odłożeniu wszystkich par z odwróconą kolejnością do analizy pozostało 45\,154 par.
 
-\section{Podział eksperymentu}
-Dni kalibracyjne służą do doboru parametrów. Na osobnych dobach oceniamy błędy symulacji bez dalszego dopasowania. Badanie korytarza obejmuje linie 124, 144, 169, 173, 174 i 179, a porównanie całej sieci wykorzystuje pięć późniejszych dni roboczych. Oddzielnie sprawdzamy, jak model radzi sobie na liniach, dla których w momencie sporządzania prognozy miał wyłącznie parametry wspólne i grupowe.
+W całym TEST, razem z dniami nietypowymi, wykryliśmy 307 takich odwróceń. Zmiany kursu lub numeru przystanku w raportach mogą wyznaczać pozorne granice postoju. W danych użytych do kalibracji odwrócone czasy wystąpiły w 625 z 91\,122 par. W 596 z nich utrzymały się po uwzględnieniu niepewności obu czasów.
 
-\subsection{Kalibracja i walidacja czasowa}
-\emph{Do uzupełnienia: daty kalibracji i walidacji czasowej, liczba ocenianych linii i przyjazdów po kontroli jakości oraz liczba obserwacji końca kursu użytych do wyznaczenia warunków brzegowych.}
+\subsection{Porównywanie przyjazdów i łączenie kolejnych kursów}
+Dokładność symulacji oceniamy, porównując czas przyjazdu odtworzony z GPS z czasem przyjazdu w symulacji. Oba czasy muszą dotyczyć tej samej wizyty na przystanku, w tym samym kursie i tej samej dobie obsługi. Kurs odnajdujemy w rozkładzie GTFS po identyfikatorze z raportu GPS. Numer przystanku w kolejności kursu wskazuje, którą wizytę porównać i jaka była jej planowa godzina. Przydaje się to, gdy autobus podczas jednego kursu zatrzymuje się na tym samym przystanku dwa razy.
 
-\subsection{Weekendy i ocena na późniejszych danych}
-\emph{Do uzupełnienia: daty i liczba dób weekendowych oraz późniejszych dób objętych oceną, z osobnym wskazaniem dni specjalnych i wykluczeń z powodu braków danych.}
+Gdy badamy przenoszenie opóźnienia, z obiegu w rozkładzie odczytujemy, który kurs autobus miał wykonać jako następny. Zestawiamy jego przyjazd na ostatni przystanek pierwszego kursu z odjazdem z pierwszego przystanku następnego kursu. Taką parę uwzględniamy, gdy identyfikator pojazdu w obu obserwacjach wskazuje ten sam autobus. Ten identyfikator służy też do łączenia raportów tego samego pojazdu podczas odtwarzania postoju.
 
-\subsection{Linie spoza kalibracji}
-\emph{Do aktualizacji: lista linii i wersja prognoz użytych w końcowej walidacji przestrzennej.}
+\section{Podział danych na kalibrację, wybór i ocenę}
+Podział chronologiczny utrwalono przed końcową oceną. CALIB służy dopasowaniu parametrów, SELECT wyborowi wariantu, a TEST jego ocenie. Osobno oznaczamy doby nietypowe. Nie wykorzystujemy pomiarów z ocenianego dnia do inicjalizacji opóźnień ani poprawiania prognozy.
 
-Na liniach 123, 138, 139, 194, 494 i 704 sprawdzamy, jak model radzi sobie bez parametrów dopasowanych do konkretnej linii. Do porównania wykorzystujemy prognozy zapisane przed kalibracją tych linii, przygotowane z parametrów wspólnych i grupowych.
+\subsection{Doby kalibracji i wyboru modelu}
+CALIB obejmuje 19 zwykłych dób od 5 do 24 października 2026 r. Dobę 23 października pominęliśmy z powodu ponad pięciogodzinnej przerwy w raportowaniu. SELECT obejmuje dziewięć zwykłych dób od 26 do 30 października oraz od 3 do 6 listopada. Do końcowej oceny wybraliśmy pełny DES, ponieważ na danych SELECT miał niższy średni dobowy RMSE niż wariant bez wspólnych zakłóceń. Parametry i wybór utrwalono przed TEST.
+
+W rejestrze osobno oznaczyliśmy dni nietypowe z obu okresów. W okresie CALIB był to 25 października, kiedy zmiana czasu wydłużyła dobę do 25 godzin. W okresie SELECT były to dni od 31 października do 2 listopada, czyli Wszystkich Świętych oraz dzień przed i dzień po.
+
+\subsection{Doby końcowej oceny modelu}
+Główna ocena modelu (TEST) objęła dziesięć dób, od 7 do 9 i od 13 do 19 listopada. Było wśród nich sześć dni roboczych i cztery dni weekendowe. Wyniki dla 10--12 listopada policzyliśmy osobno, ponieważ ruch w Święto Niepodległości oraz w dniach bezpośrednio przed nim i po nim mógł odbiegać od typowego. Dobę 20 listopada pominęliśmy z powodu przerwy w raportowaniu i braku kompletnych danych z nocy.
+
+\subsection{Czy parametry można przenieść na inne linie?}
+\label{sec:dobor-linii-transfer}
+Chcieliśmy ustalić, jak dokładne są prognozy dla linii, której danych nie użyto do dopasowania modelu. Linie do tej próby wybraliśmy na początku projektu na podstawie ich podobieństwa do linii 179, od której zaczęliśmy badanie. Linie 139, 194 i 494 dzieliły z nią część odcinków, a 123 i 138 miały dużo obserwacji i nie dzieliły z nią żadnego odcinka. Linię 704 dołączyliśmy jako przypadek porównawczy ze względu na krótkie przerwy między kursami.
+
+Dane wszystkich sześciu linii odłożyliśmy na czas dopasowania parametrów wspólnych i grupowych. Najpierw przygotowaliśmy dla nich prognozy z parametrami wyznaczonymi na liniach spoza tej szóstki. Dopiero potem dopasowaliśmy parametry osobno do danych każdej z sześciu linii. Porównanie pokazuje, ile daje indywidualna kalibracja względem użycia parametrów z innych linii.
+
+W tym eksperymencie symulowaliśmy tylko sześć wybranych linii. Jeśli autobus wcześniej wykonywał kurs na innej linii, opóźnienie z tego kursu losowaliśmy z danych kalibracyjnych (CALIB). Tę samą zasadę stosowaliśmy w obu wariantach, aby porównać wpływ parametrów przy tych samych warunkach początkowych.
 
 \section{Dane do studium nowej linii}
 
 \subsection{Rozkłady autobusów i tramwajów}
-Porównanie obejmuje rozkłady autobusów i tramwajów obowiązujące 6, 8 i 14 października 2026 r. Hipotetyczna linia prowadzi z pętli przy Przybyszewskiego przez Miasteczko Studenckie AGH do TAURON Areny przy al. Pokoju. Przebieg obu kierunków przedstawia rys.~\ref{fig:arena-trasa}.
+Historyczne studium planowych podróży, niezależne od końcowej oceny DES, obejmuje rozkłady autobusów i tramwajów obowiązujące 6, 8 i 14 października 2026 r. Hipotetyczna linia prowadzi z pętli przy Przybyszewskiego przez Miasteczko Studenckie AGH do TAURON Areny przy al. Pokoju. Przebieg obu kierunków przedstawia rys.~\ref{fig:arena-trasa}.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{../figures/s6/wybrana-trasa.png}

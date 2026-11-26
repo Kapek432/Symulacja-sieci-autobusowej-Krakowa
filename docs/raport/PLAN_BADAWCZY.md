@@ -4,47 +4,24 @@
 
 Badanie łączy trzy kroki. Najpierw opisujemy przenoszenie opóźnień na podstawie danych rzeczywistych. Następnie sprawdzamy, z jaką dokładnością symulacja zdarzeń dyskretnych (DES) odtwarza przyjazdy i zależności między kursami. Na końcu badamy, jak w modelu rozchodzą się skutki zakłóceń.
 
-## Pytania badawcze
+## Wykonana końcowa seria
 
-### 1. Ile opóźnienia przechodzi na następny kurs tego samego pojazdu przy różnym zapasie na pętli?
+Końcowa ocena obejmuje dane do doby obsługi 19 listopada. Chronologiczny podział zawiera 19 zwykłych dób CALIB, dziewięć SELECT, dziesięć zwykłych TEST i trzy nietypowe TEST. Parametry i wybór modelu ustalono przed oceną. [Wyniki, źródła i polecenia](../results/FINAL_WYNIKI.md).
 
-Połączymy pary kolejnych kursów z potwierdzoną zgodnością pojazdu w danych GPS. Dla każdej pary zestawimy opóźnienie przyjazdu na koniec pierwszego kursu, planowany czas między kursami i opóźnienie odjazdu następnego kursu. Pokażemy rozkład opóźnień odjazdu w przedziałach zapasu i opóźnienia początkowego, podamy liczebności i powtórzymy analizę po wyłączeniu linii 704. Wynik opisuje zależność obserwowaną w danych. Efekt zmiany zapasu w rozkładzie wymaga osobnego scenariusza. [Wyniki walidacji i reguły parowania](../results/WYNIKI_M4.md).
+## Pytania badawcze i materiał dowodowy
 
-### 2. Jak dokładnie DES odtwarza rzeczywiste przyjazdy i rozkład opóźnień?
+1. **Ile opóźnienia przechodzi na następny kurs przy różnym zapasie?** [GPS na TEST](../results/FINAL_PROPAGACJA_TEST.md), z liczebnościami, kontrolą chronologii i bez 704. Zależność obserwacyjna, bez wniosku przyczynowego. [Audyt źródeł](../results/FINAL_AUDYT_CHRONOLOGII.md) obejmuje także rzeczywiste wsparcie CALIB.
+2. **Jak dokładnie DES odtwarza przyjazdy i rozkład opóźnień?** [Sześć modeli](../results/FINAL_TEST_MODELI.md), [wyniki według linii i przekroje](../results/FINAL_POROWNANIE_SZCZEGOLOWE.md), [rozkłady realizacji](../results/FINAL_ROZKLADY_OPOZNIEN.md), [transfer sześciu linii](../results/FINAL_TRANSFER_LINII.md). Średnia prognoza i losowa realizacja są różnymi obiektami oceny.
+3. **Co wnoszą obiegi i wspólne zakłócenia?** Ablacje w głównym TEST oraz [390 par na wspólnych odcinkach](../results/FINAL_WSPOLNE_ODCINKI.md). Warunkowe odsetki propagacji DES na parach wybranych według GPS i korelacje wynikające wyłącznie ze zmiany linii w obiegu pozostają do osobnej końcowej oceny.
+4. **Jak lokalizacja i dawka wpływają na zasięg zakłócenia?** [Sześć lokalizacji i dawki 2/5/10 min](../results/FINAL_ZAKLOCENIA.md) oraz [rankingi](../results/FINAL_RANKINGI_PODATNOSCI.md). Wskaźniki przeliczono retrospektywnie według wcześniejszych wzorów. Wyniki są skutkami w modelu, bez potwierdzenia rzeczywistym incydentem.
 
-Na dniach spoza kalibracji porównamy przyjazdy wyznaczone z GPS, symulację i sam rozkład jazdy na tych samych kursach i przystankach. Dla przyjazdów podamy średni błąd bezwzględny (MAE) oraz średni błąd ze znakiem (DES minus GPS), w sekundach. Oddzielnie zestawimy medianę i 90. percentyl bezwzględnego odchylenia od rozkładu dla GPS i DES. Przy wystarczającej liczbie obserwacji pokażemy przekroje według linii, pory dnia i położenia przystanku w kursie. Podamy liczebności, wyniki według dób i regułę agregacji replikacji.
+## Zastosowania i diagnostyka
 
-**Punkt wyjścia.** Po poprawce początkowych odjazdów ponownie dopasowaliśmy DES. Na pięciu odłożonych dobach sparowano 704 844 przyjazdy. Błąd pojedynczych przyjazdów i rozkład odchyleń od planu oceniamy osobnymi miarami. [Aktualne wyniki](../results/POROWNANIE_MODELI_CALEJ_SIECI.md).
+- [Zapas 301](../results/FINAL_PRZERWY_301.md): punktualność wobec planu, zmiana rzeczywistego przyjazdu i koszt.
+- [Rezerwa](../results/FINAL_AUTOBUS_REZERWOWY.md): oferta odjazdów jednego terminalu, bez pełnej jazdy i dyżuru.
+- [Nowa linia do Areny](../results/FINAL_LINIA_ARENA.md): bezpośrednia oferta i koszt na dziesięciu zwykłych dobach TEST. Historyczne porównanie Studio-Arena z dojściami, tramwajami i przesiadkami pozostaje osobne, dla 6, 8 i 14 października.
+- [Historie dopasowania](../results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md) i [Monte Carlo](../results/FINAL_STABILNOSC_MC.md): ograniczenia budżetu i losowań, bez dostrajania po TEST.
 
-**Porównanie z rozkładem.** Na tych samych 704 844 obserwacjach MAE wyniósł 312,4 s dla rozkładu, 312,3 s dla pełnego DES i 298,7 s po wyłączeniu wspólnego składnika. Oba warianty DES zaniżały skalę dużych odchyleń od planu. [Wyniki i metoda](../results/POROWNANIE_MODELI_CALEJ_SIECI.md).
+## Pozostałe elementy sprawozdania
 
-**Świeża walidacja.** Dla linii 195, 301 i 610 użyjemy zamrożonego protokołu bez ponownego dopasowania. Obejmuje on pierwszych pięć kompletnych zwykłych dni roboczych i pierwsze dwie kompletne doby weekendowe od 9 listopada 2026 r., wybrane na podstawie jakości danych przed obliczeniem wyników. Zachowamy warunki minimalnej próby dla linii 610 i pokażemy osobno dni robocze i weekendy. [Zamrożony protokół](../../configs/experiments/m6_20261107/chronological-prospective.json).
-
-### 3. Co do modelu wnoszą obiegi pojazdów i wspólne zakłócenia na odcinkach?
-
-Porównamy pełny DES z prostszymi modelami odniesienia i z wariantami, w których osobno wyłączamy powiązania między kolejnymi kursami pojazdu lub wspólne zakłócenia na odcinkach. Użyjemy tych samych dób, obserwacji i sparowanych losowań tam, gdzie porównujemy warianty DES. Wykres z pytania 1 rozszerzymy o pełny DES i wariant z rozciętymi obiegami. Dla wspólnych odcinków sprawdzimy, na ile warianty odtwarzają współzmienność opóźnień różnych linii. Błąd pojedynczych przyjazdów i trafność odtwarzania zależności przedstawimy osobno.
-
-**Punkt wyjścia.** Po poprawce początkowych odjazdów ponownie dopasowaliśmy DES. Na pięciu odłożonych dobach sparowano 704 844 przyjazdy. Błąd pojedynczych przyjazdów i rozkład odchyleń od planu oceniamy osobnymi miarami. [Aktualne wyniki](../results/POROWNANIE_MODELI_CALEJ_SIECI.md).
-
-### 4. Jak lokalizacja i wielkość zakłócenia wpływają na liczbę pośrednio opóźnionych kursów i czas utrzymywania się skutków?
-
-Rozszerzymy eksperyment na kilka dób i trzy wielkości zakłócenia (2, 5 i 10 minut dodane do czasu przejazdu). W każdej dobie porównamy przebiegi z zakłóceniem i kontrolne przy tym samym rozkładzie i tych samych losowaniach. Zachowamy próg co najmniej jednej minuty dodatkowego opóźnienia na którymkolwiek przyjeździe, rozdzielimy kursy bezpośrednio objęte zakłóceniem od dotkniętych pośrednio i podamy czas ostatniego przyjazdu przekraczającego próg. Zmienność między replikacjami w jednej dobie pokażemy osobno od zmian wyników między dobami.
-
-**Punkt wyjścia.** Po poprawce początkowych odjazdów ponownie dopasowaliśmy DES. Na pięciu odłożonych dobach sparowano 704 844 przyjazdy. Błąd pojedynczych przyjazdów i rozkład odchyleń od planu oceniamy osobnymi miarami. [Aktualne wyniki](../results/POROWNANIE_MODELI_CALEJ_SIECI.md).
-
-**Podpytanie.** Czy rozkład i obiegi pozwalają wskazać podatne odcinki lepiej niż sama liczba planowanych przejazdów? Przed obejrzeniem wyników nowych symulacji zdefiniujemy dwa rankingi. Pierwszy oprzemy na liczbie przejazdów w oknie, drugi na tym, ile dodatkowego opóźnienia może pozostać po wykorzystaniu planowanego zapasu przed kolejnymi kursami. Sprawdzimy, który ranking trafniej wskazuje odcinki z największą liczbą pośrednio dotkniętych kursów w DES. Porównanie z rzeczywistym zdarzeniem wykonamy, jeśli znajdziemy udokumentowany incydent z ustalonym miejscem, czasem i wystarczającym pokryciem GPS.
-
-## Studium przypadku i hipoteza pomocnicza
-
-- **Nowa linia Przybyszewskiego - Miasteczko Studenckie AGH - TAURON Arena.** Pytanie brzmi, kiedy nowa linia skraca podróż bardziej niż dodatkowe kursy 139 i 124 przy porównywalnym koszcie. Porównanie obejmuje dojście, oczekiwanie, przejazd i przesiadki dla tych samych punktów i godzin rozpoczęcia podróży. W głównej relacji nowa linia skróciła podróż względem dotychczasowej oferty w 339 z 864 przypadków (39,2%), a dodatkowe kursy w 72 z 864 (8,3%). Popyt i zapełnienie są poza zakresem. [Porównanie podróży](../meetings/spotkanie-2/README.md).
-- **Zbijanie się autobusów.** Zostaje hipotezą pomocniczą omawianą w dyskusji z uwzględnieniem ograniczeń pomiaru. Interwencje porównamy w ramach ich celów, efektów i kosztów. [Analiza zbijania](../results/M5_35_ZBIJANIE.md) i [synteza scenariuszy](../results/M5_SYNTEZA.md).
-
-## Końcowa seria wyników
-
-Główne analizy przeliczymy po zamrożeniu migawki danych zebranych do końca listopada. Przed oceną ustalimy chronologiczny podział dób i kryteria kompletności. Na wspólnej próbie porównamy kalibracje, dokładność przyjazdów, przenoszenie opóźnień i warianty DES. Scenariusze zakłóceń powtórzymy na rozkładach z tego okresu. Studium linii do Areny i świeża walidacja linii 195, 301 i 610 zachowują własne protokoły. [Zakres i kryteria ukończenia #92](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/92).
-
-## Kolejność prac i materiał do raportu
-
-1. **Na obecnych danych** zaczniemy od wykresu przejścia opóźnienia między kursami w zależności od zapasu na pętli. Następnie uporządkujemy dotychczasowe wyniki walidacji, porównania z prostszymi modelami i warianty z wyłączonymi mechanizmami. Przed rozszerzeniem eksperymentu z zakłóceniami ustalimy dobór dób, odcinków, miar i zasady obu rankingów.
-2. **Po dopływie danych** przeprowadzimy walidację linii 195, 301 i 610 zgodnie z protokołem. Ewentualne sprawdzenie rzeczywistego incydentu zależy od dostępności dokumentacji zdarzenia i GPS.
-3. **Do sprawozdania** przypiszemy każdemu pytaniu główny wykres lub tabelę. W „Rezultatach symulacji” i „Dyskusji wyników” rozdzielimy obserwacje GPS, walidację DES i wnioski warunkowe ze scenariuszy. W charakterystyce problemu powiążemy decyzje badawcze z literaturą o [propagacji opóźnień w obiegach](https://doi.org/10.1287/trsc.2017.0757) oraz [weryfikacji i walidacji symulacji](https://www.informs-sim.org/wsc04papers/004.pdf). W dodatku do głównych wyników podamy źródła danych, daty, wersję modelu, konfigurację, ziarna losowe i instrukcję odtworzenia. [Kamień milowy raportu](../milestones/M7_raport.md).
+Przegląd i porównanie z literaturą, redakcja oraz odtwarzalność pakietu. Hipoteza zbijania pozostaje pomocnicza, bez końcowego skanu dodatniego sprzężenia. Protokół dodatkowych pięciu nowych dni roboczych dla 195/301/610 nie został domknięty po zamknięciu zbioru; obecnego TEST nie przedstawiamy jako jego realizacji. Nowa rekonstrukcja GPS wymagałaby osobnej wersji danych i kalibracji.

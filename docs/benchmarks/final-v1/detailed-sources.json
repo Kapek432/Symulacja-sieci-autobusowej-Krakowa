@@ -1,0 +1,30 @@
+{
+  "run_sha256": "21b7164386e59bfc02c55eef79deda0ba12c2327f17693587faf6387014f394c",
+  "partitions": {
+    "2026-11-07": "705749c57c0cebc564a0b56aed6790a3b0dc0a9c6e336c57c67c6d1108ce106c",
+    "2026-11-08": "fa38d48e901c50509deeddd55af8e2c7bbddce8f9ee293c35bb9c72539237346",
+    "2026-11-09": "62a1820104a9964946cc3d47e1a3df61099da718f081d8c0539b3714bca1a811",
+    "2026-11-10": "c878912bd9bad4d4bb9feb5dcbbde17d8b58eaed1a6a1bbe55cfe32e2c3e8534",
+    "2026-11-11": "265e1e8c95c5ac1e20c04f2a8fb54cea81f476a6aa879d1bc48032bd98b5702e",
+    "2026-11-12": "bf92f4207cde400b2eb39302268fc15edd67ec50a4a297c9fc146bbe9c093c4a",
+    "2026-11-13": "d0a30cd28cff58a98ac71ce215b4402b3e9d3cebd8c8c68acc2459cd721b3322",
+    "2026-11-14": "1ce73be2e564f9ec2f8f7efef4e9dd518c6b05fa38b10165636b0ac5d93bd8a9",
+    "2026-11-15": "15ce596420579dff1a509070782d4cabb68dbc41c19bb8ab72bdda59cb3a8812",
+    "2026-11-16": "3cb5aa5bb0e6808108c9dba196db84714d0c6ca8a5fcf1efdd70f999e68f77c7",
+    "2026-11-17": "9fdefd5168ded823ac1d62e523cb750bc42c180145ca3710fce4b3a969bdfbaa",
+    "2026-11-18": "a5527f074f277eac0137b7c8814d25cf0a02547a7675b05dd10250a41a4d6766",
+    "2026-11-19": "f2c86d469441369d395073f7fc6d2aa526175c7a7bf088a4585d905d5ae94e19"
+  },
+  "publisher_sha256": "ea9fc3e542839701bb1279ef23bab18c1ded8435c316a0c0cb6864a1cbc918a0",
+  "files": {
+    "docs/results/FINAL_POROWNANIE_SZCZEGOLOWE.md": "114818ed6b6e67ee1b057080da392768609507e7e0d55562dcbe9cd0934cb22c",
+    "docs/figures/final-v1/test-detailed-errors.png": "951130175db337f3a22545cad262ac8b63abcf8db6d9d79e15588d7b16653db5",
+    "docs/benchmarks/final-v1/detailed-strata.csv": "b6f773b66072729c42438adb91b8f93a16448a094c0c93962821b25f031f7902",
+    "docs/benchmarks/final-v1/detailed-line-ranks.csv": "22bcdad2b13d0962c9678f09865ec182c74f6d0b23b9a9f74b1322b955a14611",
+    "docs/benchmarks/final-v1/detailed-wins.csv": "2ecb0cf03933e8aaa9a00fcbbf129928edef6570a11ae1a76b85f0a5c4be492a",
+    "docs/benchmarks/final-v1/detailed-quality.csv": "d6f7ee6cd8b63aeaf77027459dbdc6533ea44e5ccb19fe17ba021f6fb69ea618",
+    "docs/benchmarks/final-v1/detailed-quality-intervals.csv": "c2fde7bfbd0cf51c327acf5b4593d9a49d9fcac4ee5b783a3c31449b0520402f",
+    "docs/benchmarks/final-v1/detailed-reproduction.csv": "bf7ab4d9cd89d992bea52f5c5915cd05f5ec1c321c52c233cac0f7de07a7c8f0",
+    "docs/benchmarks/final-v1/detailed-coverage.csv": "fcbc1769a2d615080d706e222b2b76dd0eadb0fe7211d73a63693a50b82e621d"
+  }
+}

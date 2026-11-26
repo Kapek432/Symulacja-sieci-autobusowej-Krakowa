@@ -1,0 +1,41 @@
+scopes:
+  pilot:
+  - '179'
+  corridor:
+  - '179'
+  - '169'
+  - '174'
+  - '173'
+  - '144'
+  - '124'
+  city: null
+periods:
+  szczyt_rano:
+  - 7
+  - 9
+  szczyt_pop:
+  - 15
+  - 18
+model:
+  min_travel_s: 1.0
+  drift_s_per_min:
+    szczyt_rano: 3.5
+    szczyt_pop: 4.5
+    poza: 3.0
+  day_effect_sd_s: 0.0
+  u:
+    spatial: independent
+    window_s: 900
+    sigma_s: 8.0
+    rho: 0.7
+  eta:
+    df: 5.0
+    scale_s: 15.0
+  loop:
+    l_min_s: 60
+    delta_mean_s: 20.0
+    delta_sd_s: 20.0
+  gamma: 0.0
+  not_before_schedule: true
+boundary: observed
+seed: 0

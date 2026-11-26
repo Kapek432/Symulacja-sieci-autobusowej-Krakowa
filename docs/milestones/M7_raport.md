@@ -90,3 +90,56 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Uporządkowana dokumentacja: [główny indeks](../README.md), kategorie model/wyniki/dane/Unity, osobny folder spotkania i wzorce; odwołania sprawdzone po przenosinach (25.10.2026).
 
 - [x] Materiał dla prowadzącego i wewnętrzny konspekt na 30.10 zaktualizowane po zakończeniu dopasowania, diagnozy i kontroli technicznej 28.10: daty, parametry, wykres, niepełna walidacja, mieszane wyniki i osobna scena `BusReplayComparison179Calibrated`. Próba prezentera z timerem nadal pozostaje otwarta.
+
+## Końcowa seria wyników - #92
+
+- [x] Przygotować plan zamrożenia i ponownych obliczeń, z listą fitów, scenariuszy i bramek odbioru.
+- [x] Zsynchronizować źródła, zatwierdzić datę graniczną i rozłączny podział CALIB/SELECT/TEST. Użytkownik zamknął zbiór: T=14.11; [rzeczywiste kohorty i ograniczenia](../data/FINAL_ZAMROZENIE.md).
+- [ ] Przygotować parametryzowaną ścieżkę obliczeń i zamrozić dane, konfiguracje oraz kod. Zaimplementowano uruchamianie przygotowania źródeł, kohort i treningu, wspólnego fitu, kontroli interakcji i fitu grup; pozostałe etapy ścieżki końcowej pozostają do dodania. Wyniki obliczeń są rozliczane osobno poniżej.
+- [x] Ponownie dopasować warstwy wspólną, grupową i lokalne, AR i model empiryczny; zachować niezależną ocenę przestrzenną. Zamrożono kwalifikację 155 linii do fitów lokalnych i 7 do fallbacku grupowego; nie jest to liczba wykonanych fitów. Ukończono wspólne 2x256, kontrolę interakcji i grupy 2x96; zamrożono warstwy wspólną i grupową oraz prognozy przestrzenne 20x30. Ukończono lokalne 2x64 i zaakceptowano wszystkie 155 modeli, w tym ponowienia 290/608 po korekcie punktu startowego. AR i model empiryczny są dopasowane. Ukończono [niezależną ocenę przestrzenną](../results/FINAL_TRANSFER_LINII.md), z tym samym bankiem startów dla transferu i prognoz lokalnych. Rozrzut parametrów pozostaje jawnym ograniczeniem.
+- [x] Opracować [wyniki propagacji GPS](../results/FINAL_PROPAGACJA_GPS.md) dla CALIB i sprawdzić porównanie sześciu wariantów na wspólnej próbce przyjazdów.
+- [x] Przygotować wznawialne porównanie dla dziewięciu zwykłych dób SELECT i sprawdzić je w pełnej sieci na CALIB. Audyt rozkładu sprawdził ekspozycję odcinków, przerwy 301 i ofertę rezerwy. [Polecenia i kryterium wyboru](../data/FINAL_ZAMROZENIE.md#uruchomienie-porównania-na-select).
+- [x] Wybrać i zamrozić końcowy model na CALIB/SELECT. Pełny DES wybrano według średniego dobowego RMSE średniej prognozy na dziewięciu dobach SELECT.
+- [x] Wykonać końcowy TEST. Ukończono pięć zwykłych i trzy nietypowe doby z wyborem i modelami utrwalonymi przed oceną. [Raport, wyniki i ograniczenia](../results/FINAL_TEST_MODELI.md).
+- [x] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne. Uruchomiono końcowe sześć lokalizacji z dawkami 2/5/10 min oraz zapas 0/2/5/8 min na 301: pięć zwykłych dób TEST, po 30 sparowanych powtórzeń. Ukończono i opublikowano [przerwy 301](../results/FINAL_PRZERWY_301.md), w tym zmianę rzeczywistego przyjazdu oraz koszt zajętości pojazdów. Ukończono i sprawdzono [autobus rezerwowy](../results/FINAL_AUTOBUS_REZERWOWY.md): 150 symulacji incydentu, 1350 ocen oferty, dwie reguły i reakcje 2/5/10 min. Dla linii do Areny zaliczono smoke 5x1x13: zerowa różnica trajektorii oryginałów, poprawna chronologia i dopasowanie kosztu. Ukończono i sprawdzono [pełną serię Areny](../results/FINAL_LINIA_ARENA.md): 1950 przebiegów, poprawna chronologia i identyczne trajektorie oryginałów. Ukończono i zweryfikowano [sześć lokalizacji zakłóceń](../results/FINAL_ZAKLOCENIA.md): 150 par doba/seed, komplet 2700 interwencji z trzema dawkami. Pozostałe analizy, aktualizacja dokumentu i eksporty Unity pozostają otwarte.
+- [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.
+- [x] Domknąć rozszerzenie TEST o 15-19 listopada. Przeliczono ocenę modeli, diagnostyki i scenariusze, a wyniki uwzględniono w [sprawozdaniu](../raport/main.tex), [indeksie wyników](../results/FINAL_WYNIKI.md) i [materiale na spotkanie](../meetings/spotkanie-2/README.md).
+
+- [x] Opracować [diagnostykę historii i granic](../results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md): 310 restartów, 155 modeli, zakresy liniowe i logarytmiczne, jawne ograniczenia budżetu i identyfikacji. Parametry pozostają bez zmian.
+
+- [x] Porównać [rankingi podatności](../results/FINAL_RANKINGI_PODATNOSCI.md) z końcowymi efektami sześciu lokalizacji i trzech dawek. Stałe rankingi oraz retrospektywny charakter przeliczenia są jawnie opisane; nie dopasowano wzoru do wyników.
+
+- [x] Sprawdzić [stabilność Monte Carlo i ogony](../results/FINAL_STABILNOSC_MC.md): 3090 przebiegów na trzech dobach CALIB, po 1000 dodatkowych seedów, 10 wybranych linii, wspólne wsparcie GPS i jawne ograniczenia referencji. Bez zmiany głównego TEST.
+
+- [x] Opracować [rozkłady opóźnień](../results/FINAL_ROZKLADY_OPOZNIEN.md) ośmiu dób końcowego TEST: mediana, P90/P99, spóźnienia ponad 5/10 minut i przyjazdy przed czasem. Ukończono sześć modeli i 30 seedów, potwierdzono zgodność wszystkich metryk z głównym TEST; rozkład realizacji i średniej prognozy pozostają oddzielne.
+
+- [x] Opracować [współzmienność przyrostów na wspólnych odcinkach](../results/FINAL_WSPOLNE_ODCINKI.md): 390 par CALIB, osiem dób TEST x 30 seedów pełnego DES/no_u, kontrola stałych poziomów i składu par. Publikacja zweryfikowana, z jawnym ograniczeniem zbyt silnej korelacji pełnego DES.
+
+- [x] Uzupełnić [empiryczną propagację GPS na TEST](../results/FINAL_PROPAGACJA_TEST.md): osiem dób, zgodność pojazdu i następstwa, 704 po obu stronach pary, przedziały bootstrapu dni i jawne małe próby. Nie jest to jeszcze ocena warunkowej propagacji DES.
+
+- [x] Ukończyć [audyt chronologii i źródeł GPS](../results/FINAL_AUDYT_CHRONOLOGII.md) na 40 przyjętych dobach, z niepewnością czasu, przecięciem wsparcia CALIB i 18 dowodami źródłowymi. Oddzielna ocena wrażliwości modeli nadal trwa.
+
+- [x] Ukończyć [szczegółowe porównanie sześciu modeli](../results/FINAL_POROWNANIE_SZCZEGOLOWE.md): 160 linii, godziny, kierunki i części kursu, cztery wspólne maski jakości oraz bootstrap dni. Osiem dób odtwarza główny TEST; 1047 testów zaliczonych.
+
+- [x] Zastąpić pilotażowe liczby w sprawozdaniu i istniejącym materiale spotkania końcową serią: [indeks](../results/FINAL_WYNIKI.md), sześć modeli, jakość GPS, mechanizmy i scenariusze. Zachować oddzielne historyczne podróże do Areny i jawne braki. Kompilacja i kontrola PDF wykonane; eksporty Unity pozostają otwarte.
+
+- [x] Odświeżyć i sprawdzić końcowe paczki miasta/179/incydentu/Areny/rezerwy w Unity: [instrukcja](../unity/UNITY_FINAL.md), manifesty i dowody Play, 255 EditMode oraz 1050 Python. Pozostałe punkty odtwarzalności i finalnej redakcji są rozliczane oddzielnie.
+
+- [x] Domknąć przegląd czterech końcowych etapów: rozdział eksperymentów w metadanych Unity, publikacja bez mutowania źródeł i odnośniki 179. Po poprawkach 1052 testy Python oraz ponowne przełączenie wszystkich wariantów Areny/rezerwy/incydentu bez błędów.
+
+- [x] Powtórzyć końcowy [audyt liczników, postojów i wspólnych czasów odcinków](../results/FINAL_AUDYT_LICZNIKOW.md): 1758 chwil, pięć kontroli BusFleet i sparowane zdarzenia tej samej doby.
+
+- [x] Dodać wspólne [verify/report i lokalne archiwum](../data/ODTWARZANIE_FINAL.md): 15 publikatorów, 81 identycznych tabel i figur, fizyczna izolacja publikacji i kontrola SHA.
+
+- [x] Uzupełnić abstrakt, kontekst literaturowy z [dowodami źródłowymi](../raport/ZRODLA_I_DOWODY.md), rzeczywiste ustawienia zasobów, audyt Unity i wyprowadzenia w dodatku. Niewykonane badania opisano jako dalszą pracę; pozostaje końcowy przegląd autorów.
+
+- [x] Pokazać interfejs Unity w sprawozdaniu i dołączyć film z działającymi scenami. Zrzuty w rozdziale realizacji praktycznej, w tym panorama i zbliżenie modelu MSIP, oraz plik `unity-demo.mp4` w lokalnym komplecie materiałów.
+
+## Przegląd dokumentacji przed spotkaniem 27.11.2026
+
+- [x] Uzgodnić [materiał spotkania](../meetings/spotkanie-3/README.md), [konspekt](../meetings/spotkanie-2/KONSPEKT.md) i indeksy z końcowym TEST: aktualne liczby, wagi metryk i pakiety Unity; odróżnić historyczne podróże do Areny.
+- [x] Doprecyzować próbę krótkich odstępów, diagnostykę po TEST i rzeczywisty zakres badania rezerwy; poprawić wniosek RMSE/MAE transferu zgodnie z tabelą źródłową.
+- [x] Uzgodnić generator raportu transferu z tabelą wyników i odtworzyć raport wraz z jego sumą kontrolną.
+- [ ] Domknąć kontrolę kodu produkcyjnego przy wznawianiu dodatkowego porównania sprzężenia; [ustalenie przeglądu PR #102](../results/FINAL_KROTKIE_ODSTEPY.md#odtwarzanie-i-otwarte-ustalenie-przeglądu).
+
+Próba prezentacji i końcowy przegląd sprawozdania przez autorów pozostają otwarte.

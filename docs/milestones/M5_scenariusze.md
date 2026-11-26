@@ -123,6 +123,10 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 
 [Pełne wyniki](../results/M5_35_ZBIJANIE.md): na 179 scope=route gamma=0.01 zwiększa CV_h 0,194->0,221 i udział bliskich par 0,028%->0,225%. Korytarz przy 0.01 ma po 2/90 przekroczenia domeny w obu scope; od 0.05 odrzucenia dominują. Nie liczymy średnich z wybranych poprawnych replikacji nieważnego wariantu i nie ogłaszamy krytycznej gamma. Bank i modele pozostają zamrożone; 742 testy regresji, dodatkowe kontrole chronologii, SHA i wznowienia. #35 na GitHubie pozostaje otwarte do scalenia przyszłego PR. Finalny pokaz jest z Pythona, bez rozszerzenia Unity i bez wykonania #75.
 
+- [x] Uzupełniono ocenę odstępów o obserwacje GPS z dziesięciu zwykłych dób końcowego TEST. Zachowano próg jednej czwartej mediany rozkładowej. W porównaniu z rozkładem uwzględniono grupy z pełnym pokryciem przyjazdów. [Wyniki według linii i doby](../benchmarks/final-v1/gps-headways-daily.csv).
+- [x] Sprawdzono, czy krótkie odstępy utrzymywały się na kolejnych wspólnych przystankach. [Wyniki utrzymywania się odstępów według linii i doby](../benchmarks/final-v1/gps-headway-persistence-daily.csv).
+- [x] Porównano sprzężenie wyłączone i dwa słabe ustawienia dodatnie na tych samych grupach przyjazdów co GPS. [Wyniki przebiegów](../benchmarks/final-v1/des-gps-headway-replications.csv).
+
 ### Synteza efektów i kosztów - 05.11.2026
 
 Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5_SYNTEZA.md), z odnośnikami do szczegółowych wyników i lokalnych tabel. Historyczne S1-S3 pozostają rozpoznawalne jako starsze konteksty; algebraiczny zapas nie stanowi wykonalnej interwencji, a C4 i nowsze modele chronologiczne mają własne ograniczenia. Nie łączymy modeli ani zakresów w ranking. Zakończenie tej checklisty oznacza opis wykonanych analiz i ich kompromisów, nie usunięcie ograniczeń jakości predykcji, pełną walidację city-wide ani realizację nowej linii. Następny odrębny eksperyment to S6 (#75), z własnym projektem przed obliczeniem efektów.
@@ -136,7 +140,7 @@ Ukończono opisową syntezę istniejących analiz: [M5_SYNTEZA.md](../results/M5
 - [x] Wybór użytkownika po kontroli terminali: Przybyszewskiego - Miasteczko AGH - Arena, po 21 przystanków/kierunek, dawcy 139/124.
 - [x] Przyjąć [projekt S6](../superpowers/specs/2026-11-05-s6-agh-arena-design.md), następnie wdrożyć i zweryfikować plany, smoke oraz pełne porównanie. Ustawienia 7-19, 15 min i wrażliwość 10/20 min zaakceptowano 05.11.2026.
 
-- [x] Akceptacja projektu S6 przez użytkownika 05.11.2026: 7-19, podstawowy odstęp 15 min, wrażliwość 10/20 min, kontrola kosztów i modeli. [Plan implementacji](../superpowers/plans/2026-11-05-s6-agh-arena.md) zrealizowano; kod i pełny eksperyment odebrane zgodnie z poniższymi punktami.
+- [x] Akceptacja projektu S6 przez użytkownika 05.11.2026: 7-19, podstawowy odstęp 15 min, wrażliwość 10/20 min, kontrola kosztów i modeli. Plan implementacji zrealizowano; kod i pełny eksperyment odebrane zgodnie z poniższymi punktami.
 
 - [x] Implementacja S6: profile, rozkłady i obiegi osobnej floty, budżetowe wzmocnienie dawców, wspólne losowania i metryki relacji. [Protokół](../experiments/M5_S6_PROTOKOL.md). Regresje przeglądu, pełne testy oraz końcowe uruchomienia i raport odebrane w osobnych punktach poniżej.
 - [x] Ukończyć zgodny smoke po przeglądzie, full N=30/dzień, wznowienie i [końcowy raport S6](../results/M5_S6_NOWA_LINIA.md): 1170 realizacji, 807 testów, 580 plików partycji zachowanych po wznowieniu.

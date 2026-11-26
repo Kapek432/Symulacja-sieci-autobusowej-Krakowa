@@ -1,0 +1,242 @@
+{
+  "chosen_des_variant": "m3",
+  "model_sha256": "f5baa77e7f160d2d9a6b39a1ca4699e8f62867cf410b8093eaba7110df0a7189",
+  "test_run_sha256": "a35ef6b903b8da11c60d9a51d4138ade8d3cda510b0e7079ce3ddbd858287cb0",
+  "test_summary_sha256": "cbce572c855f9ef7e17212f00df019fc6c616511c87bd326a5c11d62d4bee749",
+  "daily_snapshots": {
+    "2026-11-07": "c83bc49fed1af6df72187c7ccdb32352b7cc8740c7f5b5e88fca0b0a77880fc0",
+    "2026-11-08": "e1f69ba0f6ad9ab38e0bba56a8901b8327bd65e3ed1a3178d8f1cff281b5aeef",
+    "2026-11-09": "3453e1ae2069219d04dc3612b68649f056ea3de3e34ab91cc4c8d117b8e75cee",
+    "2026-11-10": "798fac0268b8af217acc209dae67f57630c490c8ed527f7c3e2f48db2383ddf0",
+    "2026-11-11": "c58e121af6e7737541d33b4a334c09df1ebc9efbd6cf488ba1d899f5751c39af",
+    "2026-11-12": "99890ab8a325129d68d3d81167be0ffb4e04731f08ebdf202b1841e746235d7c",
+    "2026-11-13": "b8b905acbbe23c5703c2b7bc72193ca90aa81a400aabef8087c4dee88f91a50c",
+    "2026-11-14": "d691079b03ace87e11bbfbc11b31280bca1a5a5afc8cd3785f26122bc694b867",
+    "2026-11-15": "c385b339c649c5e8c49fa091e132a17871b1889299f7fb422d887b0ce1a4f140",
+    "2026-11-16": "f4af8d13207c190efad2ab0ceb6ab67d63deba11eaa9b9fcd404b2f90152c082",
+    "2026-11-17": "60d1ef970462a814dd97eab8d63c5958714865df1e65343b6cf26dbf727d6dc7",
+    "2026-11-18": "8bf0013993450f5969f3233e0ef0ce1d92d59602c88f7d0e85c5bdb98ac96455",
+    "2026-11-19": "3f626d04f418b8489aac3e6396d3164b3ef47811e1fda6f30792892212aa5af5"
+  },
+  "metrics": [
+    {
+      "variant": "no_chains",
+      "mean_daily_rmse_s": 239.5623468885674,
+      "mean_daily_mae_s": 150.6474665776959,
+      "n_days": 3,
+      "n_arrivals": 345485,
+      "group": "special_test",
+      "selected_des": false
+    },
+    {
+      "variant": "no_u",
+      "mean_daily_rmse_s": 244.21687330761492,
+      "mean_daily_mae_s": 155.74294487467805,
+      "n_days": 3,
+      "n_arrivals": 345485,
+      "group": "special_test",
+      "selected_des": false
+    },
+    {
+      "variant": "m3",
+      "mean_daily_rmse_s": 246.93881567002612,
+      "mean_daily_mae_s": 159.31329646234244,
+      "n_days": 3,
+      "n_arrivals": 345485,
+      "group": "special_test",
+      "selected_des": true
+    },
+    {
+      "variant": "ar",
+      "mean_daily_rmse_s": 261.6429784897392,
+      "mean_daily_mae_s": 189.23421847789885,
+      "n_days": 3,
+      "n_arrivals": 345485,
+      "group": "special_test",
+      "selected_des": false
+    },
+    {
+      "variant": "schedule",
+      "mean_daily_rmse_s": 264.30001931301814,
+      "mean_daily_mae_s": 162.53173745361374,
+      "n_days": 3,
+      "n_arrivals": 345485,
+      "group": "special_test",
+      "selected_des": false
+    },
+    {
+      "variant": "empirical",
+      "mean_daily_rmse_s": 281.31825161911735,
+      "mean_daily_mae_s": 183.0065502988731,
+      "n_days": 3,
+      "n_arrivals": 345485,
+      "group": "special_test",
+      "selected_des": false
+    },
+    {
+      "variant": "ar",
+      "mean_daily_rmse_s": 256.4728605881636,
+      "mean_daily_mae_s": 182.0143790168439,
+      "n_days": 6,
+      "n_arrivals": 841327,
+      "group": "weekday",
+      "selected_des": false
+    },
+    {
+      "variant": "m3",
+      "mean_daily_rmse_s": 266.534218723042,
+      "mean_daily_mae_s": 169.2319231308793,
+      "n_days": 6,
+      "n_arrivals": 841327,
+      "group": "weekday",
+      "selected_des": true
+    },
+    {
+      "variant": "no_u",
+      "mean_daily_rmse_s": 266.6217853279472,
+      "mean_daily_mae_s": 167.28279731606787,
+      "n_days": 6,
+      "n_arrivals": 841327,
+      "group": "weekday",
+      "selected_des": false
+    },
+    {
+      "variant": "no_chains",
+      "mean_daily_rmse_s": 266.76627849494827,
+      "mean_daily_mae_s": 165.71973772049517,
+      "n_days": 6,
+      "n_arrivals": 841327,
+      "group": "weekday",
+      "selected_des": false
+    },
+    {
+      "variant": "empirical",
+      "mean_daily_rmse_s": 307.20228720520964,
+      "mean_daily_mae_s": 203.37971752883618,
+      "n_days": 6,
+      "n_arrivals": 841327,
+      "group": "weekday",
+      "selected_des": false
+    },
+    {
+      "variant": "schedule",
+      "mean_daily_rmse_s": 312.7149524421415,
+      "mean_daily_mae_s": 198.21189315373502,
+      "n_days": 6,
+      "n_arrivals": 841327,
+      "group": "weekday",
+      "selected_des": false
+    },
+    {
+      "variant": "no_chains",
+      "mean_daily_rmse_s": 172.58661190968772,
+      "mean_daily_mae_s": 115.77341221175399,
+      "n_days": 4,
+      "n_arrivals": 315957,
+      "group": "weekend",
+      "selected_des": false
+    },
+    {
+      "variant": "schedule",
+      "mean_daily_rmse_s": 173.98551580043483,
+      "mean_daily_mae_s": 108.64861643748745,
+      "n_days": 4,
+      "n_arrivals": 315957,
+      "group": "weekend",
+      "selected_des": false
+    },
+    {
+      "variant": "no_u",
+      "mean_daily_rmse_s": 182.90948432306945,
+      "mean_daily_mae_s": 122.98325342652578,
+      "n_days": 4,
+      "n_arrivals": 315957,
+      "group": "weekend",
+      "selected_des": false
+    },
+    {
+      "variant": "m3",
+      "mean_daily_rmse_s": 190.02773273545745,
+      "mean_daily_mae_s": 129.41891070909114,
+      "n_days": 4,
+      "n_arrivals": 315957,
+      "group": "weekend",
+      "selected_des": true
+    },
+    {
+      "variant": "empirical",
+      "mean_daily_rmse_s": 217.76188068774061,
+      "mean_daily_mae_s": 144.35029293198602,
+      "n_days": 4,
+      "n_arrivals": 315957,
+      "group": "weekend",
+      "selected_des": false
+    },
+    {
+      "variant": "ar",
+      "mean_daily_rmse_s": 234.6519571717153,
+      "mean_daily_mae_s": 180.77699090800408,
+      "n_days": 4,
+      "n_arrivals": 315957,
+      "group": "weekend",
+      "selected_des": false
+    },
+    {
+      "variant": "no_chains",
+      "mean_daily_rmse_s": 229.09441186084405,
+      "mean_daily_mae_s": 145.7412075169987,
+      "n_days": 10,
+      "n_arrivals": 1157284,
+      "group": "ordinary_test",
+      "selected_des": false
+    },
+    {
+      "variant": "no_u",
+      "mean_daily_rmse_s": 233.1368649259961,
+      "mean_daily_mae_s": 149.56297976025104,
+      "n_days": 10,
+      "n_arrivals": 1157284,
+      "group": "ordinary_test",
+      "selected_des": false
+    },
+    {
+      "variant": "m3",
+      "mean_daily_rmse_s": 235.93162432800818,
+      "mean_daily_mae_s": 153.30671816216403,
+      "n_days": 10,
+      "n_arrivals": 1157284,
+      "group": "ordinary_test",
+      "selected_des": true
+    },
+    {
+      "variant": "ar",
+      "mean_daily_rmse_s": 247.74449922158428,
+      "mean_daily_mae_s": 181.51942377330798,
+      "n_days": 10,
+      "n_arrivals": 1157284,
+      "group": "ordinary_test",
+      "selected_des": false
+    },
+    {
+      "variant": "schedule",
+      "mean_daily_rmse_s": 257.2231777854588,
+      "mean_daily_mae_s": 162.386582467236,
+      "n_days": 10,
+      "n_arrivals": 1157284,
+      "group": "ordinary_test",
+      "selected_des": false
+    },
+    {
+      "variant": "empirical",
+      "mean_daily_rmse_s": 271.4261245982221,
+      "mean_daily_mae_s": 179.76794769009612,
+      "n_days": 10,
+      "n_arrivals": 1157284,
+      "group": "ordinary_test",
+      "selected_des": false
+    }
+  ],
+  "figure_sha256": "30d8fb4f40a7c147111e62848fe85b4343c962877aaee83efa5f4635a556a7a0",
+  "report_sha256": "421099faed1739a8066bcc96c84236206f3b53c57b555d07f2494a2c70f84652",
+  "producer_sha256": "7cfd4e27fde5854065ab6b76b81cd072fa28386f3db4c4e6838712a98c3c30cf"
+}

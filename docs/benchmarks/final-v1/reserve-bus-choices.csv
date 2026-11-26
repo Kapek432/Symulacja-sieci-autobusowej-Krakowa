@@ -1,0 +1,15 @@
+reaction_min,policy,route,n_decisions
+2,control,,300
+2,delay,124,295
+2,delay,300,4
+2,delay,708,1
+2,gap,124,300
+5,control,,300
+5,delay,124,299
+5,delay,708,1
+5,gap,124,300
+10,control,,300
+10,delay,708,53
+10,delay,,247
+10,gap,708,53
+10,gap,,247
