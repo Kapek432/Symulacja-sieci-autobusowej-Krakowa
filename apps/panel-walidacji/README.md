@@ -10,7 +10,7 @@ Wymagany Node.js 24 lub nowszy. Przy pierwszym uruchomieniu z katalogu główneg
 npm --prefix apps/panel-walidacji ci
 ```
 
-Na pokaz uruchom poniższe polecenie. Po instalacji zależności panel działa bez internetu i bez danych z katalogu `data/`.
+Na pokaz uruchom poniższe polecenie. Panel otworzy się pod [http://localhost:5180/](http://localhost:5180/). Po instalacji zależności działa bez internetu i bez danych z katalogu `data/`.
 
 ```bash
 npm --prefix apps/panel-walidacji run dev -- --open
