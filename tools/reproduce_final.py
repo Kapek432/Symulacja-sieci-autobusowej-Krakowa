@@ -76,6 +76,7 @@ def panel_files(root):
         "README.md",
         "index.html",
         "metrics.test.mjs",
+        "map.test.mjs",
         "package.json",
         "package-lock.json",
         "tsconfig.json",

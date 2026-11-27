@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Chart, COLORS, DASHES, seconds, shortDate } from "./Chart";
+import { RouteMap } from "./RouteMap";
 import { compare, DAY_TYPES, MODEL_IDS } from "./metrics";
 import type { Group, Metric, Model, PanelData } from "./metrics";
 import aghLogo from "./agh-logo.jpg";
@@ -78,7 +79,10 @@ export function App({ data }: { data: PanelData }) {
       </header>
       <main className="shell dashboard">
         <div className="overview" aria-live="polite">
-          <div><h2>{title}</h2><span>{dateLabel}</span></div>
+          <div>
+            <h2>{title}</h2><span>{dateLabel}</span>
+            {route && <a className="route-jump" href="#route-map">Zobacz trasę</a>}
+          </div>
           <dl>
             <div><dt>Ocenione przyjazdy GPS</dt><dd>{result.n.toLocaleString("pl-PL")}</dd></div>
             <div><dt>Doby z obserwacjami</dt><dd>{result.coveredDays}<span> / {totalDays}</span></dd></div>
@@ -126,6 +130,7 @@ export function App({ data }: { data: PanelData }) {
             <Chart key={`${route}:${group}`} result={result} models={data.models} visible={visible} metric={metric} date={date} />
           </section>
         </div>
+        {route && <RouteMap route={route} date={date} days={result.days} testSha={data.test_summary_sha256} />}
       </main>
     </>
   );

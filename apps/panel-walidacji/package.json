@@ -6,7 +6,7 @@
     "dev": "vite --port 5180 --strictPort",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test metrics.test.mjs"
+    "test": "node --test *.test.mjs"
   },
   "dependencies": {
     "react": "19.2.8",

@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-27 - mapa linii w panelu walidacji (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) pokaż trasę wybranej linii w panelu walidacji.
+
+Zrobione:
+- Mapa działa lokalnie i pokazuje przebieg linii, kierunki oraz nazwy przystanków z rozkładu GTFS. Podkład przedstawia główne drogi, rzeki i granicę miasta.
+
+Decyzje:
+- Dla każdej doby prezentujemy najczęściej kursujący wariant w każdym kierunku. Przy wyborze grupy dób podajemy datę rozkładu reprezentującego najczęściej występujący przebieg. Metryki zachowują zakres wybrany w filtrach.
+
+Sprawdzone:
+- Eksport z zamrożonego GTFS obejmuje wszystkie 1880 ocenionych par linia-doba. Testy sprawdzają powiązanie z wynikami TEST, wybór daty oraz kadrowanie mapy. W Chrome sprawdzono zmianę trasy po zmianie doby, przystanki i pracę bez połączeń zewnętrznych.
+
+Otwarte / dalej:
+- Podkład obejmuje Kraków i najbliższe okolice. Przebiegi linii wychodzące poza ten obszar są nadal widoczne.
+
 ## 2026-11-27 - interaktywny wykres panelu walidacji (M7)
 
 **Kto:** Kacper Lipiec

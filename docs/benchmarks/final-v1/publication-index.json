@@ -132,6 +132,8 @@
     "docs/results/FINAL_TRANSFER_LINII.md": "0738349d269e6220d7c33f9441af16440464230621ab3c34dc898cd57ac5fda1",
     "docs/results/FINAL_WSPOLNE_ODCINKI.md": "9ca836e32ae529d41c16470dd1412c526ef25a1651580c82908b066735cf7d72",
     "docs/results/FINAL_WYNIKI.md": "713b60cf7d83a85e79cfdd03047bb29028770b52f4c243276835252d75c9ccfc",
-    "docs/results/FINAL_ZAKLOCENIA.md": "6f434e6bc93671b96e4cfb775e927611cdd4b099d7e47596faaa5ad6b1ee265e"
+    "docs/results/FINAL_ZAKLOCENIA.md": "6f434e6bc93671b96e4cfb775e927611cdd4b099d7e47596faaa5ad6b1ee265e",
+    "docs/benchmarks/final-v1/panel-basemap.json": "f2b1f87e9afcf4f26d16fab660e47b505d7468a523286355210934560cd315e5",
+    "docs/benchmarks/final-v1/test-route-map.json": "8974cd9cda3c4c766082b6b8089807e0cc1d452b479933f789d96dcc9c67b778"
   }
 }
