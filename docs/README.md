@@ -4,6 +4,7 @@
 
 - [Temat projektu](../TEMAT.md) - zakres przedstawiony prowadzącemu.
 - [Plan realizacji](PLAN_REALIZACJI.md) i [kamienie milowe](milestones/README.md) - zadania, kolejność i status prac.
+- [Plan oddania](PLAN_ODDANIA.md) - priorytety po spotkaniu 27.11.2026, raport, eksperymenty, prezentacja i paczka.
 - [Dziennik](DZIENNIK.md) - historia zmian, decyzji i sprawdzeń.
 - [Aktualny materiał na spotkanie 27.11.2026](meetings/spotkanie-3/README.md), [szczegółowe wyniki z wykresami](meetings/spotkanie-2/README.md) i [konspekt pokazu](meetings/spotkanie-2/KONSPEKT.md).
 - [Końcowa seria wyników](results/FINAL_WYNIKI.md) - dane do 19.11.2026, ocena TEST i scenariusze.

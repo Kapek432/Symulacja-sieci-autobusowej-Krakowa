@@ -6,14 +6,15 @@
 
 ## Cel
 
-Oddawalny pakiet: raport końcowy, repo odtwarzalne, prezentacja / FAQ. Bez dopisywania nowych feature’ów — tylko domknięcie i poprawki.
+Oddawalny pakiet obejmuje raport końcowy, odtwarzalną instrukcję uruchomienia, prezentację i ZIP poniżej 100 MB. Bieżące priorytety redakcji i dodatkowych eksperymentów określa [plan oddania](../PLAN_ODDANIA.md).
 
 ## Wyjście
 
 - Sprawozdanie PDF generowane z LaTeX według dostarczonego wzorca AGH SSD: [`../templates/agh-ssd/report.tex`](<../templates/agh-ssd/report.tex>) (issue #46).
 - `README.md` z instrukcją end-to-end
 - Zamrożona konfiguracja runów (YAML + seed + wersje)
-- Slajdy lub konspekt prezentacji
+- Prezentacja na 8-10 slajdów, z wnioskami i praktycznym znaczeniem wyników
+- ZIP poniżej 100 MB, z zawartością zatwierdzoną przez Kacpra Lipca i sprawdzony po rozpakowaniu
 - (Opcjonalnie) nagranie 2–3 min Unity demo
 
 ## Kolejność
@@ -22,7 +23,8 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 ### A. Raport — szkielet treści
 
-- [x] Zachowany wzorzec AGH SSD: źródła, styl, parametry i referencyjny PDF. Docelowy raport zachowuje osiem rozdziałów: cel i zakres, charakterystyka problemu, dane porównawcze, model formalny, realizacja praktyczna, rezultaty symulacji, dyskusja wyników, podsumowanie; poniższe tematy umieszczamy jako podrozdziały tej struktury.
+- [x] Zachowany wzorzec AGH SSD: źródła, styl, parametry i referencyjny PDF. Raport obejmuje osiem obszarów wzorca. Zgodnie z zaleceniem z 27.11 pokrewne rozdziały można scalić.
+- [x] Zapisano [zalecenia przed oddaniem i kolejność prac](../PLAN_ODDANIA.md) oraz powiązano je ze zgłoszeniami.
 - [x] Cel i cztery pytania badawcze w [sprawozdaniu](../raport/main.tex) i [planie badawczym](../raport/PLAN_BADAWCZY.md).
 - [x] Wpisano wyniki studium linii do Areny, eksperymentu na sześciu odcinkach i oceny dokładności całej sieci dla pięciu wskazanych dób. Dalsze analizy pozostają oznaczone w sprawozdaniu.
 - [x] Analiza zapasu na pętli na trzech dobach GPS, czułość na wyłączenie linii 704 oraz porównanie GPS z pełnym DES i wariantem z rozciętymi obiegami na sześciu liniach. Wyniki i oba wykresy w sprawozdaniu. [Metoda i odtworzenie](../results/ZAPAS_NA_PETLI.md).

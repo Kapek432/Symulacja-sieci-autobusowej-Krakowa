@@ -31,6 +31,26 @@ Zasady:
 
 ---
 
+## 2026-11-27 - plan po spotkaniu przed oddaniem (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) zapisz plan prac przed oddaniem.
+
+Zrobione:
+- Zapisano [plan oddania](PLAN_ODDANIA.md) obejmujący raport, interpretację eksperymentów, instrukcję, prezentację i końcową paczkę.
+- Uzupełniono zgłoszenia #37, #38, #39, #40 i #46, dodano #106-#108 i oznaczono je etykietą `priorytet: oddanie`.
+
+Decyzje:
+- Nowe zadania badawcze obejmują obsługę rzeczywistej inwestycji i przesunięcie istniejącego zapasu w rozkładzie. Pierwszy kandydat miejski to dowóz do przyszłego przystanku SKA Prądnik Czerwony.
+- Zakres czyszczenia repo i skład ZIP-a ustali Kacper Lipiec na końcowym etapie.
+
+Sprawdzone:
+- Powiązania z istniejącymi zgłoszeniami, przykład linii 301 z raportu oraz oficjalne źródła dotyczące przystanku SKA i siatki KMK.
+
+Otwarte / dalej:
+- Spis i redakcja wniosków do obecnych eksperymentów, potwierdzenie wkładu autorów oraz weryfikacja danych do nowych scenariuszy.
+
 ## 2026-11-27 - podpisy krańców linii w panelu walidacji (M7)
 
 **Kto:** Kacper Lipiec
