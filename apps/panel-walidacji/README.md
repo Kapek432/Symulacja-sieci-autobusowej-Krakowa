@@ -18,7 +18,7 @@ npm --prefix apps/panel-walidacji run dev -- --open
 
 Przykładowy pokaz zaczyna się od całej sieci i zwykłych dób. Następnie wybierz linię 179, przełącz na weekendy i wybierz 14 listopada. Zmień miarę na wykresie z RMSE na MAE albo rozwiń dokładne wartości dla każdej doby. Doby nietypowe (10-12 listopada) można obejrzeć osobno.
 
-Po wybraniu linii link **Zobacz trasę** przewija do lokalnej mapy. Przyciski nad mapą pokazują lub ukrywają poszczególne kierunki. Najedź na przystanek lub dotknij go, aby odczytać nazwę. Pod mapą można rozwinąć listę przystanków w kolejności przejazdu.
+Po wybraniu linii mapa pojawia się pod wynikami. Przyciski nad mapą pokazują lub ukrywają poszczególne kierunki. Najedź na przystanek lub dotknij go, aby odczytać nazwę. Pod mapą można rozwinąć listę przystanków w kolejności przejazdu.
 
 ## Źródło i kontrola wyników
 

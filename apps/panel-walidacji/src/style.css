@@ -86,7 +86,6 @@ summary { cursor: pointer; color: var(--agh-green); font-weight: 650; width: fit
 .empty { padding: 12px; background: var(--green-wash); border-radius: 6px; color: var(--muted); }
 .status { width: min(750px, calc(100% - 48px)); margin: 3rem auto; }
 .route-card { margin-top: 20px; }
-.route-jump { margin-left: 12px; color: var(--agh-green); font-size: .89rem; font-weight: 650; }
 .map-directions { margin-bottom: 10px; }
 .map-directions svg { flex-shrink: 0; }
 .route-map { position: relative; height: clamp(360px, 39vw, 560px); overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #f5f7f3; }

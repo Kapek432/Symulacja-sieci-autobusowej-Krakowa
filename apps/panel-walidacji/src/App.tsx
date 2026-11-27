@@ -81,7 +81,6 @@ export function App({ data }: { data: PanelData }) {
         <div className="overview" aria-live="polite">
           <div>
             <h2>{title}</h2><span>{dateLabel}</span>
-            {route && <a className="route-jump" href="#route-map">Zobacz trasę</a>}
           </div>
           <dl>
             <div><dt>Ocenione przyjazdy GPS</dt><dd>{result.n.toLocaleString("pl-PL")}</dd></div>
