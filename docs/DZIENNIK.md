@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-27 - podpisy krańców linii w panelu walidacji (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) podpisz krańce tras na mapie panelu.
+
+Zrobione:
+- Stałe podpisy pierwszego i ostatniego przystanku dla widocznych kierunków.
+
+Decyzje:
+- Wspólną nazwę krańca wyświetlamy raz, żeby nie powielać podpisów po włączeniu obu kierunków.
+
+Sprawdzone:
+- Testy położenia podpisów na danych wszystkich linii TEST i widok linii 179 w Chrome na szerokim i wąskim ekranie.
+
+Otwarte / dalej:
+- Brak.
+
 ## 2026-11-27 - mapa linii w panelu walidacji (M7)
 
 **Kto:** Kacper Lipiec

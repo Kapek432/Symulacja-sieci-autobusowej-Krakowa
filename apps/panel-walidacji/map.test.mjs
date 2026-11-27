@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mapBounds, mapSelection } from "./src/mapData.ts";
+import { endpointLabels, mapBounds, mapSelection } from "./src/mapData.ts";
 
 function artifact(name) {
   return JSON.parse(readFileSync(new URL(`../../docs/benchmarks/final-v1/${name}.json`, import.meta.url), "utf8"));
@@ -67,4 +67,19 @@ test("kadrowanie obejmuje oba kierunki 179 i wszystkie przystanki", () => {
 test("podkład zawiera drogi, obrysy rzek i granicę miasta", () => {
   const kinds = new Set(artifact("panel-basemap").lines.map(([kind]) => kind));
   for (const kind of ["road", "water-area", "boundary"]) assert.ok(kinds.has(kind), kind);
+});
+
+test("nazwy końców są czytelne także na małym ekranie", () => {
+  for (const variants of Object.values(routes.days).flatMap(Object.values)) {
+    const patterns = variants.map((id) => routes.patterns[id]);
+    const { labels, width, height } = endpointLabels(patterns, mapBounds(patterns, 320, 360));
+    const names = patterns.flatMap(({ stops }) => [stops[0][0], stops.at(-1)[0]]);
+    assert.deepEqual(labels.map(({ name }) => name), [...new Set(names)]);
+    for (const [index, label] of labels.entries()) {
+      assert.ok(label.left >= 0 && label.left + width <= 320);
+      assert.ok(label.top >= 0 && label.top + height <= 360);
+      assert.ok(labels.slice(0, index).every((other) =>
+        Math.abs(other.left - label.left) >= width || Math.abs(other.top - label.top) >= height));
+    }
+  }
 });

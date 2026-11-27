@@ -96,6 +96,9 @@ summary { cursor: pointer; color: var(--agh-green); font-weight: 650; width: fit
 .map-water-area { fill: #c7dfe8; fill-rule: evenodd; }
 .map-boundary { stroke: #939b8e; stroke-width: 1.2; stroke-dasharray: 5 4; }
 .map-stop { cursor: pointer; }
+.map-endpoint-line { stroke: #6a746d; stroke-width: 1; pointer-events: none; }
+.map-endpoint { pointer-events: none; position: absolute; display: grid; place-items: center; }
+.map-endpoint span { max-width: 100%; padding: 3px 7px; border: 1px solid #a5b7aa; border-radius: 5px; background: #fff; color: var(--agh-black); font-size: .79rem; font-weight: 650; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
 .map-tooltip { pointer-events: none; position: absolute; width: max-content; max-width: min(16rem, calc(100% - 12px)); padding: 5px 9px; border-radius: 5px; background: var(--agh-black); color: #fff; font-size: .84rem; }
 .map-source { color: var(--muted); font-size: .78rem; margin: 7px 0 9px; }
 .map-source a { color: var(--agh-green); }

@@ -56,3 +56,34 @@ export function mapBounds(patterns: RoutePattern[], width: number, height: numbe
     scale,
   };
 }
+
+export function endpointLabels(patterns: RoutePattern[], box: ReturnType<typeof mapBounds>) {
+  const endpoints = new Map<string, Stop>();
+  for (const { stops } of patterns) {
+    for (const stop of [stops[0], stops[stops.length - 1]]) {
+      if (!endpoints.has(stop[0])) endpoints.set(stop[0], stop);
+    }
+  }
+
+  const width = box.width / box.scale;
+  const height = box.height / box.scale;
+  const labelWidth = Math.min(180, width - 16);
+  const labelHeight = 38;
+  const placed: { name: string; x: number; y: number; left: number; top: number }[] = [];
+  for (const [name, worldX, worldY] of endpoints.values()) {
+    const x = (worldX - box.x) / box.scale;
+    const y = (worldY - box.y) / box.scale;
+    const left = Math.max(8, Math.min(x - labelWidth / 2, width - labelWidth - 8));
+    const above = Math.max(4, y - labelHeight - 8);
+    const below = Math.min(height - labelHeight - 4, y + 8);
+    // Przy gęsto położonych końcach szukamy miejsca w sąsiednim wierszu etykiet.
+    const candidates = y < labelHeight + 12 ? [below, above] : [above, below];
+    const top = [0, -1, 1, -2, 2, -3, 3].flatMap((offset) =>
+      candidates.map((candidate) => candidate + offset * labelHeight))
+      .find((candidate) => candidate >= 4 && candidate + labelHeight <= height - 4 &&
+        placed.every((other) => Math.abs(other.left - left) >= labelWidth ||
+          Math.abs(other.top - candidate) >= labelHeight)) ?? candidates[0];
+    placed.push({ name, x, y, left, top });
+  }
+  return { width: labelWidth, height: labelHeight, labels: placed };
+}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { shortDate } from "./Chart";
-import { mapBounds, mapSelection } from "./mapData";
+import { endpointLabels, mapBounds, mapSelection } from "./mapData";
 import type { Basemap, RouteData, RoutePattern, Stop } from "./mapData";
 import basemapUrl from "../../../docs/benchmarks/final-v1/panel-basemap.json?url";
 import routesUrl from "../../../docs/benchmarks/final-v1/test-route-map.json?url";
@@ -53,6 +53,7 @@ function MapDrawing({ patterns, basemap }: { patterns: RoutePattern[]; basemap: 
 
   const shown = patterns.map((pattern, index) => ({ pattern, index })).filter(({ index }) => !hidden.includes(index));
   const box = mapBounds(patterns, size.width, size.height);
+  const endpoints = endpointLabels(shown.map(({ pattern }) => pattern), box);
   const background = useMemo(() => {
     const layers = { road: "", "water-area": "", water: "", boundary: "" };
     for (const [kind, line] of basemap.lines) layers[kind] += path(line);
@@ -92,6 +93,13 @@ function MapDrawing({ patterns, basemap }: { patterns: RoutePattern[]; basemap: 
             <path key={index} d={path(pattern.line)} fill="none" stroke={directions[index % directions.length]}
               strokeWidth="3.5" strokeDasharray={index % 2 ? "6 3" : undefined} vectorEffect="non-scaling-stroke" />
           ))}
+          {endpoints.labels.map(({ name, x, y, left, top }) => (
+            <line key={name}
+              x1={box.x + x * box.scale} y1={box.y + y * box.scale}
+              x2={box.x + (left + endpoints.width / 2) * box.scale}
+              y2={box.y + (top + endpoints.height / 2) * box.scale}
+              className="map-endpoint-line" vectorEffect="non-scaling-stroke" />
+          ))}
           {shown.flatMap(({ pattern, index }) => pattern.stops.map((value, position) => {
             const [, x, y] = value;
             const key = `${index}-${position}`;
@@ -108,6 +116,12 @@ function MapDrawing({ patterns, basemap }: { patterns: RoutePattern[]; basemap: 
             </g>;
           }))}
         </svg>
+        {endpoints.labels.map(({ name, left, top }) => (
+          <div key={name} className="map-endpoint" aria-hidden="true"
+            style={{ left, top, width: endpoints.width, height: endpoints.height }}>
+            <span>{name}</span>
+          </div>
+        ))}
         {stop && <span className="map-tooltip" aria-hidden="true" style={{
           left: `clamp(min(8rem, 50%), ${tipX}%, max(50%, calc(100% - 8rem)))`,
           top: `${tipY}%`,
