@@ -46,3 +46,7 @@ uv run ruff check .
 ## Odtworzenie zamrożonej serii
 
 [Instrukcja verify/report i lokalnego archiwum](docs/data/ODTWARZANIE_FINAL.md). Kontrola: `uv run python tools/reproduce_final.py --phase verify`. Dane analiz pozostają poza Git; `--public-only` sprawdza wyłącznie część publiczną.
+
+## Panel walidacji
+
+[Uruchomienie lokalnego panelu](apps/panel-walidacji/README.md). Panel porównuje błędy sześciu modeli względem GPS dla całej sieci lub wybranej linii, z filtrowaniem po rodzaju dnia i dobie obsługi.

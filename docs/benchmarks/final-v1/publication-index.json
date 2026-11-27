@@ -91,11 +91,12 @@
     "docs/benchmarks/final-v1/spatial-line.csv": "162e2683d9df8d70fbe0c84fe90ecd2a8eec0bc8d3b3cad4de7bb97619adc700",
     "docs/benchmarks/final-v1/spatial-paired-differences.csv": "69d2f91190c6c9a5e1a530f29182966266ee89779c8a5408a5bdd3ba03ba8dff",
     "docs/benchmarks/final-v1/spatial-summary.csv": "56ff9e97633e1fcfb43efd47382a4654d942c9effbb8f10760ac7f2bba093aa6",
-    "docs/benchmarks/final-v1/test-complete.json": "f8a1d8cfe4a7b18d21dd097a1ea297c05d78a77730c0cd47dcc32b5fc5ba0fbc",
+    "docs/benchmarks/final-v1/test-complete.json": "9969ba63da55b21b428f1c5d329dbd169934098633c944badafc3c357b9e7944",
     "docs/benchmarks/final-v1/test-extension-coverage.json": "1bff36500a594131b4488b5782e0fd8b9997957c4a4faee5f1c1389ef2703317",
     "docs/benchmarks/final-v1/test-line-rmse.csv": "946b9cbfb789ea333a1973fa4e89673aa985a61a633b4313911ae92a845fb27a",
     "docs/benchmarks/final-v1/test-line-winners.csv": "33b4ec8b14b23adb573ead1fd8bed866843c021998e785bc3ea7c035c0015198",
     "docs/benchmarks/final-v1/test-metrics.csv": "9d1ef7706f258e0f83e9fb51a43fe87c91537fcb267febe5a9fab03403eed0bd",
+    "docs/benchmarks/final-v1/test-panel.json": "865fbba7c51a010491cb5437315d801721ae0d98d95a7fef75c114e80abdb746",
     "docs/benchmarks/final-v1/unity-exports.json": "6f7a174244b1e4b685d3e630555e1706e2e3f4f69d8aeae1882c460fa618964b",
     "docs/benchmarks/final-v1/unity-runtime-check.json": "833ea8c26223d3c240a20f9eb5fd7a10777056f7c0aba579927fd59097856acb",
     "docs/figures/final-v1/arena-direct-wait.png": "9961869e7576b48a02254da2ba8b869fc6894085e3d82680f30e8132027fb839",
@@ -131,6 +132,8 @@
     "docs/results/FINAL_TRANSFER_LINII.md": "0738349d269e6220d7c33f9441af16440464230621ab3c34dc898cd57ac5fda1",
     "docs/results/FINAL_WSPOLNE_ODCINKI.md": "9ca836e32ae529d41c16470dd1412c526ef25a1651580c82908b066735cf7d72",
     "docs/results/FINAL_WYNIKI.md": "713b60cf7d83a85e79cfdd03047bb29028770b52f4c243276835252d75c9ccfc",
-    "docs/results/FINAL_ZAKLOCENIA.md": "6f434e6bc93671b96e4cfb775e927611cdd4b099d7e47596faaa5ad6b1ee265e"
+    "docs/results/FINAL_ZAKLOCENIA.md": "6f434e6bc93671b96e4cfb775e927611cdd4b099d7e47596faaa5ad6b1ee265e",
+    "docs/benchmarks/final-v1/panel-basemap.json": "f2b1f87e9afcf4f26d16fab660e47b505d7468a523286355210934560cd315e5",
+    "docs/benchmarks/final-v1/test-route-map.json": "8974cd9cda3c4c766082b6b8089807e0cc1d452b479933f789d96dcc9c67b778"
   }
 }

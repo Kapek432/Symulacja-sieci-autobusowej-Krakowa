@@ -31,6 +31,78 @@ Zasady:
 
 ---
 
+## 2026-11-27 - podpisy krańców linii w panelu walidacji (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) podpisz krańce tras na mapie panelu.
+
+Zrobione:
+- Stałe podpisy pierwszego i ostatniego przystanku dla widocznych kierunków.
+
+Decyzje:
+- Wspólną nazwę krańca wyświetlamy raz, żeby nie powielać podpisów po włączeniu obu kierunków.
+
+Sprawdzone:
+- Testy położenia podpisów na danych wszystkich linii TEST i widok linii 179 w Chrome na szerokim i wąskim ekranie.
+
+Otwarte / dalej:
+- Brak.
+
+## 2026-11-27 - mapa linii w panelu walidacji (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) pokaż trasę wybranej linii w panelu walidacji.
+
+Zrobione:
+- Mapa działa lokalnie i pokazuje przebieg linii, kierunki oraz nazwy przystanków z rozkładu GTFS. Podkład przedstawia główne drogi, rzeki i granicę miasta.
+
+Decyzje:
+- Dla każdej doby prezentujemy najczęściej kursujący wariant w każdym kierunku. Przy wyborze grupy dób podajemy datę rozkładu reprezentującego najczęściej występujący przebieg. Metryki zachowują zakres wybrany w filtrach.
+
+Sprawdzone:
+- Eksport z zamrożonego GTFS obejmuje wszystkie 1880 ocenionych par linia-doba. Testy sprawdzają powiązanie z wynikami TEST, wybór daty oraz kadrowanie mapy. W Chrome sprawdzono zmianę trasy po zmianie doby, przystanki i pracę bez połączeń zewnętrznych.
+
+Otwarte / dalej:
+- Podkład obejmuje Kraków i najbliższe okolice. Przebiegi linii wychodzące poza ten obszar są nadal widoczne.
+
+## 2026-11-27 - interaktywny wykres panelu walidacji (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) dodaj podgląd wartości na wykresie walidacji.
+
+Zrobione:
+- Najechanie na dobę lub dotknięcie wykresu pokazuje wartości dla widocznych modeli. Uproszczono oznaczenie jednostki i wyrównano wysokości kart na szerokim ekranie.
+
+Decyzje:
+- Podgląd grupuje wartości według doby, ponieważ punkty różnych modeli mogą się na siebie nakładać.
+
+Sprawdzone:
+- Chrome na szerokim i wąskim ekranie, w tym zgodność MAE i RMSE z wartościami z 7 listopada. Testy panelu odtwarzają opublikowane tabele TEST.
+
+Otwarte / dalej:
+- Brak.
+
+## 2026-11-27 - panel walidacji modeli (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) dodaj lokalny panel walidacji modeli.
+
+Zrobione:
+- Panel w React i TypeScript porównuje sześć modeli względem GPS. Wyświetla MAE, RMSE, różnicę względem rozkładu, liczebność próby i wykres błędów z wyborem linii, rodzaju dnia i doby.
+
+Decyzje:
+- Vite udostępnia panel lokalnie na potrzeby pokazu. Eksport z podsumowania TEST zawiera sumy błędów dla linii i dób. Zestawienie sieci waży równo doby, a zestawienie linii waży równo przyjazdy, zgodnie z opublikowanymi wynikami.
+
+Sprawdzone:
+- `npm --prefix apps/panel-walidacji test` porównuje cztery grupy dób i wyniki wszystkich linii z tabelami zamrożonego TEST. Zwykłe doby mają 1 157 284 ocenione przyjazdy. Sprawdzono kompilację i przebieg pokazu w Chrome przy zablokowanych żądaniach zewnętrznych.
+
+Otwarte / dalej:
+- Osobna porównywarka scenariuszy pozostaje opcją rozbudowy.
+
 ## 2026-11-26 - odtwarzanie wniosku o transferze parametrów (M7)
 
 **Kto:** Kacper Lipiec

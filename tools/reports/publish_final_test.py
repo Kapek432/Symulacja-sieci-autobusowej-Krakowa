@@ -32,6 +32,65 @@ GROUPS = {
 }
 
 
+def write_panel_data(daily, days, seed_count, summary_sha256, output):
+    """Zapisuje statystyki linii i dób dla lokalnego panelu walidacji.
+
+    Args:
+        daily: Tabela prognozy średniej z metrykami MAE i RMSE w sekundach według
+            doby obsługi, linii i wariantu, z liczebnością n i typem dnia.
+        days: Mapa dat ISO do ról test albo special_test.
+        seed_count: Liczba replikacji wykorzystanych w prognozie średniej.
+        summary_sha256: Skrót manifestu podsumowania TEST.
+        output: Ścieżka wynikowego pliku JSON.
+
+    Raises:
+        ValueError: Gdy modelom brakuje wyników lub porównano różne próby.
+    """
+    rows = daily[
+        ["service_date", "day_type", "route_id", "variant", "n", "mae_s", "rmse_s"]
+    ].copy()
+    rows["service_date"] = rows.service_date.astype(str)
+    rows["route_id"] = rows.route_id.astype(str)
+    keys = ["service_date", "route_id", "variant"]
+    counts = rows.groupby(keys[:2]).n.agg(["size", "nunique"])
+    day_types = {
+        day: "special_test"
+        if cohort == "special_test"
+        else ("weekend" if pd.Timestamp(day).dayofweek >= 5 else "weekday")
+        for day, cohort in sorted(days.items())
+    }
+    if (
+        set(rows.service_date) != set(days)
+        or not rows.service_date.map(day_types).eq(rows.day_type).all()
+        or set(rows.variant) != set(LABELS)
+        or rows.duplicated(keys).any()
+        or not counts["size"].eq(len(LABELS)).all()
+        or not counts["nunique"].eq(1).all()
+        or not rows.n.gt(0).all()
+    ):
+        raise ValueError("niekompletny lub nieporównywalny zestaw wyników panelu")
+    # Sumy wystarczają do agregacji błędów, bez udostępniania przyjazdów.
+    rows["sum_abs_s"] = rows.n * rows.mae_s
+    rows["sum_sq_s2"] = rows.n * rows.rmse_s.pow(2)
+    sums = rows[["sum_abs_s", "sum_sq_s2"]].to_numpy(dtype=float, na_value=np.nan)
+    if not np.isfinite(sums).all() or (sums < 0).any():
+        raise ValueError("nieprawidłowe sumy błędów w wynikach panelu")
+    rows = rows.drop(columns=["mae_s", "rmse_s"]).sort_values(keys)
+    metadata = {
+        "schema_version": 1,
+        "test_summary_sha256": summary_sha256,
+        "replications": seed_count,
+        "days": day_types,
+        "models": LABELS,
+    }
+    header = json.dumps(metadata, ensure_ascii=False, allow_nan=False)
+    serialized = (
+        json.dumps(row, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        for row in rows.to_dict("records")
+    )
+    output.write_text(header[:-1] + ',\n"rows":[\n' + ",\n".join(serialized) + "\n]}\n")
+
+
 def publish(run, decision_path):
     """Sprawdza kompletność wyników i zapisuje tabele, wykres oraz opis do raportu."""
     decision = yaml.safe_load(decision_path.read_text())
@@ -59,6 +118,10 @@ def publish(run, decision_path):
             raise ValueError("niepełne replikacje TEST")
     out = ROOT / "docs/benchmarks/final-v1"
     out.mkdir(parents=True, exist_ok=True)
+    summary_sha256 = sha256(summary / "snapshot.json")
+    write_panel_data(
+        daily, days, len(record["seeds"]), summary_sha256, out / "test-panel.json"
+    )
     scores.to_csv(out / "test-metrics.csv", index=False)
     # Wynik linii łączy zdarzenia zwykłych dób, więc każda oceniona obserwacja ma tę samą wagę.
     line = daily.loc[daily.cohort.eq("test")].copy()
@@ -206,7 +269,7 @@ def publish(run, decision_path):
         "chosen_des_variant": decision["chosen_des_variant"],
         "model_sha256": model_sha,
         "test_run_sha256": sha256(run / "run.json"),
-        "test_summary_sha256": sha256(summary / "snapshot.json"),
+        "test_summary_sha256": summary_sha256,
         "daily_snapshots": {
             d: sha256(run / "partitions" / d / "snapshot.json") for d in days
         },
