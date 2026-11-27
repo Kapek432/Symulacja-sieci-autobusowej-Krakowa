@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-27 - rozeznanie tematów nowych eksperymentów (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) zaplanuj rozeznanie przed wyborem eksperymentów.
+
+Zrobione:
+- Uzupełniono [plan oddania](PLAN_ODDANIA.md) oraz zgłoszenia #107 i #108 o przegląd pomysłów miejskich i operacyjnych przed wyborem eksperymentów.
+
+Decyzje:
+- Dowóz do SKA Prądnik Czerwony oraz przesunięcie zapasu między kursami zostają propozycjami do porównania z innymi pomysłami. Wybór ma uwzględnić wartość dla pasażera lub organizatora, dostępność danych i nakład analizy.
+
+Sprawdzone:
+- Zgodność kolejności w planie i zgłoszeniach. Najpierw rozeznanie i porównanie propozycji, potem wybór tematów do obliczeń.
+
+Otwarte / dalej:
+- Zebrać i porównać kandydatów w obu zgłoszeniach.
+
 ## 2026-11-27 - plan po spotkaniu przed oddaniem (M7)
 
 **Kto:** Kacper Lipiec
