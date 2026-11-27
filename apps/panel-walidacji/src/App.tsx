@@ -109,7 +109,7 @@ export function App({ data }: { data: PanelData }) {
           </section>
           <section className="card" aria-labelledby="chart-title">
             <div className="chart-heading">
-              <div><h2 id="chart-title">Błąd według doby</h2><p className="subtle">Listopad 2026 · zbiór TEST</p></div>
+              <div><h2 id="chart-title">Błąd według doby</h2><p className="subtle">Listopad 2026 · zbiór TEST · wartości w sekundach</p></div>
               <div className="segments" role="group" aria-label="Miara na wykresie">
                 {(["rmse", "mae"] as const).map((value) =>
                   <button key={value} type="button" aria-pressed={metric === value} onClick={() => setMetric(value)}>{value.toUpperCase()}</button>)}
@@ -123,13 +123,9 @@ export function App({ data }: { data: PanelData }) {
                 </button>
               ))}
             </div>
-            <Chart result={result} models={data.models} visible={visible} metric={metric} date={date} />
+            <Chart key={`${route}:${group}`} result={result} models={data.models} visible={visible} metric={metric} date={date} />
           </section>
         </div>
-        <footer>
-          <p>MAE to średnia wielkość błędu. RMSE silniej uwzględnia duże błędy. Dla modeli losowych oceniamy średnią prognozę z {data.replications} przebiegów. W danym zakresie wszystkie modele oceniamy na tych samych przyjazdach GPS.</p>
-          <a href="https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/blob/main/docs/results/FINAL_TEST_MODELI.md">Metoda i wyniki TEST na GitHubie</a>
-        </footer>
       </main>
     </>
   );

@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-27 - interaktywny wykres panelu walidacji (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) dodaj podgląd wartości na wykresie walidacji.
+
+Zrobione:
+- Najechanie na dobę lub dotknięcie wykresu pokazuje wartości dla widocznych modeli. Uproszczono oznaczenie jednostki i wyrównano wysokości kart na szerokim ekranie.
+
+Decyzje:
+- Podgląd grupuje wartości według doby, ponieważ punkty różnych modeli mogą się na siebie nakładać.
+
+Sprawdzone:
+- Chrome na szerokim i wąskim ekranie, w tym zgodność MAE i RMSE z wartościami z 7 listopada. Testy panelu odtwarzają opublikowane tabele TEST.
+
+Otwarte / dalej:
+- Brak.
+
 ## 2026-11-27 - panel walidacji modeli (M7)
 
 **Kto:** Kacper Lipiec

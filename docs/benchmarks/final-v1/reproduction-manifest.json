@@ -817,7 +817,7 @@
     "configs/scenarios/s5-priority-reference.yaml": "64658d00a3c9a39541a48b446c74400ce1f38cec39babb7eb858e3e731e3f84a",
     "configs/sim.yaml": "24a6f7897bde4d2139d3db995074e5797e85eeb038d89e63abcca64ca0533a27",
     "configs/special_days.yaml": "b367cff1d659a8e82a3303c788b9ea1edc4bb57f19bd7812d52d9af33d7286f4",
-    "docs/DZIENNIK.md": "80dc786d031d99113d7ed85b16812e2b8a22049be846a98eef01e3e8da1f2523",
+    "docs/DZIENNIK.md": "056e8ec92e608319be51358e015215ca11c4b964cc0e80339bb4be58bccbe54d",
     "docs/PLAN_REALIZACJI.md": "f776745c7854f7356be1249505ed522186525fd782c8567938767f088d9293fa",
     "docs/README.md": "aeb01e1626e8c40a02fd013b926febe7c863693245e87eb640ea075f82fa5edf",
     "docs/audits/M5_DOBOR_LINII.md": "b3a3175ee0628777efe706926ced0aa64254bf2baf6473d99bed4cb093a6a8e4",
@@ -1304,10 +1304,10 @@
     "apps/panel-walidacji/package-lock.json": "4f6c79812c68e119dc50b1e5a7d0360827a451cbd1d714eec6ea49416d5d2829",
     "apps/panel-walidacji/tsconfig.json": "88c03a23d204655f0993adef41c130bd06594f982ee0b60bae3bf45470bfe431",
     "apps/panel-walidacji/src/metrics.ts": "c5f0444605193138bb36c2a34a7f8e77aabfb1fcb7f60539cf301f5522e298ce",
-    "apps/panel-walidacji/src/App.tsx": "387be1517352fc26cd438082ac19ef6b96083ebf009be1fdc97ec83171ce547f",
-    "apps/panel-walidacji/src/Chart.tsx": "91b63e444df2355634ed235aaa98412624fd9dac0d573665ede77b341bca7b3d",
+    "apps/panel-walidacji/src/App.tsx": "0bc9e2173b391f08f98e00c02a9ab1451acdf73486df62f4e19095f02f2cedf4",
+    "apps/panel-walidacji/src/Chart.tsx": "b2d1cf180183a2bc5e370d8a05d96617ca16fdee933ad4d0ed6d815dd7352407",
     "apps/panel-walidacji/src/main.tsx": "6a13e3d02b11e9f1b3e7233b9e28f835c1008c84cec3eba4050503934567425d",
-    "apps/panel-walidacji/src/style.css": "c4fa942941d69d1a3b0881cf67393d4642f01886ffaec6b8b48fb4c6f3418f1c",
+    "apps/panel-walidacji/src/style.css": "eb307450508f298648be35c360a3b0c9257d11d8db4e818ce1a1fcdba17b49f5",
     "apps/panel-walidacji/src/agh-logo.jpg": "863666d6f07935dd00fb60038c0c64f67e1559a1ba064cafdec2fbf76c9f1c91"
   },
   "data_files": {
