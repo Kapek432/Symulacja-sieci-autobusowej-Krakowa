@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-27 - zadanie przeglądu filmu Unity (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj przegląd nagrania Unity do planu oddania.
+
+Zrobione:
+- Dodano zgłoszenie #109 i wpis w [planie oddania](PLAN_ODDANIA.md).
+
+Decyzje:
+- Przegląd filmu obejmie działanie i czytelność scen, odtwarzanie i rozmiar. Wersję do oddania uzgodnimy przy składaniu paczki.
+
+Sprawdzone:
+- Nagranie `unity-demo.mp4` jest w lokalnym komplecie materiałów i poza Gitem.
+
+Otwarte / dalej:
+- Obejrzeć film i zapisać decyzję lub listę poprawek.
+
 ## 2026-11-27 - rozeznanie tematów nowych eksperymentów (M7)
 
 **Kto:** Kacper Lipiec

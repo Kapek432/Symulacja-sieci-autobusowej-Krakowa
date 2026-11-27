@@ -34,8 +34,9 @@ Zgłoszenie [#38 Instrukcja uruchomienia i odtwarzalność](https://github.com/K
 
 - [ ] Przygotować 8-10 slajdów. Propozycja dziewięciu slajdów: problem decyzyjny, pytania projektu, dane i metoda, wiarygodność modelu, skutki zakłóceń, decyzja operacyjna, decyzja dotycząca zmiany oferty, zestawienie korzyści i nakładów, rekomendacja z ograniczeniami.
 - [ ] Konspekt oprzeć na 2-3 najlepiej udokumentowanych przypadkach. Na każdym pokazać jedną centralną liczbę, mapę lub wykres i wyjaśnić, co można zdecydować na tej podstawie. Po redakcji wniosków przygotować finalne slajdy i przeprowadzić próbę zespołową.
+- [ ] Obejrzeć całe nagranie Unity dołączane do sprawozdania. Sprawdzić, czy pokazuje działające sceny i różne widoki, w tym MSIP, oraz czy interfejs jest czytelny. Zweryfikować odtwarzanie z folderu materiałów, odnośnik w raporcie i rozmiar filmu. Ewentualne poprawki zapisać z minutami nagrania. Wersję do oddania uzgodnić przy składaniu paczki.
 
-Zgłoszenie [#39 Prezentacja](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/39).
+Zgłoszenia [#39 Prezentacja](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/39) i [#109 Przegląd nagrania Unity](https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/issues/109).
 
 ## 5. Końcowe porządki i ZIP poniżej 100 MB
 
@@ -46,4 +47,4 @@ Zgłoszenie [#40 Pakiet oddania](https://github.com/Kapek432/Symulacja-sieci-aut
 
 ## Kolejność
 
-Zacząć od spisu eksperymentów i redakcji wniosków na podstawie gotowych wyników. Równolegle zebrać propozycje nowych analiz i sprawdzić instrukcję. Po porównaniu propozycji wybrać tematy do obliczeń. Następnie uzupełnić raport, zamknąć prezentację i przeprowadzić próbę. Paczkę przygotować na końcu po decyzji o jej składzie i porządkach w repo.
+Zacząć od spisu eksperymentów i redakcji wniosków na podstawie gotowych wyników. Równolegle zebrać propozycje nowych analiz, sprawdzić instrukcję i przejrzeć film Unity. Po porównaniu propozycji wybrać tematy do obliczeń. Następnie uzupełnić raport, zamknąć prezentację i przeprowadzić próbę. Paczkę przygotować na końcu po decyzji o jej składzie i porządkach w repo.
