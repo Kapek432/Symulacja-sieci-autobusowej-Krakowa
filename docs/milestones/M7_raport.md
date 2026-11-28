@@ -26,6 +26,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Cel i cztery pytania badawcze w [sprawozdaniu](../raport/main.tex) i [planie badawczym](../raport/PLAN_BADAWCZY.md).
 - [x] Uzasadnienie biznesowe i wnioski do dotychczasowych wyników (#106). Przed wynikami opisano, jaką decyzję może wspierać badanie. Po wynikach podano odpowiedzi na pytania praktyczne wraz z ich uzasadnieniem, kosztami i zakresem zastosowania. Wnioski do przyszłych eksperymentów powstaną po ich wykonaniu.
 - [x] Rozpoznano połączenie Borek Fałęcki - Libertów - Czerwone Maki P+R (#107). [Audyt rozkładu, wstępne czasy podróży i warianty](../results/LIBERTOW_ROZEZNANIE.md).
+- [x] Przetestowano próbne rozkłady nowej linii i dodatkowych kursów 235 przy dwóch autobusach w obu wariantach (#107). [Pilotaż planowy](../results/LIBERTOW_ROZEZNANIE.md#pilotaż-trzech-ofert).
 - [ ] Porównać nową linię przez Libertów z dodatkową ofertą 235 i dopisać wnioski do sprawozdania (#107, #106).
 - [x] Opisano panel walidacji w rozdziale „Realizacja praktyczna” (#110). Dodano sposób interpretacji i agregacji wyników, mapę trasy, dwa zrzuty oraz odnośnik do instrukcji.
 - [x] Wpisano wyniki studium linii do Areny, eksperymentu na sześciu odcinkach i oceny dokładności całej sieci dla pięciu wskazanych dób. Dalsze analizy pozostają oznaczone w sprawozdaniu.

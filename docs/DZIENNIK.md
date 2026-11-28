@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-28 - pilotaż rozkładu dla Libertowa (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj próbne rozkłady dla Libertowa.
+
+Zrobione:
+- Ułożono nową linię przez Libertów i dodatkowe kursy 235. Przetestowano obie oferty w dobach 13-15.11.2026 z tym samym rozkładem bazowym. [Metoda, polecenie i wyniki](results/LIBERTOW_ROZEZNANIE.md).
+
+Decyzje:
+- Dla obu zmian użyto dwóch dodatkowych autobusów. Przesunięcie odjazdów 235 wybrano według planowego oczekiwania w Libertowie, przy limicie różnicy pojazdogodzin.
+
+Sprawdzone:
+- Sprawdzono warunki obrotu na pętlach, komplet par porównania i zgodność z zakresem zamrożonych danych.
+
+Otwarte / dalej:
+- Sprawdzenie skrętów i obsługi słupków w Korabnikach, dokładniejsze dojścia oraz porównanie z opóźnieniami DES.
+
 ## 2026-11-28 - rozpoznanie wariantu dla Libertowa (#107, M7)
 
 **Kto:** Kacper Lipiec
