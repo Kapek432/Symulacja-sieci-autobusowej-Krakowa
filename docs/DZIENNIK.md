@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-28 - rozpoznanie wariantu dla Libertowa (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) sprawdź ofertę autobusową w Libertowie.
+
+Zrobione:
+- Sprawdzono petycję i odpowiedź miasta, rozkład MPK w dobach 13-15.11 oraz oba warianty przesiadki z Libertowa Szkoły do Czerwonych Maków. [Wyniki, źródła i sposób obliczeń](results/LIBERTOW_ROZEZNANIE.md).
+
+Decyzje:
+- Jako główną relację przyjęto Libertów - Czerwone Maki P+R. Częstsze kursy 235 porównamy z nową linią przy możliwie zbliżonym nakładzie pracy autobusów.
+
+Sprawdzone:
+- Porównano liczby kursów 235 w piątek, sobotę i niedzielę. Wszystkie sąsiednie przystanki z petycji znaleziono w rozkładzie 235 lub 233 w obu kierunkach. Dla dwóch przesiadek policzono przejazdy próbne z trzema wartościami minimalnego czasu zmiany autobusu.
+
+Otwarte / dalej:
+- Sprawdzenie geometrii w Korabnikach, dojść między słupkami i przygotowanie ofert do właściwego eksperymentu.
+
 ## 2026-11-28 - odpowiedzi na pytania praktyczne w sprawozdaniu (#106, M7)
 
 **Kto:** Kacper Lipiec
