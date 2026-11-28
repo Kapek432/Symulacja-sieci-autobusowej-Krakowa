@@ -39,7 +39,7 @@ Zasady:
 
 Zrobione:
 - Dodano sekcję o panelu z opisem filtrów, miar, wykresu dobowego, mapy i odnośnikiem do instrukcji uruchomienia.
-- Zapisano dwa zrzuty z uruchomionej aplikacji. Pokazują porównanie całej sieci i typowy przebieg linii 179 w obu kierunkach.
+- Zapisano dwa zrzuty z uruchomionej aplikacji w widoku desktopowym o szerokości 1440 px. Pokazują porównanie całej sieci i typowy przebieg linii 179 w obu kierunkach.
 
 Decyzje:
 - Opis odróżnia datę rozkładu widoczną na mapie od zakresu dób użytych do porównania modeli. Podano różnicę między wagami przyjazdów i dób.
