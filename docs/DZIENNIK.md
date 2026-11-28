@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-28 - uzasadnienie decyzji przed wynikami (#106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) pokaż cel biznesowy przed wynikami eksperymentów.
+
+Zrobione:
+- Przed opisami analiz i scenariuszy dopisano problem organizatora lub dyspozytora oraz to, jaką decyzję może wspierać porównanie. Dotyczy to między innymi zapasu na linii 301, rezerwy i dojazdu do Areny.
+
+Decyzje:
+- We wprowadzeniu podano spodziewaną korzyść i związany z nią kompromis. Ocena tej korzyści na podstawie zmierzonych efektów pojawia się po wynikach.
+
+Sprawdzone:
+- Zweryfikowano kolejność celu, metody i interpretacji, skład PDF oraz sumy kontrolne publicznej części pakietu.
+
+Otwarte / dalej:
+- Przegląd sformułowań przed ostateczną redakcją sprawozdania.
+
 ## 2026-11-28 - wnioski praktyczne do eksperymentów (#106, M7)
 
 **Kto:** Kacper Lipiec

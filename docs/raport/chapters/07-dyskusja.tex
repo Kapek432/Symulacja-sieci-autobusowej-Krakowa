@@ -11,7 +11,9 @@ Zwykły TEST obejmuje sześć dni roboczych i cztery weekendowe. RMSE pełnego D
 Pełny DES zbyt często odtwarza przyjazdy ponad minutę przed czasem. Średni dobowy 90. percentyl bezwzględnego odchylenia od rozkładu to 441,3 s dla DES i 388,7 s dla GPS. Dla 99. percentyla otrzymujemy odpowiednio 855,9 i 964,5 s.
 
 \subsection{Stabilność prognoz i skrajne losowania}
-Prognoza przyjazdu jest średnią z 30 losowych przebiegów. Żeby ocenić, jak bardzo zależy od liczby powtórzeń, porównaliśmy ją ze średnią z 1000 dodatkowych przebiegów. Analizę wykonaliśmy na dziesięciu liniach, w tym na linii 301, dla pierwszego poniedziałku, soboty i niedzieli w CALIB (5, 10 i 11 października). Łącznie wykonaliśmy 3090 przebiegów.
+Gdy przewidywane korzyści dwóch wariantów są podobne, kontrola wpływu losowań pomaga dobrać liczbę powtórzeń do wielkości oczekiwanej różnicy.
+
+Prognozę przyjazdu uśrednioną z 30 losowych przebiegów porównaliśmy ze średnią z 1000 dodatkowych przebiegów. Analizę wykonaliśmy na dziesięciu liniach, w tym na linii 301, dla pierwszego poniedziałku, soboty i niedzieli w CALIB (5, 10 i 11 października). Łącznie wykonaliśmy 3090 przebiegów.
 
 Średnie z podstawowych 30 powtórzeń różniły się od średnich z 1000 powtórzeń przeciętnie o 20,7--23,4 s na przyjazd, zależnie od doby. Po uśrednieniu 100 lub 300 spośród dodatkowych powtórzeń różnice wyniosły odpowiednio 11,0--11,9 s i 5,6--7,4 s. Te liczby pokazują wpływ losowania na prognozę dla ustalonego modelu. Porównanie dla 100 i 300 przebiegów korzysta z części tych samych losowań co średnia z 1000.
 
@@ -49,6 +51,6 @@ Obserwacje obejmują około półtora miesiąca jesienią 2026 r. W tym okresie 
 Liczby dopasowanych linii i ocenialnych linii oznaczają różne rzeczy: 155 linii ma parametry indywidualne, a 160 ma wspólne wyniki sześciu modeli na zwykłym TEST. Pokrycie nie jest miarą trafności. Prognozy dla linii bez własnych parametrów korzystają z grup. Nie modelujemy liczby pasażerów, zapełnienia, reakcji dyspozytora ani przenoszenia korków na sąsiednie odcinki.
 
 \section{Interpretacja scenariuszy i ich koszty}
-Nasze porównanie sześciu odcinków opisuje zasięg opóźnienia przenoszonego między kursami pojazdu. Candelieri i współautorzy \cite{candelieri2019} badali podatność sieci na utratę połączeń. Dla organizatora pierwsze podejście pomaga wskazać kursy do objęcia reakcją, a drugie odpowiada na pytanie o dostępność alternatywnych połączeń po wyłączeniu części sieci. Pełniejsza ocena skutków incydentu wymagałaby rozpatrzenia obu aspektów.
+Nasze porównanie sześciu odcinków pomaga wskazać kursy, które mogą przejąć opóźnienie. Candelieri i współautorzy \cite{candelieri2019} badali dostępność połączeń po wyłączeniu części sieci. Przy ocenie incydentu warto uwzględnić zarówno zagrożone kursy, jak i dostępne trasy alternatywne.
 
-Porównania 301, rezerwy i linii do Areny wykorzystują różne miary nakładu. Pojazdogodziny pomagają porównać czas zajęcia taboru, liczba autobusów w szczycie wskazuje, czy wariant jest możliwy przy dostępnej flocie, a koszt dyżuru zależy również od gotowości pojazdu i kierowcy między interwencjami. W wycenie wdrożenia trzeba byłoby uwzględnić te koszty i sprawdzić korzyści przy rzeczywistym popycie. Zakres takiej decyzji powinien odpowiadać temu, co zostało sprawdzone w walidacji modelu \cite{sargent2013}.
+Pojazdogodziny opisują zajęcie taboru, liczba autobusów w szczycie określa potrzebną flotę, a przy rezerwie dochodzi koszt gotowości pojazdu i kierowcy. Przed wdrożeniem trzeba zestawić te nakłady z korzyściami przy rzeczywistym popycie i sprawdzić, czy walidacja obejmuje warunki planowanej zmiany \cite{sargent2013}.
