@@ -73,10 +73,50 @@ Jeżeli celem jest lepszy dojazd z Libertowa do Czerwonych Maków, wynik uzasadn
 
 Nowa linia dodawała 36 kursów na dobę i zajmowała od 29,65 do 29,72 pojazdogodziny. Wzmocnienie 235 dodawało 44 kursy w piątek i po 46 w weekend, zajmując od 29,09 do 30,40 pojazdogodziny. Różnica nakładu wyniosła najwyżej 2,53% w badanych dobach. Oba warianty miały dwa dodatkowe autobusy.
 
+## Pilotaż z opóźnieniami DES
+
+Te same trzy oferty uruchomiono na pełnej sieci w zamrożonym modelu DES dla 13, 14 i 15 listopada. Dla każdej doby wykonano 10 powtórzeń ze wspólnymi losowaniami dla istniejących kursów. Dodatkowe kursy 235 używają kalibracji tej linii. Dla nowej linii wykonano osobno wariant z parametrami 235 i wariant z parametrami 233. Pozwala to sprawdzić, czy wniosek zależy od tego, jak szybko na nowej trasie narastają opóźnienia. Oba warianty mają ten sam próbny rozkład, a czas zajęcia taboru podany wyżej pozostaje kosztem planowym.
+
+Dla każdego kierunku i każdej doby sprawdzono 28 godzin startu co 15 min w dwóch wcześniejszych oknach. Wyszukiwanie dopuszczało te same trzy linie bazowe, maksymalnie jedną przesiadkę i minimum 5 min na zmianę autobusu. Dla każdego startu zapisano dwie rzeczy:
+
+- Najwcześniejszy możliwy przyjazd po uwzględnieniu symulowanych czasów odjazdu i przyjazdu. Ta miara opisuje dostępną ofertę przy pełnej wiedzy o przebiegu ruchu.
+- Czy konkretną podróż wybraną z rozkładu można nadal wykonać. Jeżeli pasażer zdążył na pierwszy autobus, ale między jego przyjazdem i odjazdem kolejnego pozostało mniej niż 5 min, liczymy utraconą przesiadkę. Przypadki, w których pierwszy autobus odjechał przed badaną godziną startu, liczymy osobno.
+
+### Sprawdzenie szerszej oferty MPK
+
+Kontrolę rozkładu bazowego powtórzono dla wszystkich autobusów MPK z tych samych archiwów, przy tych samych 28 godzinach startu na dobę i przy maksymalnie jednej przesiadce. Dla relacji Libertów Szkoła - Czerwone Maki P+R mediana czasu spadła z 69,5 do 58,5 min. Dodatkowe połączenia zmieniały najlepszy wynik w 29 z 84 godzin startu. W tym kierunku pojawiły się przesiadki z 235 na 223, 253 lub 283. W powrocie mediana spadła z 69 do 61 min. Dla dwóch rejonów Libertowa i Czerwonych Maków powtórzono więc porównanie DES na szerszej ofercie MPK. Zmiana zakresu dotyczy wyszukiwania podróży. Symulacja w obu porównaniach nadal obejmuje pełną sieć autobusów z archiwum.
+
+### Dojazd do Czerwonych Maków w szerszej ofercie MPK
+
+Mediany poniżej obejmują po 840 wyników na kierunek i wariant (28 godzin startu, trzy doby i 10 powtórzeń na dobę). Czas w minutach liczymy do najwcześniejszego przyjazdu możliwego w danym przebiegu.
+
+| Relacja | Oferta bazowa | Dodatkowe kursy 235 | Nowa linia, parametry 233 | Nowa linia, parametry 235 |
+| --- | ---: | ---: | ---: | ---: |
+| Libertów Szkoła - Czerwone Maki P+R | 64,7 | 54,4 | **47,0** | 48,4 |
+| Czerwone Maki P+R - Libertów Szkoła | 65,3 | 50,9 | **47,0** | 48,0 |
+| Libertów Droga do Sidziny - Czerwone Maki P+R | 64,2 | 53,5 | **44,2** | 46,4 |
+| Czerwone Maki P+R - Libertów Droga do Sidziny | 63,9 | 49,6 | **46,1** | 46,7 |
+
+Przy porównywalnym nakładzie dwóch dodatkowych autobusów nowa linia dała niższą medianę dojazdu do Czerwonych Maków w obu kierunkach i dla obu punktów w Libertowie. Spod szkoły 90. percentyl w symulacji spadł ze 100,5 min w bazie do 71,8 min przy częstszej 235 i do 62,6-64,3 min przy nowym połączeniu. W tym kierunku nowa linia dawała krótszą podróż niż dodatkowe 235 w około 51% par godziny i przebiegu. Jej przewaga jest więc widoczna zarówno w medianie, jak i przy długich podróżach, chociaż część godzin sprzyja istniejącym połączeniom.
+
+Jeżeli pasażer spod szkoły wybierze podróż tylko według rozkładu i zdąży na pierwszy pojazd, zaplanowana przesiadka wypadała w 238 z 839 prób w ofercie bazowej (28%) i w 500 z 837 po dodaniu 235 (60%). Wariant częstszej 235 dobrano według oczekiwania na pierwszy autobus. Skutkiem jest krótszy czas podróży w symulacji, chociaż wiele połączeń wybranych wcześniej z rozkładu wymaga zmiany dalszej podróży. Po dodaniu nowej linii najszybszy przejazd w danym przebiegu był bezpośredni w 58-60% przypadków. Dopilnowanie przesiadek pozostaje więc ważne przy wzmocnieniu 235, zwłaszcza gdy organizator chce poprawić właśnie dojazd do Czerwonych Maków.
+
+W obu zakresach sprawdzono po 30 par doba i ziarno oraz po 120 realizacji ofert. W każdej realizacji trajektorie pierwotnych kursów były identyczne, a kontrola minimalnego czasu jazdy i obrotu nie wykazała naruszeń. Uwzględnienie dodatkowych linii MPK nie wydłużyło żadnej najkrótszej podróży liczonej wcześniej na trzech liniach.
+
+### Dojazd do Borku w porównaniu trzech linii
+
+W porównaniu z ograniczoną ofertą MPK mediana z Libertowa Szkoły do Borku Fałęckiego wyniosła 52,3 min w bazie, 29,8 min przy dodatkowych kursach 235 i 33,0-34,4 min przy nowej linii. W powrocie obie zmiany miały zbliżone mediany (26,0-27,2 min), a wzmocnienie 235 miało niższy 90. percentyl czasu podróży (46,6 min wobec 48,5-51,0 min dla nowej linii). Wynik wspiera dalsze sprawdzenie częstszej 235, jeżeli priorytetem jest dojazd do Borku i ograniczenie najdłuższych podróży.
+
+### Sprawdzenie dojść i przystanków
+
+W publicznym wycinku OpenStreetMap z 28 listopada przybliżone przejścia między najbliższymi węzłami pieszymi, razem z domierzonymi odcinkami do punktów GTFS, dały około 150 m na Borku Fałęckim, 165 m w Czerwonych Makach i 30 m w Korabnikach. To rozpoznanie na mapie z umownym przyłączeniem słupków. Przy Libertowie Szkole po wschodniej stronie nie udało się znaleźć bliskiego przyłączenia do grafu pieszych. Ponadto słupek z kodem 03 w GTFS w Korabnikach odpowiada położeniem punktowi oznaczonemu w OSM jako 02. Do ostatecznego wyznaczenia dojść nadal potrzebne są sprawdzone przyłączenia do chodników i właściwe oznaczenia słupków. W obliczeniach pozostaje stałe minimum 5 min na przesiadkę. [Mapa Borku Fałęckiego](https://www.openstreetmap.org/#map=18/50.01150/19.92667), [mapa Czerwonych Maków](https://www.openstreetmap.org/#map=18/50.01785/19.88903), [mapa Korabnik](https://www.openstreetmap.org/#map=18/49.97480/19.85841)
+
+Uchwała miejska wymienia Czerwone Maki P+R 04 jako stanowisko dworca dostępne dla przewoźników w granicach przepustowości. Borek Fałęcki 04 figuruje w wykazie przystanków przeznaczonych dla operatorów. Oba stanowiska są używane w zamrożonym rozkładzie, ale wykorzystanie pętli przez dodatkową linię wymaga przydziału miejsca i potwierdzenia możliwości postoju i obrotu. [Uchwała o przystankach i dworcach](https://ztp.krakow.pl/wp-content/uploads/2024/08/uchwala_VII10324_przystanki_ogolnodostepne.pdf), [wykaz przystanków dla operatorów](https://ztp.krakow.pl/wp-content/uploads/2024/01/zarzadzenie_82024_przystanki_dostepne_tylko_dla_operatorow.pdf)
+
 ## Do pełnego porównania
 
 - Zweryfikować skręty i słupki w Korabnikach oraz przejazd i obrót na obu końcach trasy z petycji. Wyznaczyć dojścia do i między słupkami oraz sprawdzić pełniejszą ofertę przewoźników w badanych relacjach.
-- Z użyciem DES sprawdzić, ile z rozkładowej korzyści zostaje po uwzględnieniu opóźnień i utraconych przesiadek. Jako punkt wyjścia wykorzystać kalibrację 235 i dane z odcinków 233. Wnioski dla organizatora dopisać do sprawozdania w ramach #106 po sprawdzeniu tych założeń.
+- Rozszerzyć ocenę pasażerską o dodatkowe połączenia i potwierdzone dojścia. Wnioski dla organizatora dopisać do sprawozdania w ramach #106 po sprawdzeniu tych założeń.
 
 ## Dane i odtworzenie kontroli
 
@@ -92,3 +132,14 @@ uv run python tools/journeys/compare_libertow_offers.py \
   --gtfs-19 data/processed/final-v1-extended-test/raw-inputs/static/GTFS_KRK_A_20261119_183239.zip \
   --output data/processed/scenarios/libertow-offers-v2
 ```
+
+Do odtworzenia obliczeń z opóźnieniami potrzebne są te same dwa archiwa GTFS oraz lokalna migawka `selected-model` z zamrożonego TEST. Domyślny katalog źródłowy to `data/processed/final-v1-extended-test`. Skrypt wznawia obliczenia od pierwszej brakującej pary doba i ziarno. Dla każdej pary zapisuje `journeys.parquet` i `audit.parquet`. Wyniki rozkładowe i symulowane mają te same godziny startu. Mediany i percentyle liczymy po godzinach, dobach i powtórzeniach, a udział utraconych przesiadek po połączeniach planowych z przesiadką, w których pasażer zdążył na pierwszy autobus.
+
+```bash
+uv run python -m tools.journeys.compare_libertow_des --scope corridor --replications 10 \
+  --output data/processed/scenarios/libertow-des-corridor
+uv run python -m tools.journeys.compare_libertow_des --scope mpk-maki --replications 10 \
+  --output data/processed/scenarios/libertow-des-mpk-v1
+```
+
+Wycinki OpenStreetMap z użytej kontroli zapisano lokalnie w katalogu `data/processed/scenarios/libertow-walk-audit-20261128`. Kontrola korzystała z połączeń węzłów dróg pieszych w OSM, z odcięciem dostępu prywatnego i punktów oznaczonych jako bariery. Odległości uwzględniają przybliżone połączenie współrzędnych GTFS z najbliższymi węzłami chodników.

@@ -171,7 +171,15 @@ def _school_wait_s(trips, day):
     return sum(waits) / len(waits)
 
 
-def _compare_day(day, archive):
+def _trips_touching_endpoints(trips, endpoint_ids):
+    # Przy najwyżej jednej przesiadce każdy użyty kurs obsługuje punkt
+    # początkowy albo końcowy, niezależnie od miejsca pośredniego.
+    return tuple(
+        trip for trip in trips if any(s.stop_id in endpoint_ids for s in trip.stops)
+    )
+
+
+def _load_timetable(day, archive, *, endpoint_ids=None):
     source = load_feed(
         archive,
         "A",
@@ -179,13 +187,19 @@ def _compare_day(day, archive):
         datetime.combine(day, time(23, 59), TZ),
         allow_driver_request=True,
     )
-    trips = tuple(
-        t for t in source.trips if t.route_id in BASE_ROUTES and t.service_date == day
+    daily = tuple(t for t in source.trips if t.service_date == day)
+    trips = (
+        _trips_touching_endpoints(daily, endpoint_ids)
+        if endpoint_ids is not None
+        else tuple(t for t in daily if t.route_id in BASE_ROUTES)
     )
     stop_ids = {visit.stop_id for trip in trips for visit in trip.stops}
-    base = replace(
+    return replace(
         source, trips=trips, stops={sid: source.stops[sid] for sid in stop_ids}
     )
+
+
+def _walking(base):
     standard = {group: f"point:{group}" for group in PLATFORMS}
     # Pilotaż na zespołach przystanków. Bufor jest całym kosztem przejścia
     # podczas przesiadki, a dojścia poza zespołami pozostają poza próbą.
@@ -198,7 +212,10 @@ def _compare_day(day, archive):
             WalkLink(platform, standard[group], 0),
         )
     ]
-    walking = WalkingNetwork(set(base.stops) | set(standard.values()), links)
+    return standard, WalkingNetwork(set(base.stops) | set(standard.values()), links)
+
+
+def _make_offers(day, base):
     patterns = _build_patterns(base.trips)
     new_trips, new_hours = _two_bus_offer(
         day,
@@ -229,11 +246,17 @@ def _compare_day(day, archive):
             f"Brak wariantu wzmocnienia 235 w porównywalnym budżecie: {day}"
         )
     _, offset, extra_trips, extra_hours = min(candidates)
-    offers = {
+    return {
         "bazowy": ((), 0, None),
         "nowa_linia": (new_trips, new_hours, 0),
         "dodatkowe_235": (extra_trips, extra_hours, offset),
     }
+
+
+def _compare_day(day, archive):
+    base = _load_timetable(day, archive)
+    standard, walking = _walking(base)
+    offers = _make_offers(day, base)
     rows = []
     for variant, (added, _, _) in offers.items():
         router = JourneyRouter(replace(base, trips=base.trips + added), walking)
@@ -276,7 +299,7 @@ def _compare_day(day, archive):
         }
         for variant, (added, hours, offset) in offers.items()
     ]
-    return rows, resource, source.sources
+    return rows, resource, base.sources
 
 
 def _write_csv(path, rows):

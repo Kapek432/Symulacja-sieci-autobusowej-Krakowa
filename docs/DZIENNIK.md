@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-28 - pilotaż opóźnień w dojeździe z Libertowa (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj warianty Libertowa z opóźnieniami DES.
+
+Zrobione:
+- Powtórzono porównanie ofert w zamrożonym DES dla 13-15.11.2026. Zapisano czasy podróży i przypadki utraty przesiadki wybranej na podstawie rozkładu. [Metoda, wyniki i polecenia odtworzenia](results/LIBERTOW_ROZEZNANIE.md#pilotaż-z-opóźnieniami-des).
+
+Decyzje:
+- Po kontroli rozkładu rozszerzono główne relacje z Czerwonymi Makami o wszystkie użyteczne autobusy MPK z archiwum. Dla nowej linii użyto dwóch zestawów parametrów przeniesionych z linii 233 i 235.
+
+Sprawdzone:
+- Porównano przebiegi z tymi samymi losowaniami dla pierwotnych kursów, skontrolowano chronologię, komplet prób i miejsca przesiadek.
+
+Otwarte / dalej:
+- Potwierdzenie przejazdu przez Korabniki i obsługi pętli oraz dopracowanie połączeń pieszych. Wnioski trafią do sprawozdania w ramach #106.
+
 ## 2026-11-28 - pilotaż rozkładu dla Libertowa (#107, M7)
 
 **Kto:** Kacper Lipiec
