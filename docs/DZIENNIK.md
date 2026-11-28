@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-11-28 - wnioski praktyczne do eksperymentów (#106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) uzupełnij wnioski biznesowe i inżynierskie w sprawozdaniu.
+
+Zrobione:
+- Dopisano praktyczne wnioski przy obserwacjach GPS, porównaniach modeli, scenariuszach zakłóceń, linii 301, rezerwie, studium Areny i audycie Unity. Uzupełniono interpretację diagnostyki dopasowania i losowań.
+- Ograniczono powtórzenia między wynikami i dyskusją. W podsumowaniu zebrano decyzje związane z zapasem w rozkładzie, rezerwą i zmianą oferty.
+
+Decyzje:
+- Wnioski wiążą zmierzone efekty z czasem podróży, regularnością odjazdów i nakładem pojazdów. Obserwacje GPS, porównanie z TEST i scenariusze odpowiadają na różne pytania.
+
+Sprawdzone:
+- Wartości porównano z [końcową serią wyników](results/FINAL_WYNIKI.md) i historycznym studium podróży do Areny. Sprawdzono skład PDF oraz odnośniki w sprawozdaniu.
+
+Otwarte / dalej:
+- Przegląd sformułowań przez zespół i dopisanie wniosków po zatwierdzeniu i wykonaniu ewentualnych nowych eksperymentów.
+
 ## 2026-11-27 - podpisy krańców linii w panelu walidacji (M7)
 
 **Kto:** Kacper Lipiec

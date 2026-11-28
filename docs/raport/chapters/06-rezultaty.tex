@@ -14,6 +14,10 @@ Po kontroli chronologii (sekcja~\ref{sec:kontrola-chronologii-gps}) oceniliśmy,
 \subsection{Sprawdzenie wyniku bez linii 704}
 W danych kalibracyjnych wiele najkrótszych przerw między kursami dotyczyło linii 704. Żeby ocenić, jak mocno ta linia wpływa na wynik, powtórzyliśmy obliczenie bez par, w których co najmniej jeden kurs należał do 704. Gdy zarówno planowa przerwa, jak i wcześniejsze spóźnienie były krótsze niż 5 min, odsetek odjazdów spóźnionych o co najmniej 2 min spadł z 49,2\% (2\,822 par) do 37,5\% (1\,979 par).
 
+Dla organizatora transportu takie zestawienie jest sposobem na wskazanie obiegów do przeglądu. Najpierw warto przyjrzeć się miejscom, w których duże spóźnienia często spotykają się z krótką przerwą. Dla pasażera, który czeka na kolejny kurs, znaczenie ma to, czy pojazd może rozpocząć go zgodnie z planem mimo wcześniejszego opóźnienia.
+
+Porównanie bez linii 704 pokazuje, jak dużo może zmienić skład próby. Długość zapasu należy oceniać dla konkretnego obiegu, pory i czasu niezbędnego na obrót. Zaobserwowaną zależność wykorzystujemy do wskazania miejsc, w których warto zbadać zmianę. Przewidywany skutek konkretnej korekty wymaga osobnego porównania.
+
 \section{Krótkie odstępy między autobusami w danych GPS}
 \label{sec:krotkie-odstepy-gps}
 Na podstawie przyjazdów z GPS policzyliśmy, jak często dwa kolejne autobusy tej samej linii przyjeżdżały na ten sam przystanek w bardzo krótkim odstępie. Uwzględniliśmy dziesięć zwykłych dób TEST. Dla każdej linii, kierunku i przystanku pośredniego podzieliliśmy planowe przyjazdy od 7:00 do 19:00 na dwugodzinne przedziały. Uwzględniliśmy grupy z co najmniej pięcioma planowymi przyjazdami i wiarygodną obserwacją GPS dla każdego z nich. W każdej grupie użyliśmy progu równego jednej czwartej typowego odstępu w rozkładzie (mediany dodatnich odstępów). Przykładowo przy medianie 12 min za krótki uznaliśmy odstęp poniżej 3 min. Pary przyjazdów tego samego pojazdu pominęliśmy.
@@ -28,6 +32,10 @@ Dla każdej pary z krótkim odstępem prześledziliśmy te same dwa kursy na wsp
 Spośród 676 krótkich odstępów 466 można było ocenić na następnym przystanku. Krótki odstęp utrzymał się w 408 przypadkach (87{,}6\%), w tym w 37 z 41 na linii 179. Gdy obserwacje obejmowały dwa kolejne przystanki, odstęp pozostał krótki na obu w 275 z 333 przypadków (82{,}6\%).
 
 Na poprzednim przystanku można było ocenić 494 przypadki. W 408 z nich para już spełniała kryterium krótkiego odstępu, a w 86 spełniła je dopiero na badanym przystanku. Te liczby opisują zmiany między przystankami. Jedna para autobusów może wnieść kilka takich obserwacji w czasie tego samego przejazdu.
+
+Krótkie odstępy były rzadkie w grupach z kompletem GPS, lecz w blisko dziewięciu na dziesięć przypadków możliwych do śledzenia utrzymały się na następnym przystanku. Przy monitorowaniu regularności warto więc obserwować odstępy między kolejnymi autobusami obok spóźnienia każdego kursu. Utrzymujący się krótki odstęp wskazuje miejsce, w którym warto sprawdzić również przerwę przed tą parą i za nią.
+
+Do wyboru miejsca pilotażu potrzebne są pełne obserwacje kolejnych kursów i powtarzalność zjawiska w różnych dobach. Ten sam przypadek może być widoczny na kilku przystankach. Odsetki z dostępnej próby opisują regularność na badanych przystankach. Do oszacowania skali problemu dla pasażerów przydałyby się dane o ich przyjściach i napełnieniu pojazdów.
 
 \subsection{Wpływ sprzężenia na zgodność z GPS}
 \label{sec:sprzezenie-odstepy-gps}
@@ -49,6 +57,10 @@ DES, $\gamma=0{,}01$ & -- & -- & -- & 96/100 \\
 \end{table}
 
 Dla $\gamma=0{,}001$ obie miary w całej sieci zbliżyły się do GPS, a RMSE wzrósł o 0,30 s. Częstość krótkich odstępów była bliższa GPS w siedmiu z dziesięciu dób. Utrzymanie odstępu odtworzono lepiej w pięciu spośród ośmiu dób, w których można było porównać tę miarę. Na linii 179 w obu wariantach DES krótki odstęp wystąpił w około 0,02\% par, podczas gdy w GPS było to 0,81\%. Przy $\gamma=0{,}01$ cztery przebiegi przerwano po przekroczeniu granicy 24 godzin opóźnienia. Dla tego wariantu tabela pokazuje liczbę ukończonych przebiegów.
+
+Przed wykorzystaniem symulacji do oceny metod regulacji odstępów potrzebny jest model, który odtwarza zbliżanie się autobusów także na konkretnych liniach. Małe sprzężenie poprawiło obie miary w skali sieci, ale na 179 różnica względem GPS pozostała duża. Silniejsze sprzężenie pogorszyło stabilność. W końcowym modelu pozostawiliśmy ustawienie wybrane wcześniej na SELECT.
+
+Przy dalszej ocenie warto porównać osobno wpływ czasu jazdy i postojów na utrzymywanie się krótkich odstępów. Wynik dla małego sprzężenia uzyskaliśmy po analizie TEST. Przy ocenie ewentualnej zmiany modelu potrzebne byłyby nowe, niezależne doby i sprawdzenie zarówno regularności, jak i dokładności przyjazdów.
 
 \section{Ocena dokładności DES na danych TEST}
 \subsection{Błąd przyjazdów na korytarzu}
@@ -83,6 +95,10 @@ Indywidualne dopasowanie dało niższy RMSE na czterech z sześciu linii (123, 1
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/spatial-comparison.png}
 \caption{RMSE na sześciu liniach dla rozkładu, parametrów przeniesionych z innych linii i parametrów dopasowanych osobno. Wynik każdej linii obejmuje jej przyjazdy w zwykłym TEST.}
 \end{figure}
+
+Parametry przeniesione z innych linii są punktem wyjścia przy włączaniu do symulacji linii z małą liczbą własnych obserwacji. W tej próbie dały błąd niższy od rozkładu o około 11 s. Osobne dopasowanie poprawiło wynik średnio o kolejne 8 s. Korzyść różniła się między liniami, a przedział różnicy obejmował zero.
+
+Gdy zbieranie i sprawdzanie danych wymaga dodatkowej pracy, osobną kalibrację warto rozważyć w pierwszej kolejności dla linii ważnych dla danej decyzji lub takich, na których wynik z parametrami grupowymi jest słaby. Porównanie obejmowało sześć wybranych linii i określony sposób uruchomienia modelu. Szersza ocena pomogłaby oszacować, jak często podobna korzyść pojawia się przy zmianach siatki połączeń.
 
 \subsection{Dokładność i duże odchylenia w całej sieci}
 \label{sec:porownanie-z-rozkladem}
@@ -135,11 +151,15 @@ Kolejność modeli zmieniała się też w ciągu dnia. Dla przyjazdów planowych
 
 Odtworzony odjazd może wypaść przed przyjazdem kończącym poprzedni kurs (sekcja~\ref{sec:kontrola-chronologii-gps}). Żeby sprawdzić wpływ takich przypadków na ocenę dokładności, przeliczyliśmy błędy po pominięciu obu kursów z każdej takiej pary. Na pozostałych 1\,147\,750 przyjazdach średni dobowy RMSE każdego modelu zmienił się o mniej niż 0,2 s. Kolejność sześciu modeli pozostała taka sama.
 
+Do szacowania typowych godzin przyjazdu w skali sieci w pierwszej kolejności warto rozważyć DES z rozciętymi obiegami. W zwykłych dobach jego MAE wyniósł około 2 min i 26 s, czyli około 17 s mniej niż w rozkładzie. Na poszczególnych liniach i w różnych porach wyniki były bardziej zróżnicowane. Przed wyborem narzędzia do konkretnej relacji warto zajrzeć do wyników tej linii i pory, zwłaszcza gdy różnica między modelami jest rzędu jednej sekundy.
+
+Przy planowaniu rezerwy ważna jest także skala wyjątkowo dużych odchyleń. Pełny DES był najbliżej GPS dla 99. percentyla, choć nadal zaniżał go o blisko 109 s. Model o niskim przeciętnym błędzie może dobrze szacować typowe przyjazdy i równocześnie wymagać dodatkowej kontroli przed użyciem w analizie dużych zakłóceń. W informowaniu pasażerów o najbliższym autobusie można też wykorzystać jego aktualną pozycję, której w tym porównaniu nie używaliśmy.
+
 \section{Wpływ obiegów i wspólnych zakłóceń}
 \subsection{Porównanie z wariantem z rozciętymi obiegami}
 Rozcięcie obiegów oznacza, że każdy kurs rozpoczyna nowy łańcuch. Przy tych samych parametrach i zdarzeniach średni dobowy RMSE wynosi 229,09 s przy rozciętych obiegach i 235,93 s przy pełnych obiegach. Zachowanie następstwa pojazdów w pełnym modelu pozwala badać przekazywanie opóźnień w scenariuszach.
 
-Autobus w ramach jednego obiegu może kontynuować obsługę tej samej linii lub przejść na inną. Porównanie pokazuje łączny wpływ obu rodzajów połączeń między kursami.
+Przy planowaniu reakcji na zakłócenie pełny obieg pokazuje, które kursy będą następne, także gdy autobus zmienia linię. Przy prognozie pojedynczego przyjazdu większe znaczenie ma błąd godzin przyjazdu, który po rozcięciu obiegów spadł średnio o 6,84 s w skali doby. Wybór wariantu zależy więc od tego, czy chodzi o trafność godzin, czy o prześledzenie skutków utrudnienia.
 
 \subsection{Porównanie z wariantem bez wspólnych zakłóceń}
 Jeśli dwie linie jadą tym samym odcinkiem w zbliżonym czasie, ich opóźnienia mogą zmieniać się podobnie. Na podstawie CALIB wybraliśmy 390 par linii z wystarczającą liczbą wspólnych przejazdów w 15-minutowych oknach. Aby porównać zmiany ponad to, czego zwykle spodziewamy się na danym odcinku, odjęliśmy typowe przyrosty opóźnienia z CALIB dla danej linii, odcinka i godziny. W zwykłym TEST średnia korelacja wyniosła 0,326 w GPS, 0,753 w pełnym DES i 0,437 w DES bez wspólnych zakłóceń. Średni błąd bezwzględny korelacji względem GPS wyniósł odpowiednio 0,447 i 0,304. Przedział różnicy tych błędów wyniósł od 0,130 do 0,157.
@@ -150,6 +170,10 @@ W dodatkowym porównaniu odjęliśmy także średnią dla danego odcinka i doby.
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/shared-correlation-errors.png}
 \caption{Błąd odtwarzania współzmienności na wspólnych odcinkach, w tym kontrola poziomów odcinka i składu par.}
 \end{figure}
+
+Pełny DES zbyt silnie wiązał zmiany opóźnienia różnych linii na tym samym odcinku. Po uwzględnieniu typowego wyniku odcinka w danej dobie korelacja wyniosła 0,727 w pełnym modelu i 0,251 w GPS. Wariant bez wspólnego składnika uzyskał 0,284. Decyzje dotyczące jednoczesnego zakłócenia kilku linii, np. rozmieszczenie rezerwy, mogą być wrażliwe na tę różnicę.
+
+Przy ocenie takiej decyzji warto porównać, czy wniosek utrzymuje się przy słabszej zależności między liniami. Samo porównanie korelacji dotyczy 390 par z wystarczającą liczbą przejazdów. Do przypisania zaobserwowanych zmian konkretnym zdarzeniom drogowym potrzebne byłyby także informacje o ruchu i incydentach.
 
 \section{Eksperyment scenariuszowy: podatność sieci na zakłócenia}
 Od tego miejsca przedstawiamy wyniki zmian wprowadzanych w symulacji po zamrożeniu modelu. Ocena dokładności porównywała przyjazdy z GPS. W eksperymentach scenariuszowych zestawiamy przebiegi z symulacją kontrolną, aby oszacować skutek zakłócenia lub zmiany oferty w modelu.
@@ -177,7 +201,7 @@ Nowy Kleparz - Radio Kraków & 15,4 & 3,0 \\
 \end{tabular}
 \end{table}
 
-Na odcinkach Rondo Grunwaldzkie - Konopnickiej i Plac Inwalidów - AGH / UR zakłócenie objęło bezpośrednio średnio 20,8 i 20,8 kursu na przebieg. Średnia liczba dalszych opóźnionych kursów wyniosła odpowiednio 12,4 i 5,4. Na zasięg opóźnienia wpływa także to, które kursy pojazd obsługuje później.
+Na odcinkach Rondo Grunwaldzkie - Konopnickiej i Plac Inwalidów - AGH / UR zakłócenie objęło bezpośrednio średnio po 20,8 kursu na przebieg. Średnia liczba dalszych opóźnionych kursów wyniosła odpowiednio 12,4 i 5,4. Na zasięg opóźnienia wpływa także to, które kursy pojazd obsługuje później.
 
 \subsection{Wrażliwość na wielkość zakłócenia i dobę obsługi}
 Przy 5 min najwięcej dalszych kursów opóźnia odcinek Muzeum Narodowe - Jubilat (średnio 13,9 kursu na przebieg), a przy 10 min odcinek Rondo Grunwaldzkie - Konopnickiej (21,1). Jeżeli opóźnienie utrzymuje się do końca obiegu, jego dalszego przebiegu nie możemy wyznaczyć. Przedziały otrzymaliśmy przez losowanie całych dób objętych eksperymentem.
@@ -186,6 +210,10 @@ Przy 5 min najwięcej dalszych kursów opóźnia odcinek Muzeum Narodowe - Jubil
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/disruptions-dose.png}
 \caption{Liczba dalszych opóźnionych kursów przy trzech dawkach; szare linie oznaczają doby, a pas opisowy bootstrap dni.}
 \end{figure}
+
+Przy planowaniu reakcji na utrudnienie sama liczba autobusów na danym odcinku pomija część skutków dla pasażerów. Przy wydłużeniu jazdy o 5 min liczba kursów bezpośrednio objętych utrudnieniem była taka sama na dwóch wskazanych odcinkach, ale na odcinku od Ronda Grunwaldzkiego opóźnienie objęło ponad dwa razy więcej dalszych kursów. Dyspozytor może więc sprawdzić, które odjazdy później obsłużą pojazdy jadące przez utrudnienie i gdzie zabraknie czasu na powrót do rozkładu.
+
+Odcinek uznany za najbardziej podatny zmienił się po zwiększeniu utrudnienia z 5 do 10 min. Do ustalenia priorytetów dla danego miejsca przydaje się zatem porównanie kilku wielkości utrudnienia także na innych dobach. Wynik dotyczy sześciu odcinków w wybranym oknie. Liczba opóźnionych kursów opisuje zasięg skutków w modelu. Do porównania obciążenia pasażerów potrzebna byłaby także liczba osób korzystających z tych kursów.
 
 \subsection{Porównanie rankingów podatności}
 Oba rankingi pokazują, co o podatności odcinków można wywnioskować z samego rozkładu. Pierwszy opiera się na liczbie planowych przejazdów, a drugi uwzględnia też, ile opóźnienia mogą przejąć kolejne kursy po odjęciu planowych przerw. Wzory ustaliliśmy wcześniej, a zgodność z wynikami końcowego DES oceniliśmy po wykonaniu symulacji.
@@ -197,6 +225,10 @@ Im wyższa korelacja Spearmana, tym bardziej zbliżona kolejność odcinków w r
 \caption{Zgodność wcześniej ustalonych wskaźników z rankingiem skutków DES na sześciu odcinkach.}
 \end{figure}
 
+Liczba planowych przejazdów może posłużyć do szybkiego wskazania odcinków, które warto dokładniej sprawdzić. Przy dłuższym utrudnieniu, w tym porównaniu wynoszącym 10 min, ranking korzystający z przerw i obiegów lepiej wskazywał, gdzie zakłócenie dotrze do dalszych kursów. To wskazówka, jakie dane z rozkładu warto przygotować przed dokładną analizą.
+
+Przy 2 i 5 min wskaźnik oparty na obiegach nie rozróżnił lokalizacji. Na podstawie tych sześciu przypadków można użyć obu wskaźników do wyboru miejsc do dalszego sprawdzenia. Ustalanie stałego rankingu całej sieci wymagałoby porównania większej liczby odcinków i pór dnia.
+
 \section{Zapas między kursami i autobus rezerwowy}
 \label{sec:ponowione-skany}
 \subsection{Zapas między kursami i koszt przesunięcia oferty}
@@ -207,19 +239,29 @@ Przed wybranymi kursami planowanymi między 15:00 a 19:00 dodaliśmy 2, 5 lub 8 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/buffer-301.png}
 \caption{Wpływ przesunięcia rozkładu 301: spóźnienie wobec własnego planu, zmiana rzeczywistego przyjazdu i zajętość pojazdów.}
+\label{fig:wniosek-zapas-301}
 \end{figure}
 
+Przesunięcie odjazdów na linii 301 nie daje podstaw do rekomendowania badanej zmiany. Dodatkowe pięć minut zapasu oznaczało dłuższą pracę pojazdów i późniejsze przyjazdy przy zbliżonej punktualności względem nowego planu (rys.~\ref{fig:wniosek-zapas-301}). Przy ocenie zapasu trzeba zatem zestawić odchylenie od nowego rozkładu z godziną, o której pasażer dotrze na miejsce, i czasem zajęcia autobusu.
+
+Ocena dotyczy przesuwania kolejnych odjazdów w obiegu w badanych dobach. Jeżeli celem zmiany jest ochrona wybranych odjazdów, innym wariantem do rozważenia byłoby przeniesienie istniejącego zapasu przed kurs szczególnie narażony na spóźnienia. Taki wariant wymagałby osobnego porównania z pierwotnym rozkładem, z uwzględnieniem przesiadek i odjazdów, z których zapas zostałby zabrany.
+
 \subsection{Autobus rezerwowy po incydencie}
-Zakłócenie może wydłużyć przerwę między dwoma odjazdami. Wysłanie autobusu rezerwowego pozwala wstawić w nią dodatkowy odjazd. Chcieliśmy ustalić, jak wybór linii i czas reakcji wpływają na długość tej przerwy oraz na średni czas oczekiwania na terminalu.
+Zakłócenie może wydłużyć przerwę między dwoma odjazdami. Wysłanie autobusu rezerwowego pozwala wstawić w nią dodatkowy odjazd. Chcieliśmy ustalić, jak wybór linii i czas reakcji wpływają na długość tej przerwy oraz na średni czas oczekiwania na pętli.
 
 Na odcinku Muzeum Narodowe - Jubilat dodaliśmy 5 min jazdy kursom z planowym odjazdem w oknie 16:30--17:00. O 17:00 podejmowaliśmy decyzję, czy wysłać autobus rezerwowy z Os. Podwawelskiego na linię 124 do Areny, 300 do lotniska lub 708 do Bronowic Małych. Linię wybieraliśmy według największego przewidywanego opóźnienia lub najdłuższej przewidywanej przerwy między odjazdami. Obie reguły korzystały z informacji dostępnych do chwili decyzji. W 300 symulacjach incydentu oceniliśmy łącznie 2\,700 wariantów decyzji, w tym przebiegi kontrolne.
 
-Dla reguły najdłuższej przerwy przy reakcji po 2 min różnica względem kontroli wynosi -4,4 s dla średniego oczekiwania i -273,9 s dla najdłuższej części przerwy wokół 17:00. Przy reakcji po 5 min te różnice wynoszą -5,9 i -206,8 s. Wartości ujemne oznaczają skrócenie czasu. Średnia obejmuje trzy linie w godzinach 17:00--18:00. Mierzymy ofertę odjazdów z terminalu.
+Dla reguły najdłuższej przerwy przy reakcji po 2 min różnica względem kontroli wynosi -4,4 s dla średniego oczekiwania i -273,9 s dla najdłuższej części przerwy wokół 17:00. Przy reakcji po 5 min te różnice wynoszą -5,9 i -206,8 s. Wartości ujemne oznaczają skrócenie czasu. Średnia obejmuje trzy linie w godzinach 17:00--18:00. Mierzymy ofertę odjazdów z pętli.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/reserve-bus.png}
 \caption{Skutek reguły i czasu reakcji rezerwy. Wartość ujemna oznacza poprawę względem incydentu bez rezerwy.}
+\label{fig:wniosek-rezerwa}
 \end{figure}
+
+Jeśli dyspozytor chce ograniczyć wyjątkowo długą przerwę, pojedynczy dodatkowy odjazd może dać zauważalną poprawę w konkretnym miejscu. Po dwóch minutach reakcji najdłuższa część przerwy wokół 17:00 skróciła się o około 4 min i 34 s. Średnia dla trzech linii w całej badanej godzinie zmieniła się o kilka sekund (rys.~\ref{fig:wniosek-rezerwa}). Szybsza reakcja lepiej skróciła największą przerwę, a reakcja po pięciu minutach dała nieco większą poprawę średniej.
+
+Obie reguły dochodziły niemal zawsze do tej samej decyzji. Jeżeli celem jest ograniczenie długich przerw, wybór według przewidywanego odstępu można bezpośrednio powiązać z tym celem. Wynik dotyczy jednej pętli, trzech linii i jednego rodzaju utrudnienia. Przed wdrożeniem dyżuru trzeba byłoby ocenić dostępność pojazdu i kierowcy, koszt gotowości, dalszy przebieg kursu oraz liczbę osób, którym dodatkowy odjazd faktycznie pomaga.
 
 \section{Studium przypadku linii AGH - Arena}
 Czy nowa linia przez Miasteczko Studenckie AGH skróciłaby dojazd do Areny? Na podstawie październikowych rozkładów porównaliśmy całą podróż między Klubem Studio a wejściem do Areny, wliczając dojście, oczekiwanie, jazdę i przesiadki. Osobno w symulacji DES oceniliśmy, jak regularnie odjeżdżałyby autobusy na połączeniach bezpośrednich i ile wynosiłby średni czas oczekiwania. Wyznaczyliśmy go z odstępów między odjazdami.
@@ -241,6 +283,9 @@ Na rys.~\ref{fig:arena-czas} pokazano jeden dzień i jeden kierunek. Rysunek~\re
 \label{fig:arena-skladniki}
 \end{figure}
 
+W październikowym studium nowa linia skracała podróż dla większej części sprawdzonych godzin wyjścia niż wzmocnienie 139 i 124. Mediana zmiany pozostała zerowa. Korzyść zależy więc od pory i dostępnych przesiadek. Dla organizatora to argument za porównaniem oferty w godzinach, w których ma ona rozwiązać konkretny problem dojazdu.
+
+Różnicę warto rozłożyć na dojście, czekanie i jazdę. Z przykładu na rys.~\ref{fig:arena-skladniki} wynika, że przy dłuższej jeździe nadal można zyskać dzięki krótszemu dojściu lub oczekiwaniu. Porównanie godzin wyjścia opisuje dostępne możliwości podróży. Przewidywany efekt w okolicach wydarzeń zależałby również od godzin, w których pasażerowie faktycznie wychodzą i wracają.
 
 \subsection{Koszt oferty i porównanie z dodatkowymi kursami 139 i 124}
 Profile jazdy i postoju pochodzą z 19 dób CALIB. Nowa linia ma własną flotę, z minimum sześciu minut obrotu. Przy odjazdach co 10, 15 i 20 min jej obsługa zajmuje średnio 118,2, 82,4, 70,0 pojazdogodziny na dobę. Dodatkowe kursy 139 i 124 zajmują w tych konfiguracjach 119,9, 83,8, 70,5. W szczycie nowa linia wymaga odpowiednio 10, 7 i 6 pojazdów. Do kosztu wliczamy przerwy w obiegu.
@@ -253,7 +298,12 @@ Przy odjazdach nowej linii co 15 min i parametrach grupy częstych linii średni
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/arena-direct-wait.png}
 \caption{Oczekiwanie na bezpośrednią nową linię dla trzech transferów parametrów i taktów, bez dojść i przesiadek.}
+\label{fig:wniosek-arena-bezposrednia}
 \end{figure}
+
+Nowa linia co 15 min i wzmocnienie 139 oraz 124 wymagały podobnego czasu pracy pojazdów, odpowiednio 82,4 i 83,8 pojazdogodziny na dobę. Nowa linia zapewniała bezpośredni odjazd z Miasteczka do Areny (rys.~\ref{fig:wniosek-arena-bezposrednia}). Na odcinku z Placu Inwalidów do Areny oba warianty skracały oczekiwanie, a różnica między nimi wynosiła 1,2 min. Zbliżony nakład pracy pojazdów daje więc różne korzyści w zależności od miejsca, w którym pasażer zaczyna podróż.
+
+W szczycie nowa linia wymagała siedmiu autobusów, co trzeba uwzględnić przy ocenie dostępności taboru. Oczekiwanie z symulacji DES opisuje wybrane odjazdy, podczas gdy październikowe studium uwzględniało całą podróż. Decyzja o wdrożeniu wymagałaby także danych o popycie, wykonalności trasy i kosztach obsługi związanych z dojazdami do zajezdni i wystawieniem załóg.
 
 \section{Liczniki i czasy odcinków w Unity}
 Na mapie Unity licznik GPS i licznik DES mogą pokazywać różne wartości, bo oba zależą od dostępności pozycji, sposobu pokazywania postojów i zasięgu terenu. Chcieliśmy ustalić, jaka część różnicy wiąże się z pozycjami oznaczonymi jako postój między kursami. Przeanalizowaliśmy 1758 chwil z przebiegu dla 9 listopada (ziarno 60101). W pięciu z nich dodatkowo porównaliśmy wynik obliczeń z licznikiem widocznych pojazdów w Unity. O 12:00 na mapie widniało 325 pozycji GPS i 484 pozycje DES. Po pominięciu pozycji oznaczonych jako postój pozostało odpowiednio 246 i 253. Na wynik składają się pozycje dostępne do wyświetlenia w tej konkretnej scenie.
@@ -263,4 +313,8 @@ Na mapie Unity licznik GPS i licznik DES mogą pokazywać różne wartości, bo 
 \caption{Widoczne pozycje GPS i DES oraz podział według flagi postoju w wybranej dobie i realizacji.}
 \end{figure}
 
-Osobno porównaliśmy te same kursy i odcinki. Dla 122\,325 sparowanych czasów jazdy mediana różnicy DES minus GPS wyniosła +15,9 s, a średni błąd bezwzględny 49,3 s. Dla 135\,121 postojów wewnątrz kursu mediany wyniosły 11 s w GPS i 0 s w DES. Różnica liczników wynika więc w dużej części z prezentacji postojów, ale zgodność liczby pozycji bez flagi nie usuwa różnic czasów przejazdu i obsługi przystanków.
+Osobno porównaliśmy te same kursy i odcinki. Dla 122\,325 sparowanych czasów jazdy mediana różnicy DES minus GPS wyniosła +15,9 s, a średni błąd bezwzględny 49,3 s. Dla 135\,121 postojów wewnątrz kursu mediany wyniosły 11 s w GPS i 0 s w DES.
+
+Licznik w wizualizacji pomaga sprawdzić, jakie pozycje widać na mapie w danej chwili. Do porównania pracy taboru potrzebna byłaby jednolita definicja aktywnego pojazdu oraz kontrola pokrycia GPS. W badanym przykładzie pominięcie pozycji z flagą postoju zmniejszyło różnicę ze 159 do 7 widocznych pozycji.
+
+Do oceny, czy model może wspierać zmianę czasu jazdy w rozkładzie, przydatniejsze są porównania tych samych kursów na tych samych odcinkach. Dłuższe symulowane czasy jazdy i krótsze postoje wskazują dwie osobne składowe wymagające kontroli przy takim zastosowaniu.
