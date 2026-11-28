@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-11-28 - panel walidacji w sprawozdaniu (#110, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) opisz panel walidacji w sprawozdaniu.
+
+Zrobione:
+- Dodano sekcję o panelu z opisem filtrów, miar, wykresu dobowego, mapy i odnośnikiem do instrukcji uruchomienia.
+- Zapisano dwa zrzuty z uruchomionej aplikacji. Pokazują porównanie całej sieci i typowy przebieg linii 179 w obu kierunkach.
+
+Decyzje:
+- Opis odróżnia datę rozkładu widoczną na mapie od zakresu dób użytych do porównania modeli. Podano różnicę między wagami przyjazdów i dób.
+
+Sprawdzone:
+- W przeglądarce sprawdzono sześć modeli, wyniki sieciowe i podpisy obu krańców linii 179. Sprawdzono kompilację, zrzuty i odnośniki w PDF.
+
+Otwarte / dalej:
+- Przegląd końcowy rozdziału wraz ze sprawozdaniem.
+
 ## 2026-11-28 - uzasadnienie decyzji przed wynikami (#106, M7)
 
 **Kto:** Kacper Lipiec
