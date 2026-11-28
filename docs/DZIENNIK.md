@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-28 - zgranie przesiadek z 235 i kontrola Korabnik (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) sprawdź zgranie dodatkowych kursów 235.
+
+Zrobione:
+- Porównano w DES przesunięcie dodatkowych odjazdów 235 w dobach 13-15.11.2026. Z ortofotomapy i OSM wyznaczono kandydacki przejazd przez pętlę w Korabnikach i sprawdzono rejon przejścia przy Libertowie Szkole. [Wyniki i polecenie odtworzenia](results/LIBERTOW_ROZEZNANIE.md).
+
+Decyzje:
+- Przesunięcie 235 wybrano według planowego czasu podróży z zapasem na przesiadkę. Zachowano liczbę kursów, dwa autobusy i identyczny czas zajęcia pojazdów jak w referencyjnym wzmocnieniu.
+
+Sprawdzone:
+- Kontrola potwierdziła 30 par doba i ziarno, zachowanie trajektorii pierwotnych kursów i identyczne niedzielne wyniki dla niezmienionego rozkładu.
+
+Otwarte / dalej:
+- Potwierdzenie w terenie przejazdu między ul. Graniczną i łącznikiem, numeru słupka oraz dojścia do wschodniego stanowiska przy Libertowie Szkole.
+
 ## 2026-11-28 - pilotaż opóźnień w dojeździe z Libertowa (#107, M7)
 
 **Kto:** Kacper Lipiec

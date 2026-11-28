@@ -215,19 +215,8 @@ def _walking(base):
     return standard, WalkingNetwork(set(base.stops) | set(standard.values()), links)
 
 
-def _make_offers(day, base):
-    patterns = _build_patterns(base.trips)
-    new_trips, new_hours = _two_bus_offer(
-        day,
-        "nowa_linia",
-        patterns["nowa_linia"],
-        HEADWAYS_MIN["nowa_linia"],
-        MIN_TURN_MIN,
-    )
-    # Wzmocnienie ma możliwie równomiernie uzupełniać istniejącą ofertę
-    # 235. Przesunięcie wybieramy według samego oczekiwania przy szkole.
+def _extra_235_offers(day, patterns):
     extra_headway = HEADWAYS_MIN["dodatkowe_235"]
-    candidates = []
     for offset in range(0, extra_headway, 5):
         added, hours = _two_bus_offer(
             day,
@@ -237,6 +226,23 @@ def _make_offers(day, base):
             MIN_TURN_MIN,
             offset_min=offset,
         )
+        yield offset, added, hours
+
+
+def _make_offers(day, base, *, patterns=None):
+    if patterns is None:
+        patterns = _build_patterns(base.trips)
+    new_trips, new_hours = _two_bus_offer(
+        day,
+        "nowa_linia",
+        patterns["nowa_linia"],
+        HEADWAYS_MIN["nowa_linia"],
+        MIN_TURN_MIN,
+    )
+    # Wzmocnienie ma możliwie równomiernie uzupełniać istniejącą ofertę
+    # 235. Przesunięcie wybieramy według samego oczekiwania przy szkole.
+    candidates = []
+    for offset, added, hours in _extra_235_offers(day, patterns):
         if abs(hours - new_hours) <= 0.05 * new_hours:
             candidates.append(
                 (_school_wait_s(base.trips + added, day), offset, added, hours)

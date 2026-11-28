@@ -1,7 +1,10 @@
 from datetime import date
 
 from krakbus.journeys.models import Journey, Leg, StopTime, Trip
-from tools.journeys.compare_libertow_des import _planned_outcome
+from tools.journeys.compare_libertow_des import (
+    _planned_outcome,
+    _select_coordinated_235,
+)
 from tools.journeys.compare_libertow_offers import _trips_touching_endpoints
 
 
@@ -44,3 +47,23 @@ def test_one_transfer_scope_keeps_all_trips_touching_either_endpoint():
     assert _trips_touching_endpoints(
         (first, second, unrelated), {"school", "maki"}
     ) == (first, second)
+
+
+def test_coordination_keeps_the_number_of_courses_and_exact_occupied_hours():
+    same = (object(), object())
+    cheapest = (object(),)
+    reference = (same, 30.0, 0)
+    candidates = (
+        (0, same, 30.0),
+        (5, same, 30.0),
+        (10, cheapest, 30.0),
+        (15, same, 29.0),
+    )
+    scores = {0: (0, 300), 5: (0, 270), 10: (0, 180), 15: (0, 150)}
+
+    winner, audit = _select_coordinated_235(
+        candidates, reference, lambda offset, _: scores[offset]
+    )
+
+    assert winner == (same, 30.0, 5)
+    assert {row["offset_min"] for row in audit} == {0, 5}

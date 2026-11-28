@@ -39,6 +39,8 @@ from tools.journeys.compare_libertow_offers import (
     RELATIONS,
     START_MINUTES,
     TZ,
+    _build_patterns,
+    _extra_235_offers,
     _load_timetable,
     _make_offers,
     _shift,
@@ -53,6 +55,9 @@ ARCHIVES = (
 )
 MINUTES = START_MINUTES[::3]
 TRANSFER_S = 300
+PLANNING_TRANSFER_S = 480
+COORDINATION_SCOPE = "mpk-coordination"
+COORDINATED_OFFER = "dodatkowe_235_zgrane"
 NEW_ROUTE = "libertow"
 LIMITS = Limits(1.2, 0, 0, 0, 0, 1, 0, TRANSFER_S, 4 * 3600)
 MAKI_RELATIONS = tuple(
@@ -176,36 +181,88 @@ def _query_set(midnight, standard, relations):
     }
 
 
+def _select_coordinated_235(candidates, reference, score):
+    reference_trips, reference_hours, reference_offset = reference
+    audit, scores = [], {}
+    for offset, trips, hours in candidates:
+        if len(trips) != len(reference_trips) or not np.isclose(
+            hours, reference_hours, atol=1e-9, rtol=0
+        ):
+            continue
+        missing, total_s = score(offset, trips)
+        # Przy identycznym wyniku zachowujemy godziny wzmocnienia referencyjnego.
+        scores[offset] = (
+            (missing, total_s, offset != reference_offset, offset),
+            trips,
+            hours,
+        )
+        audit.append(
+            {
+                "offset_min": offset,
+                "added_trips": len(trips),
+                "occupied_hours": hours,
+                "missing_connections": missing,
+                "sum_travel_s": total_s,
+                "reference": offset == reference_offset,
+            }
+        )
+    if reference_offset not in scores:
+        raise ValueError("Brak oferty referencyjnej 235 w zbiorze dopuszczalnych faz")
+    offset = min(scores, key=lambda candidate: scores[candidate][0])
+    _, trips, hours = scores[offset]
+    return (trips, hours, offset), [
+        {**row, "selected": row["offset_min"] == offset} for row in audit
+    ]
+
+
+def _coordination_score(table, walking, queries, added):
+    limits = replace(LIMITS, transfer_buffer_s=PLANNING_TRANSFER_S)
+    router = JourneyRouter(replace(table, trips=table.trips + added), walking)
+    times = [router.find(*query, limits).total_s for query in queries.values()]
+    found = [value for value in times if value is not None]
+    return len(times) - len(found), sum(found)
+
+
 def _prep_day(day, archive, scope):
     with TemporaryDirectory(prefix="krakbus-libertow-gtfs-") as folder:
         (Path(folder) / archive.name).symlink_to(archive.resolve())
         idx = index_schedule(load_schedule(Path(folder)))
     original = build_network(idx, day.isoformat(), TZ.key)
     del idx
-    relations = MAKI_RELATIONS if scope == "mpk-maki" else RELATIONS
+    relations = MAKI_RELATIONS if scope != "corridor" else RELATIONS
     endpoints = None
-    if scope == "mpk-maki":
+    if scope != "corridor":
         endpoints = {
             sid for pair in relations for group in pair for sid in PLATFORMS[group]
         }
     table = _load_timetable(day, archive, endpoint_ids=endpoints)
     standard, walking = _walking(table)
     queries = _query_set(original.day_start, standard, relations)
+    patterns = _build_patterns(table.trips)
+    offers = _make_offers(day, table, patterns=patterns)
+    coordination = []
+    if scope == COORDINATION_SCOPE:
+        selected, coordination = _select_coordinated_235(
+            _extra_235_offers(day, patterns),
+            offers["dodatkowe_235"],
+            lambda _, trips: _coordination_score(table, walking, queries, trips),
+        )
+        offers = {COORDINATED_OFFER: selected}
     plans = {}
-    for offer, (added, hours, _) in _make_offers(day, table).items():
+    for offer, (added, hours, _) in offers.items():
         net = _add_to_network(original, added, hours) if added else original
         full = replace(table, trips=table.trips + added)
         router = JourneyRouter(full, walking)
         nominal = {key: router.find(*query, LIMITS) for key, query in queries.items()}
         plans[offer] = net, full, _route_positions(full, net), nominal
-    return original, walking, queries, plans
+    return original, walking, queries, plans, coordination
 
 
 def _seed_results(original, walking, queries, plans, model, seed):
     actual_seed = CalibrationContext.day_seed(seed, original.service_date)
     noise = draw_noise(original, model, actual_seed)
     base = run_chronological(original, np.arange(len(original.trips)), noise, model, {})
-    bank_net = plans["nowa_linia"][0]
+    bank_net = plans.get("nowa_linia", (original,))[0]
     horizon = max(
         net.stop_times[["arr_s", "dep_s"]].max().max() for net, *_ in plans.values()
     )
@@ -288,7 +345,11 @@ def main():
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--replications", type=int, default=10)
-    parser.add_argument("--scope", choices=("corridor", "mpk-maki"), default="corridor")
+    parser.add_argument(
+        "--scope",
+        choices=("corridor", "mpk-maki", COORDINATION_SCOPE),
+        default="corridor",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     decision = yaml.safe_load(args.decision.read_text())
@@ -329,6 +390,9 @@ def main():
                 "seeds": seeds,
                 "dates": dates,
                 "transfer_s": TRANSFER_S,
+                "planning_transfer_s": PLANNING_TRANSFER_S
+                if args.scope == COORDINATION_SCOPE
+                else None,
                 "start_minutes": MINUTES,
                 "archives": archive_hashes,
                 "runtime": runtime_fingerprint(
@@ -349,7 +413,15 @@ def main():
             ]
             if not pending:
                 continue
-            original, walking, queries, plans = _prep_day(day, archive, args.scope)
+            original, walking, queries, plans, coordination = _prep_day(
+                day, archive, args.scope
+            )
+            if coordination and not completed_partition(args.output, f"plan-{day}"):
+                write_partition(
+                    args.output,
+                    f"plan-{day}",
+                    {"candidates.parquet": pd.DataFrame(coordination)},
+                )
             cfg, origins = registry.resolve(sorted(original.trips.route_id.unique()))
             if any(origins.get(route) != "route" for route in ("235", "233")):
                 raise ValueError("Brak indywidualnie dopasowanego modelu 235 lub 233")

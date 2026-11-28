@@ -107,16 +107,38 @@ W obu zakresach sprawdzono po 30 par doba i ziarno oraz po 120 realizacji ofert.
 
 W porównaniu z ograniczoną ofertą MPK mediana z Libertowa Szkoły do Borku Fałęckiego wyniosła 52,3 min w bazie, 29,8 min przy dodatkowych kursach 235 i 33,0-34,4 min przy nowej linii. W powrocie obie zmiany miały zbliżone mediany (26,0-27,2 min), a wzmocnienie 235 miało niższy 90. percentyl czasu podróży (46,6 min wobec 48,5-51,0 min dla nowej linii). Wynik wspiera dalsze sprawdzenie częstszej 235, jeżeli priorytetem jest dojazd do Borku i ograniczenie najdłuższych podróży.
 
+### Czy lepsze zgranie 235 z przesiadkami wystarczy?
+
+Sprawdzono, czy da się poprawić dojazd do Czerwonych Maków przez przesunięcie pakietu dodatkowych kursów 235 przy tej samej liczbie kursów, autobusów i pojazdogodzin co w poprzednim wariancie wzmocnienia. Pozostawiono takt 40 min, te same pętle i co najmniej 6 min na obrót. Dla każdej doby sprawdzono cztery przesunięcia rozkładu spełniające te warunki. Wybrano przesunięcie dające najmniejszy łączny planowy czas 112 podróży do i z Czerwonych Maków w przeliczeniu na dobę, przy przyjęciu co najmniej 8 min na przesiadkę. W przypadku remisu zachowywano dotychczasowy wariant. Zapas przy wyborze rozkładu miał chronić przesiadki przed spóźnieniami. W ocenie DES każda oferta nadal miała ten sam próg 5 min na przesiadkę.
+
+Wybór przesunięcia oparto na rozkładzie, przed obliczeniem opóźnień. Ocenę wykonano na tych samych trzech dobach oraz 10 ziarnach na dobę co wcześniej, z tymi samymi trajektoriami istniejących autobusów. Do porównania wykorzystano całą dostępną ofertę autobusową z archiwum MPK oraz te same godziny startu, miejsca początku i końca oraz zasady wyszukiwania podróży.
+
+| Doba | Pierwszy odjazd 235 w poprzednim wariancie | Po zgraniu przesiadek | Dodatkowe kursy | Pojazdogodziny w obu wariantach |
+| --- | ---: | ---: | ---: | ---: |
+| Piątek 13.11 | 6:20 | 6:25 | 44 | 29,09 |
+| Sobota 14.11 | 6:05 | 6:00 | 46 | 30,40 |
+| Niedziela 15.11 | 6:00 | 6:00 | 46 | 30,39 |
+
+W symulacji przesunięcie pakietu 235 skróciło medianę podróży spod Libertowa Szkoły do Czerwonych Maków z 54,4 do 53,9 min. Największa różnica wystąpiła w sobotę (55,4 i 53,2 min). W niedzielę był to ten sam rozkład i uzyskano identyczne wyniki. W powrocie z Czerwonych Maków pod szkołę mediana pozostała blisko 51 min. W głównym kierunku odsetek utraconych przesiadek, liczony w próbach, w których można było zdążyć na pierwszy autobus z planu, zmienił się z 500/837 (59,7%) do 495/834 (59,4%).
+
+Przy podobnym nakładzie bezpośrednia linia nadal dawała niższą medianę spod szkoły. Zależnie od parametrów DES było to 47,0-48,4 min wobec 53,9 min przy zgraniu kursów 235. Przesunięcie całego rozkładu dodatkowych odjazdów o kilka minut poprawiło wybrane przejazdy, ale nie wystarczyło do uzyskania takiej korzyści jak połączenie bez przesiadki. Wynik obejmuje jeden stały takt dla każdego wariantu wzmocnienia. Osobny dobór godzin poszczególnych kursów mógłby zmienić ocenę.
+
 ### Sprawdzenie dojść i przystanków
 
 W publicznym wycinku OpenStreetMap z 28 listopada przybliżone przejścia między najbliższymi węzłami pieszymi, razem z domierzonymi odcinkami do punktów GTFS, dały około 150 m na Borku Fałęckim, 165 m w Czerwonych Makach i 30 m w Korabnikach. To rozpoznanie na mapie z umownym przyłączeniem słupków. Przy Libertowie Szkole po wschodniej stronie nie udało się znaleźć bliskiego przyłączenia do grafu pieszych. Ponadto słupek z kodem 03 w GTFS w Korabnikach odpowiada położeniem punktowi oznaczonemu w OSM jako 02. Do ostatecznego wyznaczenia dojść nadal potrzebne są sprawdzone przyłączenia do chodników i właściwe oznaczenia słupków. W obliczeniach pozostaje stałe minimum 5 min na przesiadkę. [Mapa Borku Fałęckiego](https://www.openstreetmap.org/#map=18/50.01150/19.92667), [mapa Czerwonych Maków](https://www.openstreetmap.org/#map=18/50.01785/19.88903), [mapa Korabnik](https://www.openstreetmap.org/#map=18/49.97480/19.85841)
 
 Uchwała miejska wymienia Czerwone Maki P+R 04 jako stanowisko dworca dostępne dla przewoźników w granicach przepustowości. Borek Fałęcki 04 figuruje w wykazie przystanków przeznaczonych dla operatorów. Oba stanowiska są używane w zamrożonym rozkładzie, ale wykorzystanie pętli przez dodatkową linię wymaga przydziału miejsca i potwierdzenia możliwości postoju i obrotu. [Uchwała o przystankach i dworcach](https://ztp.krakow.pl/wp-content/uploads/2024/08/uchwala_VII10324_przystanki_ogolnodostepne.pdf), [wykaz przystanków dla operatorów](https://ztp.krakow.pl/wp-content/uploads/2024/01/zarzadzenie_82024_przystanki_dostepne_tylko_dla_operatorow.pdf)
 
+### Połączenie odcinków w Korabnikach
+
+Na ortofotomapie widać zatoki po obu stronach łącznika autobusowego, a jego oba końce łączą się z jezdnią ogólną. W kierunku Czerwonych Maków kandydat jedzie od Brzyczyny ul. Leśną, przejeżdża przez łącznik w kierunku zachodnim i opuszcza go w stronę ul. Granicznej. Kandydatem do obsługi jest stanowisko po północnej stronie łącznika w pobliżu słupka 03 z GTFS. W przeciwnym kierunku autobus wjeżdża od ul. Granicznej, jedzie łącznikiem na wschód przy stanowisku 01 i wyjeżdża ul. Leśną w stronę Brzyczyny. Taki przejazd prowadzi bez zawracania na łączniku. Na miejscu trzeba potwierdzić oznakowanie, skręt autobusu między łącznikiem a Graniczną i przypisanie peronów. W pilotażu DES pozostał umowny punkt obsługi Korabnik i wcześniejsze 2 min na manewr i postój. [Ortofotomapa Geoportalu](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), [łącznik na mapie](https://www.openstreetmap.org/way/1106751480), [komunikat Skawiny o pętli](https://www.gminaskawina.pl/aktualnosci/2022/10/przywrocenie-kursowania-linii-233-i-korekta-rozkladow-jazdy)
+
+Przy Libertowie Szkole ortofotomapa pokazuje oznakowane przejście przez ul. Jana Pawła II. Korony drzew zasłaniają fragment pobocza w stronę wschodniego stanowiska, a w grafie OSM brakuje ciągłego dojścia do słupka. Długość i czas marszu do tego stanowiska pozostają do ustalenia. Wniosek z porównania dotyczy startu w rejonie zespołu przystanków. [Mapa przejścia](https://www.openstreetmap.org/node/11144936089), [wykaz projektów organizacji ruchu ZDPK, poz. 69](https://zdpk.krakow.pl/zdpk2/wp-content/uploads/2025/06/BRD_Wykaz-projektow-SOR-2025-rok.pdf)
+
 ## Do pełnego porównania
 
-- Zweryfikować skręty i słupki w Korabnikach oraz przejazd i obrót na obu końcach trasy z petycji. Wyznaczyć dojścia do i między słupkami oraz sprawdzić pełniejszą ofertę przewoźników w badanych relacjach.
-- Rozszerzyć ocenę pasażerską o dodatkowe połączenia i potwierdzone dojścia. Wnioski dla organizatora dopisać do sprawozdania w ramach #106 po sprawdzeniu tych założeń.
+- Potwierdzić przejazd między łącznikiem a ul. Graniczną w obu kierunkach, numery obsługiwanych stanowisk w Korabnikach oraz dostępność miejsc do obrotu i postoju na obu pętlach. W próbnym takcie 50 min przy 6 min na obrót przejazd od pętli do pętli może trwać najwyżej 44 min, aby utrzymać rozkład dwoma autobusami.
+- Zweryfikować dojście do obu stanowisk Libertów Szkoła i rozszerzyć ocenę o połączenia poza dostępną ofertą MPK. Wnioski dla organizatora dopisać do sprawozdania w ramach #106.
 
 ## Dane i odtworzenie kontroli
 
@@ -140,6 +162,10 @@ uv run python -m tools.journeys.compare_libertow_des --scope corridor --replicat
   --output data/processed/scenarios/libertow-des-corridor
 uv run python -m tools.journeys.compare_libertow_des --scope mpk-maki --replications 10 \
   --output data/processed/scenarios/libertow-des-mpk-v1
+uv run python -m tools.journeys.compare_libertow_des --scope mpk-coordination --replications 10 \
+  --output data/processed/scenarios/libertow-des-coordination-v1
 ```
 
-Wycinki OpenStreetMap z użytej kontroli zapisano lokalnie w katalogu `data/processed/scenarios/libertow-walk-audit-20261128`. Kontrola korzystała z połączeń węzłów dróg pieszych w OSM, z odcięciem dostępu prywatnego i punktów oznaczonych jako bariery. Odległości uwzględniają przybliżone połączenie współrzędnych GTFS z najbliższymi węzłami chodników.
+W zakresie `mpk-coordination` plik `candidates.parquet` w partycji `plan-<data>` zawiera wszystkie warianty mieszczące się w budżecie danej doby, wynik planowy i wybór fazy odjazdów. Do porównania po opóźnieniach należy połączyć podróże z `mpk-maki` oraz `mpk-coordination` po dobie, ziarnie, relacji i godzinie startu.
+
+Wycinki OpenStreetMap i ortofotomapy zapisano lokalnie w katalogu `data/processed/scenarios/libertow-walk-audit-20261128`. Kontrola piesza korzystała z połączeń węzłów dróg pieszych w OSM, z odcięciem dostępu prywatnego i punktów oznaczonych jako bariery. Ortofotomapa pochodzi z usługi WMS StandardResolution Geoportalu (warstwa `Raster`, EPSG:4326). BBOX Korabnik w kolejności zachód, południe, wschód, północ to `19.8575,49.97435,19.85945,49.9756`, a BBOX Libertowa Szkoły to `19.8979,49.97205,19.9005,49.97315`.
