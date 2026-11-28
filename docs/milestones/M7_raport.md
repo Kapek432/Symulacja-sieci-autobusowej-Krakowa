@@ -24,6 +24,8 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [x] Zachowany wzorzec AGH SSD: źródła, styl, parametry i referencyjny PDF. Docelowy raport zachowuje osiem rozdziałów: cel i zakres, charakterystyka problemu, dane porównawcze, model formalny, realizacja praktyczna, rezultaty symulacji, dyskusja wyników, podsumowanie; poniższe tematy umieszczamy jako podrozdziały tej struktury.
 - [x] Cel i cztery pytania badawcze w [sprawozdaniu](../raport/main.tex) i [planie badawczym](../raport/PLAN_BADAWCZY.md).
+- [x] Uzasadnienie biznesowe i wnioski do dotychczasowych wyników (#106). Przed wynikami opisano, jaką decyzję może wspierać badanie. Po wynikach podano odpowiedzi na pytania praktyczne wraz z ich uzasadnieniem, kosztami i zakresem zastosowania. Wnioski do przyszłych eksperymentów powstaną po ich wykonaniu.
+- [x] Opisano panel walidacji w rozdziale „Realizacja praktyczna” (#110). Dodano sposób interpretacji i agregacji wyników, mapę trasy, dwa zrzuty oraz odnośnik do instrukcji.
 - [x] Wpisano wyniki studium linii do Areny, eksperymentu na sześciu odcinkach i oceny dokładności całej sieci dla pięciu wskazanych dób. Dalsze analizy pozostają oznaczone w sprawozdaniu.
 - [x] Analiza zapasu na pętli na trzech dobach GPS, czułość na wyłączenie linii 704 oraz porównanie GPS z pełnym DES i wariantem z rozciętymi obiegami na sześciu liniach. Wyniki i oba wykresy w sprawozdaniu. [Metoda i odtworzenie](../results/ZAPAS_NA_PETLI.md).
 - [x] Zbadano skutki zakłóceń o 2, 5 i 10 min na sześciu odcinkach w trzech dobach oraz sprawdzono dwa rankingi podatności. Wyniki i ograniczenia wpisano do sprawozdania. [Metoda i odtworzenie](../results/WRAZLIWOSC_NA_ZAKLOCENIA.md).

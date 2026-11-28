@@ -31,6 +31,80 @@ Zasady:
 
 ---
 
+## 2026-11-28 - odpowiedzi na pytania praktyczne w sprawozdaniu (#106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) odpowiedz na pytania praktyczne we wnioskach.
+
+Zrobione:
+- Doprecyzowano wnioski po analizach i eksperymentach. Z wyników wyprowadzono odpowiedzi dotyczące doboru przerw na pętli, monitorowania odstępów i skutków zakłóceń, wyboru wariantu DES, użycia rezerwy oraz oferty do Areny.
+
+Decyzje:
+- Wnioski umieszczono bezpośrednio po wynikach. Łączną przerwę 15 min przedstawiono jako punkt odniesienia do sprawdzenia w obiegach z częstymi dużymi spóźnieniami.
+
+Sprawdzone:
+- Porównano przytaczane wartości z tabelami zwykłego TEST (7-9 i 13-19 listopada), zestawieniem decyzji rezerwy oraz agregatami czasu utrzymywania się skutków zakłóceń.
+
+Otwarte / dalej:
+- Przegląd końcowy sprawozdania.
+
+## 2026-11-28 - panel walidacji w sprawozdaniu (#110, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) opisz panel walidacji w sprawozdaniu.
+
+Zrobione:
+- Dodano sekcję o panelu z opisem filtrów, miar, wykresu dobowego, mapy i odnośnikiem do instrukcji uruchomienia.
+- Zapisano dwa zrzuty z uruchomionej aplikacji w widoku desktopowym o szerokości 1440 px. Pokazują porównanie całej sieci i typowy przebieg linii 179 w obu kierunkach.
+
+Decyzje:
+- Opis odróżnia datę rozkładu widoczną na mapie od zakresu dób użytych do porównania modeli. Podano różnicę między wagami przyjazdów i dób.
+
+Sprawdzone:
+- W przeglądarce sprawdzono sześć modeli, wyniki sieciowe i podpisy obu krańców linii 179. Sprawdzono kompilację, zrzuty i odnośniki w PDF.
+
+Otwarte / dalej:
+- Przegląd końcowy rozdziału wraz ze sprawozdaniem.
+
+## 2026-11-28 - uzasadnienie decyzji przed wynikami (#106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) pokaż cel biznesowy przed wynikami eksperymentów.
+
+Zrobione:
+- Przed opisami analiz i scenariuszy dopisano problem organizatora lub dyspozytora oraz to, jaką decyzję może wspierać porównanie. Dotyczy to między innymi zapasu na linii 301, rezerwy i dojazdu do Areny.
+
+Decyzje:
+- We wprowadzeniu podano spodziewaną korzyść i związany z nią kompromis. Ocena tej korzyści na podstawie zmierzonych efektów pojawia się po wynikach.
+
+Sprawdzone:
+- Zweryfikowano kolejność celu, metody i interpretacji, skład PDF oraz sumy kontrolne publicznej części pakietu.
+
+Otwarte / dalej:
+- Przegląd sformułowań przed ostateczną redakcją sprawozdania.
+
+## 2026-11-28 - wnioski praktyczne do eksperymentów (#106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) uzupełnij wnioski biznesowe i inżynierskie w sprawozdaniu.
+
+Zrobione:
+- Dopisano praktyczne wnioski przy obserwacjach GPS, porównaniach modeli, scenariuszach zakłóceń, linii 301, rezerwie, studium Areny i audycie Unity. Uzupełniono interpretację diagnostyki dopasowania i losowań.
+- Ograniczono powtórzenia między wynikami i dyskusją. W podsumowaniu zebrano decyzje związane z zapasem w rozkładzie, rezerwą i zmianą oferty.
+
+Decyzje:
+- Wnioski wiążą zmierzone efekty z czasem podróży, regularnością odjazdów i nakładem pojazdów. Obserwacje GPS, porównanie z TEST i scenariusze odpowiadają na różne pytania.
+
+Sprawdzone:
+- Wartości porównano z [końcową serią wyników](results/FINAL_WYNIKI.md) i historycznym studium podróży do Areny. Sprawdzono skład PDF oraz odnośniki w sprawozdaniu.
+
+Otwarte / dalej:
+- Przegląd sformułowań przez zespół i dopisanie wniosków po zatwierdzeniu i wykonaniu ewentualnych nowych eksperymentów.
+
 ## 2026-11-27 - podpisy krańców linii w panelu walidacji (M7)
 
 **Kto:** Kacper Lipiec

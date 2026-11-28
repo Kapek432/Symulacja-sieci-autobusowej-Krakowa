@@ -108,6 +108,32 @@ Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 
 
 Do sprawozdania dołączono \href{run:unity-demo.mp4}{nagranie prezentujące sceny Unity}. Film pokazuje działanie scen oraz zmianę widoków i wariantów odtwarzania. Nagranie można też otworzyć bezpośrednio z folderu z materiałami.
 
+\section{Panel walidacji modeli}
+\label{sec:panel-walidacji}
+Panel pozwala sprawdzić, na których liniach i w jakich dobach modele odtwarzają przyjazdy z GPS dokładniej niż sam rozkład.
+
+Filtry linii, rodzaju dnia i doby obsługi zawężają tabelę porównującą sześć wariantów. Tabela pokazuje średni błąd bezwzględny (MAE), błąd silniej uwzględniający duże pomyłki (RMSE) i różnicę RMSE względem rozkładu. Ujemna różnica oznacza mniejszy błąd modelu. Na wykresie można zmieniać miarę, ukrywać wybrane serie i odczytywać wartości dla kolejnych dób. Wybrana doba pozostaje wyróżniona na wykresie na tle pozostałych dni z grupy.
+
+Panel korzysta z opublikowanych wyników zamrożonego zbioru TEST. Dla całej sieci uśredniamy błędy dobowe z równą wagą dób. Dla wybranej linii każdy oceniony przyjazd ma taką samą wagę. Liczba przyjazdów GPS i dób z obserwacjami wskazuje, na jakiej próbie oparto porównanie. Na rys.~\ref{fig:panel-porownanie} DES z rozciętymi obiegami ma RMSE o 28,13 s niższy od rozkładu. Na wykresie można sprawdzić, jak ta różnica zmienia się między dobami.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/panel-walidacji/porownanie-sieci.png}
+\caption{Panel walidacji dla całej sieci. Tabela pokazuje podsumowanie dziesięciu zwykłych dób TEST, a wykres przedstawia RMSE każdego wariantu w kolejnych dobach.}
+\label{fig:panel-porownanie}
+\end{figure}
+
+Po wybraniu linii pod wynikami pojawia się mapa trasy z rozkładu GTFS (rys.~\ref{fig:panel-mapa-179}). Można włączać oba kierunki i rozwinąć listę przystanków. Dla każdego kierunku panel pokazuje przebieg z największą liczbą kursów w danej dobie. Dla grupy dób wybiera najczęściej występujący zestaw przebiegów. Data przy mapie wskazuje dobę pokazanego rozkładu. Tabela błędów obejmuje cały wybrany zakres.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/panel-walidacji/mapa-linii-179.png}
+\caption{Mapa linii 179 w panelu walidacji. Widać oba kierunki między przystankami „Dworzec Główny Zachód” i „Kurdwanów Południe”. Trasa pochodzi z rozkładu GTFS, a podkład z danych OpenStreetMap.}
+\label{fig:panel-mapa-179}
+\end{figure}
+
+Panel uruchamia się lokalnie w przeglądarce. Po instalacji zależności do korzystania z widoku wystarczą dane opublikowane w repozytorium. Polecenia i wymagania opisano w \href{https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/blob/main/apps/panel-walidacji/README.md}{instrukcji uruchomienia panelu}.
+
 \section{Eksperymenty scenariuszowe na zamrożonym modelu}
 Po zakończeniu kalibracji i wyboru modelu zmieniamy warunki symulacji, na przykład czas jazdy na odcinku lub ofertę przewozową. Parametry zachowujemy zgodnie z zamrożoną konfiguracją, a efekt mierzymy względem symulacji kontrolnej. Scenariusze uruchamiamy na zwykłych dobach TEST z wymaganym rozkładem. W scenariuszu nowej linii korzystamy z profili przygotowanych na CALIB i sprawdzamy transfer wcześniej dopasowanych parametrów.
 
