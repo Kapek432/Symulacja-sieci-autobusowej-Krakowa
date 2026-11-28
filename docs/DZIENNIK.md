@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-28 - odpowiedzi na pytania praktyczne w sprawozdaniu (#106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) odpowiedz na pytania praktyczne we wnioskach.
+
+Zrobione:
+- Doprecyzowano wnioski po analizach i eksperymentach. Z wyników wyprowadzono odpowiedzi dotyczące doboru przerw na pętli, monitorowania odstępów i skutków zakłóceń, wyboru wariantu DES, użycia rezerwy oraz oferty do Areny.
+
+Decyzje:
+- Wnioski umieszczono bezpośrednio po wynikach. Łączną przerwę 15 min przedstawiono jako punkt odniesienia do sprawdzenia w obiegach z częstymi dużymi spóźnieniami.
+
+Sprawdzone:
+- Porównano przytaczane wartości z tabelami zwykłego TEST (7-9 i 13-19 listopada), zestawieniem decyzji rezerwy oraz agregatami czasu utrzymywania się skutków zakłóceń.
+
+Otwarte / dalej:
+- Przegląd końcowy sprawozdania.
+
 ## 2026-11-28 - panel walidacji w sprawozdaniu (#110, M7)
 
 **Kto:** Kacper Lipiec

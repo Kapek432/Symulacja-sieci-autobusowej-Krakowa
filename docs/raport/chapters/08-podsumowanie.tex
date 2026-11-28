@@ -4,7 +4,7 @@ Przygotowaliśmy archiwum własnych pomiarów GTFS-RT, rekonstrukcję zdarzeń, 
 
 \section{Odpowiedzi na pytania badawcze}
 \subsection{Przenoszenie opóźnienia na kolejny kurs}
-Po kontroli chronologii i przy spóźnieniu poprzedniego przyjazdu o co najmniej 10 min, następny odjazd jest spóźniony o co najmniej 2 min w 97,7\% par z przerwą 5--10 min, 44,6\% par z przerwą 10--15 min oraz 11,5\% par z przerwą co najmniej 15 min. Odsetki opisują zależność w obserwowanych danych i zależą także od składu linii oraz pór dnia.
+Gdy poprzedni przyjazd był spóźniony o co najmniej 10 min, kolejny odjazd ruszał co najmniej 2 min po czasie w 97,7\% par z przerwą 5--10 min i w 11,5\% par z przerwą co najmniej 15 min. Przegląd rozkładu warto zacząć od obiegów, gdzie duże spóźnienia powtarzają się przy krótkiej przerwie. Dla takich obiegów 15 min łącznej przerwy jest wariantem do sprawdzenia, z uwzględnieniem czasu potrzebnego na obrót.
 
 \subsection{Dokładność DES}
 Na 1\,157\,284 przyjazdach z dziesięciu zwykłych dób najniższe średnie dobowe błędy uzyskał DES z rozciętymi obiegami (RMSE 229,09 s, MAE 145,74 s). Za nim znalazły się DES bez wspólnych zakłóceń (233,14 i 149,56 s) i pełny DES (235,93 i 153,31 s). Wszystkie trzy warianty miały w tej próbie niższy RMSE i MAE od rozkładu (257,22 i 162,39 s). Przedział różnicy RMSE między pełnym DES a rozkładem obejmuje zero, więc przewaga pełnego modelu może zależeć od zestawu ocenianych dób.
@@ -16,9 +16,9 @@ Pełny DES pozwala prześledzić, jak spóźnienie przechodzi na następny kurs 
 Największy wpływ na dalsze kursy miał odcinek Muzeum Narodowe - Jubilat przy 5 min dodatkowej jazdy oraz Rondo Grunwaldzkie - Konopnickiej przy 10 min. W drugim przypadku ranking oparty na obiegach i przerwach lepiej zgadzał się z wynikami DES.
 
 \section{Wnioski dla organizatora transportu}
-Przy zmianie rozkładu warto porównać godziny przyjazdu i nakład pracy pojazdów. Na linii 301 dodatkowy zapas opóźnił przyjazdy i zwiększył zajętość autobusów przy zbliżonej punktualności. Rezerwa na pętli Os. Podwawelskie wyraźnie skróciła najdłuższą przerwę, a jej wpływ na średnie oczekiwanie w całej godzinie był mały.
+Na linii 301 zachowanie pierwotnego rozkładu dało wcześniejsze przyjazdy i mniejsze zajęcie taboru niż dodanie przerw przez przesunięcie kursów. W badanym incydencie na Os. Podwawelskim najlepszą ochronę przed długą przerwą dał wyjazd rezerwy po 2 min na linię 124, wskazaną przez regułę najdłuższego odstępu.
 
-Osobna linia daje bezpośrednią podróż z Miasteczka AGH do Areny. Na odcinku od Placu Inwalidów oba warianty poprawiają ofertę. Wybór zależy od tego, gdzie i w jakich godzinach organizator chce skrócić czas podróży oraz jaką flotą dysponuje.
+Jeśli celem jest bezpośredni dojazd z Miasteczka AGH do Areny, odpowiada mu nowa linia. Przy odjazdach co 15 min wymaga siedmiu autobusów w szczycie. Jeżeli organizator chce przede wszystkim skrócić oczekiwanie na Placu Inwalidów, dodatkowe kursy 139 i 124 też przynoszą poprawę przy podobnym nakładzie pojazdogodzin.
 
 \section{Możliwości dalszego rozwoju}
 \begin{itemize}
