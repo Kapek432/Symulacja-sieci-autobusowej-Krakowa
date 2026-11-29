@@ -456,33 +456,26 @@ def _evaluate(task):
     return rows
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bus", required=True, type=Path)
-    parser.add_argument("--inputs", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
-    args.output.mkdir(parents=True)
+def _prepare(bus, inputs):
     paths = {
-        "A": args.bus,
-        "T": args.inputs / "gtfs-tram-20261113.zip",
-        "MF": args.inputs / "gtfs-mobilis-20261112.zip",
-        "MW": args.inputs / "gtfs-mobilis-20261114.zip",
+        "A": bus,
+        "T": inputs / "gtfs-tram-20261113.zip",
+        "MF": inputs / "gtfs-mobilis-20261112.zip",
+        "MW": inputs / "gtfs-mobilis-20261114.zip",
     }
-    keys = _block_keys(args.bus)
     with ProcessPoolExecutor(max_workers=4) as pool:
         tables = dict(pool.map(_load, paths.items()))
     stops = {
         sid: stop for table in tables.values() for sid, stop in table.stops.items()
     }
-    walking, nearby, links = _walking(stops, args.inputs)
+    walking, nearby, links = _walking(stops, inputs)
     # Dodatkowe 30 s przy złączeniu profili uwzględnia zatrzymanie na słupku i rezerwę na skręt.
     seams = []
     for key, start, end in [
         ("seam-out", "A:10323", "A:9375"),
         ("seam-in", PARK, BAREI_BACK),
     ]:
-        path = args.inputs / f"path-{key}-1.json"
+        path = inputs / f"path-{key}-1.json"
         distance = _path_distance(path, start, end, stops, maximum_snap=30)
         duration = json.loads(path.read_text())["routes"][0]["duration"]
         seams.append((key, distance, ceil((duration + 30) / 30) * 30))
@@ -503,6 +496,36 @@ def main():
         )
         for day in DAYS
     }
+    files = [
+        *paths.values(),
+        inputs / "piesze-20261115/osm.json",
+        *sorted(inputs.glob("path-*.json")),
+    ]
+    return daily, walking, nearby, links, seams, files
+
+
+def _day_offers(day, table, nearby, seams, offsets):
+    retained = tuple(
+        trip for trip in table.trips if any(v.stop_id in nearby for v in trip.stops)
+    )
+    offers = {"bazowy": retained, "zgrana_128": _shift_128(retained, offsets)}
+    resources = []
+    for name, pattern in _patterns(table.trips, seams[0][2], seams[1][2]).items():
+        added, cost = _offer(day, name, pattern)
+        resources.append({"date": day, **cost})
+        offers[name] = retained + added
+    return offers, resources
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bus", required=True, type=Path)
+    parser.add_argument("--inputs", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True)
+    daily, walking, nearby, links, seams, files = _prepare(args.bus, args.inputs)
+    keys = _block_keys(args.bus)
     transfers = [
         _transfer_times(table.trips, walking, day) for day, table in daily.items()
     ]
@@ -526,19 +549,9 @@ def main():
     )
     tasks, resources = [], []
     for day, table in daily.items():
-        retained = tuple(
-            trip for trip in table.trips if any(v.stop_id in nearby for v in trip.stops)
-        )
-        offers = {
-            "bazowy": retained,
-            "zgrana_128": _shift_128(retained, offsets[day]),
-        }
-        patterns = _patterns(table.trips, seams[0][2], seams[1][2])
-        for name, pattern in patterns.items():
-            added, cost = _offer(day, name, pattern)
-            resources.append({"date": day, **cost})
-            offers[name] = retained + added
-        tasks.append((day, offers, walking, stops, table.transfer_rules))
+        offers, costs = _day_offers(day, table, nearby, seams, offsets[day])
+        resources.extend(costs)
+        tasks.append((day, offers, walking, table.stops, table.transfer_rules))
     pd.DataFrame(resources).to_csv(args.output / "resources.csv", index=False)
     print(
         f"Przesunięcie 128: {selected['shift_east_min']}/{selected['shift_west_min']} min. Liczę podróże w {len(tasks)} dobach.",
@@ -554,11 +567,6 @@ def main():
     ):
         raise ValueError("Niepełna lub powtórzona siatka podróży")
     result.to_csv(args.output / "journeys.csv", index=False)
-    files = [
-        *paths.values(),
-        args.inputs / "piesze-20261115/osm.json",
-        *sorted(args.inputs.glob("path-*.json")),
-    ]
     manifest = {
         "retiming_128": selected,
         "sources": {str(p): file_sha(p) for p in files},

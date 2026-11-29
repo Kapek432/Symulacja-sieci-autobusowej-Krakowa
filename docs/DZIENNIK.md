@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-29 - opóźnienia i przesiadki w ofertach dla Górki Narodowej (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) oceń oferty dla Górki Narodowej w DES.
+
+Zrobione:
+- Porównano bazę, zgranie 128 i dwa przebiegi dodatkowej linii w DES dla dób 13-15.11.2026. Policzono również, jak często przesiadka z rozkładu przy Rondzie Barei była wykonalna po uwzględnieniu opóźnień. [Metoda, wyniki i odtworzenie](results/GORKA_NARODOWA_ROZEZNANIE.md#porównanie-po-uwzględnieniu-opóźnień-w-des).
+
+Decyzje:
+- Użyto pełnego DES ze wspólnymi losowaniami dla zachowanych kursów MPK i dwoma zestawami parametrów dla hipotetycznych kursów. Zachowano planowe godziny Mobilisu i tramwajów w każdym wariancie.
+
+Sprawdzone:
+- Zakończono 30 powtórzeń dla zestawu wariantów i 69 120 zapytań o podróż, w tym analizę z drugim zestawem parametrów. Przebudowa programu zachowała wszystkich siedem plików CSV porównania rozkładowego identycznych bajtowo. W przebiegach DES sprawdzono kolejność zdarzeń, obroty i zgodność kosztu planowego z porównaniem rozkładów. Przeszło 481 testów podróży, scenariuszy i symulacji.
+
+Otwarte / dalej:
+- Ocenić wrażliwość na minuty odjazdów i potwierdzić dostępność przystanków oraz dojścia w terenie. Decyzja o wydłużeniu do Czyżyn wymaga oszacowania popytu.
+
 ## 2026-11-29 - pilotaż oferty dla Górki Narodowej (#107, M7)
 
 **Kto:** Kacper Lipiec
