@@ -323,6 +323,39 @@ Jeśli priorytetem jest bezpośredni dojazd z Miasteczka AGH, odpowiada mu nowa 
 
 Wykonalność nowej linii co 15 min zależy od tego, czy można zapewnić siedem autobusów w szczycie. Przy odjazdach co 20 min zapotrzebowanie w modelu spada do sześciu pojazdów. O wyborze częstotliwości powinien rozstrzygnąć także spodziewany popyt, zwłaszcza w godzinach wydarzeń, oraz koszt obsługi z dojazdami z zajezdni i pracą załóg.
 
+\section{Studium przypadku linii przez Libertów}
+\label{sec:wyniki-libertow}
+W petycji nr 85/2026 zaproponowano autobus z Borku Fałęckiego przez Libertów do Czerwonych Maków P+R \cite{petycja-libertow}. W odpowiedzi miasto uznało, że brakuje uzasadnienia do uruchomienia nowej linii i zapowiedziało rozmowy o wzmocnieniu istniejącej 235 \cite{odpowiedz-libertow}. Sprawdziliśmy, która oferta bardziej skróciłaby dojazd przy przydzieleniu dwóch dodatkowych autobusów. Przejazd nowej linii można obejrzeć w Unity (rys.~\ref{fig:unity-libertow}), a zasady porównania opisano w sekcji~\ref{sec:metoda-libertow}.
+
+\subsection{Dojazd do Czerwonych Maków i Borku Fałęckiego}
+Tabela~\ref{tab:libertow-czasy} pokazuje medianę czasu podróży, razem z czekaniem i ewentualną przesiadką. W Libertowie uwzględniliśmy dwa zespoły przystanków: Szkoła i Droga do Sidziny. W każdej relacji i wariancie mediana obejmuje 840 prób, po 28 godzin startu w każdej z trzech dób i 10 powtórzeń na dobę. Dwie wartości dla nowej linii pokazują zakres median uzyskanych przy użyciu parametrów linii 233 i 235.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Mediana czasu podróży między przystankami w minutach. Dodatkowe kursy 235 porównano z tą samą ofertą z godzinami dobranymi pod kątem przesiadek.}
+\label{tab:libertow-czasy}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Początek & Cel & Rozkład & \shortstack{Dodatkowe\\kursy 235} & \shortstack{Zgrane\\kursy 235} & \shortstack{Nowa\\linia} \\
+\midrule
+Szkoła & Czerwone Maki & 64,7 & 54,4 & 53,9 & 47,0--48,4 \\
+Czerwone Maki & Szkoła & 65,3 & 50,9 & 50,9 & 47,0--48,0 \\
+Droga do Sidziny & Czerwone Maki & 64,2 & 53,5 & 53,3 & 44,2--46,4 \\
+Czerwone Maki & Droga do Sidziny & 63,9 & 49,6 & 49,5 & 46,1--46,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dla podróży spod szkoły do Czerwonych Maków granica, poniżej której mieściło się 90\% czasów, wyniosła 100,5 min w obowiązującym rozkładzie z opóźnieniami DES, 71,8 min przy dodatkowych kursach 235 i 62,6--64,3 min przy nowej linii. Po dodaniu nowej linii najszybsza podróż w danym przebiegu była bezpośrednia w 58--60\% prób w tej relacji. W ograniczonym porównaniu dojazdu spod szkoły do Borku mediana wyniosła 52,3 min w bazie, 29,8 min przy dodatkowych kursach 235 i 33,0--34,4 min przy nowej linii.
+
+\subsection{Wnioski dla organizatora transportu}
+Przy tym samym zapotrzebowaniu na dwa dodatkowe autobusy wybór zależy od tego, dokąd mieszkańcy najczęściej podróżują. Jeśli priorytetem jest dojazd do Czerwonych Maków, nowa linia daje około 5,5--7 min zysku w typowej podróży spod szkoły względem zgranych kursów 235 i skraca liczne podróże bez potrzeby przesiadki. Jeżeli celem jest przede wszystkim dojazd do Borku, częstsza 235 dała korzystniejszy wynik spod szkoły. W obu ofertach zaplanowano około 29--30 godzin zajęcia pojazdów na dobę, z przerwami między kursami. Ocenę kosztów przewozów trzeba uzupełnić o dojazdy z zajezdni i pracę załóg.
+
+Przesunięcie dodatkowych kursów 235 można rozważyć przy układaniu rozkładu, ponieważ zachowuje liczbę kursów i czas pracy pojazdów. W tym porównaniu poprawa w głównej relacji wyniosła około pół minuty dla mediany. Wśród prób, w których pasażer mógł złapać pierwszy autobus wybrany z rozkładu, odsetek utraconych przesiadek wyniósł około 60\% przed zmianą i po niej. Jeśli organizator zdecyduje się na wzmocnienie 235 z myślą o dojeździe do Czerwonych Maków, warto osobno dobrać godziny kursów istotnych dla przesiadek.
+
+Przed decyzją o uruchomieniu nowej linii potrzebne są dane o liczbie podróżnych w obu kierunkach oraz potwierdzenie dojazdu do stanowisk, możliwości obrotu na pętlach i dojść do słupków. W Korabnikach trzeba w szczególności sprawdzić przejazd między łącznikiem autobusowym a ul.~Graniczną i wskazać stanowisko dla każdego kierunku. Wyniki dotyczą autobusów z użytego archiwum i wybranych godzin. Mogą służyć do wyboru wariantów do dokładniejszej oceny.
+
 \section{Liczniki i czasy odcinków w Unity}
 Przy porównaniu map GPS i DES łatwo wyciągnąć wniosek o liczbie autobusów w ruchu z samego licznika w Unity. Przegląd pozwala ustalić, jaka część różnicy wynika ze sposobu wyświetlania pojazdów i czy pozostają rozbieżności istotne dla planowania pracy taboru lub czasów przejazdu.
 

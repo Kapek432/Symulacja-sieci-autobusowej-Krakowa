@@ -29,7 +29,8 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Przetestowano próbne rozkłady nowej linii i dodatkowych kursów 235 przy dwóch autobusach w obu wariantach (#107). [Pilotaż planowy](../results/LIBERTOW_ROZEZNANIE.md#pilotaż-trzech-ofert).
 - [x] Porównano warianty Libertowa z opóźnieniami w DES. Sprawdzono wykonalność planowych przesiadek oraz wpływ szerszej oferty autobusowej MPK w głównych relacjach (#107). [Pilotaż DES](../results/LIBERTOW_ROZEZNANIE.md#pilotaż-z-opóźnieniami-des).
 - [x] Sprawdzono przesunięcia dodatkowych kursów 235 przy stałym koszcie oraz wyznaczono na mapie przebieg do sprawdzenia w Korabnikach (#107). [Zgranie 235 i przejazd przez Korabniki](../results/LIBERTOW_ROZEZNANIE.md#czy-lepsze-zgranie-235-z-przesiadkami-wystarczy).
-- [ ] Porównać nową linię przez Libertów z dodatkową ofertą 235 i dopisać wnioski do sprawozdania (#107, #106).
+- [x] Porównano nową linię przez Libertów z dodatkową ofertą 235. [Sprawozdanie](../raport/main.pdf) przedstawia czasy podróży, różne cele obu ofert i ograniczenia wdrożenia (#107, #106).
+- [x] Dodano scenę Unity dla proponowanej linii przez Libertów z dwoma przebiegami DES. [Uruchomienie i pochodzenie danych](../unity/UNITY_LIBERTOW.md).
 - [x] Opisano panel walidacji w rozdziale „Realizacja praktyczna” (#110). Dodano sposób interpretacji i agregacji wyników, mapę trasy, dwa zrzuty oraz odnośnik do instrukcji.
 - [x] Wpisano wyniki studium linii do Areny, eksperymentu na sześciu odcinkach i oceny dokładności całej sieci dla pięciu wskazanych dób. Dalsze analizy pozostają oznaczone w sprawozdaniu.
 - [x] Analiza zapasu na pętli na trzech dobach GPS, czułość na wyłączenie linii 704 oraz porównanie GPS z pełnym DES i wariantem z rozciętymi obiegami na sześciu liniach. Wyniki i oba wykresy w sprawozdaniu. [Metoda i odtworzenie](../results/ZAPAS_NA_PETLI.md).

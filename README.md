@@ -10,7 +10,7 @@ Propagacja opóźnień w sieci autobusowej Krakowa: symulacja zdarzeń dyskretny
 - Opis skryptów danych: [`sandbox/gtfs-experiments/README_skrypty.md`](sandbox/gtfs-experiments/README_skrypty.md)
 - Kalibracja M3 i aktualizacja po dopływie dni: [`docs/model/KALIBRACJA.md`](docs/model/KALIBRACJA.md). Przygotowanie/fit: `prepare-calibration`, `calibrate-route`, `calibrate-corridor`, `refine-calibration`; diagnostyka: `validate-calibration`, `assess-calibration`, `screen-calibration`, `compare-sensitivity`, `profile-calibration`. Komendy uruchamiamy przez `uv run`.
 - NMT i ortofotomapa do Unity: [`docs/data/GEOPORTAL.md`](docs/data/GEOPORTAL.md), komenda `uv run --group geodata fetch-geoportal --bbox XMIN YMIN XMAX YMAX` (EPSG:2180).
-- [Sceny Unity i instrukcje uruchomienia](docs/unity/UNITY_PRESENTATION.md#sceny-do-pokazu) - porównania GPS i DES, osobny replay DES całego miasta, zakłócenie i hipotetyczna linia do Areny.
+- [Sceny Unity i instrukcje uruchomienia](docs/unity/UNITY_PRESENTATION.md#sceny-do-pokazu) - porównania GPS i DES, replay całego miasta, zakłócenie oraz proponowane linie do Areny i przez Libertów.
 - Warstwy OSM na tym terenie: [`docs/unity/UNITY_OSM.md`](docs/unity/UNITY_OSM.md), `uv run --group geodata export-osm` (po `export-terrain`).
 - Budynki LoD1 na tym terenie: [`docs/unity/UNITY_BUILDINGS.md`](docs/unity/UNITY_BUILDINGS.md), `uv run --group geodata export-buildings` (po `export-terrain`).
 

@@ -11,6 +11,7 @@ Główne sceny korzystają z **9 listopada 2026 r.**, pierwszej zwykłej doby ro
 - `BusReplayDes179`: sam ten wycinek DES.
 - `BusReplayCityIncident`: kontrola oraz +5 min na Muzeum Narodowe -> Jubilat dla planowych odjazdów 16:30-17:00. Oba warianty mają ten sam plan, seed i parametry.
 - `BusReplayNowaLinia`: końcowy wariant nowej linii co 15 lub 20 min, z parametrami grupy częstych linii. Miary odtworzono względem partycji końcowej serii, oryginalne trajektorie są identyczne z kontrolą. Niebieskie fragmenty nadal wskazują potencjalne ograniczenia trasy; symulacja ich nie rozstrzyga.
+- `BusReplayLibertow`: zaproponowane połączenie Borek Fałęcki - Libertów - Czerwone Maki P+R co 50 min. Scena pokazuje pierwszą replikację z 13 listopada 2026 r. i pozwala przełączać parametry przeniesione z 235 i 233. [Przygotowanie odtwarzania i mapy](UNITY_LIBERTOW.md).
 - `BusReplayReserveBus`: decyzja o 17:00 i reakcja po 2 min, kontrola oraz dwie reguły. Odjazdy i miary odtworzono z końcowej serii. **Dalsza jazda rezerwy jest ilustracją według planu kursu wzorcowego.** Końcowe badanie ocenia dodatkowy odjazd z pętli, nie pełną trasę rezerwy; scena zawiera takie wyjaśnienie.
 
 Podstawowe sceny `BusReplay`, `BusReplayTerrain` i `BusReplayMixedFleetDemo` pozostają pomocniczymi demonstracjami, a nie źródłem końcowej walidacji. Teksturowany widok MSIP pozostaje osobną warstwą prezentacyjną; jego historyczny zrzut nie potwierdza jakości końcowego DES.

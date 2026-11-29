@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-11-29 - scena i wyniki linii przez Libertów (#107, #106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** 554d010a, (docs) opisz wyniki i scenę Libertowa w sprawozdaniu.
+
+Zrobione:
+- Dodano scenę `BusReplayLibertow`, podkład NMT i ortofotomapy dla całej trasy oraz odtwarzanie 36 kursów z parametrami przeniesionymi z linii 235 i 233. [Instrukcja](unity/UNITY_LIBERTOW.md).
+- W sprawozdaniu opisano petycję, odpowiedź miasta, metodę, porównanie czterech ofert i wnioski dla organizatora. Do części o Unity dodano zrzut sceny.
+
+Decyzje:
+- Do wizualizacji wybrano pierwszą replikację z 13.11.2026. Dwa umowne fragmenty w Korabnikach zaznaczono niebieskim kolorem. Osobny podkład objął przystanki leżące poza zasięgiem dotychczasowej mapy miasta.
+
+Sprawdzone:
+- Oba warianty zgodne z zapisanym audytem symulacji, 36 kursów i dwa pojazdy w każdym. Podkład pokrywa wszystkie 50 słupków i wszystkie punkty 51 odcinków. W trybie Play sprawdzono przełączenie parametrów, ruch i przewijanie, bez nowych błędów po końcowym uruchomieniu. Przeszły 255 testów EditMode i 264 testy Pythona z zakresu podróży i wizualizacji. PDF skompilowano i sprawdzono strony z nową treścią.
+
+Otwarte / dalej:
+- Zbadanie popytu oraz potwierdzenie skrętów, stanowisk, obrotu i dojść przed oceną wdrożenia.
+
 ## 2026-11-28 - zgranie przesiadek z 235 i kontrola Korabnik (#107, M7)
 
 **Kto:** Kacper Lipiec

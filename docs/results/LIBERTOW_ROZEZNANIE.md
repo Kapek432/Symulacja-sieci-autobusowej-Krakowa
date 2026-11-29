@@ -6,6 +6,8 @@ Czy mieszkańcy Libertowa zyskaliby więcej na bezpośrednim autobusie do Czerwo
 
 Petycja nr 85/2026 wskazuje trasę i przystanki. W odpowiedzi z 30 września 2026 r. miasto uznało, że uzasadnienie uruchomienia nowej linii jest niewystarczające, oraz zapowiedziało ponowną rozmowę z gminą Mogilany o wzmocnieniu 235. Pismo wskazuje także ryzyko opóźnień przy węźle w Skawinie. Podane w nim napełnienia 235 opisują istniejące kursy. Brakuje pomiaru popytu na przejazdy z Libertowa do Czerwonych Maków. [Petycja i mapa](https://www.bip.krakow.pl/plik.php?mode=shw&new=t&wer=0&zid=715012), [odpowiedź miasta, s. 1-3](https://www.bip.krakow.pl/plik.php?mode=shw&new=t&wer=0&zid=715528)
 
+Porównanie ofert i wnioski dla organizatora zebrano w sekcji „Studium przypadku linii przez Libertów” w [sprawozdaniu](../raport/main.pdf). Przejazdy proponowanej linii można odtworzyć w [scenie Unity](../unity/UNITY_LIBERTOW.md).
+
 ## Oferta w zamrożonym rozkładzie MPK
 
 Sprawdzono piątek 13, sobotę 14 i niedzielę 15 listopada 2026 r. We wszystkich trzech dobach sześć przystanków od Libertowa Zgodnej do Drogi do Sidziny obsługiwała w tym źródle tylko linia 235. Kursy z Libertowa Szkoły do Borku Fałęckiego i z powrotem były bezpośrednie. Do Czerwonych Maków P+R z tego przystanku potrzebna była przesiadka. Dwie dostępne kombinacje to 235 i 204 na Borku Fałęckim oraz 235 i 233 na przystanku Skawina Korabniki. Dodatkowe kursy 235 mogą skrócić czekanie na pierwszą linię lub na przesiadkę, lecz zachowują konieczność zmiany autobusu.
@@ -138,7 +140,7 @@ Przy Libertowie Szkole ortofotomapa pokazuje oznakowane przejście przez ul. Jan
 ## Do pełnego porównania
 
 - Potwierdzić przejazd między łącznikiem a ul. Graniczną w obu kierunkach, numery obsługiwanych stanowisk w Korabnikach oraz dostępność miejsc do obrotu i postoju na obu pętlach. W próbnym takcie 50 min przy 6 min na obrót przejazd od pętli do pętli może trwać najwyżej 44 min, aby utrzymać rozkład dwoma autobusami.
-- Zweryfikować dojście do obu stanowisk Libertów Szkoła i rozszerzyć ocenę o połączenia poza dostępną ofertą MPK. Wnioski dla organizatora dopisać do sprawozdania w ramach #106.
+- Zweryfikować dojście do obu stanowisk Libertów Szkoła i rozszerzyć ocenę o połączenia poza dostępną ofertą MPK.
 
 ## Dane i odtworzenie kontroli
 
