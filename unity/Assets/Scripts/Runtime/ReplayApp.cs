@@ -16,6 +16,7 @@ namespace BusReplay
         public string comparisonFile = "";
         [Serializable] public sealed class ScenarioChoice { public string name; public string file; [TextArea] public string description; }
         public ScenarioChoice[] scenarios = Array.Empty<ScenarioChoice>();
+        public string scenarioHeading;
         public string ActiveScenario => GetLayer("sim")?.Metadata.ScenarioName ?? "";
         public int ScenarioIndex => Array.FindIndex(scenarios, s=>s.file==(Comparing?comparisonFile:positionsFile));
         public string ScenarioError {get;private set;}
@@ -310,6 +311,11 @@ namespace BusReplay
             if(rig==null||Comparing||ReplayMetadata?.Source!="sim")return;
             if (focusNetworkOnStart)
             {
+                if (ReplayCameraPresets.LibertowFrame(Network) is { } libertow)
+                {
+                    rig.SetView(libertow.Focus, libertow.Height);
+                    return;
+                }
                 Rect bounds = Network.Bbox;
                 rig.SetView(bounds.center, Mathf.Max(bounds.width, bounds.height) * .8f);
                 return;

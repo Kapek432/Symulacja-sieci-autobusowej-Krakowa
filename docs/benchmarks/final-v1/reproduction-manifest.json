@@ -338,7 +338,7 @@
     "tools/unity/create_calibrated_comparison179.csx": "ba4fbe653d872c462e5815079c84110e3296abb72bda4146597580797ddde669",
     "tools/unity/export_city_buildings_probe.py": "3f3a410280cdcfec5071b6e13caeaa820d3bdb8feabfcfe489d10fcffeadc265",
     "tools/unity/export_final_arena.py": "e2b1f86ee27de61c18b47fd552fd4c31a88b16624cebb51bfdef687a2bf14fb6",
-    "tools/unity/export_final_demo.py": "acff66b20b5f3e790a3408a4a1fef3bb56d3a0e6d39a1f10d1b413d378b3ca41",
+    "tools/unity/export_final_demo.py": "9c86899f325ea7aa49c1e14046ee3709967547077d3777af8524849b3d69dd52",
     "tools/unity/export_final_reserve.py": "c56cc41b53b0d14b731efceb9a86a68389f585d7856a6ac1507c639e561faa34",
     "tools/unity/export_msip_city.py": "7c772c1c35f060cdefc852a5b8aed7340a15063a7caf8de1e6530cd6988dc90e",
     "tools/unity/export_msip_corridor.py": "0291339a9966fb0ff9a4ea914481d4dd9033b0d599675871c59248c1e430038f",
@@ -1316,7 +1316,9 @@
     "apps/panel-walidacji/map.test.mjs": "23238227f4dded17e9ac1c273a5675eee828e9415061f4b31e8c7834d53c018d",
     "apps/panel-walidacji/src/RouteMap.tsx": "543af0dc55365e7a326ba218b1f14edd1a794a28acd7a9f69b7920f15389ce3a",
     "apps/panel-walidacji/src/mapData.ts": "3c243b6e5fc75814257fccf6581121d6de6aa186e0867aa2e43e577356712210",
-    "tools/reports/publish_panel_map.py": "7f450a75ada7e2bebace24c34ae2bf23ddde16f5716f3c5adb4c84218b51da8b"
+    "tools/reports/publish_panel_map.py": "7f450a75ada7e2bebace24c34ae2bf23ddde16f5716f3c5adb4c84218b51da8b",
+    "tools/unity/export_libertow_demo.py": "88c962953aa4f543d5b177dc8fda15ac97411a318966b82b7555bb84cec3be26",
+    "configs/unity/libertow.yaml": "da64831ec755f81fd23f1bca0a4f537fde83faa091586db1e299c617a810bee8"
   },
   "data_files": {
     ".chronology-audit-v1.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

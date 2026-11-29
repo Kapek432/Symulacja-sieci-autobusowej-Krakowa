@@ -91,16 +91,28 @@ def geometry(schedule, net, static):
     return result
 
 
-def export_events(events, network, model, folder, name, sources, *, family, step=90):
+def export_events(
+    events,
+    network,
+    model,
+    folder,
+    name,
+    sources,
+    *,
+    family,
+    step=90,
+    day=DAY,
+    seed=SEED,
+):
     """Zapisuje trajektorie, zachowując czasy i identyfikatory zamrożonej symulacji."""
     validate_events(events)
     folder.mkdir(parents=True, exist_ok=True)
     run = {
-        "run_id": f"final-v1-{DAY}-{name}-s{SEED}",
-        "service_date": DAY,
-        "seed": SEED,
-        "scenario_pair_id": f"final-v1:{family}:{sources['selected_model_sha256']}:{sources['network_sha256']}:{DAY}:{SEED}",
-        "day_seed": CalibrationContext.day_seed(SEED, DAY),
+        "run_id": f"final-v1-{day}-{name}-s{seed}",
+        "service_date": day,
+        "seed": seed,
+        "scenario_pair_id": f"final-v1:{family}:{sources['selected_model_sha256']}:{sources['network_sha256']}:{day}:{seed}",
+        "day_seed": CalibrationContext.day_seed(seed, day),
         "model_variant": model.variant,
         "model": asdict(model),
         "gtfs_versions": [network["meta"]["gtfs"]],
