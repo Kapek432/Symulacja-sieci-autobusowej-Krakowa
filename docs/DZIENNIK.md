@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-29 - godziny odjazdu nowej linii z Górki Narodowej i sprawozdanie (#107, #106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) sprawdź godziny odjazdów z Górki Narodowej i uzupełnij sprawozdanie.
+
+Zrobione:
+- Powtórzono porównanie z czterema relacjami wieczornymi i początkiem podróży co 5 min. W sprawozdaniu opisano wyniki, porównanie kosztu dwóch i trzech autobusów oraz korektę godzin 128. Dodano mapę i wykres. [Metoda, wyniki i odtworzenie](results/GORKA_NARODOWA_ROZEZNANIE.md#wpływ-godzin-odjazdu).
+
+Decyzje:
+- Obie nowe oferty badano przy przesunięciu wszystkich odjazdów o -5, 0 i +5 min, z zachowaniem częstotliwości, czasu pracy i liczby autobusów. Wykorzystano te same trzy doby, dziesięć losowań na dobę i parametry przeniesione z linii 128 i 139.
+
+Sprawdzone:
+- Sprawdzono 60 480 prób podróży i 420 przebiegów wariantów. Dane przesiadek oraz wyniki wcześniejszego uruchomienia kontrolnego są zgodne z poprzednim porównaniem. Przeszedł zestaw 101 testów podróży.
+
+Otwarte / dalej:
+- Ocena popytu przy dworcu i na odcinku za Parkiem Wodnym, potwierdzenie dostępności stanowisk oraz czasów dojścia w terenie.
+
 ## 2026-11-29 - opóźnienia i przesiadki w ofertach dla Górki Narodowej (#107, M7)
 
 **Kto:** Kacper Lipiec

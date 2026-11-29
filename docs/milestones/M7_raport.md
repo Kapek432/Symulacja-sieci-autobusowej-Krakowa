@@ -33,6 +33,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Dodano scenę Unity dla proponowanej linii przez Libertów z dwoma przebiegami DES. [Uruchomienie i pochodzenie danych](../unity/UNITY_LIBERTOW.md).
 - [x] Sprawdzono dojścia i porównano planowe warianty Górka Narodowa - Park Wodny - Czyżyny, w tym zgranie przesiadki i koszt wydłużenia trasy (#107). [Pilotaż i wnioski](../results/GORKA_NARODOWA_ROZEZNANIE.md).
 - [x] Porównano wpływ opóźnień na czasy podróży i przesiadki przy Rondzie Barei. Sprawdzono dwie wersje parametrów DES dla nowej linii (#107). [Wyniki symulacji](../results/GORKA_NARODOWA_ROZEZNANIE.md#porównanie-po-uwzględnieniu-opóźnień-w-des).
+- [x] Sprawdzono wpływ minut odjazdów na podróże z Górki Narodowej. Dodano mapę, wykres i wnioski o użyciu dwóch lub trzech autobusów do [sprawozdania](../raport/main.pdf) (#107, #106).
 - [x] Opisano panel walidacji w rozdziale „Realizacja praktyczna” (#110). Dodano sposób interpretacji i agregacji wyników, mapę trasy, dwa zrzuty oraz odnośnik do instrukcji.
 - [x] Wpisano wyniki studium linii do Areny, eksperymentu na sześciu odcinkach i oceny dokładności całej sieci dla pięciu wskazanych dób. Dalsze analizy pozostają oznaczone w sprawozdaniu.
 - [x] Analiza zapasu na pętli na trzech dobach GPS, czułość na wyłączenie linii 704 oraz porównanie GPS z pełnym DES i wariantem z rozciętymi obiegami na sześciu liniach. Wyniki i oba wykresy w sprawozdaniu. [Metoda i odtworzenie](../results/ZAPAS_NA_PETLI.md).

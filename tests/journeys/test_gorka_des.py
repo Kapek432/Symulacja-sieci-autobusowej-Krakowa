@@ -7,6 +7,7 @@ from krakbus.sim.network import Network
 from tools.journeys.compare_gorka_des import (
     _connections,
     _retime_network,
+    _shift_offer,
     _transfer_results,
 )
 from tools.journeys.compare_gorka_offers import BAREI_BACK, BAREI_OUT, DAYS, _day_start
@@ -34,6 +35,25 @@ def _network():
         }
     )
     return Network("2026-11-14", 0, trips, visits, pd.DataFrame())
+
+
+def test_departure_offset_keeps_trip_ids_and_all_intervals():
+    day = DAYS[1]
+    trips = tuple(
+        Trip(
+            f"variant:{i}",
+            "variant:test",
+            day,
+            (StopTime("a", start, start), StopTime("b", start + 600, start + 610)),
+        )
+        for i, start in enumerate((1000, 2800))
+    )
+    shifted = _shift_offer(trips, -5)
+    assert [trip.trip_id for trip in shifted] == [trip.trip_id for trip in trips]
+    assert [trip.stops[0].departure_s for trip in shifted] == [700, 2500]
+    assert [
+        trip.stops[-1].arrival_s - trip.stops[0].departure_s for trip in shifted
+    ] == [600, 600]
 
 
 def test_retimed_trip_changes_two_layovers_and_retains_segment_times():

@@ -68,7 +68,13 @@ Poprawa na węźle przełożyła się w niewielkim stopniu na całą podróż. D
 
 Jeżeli priorytetem jest dojazd do Parku Wodnego, wystarczą dwa autobusy na krótszej linii i ok. 15,4 pojazdogodzin dziennie. W obu wariantach nowej linii czas dojazdu z Górki Narodowej był zbliżony. Krótsza linia skracała też typowy powrót o blisko 8 min względem bazy. To punkt wyjścia do oceny popytu i sprawdzenia rozkładu na pętli Mistrzejowice.
 
-Wydłużenie do dworca Czyżyny daje największy zysk w powrocie z dworca. W zależności od przyjętych parametrów DES mediana jest o 6-8 min niższa niż przy krótszej linii, a w 172-207 na 240 prób najszybsza podróż odbywała się bez przesiadki. Za tę poprawę trzeba zaplanować trzeci pojazd i ok. 7,5 dodatkowej pojazdogodziny dziennie. Decyzja o wydłużeniu zależy przede wszystkim od popytu przy dworcu i na odcinku za Parkiem Wodnym.
+Przy pierwotnych godzinach odjazdów i startach co 15 min wydłużenie do dworca Czyżyny dawało największy zysk w powrocie z dworca. Mediana była o 6-8 min niższa niż przy krótszej linii, a w 172-207 na 240 prób najszybsza podróż odbywała się bez przesiadki. Za tę poprawę trzeba zaplanować trzeci pojazd i ok. 7,5 dodatkowej pojazdogodziny dziennie.
+
+## Wpływ godzin odjazdu
+
+Powtórzyliśmy obliczenia dla czterech relacji z Górki Narodowej P+R do Parku Wodnego i dworca Czyżyny oraz z powrotem. Starty przypadają co 5 min od 19:00 do 21:55. Sprawdziliśmy godziny z pierwotnej oferty oraz przesunięcie wszystkich odjazdów danej nowej linii o 5 min wcześniej lub później w obu kierunkach. W każdej opcji zachowaliśmy takt 30 min, liczbę kursów, liczbę pojazdów i czas pracy taboru. Porównania powtórzyliśmy z parametrami 128 i 139 na tych samych dobach i losowaniach. Każdą różnicę czasu liczymy dla tej samej godziny rozpoczęcia podróży i tego samego przebiegu.
+
+W weekendowy wieczór krótsza linia skracała dojazd do Parku Wodnego średnio o 3,5-5,5 min, a powrót o 4,9-6,0 min. Wydłużenie zmieniało średnią dojazdu do Parku Wodnego o mniej niż 0,1 min. W podróży do dworca Czyżyny dłuższa linia dawała dodatkowo 1,2-5,7 min oszczędności względem krótszej, a w powrocie 1,5-4,9 min. W piątek zysk z wydłużenia wyniósł od 0,8 do 2,1 min w zależności od kierunku, godzin i parametrów. Krótsza oferta jest punktem wyjścia, jeżeli organizator chce przede wszystkim poprawić dostęp do Parku Wodnego. Ocena zasadności trzeciego autobusu wymaga oszacowania popytu na dojazd do dworca i słupków za Parkiem Wodnym. [Mapa przebiegów](../figures/gorka-narodowa/gorka-trasy.pdf) · [Porównanie godzin odjazdu](../figures/gorka-narodowa/gorka-czasy.pdf)
 
 ## Odtworzenie
 
@@ -91,3 +97,18 @@ uv run python -m tools.journeys.summarize_gorka_des data/processed/scenarios/gor
 ```
 
 `summary-journeys.csv` podaje czasy i porównania z bazą dla wszystkich relacji. `summary-barei.csv` zawiera liczebności i czasy przesiadek, a `summary-audit.csv` kontrole chronologii i zgodności wariantów. Manifest `run.json` przypina model, ziarna, rozkłady, wyniki planowe i kod uruchomienia.
+
+```bash
+uv run python -m tools.journeys.compare_gorka_des \
+  --inputs data/processed/scenarios/gorka-narodowa-rozeznanie \
+  --plan data/processed/scenarios/gorka-narodowa-oferty \
+  --output data/processed/scenarios/gorka-narodowa-des-offsets-v1 \
+  --replications 10 --departure-sensitivity
+uv run python -m tools.journeys.summarize_gorka_des data/processed/scenarios/gorka-narodowa-des-offsets-v1
+uv run python -m tools.journeys.plot_gorka_offers \
+  --bus data/processed/final-v1-extended-test/raw-inputs/static/GTFS_KRK_A_20261113_122531.zip \
+  --inputs data/processed/scenarios/gorka-narodowa-rozeznanie \
+  --plan data/processed/scenarios/gorka-narodowa-oferty \
+  --summary data/processed/scenarios/gorka-narodowa-des-offsets-v1/summary-offsets.csv \
+  --output docs/figures/gorka-narodowa
+```

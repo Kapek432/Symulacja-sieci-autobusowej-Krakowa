@@ -58,6 +58,17 @@ BUS_ARCHIVE = "GTFS_KRK_A_20261113_122531.zip"
 STARTS = MINUTES[::3]
 DONORS = ("128", "139")
 ADDED = ("przez_park", "do_czyzyn")
+EVENING_STARTS = tuple(minute for minute in MINUTES if minute >= 19 * 60)
+MAIN_RELATIONS = tuple(pair for pair in RELATIONS if "Górka Narodowa P+R" in pair)
+DEPARTURE_OFFSETS = (-5, 0, 5)
+
+
+def _shift_offer(trips, offset_min):
+    # Te same identyfikatory zachowują sparowane losowania po zmianie godzin.
+    return tuple(
+        replace(trip, stops=tuple(_shift(v, offset_min * 60) for v in trip.stops))
+        for trip in trips
+    )
 
 
 def _retime_network(original, offsets):
@@ -304,6 +315,7 @@ def _run_day(task):
         frozen,
         output,
         seeds,
+        departure_sensitivity,
     ) = task
     pending = [
         seed for seed in seeds if not completed_partition(output, f"{day}-s{seed}")
@@ -319,29 +331,35 @@ def _run_day(task):
         raise ValueError("Inny początek doby w rozkładzie i DES")
 
     stop_ids = _stop_ids(table.stops)
-    offers, resources = _day_offers(day, table, nearby, seams, shifts)
+    nominal, resources = _day_offers(day, table, nearby, seams, shifts)
+    offers = {(name, 0): trips for name, trips in nominal.items()}
     positions, tables, networks = (
         {},
         {},
         {
-            "bazowy": original,
-            "zgrana_128": _retime_network(original, shifts),
+            ("bazowy", 0): original,
+            ("zgrana_128", 0): _retime_network(original, shifts),
         },
     )
-    extra = {name: offers[name][len(offers["bazowy"]) :] for name in ADDED}
+    base_trips = nominal["bazowy"]
+    extra = {name: nominal[name][len(base_trips) :] for name in ADDED}
     bank_network = _add(original, extra[ADDED[0]] + extra[ADDED[1]], stop_ids)
     for cost in resources:
         name = cost["variant"]
         ids = tuple(trip.trip_id for trip in extra[name])
-        net = assign_added_blocks(
-            _add(original, extra[name], stop_ids), ids, TURNAROUND_S
-        )
-        resource = resource_record(net, ids)
-        if resource["blocks"] != cost["buses"] or not np.isclose(
-            resource["occupied_hours"], cost["hours"]
-        ):
-            raise ValueError(f"Inna liczba pojazdów lub pojazdogodzin w {name}")
-        networks[name] = net
+        for offset in DEPARTURE_OFFSETS if departure_sensitivity else (0,):
+            added = _shift_offer(extra[name], offset) if offset else extra[name]
+            key = (name, offset)
+            offers[key] = base_trips + added
+            net = assign_added_blocks(
+                _add(original, added, stop_ids), ids, TURNAROUND_S
+            )
+            resource = resource_record(net, ids)
+            if resource["blocks"] != cost["buses"] or not np.isclose(
+                resource["occupied_hours"], cost["hours"]
+            ):
+                raise ValueError(f"Inna liczba pojazdów lub pojazdogodzin w {key}")
+            networks[key] = net
 
     visits = _network_visits(original)
     stable = (
@@ -370,7 +388,7 @@ def _run_day(task):
         connection_trips[name] = retained
         connections[name] = _connections(retained, walking, day)
         connection_positions[name] = _positions(
-            replace(table, trips=retained), networks[name], stop_ids
+            replace(table, trips=retained), networks[name, 0], stop_ids
         )
 
     registry = ModelRegistry.load(frozen / "models")
@@ -382,9 +400,11 @@ def _run_day(task):
         net.stop_times[["arr_s", "dep_s"]].max().max() for net in networks.values()
     )
     labels = {
-        key: pd.DataFrame(rows).set_index(["origin", "destination", "start_min"])
+        key: rows.set_index(["origin", "destination", "start_min"]).total_min.to_dict()
         for key, rows in planned.groupby("variant")
     }
+    query_relations = MAIN_RELATIONS if departure_sensitivity else RELATIONS
+    query_minutes = EVENING_STARTS if departure_sensitivity else STARTS
     for seed in pending:
         actual_seed = CalibrationContext.day_seed(seed, original.service_date)
         noise = draw_noise(original, model, actual_seed)
@@ -395,7 +415,8 @@ def _run_day(task):
             original, np.arange(len(original.trips)), noise, model, {}
         )
         rows, audits, transfers = [], [], []
-        for name, net in networks.items():
+        for (name, offset), net in networks.items():
+            key = (name, offset)
             for donor in DONORS if name in ADDED else ("-",):
                 delays, local = base, model
                 if name in ADDED:
@@ -415,7 +436,7 @@ def _run_day(task):
                     delays = run_chronological(
                         net, np.arange(len(net.trips)), local_noise, local, {}
                     )
-                error = np.abs(delays[align[name]] - base)
+                error = np.abs(delays[align[key]] - base)
                 if (error[stable] if name == "zgrana_128" else error).max() > 1e-6:
                     raise ValueError(f"Wariant {name} ingeruje w niezmieniane kursy")
                 label = {
@@ -424,6 +445,8 @@ def _run_day(task):
                     "variant": name,
                     "donor": donor,
                 }
+                if departure_sensitivity:
+                    label["offset_min"] = offset
                 audits.append(
                     {
                         **label,
@@ -432,26 +455,28 @@ def _run_day(task):
                     }
                 )
                 actual = replace(
-                    tables[name],
-                    trips=_actual_trips(offers[name], positions[name], delays),
+                    tables[key],
+                    trips=_actual_trips(offers[key], positions[key], delays),
                 )
                 router = JourneyRouter(actual, walking)
-                for a, b in RELATIONS:
-                    for minute in STARTS:
+                for a, b in query_relations:
+                    for minute in query_minutes:
                         found = router.find(
                             POINTS[a],
                             POINTS[b],
                             original.day_start + minute * 60,
                             LIMITS,
                         )
-                        expected = labels[name].loc[(a, b, minute), "total_min"]
+                        expected = (
+                            labels[name][a, b, minute] * 60 if not offset else None
+                        )
                         rows.append(
                             {
                                 **label,
                                 "origin": a,
                                 "destination": b,
                                 "start_min": minute,
-                                "planned_total_s": expected * 60,
+                                "planned_total_s": expected,
                                 "realized_total_s": found.total_s,
                                 "realized_transfers": found.transfers
                                 if found.total_s is not None
@@ -497,6 +522,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--replications", type=int, default=10)
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument(
+        "--departure-sensitivity",
+        action="store_true",
+        help="Cztery relacje P+R wieczorem co 5 min i cała dodatkowa oferta przesunięta o ±5 min.",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     decision = yaml.safe_load(args.decision.read_text())
@@ -532,21 +562,24 @@ def main():
     shifts_path = args.plan / "retimed-trips.csv"
     planned_path = args.plan / "journeys.csv"
     timetable = pd.read_csv(planned_path)
-    timetable = timetable[timetable.start_min.isin(STARTS)]
+    starts = EVENING_STARTS if args.departure_sensitivity else STARTS
+    timetable = timetable[timetable.start_min.isin(starts)]
     keys = ["date", "variant", "origin", "destination", "start_min"]
     if (
-        len(timetable) != len(DAYS) * 4 * len(RELATIONS) * len(STARTS)
+        len(timetable) != len(DAYS) * 4 * len(RELATIONS) * len(starts)
         or timetable[keys].duplicated().any()
     ):
         raise ValueError("Niepełna siatka pilotażu planowego")
     shifts = pd.read_csv(shifts_path)
     seeds = decision["seeds"][: args.replications]
     partition_set = {
-        "kind": "gorka-narodowa-des-v1",
+        "kind": "gorka-narodowa-des-offsets-v1"
+        if args.departure_sensitivity
+        else "gorka-narodowa-des-v1",
         "model": decision["selected_model_snapshot_sha256"],
         "seeds": seeds,
         "dates": [day.isoformat() for day in DAYS],
-        "start_minutes": list(STARTS),
+        "start_minutes": list(starts),
         "donors": list(DONORS),
         "inputs": hashes
         | {p.name: sha256(p) for p in (plan_path, shifts_path, planned_path)},
@@ -559,6 +592,9 @@ def main():
             ),
         ),
     }
+    if args.departure_sensitivity:
+        partition_set["offsets_min"] = list(DEPARTURE_OFFSETS)
+        partition_set["relations"] = MAIN_RELATIONS
     tasks = []
     for day, table in daily.items():
         selected = shifts.loc[shifts.date.eq(day.isoformat())]
@@ -578,6 +614,7 @@ def main():
                 frozen,
                 args.output,
                 seeds,
+                args.departure_sensitivity,
             )
         )
     with exclusive_run(args.output):

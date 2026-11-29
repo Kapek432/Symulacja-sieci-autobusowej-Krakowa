@@ -12,11 +12,12 @@ from krakbus.validation.artifacts import completed_partition
 JOURNEY_KEYS = ["date", "seed", "origin", "destination", "start_min"]
 TRANSFER_KEYS = ["date", "seed", "direction", "incoming", "incoming_visit"]
 WEEKEND = ("2026-11-14", "2026-11-15")
+PHASE_KIND = "gorka-narodowa-des-offsets-v1"
 
 
 def _read_results(output):
     identity = json.loads((output / "run.json").read_text())["identity"]
-    if identity["kind"] != "gorka-narodowa-des-v1":
+    if identity["kind"] not in {"gorka-narodowa-des-v1", PHASE_KIND}:
         raise ValueError("Inny eksperyment niż pilotaż DES Górki Narodowej")
     partitions = []
     for day in identity["dates"]:
@@ -122,6 +123,65 @@ def _transfers(frame):
     return pd.DataFrame(results)
 
 
+def _phase_metrics(frame):
+    scopes = {
+        "weekend": frame[frame.date.isin(WEEKEND)],
+        "piatek": frame[~frame.date.isin(WEEKEND)],
+    }
+    rows = []
+    for scope, sample in scopes.items():
+        base = (
+            sample[sample.variant.eq("bazowy")].set_index(JOURNEY_KEYS).realized_total_s
+        )
+        short = (
+            sample[sample.variant.eq("przez_park")]
+            .set_index(JOURNEY_KEYS + ["offset_min", "donor"])
+            .realized_total_s
+        )
+        for (variant, donor, offset), observations in sample.groupby(
+            ["variant", "donor", "offset_min"]
+        ):
+            obs = observations.set_index(JOURNEY_KEYS)
+            if (
+                not obs.index.is_unique
+                or not base.index.is_unique
+                or set(obs.index) != set(base.index)
+            ):
+                raise ValueError(
+                    f"Inna siatka podróży dla {scope}/{variant}/{donor}/{offset}"
+                )
+            obs = obs.assign(gain_s=base - obs.realized_total_s)
+            if variant == "do_czyzyn":
+                reference = short.xs((offset, donor), level=["offset_min", "donor"])
+                obs["extension_gain_s"] = reference - obs.realized_total_s
+            for (start, end), route in obs.groupby(level=["origin", "destination"]):
+                real = route.realized_total_s / 60
+                gain = route.gain_s.dropna()
+                rows.append(
+                    {
+                        "scope": scope,
+                        "origin": start,
+                        "destination": end,
+                        "variant": variant,
+                        "donor": donor,
+                        "offset_min": offset,
+                        "trials": len(route),
+                        "paired_trips": len(gain),
+                        "no_connection": real.isna().sum(),
+                        "median_min": real.median(),
+                        "p90_min": real.quantile(0.9),
+                        "paired_mean_gain_min": gain.mean() / 60,
+                        "share_gaining_one_min": gain.ge(60).mean(),
+                        "direct_share": route.realized_transfers.eq(0).mean(),
+                        "paired_mean_extension_gain_min": route.extension_gain_s.mean()
+                        / 60
+                        if variant == "do_czyzyn"
+                        else None,
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -129,8 +189,14 @@ def main():
     )
     args = parser.parse_args()
     tables = _read_results(args.output)
+    journeys = tables["journeys"]
+    summary_name, metrics = (
+        ("summary-offsets", _phase_metrics(journeys))
+        if "offset_min" in journeys
+        else ("summary-journeys", _journeys(journeys))
+    )
     for name, frame in (
-        ("summary-journeys", _journeys(tables["journeys"])),
+        (summary_name, metrics),
         ("summary-barei", _transfers(tables["barei"])),
         (
             "summary-audit",
