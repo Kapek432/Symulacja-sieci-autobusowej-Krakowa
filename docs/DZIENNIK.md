@@ -31,6 +31,97 @@ Zasady:
 
 ---
 
+## 2026-11-29 - scena i wyniki linii przez Libertów (#107, #106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** 554d010a, (docs) opisz wyniki i scenę Libertowa w sprawozdaniu.
+
+Zrobione:
+- Dodano scenę `BusReplayLibertow`, podkład NMT i ortofotomapy dla całej trasy oraz odtwarzanie 36 kursów z parametrami przeniesionymi z linii 235 i 233. [Instrukcja](unity/UNITY_LIBERTOW.md).
+- W sprawozdaniu opisano petycję, odpowiedź miasta, metodę, porównanie czterech ofert i wnioski dla organizatora. Do części o Unity dodano zrzut sceny.
+
+Decyzje:
+- Do wizualizacji wybrano pierwszą replikację z 13.11.2026. Dwa umowne fragmenty w Korabnikach zaznaczono niebieskim kolorem. Osobny podkład objął przystanki leżące poza zasięgiem dotychczasowej mapy miasta.
+
+Sprawdzone:
+- Oba warianty zgodne z zapisanym audytem symulacji, 36 kursów i dwa pojazdy w każdym. Podkład pokrywa wszystkie 50 słupków i wszystkie punkty 51 odcinków. W trybie Play sprawdzono przełączenie parametrów, ruch i przewijanie, bez nowych błędów po końcowym uruchomieniu. Przeszły 255 testów EditMode i 264 testy Pythona z zakresu podróży i wizualizacji. PDF skompilowano i sprawdzono strony z nową treścią.
+
+Otwarte / dalej:
+- Zbadanie popytu oraz potwierdzenie skrętów, stanowisk, obrotu i dojść przed oceną wdrożenia.
+
+## 2026-11-28 - zgranie przesiadek z 235 i kontrola Korabnik (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) sprawdź zgranie dodatkowych kursów 235.
+
+Zrobione:
+- Porównano w DES przesunięcie dodatkowych odjazdów 235 w dobach 13-15.11.2026. Z ortofotomapy i OSM wyznaczono kandydacki przejazd przez pętlę w Korabnikach i sprawdzono rejon przejścia przy Libertowie Szkole. [Wyniki i polecenie odtworzenia](results/LIBERTOW_ROZEZNANIE.md).
+
+Decyzje:
+- Przesunięcie 235 wybrano według planowego czasu podróży z zapasem na przesiadkę. Zachowano liczbę kursów, dwa autobusy i identyczny czas zajęcia pojazdów jak w referencyjnym wzmocnieniu.
+
+Sprawdzone:
+- Kontrola potwierdziła 30 par doba i ziarno, zachowanie trajektorii pierwotnych kursów i identyczne niedzielne wyniki dla niezmienionego rozkładu.
+
+Otwarte / dalej:
+- Potwierdzenie w terenie przejazdu między ul. Graniczną i łącznikiem, numeru słupka oraz dojścia do wschodniego stanowiska przy Libertowie Szkole.
+
+## 2026-11-28 - pilotaż opóźnień w dojeździe z Libertowa (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj warianty Libertowa z opóźnieniami DES.
+
+Zrobione:
+- Powtórzono porównanie ofert w zamrożonym DES dla 13-15.11.2026. Zapisano czasy podróży i przypadki utraty przesiadki wybranej na podstawie rozkładu. [Metoda, wyniki i polecenia odtworzenia](results/LIBERTOW_ROZEZNANIE.md#pilotaż-z-opóźnieniami-des).
+
+Decyzje:
+- Po kontroli rozkładu rozszerzono główne relacje z Czerwonymi Makami o wszystkie użyteczne autobusy MPK z archiwum. Dla nowej linii użyto dwóch zestawów parametrów przeniesionych z linii 233 i 235.
+
+Sprawdzone:
+- Porównano przebiegi z tymi samymi losowaniami dla pierwotnych kursów, skontrolowano chronologię, komplet prób i miejsca przesiadek.
+
+Otwarte / dalej:
+- Potwierdzenie przejazdu przez Korabniki i obsługi pętli oraz dopracowanie połączeń pieszych. Wnioski trafią do sprawozdania w ramach #106.
+
+## 2026-11-28 - pilotaż rozkładu dla Libertowa (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj próbne rozkłady dla Libertowa.
+
+Zrobione:
+- Ułożono nową linię przez Libertów i dodatkowe kursy 235. Przetestowano obie oferty w dobach 13-15.11.2026 z tym samym rozkładem bazowym. [Metoda, polecenie i wyniki](results/LIBERTOW_ROZEZNANIE.md).
+
+Decyzje:
+- Dla obu zmian użyto dwóch dodatkowych autobusów. Przesunięcie odjazdów 235 wybrano według planowego oczekiwania w Libertowie, przy limicie różnicy pojazdogodzin.
+
+Sprawdzone:
+- Sprawdzono warunki obrotu na pętlach, komplet par porównania i zgodność z zakresem zamrożonych danych.
+
+Otwarte / dalej:
+- Sprawdzenie skrętów i obsługi słupków w Korabnikach, dokładniejsze dojścia oraz porównanie z opóźnieniami DES.
+
+## 2026-11-28 - rozpoznanie wariantu dla Libertowa (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) sprawdź ofertę autobusową w Libertowie.
+
+Zrobione:
+- Sprawdzono petycję i odpowiedź miasta, rozkład MPK w dobach 13-15.11 oraz oba warianty przesiadki z Libertowa Szkoły do Czerwonych Maków. [Wyniki, źródła i sposób obliczeń](results/LIBERTOW_ROZEZNANIE.md).
+
+Decyzje:
+- Jako główną relację przyjęto Libertów - Czerwone Maki P+R. Częstsze kursy 235 porównamy z nową linią przy możliwie zbliżonym nakładzie pracy autobusów.
+
+Sprawdzone:
+- Porównano liczby kursów 235 w piątek, sobotę i niedzielę. Wszystkie sąsiednie przystanki z petycji znaleziono w rozkładzie 235 lub 233 w obu kierunkach. Dla dwóch przesiadek policzono przejazdy próbne z trzema wartościami minimalnego czasu zmiany autobusu.
+
+Otwarte / dalej:
+- Sprawdzenie geometrii w Korabnikach, dojść między słupkami i przygotowanie ofert do właściwego eksperymentu.
+
 ## 2026-11-28 - odpowiedzi na pytania praktyczne w sprawozdaniu (#106, M7)
 
 **Kto:** Kacper Lipiec

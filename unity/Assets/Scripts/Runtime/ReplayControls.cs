@@ -96,7 +96,9 @@ namespace BusReplay
             {
                 panel.sizeDelta=new Vector2(980,420);
                 var heading=HudView.MakeText(panel,"ScenarioHeading",18,TextAlignmentOptions.MidlineLeft);
-                Place(heading.rectTransform,24,388,932,24);heading.text=app.presentationMode?"Częstotliwość kursów":"Scenariusz do wczytania";
+                Place(heading.rectTransform,24,388,932,24);
+                heading.text = !string.IsNullOrEmpty(app.scenarioHeading) ? app.scenarioHeading
+                    : app.presentationMode ? "Częstotliwość kursów" : "Scenariusz do wczytania";
                 scenarioDropdown=MakeScenarioDropdown();
                 scenarioLoad=MakeButton("ScenarioLoad",app.presentationMode?"Zmień":"Wczytaj",756,200,340);
                 scenarioLoad.onClick.AddListener(()=>

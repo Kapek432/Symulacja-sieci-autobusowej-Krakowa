@@ -12,6 +12,7 @@ W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki
 - `BusReplayCityIncident` - porównanie przebiegu kontrolnego z zakłóceniem na odcinku Muzeum Narodowe - Jubilat. [Uruchomienie](../results/M6_MAPA_ZAKLOCEN.md)
 - `BusReplayReserveBus` - porównanie trzech decyzji o wysłaniu rezerwy z Os. Podwawelskiego z licznikiem czasu od odjazdu. [Uruchomienie](../experiments/AUTOBUS_REZERWOWY.md#pokaz-w-unity)
 - `BusReplayNowaLinia` - hipotetyczna linia przez Miasteczko Studenckie AGH do TAURON Areny, z wyborem częstotliwości. [Uruchomienie](UNITY_S6.md)
+- `BusReplayLibertow` - proponowana linia przez Libertów z porównaniem przejazdów przy dwóch zestawach parametrów modelu. Dostępne są kadry całej trasy, Borku Fałęckiego, Libertowa, Korabnik i Czerwonych Maków. [Uruchomienie](UNITY_LIBERTOW.md)
 
 ## Sceny pomocnicze i wcześniejsze porównania
 

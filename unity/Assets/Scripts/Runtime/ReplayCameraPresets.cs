@@ -22,14 +22,16 @@ namespace BusReplay
             var segments = net.Segments ?? Array.Empty<NetworkSegment>();
             string route = segments.Any(s => Array.IndexOf(s.Routes ?? Array.Empty<string>(), "179") >= 0)
                 ? "179" : segments.SelectMany(s => s.Routes ?? Array.Empty<string>()).Distinct().SingleOrDefaultSafe();
-            if (route != null)
+            if (route == "libertow") result.Add(LibertowFrame(net));
+            else if (route != null)
             {
                 var points = SelectedRouteOverlay.RoutePairs(net, route);
                 if (points.Length > 0)
                 {
                     Vector2 min = points[0], max = min;
                     foreach (var point in points) { min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
-                    result.Add(Frame(route == "S6-AGH-ARENA" ? "Cała trasa" : "Linia " + route, Rect.MinMaxRect(min.x, min.y, max.x, max.y)));
+                    var label = route == "S6-AGH-ARENA" ? "Cała trasa" : "Linia " + route;
+                    result.Add(Frame(label, Rect.MinMaxRect(min.x, min.y, max.x, max.y)));
                 }
             }
             var stops = net.Stops ?? Array.Empty<NetworkStop>();
@@ -38,10 +40,27 @@ namespace BusReplay
                 Place(result, stops, "Miasteczko AGH", "Miasteczko Studenckie AGH");
                 Place(result, stops, "Arena", "TAURON Arena Kraków Al. Pokoju");
             }
+            else if (route == "libertow")
+            {
+                Place(result, stops, "Borek Fałęcki", "Borek Fałęcki");
+                Place(result, stops, "Libertów", "Libertów Szkoła");
+                Place(result, stops, "Korabniki", "Skawina Korabniki");
+                Place(result, stops, "Maki P+R", "Czerwone Maki P+R");
+            }
             else Place(result, stops, "Jubilat", "Jubilat");
             // Konkretna pętla 179, a nie dowolny przystanek o podobnej nazwie.
             if (route == "179") Place(result, stops, "Pętla", "Kurdwanów P+R");
             return result.ToArray();
+        }
+
+        public static Preset LibertowFrame(NetworkData net)
+        {
+            if (net.Segments == null || !net.Segments.Any(s => Array.IndexOf(s.Routes ?? Array.Empty<string>(), "libertow") >= 0)) return null;
+            var bounds = net.Bbox;
+            // Trasa ma sporą rozpiętość z północy na południe. Przesunięcie kadru
+            // zostawia miejsce na panel u dołu i odsłania południowy fragment trasy.
+            return new Preset { Label = "Cała trasa", Focus = bounds.center - Vector2.up * bounds.height * .33f,
+                Height = Mathf.Max(bounds.width, bounds.height) * 1.12f };
         }
 
         static string SingleOrDefaultSafe(this IEnumerable<string> values)
