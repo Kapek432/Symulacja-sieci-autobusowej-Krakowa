@@ -817,7 +817,7 @@
     "configs/scenarios/s5-priority-reference.yaml": "64658d00a3c9a39541a48b446c74400ce1f38cec39babb7eb858e3e731e3f84a",
     "configs/sim.yaml": "24a6f7897bde4d2139d3db995074e5797e85eeb038d89e63abcca64ca0533a27",
     "configs/special_days.yaml": "b367cff1d659a8e82a3303c788b9ea1edc4bb57f19bd7812d52d9af33d7286f4",
-    "docs/DZIENNIK.md": "ba51461de60422d7b4574968d30c9f51ef52097ee488362811ec1f520097ad9b",
+    "docs/DZIENNIK.md": "9e68b902672f488b89e111e76a33c9bc22f9ff407dc38a7e1046479bc870d940",
     "docs/PLAN_REALIZACJI.md": "f776745c7854f7356be1249505ed522186525fd782c8567938767f088d9293fa",
     "docs/README.md": "aeb01e1626e8c40a02fd013b926febe7c863693245e87eb640ea075f82fa5edf",
     "docs/audits/M5_DOBOR_LINII.md": "b3a3175ee0628777efe706926ced0aa64254bf2baf6473d99bed4cb093a6a8e4",
@@ -1162,7 +1162,7 @@
     "docs/milestones/M4_walidacja.md": "2051f0fec0306ca68a8c1fbae00d7f1fb9d25806f5894a39207232c61149f8af",
     "docs/milestones/M5_scenariusze.md": "3870a1098554aa636108dfb6f8d5902e40add922ad0a4d9f52657e893faace46",
     "docs/milestones/M6_cala_siec.md": "e147b435b2503b438587ab9c0d1812db3d5656c4ec962611f4aa70cec866527c",
-    "docs/milestones/M7_raport.md": "2352f63e7b26bf5d33b6e5be2ab5def0d96ff80de7abea87c00a7cf042338533",
+    "docs/milestones/M7_raport.md": "c3e6a1a6b5bb39af8bd21be3177d40f9431f5a9bce6020ecf3ec46e9c7c1bd59",
     "docs/milestones/N_siec_krakow.md": "e466f258c2785c87a312498212bbebbfd18457d4142b69caacf0f9414c9c344a",
     "docs/milestones/README.md": "4751687ba5e3a71cea04eb5c6264d90278fc06137f5c4f67eed204ed0185f179",
     "docs/milestones/U_unity_mcp.md": "f970b06f8fad21149b3283d7f5c0bbfd7c1c35e69a7a28690e21c812ec1b7a45",
@@ -1321,7 +1321,10 @@
     "configs/unity/libertow.yaml": "da64831ec755f81fd23f1bca0a4f537fde83faa091586db1e299c617a810bee8",
     "docs/results/LIBERTOW_ROZEZNANIE.md": "b628c06a34cea45c2105bf13a643e9c618a7b944b7ed84b5871e2e27de2dc307",
     "docs/unity/UNITY_LIBERTOW.md": "87f01d9206b7134c76d847650196d90a12b5e8a27f10ef35005a48da3a022fcd",
-    "docs/figures/unity-demo/libertow.png": "a13cdba51e58d8efda3df73f06cdd076682bff87617d8233b579400bf6010b47"
+    "docs/figures/unity-demo/libertow.png": "a13cdba51e58d8efda3df73f06cdd076682bff87617d8233b579400bf6010b47",
+    "docs/results/GORKA_NARODOWA_ROZEZNANIE.md": "4051cb9bdfb5fd6538cc9f8311affdd022cc7b4cc7df3c86fb7001babeee3791",
+    "tools/journeys/compare_gorka_offers.py": "5dba67cee2e7bb111e77bad4dc48641be777496248405a66e31fd1eff21c6abe",
+    "tests/journeys/test_gorka_offers.py": "30a0c64a5e98f569a53e6784416247e9de47971d7f844c5b5e00782ee5681188"
   },
   "data_files": {
     ".chronology-audit-v1.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

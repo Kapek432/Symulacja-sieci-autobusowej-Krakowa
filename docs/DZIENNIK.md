@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-29 - pilotaż oferty dla Górki Narodowej (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj oferty z Górki Narodowej do Parku Wodnego i Czyżyn.
+
+Zrobione:
+- Sprawdzono oba kierunki dojść przy Rondzie Barei i Parku Wodnym. Na rozkładach MPK, Mobilisu i tramwajów z 13-15.11.2026 porównano zgranie wieczornych odjazdów 128 oraz dodatkową linię w dwóch wariantach. [Wyniki i odtworzenie](results/GORKA_NARODOWA_ROZEZNANIE.md).
+
+Decyzje:
+- Zamiast obrotu przy przelotowym Parku Wodnym użyto istniejącej pętli Mistrzejowice. Drugi wariant po Parku Wodnym jedzie do dworca w Czyżynach. W obu przyjęto odjazdy co 30 min i minimum 6 min na obrót.
+
+Sprawdzone:
+- Ukończono 13 824 zapytania. Wieczorem w weekend nowa linia skróciła medianę z Górki Narodowej P+R do Parku Wodnego z 32,7 do 26,2 min. Porównanie kosztu wskazało dwa autobusy dla krótkiego przebiegu i trzy dla wariantu do Czyżyn. Przeszło 95 testów warstwy podróży i kontrole Ruff.
+
+Otwarte / dalej:
+- Sprawdzić efekt przy opóźnieniach i różnych minutach odjazdów. Potwierdzić w terenie wybrane przejścia, kierunki skrętu i dostępność stanowisk.
+
 ## 2026-11-29 - scena i wyniki linii przez Libertów (#107, #106, M7)
 
 **Kto:** Kacper Lipiec
