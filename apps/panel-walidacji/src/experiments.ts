@@ -123,6 +123,50 @@ export const EXPERIMENTS: Experiment[] = [
     ],
   },
   {
+    id: "plaszow", name: "Kraków Płaszów", category: "Propozycje linii",
+    title: "Dowóz do dworca Kraków Płaszów",
+    scope: "13-15 listopada 2026 · Porównanie rozkładów",
+    origin: {
+      text: "Podczas sesji Rady Miasta Krakowa omawiano możliwość uruchomienia nowej linii autobusowej do dworca.",
+      links: [{ title: "Stenogram sesji z 21 stycznia 2026 r., s. 103", url: "https://bip.krakow.pl/plik.php?mode=shw&new=t&wer=0&zid=643816" }],
+    },
+    problem: "Czy autobus pod budynek dworca skróci podróż do centrum lub na lotnisko? Ile dodatkowej pracy wymagałaby taka obsługa?",
+    approach: "Porównaliśmy obecną ofertę, podjazd wybranych kursów 143 i osobny dowóz z Kokotowa. Sprawdziliśmy podróże z czterech miejsc, uwzględniając również dojście lub dojazd do bliższych stacji kolejowych.",
+    conclusion: "Osobny dowóz przyniósł korzyść czasową przy niewielkiej części godzin startu. To za mało, by uzasadnić stałą linię w badanym kształcie. Podjazd 143 warto rozważyć, jeśli priorytetem jest krótsze dojście do pociągu i korzystałoby z niego odpowiednio wielu pasażerów.",
+    method: "Jedna próba to jedna minuta rozpoczęcia podróży między 15:00 a 18:59. Daje to 720 prób na punkt startu i cel w trzy dni. Podane wyniki korzystają z rozkładów, marszu 1,25 m/s i 3 min zapasu na przesiadkę w Płaszowie.",
+    control: "Wariant obsługi dworca",
+    options: [
+      { label: "Podjazd 143", context: "Wykres pokazuje podróże na lotnisko. Dla każdego miejsca startu sprawdziliśmy 720 prób.", comparison: {
+        title: "Próby z dojściem krótszym o co najmniej 100 m",
+        scale: 720,
+        bars: [
+          { label: "Kabel", value: 16 },
+          { label: "Prokocim Rynek", value: 247 },
+          { label: "Bieżanów Szkoła", value: 285 },
+          { label: "Złocieniowa", value: 327 },
+        ],
+      }, facts: [
+        fact("Zmiana godziny dotarcia", "0 min", "We wszystkich porównaniach w głównym wariancie"),
+        fact("Dalsza jazda linią 143", "+4 min", "Dla osób jadących dalej za Dworcową"),
+        fact("Dodatkowa flota", "0 autobusów", "Podjazdy wykorzystują część przerw między kursami"),
+      ] },
+      { label: "Osobny dowóz", context: "Po zgraniu dowozu z SKA1 wynik jest taki sam dla Krakowa Głównego i lotniska. Dla każdego celu i miejsca startu sprawdziliśmy 720 prób.", comparison: {
+        title: "Próby z dotarciem co najmniej minutę wcześniej",
+        scale: 720,
+        bars: [
+          { label: "Kabel", value: 8 },
+          { label: "Prokocim Rynek", value: 0 },
+          { label: "Bieżanów Szkoła", value: 0 },
+          { label: "Złocieniowa", value: 12 },
+        ],
+      }, facts: [
+        fact("Średni zysk ze Złocieniowej", "30 s", "W całym badanym oknie, dla każdego celu"),
+        fact("Zysk przy wcześniejszym pociągu", "30 min", "W 12 próbach ze Złocieniowej dla każdego celu"),
+        fact("Dodatkowa flota", "1 autobus", "Zajęty przez prawie 4 godziny dziennie"),
+      ] },
+    ],
+  },
+  {
     id: "linia-301", name: "Linia 301", category: "Korekty rozkładu",
     title: "Krótsze przerwy między odjazdami 301", scope: testDays,
     origin: { text: "W naszym zestawieniu GPS z pięciu dni roboczych 301 miała najwyższe średnie spóźnienie. To skłoniło nas do sprawdzenia przerw między kursami." },

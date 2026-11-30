@@ -31,6 +31,78 @@ Zasady:
 
 ---
 
+## 2026-11-30 - porównanie dowozu do Płaszowa w panelu (#107)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) pokaż dowóz do Płaszowa w panelu eksperymentów.
+
+Zrobione:
+- Dodano kartę dworca Kraków Płaszów, dwa przełączane warianty, źródło pomysłu i wniosek dla organizatora. Zaktualizowano opis zakładki w instrukcji i sprawozdaniu.
+
+Decyzje:
+- Pokazano osobno skrócenie dojścia i skrócenie całej podróży. Słupki odnoszą się do 720 prób na miejsce startu i cel. Przy każdym wariancie podano wpływ na wykorzystanie autobusów.
+
+Sprawdzone:
+- Przeszło 13 testów panelu. Sprawdzono oba warianty w przeglądarce, zgodność wartości z CSV, kompilację aplikacji i sprawozdania oraz publiczny manifest.
+
+Otwarte / dalej:
+- Weryfikacja dojść i popytu przed ewentualną zmianą trasy.
+
+## 2026-11-30 - dojazd do centrum i na lotnisko przez Płaszów (#107, #106)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) oceń dowóz do Płaszowa na szerszych relacjach.
+
+Zrobione:
+- Rozszerzono porównanie o Prokocim Rynek, Bieżanów Szkołę i Złocieniową. Dodano bliższe stacje, kolej do centrum i na lotnisko oraz drugą minutę odjazdu dowozu. Wyniki i decyzję organizatora dopisano do sprawozdania. [Metoda i odtworzenie](results/PLASZOW_ROZEZNANIE.md#podróże-do-krakowa-głównego-i-na-lotnisko).
+
+Decyzje:
+- Oceniono aktualną sieć i dwa warianty po istniejących ulicach. Porównanie obejmuje wszystkie minuty startu w badanym oknie, także te, przy których dodatkowa oferta nie pomaga. Czas podróży i długość dojścia oceniono osobno.
+
+Sprawdzone:
+- Przeliczono rozkłady z 13-15 listopada 2026 r. dla dwóch celów, dwóch założonych peronów w Płaszowie i wariantów wolniejszego marszu oraz dłuższego zapasu. Zachowano wynik pierwszego pilotażu z Kabla.
+
+Otwarte / dalej:
+- Przed wdrożeniem potwierdzić dojścia bez schodów, zmierzyć czas podjazdu i ustalić popyt. Przyszła zabudowa wymaga odrębnej oceny.
+
+## 2026-11-30 - pilotaż przesiadki na SKA1 w Krakowie Płaszowie (#107)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj podjazd 143 i osobny dowóz do SKA1.
+
+Zrobione:
+- Potwierdzono pętlę przy dworcu w wykazie miejskim i w materiałach przewoźnika. Oszacowano dojścia do peronów po OSM i porównano bazę, podjazd wybranych kursów 143 oraz osobny dowóz z Kokotowa. [Metoda, wyniki i polecenie](results/PLASZOW_ROZEZNANIE.md#pilotaż-planowy-z-kabla).
+
+Decyzje:
+- Pierwszy etap ograniczono do dojścia z Kabla i przesiadki na SKA1 w Płaszowie. Oferta bazowa obejmuje też tramwaje i marsz bezpośrednio na peron. Założenia o zapasie czasu sprawdzono w trzech wersjach.
+
+Sprawdzone:
+- Rozkład z 13-15 listopada 2026 r., dwa kierunki SKA1 i dwa założone perony. Sprawdzono czas postoju przed kolejnym kursem 143 oraz możliwość ułożenia czterech cykli osobnego autobusu w zadanym takcie.
+
+Otwarte / dalej:
+- Szersze relacje, inne stacje wejścia do SKA1 i dojście bez schodów. Zmierzony ruch na ulicy Dworcowej oraz dostępność pętli dla stałych kursów pozostają do potwierdzenia.
+
+## 2026-11-30 - rozeznanie dowozu do dworca Kraków Płaszów (#107)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) rozpoznaj warianty dowozu do dworca Kraków Płaszów.
+
+Zrobione:
+- Sprawdzono stenogram, status i rysunek ZPI oraz postulaty dzielnicy. Zebrano podstawę do oceny przesiadek na SKA1. [Rozeznanie](results/PLASZOW_ROZEZNANIE.md).
+
+Decyzje:
+- Zacząć od wariantu podjazdu 143, bo linia już obsługuje Dworcową i Kabel. Do porównania włączyć tramwaje na Estakadzie i policzyć koszt dodatkowego przejazdu dla osób jadących dalej.
+
+Sprawdzone:
+- Przebieg 143 i liczba postojów na Dworcowej w archiwach GTFS Mobilisu z 12 i 14 listopada. Porównano planową obsługę z rozkładami MPK i tramwajów z 13-15 listopada.
+
+Otwarte / dalej:
+- Sprawdzić dojście na perony, przejazd przy dworcu oraz możliwość postoju i obrotu przed zbudowaniem wariantów rozkładu.
+
 ## 2026-11-30 - odnośniki w zakładce Eksperymenty (M7)
 
 **Kto:** Kacper Lipiec
