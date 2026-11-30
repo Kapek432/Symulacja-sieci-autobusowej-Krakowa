@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - rozeznanie dowozu do dworca Kraków Płaszów (#107)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) rozpoznaj warianty dowozu do dworca Kraków Płaszów.
+
+Zrobione:
+- Sprawdzono stenogram, status i rysunek ZPI oraz postulaty dzielnicy. Zebrano podstawę do oceny przesiadek na SKA1. [Rozeznanie](results/PLASZOW_ROZEZNANIE.md).
+
+Decyzje:
+- Zacząć od wariantu podjazdu 143, bo linia już obsługuje Dworcową i Kabel. Do porównania włączyć tramwaje na Estakadzie i policzyć koszt dodatkowego przejazdu dla osób jadących dalej.
+
+Sprawdzone:
+- Przebieg 143 i liczba postojów na Dworcowej w archiwach GTFS Mobilisu z 12 i 14 listopada. Porównano planową obsługę z rozkładami MPK i tramwajów z 13-15 listopada.
+
+Otwarte / dalej:
+- Sprawdzić dojście na perony, przejazd przy dworcu oraz możliwość postoju i obrotu przed zbudowaniem wariantów rozkładu.
+
 ## 2026-11-30 - odnośniki w zakładce Eksperymenty (M7)
 
 **Kto:** Kacper Lipiec

@@ -34,6 +34,8 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Sprawdzono dojścia i porównano planowe warianty Górka Narodowa - Park Wodny - Czyżyny, w tym zgranie przesiadki i koszt wydłużenia trasy (#107). [Pilotaż i wnioski](../results/GORKA_NARODOWA_ROZEZNANIE.md).
 - [x] Porównano wpływ opóźnień na czasy podróży i przesiadki przy Rondzie Barei. Sprawdzono dwie wersje parametrów DES dla nowej linii (#107). [Wyniki symulacji](../results/GORKA_NARODOWA_ROZEZNANIE.md#porównanie-po-uwzględnieniu-opóźnień-w-des).
 - [x] Sprawdzono wpływ minut odjazdów na podróże z Górki Narodowej. Dodano mapę, wykres i wnioski o użyciu dwóch lub trzech autobusów do [sprawozdania](../raport/main.pdf) (#107, #106).
+- [x] Sprawdzono źródło pomysłu dowozu do Krakowa Płaszowa i ofertę w zamrożonych rozkładach. Wybrano 143 do pierwszego porównania (#107). [Rozeznanie](../results/PLASZOW_ROZEZNANIE.md).
+- [ ] Zweryfikować dojścia do peronów i możliwość podjazdu autobusu. Porównać wybrane kursy 143 z osobnym dowozem (#107).
 - [x] Porównano trzy pomysły na eksperyment operacyjny i wykonano pilotaż przesunięcia istniejącego zapasu na 301. Wyniki i wniosek dla organizatora dodano do [sprawozdania](../raport/main.pdf). [Protokół i wyniki regularności przy tej samej flocie](../results/REGULARNOSC_301.md) (#108, #37, #106).
 - [x] Opisano panel walidacji w rozdziale „Realizacja praktyczna” (#110). Dodano sposób interpretacji i agregacji wyników, mapę trasy, dwa zrzuty oraz odnośnik do instrukcji.
 - [x] Dodano zakładkę Eksperymenty z sześcioma przypadkami, źródłami pomysłów oraz dwoma zrzutami w [sprawozdaniu](../raport/main.pdf). [Uruchomienie i przykładowy pokaz](../../apps/panel-walidacji/README.md#eksperymenty).
