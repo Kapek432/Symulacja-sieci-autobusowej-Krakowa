@@ -8,7 +8,7 @@ Czy podjazd autobusu bliżej wejścia na stację wystarczająco skraca dojście 
 
 Wcześniejszy postulat Rady Dzielnicy XIII wskazuje trzy rejony dla przystanków: skrzyżowanie Wielickiej i Malborskiej przy Kablu, wnętrze nowej zabudowy oraz ul. Prokocimską pod estakadą. Postulat obejmuje też nową ulicę między Malborską a Prokocimską. Są to wskazania do koncepcji. W lutym 2026 r. dzielnica ponowiła postulaty poprawy dojść, rozbudowy węzła Kabel i zwiększenia oferty komunikacji miejskiej. [Postulaty dzielnicy, pkt 5](https://bip.krakow.pl/plik.php?mode=shw&new=t&wer=0&zid=501385) · [Załącznik do uchwały XXIX/468/2026](https://www.bip.krakow.pl/plik.php?mode=shw&new=t&wer=0&zid=653470)
 
-Plac Braci Dudzińskich, gdzie stoi budynek stacji, jest objęty osobnym planem. W uzasadnieniu tego projektu przewidziano rewitalizację części placu na park miejski. Dlatego lokalizację stanowiska autobusowego, jego dostęp drogowy i miejsce postoju na końcu ewentualnej linii trzeba potwierdzić oddzielnie. [Adres stacji w wykazie PKP](https://pkp.pl/pl/nieruchomosci-menu/?option=com_nieruchomosci&show=25582) · [Uzasadnienie projektu „Rejon Placu Braci Dudzińskich”](https://www.bip.krakow.pl/plik.php?mode=shw&new=t&wer=0&zid=702500)
+Przed budynkiem stacji działa pętla Dworzec Płaszów 01. Jest w miejskim wykazie przystanków oraz w wykazie miejsc zatrzymywania autobusów zastępczych Kolei Śląskich. Na mapie drogę do niej widać od ul. Dworcowej, a pętla jest jednokierunkowa. Przy stałej obsłudze należy potwierdzić skręty, czasy przejazdu i dostępność stanowiska. Osobny projekt zagospodarowania przewiduje zamianę części placu w park. [Wykaz przystanków, poz. 301](https://www.bip.krakow.pl/_inc/rada/uchwaly/show_pdf.php?id=145678#page=11) · [Przystanki autobusów zastępczych](https://www.kolejeslaskie.pl/rozklad_jazdy/zastepcza-komunikacja-autobusowa/) · [Projekt dla placu Braci Dudzińskich](https://www.bip.krakow.pl/plik.php?mode=shw&new=t&wer=0&zid=702500)
 
 ## Oferta w zamrożonych rozkładach
 
@@ -24,4 +24,39 @@ Użyte wersje rozkładów to te same archiwa co w [analizie Górki Narodowej](GO
 2. **Podjazd wybranych kursów 143 bliżej wejścia na stację.** Zacząć od wariantu po istniejących ulicach. Zweryfikować przejazd w obu kierunkach, zachowanie obsługi słupków oraz wpływ na pasażerów jadących dalej i na czasy między kursami w obiegach.
 3. **Osobny dowóz jako wariant porównawczy.** Ten sam cel i wspólny zestaw badanych podróży. Przy podobnym czasie pracy autobusu zachować zwykłą 143, a dodatkowe odjazdy zgrać z pociągami w wybranych oknach. Przebieg zależy od potwierdzenia stanowiska do postoju i miejsca obrotu. Ewentualną linię przez przyszłe ulice policzyć osobno jako scenariusz z nową infrastrukturą.
 
-Pierwsza ocena opiera się na rozkładzie. Mierzymy czas całej podróży, czas dojścia na peron, odsetek osiągalnych przesiadek na wybrane pociągi, czas stracony przez pasażerów jadących 143 dalej oraz pojazdogodziny i liczbę autobusów. Wrażliwość na dodatkowe minuty jazdy i dłuższe dojście można sprawdzić na tych samych odjazdach kolejowych. Linia 143 jest w rozkładzie Mobilisu. Jej opóźnienia wymagają odrębnego źródła danych lub jawnych założeń w scenariuszu. Potwierdzenie geometrii, stanowisk i peronów jest potrzebne przed wyliczeniem przewagi konkretnej oferty.
+## Pilotaż planowy z Kabla
+
+W pierwszym pilotażu badaliśmy podróż od słupka Kabel 04 do SKA1 w Płaszowie. Pasażer może pójść na peron pieszo albo skorzystać z bezpośredniego autobusu lub tramwaju z jednego z czterech słupków na Kablu. Wybiera drogę dającą najwcześniejsze dotarcie na peron. Jedna próba to rozpoczęcie podróży o konkretnej minucie, od 15:00 do 18:59. Uwzględniono po 240 takich chwil dla każdej doby, kierunku SKA1 i założonego peronu. Porównanie dotyczy przesiadki w Płaszowie. Alternatywy z inną stacją kolejową oraz podróże z dalszych części trasy wymagają osobnego porównania.
+
+### Dojścia
+
+Oszacowano długości tras od słupków do punktów wejścia na perony 2 i 3. Wyznaczono je po połączonych chodnikach, przejściach, schodach i tunelu, na podstawie wycinka OSM pobranego 30 listopada. Prędkość marszu przyjęto na poziomie 1,25 m/s. Dodatkowy zapas na dojście do pociągu wynosił 3 min w głównym wariancie oraz 1 i 5 min w sprawdzeniu wrażliwości. Rozkład przewoźnika nie przypisuje peronów w użytej tabeli, więc oba wejścia są osobnymi założeniami dla każdego kierunku. Podane dystanse wymagają weryfikacji na miejscu, szczególnie dla pasażerów korzystających z wind i przejść przez jezdnię. [Mapa OSM](https://www.openstreetmap.org/?mlat=50.0348&mlon=19.9736#map=17/50.0348/19.9736) · [Modernizacja i dojścia według PKP PLK](https://www.plk-sa.pl/o-spolce/biuro-prasowe/informacje-prasowe/szczegoly/stacja-krakow-plaszow-zmienia-sie-dla-podroznych-4073)
+
+| Miejsce wysiadania | Do peronu 2 [m] | Do peronu 3 [m] |
+| --- | ---: | ---: |
+| Dworcowa 04, autobus 143 w stronę Podgórza SKA | 503 | 521 |
+| Dworzec Płaszów 01, pętla | 192 | 210 |
+| Dworzec Płaszów Estakada 01 | 226 | 243 |
+| Dworzec Płaszów Estakada 02 | 163 | 153 |
+
+Względem słupka Dworcowa 04 podjazd pod budynek stacji skraca marsz o 311 m. Względem Estakady różnica zależy od kierunku tramwaju i peronu. Przejazd do pętli od skrzyżowania z Wielicką i z powrotem to około 0,8 km po istniejących odcinkach, w tym około 260 m na samej pętli. W głównym wariancie przyjęliśmy dodatkowe 4 min jazdy i obsługi, z przyjazdem na pętlę po 2 min od odjazdu z Dworcowej 04. W analizie wrażliwości sprawdziliśmy 3 i 5 min, z zachowaniem tej samej proporcji. Czasy przejazdu są założeniami.
+
+### Oferta i wyniki
+
+- **Podjazd 143.** Wybrane kursy w stronę Podgórza SKA zachowują postój na Dworcowej 04 i po podjeździe wracają na trasę. Zmianę dopuszczamy, gdy rozkład pozostawia po niej co najmniej 6 min postoju przed następnym kursem tego samego obiegu na tym samym słupku. To założenie pozwoliło zmienić 16 kursów w piątek i po 6 w sobotę i niedzielę. Przy wydłużeniu o 4 min wykorzystujemy 64 min istniejących przerw w piątek i po 24 min w weekend. Pasażer, który zostaje w autobusie po Dworcowej, jedzie o 4 min dłużej.
+- **Osobny dowóz z Kokotowa.** Jeden dodatkowy autobus w każdej dobie wykonuje cztery pary kursów, z odjazdami z Kokotowa o 14:45, 15:45, 16:45 i 17:45. Korzysta z przebiegu 143 przez Kabel, a przy dworcu dojeżdża na pętlę. Godzinny obieg mieści się przy 21-22 min do dworca, 23-25 min w powrocie i minimum 6 min przerwy na każdej pętli. Minuty odjazdu dobrano pod SKA1 w stronę Wieliczki. Liczba autobusów opisuje zaplanowane cykle, a czas zajęcia wynosi 3 godz. 53 min w piątek i 3 godz. 50 min w weekend w granicach pierwszego odjazdu i ostatniego przyjazdu. Ujęto przejazdy i postoje na pętlach. Dojazd z zajezdni jest poza tym oszacowaniem.
+
+Przy podjeździe 143 trwającym 4 min średnie skrócenie czasu od Kabla do peronu wyniosło 3,5-3,6 s w piątek i 11,4 s w weekend. Przy zapasie 3 min nikt z badanych chwil rozpoczęcia podróży nie zdążył na wcześniejszy pociąg dzięki podjazdowi. Przy zapasie 1 lub 5 min taka korzyść wystąpiła w wybranych kombinacjach, w najwyżej 16 z 240 prób dla ustalonego dnia, kierunku i peronu. Osobny dowóz przy zapasie 3 min pozwolił zdążyć na wcześniejszy pociąg do Wieliczki w 4 z 240 prób w każdej dobie weekendowej. W piątek i w stronę lotniska w tym wariancie moment pierwszego dostępnego odjazdu SKA1 pozostał taki sam.
+
+Z punktu widzenia organizatora podjazd 143 ma wartość przede wszystkim tam, gdzie liczy się krótsze dojście po wysiadce. Przy Kablu istniejący tramwaj często prowadzi równie szybko do stacji. W badanym popołudniowym oknie korzyść z osobnego autobusu pojawiła się przy niewielkiej części minut rozpoczęcia podróży, choć oferta zajęła dodatkowy pojazd przez niemal cztery godziny. Wynik nie uzasadnia uruchomienia tej oferty wyłącznie dla badanej relacji. Do oceny szerszej linii przydałoby się porównać dojścia z dalszych punktów na jej trasie i sprawdzić, ilu podróżnym pomogłaby krótsza droga z bagażem lub bez schodów. Linia 143 jest w rozkładzie Mobilisu, więc analiza jej rzeczywistych opóźnień wymaga osobnych danych.
+
+### Odtworzenie pilotażu
+
+Skrypt korzysta z rozkładów GTFS wymienionych wyżej, wpisanych do niego odjazdów SKA1 i oszacowanych długości dojść. W CSV zapisuje wynik oddzielnie dla każdej doby, wariantu, kierunku, założonego peronu i zapasu. Do odtworzenia oszacowań marszu wykorzystano [wycinek OSM](https://api.openstreetmap.org/api/0.6/map?bbox=19.966,50.026,19.982,50.038) (`SHA-256 1b6541ac6bfa76a38c1408df1d6bc3757fdcf23421b5af5c6866ca23428794a2`). Dane mapy pod tym adresem zmieniają się w czasie. Punkty dojścia na perony w pomiarze odpowiadają węzłom OSM `1588783203` i `1588783241`, a punkt wysiadki na pętli to `918183050`.
+
+```bash
+uv run python -m tools.journeys.compare_plaszow_access \
+  --bus data/processed/final-v1-extended-test/raw-inputs/static/GTFS_KRK_A_20261113_122531.zip \
+  --inputs data/processed/scenarios/gorka-narodowa-rozeznanie \
+  --output data/processed/scenarios/plaszow-pilot/porownanie.csv
+```

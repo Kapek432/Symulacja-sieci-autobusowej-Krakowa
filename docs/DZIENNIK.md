@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - pilotaż przesiadki na SKA1 w Krakowie Płaszowie (#107)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj podjazd 143 i osobny dowóz do SKA1.
+
+Zrobione:
+- Potwierdzono pętlę przy dworcu w wykazie miejskim i w materiałach przewoźnika. Oszacowano dojścia do peronów po OSM i porównano bazę, podjazd wybranych kursów 143 oraz osobny dowóz z Kokotowa. [Metoda, wyniki i polecenie](results/PLASZOW_ROZEZNANIE.md#pilotaż-planowy-z-kabla).
+
+Decyzje:
+- Pierwszy etap ograniczono do dojścia z Kabla i przesiadki na SKA1 w Płaszowie. Oferta bazowa obejmuje też tramwaje i marsz bezpośrednio na peron. Założenia o zapasie czasu sprawdzono w trzech wersjach.
+
+Sprawdzone:
+- Rozkład z 13-15 listopada 2026 r., dwa kierunki SKA1 i dwa założone perony. Sprawdzono czas postoju przed kolejnym kursem 143 oraz możliwość ułożenia czterech cykli osobnego autobusu w zadanym takcie.
+
+Otwarte / dalej:
+- Szersze relacje, inne stacje wejścia do SKA1 i dojście bez schodów. Zmierzony ruch na ulicy Dworcowej oraz dostępność pętli dla stałych kursów pozostają do potwierdzenia.
+
 ## 2026-11-30 - rozeznanie dowozu do dworca Kraków Płaszów (#107)
 
 **Kto:** Kacper Lipiec
