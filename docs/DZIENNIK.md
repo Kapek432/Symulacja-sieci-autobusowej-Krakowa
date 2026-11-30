@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - porównanie dowozu do Płaszowa w panelu (#107)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) pokaż dowóz do Płaszowa w panelu eksperymentów.
+
+Zrobione:
+- Dodano kartę dworca Kraków Płaszów, dwa przełączane warianty, źródło pomysłu i wniosek dla organizatora. Zaktualizowano opis zakładki w instrukcji i sprawozdaniu.
+
+Decyzje:
+- Pokazano osobno skrócenie dojścia i skrócenie całej podróży. Słupki odnoszą się do 720 prób na miejsce startu i cel. Przy każdym wariancie podano wpływ na wykorzystanie autobusów.
+
+Sprawdzone:
+- Przeszło 13 testów panelu. Sprawdzono oba warianty w przeglądarce, zgodność wartości z CSV, kompilację aplikacji i sprawozdania oraz publiczny manifest.
+
+Otwarte / dalej:
+- Weryfikacja dojść i popytu przed ewentualną zmianą trasy.
+
 ## 2026-11-30 - dojazd do centrum i na lotnisko przez Płaszów (#107, #106)
 
 **Kto:** Kacper Lipiec

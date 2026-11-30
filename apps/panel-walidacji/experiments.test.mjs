@@ -8,12 +8,22 @@ test("bezpośrednie adresy wybierają eksperyment i zachowują widok walidacji",
   assert.equal(experimentFromHash("#walidacja"), null);
   assert.equal(experimentFromHash("#eksperymenty"), EXPERIMENTS[0]);
   assert.equal(experimentFromHash("#eksperymenty/brak"), EXPERIMENTS[0]);
-  assert.equal(new Set(EXPERIMENTS.map(({ id }) => id)).size, 6);
+  assert.equal(new Set(EXPERIMENTS.map(({ id }) => id)).size, 7);
   for (const experiment of EXPERIMENTS) {
     assert.equal(experimentFromHash(`#eksperymenty/${experiment.id}`), experiment);
     assert.ok(experiment.options[experiment.initial ?? 0]);
     assert.ok(experiment.options.every(({ facts }) => facts.length > 0));
   }
+});
+
+test("Płaszów pokazuje osobno podjazd 143 i dodatkowy dowóz", () => {
+  const experiment = experimentFromHash("#eksperymenty/plaszow");
+  assert.equal(experiment.id, "plaszow");
+  assert.deepEqual(experiment.options.map(({ label }) => label), ["Podjazd 143", "Osobny dowóz"]);
+  assert.equal(experiment.options[0].comparison.scale, 720);
+  assert.equal(experiment.options[0].comparison.bars.find(({ label }) => label === "Złocieniowa").value, 327);
+  assert.equal(experiment.options[1].comparison.scale, 720);
+  assert.equal(experiment.options[1].comparison.bars.find(({ label }) => label === "Złocieniowa").value, 12);
 });
 
 test("przełącznik dawki pokazuje wyniki wszystkich sześciu lokalizacji z podsumowania", () => {
