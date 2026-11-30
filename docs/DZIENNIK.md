@@ -31,6 +31,42 @@ Zasady:
 
 ---
 
+## 2026-11-30 - wynik pilotażu 301 w sprawozdaniu (#108, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj do sprawozdania wyniki korekty rozkładu 301.
+
+Zrobione:
+- Wpisano metodę i wyniki przesunięcia zapasu do sprawozdania. Uzupełniono podsumowanie o weekendowe odjazdy z Niepołomic i przebudowano PDF.
+
+Decyzje:
+- Podano osobno zmianę najdłuższego odstępu i średniego oczekiwania, bo w dni robocze z Niepołomic zmieniały się w przeciwnych kierunkach.
+
+Sprawdzone:
+- Porównano liczby z [wynikami pilotażu](results/REGULARNOSC_301.md) i skontrolowano skład zmienionych stron PDF.
+
+Otwarte / dalej:
+- Sprawdzić wymagane przerwy kierowców i wpływ korekt na przesiadki przed wdrożeniem.
+
+## 2026-11-30 - regularność odjazdów 301 przy tej samej flocie (#108, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) sprawdź regularność linii 301 przy stałej flocie.
+
+Zrobione:
+- Porównano trzy pomysły na eksperymenty operacyjne. Dla 301 sprawdzono korekty godzin odjazdu do 2 i 5 min na dziesięciu zwykłych dobach TEST. [Protokół i wyniki](results/REGULARNOSC_301.md).
+
+Decyzje:
+- Zachowano początek i koniec pracy każdego pojazdu. Korekty wybrano na rozkładzie, a DES z tymi samymi losowaniami posłużył do oceny oczekiwania i długich odstępów.
+
+Sprawdzone:
+- 300 przebiegów wariantów i zgodność trajektorii w obiegach bez korekty. Przeszło 16 testów walidacyjnych.
+
+Otwarte / dalej:
+- Ustalić z organizatorem, czy priorytetem jest ograniczenie najdłuższych odstępów, i potwierdzić wymagane przerwy w pracy kierowców.
+
 ## 2026-11-29 - godziny odjazdu nowej linii z Górki Narodowej i sprawozdanie (#107, #106, M7)
 
 **Kto:** Kacper Lipiec
