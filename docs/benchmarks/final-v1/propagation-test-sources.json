@@ -15,10 +15,10 @@
     "2026-11-18": "0212ba9a20cd03297984fc678999c1eafec3ecbf0c966ec6492e90a6ce26ae1e",
     "2026-11-19": "08abdee58a0ef23e4f5bbb245b4448e86b91069e15eb0d8abd5e1a9923580fd1"
   },
-  "publisher_sha256": "d300224800c90300163a5f11d634be5f9716dabf993d5624a274f81ce87d5182",
+  "publisher_sha256": "5ee93568849ffcb15fe782d9e123cd55d31d72aa8da16429fcc51295990cc133",
   "files": {
-    "docs/results/FINAL_PROPAGACJA_TEST.md": "b64b9caaf0b3aff1b71381f8447ec2dd331876d46c5ba49154f1fc5858183aef",
-    "docs/figures/final-v1/gps-propagation-test.png": "1331e13488dd13eb580c2a225b65d4d685026033406df0275279223061c4d1ba",
+    "docs/results/FINAL_PROPAGACJA_TEST.md": "901c0dab5a0556a2e5cb3339a59e7eaeb4c586a29f5138dd91bccedc05975c77",
+    "docs/figures/final-v1/gps-propagation-test.png": "0b68b7bd2e04dd9ed57c415f4c0bb6246b1f7a8e38c4ab795ead1fd910345831",
     "docs/benchmarks/final-v1/propagation-test-daily.csv": "33b4599a821d975c696065a592a3a2801101d2ed0dae50a149442e30a03c5df3",
     "docs/benchmarks/final-v1/propagation-test-audit.csv": "abef83c000b8360e446046e416895497d40919f026004b7cafc5ce35ca3ccdec",
     "docs/benchmarks/final-v1/propagation-test-summary.csv": "a3ff69ecb6dd1bd261d643c9044df9341461c649327c1956c26a435f42960f4e",

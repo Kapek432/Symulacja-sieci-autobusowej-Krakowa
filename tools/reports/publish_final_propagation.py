@@ -245,14 +245,14 @@ def publish(source):
     }
     for name, table in tables.items():
         table.to_csv(out / ("propagation-test-" + name + ".csv"), index=False)
-    main = summary.loc[
-        summary.group.eq("ordinary") & summary.mode_name.eq("same_vehicle")
-    ]
+    ordinary = summary.loc[summary.group.eq("ordinary")]
+    main = ordinary.loc[ordinary.mode_name.eq("same_vehicle")]
+    chart = ordinary.loc[ordinary.mode_name.eq("chronological_vehicle")]
     fig, axes = plt.subplots(1, 2, figsize=(11, 5), layout="constrained", sharey=True)
     for ax, scope, title in zip(
-        axes, SCOPES, ["Wszystkie linie", "Bez 704 po obu stronach pary"], strict=True
+        axes, SCOPES, ["Wszystkie linie", "Bez par z linią 704"], strict=True
     ):
-        frame = main.loc[main.scope.eq(scope)]
+        frame = chart.loc[chart.scope.eq(scope)]
         rates = frame.pivot(
             index="end_delay_bin_min", columns="reserve_bin_min", values="percent"
         ).reindex(index=DELAYS, columns=RESERVES)
@@ -289,7 +289,8 @@ def publish(source):
         )
     axes[0].set_ylabel("Opóźnienie poprzedniego przyjazdu [min]")
     fig.suptitle(
-        "Odjazd kolejnego kursu co najmniej 2 min po planie\nGPS, zwykłe doby TEST, ten sam pojazd"
+        "Odjazd kolejnego kursu co najmniej 2 min po planie\n"
+        "GPS, zwykłe doby TEST po kontroli kolejności zdarzeń"
     )
     fig.colorbar(scale, ax=axes, label="Odsetek odjazdów [%]", shrink=0.8)
     figure = ROOT / "docs/figures/final-v1/gps-propagation-test.png"
@@ -390,7 +391,7 @@ W zwykłych dobach TEST znaleźliśmy {int(totals["planned_endpoints"])} par z o
 
 ## Odsetki według przerwy i spóźnienia
 
-Wykres i pierwsza tabela zachowują definicję porównywalną z CALIB. Ta próba zawiera {reversed_ordinary} par z niespójną chronologią końców; ich audyt i osobne przeliczenie przedstawiamy niżej.
+Wykres pokazuje pary dla tego samego pojazdu, w których odjazd następnego kursu nie wypada przed przyjazdem poprzedniego. Pierwsza tabela zachowuje definicję porównywalną z CALIB i obejmuje także {reversed_ordinary} par z niespójną chronologią. Obie próby zestawiamy w sekcji o kontroli chronologii.
 
 ![Odsetki i liczebności par GPS w zwykłych dobach TEST](../figures/final-v1/gps-propagation-test.png)
 

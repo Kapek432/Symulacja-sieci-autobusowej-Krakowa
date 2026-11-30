@@ -10,7 +10,7 @@ W zwykłych dobach TEST znaleźliśmy 45531 par z oboma dobrymi końcami; 45392 
 
 ## Odsetki według przerwy i spóźnienia
 
-Wykres i pierwsza tabela zachowują definicję porównywalną z CALIB. Ta próba zawiera 238 par z niespójną chronologią końców; ich audyt i osobne przeliczenie przedstawiamy niżej.
+Wykres pokazuje pary dla tego samego pojazdu, w których odjazd następnego kursu nie wypada przed przyjazdem poprzedniego. Pierwsza tabela zachowuje definicję porównywalną z CALIB i obejmuje także 238 par z niespójną chronologią. Obie próby zestawiamy w sekcji o kontroli chronologii.
 
 ![Odsetki i liczebności par GPS w zwykłych dobach TEST](../figures/final-v1/gps-propagation-test.png)
 
