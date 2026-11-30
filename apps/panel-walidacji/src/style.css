@@ -143,6 +143,8 @@ summary { cursor: pointer; color: var(--agh-green); font-weight: 650; width: fit
 .experiment-picker { display: none; }
 .experiment-title { margin-bottom: 4px; line-height: 1.12; letter-spacing: -.038em; font-size: clamp(1.55rem, 3vw, 2.45rem); text-wrap: balance; }
 .experiment-scope { color: var(--muted); margin-bottom: 16px; }
+.experiment-origin ul { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 0; margin: 4px 0 0; list-style: none; font-size: .87rem; }
+.experiment-origin a { color: var(--agh-green); font-weight: 650; }
 .experiment-story { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 20px; }
 .experiment-copy { display: grid; gap: 14px; align-content: start; }
 .experiment-detail h3 { font-size: 1rem; margin: 0 0 4px; }

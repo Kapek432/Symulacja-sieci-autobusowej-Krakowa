@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - źródła pomysłów w zakładce Eksperymenty (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) pokaż źródła pomysłów w panelu eksperymentów.
+
+Zrobione:
+- Dodano źródła wszystkich sześciu pomysłów, w tym uchwałę dla Górki Narodowej i petycję wraz z odpowiedzią miasta dla Libertowa. Połączenie AGH z Areną opisano jako pomysł zespołu. Odświeżono zrzuty i opis panelu w sprawozdaniu.
+
+Decyzje:
+- Źródło jest widoczne obok opisu problemu, w stylu pozostałych sekcji. Dokumenty można otworzyć bez rozwijania metody.
+
+Sprawdzone:
+- 12 testów panelu i kompilacja produkcyjna. W Chrome sprawdzono sześć źródeł oraz układy na komputerze i telefonie. Trzy odnośniki BIP zwróciły odpowiedź HTTP 200.
+
+Otwarte / dalej:
+- Przegląd PR #115.
+
 ## 2026-11-30 - zakładka Eksperymenty w panelu i sprawozdaniu (M7)
 
 **Kto:** Kacper Lipiec

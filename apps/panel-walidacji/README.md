@@ -22,7 +22,7 @@ Po wybraniu linii mapa pojawia się pod wynikami. Przyciski nad mapą pokazują 
 
 ## Eksperymenty
 
-W zakładce **Eksperymenty** są trzy propozycje nowych linii, korekty rozkładu 301 oraz dwa scenariusze reakcji na zakłócenia. Każdy przypadek przedstawia problem, porównane rozwiązania, najważniejsze wyniki i wniosek dla organizatora. W zależności od eksperymentu można zmienić np. kierunek podróży, takt nowej linii, długość zakłócenia lub czas reakcji rezerwy.
+W zakładce **Eksperymenty** są trzy propozycje nowych linii, korekty rozkładu 301 oraz dwa scenariusze reakcji na zakłócenia. Każdy przypadek pokazuje, skąd wziął się pomysł, jaki problem badaliśmy i co wynika z porównania. Przy Górce Narodowej i Libertowie można przejść do dokumentów w BIP. Połączenie AGH z Areną jest pomysłem własnym zespołu. W zależności od eksperymentu można zmienić m.in. kierunek podróży, takt nowej linii, długość zakłócenia lub czas reakcji rezerwy.
 
 Na pokaz możesz otworzyć bezpośrednio [Górkę Narodową](http://localhost:5180/#eksperymenty/gorka-narodowa) albo [linię 301](http://localhost:5180/#eksperymenty/linia-301). Opisy, mapy i zapisane wyniki działają lokalnie po instalacji zależności. Rozwijana sekcja **Metoda i źródła** pokazuje założenia oraz prowadzi do pełnej analizy w repozytorium.
 

@@ -34,3 +34,16 @@ test("przełącznik dawki pokazuje wyniki wszystkich sześciu lokalizacji z pods
     }
   }
 });
+
+test("każdy przypadek pokazuje pochodzenie pomysłu, a Arena jest propozycją zespołu", () => {
+  assert.ok(EXPERIMENTS.every(({ origin }) => origin.text.trim()));
+  assert.match(experimentFromHash("#eksperymenty/arena").origin.text, /Pomysł własny zespołu/);
+  assert.match(experimentFromHash("#eksperymenty/gorka-narodowa").origin.links[0].title, /76\/Z\/2024/);
+  assert.match(experimentFromHash("#eksperymenty/libertow").origin.links[0].title, /85\/2026/);
+  for (const { origin } of EXPERIMENTS) {
+    for (const { url } of origin.links ?? []) {
+      if (url.startsWith("#")) assert.ok(EXPERIMENTS.some(({ id }) => url === `#eksperymenty/${id}`));
+      else assert.equal(new URL(url).protocol, "https:");
+    }
+  }
+});

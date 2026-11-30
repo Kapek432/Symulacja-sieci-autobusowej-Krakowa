@@ -2,10 +2,9 @@ import { useState } from "react";
 import gorkaMap from "../../../docs/figures/gorka-narodowa/gorka-trasy.png";
 import arenaMap from "../../../docs/figures/s6/wybrana-trasa.png";
 import libertowMap from "../../../docs/figures/unity-demo/libertow.png";
-import { EXPERIMENTS } from "./experiments";
+import { EXPERIMENTS, repository } from "./experiments";
 import type { Comparison, Experiment } from "./experiments";
 
-const repository = "https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/blob/main/";
 const categories = [...new Set(EXPERIMENTS.map((experiment) => experiment.category))];
 const number = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 1 });
 const images = {
@@ -53,6 +52,19 @@ function ExperimentDetail({ experiment }: { experiment: Experiment }) {
           <section>
             <h3>Problem</h3>
             <p>{experiment.problem}</p>
+          </section>
+          <section className="experiment-origin">
+            <h3>Źródło pomysłu</h3>
+            <p>{experiment.origin.text}</p>
+            {experiment.origin.links && (
+              <ul>
+                {experiment.origin.links.map(({ title, url }) => (
+                  <li key={url}>
+                    <a href={url} target={url.startsWith("#") ? undefined : "_blank"} rel="noreferrer">{title}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
           <section>
             <h3>Co sprawdziliśmy</h3>

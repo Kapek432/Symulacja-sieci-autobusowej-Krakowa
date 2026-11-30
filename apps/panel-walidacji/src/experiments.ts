@@ -14,6 +14,7 @@ export type Experiment = {
   category: "Propozycje linii" | "Korekty rozkładu" | "Reakcja na zakłócenia";
   title: string;
   scope: string;
+  origin: { text: string; links?: { title: string; url: string }[] };
   problem: string;
   approach: string;
   conclusion: string;
@@ -26,6 +27,7 @@ export type Experiment = {
 };
 
 const testDays = "10 zwykłych dób TEST · listopad 2026";
+export const repository = "https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/blob/main/";
 const fact = (label: string, value: string, detail?: string): Fact => ({ label, value, detail });
 
 const disruptionLocations = [
@@ -43,6 +45,10 @@ export const EXPERIMENTS: Experiment[] = [
     id: "gorka-narodowa", name: "Górka Narodowa", category: "Propozycje linii",
     title: "Z Górki Narodowej do Parku Wodnego i Czyżyn",
     scope: "13–15 listopada 2026 · DES",
+    origin: {
+      text: "Zarząd Dzielnicy IV Prądnik Biały wystąpił o połączenie Górki Narodowej z Parkiem Wodnym i Czyżynami przez Dobrego Pasterza.",
+      links: [{ title: "Uchwała nr 76/Z/2024 z 28 listopada 2024 r.", url: "https://www.bip.krakow.pl/zalaczniki/dokumenty/n/532330/karta" }],
+    },
     problem: "Jak poprawić dojazd do Parku Wodnego i ile daje wydłużenie nowej linii do dworca Czyżyny?",
     approach: "Porównaliśmy bazę, korektę odjazdów 128 przy Rondzie Barei i dwie nowe trasy co 30 min. Krótsza kończy się na pętli Mistrzejowice, dłuższa na dworcu w Czyżynach.",
     conclusion: "Krótsza linia wystarcza, jeśli celem jest Park Wodny. Przy decyzji o trzecim autobusie liczy się popyt przy dworcu i za Parkiem Wodnym.",
@@ -71,6 +77,7 @@ export const EXPERIMENTS: Experiment[] = [
   {
     id: "arena", name: "AGH – Arena", category: "Propozycje linii",
     title: "Bezpośredni autobus z Miasteczka AGH do Areny", scope: testDays,
+    origin: { text: "Pomysł własny zespołu. Zaproponowaliśmy bezpośrednie połączenie Miasteczka Studenckiego AGH z TAURON Areną." },
     problem: "Czy dla dojazdu do Areny lepiej uruchomić bezpośrednią linię przez Miasteczko AGH, czy wzmocnić połączenia na części trasy?",
     approach: "Zestawiliśmy bazę, nową linię z Przybyszewskiego i dodatkowe kursy 139 oraz 124 przy podobnym czasie zajęcia autobusów.",
     conclusion: "Nowa linia tworzy bezpośredni dojazd z Miasteczka AGH. Wzmocnienie 139 i 124 poprawia ofertę na części trasy, np. z Placu Inwalidów. Wybór taktu zależy od dostępnej floty i popytu.",
@@ -95,6 +102,13 @@ export const EXPERIMENTS: Experiment[] = [
     id: "libertow", name: "Libertów", category: "Propozycje linii",
     title: "Libertów, Borek Fałęcki i Czerwone Maki",
     scope: "13–15 listopada 2026 · DES",
+    origin: {
+      text: "Petycja dotyczy nowej linii przez Libertów. W odpowiedzi miasto zapowiedziało rozmowy o wzmocnieniu 235.",
+      links: [
+        { title: "Petycja nr 85/2026", url: "https://www.bip.krakow.pl/zalaczniki/dokumenty/n/715012/karta" },
+        { title: "Odpowiedź na petycję", url: "https://www.bip.krakow.pl/zalaczniki/dokumenty/n/715528/karta" },
+      ],
+    },
     problem: "Gdzie dwa dodatkowe autobusy najbardziej skracają podróż mieszkańcom Libertowa?",
     approach: "Porównaliśmy nową linię przez Libertów z dodatkową ofertą 235, w tym z dopasowaniem odjazdów do przesiadek.",
     conclusion: "Nowa linia lepiej wypada w relacji do Czerwonych Maków, a częstsza 235 pomaga w dojeździe spod szkoły do Borku. Wybór zależy od celu podróży mieszkańców.",
@@ -116,6 +130,10 @@ export const EXPERIMENTS: Experiment[] = [
   {
     id: "linia-301", name: "Linia 301", category: "Korekty rozkładu",
     title: "Krótsze przerwy między odjazdami 301", scope: testDays,
+    origin: {
+      text: "W naszym zestawieniu GPS z pięciu dni roboczych 301 miała najwyższe średnie spóźnienie. To skłoniło nas do sprawdzenia przerw między kursami.",
+      links: [{ title: "Ranking spóźnień według GPS", url: repository + "docs/results/RANKING_OPOZNIEN_GPS.md" }],
+    },
     problem: "Czy zmiana godzin kilku odjazdów ograniczy długie oczekiwanie przy tej samej flocie?",
     approach: "Przesunęliśmy wybrane kursy do 2 lub 5 min, z zachowaniem godzin rozpoczęcia i zakończenia pracy autobusów. Wcześniej badaliśmy też wydłużenie przerw i jego koszt.",
     conclusion: "Korekta dwóch weekendowych odjazdów z Niepołomic skróciła najdłuższy odstęp o prawie 5 min. W dni robocze z Niepołomic skróceniu najdłuższej przerwy towarzyszył wzrost średniego oczekiwania.",
@@ -149,6 +167,7 @@ export const EXPERIMENTS: Experiment[] = [
   {
     id: "zaklocenia", name: "Zakłócenia na odcinkach", category: "Reakcja na zakłócenia",
     title: "Gdzie opóźnienie przechodzi na kolejne kursy?", scope: testDays,
+    origin: { text: "Scenariusz opracowany przez zespół. Z rozkładu wybraliśmy odcinki obsługiwane przez kilka linii, biorąc pod uwagę liczbę przejazdów i odległość między lokalizacjami." },
     problem: "Czy odcinki o podobnej liczbie przejazdów mają podobny wpływ na resztę sieci po utrudnieniu?",
     approach: "Na jednym odcinku naraz wydłużaliśmy jazdę w oknie 16:30–17:00. Zliczaliśmy kolejne kursy, które przejęły opóźnienie przez obieg pojazdu.",
     conclusion: "Przy wyborze odcinków do ochrony liczą się dalsze obiegi i zapas między kursami. Lokalizacja z największym skutkiem zależy od rozmiaru zakłócenia.",
@@ -168,6 +187,10 @@ export const EXPERIMENTS: Experiment[] = [
   {
     id: "autobus-rezerwowy", name: "Autobus rezerwowy", category: "Reakcja na zakłócenia",
     title: "Kiedy wysłać autobus rezerwowy?", scope: testDays,
+    origin: {
+      text: "Kontynuacja symulacji na odcinku Muzeum Narodowe - Jubilat. Po ocenie zasięgu zakłócenia sprawdziliśmy, kiedy dodatkowy odjazd może pomóc.",
+      links: [{ title: "Eksperyment z zakłóceniami", url: "#eksperymenty/zaklocenia" }],
+    },
     problem: "Po utrudnieniu dyspozytor ma jeden rezerwowy autobus. Kiedy dodatkowy odjazd najlepiej ogranicza długą przerwę?",
     approach: "Po zakłóceniu Muzeum Narodowe → Jubilat wybieraliśmy na Os. Podwawelskim jedną z linii 124, 300 i 708 według przewidywanego opóźnienia albo najdłuższej przerwy.",
     conclusion: "Wyjazd po 2 min najskuteczniej ograniczał największą część przerwy. Przy reakcji po 5 min średnie oczekiwanie było nieco krótsze.",
