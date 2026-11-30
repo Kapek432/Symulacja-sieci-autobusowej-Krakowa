@@ -175,8 +175,6 @@ summary { cursor: pointer; color: var(--agh-green); font-weight: 650; width: fit
 .experiment-conclusion { padding: 11px 15px; background: var(--green-wash); border-left: 3px solid var(--agh-green); }
 .experiment-method { margin-top: 13px; }
 .experiment-method p { margin: 6px 0 0; color: var(--muted); }
-.experiment-method ul { margin: 6px 0; padding-left: 1.2rem; }
-.experiment-method a { color: var(--agh-green); }
 
 @media (max-width: 950px) {
   .experiment-layout { grid-template-columns: minmax(0, 1fr); gap: 17px; padding-top: 19px; }

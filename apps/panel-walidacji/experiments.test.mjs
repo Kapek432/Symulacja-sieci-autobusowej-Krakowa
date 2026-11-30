@@ -13,9 +13,6 @@ test("bezpośrednie adresy wybierają eksperyment i zachowują widok walidacji",
     assert.equal(experimentFromHash(`#eksperymenty/${experiment.id}`), experiment);
     assert.ok(experiment.options[experiment.initial ?? 0]);
     assert.ok(experiment.options.every(({ facts }) => facts.length > 0));
-    for (const source of experiment.sources) {
-      assert.ok(readFileSync(new URL(`../../${source.file}`, import.meta.url), "utf8").length > 0);
-    }
   }
 });
 
@@ -43,7 +40,11 @@ test("każdy przypadek pokazuje pochodzenie pomysłu, a Arena jest propozycją z
   for (const { origin } of EXPERIMENTS) {
     for (const { url } of origin.links ?? []) {
       if (url.startsWith("#")) assert.ok(EXPERIMENTS.some(({ id }) => url === `#eksperymenty/${id}`));
-      else assert.equal(new URL(url).protocol, "https:");
+      else {
+        const source = new URL(url);
+        assert.equal(source.protocol, "https:");
+        assert.notEqual(source.hostname, "github.com");
+      }
     }
   }
 });

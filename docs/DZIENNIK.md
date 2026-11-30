@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - odnośniki w zakładce Eksperymenty (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (fix) usuń odnośniki do analiz z panelu eksperymentów.
+
+Zrobione:
+- Usunięto z panelu odnośniki do plików analiz na GitHubie. Sekcja „Metoda” zawiera założenia porównania. Odświeżono zrzuty i opis w sprawozdaniu.
+
+Decyzje:
+- Panel opisuje analizy bez zależności od ścieżek do plików z wynikami. Źródła miejskie prowadzą bezpośrednio do BIP.
+
+Sprawdzone:
+- Przeszło 12 testów panelu oraz kompilacja produkcyjna. W Chrome sprawdzono metodę i odnośniki we wszystkich sześciu widokach.
+
+Otwarte / dalej:
+- Przegląd PR #115.
+
 ## 2026-11-30 - źródła pomysłów w zakładce Eksperymenty (M7)
 
 **Kto:** Kacper Lipiec

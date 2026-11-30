@@ -2,7 +2,7 @@ import { useState } from "react";
 import gorkaMap from "../../../docs/figures/gorka-narodowa/gorka-trasy.png";
 import arenaMap from "../../../docs/figures/s6/wybrana-trasa.png";
 import libertowMap from "../../../docs/figures/unity-demo/libertow.png";
-import { EXPERIMENTS, repository } from "./experiments";
+import { EXPERIMENTS } from "./experiments";
 import type { Comparison, Experiment } from "./experiments";
 
 const categories = [...new Set(EXPERIMENTS.map((experiment) => experiment.category))];
@@ -105,13 +105,8 @@ function ExperimentDetail({ experiment }: { experiment: Experiment }) {
         <p>{experiment.conclusion}</p>
       </section>
       <details className="experiment-method">
-        <summary>Metoda i źródła</summary>
+        <summary>Metoda</summary>
         <p>{experiment.method}</p>
-        <ul>
-          {experiment.sources.map(({ title, file }) => (
-            <li key={file}><a href={repository + file} target="_blank" rel="noreferrer">{title}</a></li>
-          ))}
-        </ul>
       </details>
     </article>
   );

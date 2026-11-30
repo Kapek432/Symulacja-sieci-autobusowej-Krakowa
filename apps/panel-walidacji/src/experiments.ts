@@ -19,7 +19,6 @@ export type Experiment = {
   approach: string;
   conclusion: string;
   method: string;
-  sources: { title: string; file: string }[];
   control: string;
   options: Option[];
   initial?: number;
@@ -27,7 +26,6 @@ export type Experiment = {
 };
 
 const testDays = "10 zwykłych dób TEST · listopad 2026";
-export const repository = "https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/blob/main/";
 const fact = (label: string, value: string, detail?: string): Fact => ({ label, value, detail });
 
 const disruptionLocations = [
@@ -53,7 +51,6 @@ export const EXPERIMENTS: Experiment[] = [
     approach: "Porównaliśmy bazę, korektę odjazdów 128 przy Rondzie Barei i dwie nowe trasy co 30 min. Krótsza kończy się na pętli Mistrzejowice, dłuższa na dworcu w Czyżynach.",
     conclusion: "Krótsza linia wystarcza, jeśli celem jest Park Wodny. Przy decyzji o trzecim autobusie liczy się popyt przy dworcu i za Parkiem Wodnym.",
     method: "Początek podróży co 5 min od 19:00 do 21:55, trzy ustawienia godzin odjazdu i dwa zestawy parametrów DES. W zakresach podano średnie różnice dla par godzin startu i losowań. Tramwaje i Mobilis uwzględniono według ich rozkładów. Korektę 128 sprawdzono również na Rondzie Barei w trzech dobach, od piątku do niedzieli.",
-    sources: [{ title: "Analiza Górki Narodowej", file: "docs/results/GORKA_NARODOWA_ROZEZNANIE.md" }],
     image: "gorka", control: "Badana podróż", options: [
       { label: "Do Parku Wodnego", context: "Weekendowe wieczory · 14–15 listopada", facts: [
         fact("Oszczędność względem bazy", "3,5–5,5 min", "Krótsza linia, średnio w badanych wariantach"),
@@ -82,7 +79,6 @@ export const EXPERIMENTS: Experiment[] = [
     approach: "Zestawiliśmy bazę, nową linię z Przybyszewskiego i dodatkowe kursy 139 oraz 124 przy podobnym czasie zajęcia autobusów.",
     conclusion: "Nowa linia tworzy bezpośredni dojazd z Miasteczka AGH. Wzmocnienie 139 i 124 poprawia ofertę na części trasy, np. z Placu Inwalidów. Wybór taktu zależy od dostępnej floty i popytu.",
     method: "Oczekiwanie dotyczy bezpośrednich odjazdów w oknie 7:00–19:00, między pierwszym i ostatnim dostępnym kursem. Pokazane wartości korzystają z parametrów grupy częstych linii. Zajętość floty obejmuje obiegi i przerwy między kursami.",
-    sources: [{ title: "Końcowa symulacja linii do Areny", file: "docs/results/FINAL_LINIA_ARENA.md" }],
     image: "arena", control: "Takt nowej linii", initial: 1, options: [
       { label: "Co 10 min", facts: [
         fact("Oczekiwanie z Miasteczka AGH", "5,2 min", "Na bezpośredni kurs do Areny"),
@@ -113,7 +109,6 @@ export const EXPERIMENTS: Experiment[] = [
     approach: "Porównaliśmy nową linię przez Libertów z dodatkową ofertą 235, w tym z dopasowaniem odjazdów do przesiadek.",
     conclusion: "Nowa linia lepiej wypada w relacji do Czerwonych Maków, a częstsza 235 pomaga w dojeździe spod szkoły do Borku. Wybór zależy od celu podróży mieszkańców.",
     method: "Mediany obejmują dojścia, czekanie i ewentualną przesiadkę. Do Czerwonych Maków uwzględniono szerszą ofertę MPK, a do Borku trzy wskazane linie. Przedział dla nowej linii przedstawia dwa zestawy parametrów DES, 233 i 235.",
-    sources: [{ title: "Analiza ofert dla Libertowa", file: "docs/results/LIBERTOW_ROZEZNANIE.md" }],
     image: "libertow", control: "Podróż spod szkoły w Libertowie", options: [
       { label: "Do Czerwonych Maków", facts: [
         fact("Oferta bazowa", "64,7 min", "Mediana podróży"),
@@ -130,18 +125,12 @@ export const EXPERIMENTS: Experiment[] = [
   {
     id: "linia-301", name: "Linia 301", category: "Korekty rozkładu",
     title: "Krótsze przerwy między odjazdami 301", scope: testDays,
-    origin: {
-      text: "W naszym zestawieniu GPS z pięciu dni roboczych 301 miała najwyższe średnie spóźnienie. To skłoniło nas do sprawdzenia przerw między kursami.",
-      links: [{ title: "Ranking spóźnień według GPS", url: repository + "docs/results/RANKING_OPOZNIEN_GPS.md" }],
-    },
+    origin: { text: "W naszym zestawieniu GPS z pięciu dni roboczych 301 miała najwyższe średnie spóźnienie. To skłoniło nas do sprawdzenia przerw między kursami." },
     problem: "Czy zmiana godzin kilku odjazdów ograniczy długie oczekiwanie przy tej samej flocie?",
     approach: "Przesunęliśmy wybrane kursy do 2 lub 5 min, z zachowaniem godzin rozpoczęcia i zakończenia pracy autobusów. Wcześniej badaliśmy też wydłużenie przerw i jego koszt.",
     conclusion: "Korekta dwóch weekendowych odjazdów z Niepołomic skróciła najdłuższy odstęp o prawie 5 min. W dni robocze z Niepołomic skróceniu najdłuższej przerwy towarzyszył wzrost średniego oczekiwania.",
     method: "Pilotaż obejmuje okno 15:00–19:00 oraz po 10 sparowanych powtórzeń na dobę. Najdłuższy odstęp jest maksimum obliczonym w każdym przebiegu, a potem uśrednionym. Oczekiwanie dotyczy równomiernych chwil przyjścia na pętlę. Wcześniejszy eksperyment z wydłużeniem przerw obejmuje przyjazdy z całej doby.",
-    sources: [
-      { title: "Regularność przy tej samej flocie", file: "docs/results/REGULARNOSC_301.md" },
-      { title: "Wydłużenie przerw między kursami", file: "docs/results/FINAL_PRZERWY_301.md" },
-    ], control: "Zakres porównania", options: [
+    control: "Zakres porównania", options: [
       ...[
         { label: "Weekend z Niepołomic", base: 71, changed: 66.1, wait: "−10 s" },
         { label: "Dni robocze z Niepołomic", base: 30.2, changed: 25.4, wait: "+21 s" },
@@ -172,7 +161,6 @@ export const EXPERIMENTS: Experiment[] = [
     approach: "Na jednym odcinku naraz wydłużaliśmy jazdę w oknie 16:30–17:00. Zliczaliśmy kolejne kursy, które przejęły opóźnienie przez obieg pojazdu.",
     conclusion: "Przy wyborze odcinków do ochrony liczą się dalsze obiegi i zapas między kursami. Lokalizacja z największym skutkiem zależy od rozmiaru zakłócenia.",
     method: "Kurs zaliczaliśmy, gdy choć jeden przyjazd był co najmniej 60 s później od kontroli. Wartości oznaczają średnią z 30 sparowanych powtórzeń na dobę i równoważnych dób. Pokazujemy tylko kursy opóźnione pośrednio.",
-    sources: [{ title: "Eksperyment na sześciu odcinkach", file: "docs/results/FINAL_ZAKLOCENIA.md" }],
     control: "Dodatkowy czas jazdy", initial: 1,
     options: [2, 5, 10].map((dose, index) => {
       const bars = disruptionLocations.map(({ name, values }) => ({ label: name, value: values[index] }))
@@ -195,7 +183,6 @@ export const EXPERIMENTS: Experiment[] = [
     approach: "Po zakłóceniu Muzeum Narodowe → Jubilat wybieraliśmy na Os. Podwawelskim jedną z linii 124, 300 i 708 według przewidywanego opóźnienia albo najdłuższej przerwy.",
     conclusion: "Wyjazd po 2 min najskuteczniej ograniczał największą część przerwy. Przy reakcji po 5 min średnie oczekiwanie było nieco krótsze.",
     method: "Kontrola to przebieg z incydentem bez rezerwy. Największa część przerwy dotyczy regularnych odjazdów otaczających 17:00 na badanej pętli. Ujemne zmiany oznaczają skrócenie. Oczekiwanie między 17:00 a 18:00 liczymy z równymi wagami dla trzech linii.",
-    sources: [{ title: "Porównanie reguł wysłania rezerwy", file: "docs/results/FINAL_AUTOBUS_REZERWOWY.md" }],
     control: "Czas reakcji", options: [
       { delay: 2, mean: "−4,4 s", gap: 273.9, other: 270.4, sent: "100%" },
       { delay: 5, mean: "−5,9 s", gap: 206.8, other: 206.2, sent: "100%" },
