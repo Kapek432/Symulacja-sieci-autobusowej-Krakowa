@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - wynik pilotażu 301 w sprawozdaniu (#108, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj do sprawozdania wyniki korekty rozkładu 301.
+
+Zrobione:
+- Wpisano metodę i wyniki przesunięcia zapasu do sprawozdania. Uzupełniono podsumowanie o weekendowe odjazdy z Niepołomic i przebudowano PDF.
+
+Decyzje:
+- Podano osobno zmianę najdłuższego odstępu i średniego oczekiwania, bo w dni robocze z Niepołomic zmieniały się w przeciwnych kierunkach.
+
+Sprawdzone:
+- Porównano liczby z [wynikami pilotażu](results/REGULARNOSC_301.md) i skontrolowano skład zmienionych stron PDF.
+
+Otwarte / dalej:
+- Sprawdzić wymagane przerwy kierowców i wpływ korekt na przesiadki przed wdrożeniem.
+
 ## 2026-11-30 - regularność odjazdów 301 przy tej samej flocie (#108, M7)
 
 **Kto:** Kacper Lipiec
