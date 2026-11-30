@@ -356,6 +356,32 @@ Przesunięcie dodatkowych kursów 235 można rozważyć przy układaniu rozkład
 
 Przed decyzją o uruchomieniu nowej linii potrzebne są dane o liczbie podróżnych w obu kierunkach oraz potwierdzenie dojazdu do stanowisk, możliwości obrotu na pętlach i dojść do słupków. W Korabnikach trzeba w szczególności sprawdzić przejazd między łącznikiem autobusowym a ul.~Graniczną i wskazać stanowisko dla każdego kierunku. Wyniki dotyczą autobusów z użytego archiwum i wybranych godzin. Mogą służyć do wyboru wariantów do dokładniejszej oceny.
 
+\section{Dojazd z Górki Narodowej do Parku Wodnego i Czyżyn}
+\label{sec:wyniki-gorka}
+Zarząd Dzielnicy IV wystąpił o połączenie Górki Narodowej z Parkiem Wodnym i Czyżynami \cite{uchwala-gorka-narodowa}. Na rozkładach po otwarciu tramwaju do Mistrzejowic \cite{tramwaj-mistrzejowice-2026} porównaliśmy zgranie przesiadki na Rondzie Barei z uruchomieniem nowej linii w dwóch wariantach (rys.~\ref{fig:gorka-trasy}, sekcja~\ref{sec:metoda-gorka}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/gorka-narodowa/gorka-trasy.pdf}
+\caption{Dwa przebiegi hipotetycznej linii w kierunku od Górki Narodowej P+R. Linie na mapie łączą kolejne obsługiwane słupki.}
+\label{fig:gorka-trasy}
+\end{figure}
+
+\subsection{Czy wynik zależy od godzin odjazdu?}
+Na rys.~\ref{fig:gorka-odjazdy} dodatnia wartość oznacza krótszą podróż niż w obowiązującym rozkładzie z opóźnieniami. Każdy punkt jest średnią różnicą dla tych samych godzin startu i losowań. Dla każdego kierunku, przesunięcia oraz zestawu parametrów uwzględniliśmy 720 prób z soboty i niedzieli.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/gorka-narodowa/gorka-czasy.pdf}
+\caption{Średni zysk względem bazowej oferty w weekendowe wieczory przy zmianie godzin wszystkich odjazdów nowej linii. Linia ciągła i przerywana pokazują wyniki z parametrami 128 i 139.}
+\label{fig:gorka-odjazdy}
+\end{figure}
+
+W każdej z sześciu kombinacji krótsza linia skracała dojazd do Parku Wodnego średnio o 3,5--5,5 min, a powrót o 4,9--6,0 min. Wydłużenie do Czyżyn dawało niemal ten sam czas dojazdu do Parku Wodnego. Pasażer jadący do dworca zyskiwał dzięki wydłużeniu dodatkowo średnio 1,2--5,7 min w porównaniu z krótszą linią. W powrocie z dworca zysk wynosił 1,5--4,9 min. W tym kierunku najszybsza podróż była bezpośrednia w 53--67\% prób przy dłuższej linii i w 8--13\% przy krótszej. W piątek wydłużenie również pomagało w obu kierunkach, dając średnio od 0,8 do 2,1 min zysku w zależności od ustawienia rozkładu i parametrów.
+
+\subsection{Wnioski dla organizatora transportu}
+Jeżeli głównym celem jest dojazd do Parku Wodnego, można zacząć od krótszej linii. Potrzebuje dwóch autobusów, których łączny czas pracy z przerwami wynosi ok. 15,4 godziny na dobę. Wydłużenie wymaga trzeciego pojazdu i dodatkowych ok. 7,5 godziny pracy taboru. Korzyść z wydłużenia utrzymała się przy wszystkich sprawdzonych godzinach dla podróży do dworca i z powrotem. Warto porównać ją z przewidywaną liczbą pasażerów na odcinku za Parkiem Wodnym oraz potwierdzić dostępność stanowisk na obu pętlach.
+
+Jeżeli priorytetem jest poprawa konkretnych przesiadek przy Rondzie Barei, można zmienić godziny części odjazdów 128 w ramach obecnych obiegów. Po zmianie pasażer zdążyłby na kurs wybrany z rozkładu w 615 z 620 prób w stronę Górki Narodowej, wobec 600 z 620 w bazie. Średni czas od przyjazdu do osiągalnego odjazdu skrócił się z 16,9 do 15,5 min. Korzyść zależy od dalszej podróży: w weekendowy wieczór średni powrót z dworca skrócił się o nieco ponad minutę, podczas gdy powrót z Parku Wodnego wydłużył się średnio o ok. 20 s.
+
 \section{Liczniki i czasy odcinków w Unity}
 Przy porównaniu map GPS i DES łatwo wyciągnąć wniosek o liczbie autobusów w ruchu z samego licznika w Unity. Przegląd pozwala ustalić, jaka część różnicy wynika ze sposobu wyświetlania pojazdów i czy pozostają rozbieżności istotne dla planowania pracy taboru lub czasów przejazdu.
 

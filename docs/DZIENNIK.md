@@ -31,6 +31,60 @@ Zasady:
 
 ---
 
+## 2026-11-29 - godziny odjazdu nowej linii z Górki Narodowej i sprawozdanie (#107, #106, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) sprawdź godziny odjazdów z Górki Narodowej i uzupełnij sprawozdanie.
+
+Zrobione:
+- Powtórzono porównanie z czterema relacjami wieczornymi i początkiem podróży co 5 min. W sprawozdaniu opisano wyniki, porównanie kosztu dwóch i trzech autobusów oraz korektę godzin 128. Dodano mapę i wykres. [Metoda, wyniki i odtworzenie](results/GORKA_NARODOWA_ROZEZNANIE.md#wpływ-godzin-odjazdu).
+
+Decyzje:
+- Obie nowe oferty badano przy przesunięciu wszystkich odjazdów o -5, 0 i +5 min, z zachowaniem częstotliwości, czasu pracy i liczby autobusów. Wykorzystano te same trzy doby, dziesięć losowań na dobę i parametry przeniesione z linii 128 i 139.
+
+Sprawdzone:
+- Sprawdzono 60 480 prób podróży i 420 przebiegów wariantów. Dane przesiadek oraz wyniki wcześniejszego uruchomienia kontrolnego są zgodne z poprzednim porównaniem. Przeszedł zestaw 101 testów podróży.
+
+Otwarte / dalej:
+- Ocena popytu przy dworcu i na odcinku za Parkiem Wodnym, potwierdzenie dostępności stanowisk oraz czasów dojścia w terenie.
+
+## 2026-11-29 - opóźnienia i przesiadki w ofertach dla Górki Narodowej (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) oceń oferty dla Górki Narodowej w DES.
+
+Zrobione:
+- Porównano bazę, zgranie 128 i dwa przebiegi dodatkowej linii w DES dla dób 13-15.11.2026. Policzono również, jak często przesiadka z rozkładu przy Rondzie Barei była wykonalna po uwzględnieniu opóźnień. [Metoda, wyniki i odtworzenie](results/GORKA_NARODOWA_ROZEZNANIE.md#porównanie-po-uwzględnieniu-opóźnień-w-des).
+
+Decyzje:
+- Użyto pełnego DES ze wspólnymi losowaniami dla zachowanych kursów MPK i dwoma zestawami parametrów dla hipotetycznych kursów. Zachowano planowe godziny Mobilisu i tramwajów w każdym wariancie.
+
+Sprawdzone:
+- Zakończono 30 powtórzeń dla zestawu wariantów i 69 120 zapytań o podróż, w tym analizę z drugim zestawem parametrów. Przebudowa programu zachowała wszystkich siedem plików CSV porównania rozkładowego identycznych bajtowo. W przebiegach DES sprawdzono kolejność zdarzeń, obroty i zgodność kosztu planowego z porównaniem rozkładów. Przeszło 481 testów podróży, scenariuszy i symulacji.
+
+Otwarte / dalej:
+- Ocenić wrażliwość na minuty odjazdów i potwierdzić dostępność przystanków oraz dojścia w terenie. Decyzja o wydłużeniu do Czyżyn wymaga oszacowania popytu.
+
+## 2026-11-29 - pilotaż oferty dla Górki Narodowej (#107, M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) porównaj oferty z Górki Narodowej do Parku Wodnego i Czyżyn.
+
+Zrobione:
+- Sprawdzono oba kierunki dojść przy Rondzie Barei i Parku Wodnym. Na rozkładach MPK, Mobilisu i tramwajów z 13-15.11.2026 porównano zgranie wieczornych odjazdów 128 oraz dodatkową linię w dwóch wariantach. [Wyniki i odtworzenie](results/GORKA_NARODOWA_ROZEZNANIE.md).
+
+Decyzje:
+- Zamiast obrotu przy przelotowym Parku Wodnym użyto istniejącej pętli Mistrzejowice. Drugi wariant po Parku Wodnym jedzie do dworca w Czyżynach. W obu przyjęto odjazdy co 30 min i minimum 6 min na obrót.
+
+Sprawdzone:
+- Ukończono 13 824 zapytania. Wieczorem w weekend nowa linia skróciła medianę z Górki Narodowej P+R do Parku Wodnego z 32,7 do 26,2 min. Porównanie kosztu wskazało dwa autobusy dla krótkiego przebiegu i trzy dla wariantu do Czyżyn. Przeszło 95 testów warstwy podróży i kontrole Ruff.
+
+Otwarte / dalej:
+- Sprawdzić efekt przy opóźnieniach i różnych minutach odjazdów. Potwierdzić w terenie wybrane przejścia, kierunki skrętu i dostępność stanowisk.
+
 ## 2026-11-29 - scena i wyniki linii przez Libertów (#107, #106, M7)
 
 **Kto:** Kacper Lipiec
