@@ -1,4 +1,4 @@
-# Panel walidacji modeli
+# Panel walidacji i eksperymentów
 
 Lokalny widok wyników końcowego TEST dla krakowskiej sieci autobusowej. Można porównać sześć modeli względem GPS dla całej sieci albo pojedynczej linii. Panel pokazuje MAE, RMSE, różnicę RMSE względem rozkładu, liczbę obserwacji i przebieg błędu w kolejnych dobach.
 
@@ -19,6 +19,14 @@ npm --prefix apps/panel-walidacji run dev -- --open
 Przykładowy pokaz zaczyna się od całej sieci i zwykłych dób. Następnie wybierz linię 179, przełącz na weekendy i wybierz 14 listopada. Zmień miarę na wykresie z RMSE na MAE albo rozwiń dokładne wartości dla każdej doby. Doby nietypowe (10-12 listopada) można obejrzeć osobno.
 
 Po wybraniu linii mapa pojawia się pod wynikami. Przyciski nad mapą pokazują lub ukrywają poszczególne kierunki. Najedź na przystanek lub dotknij go, aby odczytać nazwę. Pod mapą można rozwinąć listę przystanków w kolejności przejazdu.
+
+## Eksperymenty
+
+W zakładce **Eksperymenty** są trzy propozycje nowych linii, korekty rozkładu 301 oraz dwa scenariusze reakcji na zakłócenia. Każdy przypadek pokazuje, skąd wziął się pomysł, jaki problem badaliśmy i co wynika z porównania. Przy Górce Narodowej i Libertowie można przejść do dokumentów w BIP. Połączenie AGH z Areną jest pomysłem własnym zespołu. W zależności od eksperymentu można zmienić m.in. kierunek podróży, takt nowej linii, długość zakłócenia lub czas reakcji rezerwy.
+
+Na pokaz możesz otworzyć bezpośrednio [Górkę Narodową](http://localhost:5180/#eksperymenty/gorka-narodowa) albo [linię 301](http://localhost:5180/#eksperymenty/linia-301). Opisy, mapy i zapisane wyniki działają lokalnie po instalacji zależności. Rozwijana sekcja **Metoda** pokazuje założenia porównania.
+
+Krótkie opisy i wartości użyte w zakładce są zapisane w `src/experiments.ts`. Przy aktualizacji wniosków sprawdź liczby w materiałach z wynikami eksperymentu. Mapy Areny i Libertowa pochodzą z materiałów sprawozdania. Mapę Górki Narodowej można odtworzyć poleceniem `pdftoppm -singlefile -png -r 165 docs/figures/gorka-narodowa/gorka-trasy.pdf docs/figures/gorka-narodowa/gorka-trasy` uruchomionym w katalogu głównym.
 
 ## Źródło i kontrola wyników
 

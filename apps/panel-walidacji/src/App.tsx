@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Chart, COLORS, DASHES, seconds, shortDate } from "./Chart";
+import { ExperimentView } from "./ExperimentView";
 import { RouteMap } from "./RouteMap";
+import { experimentFromHash } from "./experiments";
 import { compare, DAY_TYPES, MODEL_IDS } from "./metrics";
 import type { Group, Metric, Model, PanelData } from "./metrics";
 import aghLogo from "./agh-logo.jpg";
@@ -22,6 +24,7 @@ function delta(value: number) {
 }
 
 export function App({ data }: { data: PanelData }) {
+  const [hash, setHash] = useState(window.location.hash);
   const [route, setRoute] = useState("");
   const [group, setGroup] = useState<Group>("ordinary_test");
   const [date, setDate] = useState("");
@@ -33,6 +36,13 @@ export function App({ data }: { data: PanelData }) {
   const title = route ? `Linia ${route}` : "Cała sieć";
   const dateLabel = date ? `${shortDate(date)}.${date.slice(0, 4)}` : groups[group];
   const totalDays = date ? 1 : result.days.length;
+  const experiment = experimentFromHash(hash);
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
 
   function toggle(model: Model) {
     setVisible((current) => {
@@ -49,11 +59,15 @@ export function App({ data }: { data: PanelData }) {
             <img className="agh-logo" src={aghLogo} alt="Akademia Górniczo-Hutnicza w Krakowie" width={471} height={744} />
             <div>
               <p className="brand">Symulacja sieci autobusowej Krakowa</p>
-              <h1>Walidacja modeli</h1>
-              <p className="intro">Porównanie modelowanych czasów przyjazdu z obserwacjami GPS.</p>
+              <h1>{experiment ? "Eksperymenty" : "Walidacja modeli"}</h1>
+              <p className="intro">{experiment ? "Porównanie zmian w rozkładzie, trasach i pracy pojazdów." : "Porównanie modelowanych czasów przyjazdu z obserwacjami GPS."}</p>
             </div>
           </div>
-          <div className="filters">
+          <nav className="panel-nav" aria-label="Główne widoki">
+            <a href="#walidacja" aria-current={!experiment ? "page" : undefined}>Walidacja modeli</a>
+            <a href="#eksperymenty" aria-current={experiment ? "page" : undefined}>Eksperymenty</a>
+          </nav>
+          {!experiment && <div className="filters">
             <div className="filter">
               <label htmlFor="route">Linia</label>
               <select id="route" value={route} onChange={(event) => setRoute(event.target.value)}>
@@ -74,10 +88,10 @@ export function App({ data }: { data: PanelData }) {
                 {result.days.map((day) => <option key={day} value={day}>{shortDate(day)}.{day.slice(0, 4)}</option>)}
               </select>
             </div>
-          </div>
+          </div>}
         </div>
       </header>
-      <main className="shell dashboard">
+      {experiment ? <ExperimentView experiment={experiment} /> : <main className="shell dashboard">
         <div className="overview" aria-live="polite">
           <div>
             <h2>{title}</h2><span>{dateLabel}</span>
@@ -130,7 +144,7 @@ export function App({ data }: { data: PanelData }) {
           </section>
         </div>
         {route && <RouteMap route={route} date={date} days={result.days} testSha={data.test_summary_sha256} />}
-      </main>
+      </main>}
     </>
   );
 }

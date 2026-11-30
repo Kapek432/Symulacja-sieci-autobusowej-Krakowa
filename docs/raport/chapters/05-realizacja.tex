@@ -115,7 +115,7 @@ Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 
 
 Do sprawozdania dołączono \href{run:unity-demo.mp4}{nagranie prezentujące sceny Unity}. Film pokazuje działanie scen oraz zmianę widoków i wariantów odtwarzania. Nagranie można też otworzyć bezpośrednio z folderu z materiałami.
 
-\section{Panel walidacji modeli}
+\section{Panel walidacji i eksperymentów}
 \label{sec:panel-walidacji}
 Panel pozwala sprawdzić, na których liniach i w jakich dobach modele odtwarzają przyjazdy z GPS dokładniej niż sam rozkład.
 
@@ -140,6 +140,25 @@ Po wybraniu linii pod wynikami pojawia się mapa trasy z rozkładu GTFS (rys.~\r
 \end{figure}
 
 Panel uruchamia się lokalnie w przeglądarce. Po instalacji zależności do korzystania z widoku wystarczą dane opublikowane w repozytorium. Polecenia i wymagania opisano w \href{https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/blob/main/apps/panel-walidacji/README.md}{instrukcji uruchomienia panelu}.
+
+\subsection{Zakładka Eksperymenty}
+Zakładka przedstawia sześć przypadków. Trzy dotyczą nowych linii do Areny, przez Libertów i z Górki Narodowej. Pozostałe pokazują korekty rozkładu 301, skutki zakłócenia na odcinku oraz użycie autobusu rezerwowego. Każdy przypadek podaje źródło pomysłu, pytanie organizatora, porównane warianty i wniosek. Przy Górce Narodowej i Libertowie dodano odnośniki do dokumentów miejskich. Połączenie AGH z Areną opisano jako pomysł zespołu. Zakres danych i założenia porównania opisano w sekcji „Metoda”.
+
+W zależności od przypadku można przełączyć relację, częstotliwość, badaną korektę, czas dodatkowej jazdy lub czas reakcji rezerwy. W studium Górki Narodowej mapa pozostaje punktem odniesienia przy wyborze relacji (rys.~\ref{fig:panel-eksperyment-gorka}). Na linii 301 można porównać odstępy w bazie i po korekcie oraz odczytać zmianę oczekiwania i koszt w godzinach pracy floty (rys.~\ref{fig:panel-eksperyment-301}). Każdy przypadek ma własny adres. Wyniki i ilustracje pochodzą z plików zapisanych w repozytorium.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/panel-walidacji/eksperyment-gorka-narodowa.png}
+\caption{Zakładka Eksperymenty dla Górki Narodowej. Mapa pokazuje oba przebiegi nowej linii, a wybór relacji zmienia zestaw wyników widoczny poniżej.}
+\label{fig:panel-eksperyment-gorka}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/panel-walidacji/eksperyment-linia-301.png}
+\caption{Porównanie weekendowych odjazdów linii 301 z Niepołomic. Widać średni najdłuższy odstęp między kursami przed przesunięciem odjazdów i po korekcie.}
+\label{fig:panel-eksperyment-301}
+\end{figure}
 
 \section{Eksperymenty scenariuszowe na zamrożonym modelu}
 Po zakończeniu kalibracji i wyboru modelu zmieniamy warunki symulacji, na przykład czas jazdy na odcinku lub ofertę przewozową. Parametry zachowujemy zgodnie z zamrożoną konfiguracją, a efekt mierzymy względem symulacji kontrolnej. Scenariusze uruchamiamy na zwykłych dobach TEST z wymaganym rozkładem. Dla proponowanych linii sprawdzamy wyniki przy przeniesieniu wcześniej dopasowanych parametrów.

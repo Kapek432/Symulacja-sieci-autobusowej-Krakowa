@@ -47,6 +47,6 @@ uv run ruff check .
 
 [Instrukcja verify/report i lokalnego archiwum](docs/data/ODTWARZANIE_FINAL.md). Kontrola: `uv run python tools/reproduce_final.py --phase verify`. Dane analiz pozostają poza Git; `--public-only` sprawdza wyłącznie część publiczną.
 
-## Panel walidacji
+## Panel walidacji i eksperymentów
 
-[Uruchomienie lokalnego panelu](apps/panel-walidacji/README.md). Panel porównuje błędy sześciu modeli względem GPS dla całej sieci lub wybranej linii, z filtrowaniem po rodzaju dnia i dobie obsługi.
+Panel porównuje błędy sześciu modeli względem GPS dla całej sieci lub wybranej linii. W zakładce **Eksperymenty** można obejrzeć sześć przypadków z porównaniem wariantów i wnioskami dla organizatora transportu. [Uruchomienie lokalnego panelu](apps/panel-walidacji/README.md).

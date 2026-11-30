@@ -31,6 +31,60 @@ Zasady:
 
 ---
 
+## 2026-11-30 - odnośniki w zakładce Eksperymenty (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (fix) usuń odnośniki do analiz z panelu eksperymentów.
+
+Zrobione:
+- Usunięto z panelu odnośniki do plików analiz na GitHubie. Sekcja „Metoda” zawiera założenia porównania. Odświeżono zrzuty i opis w sprawozdaniu.
+
+Decyzje:
+- Panel opisuje analizy bez zależności od ścieżek do plików z wynikami. Źródła miejskie prowadzą bezpośrednio do BIP.
+
+Sprawdzone:
+- Przeszło 12 testów panelu oraz kompilacja produkcyjna. W Chrome sprawdzono metodę i odnośniki we wszystkich sześciu widokach.
+
+Otwarte / dalej:
+- Przegląd PR #115.
+
+## 2026-11-30 - źródła pomysłów w zakładce Eksperymenty (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) pokaż źródła pomysłów w panelu eksperymentów.
+
+Zrobione:
+- Dodano źródła wszystkich sześciu pomysłów, w tym uchwałę dla Górki Narodowej i petycję wraz z odpowiedzią miasta dla Libertowa. Połączenie AGH z Areną opisano jako pomysł zespołu. Odświeżono zrzuty i opis panelu w sprawozdaniu.
+
+Decyzje:
+- Źródło jest widoczne obok opisu problemu, w stylu pozostałych sekcji. Dokumenty można otworzyć bez rozwijania metody.
+
+Sprawdzone:
+- 12 testów panelu i kompilacja produkcyjna. W Chrome sprawdzono sześć źródeł oraz układy na komputerze i telefonie. Trzy odnośniki BIP zwróciły odpowiedź HTTP 200.
+
+Otwarte / dalej:
+- Przegląd PR #115.
+
+## 2026-11-30 - zakładka Eksperymenty w panelu i sprawozdaniu (M7)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) dodaj zakładkę Eksperymenty do panelu.
+
+Zrobione:
+- Dodano sześć studiów przypadków z opisami, mapami lub wykresami i wnioskami dla organizatora. Rozdział „Realizacja praktyczna” zawiera opis nawigacji i zrzuty przypadków Górki Narodowej oraz linii 301. [Instrukcja panelu](../apps/panel-walidacji/README.md).
+
+Decyzje:
+- Użyto danych opublikowanych razem z analizami. Bezpośrednie adresy z identyfikatorem przypadku umożliwiają przechodzenie do wybranej analizy podczas prezentacji.
+
+Sprawdzone:
+- Build, 11 testów panelu, sześć adresów, przełączniki, obsługa klawiaturą i telefonem w Chrome z zablokowanym internetem. Przebudowano PDF i skontrolowano skład nowych zrzutów w rozdziale.
+
+Otwarte / dalej:
+- Włączyć wybrane przypadki do próbnego pokazu na prezentacji zespołowej.
+
 ## 2026-11-30 - wynik pilotażu 301 w sprawozdaniu (#108, M7)
 
 **Kto:** Kacper Lipiec
