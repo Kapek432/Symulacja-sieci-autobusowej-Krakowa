@@ -60,3 +60,36 @@ uv run python -m tools.journeys.compare_plaszow_access \
   --inputs data/processed/scenarios/gorka-narodowa-rozeznanie \
   --output data/processed/scenarios/plaszow-pilot/porownanie.csv
 ```
+
+## Podróże do Krakowa Głównego i na lotnisko
+
+Do Kabla dodaliśmy Prokocim Rynek 01, Bieżanów Szkołę 01 i Złocieniową 01. Pasażer może dojść do bliższej stacji albo dojechać do wybranego wejścia jednym autobusem lub tramwajem. Do rozkładu SKA1 dodaliśmy popołudniowe pociągi ujęte w tabeli Tarnów - Kraków z obsługą rozpatrywanych stacji. Do Krakowa Głównego dopuszczamy też bezpośredni autobus lub tramwaj i dojście do kompleksu dworca. W podróży do stacji Kraków Lotnisko można dojechać SKA1 albo zmienić pociąg na Głównym z zapasem 5 min. Takie same opcje obowiązują we wszystkich wariantach. [Rozkład Tarnów - Kraków](https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/10/16/uac5h4/ska3-zrj-25-x-12-xii-26.pdf)
+
+Szacowane dojścia piesze z trzech nowych punktów wynoszą 426 m z Prokocimia Rynku do peronu 2 stacji Kraków Prokocim, 675 m z Bieżanowa Szkoły do peronu 3 stacji Kraków Bieżanów i 311 m ze Złocieniowej do peronu 2 Krakowa Złocienia. W Bieżanowie osobno uwzględniono dostęp do peronu przy linii od Tarnowa. Sprawdziliśmy również dojście do stacji Bieżanów Drożdżownia po wysiadce z autobusu. Dla pętli Płaszów i Estakady zachowaliśmy wcześniejsze dojścia. Punkt docelowy w centrum to kompleks Kraków Główny, a przy lotnisku stacja kolejowa.
+
+Trzymamy się tych samych trzech dni i minut rozpoczęcia podróży. W głównej próbie marsz wynosi 1,25 m/s, zapas na pociąg 3 min. Sprawdziliśmy marsz wolniejszy (0,9 m/s) i osobno zapas 5 min. Dojścia w Płaszowie sprawdzono dla dwóch możliwych peronów. W remisie czasowym wybieramy mniej marszu. Opcje dojazdu miejskiego obejmują jeden autobus lub tramwaj bezpośrednio z osiągalnych słupków. Wyniki opisują zbadane połączenia i odjazdy w rozkładzie bez losowych opóźnień.
+
+### Wyniki i nakład
+
+- **Podjazdy 143.** Przy głównych założeniach czas dotarcia do Krakowa Głównego i na lotnisko był taki sam jak w bazie we wszystkich 5760 parach, liczonych raz dla jednego założonego peronu. W części podróży można było wybrać krótsze dojście przy tej samej godzinie dotarcia. Przykładowo w drodze na lotnisko marsz skrócił się o co najmniej 100 m w 247 z 720 prób z Prokocimia Rynku, w 285 z 720 z Bieżanowa Szkoły i w 327 z 720 ze Złocieniowej. Pasażer jadący zmienioną 143 dalej za Dworcową ponosi koszt 4 min. Podjazdy wykorzystują 64 min z istniejących przerw w piątek i 24 min w każdej z dwóch dób weekendowych.
+- **Osobny dowóz.** Przesunęliśmy odjazdy z Kokotowa z minuty :45 na :55, aby kierunek do centrum miał szansę skorzystać z przesiadki na SKA1 o :26. Starszy wariant z minutą :45 zachowaliśmy do porównania. Przy :55 dojazd był szybszy o co najmniej minutę w 8 z 720 prób z Kabla i w 12 z 720 ze Złocieniowej dla każdego z dwóch celów. Ze Złocieniowej oznaczało to wcześniejszy przyjazd o 30 min w tych 12 próbach, przy średnim zysku 30 s na wszystkich 720 próbach do danego celu. Przy :45 żadna z badanych relacji nie zyskała czasu w tej serii. Przesunięcie nie zmienia nakładu jednego pojazdu przez ok. 3 godz. 50-53 min na dobę.
+- **Wolniejszy marsz i zapas.** Przy tempie 0,9 m/s podjazd 143 skrócił czas dotarcia do Głównego w maksymalnie 16 z 240 prób z Kabla w ciągu doby, a na lotnisko w maksymalnie 6 z 240. Czasy ze wschodnich trzech punktów pozostały takie same jak w bazie. Po zmianie zapasu na 5 min poprawa po podjeździe również pojawiła się tylko dla Kabla. Korzyści czasowe zależą od przecięcia godzin autobusu, dojścia i odjazdu pociągu.
+
+### Dojście bez schodów
+
+Po wyłączeniu schodów w szkicu dróg pieszych od Dworcowej 04 do wejść na perony 2 i 3 wyszło odpowiednio ok. 564 i 582 m, a od pętli 253 i 271 m. W obu przypadkach nadal jest to około 310 m różnicy. To potencjalna korzyść dla osób z bagażem lub ograniczoną mobilnością. W szkicu korzystamy z mapowanych połączeń przez tunel i windy. Czasy oczekiwania przy windach, ich dostępność, przebieg od Estakady oraz dojścia bez schodów na pozostałych stacjach wymagają oddzielnego pomiaru. Wyniki dla całych podróży przy 0,9 m/s dotyczą wolniejszego marszu po tych samych drogach.
+
+### Wniosek dla organizatora
+
+Jeśli celem jest przyspieszenie dojazdu do centrum lub na lotnisko, wyniki nie uzasadniają stałej osobnej linii o badanym rozkładzie. Główną korzyścią podjazdu 143 jest krótszy marsz przy tej samej godzinie dotarcia, szczególnie z trzech dalszych punktów. Ma to wartość, jeśli z kursów korzystają pasażerowie, którym takie dojście sprawia trudność. Koszt to dłuższa jazda osób pozostających w autobusie i mniej czasu na wyrównanie spóźnienia przed kolejnym kursem.
+
+Przed decyzją o podjazdach warto znać liczbę pasażerów wysiadających przy dworcu, jadących dalej i potrzebujących krótszego dojścia. Rachunek opłacalności wymaga również kosztu taboru i obsługi. Ocena dotyczy istniejących ulic i połączeń. Koncepcja nowej zabudowy może zmienić miejsca początku podróży oraz popyt, co wymaga oddzielnej analizy po doprecyzowaniu planu.
+
+W obliczeniach użyto macierzy `configs/scenarios/plaszow-walks.csv`. Dalsze dojścia oszacowano z wycinków OSM dla Prokocimia, Bieżanowa, Drożdżowni, Złocienia i centrum pobranych 30 listopada. Połączenia marszu biegną po wspólnych węzłach dróg i chodników, a maksymalna odległość dołączenia słupka do najbliższej krawędzi wynosi 16 m. Dojście od przystanków tunelu tramwajowego na Głównym przyjęto jako 120 m do kompleksu dworca. Odległości wymagają kontroli w terenie przed wdrożeniem. Skrypt zapisuje pary zagregowane oddzielnie dla dni, relacji, wariantów, prędkości marszu, zapasów i przyjętych peronów.
+
+```bash
+uv run python -m tools.journeys.compare_plaszow_journeys \
+  --bus data/processed/final-v1-extended-test/raw-inputs/static/GTFS_KRK_A_20261113_122531.zip \
+  --inputs data/processed/scenarios/gorka-narodowa-rozeznanie \
+  --output data/processed/scenarios/plaszow-pilot/porownanie-szersze.csv
+```

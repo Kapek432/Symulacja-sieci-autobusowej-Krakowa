@@ -163,35 +163,42 @@ def evaluate(visits, platform, buffer_s, trains):
     return return_times
 
 
-def shuttle(visits):
-    """Układa cztery cykle od Kokotowa do dworca po trasie 143, co 60 min."""
+def longest_143_time(visits, start, end):
+    """Zwraca najdłuższy planowy czas między słupkami 143 w oknie 14:00-20:00 [s]."""
     route = visits.loc[visits.agency.eq("Mobilis") & visits.route_short_name.eq("143")]
+    pairs = route.loc[route.stop_code.eq(start)].merge(
+        route.loc[route.stop_code.eq(end)], on="trip_id", suffixes=("_a", "_b")
+    )
+    pairs = pairs.loc[
+        (pairs.sequence_a < pairs.sequence_b)
+        & pairs.dep_a.between(14 * 3600, 20 * 3600)
+    ]
+    if pairs.empty:
+        raise ValueError(f"Brak danych o jeździe między {start} a {end}")
+    return int((pairs.arr_b - pairs.dep_a).max())
 
-    def max_time(start, end):
-        pairs = route.loc[route.stop_code.eq(start)].merge(
-            route.loc[route.stop_code.eq(end)], on="trip_id", suffixes=("_a", "_b")
-        )
-        pairs = pairs.loc[
-            (pairs.sequence_a < pairs.sequence_b)
-            & pairs.dep_a.between(14 * 3600, 20 * 3600)
-        ]
-        if pairs.empty:
-            raise ValueError(f"Brak danych o jeździe między {start} a {end}")
-        return int((pairs.arr_b - pairs.dep_a).max())
 
+def shuttle_schedule(visits):
+    """Układa cztery godzinne cykle i zwraca odjazdy, czasy jazdy oraz zajętość [s]."""
     # Po 2 min na dowiązanie do pętli względem rozkładowego punktu na Wielickiej.
-    to_station = max_time("715-02", DWORCOWA_INBOUND) + 120
-    to_kokotow = 120 + max_time("644-05", "715-02")
-    from_kabel = max_time("645-04", DWORCOWA_INBOUND) + 120
+    to_station = longest_143_time(visits, "715-02", DWORCOWA_INBOUND) + 120
+    to_kokotow = 120 + longest_143_time(visits, "644-05", "715-02")
     if to_station + to_kokotow + 2 * MIN_TURN_S > 3600:
         raise ValueError("Godzinny cykl nie mieści się przy jednym autobusie")
     # Odjazd z Kokotowa o :45 pozwala dojechać z zapasem na SKA1 o :15.
     starts = range(14 * 3600 + 45 * 60, 18 * 3600 + 45 * 60, 3600)
+    occupied_s = starts[-1] - starts[0] + to_station + MIN_TURN_S + to_kokotow
+    return starts, to_station, to_kokotow, occupied_s
+
+
+def shuttle(visits):
+    """Zwraca odjazdy spod słupka Kabel 04 i czas zajęcia osobnego autobusu [s]."""
+    starts, to_station, _, occupied_s = shuttle_schedule(visits)
+    from_kabel = longest_143_time(visits, "645-04", DWORCOWA_INBOUND) + 120
     arrivals = [
         (start + to_station - from_kabel, start + to_station, "dworzec")
         for start in starts
     ]
-    occupied_s = starts[-1] - starts[0] + to_station + MIN_TURN_S + to_kokotow
     return arrivals, occupied_s
 
 

@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - dojazd do centrum i na lotnisko przez Płaszów (#107, #106)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (feat) oceń dowóz do Płaszowa na szerszych relacjach.
+
+Zrobione:
+- Rozszerzono porównanie o Prokocim Rynek, Bieżanów Szkołę i Złocieniową. Dodano bliższe stacje, kolej do centrum i na lotnisko oraz drugą minutę odjazdu dowozu. Wyniki i decyzję organizatora dopisano do sprawozdania. [Metoda i odtworzenie](results/PLASZOW_ROZEZNANIE.md#podróże-do-krakowa-głównego-i-na-lotnisko).
+
+Decyzje:
+- Oceniono aktualną sieć i dwa warianty po istniejących ulicach. Porównanie obejmuje wszystkie minuty startu w badanym oknie, także te, przy których dodatkowa oferta nie pomaga. Czas podróży i długość dojścia oceniono osobno.
+
+Sprawdzone:
+- Przeliczono rozkłady z 13-15 listopada 2026 r. dla dwóch celów, dwóch założonych peronów w Płaszowie i wariantów wolniejszego marszu oraz dłuższego zapasu. Zachowano wynik pierwszego pilotażu z Kabla.
+
+Otwarte / dalej:
+- Przed wdrożeniem potwierdzić dojścia bez schodów, zmierzyć czas podjazdu i ustalić popyt. Przyszła zabudowa wymaga odrębnej oceny.
+
 ## 2026-11-30 - pilotaż przesiadki na SKA1 w Krakowie Płaszowie (#107)
 
 **Kto:** Kacper Lipiec
