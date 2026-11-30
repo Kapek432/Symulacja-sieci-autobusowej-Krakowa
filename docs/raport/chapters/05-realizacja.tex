@@ -179,10 +179,12 @@ Pierwszy ranking porządkuje odcinki według liczby planowych przejazdów w czas
 
 Dla każdej doby i dawki zakłócenia porównujemy oba rankingi z kolejnością odcinków według średniej liczby pośrednio dotkniętych kursów w DES. Zgodność kolejności mierzymy korelacją rang Spearmana. Jeżeli wszystkie odcinki dostały ten sam wynik, korelacja dla takiego rankingu jest nieokreślona.
 
-\subsection{Dłuższe przerwy między kursami linii 301}
+\subsection{Dodanie zapasu między kursami linii 301}
 \label{sec:metoda-zapas-301}
 Dłuższa przerwa może pozwolić autobusowi nadrobić opóźnienie przed następnym kursem. Do eksperymentu wybraliśmy linię 301, która w badanych wcześniej dniach miała najwyższe średnie spóźnienie według GPS. Do wybranych przerw przed odjazdami planowanymi między 15:00 a 19:00 dodawaliśmy 2, 5 lub 8 minut. O tyle przesuwaliśmy w rozkładzie również późniejsze kursy tego samego autobusu. Każdą zmianę porównywaliśmy z symulacją pierwotnego rozkładu, mierząc punktualność, godziny przyjazdów i czas zajęcia pojazdów.
 
+\subsection{Korekta odjazdów linii 301 przy tej samej flocie}
+\label{sec:metoda-korekta-301}
 W osobnym pilotażu rozłożyliśmy istniejący zapas między kursami inaczej, przesuwając wybrane odjazdy w tym samym przedziale o maksymalnie 2 lub 5 min. Zachowaliśmy liczbę kursów i godziny rozpoczęcia oraz zakończenia pracy każdego autobusu. W pilotażu przyjęliśmy co najmniej 5 min na przerwę. Krótsze przerwy z pierwotnego planu można było zachować lub wydłużyć. Na dziesięciu zwykłych dobach TEST, po dziesięć wspólnych losowań na dobę, porównaliśmy długość odstępów i średni czas oczekiwania pasażera przychodzącego na pętlę o losowej porze między 15:00 a 19:00.
 
 \subsection{Autobus rezerwowy po zakłóceniu}

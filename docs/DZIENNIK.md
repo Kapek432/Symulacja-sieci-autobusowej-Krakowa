@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-11-30 - doprecyzowanie wniosków dla organizatora (#106, #37)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) doprecyzuj wnioski dla organizatora transportu.
+
+Zrobione:
+- Rozdzielono dodanie zapasu między kursami 301 od korekty godzin odjazdu przy tej samej flocie. Wyjaśniono założenie o gotowej rezerwie na Os. Podwawelskim, uzupełniono zakres studiów przypadku i doprecyzowano wniosek dla Płaszowa w podsumowaniu.
+
+Decyzje:
+- Wykres przerw na pętli pokazuje tę samą próbę GPS po kontroli chronologii co główny tekst sprawozdania. Tabele zachowują oba warianty do porównań z danymi kalibracyjnymi.
+
+Sprawdzone:
+- Dane wykresu odtworzono z partycji zamrożonego TEST. Sprawdzono zgodność z tabelami, testy analizy GPS, manifest i złożony PDF.
+
+Otwarte / dalej:
+- Końcowy przegląd całego sprawozdania przez zespół i uzgodnienie wkładu autorów (#37, #46).
+
 ## 2026-11-30 - porównanie dowozu do Płaszowa w panelu (#107)
 
 **Kto:** Kacper Lipiec

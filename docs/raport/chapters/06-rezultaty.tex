@@ -1,5 +1,5 @@
 \chapter{REZULTATY SYMULACJI}
-Dane GPS pokazują, jak często po krótszej lub dłuższej przerwie na pętli autobus rozpoczyna następny kurs z opóźnieniem. Czasy przyjazdów odtworzone z GPS służą też do porównania sześciu modeli i oceny, co do prognoz wnoszą obiegi pojazdów oraz wspólne zakłócenia na odcinkach. W eksperymentach zmieniamy warunki przejazdu lub rozkład przy ustalonych parametrach modelu i odnosimy wyniki do przebiegu kontrolnego. W osobnym studium dojazdu do Areny porównujemy czasy całej podróży, z dojściem i przesiadkami, na podstawie październikowych rozkładów.
+Dane GPS pokazują, jak często po krótszej lub dłuższej przerwie na pętli autobus rozpoczyna następny kurs z opóźnieniem. Czasy przyjazdów odtworzone z GPS służą też do porównania sześciu modeli i oceny, co do prognoz wnoszą obiegi pojazdów oraz wspólne zakłócenia na odcinkach. W eksperymentach DES zmieniamy warunki przejazdu lub rozkład przy ustalonych parametrach modelu i odnosimy wyniki do przebiegu kontrolnego. Osobne porównania rozkładowe pokazują czas całej podróży do Areny według październikowej oferty oraz możliwe korzyści z dowozu do dworca Kraków Płaszów według rozkładów listopadowych.
 
 \section{Przenoszenie opóźnień między kursami w danych GPS}
 Układając rozkład, organizator musi zdecydować, ile czasu zostawić autobusowi na pętli przed następnym kursem. Krótka przerwa pozwala lepiej wykorzystać pojazd, ale może sprawić, że spóźni się także następny odjazd. Dane GPS pomagają wskazać obiegi, w których warto rozważyć zmianę długości przerw.
@@ -9,7 +9,7 @@ Po kontroli chronologii (sekcja~\ref{sec:kontrola-chronologii-gps}) oceniliśmy,
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/gps-propagation-test.png}
-\caption{Odsetki późnych odjazdów w zwykłych dobach TEST, według planowej przerwy i spóźnienia poprzedniego przyjazdu. Wykres pokazuje całą próbę przed wyłączeniem par o niespójnej chronologii.}
+\caption{Odsetki odjazdów spóźnionych o co najmniej 2 min i liczebności par ($n$) według planowej przerwy i spóźnienia poprzedniego przyjazdu. Zwykłe doby TEST po wyłączeniu par o niespójnej chronologii.}
 \label{fig:zapas-gps}
 \end{figure}
 
@@ -247,30 +247,32 @@ Przy 2 i 5 min wskaźnik oparty na obiegach dawał ten sam wynik dla wszystkich 
 
 \section{Zapas między kursami i autobus rezerwowy}
 \label{sec:ponowione-skany}
-\subsection{Zapas między kursami i koszt przesunięcia oferty}
+\subsection{Dodanie zapasu między kursami linii 301}
 Jeśli kolejne kursy często ruszają z opóźnieniem, organizator może rozważyć wydłużenie przerw między nimi. Taki zapas daje autobusowi czas na nadrobienie spóźnienia, ale zajmuje pojazd na dłużej i może przesunąć przyjazdy na później. Sprawdziliśmy, czy ewentualna poprawa punktualności uzasadnia ten koszt na linii 301, która miała najwyższe średnie spóźnienie w uprzednim zestawieniu GPS dla pięciu dni roboczych.
 
 Przed wybranymi kursami planowanymi między 15:00 a 19:00 dodaliśmy 2, 5 lub 8 min przerwy (sekcja~\ref{sec:metoda-zapas-301}). Średnie spóźnienie względem planu wyniosło 110,7 s w pierwotnym rozkładzie, a po wydłużeniu przerw odpowiednio 111,1 s, 111,6 s i 111,8 s. Przy zapasie 5 min spóźnienie względem rozkładu wzrosło średnio o 0,9 s, a autobus przyjeżdżał średnio o 271,8 s później, czyli o około 4 min i 32 s. Zajętość pojazdów, z przerwami między kursami, wzrosła łącznie o 1,5 pojazdogodziny na dobę. Porównanie obejmuje przyjazdy linii 301 z całej doby, od drugiego przystanku każdego kursu.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/buffer-301.png}
-\caption{Wpływ przesunięcia rozkładu 301: spóźnienie wobec własnego planu, zmiana rzeczywistego przyjazdu i zajętość pojazdów.}
+\caption{Wpływ dłuższych przerw na linii 301 na spóźnienie względem rozkładu danego wariantu i na godzinę przyjazdu w symulacji.}
 \label{fig:wniosek-zapas-301}
 \end{figure}
 
 Na linii 301 spośród badanych wariantów należy zachować pierwotny rozkład, jeśli celem są wcześniejsze przyjazdy bez wydłużania pracy autobusów. Żadne z trzech wydłużeń przerwy nie poprawiło średniej punktualności względem własnego planu. Po dodaniu 5 min pasażer docierał średnio około 4 min i 32 s później, a pojazdy były zajęte łącznie o 1,5 godziny dłużej na dobę (rys.~\ref{fig:wniosek-zapas-301}).
 
-\begin{samepage}
-Przy tej samej flocie i czasie pracy przesunięcie dwóch weekendowych odjazdów z Niepołomic o maksymalnie 5 min skróciło średni najdłuższy odstęp z 71 do 66 min. Średnie oczekiwanie skróciło się w tym kierunku o 10 s. W dni robocze najdłuższy odstęp skrócił się o około 5 min w obu kierunkach, a średnie oczekiwanie spadło o 9 s z Nowego Kleparza i wzrosło o 21 s z Niepołomic. Jeżeli celem jest ograniczenie pojedynczej długiej przerwy, warto rozważyć korektę dwóch weekendowych kursów. Przed zmianą rozkładu organizator powinien sprawdzić wymagane przerwy kierowców i wpływ korekty na przesiadki.
-\par
-\end{samepage}
+\subsection{Korekta odjazdów linii 301 przy tej samej flocie}
+Organizator może skrócić pojedynczą długą przerwę w odjazdach, jeśli przesunie wybrane kursy w ramach dotychczasowych obiegów. Sprawdziliśmy, czy taki zabieg skraca też średnie oczekiwanie na pętli. W tym porównaniu liczba autobusów i kursów oraz łączny czas pracy floty pozostają takie same (sekcja~\ref{sec:metoda-korekta-301}).
+
+Przy przesunięciach do 5 min średni najdłuższy odstęp w weekendowych odjazdach z Niepołomic spadł z 71 do 66 min, a średnie oczekiwanie skróciło się o 10 s. Zmieniliśmy wtedy godziny dwóch kursów na dobę. W dni robocze najdłuższy odstęp skrócił się o około 5 min w obu kierunkach. Średnie oczekiwanie spadło o 9 s z Nowego Kleparza i wzrosło o 21 s z Niepołomic.
+
+Jeśli priorytetem jest ograniczenie najdłuższej przerwy, w pierwszej kolejności warto rozważyć korektę dwóch weekendowych kursów z Niepołomic. W dni robocze w tym kierunku krótsza najdłuższa przerwa oznaczała dłuższe oczekiwanie średnio w całym badanym oknie. Przed przesunięciem kursów warto sprawdzić, ilu podróżnych korzysta z tych odjazdów, jakie przesiadki umożliwiają oraz ile czasu kierowcy potrzebują na przerwę.
 
 \subsection{Autobus rezerwowy po incydencie}
 Jeśli po utrudnieniu dyspozytor ma do dyspozycji jeden autobus rezerwowy, musi zdecydować, na którą linię go wysłać i kiedy dodatkowy odjazd da największą korzyść. Rezerwa może skrócić wyjątkowo długą przerwę albo poprawić średnie oczekiwanie na pętli. Porównanie reguł i czasów reakcji pomaga opracować sposób użycia autobusu, który odpowiada wybranemu celowi.
 
-Na odcinku Muzeum Narodowe - Jubilat dodaliśmy 5 min jazdy kursom z planowym odjazdem w oknie 16:30--17:00. O 17:00 podejmowaliśmy decyzję, czy wysłać autobus rezerwowy z Os. Podwawelskiego na linię 124 do Areny, 300 do lotniska lub 708 do Bronowic Małych. Linię wybieraliśmy według największego przewidywanego opóźnienia lub najdłuższej przewidywanej przerwy między odjazdami. Obie reguły korzystały z informacji dostępnych do chwili decyzji. W 300 symulacjach incydentu oceniliśmy łącznie 2\,700 wariantów decyzji, w tym przebiegi kontrolne.
+Na odcinku Muzeum Narodowe - Jubilat dodaliśmy 5 min jazdy kursom z planowym odjazdem w oknie 16:30--17:00. Przyjęliśmy, że o 17:00 autobus i kierowca są już do dyspozycji na Os. Podwawelskim. Z tego miejsca rezerwa mogła wykonać dodatkowy odjazd na linii 124 do Areny, 300 do lotniska lub 708 do Bronowic Małych. Linię wybieraliśmy według największego przewidywanego opóźnienia lub najdłuższej przewidywanej przerwy między odjazdami. Obie reguły korzystały z informacji dostępnych do chwili decyzji. W 300 symulacjach incydentu oceniliśmy łącznie 2\,700 wariantów decyzji, w tym przebiegi kontrolne.
 
-Dla reguły najdłuższej przerwy przy reakcji po 2 min różnica względem kontroli wynosi -4,4 s dla średniego oczekiwania i -273,9 s dla najdłuższej części przerwy wokół 17:00. Przy reakcji po 5 min te różnice wynoszą -5,9 i -206,8 s. Wartości ujemne oznaczają skrócenie czasu. Średnia obejmuje trzy linie w godzinach 17:00--18:00. Mierzymy ofertę odjazdów z pętli.
+Dla reguły najdłuższej przerwy odjazd po 2 min skrócił średnie oczekiwanie o 4,4 s względem incydentu bez rezerwy. Najdłuższa część przerwy wokół 17:00 była krótsza o 273,9 s. Po 5 min uzyskaliśmy odpowiednio 5,9 i 206,8 s. Średnie oczekiwanie dotyczy osób przychodzących równomiernie od 17:00 do 18:00, z taką samą wagą dla każdej z trzech linii. Przy dzieleniu przerwy przez dodatkowy autobus liczymy jej dłuższą część. Obie miary dotyczą odjazdów z pętli.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/reserve-bus.png}
@@ -278,9 +280,9 @@ Dla reguły najdłuższej przerwy przy reakcji po 2 min różnica względem kont
 \label{fig:wniosek-rezerwa}
 \end{figure}
 
-W badanym incydencie najlepiej chronił przed długą przerwą dodatkowy odjazd po 2 min na linii z największym przewidywanym odstępem. Reguła za każdym razem wskazała linię 124 i skróciła najdłuższą część przerwy wokół 17:00 średnio o 4 min i 34 s. Jeśli celem jest średnie oczekiwanie na trzy linie w całej godzinie, w badaniu najlepiej wypadła reakcja po 5 min, z poprawą o około 6 s (rys.~\ref{fig:wniosek-rezerwa}).
+Gdy autobus i kierowca są już na miejscu, szybki dodatkowy odjazd może przerwać wyjątkowo długie oczekiwanie. Przy reakcji po 2 min reguła najdłuższej przerwy za każdym razem wskazała linię 124 i skróciła najdłuższą część przerwy wokół 17:00 średnio o 4 min i 34 s. Największą poprawę średniego oczekiwania dała reakcja po 5 min. Obie reguły skróciły je wówczas o około 6 s dla trzech linii łącznie (rys.~\ref{fig:wniosek-rezerwa}).
 
-Linię warto wybierać według miejsca, w którym rezerwa może rozdzielić długą przerwę. W badanym przypadku obie reguły prawie zawsze wskazywały tę samą linię. Skierowanie tam rezerwy miało więc przede wszystkim zabezpieczyć pasażerów czekających najdłużej. Decyzja o stałym dyżurze wymagałaby zestawienia tej korzyści z kosztem gotowości autobusu i kierowcy oraz liczbą osób korzystających z dodatkowego kursu.
+W badanym przypadku obie reguły prawie zawsze wskazywały tę samą linię, więc wynik przede wszystkim pokazuje, ile daje przerwanie długiego oczekiwania na 124. Symulacja obejmuje dodatkowy odjazd z pętli. Do decyzji o stałym dyżurze potrzebne byłyby także dane o liczbie pasażerów korzystających z rezerwy, koszcie gotowości załogi i pojazdu oraz możliwości wykonania całego kursu i powrotu autobusu.
 
 \section{Studium przypadku linii AGH - Arena}
 Bezpośredni autobus z Miasteczka Studenckiego AGH do Areny to pomysł naszego zespołu. Organizator może przeznaczyć dostępne autobusy na taką linię lub na dodatkowe kursy istniejących linii. Nowa linia ogranicza potrzebę przesiadania się, a dodatkowe kursy poprawiają ofertę na odcinkach już obsługiwanych. Porównanie przy zbliżonym czasie pracy pojazdów pokazuje, kto zyskuje na każdej zmianie i ile autobusów potrzeba w szczycie.
