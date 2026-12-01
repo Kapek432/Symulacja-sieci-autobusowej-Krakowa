@@ -24,6 +24,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [x] Zachowany wzorzec AGH SSD: źródła, styl, parametry i referencyjny PDF. Docelowy raport zachowuje osiem rozdziałów: cel i zakres, charakterystyka problemu, dane porównawcze, model formalny, realizacja praktyczna, rezultaty symulacji, dyskusja wyników, podsumowanie; poniższe tematy umieszczamy jako podrozdziały tej struktury.
 - [x] Cel i cztery pytania badawcze w [sprawozdaniu](../raport/main.tex) i [planie badawczym](../raport/PLAN_BADAWCZY.md).
+- [x] Dodano sekcję „Wkład autorów” w podsumowaniu [sprawozdania](../raport/main.pdf) (#46).
 - [x] Uzasadnienie biznesowe i wnioski do dotychczasowych wyników (#106). Przed wynikami opisano, jaką decyzję może wspierać badanie. Po wynikach podano odpowiedzi na pytania praktyczne wraz z ich uzasadnieniem, kosztami i zakresem zastosowania. Wnioski do przyszłych eksperymentów powstaną po ich wykonaniu.
 - [x] Rozpoznano połączenie Borek Fałęcki - Libertów - Czerwone Maki P+R (#107). [Audyt rozkładu, wstępne czasy podróży i warianty](../results/LIBERTOW_ROZEZNANIE.md).
 - [x] Przetestowano próbne rozkłady nowej linii i dodatkowych kursów 235 przy dwóch autobusach w obu wariantach (#107). [Pilotaż planowy](../results/LIBERTOW_ROZEZNANIE.md#pilotaż-trzech-ofert).
