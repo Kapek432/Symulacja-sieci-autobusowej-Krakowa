@@ -3,7 +3,6 @@ local/
 .env
 .env.*
 AGENTS.local.md
-.cursor/rules/git-commits.mdc
 
 # Plany robocze agentów
 /docs/superpowers/plans/
