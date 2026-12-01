@@ -1,4 +1,4 @@
-"""Build and check an offline city bundle without replacing a working partial run."""
+"""Buduje i sprawdza pakiet mapy offline z zachowaniem wcześniejszych plików."""
 
 import argparse
 import hashlib
@@ -191,7 +191,7 @@ def execute(
                 break
     if work.exists() and not resume:
         raise ValueError("Istnieje eksport roboczy; uzyj --resume")
-    # Reuse verified tile artifacts when only publication code/network metadata changed.
+    # Przy zmianie publikacji lub metadanych sieci używamy sprawdzonych kafli.
     # Raster identities still rehash sources below; changed geometry code/dependencies rebuilds.
     previous_index = destination / "city.json"
     if resume and not work.exists() and previous_index.is_file():
@@ -230,7 +230,7 @@ def execute(
             saved = json.loads(completed.read_text())
             if saved.get("identity") == raster["identity"]:
                 try:
-                    # Validate mesh hashes as well, even when only the raster stayed unchanged.
+                    # Sprawdzamy sumy siatki również wtedy, gdy raster pozostał ten sam.
                     from krakbus.viz.city.rasters import file_info
 
                     if all(

@@ -4,7 +4,9 @@ import numpy as np
 
 
 def test_dispatch_forecast_is_independent_of_future_events(monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "tools/m6"))
+    monkeypatch.syspath_prepend(
+        str(Path(__file__).resolve().parents[2] / "tools/network_experiments")
+    )
     from reserve_bus import DECISION, _forecast
 
     first = np.array([0, 2, 4])
@@ -45,7 +47,9 @@ def test_dispatch_forecast_is_independent_of_future_events(monkeypatch):
 
 
 def test_later_launch_excludes_departures_too_close_to_reserve(monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "tools/m6"))
+    monkeypatch.syspath_prepend(
+        str(Path(__file__).resolve().parents[2] / "tools/network_experiments")
+    )
     from reserve_bus import DECISION, _choose, _measure
 
     snapshot = {

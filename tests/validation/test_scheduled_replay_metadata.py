@@ -13,7 +13,10 @@ from tests.sim.operational_fixtures import operational_net
 
 @pytest.mark.parametrize("hold", [False, True])
 def test_incident_replay_preserves_model_revision(tmp_path, monkeypatch, hold):
-    path = Path(__file__).resolve().parents[2] / "tools/m6/city_disruptions.py"
+    path = (
+        Path(__file__).resolve().parents[2]
+        / "tools/network_experiments/city_disruptions.py"
+    )
     spec = importlib.util.spec_from_file_location("city_disruptions_metadata", path)
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)

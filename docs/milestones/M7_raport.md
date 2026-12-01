@@ -62,10 +62,10 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [x] Obszerny [przewodnik matematyczny](../model/MATEMATYKA_PROJEKTU.md) od podstaw: dane, model i jego warianty, kalibracja, badania wrażliwości, walidacja, scenariusze, geometria i ograniczenia, z przykładami liczbowymi oraz odnośnikami do kodu (29.10.2026). Materiał pomocniczy, bez oznaczania raportu końcowego jako zakończonego.
 - [x] Dokumentacja produkcyjnego Pythona w stylu Google, komentarze do wzorów i jednostek oraz aktualne odnośniki do implementacji w konspekcie; Google-style sprawdzany przez Ruff (26.10.2026).
-- [ ] `README.md`: wymagania, `uv sync`, gdzie dane, jak zbudować events, jak odpalić sim, calib (skrót), scenariusze, eksport Unity
-- [ ] Jedno „główne” polecenie lub krótki skrypt `scripts/reproduce_core.sh` (nawet jeśli pełna kalibracja trwa długo — wtedy reproduce na zamrożonych artefaktach)
-- [ ] Wersje zależności (`uv.lock`)
-- [ ] Jakie dane muszą być lokalnie (raw niepubliczny) vs co jest w `processed/` do odtworzenia wykresów
+- [x] [README dla nowej osoby](../../README.md#szybki-start-bez-pobierania-danych) opisuje start panelu, przykład DES, Unity i PDF oraz prowadzi do instrukcji kalibracji, scenariuszy i eksportów (#38).
+- [x] Publiczna weryfikacja i publikacja z zamrożonych artefaktów mają wspólne narzędzie `tools/reproduce_final.py`. W czystej kopii sprawdzono instalację, publiczną kontrolę plików, panel, małą próbę DES i kompilację PDF.
+- [x] Instrukcja używa `uv sync --frozen` i `npm ci` z wersjami zależności zapisanymi w repozytorium.
+- [x] [Dostęp do archiwum](../../README.md#dostęp-do-archiwum-danych) opisuje prośbę o dostęp, układ surowych danych i osobne artefakty do pełnego odtworzenia. Przykład 179 zweryfikowano od surowych danych po wykres (#38).
 
 ### C. Prezentacja
 
@@ -87,7 +87,8 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [ ] Tag / commit „submission” (gdy będziecie gotowi commitować)
 - [ ] Lista ścieżek do figurek i demo Unity
-- [ ] Sprawdzenie, że `TEMAT.md` nadal jest czystym opisem tematu (plan realizacji osobno)
+- [x] Krótki opis tematu i drzewo katalogów w [głównym README](../../README.md).
+- [x] Uporządkować katalogi narzędzi, połączyć instrukcje eksportu Unity i sprawdzić, czy nowe ścieżki pozwalają odtworzyć opublikowane tabele i wykresy.
 
 ## Definition of Done
 
@@ -150,7 +151,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [x] Powtórzyć końcowy [audyt liczników, postojów i wspólnych czasów odcinków](../results/FINAL_AUDYT_LICZNIKOW.md): 1758 chwil, pięć kontroli BusFleet i sparowane zdarzenia tej samej doby.
 
-- [x] Dodać wspólne [verify/report i lokalne archiwum](../data/ODTWARZANIE_FINAL.md): 15 publikatorów, 81 identycznych tabel i figur, fizyczna izolacja publikacji i kontrola SHA.
+- [x] Dodać wspólne [verify/report i lokalne archiwum](../../README.md#odtworzenie-końcowych-wyników): 15 publikatorów, 81 identycznych tabel i figur, fizyczna izolacja publikacji i kontrola SHA.
 
 - [x] Uzupełnić abstrakt, kontekst literaturowy z [dowodami źródłowymi](../raport/ZRODLA_I_DOWODY.md), rzeczywiste ustawienia zasobów, audyt Unity i wyprowadzenia w dodatku. Niewykonane badania opisano jako dalszą pracę; pozostaje końcowy przegląd autorów.
 

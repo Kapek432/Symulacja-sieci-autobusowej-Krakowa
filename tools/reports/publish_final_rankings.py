@@ -15,7 +15,7 @@ from krakbus.validation.artifacts import completed_partition
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
-HELPER = ROOT / "tools/m6/disruption_sensitivity.py"
+HELPER = ROOT / "tools/network_experiments/disruption_sensitivity.py"
 
 
 def rank_correlation(predicted, actual):

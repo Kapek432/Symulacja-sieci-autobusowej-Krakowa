@@ -31,6 +31,63 @@ Zasady:
 
 ---
 
+## 2026-12-01 - katalog narzędzi do eksperymentów sieciowych
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) nazwij narzędzia eksperymentów według zastosowania.
+
+Zrobione:
+- Przeniesiono 34 pliki do `tools/network_experiments/`. Dostosowano polecenia w instrukcjach, importy, testy i manifest odtwarzania. Przygotowanie sceny miejskiej i audyt liczników korzystają z przeniesionego eksportera GPS.
+
+Decyzje:
+- Zachowano pierwotne ścieżki w zapisach zamrożonych przebiegów, gdzie identyfikują konkretną wersję kodu.
+
+Sprawdzone:
+- Ruff i pełna seria Pythona, 1105 zaliczonych testów. Uruchomiono odtwarzanie raportów z zamrożonych artefaktów. Wszystkie 81 tabel CSV i wykresów PNG z indeksu publikacji zachowało swoje sumy SHA-256.
+- Eksport GPS dla linii 179 z 14.10.2026 w godz. 07:30-08:00 dał identyczne dane i metadane przed i po przeniesieniu narzędzia. Próba objęła 2775 pozycji 15 pojazdów.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
+## 2026-12-01 - porządki w instrukcji i narzędziach projektu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) uporządkuj pliki projektu i instrukcje.
+
+Zrobione:
+- Przeniesiono opis tematu i dodano drzewo katalogów w głównym README. Scalono instrukcje eksportu Unity i przeniesiono eksporter pozycji GPS do narzędzi Unity. Logger i tygodniowa analiza obserwacji trafiły do `tools/observations/`.
+- Usunięto prototypy Geoportalu, ich ilustracje i dodatkowy punkt wejścia do Mareya. Ujednolicono język opisów w narzędziu eksportu GPS i wskazanych modułach Pythona.
+
+Decyzje:
+- Eksport pozycji GPS zachowuje osobne polecenie, ponieważ odtwarza surowe raporty pojazdów. Jego polecenie i format plików opisano w instrukcji eksportów Unity.
+
+Sprawdzone:
+- Ruff i 17 testów eksportu GPS oraz weryfikacji manifestu. Drzewa składniowe 14 zmienionych modułów produkcyjnych są zgodne po pominięciu docstringów.
+
+Otwarte / dalej:
+- W kolejnym commicie zmiana nazwy katalogu eksperymentów sieciowych.
+
+## 2026-12-01 - instrukcja uruchomienia dla nowej osoby (#38)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) uporządkuj instrukcję uruchomienia projektu, (docs) scal instrukcję odtwarzania wyników z README, (docs) usuń przeniesioną instrukcję odtwarzania.
+
+Zrobione:
+- Przebudowano główny README. Dodano szybki start panelu, próbę DES, publiczną weryfikację, odtwarzanie demonstracji w Unity i skład PDF. Opisano dostęp do surowego archiwum poprzez Dysk Google, pracę loggera i przygotowanie własnej symulacji. Instrukcję odtwarzania wyników scalono z głównym README. Odnośniki w dokumentacji i generatorach raportów prowadzą bezpośrednio do tej sekcji.
+
+Decyzje:
+- Oddzielono pokazy z publicznych plików od odtworzenia obserwacji i publikacji z lokalnych danych. Kompilacja zapisuje lokalne `build/main.pdf`, dzięki czemu weryfikacja nadal obejmuje opublikowany PDF.
+
+Sprawdzone:
+- W czystej kopii przeprowadzono instalację zależności, publiczną kontrolę manifestu, małą próbę DES, start panelu i jego 13 testów oraz kompilację PDF. Przykład 179 sprawdzono na surowych partycjach 13-15 października. Dla 14 października powstał przebieg DES z 246 kursami i wykres Mareya.
+- Po przeniesieniu odnośników przeszło 27 testów publikacji i odtwarzania wyników oraz weryfikacja publicznego manifestu.
+
+Otwarte / dalej:
+- Powtórzyć próbę z rozpakowanego ZIP-a przy składaniu pakietu oddania (#40).
+
 ## 2026-12-01 - wkład autorów w sprawozdaniu (#46)
 
 **Kto:** Kacper Lipiec
@@ -770,7 +827,7 @@ Otwarte / dalej:
 **Commity:** `(feat) przygotuj pakiet odtwarzania i uzupełnij sprawozdanie`.
 
 Zrobione:
-- Dodano wspólne verify/report/bundle: inwentarz SHA, 15 publikatorów w fizycznej kopii i lokalne archiwum kodu oraz analiz. Wszystkie 81 porównanych tabel CSV i figur PNG odtworzono identycznie. [Instrukcja](data/ODTWARZANIE_FINAL.md).
+- Dodano wspólne verify/report/bundle: inwentarz SHA, 15 publikatorów w fizycznej kopii i lokalne archiwum kodu oraz analiz. Wszystkie 81 porównanych tabel CSV i figur PNG odtworzono identycznie. [Instrukcja](../README.md#odtworzenie-końcowych-wyników).
 - Uzupełniono abstrakt, przegląd literatury i zakres porównań, rzeczywiste ustawienia zasobów, wyniki audytu liczników oraz wyprowadzenia w dodatku. [Dowody pełnotekstowe źródeł](raport/ZRODLA_I_DOWODY.md). Materiał spotkania zawiera krótkie wyjaśnienie liczników i figurę.
 
 Decyzje:

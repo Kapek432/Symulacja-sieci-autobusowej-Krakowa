@@ -58,7 +58,7 @@ def summarize_effects(metrics, protocol):
                 if protocol.references != ("baseline",) and variant == reference:
                     continue
                 difference = values[variant] - baseline
-                # Missing days are never silently reweighted to the available days.
+                # Braki dni pozostają jawne przy ustalonych wagach.
                 effects = (
                     difference.groupby("replication")
                     .agg(lambda s: s.mean() if s.notna().all() else np.nan)

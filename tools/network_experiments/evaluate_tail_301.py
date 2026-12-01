@@ -47,12 +47,12 @@ def evaluate(protocol):
         "runtime": runtime_fingerprint(
             ROOT,
             extra_files=(
-                "tools/m6/tail_301.py",
-                "tools/m6/evaluate_tail_301.py",
-                "tools/m6/tail_301_fast.py",
-                "tools/m6/evaluate_shared_ablation.py",
-                "tools/m6/starts_301.py",
-                "tools/m6/pilot_301.py",
+                "tools/network_experiments/tail_301.py",
+                "tools/network_experiments/evaluate_tail_301.py",
+                "tools/network_experiments/tail_301_fast.py",
+                "tools/network_experiments/evaluate_shared_ablation.py",
+                "tools/network_experiments/starts_301.py",
+                "tools/network_experiments/pilot_301.py",
             ),
         ),
     }

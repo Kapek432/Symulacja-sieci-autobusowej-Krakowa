@@ -270,7 +270,7 @@ Jeśli mediana rośnie z 40 s do 160 s, różnica wynosi 120 s. To statystyka ob
 
 Osobno badamy wzrost rozrzutu, np. stosunek $\operatorname{SD}(D\mid g=4)/\operatorname{SD}(D\mid g=0)$. Wynik 1,8 oznacza odchylenie standardowe większe o 80%, a nie większe o 80 s.
 
-Kod historycznej analizy M1: [`s4`](../../sandbox/gtfs-experiments/week_analysis.py#L523). Produkcyjne statystyki do kalibracji mają własne reguły wsparcia w [`calib/summary.py`](../../src/krakbus/calib/summary.py); podobne nazwy nie oznaczają identycznego agregowania wszystkich dawnych analiz.
+Kod historycznej analizy M1: [`s4`](../../tools/observations/week_analysis.py#L523). Produkcyjne statystyki do kalibracji mają własne reguły wsparcia w [`calib/summary.py`](../../src/krakbus/calib/summary.py); podobne nazwy nie oznaczają identycznego agregowania wszystkich dawnych analiz.
 
 ### Błąd odstępu i zbijanie autobusów
 
@@ -302,7 +302,7 @@ Dodatnie $\beta$ sugeruje, że większa luka wiąże się z dalszym wzrostem luk
 
 Kod szacuje klastrowy błąd standardowy jako $\sqrt{\sum_c(\sum_{j\in c}\widetilde x_j\widehat\varepsilon_j)^2}/\sum_j\widetilde x_j^2$, grupując zależne obserwacje po kursie i dniu. To konkretna implementacja bez wszystkich możliwych poprawek małopróbkowych, a nie pełne modelowanie przyczynowego efektu pasażerów.
 
-Kod: [`fe_slope`](../../sandbox/gtfs-experiments/week_analysis.py#L118), [`s7`](../../sandbox/gtfs-experiments/week_analysis.py#L935).
+Kod: [`fe_slope`](../../tools/observations/week_analysis.py#L118), [`s7`](../../tools/observations/week_analysis.py#L935).
 
 ### Kontrola permutacyjna zbliżeń
 
@@ -310,7 +310,7 @@ Eksploracyjny raport porównuje udział bardzo małych luk z przybliżonym model
 
 Iloraz udziału obserwowanego i średniego udziału z permutacji większy od 1 wskazuje nadwyżkę danego zjawiska wobec tej konkretnej kontroli. Nie jest sam w sobie p-value ani dowodem mechanizmu pasażerskiego. Przetasowanie niszczy wybrane zależności i nie wyrównuje wszystkich różnic. Historyczny raport używa 20 takich permutacji. To istniejąca analiza eksploracyjna M1; planowane badania scenariuszy samoistnego zbijania w M5 są osobnym, szerszym zadaniem.
 
-Kod: [`s8`](../../sandbox/gtfs-experiments/week_analysis.py#L1006).
+Kod: [`s8`](../../tools/observations/week_analysis.py#L1006).
 
 ### Wspólne zakłócenia i ciężkie ogony
 
@@ -320,7 +320,7 @@ W historycznej analizie M1 korelacja między liniami była wyraźniejsza na tym 
 
 Ciężkie ogony badamy m.in. przez kwantyle i kurtozę. Nadwyżkowa kurtoza porównuje czwarty moment ze wzorcem normalnym; dla rozkładu normalnego wynosi zero. Duże dodatnie wartości wskazują większe znaczenie ekstremów. Pomiar jest bardzo wrażliwy na błędy danych i rzadkie skrajności, dlatego wybór t-Studenta wymaga równolegle kontroli jakości zdarzeń.
 
-Kod: [`s10`](../../sandbox/gtfs-experiments/week_analysis.py#L1185), [`s13`](../../sandbox/gtfs-experiments/week_analysis.py#L1432). Uzasadnienie decyzji: [plan realizacji](../PLAN_REALIZACJI.md).
+Kod: [`s10`](../../tools/observations/week_analysis.py#L1185), [`s13`](../../tools/observations/week_analysis.py#L1432). Uzasadnienie decyzji: [plan realizacji](../PLAN_REALIZACJI.md).
 
 <a id="rozdzial-06"></a>
 
@@ -541,7 +541,7 @@ gdy mianownik jest dodatni. Wynik 0,8 oznacza relację median odpowiadającą re
 
 Inna miara to nachylenie regresji początku następnego kursu względem końca poprzedniego. Sama korelacja, nachylenie i reset z median mierzą różne aspekty. Zmiana składu par, zapasów i napływającego opóźnienia może zmienić każdą z nich w inny sposób.
 
-Kod eksploracyjny: [`s6`](../../sandbox/gtfs-experiments/week_analysis.py#L739). Produkcyjna analiza par: [`validation/loops.py`](../../src/krakbus/validation/loops.py), [`calib/summary.py`](../../src/krakbus/calib/summary.py).
+Kod eksploracyjny: [`s6`](../../tools/observations/week_analysis.py#L739). Produkcyjna analiza par: [`validation/loops.py`](../../src/krakbus/validation/loops.py), [`calib/summary.py`](../../src/krakbus/calib/summary.py).
 
 <a id="rozdzial-10"></a>
 
@@ -945,7 +945,7 @@ Zegar prezentacji przesuwa czas o $\Delta T=v\Delta t_{real}$. Prędkość 10 oz
 
 ### Przybliżone opóźnienie przy raporcie GPS w pokazie
 
-Odtwarzanie surowych pozycji ma dodatkowy historyczny eksporter w `src/viz/export_unity.py`. Jego zadaniem jest również oszacowanie koloru opóźnienia pomiędzy przystankami. To **inna konstrukcja niż dobre zdarzenia przystankowe używane do kalibracji**. Nie można przenieść jego uproszczeń na definicję obserwacji w `observed/events.py`.
+Odtwarzanie surowych pozycji ma dodatkowy historyczny eksporter w `tools/unity/export_gps_positions.py`. Jego zadaniem jest również oszacowanie koloru opóźnienia pomiędzy przystankami. To **inna konstrukcja niż dobre zdarzenia przystankowe używane do kalibracji**. Nie można przenieść jego uproszczeń na definicję obserwacji w `observed/events.py`.
 
 Dla odległości $d_{prev}$ od poprzedniego słupka i $d_{cur}$ od bieżącego wyznacza udział $f=d_{prev}/(d_{prev}+d_{cur})$, ograniczony do $[0,1]$, i planowany czas w miejscu raportu $t^0=B^0_{prev}+f(A^0_{cur}-B^0_{prev})$. Są to proste odległości w lokalnych metrach, a nie postęp po łuku drogi. Na zakręcie albo w bocznej ulicy taki kolor jest przybliżeniem.
 
@@ -953,7 +953,7 @@ Na przystanku planowany moment jest przedziałem $[A^0,B^0]$. Wzór $D_{display}
 
 Ten samodzielny eksporter wybiera bieżącą lub poprzednią lokalną datę według mniejszej rozbieżności, używając lokalnych północy. Nie zastępuje to wersjonowanego dopasowania usług i początku doby GTFS w głównym pipeline. Pobyt przy początku trasy przed odjazdem jest oznaczany jako `layover`, z nieznanym opóźnieniem zamiast mylącego dużego przyspieszenia. Brak dopasowanego kursu również pozostawia opóźnienie nieznane. Opis dotyczy tej ścieżki eksportu GPS, a nie wszystkich formatów eksportu zdarzeń.
 
-Kod: [`scheduled_offset`](../../src/viz/export_unity.py#L151), [`build`](../../src/viz/export_unity.py#L217), [kontrakt eksportu GPS](../../src/viz/EXPORT.md). Kontrola jakości i walidacja matematyczna nadal korzystają z osobno opisanych zdarzeń kanonicznych.
+Kod: [`scheduled_offset`](../../tools/unity/export_gps_positions.py#L141), [`build`](../../tools/unity/export_gps_positions.py#L207), [kontrakt eksportu GPS](../unity/EXPORT_UNITY.md#pozycje-gps-obs_peak30jsonl). Kontrola jakości i walidacja matematyczna nadal korzystają z osobno opisanych zdarzeń kanonicznych.
 
 ### Wykres Mareya
 

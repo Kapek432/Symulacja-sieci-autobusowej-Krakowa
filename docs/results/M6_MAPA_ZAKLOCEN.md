@@ -36,7 +36,7 @@ Ranking porównuje wybrane odcinki w jednym oknie jednej doby. Skutki zależą o
 Potrzebny jest katalog wynikowy [M6](WYNIKI_M6.md#odtworzenie) z rejestrem, planem i replayem, oraz migawka GTFS z jego metadanych. Skrypt sprawdza skróty artefaktów i zgodność odtworzonego planu. Tryb `--select` służy do zapisania do nowego pliku wyboru odcinków przed symulacją. Do odtworzenia tego przebiegu użyj protokołu zapisanego w repozytorium.
 
 ```bash
-uv run python tools/m6/city_disruptions.py \
+uv run python tools/network_experiments/city_disruptions.py \
   --m6 data/processed/scheduled-start-refit-v1 \
   --static data/raw_A/static \
   --protocol configs/experiments/scheduled-start-v2/disruptions.json \

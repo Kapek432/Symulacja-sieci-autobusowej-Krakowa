@@ -39,7 +39,7 @@ from krakbus.validation.artifacts import (
 )
 
 logger = logging.getLogger(__name__)
-HELPER = "tools/m6/city_disruptions.py"
+HELPER = "tools/network_experiments/city_disruptions.py"
 spec = importlib.util.spec_from_file_location("final_disruption_metrics", ROOT / HELPER)
 metrics = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(metrics)

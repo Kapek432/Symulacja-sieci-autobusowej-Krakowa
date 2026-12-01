@@ -27,7 +27,7 @@ def _metric_plots(summary, root, prefix, *, variant_labels=None):
     selected = summary.loc[summary.comparison.eq("absolute")]
     plots = []
     for (cohort, metric), group in selected.groupby(["cohort", "metric"], sort=True):
-        # Each cohort is plotted separately. A descriptive CI is not a test.
+        # Każda grupa ma osobny wykres z opisowymi przedziałami niepewności.
         fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
         routes = sorted(group.route_id.unique())
         for index, (variant, values) in enumerate(group.groupby("variant", sort=True)):
@@ -65,7 +65,7 @@ def _profile_plots(frame, column, root, *, variant_labels=None):
     plots = []
     for (cohort, route), group in frame.groupby(["cohort", "route_id"], sort=True):
         fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
-        # First average repetitions within each day, then give days equal weight.
+        # Najpierw uśredniamy powtórzenia w każdej dobie, potem nadajemy dobom równe wagi.
         daily = group.groupby(
             ["service_date", "variant", "source", column], as_index=False
         ).sigma_e_s.mean()

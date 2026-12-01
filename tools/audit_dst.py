@@ -74,7 +74,7 @@ def main():
         Path("configs/days_split.yaml"),
         Path("configs/special_days.yaml"),
         Path(__file__),
-        Path("sandbox/gtfs-experiments/logger_autobusy.py"),
+        Path("tools/observations/logger_autobusy.py"),
         Path("src/krakbus/ingest/gtfs_versions.py"),
         Path("src/krakbus/observed/events.py"),
         *sorted(Path("data/raw_A/static").glob("*.zip")),

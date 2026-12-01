@@ -40,9 +40,9 @@ from krakbus.validation.artifacts import (
 logger = logging.getLogger(__name__)
 previous_path = sys.path.copy()
 try:
-    sys.path.insert(0, str(ROOT / "tools/m6"))
+    sys.path.insert(0, str(ROOT / "tools/network_experiments"))
     spec = importlib.util.spec_from_file_location(
-        "final_reserve_policies", ROOT / "tools/m6/reserve_bus.py"
+        "final_reserve_policies", ROOT / "tools/network_experiments/reserve_bus.py"
     )
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
@@ -138,7 +138,8 @@ def run(root, decision_path, output):
     location = next(loc for loc in old["locations"] if loc["id"] == "P1")
     shock = SegmentShock(location["from_stop"], location["to_stop"], 59400, 61200, 300)
     helpers = tuple(
-        str(path.relative_to(ROOT)) for path in (ROOT / "tools/m6").glob("*.py")
+        str(path.relative_to(ROOT))
+        for path in (ROOT / "tools/network_experiments").glob("*.py")
     )
     identity = {
         "days": cohorts["test"],

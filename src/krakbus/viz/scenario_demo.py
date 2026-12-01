@@ -105,7 +105,7 @@ def main():
     logging.basicConfig(level=logging.INFO)
     settings = load_config()
     cfg = load_sim_config(args.model)
-    # No observed boundary is used in this demonstration pair.
+    # Para przebiegów demonstracyjnych korzysta z losowego warunku brzegowego.
     from dataclasses import replace
 
     cfg = replace(cfg, boundary="delta")

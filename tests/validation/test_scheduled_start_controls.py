@@ -13,7 +13,7 @@ from tests.sim.operational_fixtures import operational_net
 def test_control_reuses_noise_but_explicitly_disables_old_start_rule():
     path = (
         Path(__file__).resolve().parents[2]
-        / "tools/m6/evaluate_scheduled_start_controls.py"
+        / "tools/network_experiments/evaluate_scheduled_start_controls.py"
     )
     spec = importlib.util.spec_from_file_location("scheduled_start_controls", path)
     module = importlib.util.module_from_spec(spec)

@@ -158,7 +158,7 @@ def _check_pair(a, b, ta, tb):
     for m in [a, b]:
         if not m.get("code"):
             raise ValueError("brak kontraktu runtime")
-    # Only the diagnostic controller changed to support explicit DES overrides.
+    # Sterownik diagnostyki obsługuje jawne nadpisania parametrów DES.
     for name, checksum in a["code"].items():
         if (
             name != "src/krakbus/calib/sensitivity.py"

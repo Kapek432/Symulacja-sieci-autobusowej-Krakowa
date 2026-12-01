@@ -54,7 +54,7 @@ def _identity(protocol):
     return {
         "protocol_sha256": sha256(PROTOCOL),
         "config_sha256": sha256(ROOT / "configs/config.yaml"),
-        "runtime": runtime_fingerprint(ROOT, extra_files=("tools/m6/tail_301.py",)),
+        "runtime": runtime_fingerprint(ROOT, extra_files=("tools/network_experiments/tail_301.py",)),
     }
 
 

@@ -6,7 +6,7 @@ Końcowy TEST obejmuje 10 zwykłych dób (7-9 i 13-19 listopada 2026 r.) oraz tr
 
 Doby CALIB i SELECT, dopasowane parametry, wybrany wariant, seedy i wcześniej użyte wersje GTFS utrzymano bez zmian. Nowe doby przeliczono tym samym protokołem, a wyniki zbiorcze, wykresy i przedziały ponownie wyznaczono z całego TEST. Wcześniejsze partie użyto po kontroli tożsamości wersji danych, modeli i protokołu. Rozkłady dla nowych dat pochodzą z uzupełnionego archiwum GTFS. Do symulacji scenariuszy wchodzą zwykłe doby po audycie rozkładów.
 
-Surowy import jest w `data/raw_A/imports/2026-11-15-20`, a kwalifikacja i odtworzone zdarzenia w `data/processed/test-extension-2026-11-21`. Obliczenia rozszerzonego TEST są w `data/processed/final-v1-extended-test`. [aktualne wyniki](../results/FINAL_WYNIKI.md), [odtworzenie publikacji i archiwum](ODTWARZANIE_FINAL.md).
+Surowy import jest w `data/raw_A/imports/2026-11-15-20`, a kwalifikacja i odtworzone zdarzenia w `data/processed/test-extension-2026-11-21`. Obliczenia rozszerzonego TEST są w `data/processed/final-v1-extended-test`. [aktualne wyniki](../results/FINAL_WYNIKI.md), [odtworzenie publikacji i archiwum](../../README.md#odtworzenie-końcowych-wyników).
 
 ## Pierwotna migawka i historia obliczeń
 

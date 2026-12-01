@@ -131,7 +131,7 @@ def export_terrain(
     rgb, src_rgb = _mosaic(rgb_paths, bbox, height=False)
     x0, z0, x1, z1 = transform_bounds("EPSG:2180", LOCAL_CRS, *bbox, densify_pts=21)
     dx, dz = (x1 - x0) / (grid_size - 1), (z1 - z0) / (grid_size - 1)
-    # Pixel centres here are the mesh vertices, including both outer boundaries.
+    # Środki pikseli wyznaczają wierzchołki siatki także na brzegach.
     node_transform = from_origin(x0 - dx / 2, z1 + dz / 2, dx, dz)
     heights = np.full((grid_size, grid_size), np.nan, dtype="float32")
     reproject(
@@ -145,9 +145,9 @@ def export_terrain(
         dst_nodata=np.nan,
         resampling=Resampling.bilinear,
     )
-    # 0 is meaningful missing coverage, so it must NOT also be GDAL NoData.
-    # min considers every source pixel in a node footprint. Four such footprints
-    # cover each mesh cell, preserving holes even when smaller than mesh spacing.
+    # Zero oznacza brak pokrycia. Wartość NoData GDAL musi się od niego różnić.
+    # Minimum uwzględnia wszystkie piksele źródłowe w obrysie wierzchołka.
+    # Cztery takie obrysy obejmują całą komórkę i zachowują ubytki mniejsze od kroku siatki.
     coverage = np.full_like(heights, -1, dtype="float32")
     reproject(
         np.isfinite(nmt[0]).astype("float32"),
@@ -190,7 +190,7 @@ def export_terrain(
         dst_nodata=0,
         resampling=Resampling.nearest,
     )
-    # Missing ortho must not be mistaken for a real black surface: cut the mesh there too.
+    # Brak ortofotomapy wycina fragment siatki, by czarny piksel nie udawał podłoża.
     rgb_at_nodes = np.full_like(coverage, -1)
     reproject(
         np.isfinite(rgb).all(axis=0).astype("float32"),
@@ -276,8 +276,7 @@ def export_terrain(
         stage = Path(temp)
         heights.tofile(stage / manifest["heights_file"])
         valid.tofile(stage / manifest["valid_file"])
-        # PNG is a plain Unity texture. Its georeference is in terrain.json,
-        # not a GDAL .aux.xml file that Unity would ignore.
+        # PNG służy Unity jako tekstura. Edytor czyta georeferencję z terrain.json.
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", rasterio.errors.NotGeoreferencedWarning)
             with rasterio.open(

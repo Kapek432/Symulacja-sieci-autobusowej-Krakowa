@@ -13,7 +13,7 @@ from tests.sim.operational_fixtures import operational_net
 
 
 def tool(name="tail_301"):
-    path = Path(__file__).resolve().parents[2] / f"tools/m6/{name}.py"
+    path = Path(__file__).resolve().parents[2] / f"tools/network_experiments/{name}.py"
     spec = importlib.util.spec_from_file_location("tail_301", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

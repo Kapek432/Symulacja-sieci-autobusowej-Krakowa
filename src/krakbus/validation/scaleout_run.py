@@ -398,7 +398,7 @@ def run(
         "target": target,
         "batch": raw["calibration"]["batch"],
     }
-    # Keep the run manifest separate from the pre-existing archived worker.
+    # Manifest przebiegu zapisujemy osobno względem istniejącego zapisu procesu obliczeń.
     open_run(output / "execution", identity, resume=resume)
     jobs = _route_jobs(raw, route_jobs)
 

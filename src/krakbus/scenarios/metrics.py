@@ -152,7 +152,7 @@ def score_replication(events, plan, settings):
             "correlation",
         )
         gaps = []
-        # W uses actual order, including overtaking. Both ends must lie in the common time window.
+        # Czas oczekiwania uwzględnia rzeczywistą kolejność i wyprzedzanie. Oba zdarzenia muszą leżeć we wspólnym oknie.
         for _, stop in rows.groupby(["direction_id", "stop_id"], sort=True):
             actual = (stop.arr_s + stop.arr_delay_s).sort_values()
             actual = actual.loc[

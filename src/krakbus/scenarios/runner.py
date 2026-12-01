@@ -31,7 +31,7 @@ def protocol_record(protocol):
         i domyślną referencję baseline dla zgodności wcześniejszych eksperymentów.
     """
     result = json.loads(json.dumps(asdict(protocol), default=str, allow_nan=False))
-    # Keep existing S1 manifests readable after extending the protocol.
+    # Zachowujemy zgodność odczytu wcześniejszych manifestów po rozszerzeniu protokołu.
     if not any(v["shocks"] for v in result["variants"]):
         result.pop("impact")
     if result.get("references") == ["baseline"]:

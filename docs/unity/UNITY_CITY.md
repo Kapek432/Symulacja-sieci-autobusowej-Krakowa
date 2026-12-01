@@ -28,10 +28,10 @@ Końcowe pakiety głównych scen są opisane w [UNITY_FINAL.md](UNITY_FINAL.md):
 - `BusReplayDesCity` odtwarza całą dobę DES na mapie Krakowa.
 - `BusReplayComparisonCity` używa tego samego zegara dla obserwacji GPS i symulacji. Przełączniki warstw działają jak w scenie porównawczej linii 179. Koła oznaczają GPS, a romby DES.
 
-Obie sceny mają ustawione domyślne ścieżki. Po przygotowaniu mapy Krakowa z powyższej instrukcji zbuduj lokalną paczkę jednym poleceniem i kliknij Play w wybranej scenie. Replay aktualnego modelu odtwarza `uv run python tools/m6/export_scheduled_replay.py`. Korzysta z nowego rejestru i zweryfikowanej geometrii wcześniejszego pokazu. Każdy kurs zaczyna się najwcześniej według rozkładu. [Pochodzenie aktualnych eksportów](../benchmarks/scheduled-refit-unity-exports.json).
+Obie sceny mają ustawione domyślne ścieżki. Po przygotowaniu mapy Krakowa z powyższej instrukcji zbuduj lokalną paczkę jednym poleceniem i kliknij Play w wybranej scenie. Replay aktualnego modelu odtwarza `uv run python tools/network_experiments/export_scheduled_replay.py`. Korzysta z nowego rejestru i zweryfikowanej geometrii wcześniejszego pokazu. Każdy kurs zaczyna się najwcześniej według rozkładu. [Pochodzenie aktualnych eksportów](../benchmarks/scheduled-refit-unity-exports.json).
 
 ```bash
-uv run python tools/m6/prepare_unity_city.py \
+uv run python tools/network_experiments/prepare_unity_city.py \
   --replay data/processed/scheduled-start-refit-v1/replay-v1
 ```
 

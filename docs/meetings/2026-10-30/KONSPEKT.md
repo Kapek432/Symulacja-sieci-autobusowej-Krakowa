@@ -64,7 +64,7 @@ Dopasowujemy obserwacje do właściwej wersji rozkładu i dnia obsługi, a nast�
 
 ### Odnośniki do kodu danych
 
-- [`logger_autobusy.main`](../../../sandbox/gtfs-experiments/logger_autobusy.py#L237) - pętla zbierania danych; [`parse_vehicle_positions`](../../../sandbox/gtfs-experiments/logger_autobusy.py#L94) - odczyt pozycji.
+- [`logger_autobusy.main`](../../../tools/observations/logger_autobusy.py#L237) - pętla zbierania danych; [`parse_vehicle_positions`](../../../tools/observations/logger_autobusy.py#L94) - odczyt pozycji.
 - [`load_schedule`](../../../src/krakbus/ingest/gtfs_versions.py#L189) - łączenie wersji GTFS; [`assign_service_date`](../../../src/krakbus/ingest/gtfs_versions.py#L259) - przypisanie dnia obsługi.
 - [`build_events`](../../../src/krakbus/observed/events.py#L220) - wyznaczanie zdarzeń; [`build_chains`](../../../src/krakbus/observed/chains.py#L67) - łączenie obserwowanych kursów w łańcuchy.
 

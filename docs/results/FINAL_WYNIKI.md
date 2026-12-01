@@ -6,7 +6,7 @@ Pełny DES wybrano na SELECT i utrwalono przed TEST. Zaakceptowano 155 modeli in
 
 ## Zachowane wyniki i publikacja
 
-Analizy zależne od TEST odtwarza wspólne polecenie `uv run python tools/reproduce_final.py --phase report --output data/processed/final-v1-extended-report-nowy`. Odczytuje wyniki z rozszerzonego TEST i migawki bazowej. [Instrukcja i weryfikacja](../data/ODTWARZANIE_FINAL.md).
+Analizy zależne od TEST odtwarza wspólne polecenie `uv run python tools/reproduce_final.py --phase report --output data/processed/final-v1-extended-report-nowy`. Odczytuje wyniki z rozszerzonego TEST i migawki bazowej. [Instrukcja i weryfikacja](../../README.md#odtworzenie-końcowych-wyników).
 
 - [Krótkie odstępy i dodatkowe porównanie sprzężenia](FINAL_KROTKIE_ODSTEPY.md) - diagnostyka po TEST, selekcja pełnych grup GPS i otwarta kontrola wznawiania.
 - [FINAL_TEST_MODELI](FINAL_TEST_MODELI.md) - Główne sześć modeli, RMSE i MAE średnich prognoz.
@@ -42,4 +42,4 @@ Sprawozdanie i materiał na spotkanie korzystają z tej serii. Dalszej oceny wym
 
 ## Audyt replayu i odtwarzalność
 
-[Audyt liczników, flag postoju i czasów w Unity](FINAL_AUDYT_LICZNIKOW.md) dotyczy konkretnej realizacji z 9 listopada. [Instrukcja odtwarzania](../data/ODTWARZANIE_FINAL.md) obejmuje zarówno wyniki TEST, jak i analizy o ustalonym zakresie.
+[Audyt liczników, flag postoju i czasów w Unity](FINAL_AUDYT_LICZNIKOW.md) dotyczy konkretnej realizacji z 9 listopada. [Instrukcja odtwarzania](../../README.md#odtworzenie-końcowych-wyników) obejmuje zarówno wyniki TEST, jak i analizy o ustalonym zakresie.

@@ -3,7 +3,6 @@ local/
 .env
 .env.*
 AGENTS.local.md
-.cursor/rules/git-commits.mdc
 
 # Plany robocze agentów
 /docs/superpowers/plans/
@@ -14,10 +13,6 @@ AGENTS.local.md
 
 # Data
 data/**
-!data/geoportal/
-!data/geoportal/README.md
-!data/geoportal/images/
-!data/geoportal/images/**
 
 # Python
 __pycache__/
@@ -33,7 +28,6 @@ build/
 # OS
 .DS_Store
 
-data/geoportal/LoD*/*
 data/processed/*
 data/raw_A/*
 # Unity (project in unity/)

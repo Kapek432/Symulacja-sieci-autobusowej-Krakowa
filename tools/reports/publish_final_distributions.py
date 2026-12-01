@@ -333,7 +333,7 @@ Wyniki według rodzaju dnia są w tabelach źródłowych. Do oceny stabilności 
 
 Każda doba przechodzi kontrolę zgodności liczebności, MAE, RMSE i obciążenia ze wszystkimi liniami, sześcioma modelami i 30 seedami głównego TEST, również dla średniej prognozy. Tolerancja wynosi 0,000001 s. Publikacja odmawia pracy z brakującą lub uszkodzoną partycją.
 
-[Odtworzenie publikacji końcowej](../data/ODTWARZANIE_FINAL.md). Manifest i sumy kontrolne publikacji: [distributions-sources.json](../benchmarks/final-v1/distributions-sources.json).
+[Odtworzenie publikacji końcowej](../../README.md#odtworzenie-końcowych-wyników). Manifest i sumy kontrolne publikacji: [distributions-sources.json](../benchmarks/final-v1/distributions-sources.json).
 
 W tabeli różnic wartości dodatnie oznaczają większą statystykę modelu niż GPS. Różnice kolumn z odsetkami są w punktach procentowych; różnice czasów pozostają w sekundach.
 

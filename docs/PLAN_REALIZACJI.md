@@ -2,11 +2,11 @@
 
 Aktualizacja: 18.10.2026.
 
-Dokument roboczy zespołu (3 osoby). Opis tematu dla prowadzącego jest w `TEMAT.md` i tu go nie dublujemy ani nie redagujemy.
+Dokument roboczy zespołu (3 osoby). Krótki opis tematu jest w [głównym README](../README.md), a przyjęty zakres opisuje [sprawozdanie](raport/main.pdf).
 
-**Cel oddania:** pełny zakres z `TEMAT.md` (model, kalibracja, walidacja, scenariusze, viz) **oraz docelowo DES całej autobusowej sieci Krakowa z gęstą kalibracją per linia** (nie tylko parametry zbiorcze), plus Unity MCP — **najpóźniej 31.12.2026**. Nic z zakresu nie jest ścieżką ucieczki.
+**Cel oddania:** model, kalibracja, walidacja, scenariusze i wizualizacja **oraz docelowo DES całej autobusowej sieci Krakowa z gęstą kalibracją per linia** (nie tylko parametry zbiorcze), plus Unity MCP — **najpóźniej 31.12.2026**. Nic z zakresu nie jest ścieżką ucieczki.
 
-**Relacja do `TEMAT.md`:** TEMAT traktuje rozbudowaną sieć i Unity jako zakres zaawansowany („jeśli wystarczy czasu”), a plan podnosi je do celu oddania. Zobowiązaniem wobec prowadzącego pozostaje MVP z sekcji 4 TEMAT (pilot, korytarz, linie walidacyjne spoza kalibracji, ablacje, baseline'y, 5 scenariuszy, viz lekka) — dlatego jest ono jawnym kryterium Done w M4/M5, niezależnie od postępu toru N. „Parametry zbiorcze” z TEMAT to w tym planie warstwa globalna/grupowa hierarchii kalibracji (global → grupa linii → linia); kalibracja per linia jest warstwą nad nią, nie zamiast niej.
+**Zakres podstawowy:** Pierwotne założenia traktowały rozbudowaną sieć i Unity jako zakres dodatkowy. Zakres podstawowy obejmuje pilotaż, korytarz, linie spoza kalibracji, porównanie wariantów modelu, pięć scenariuszy i podstawową wizualizację. Dlatego jest ono jawnym kryterium Done w M4/M5, niezależnie od postępu toru N. „Parametry zbiorcze” z pierwotnego opisu tematu to w tym planie warstwa globalna/grupowa hierarchii kalibracji (global → grupa linii → linia); kalibracja per linia jest warstwą nad nią, nie zamiast niej.
 
 **Gęstość pracy:** świadomie wyższa niż przy samym korytarzu — więcej równoległych torów i wcześniejszy scale-out (graf całego miasta od M2, pipeline kalibracji wieloliniowej od M3). Kto ma czas, bierze kolejne odblokowane zadanie.
 
@@ -92,7 +92,7 @@ eksport ◄── wyniki ──────────────────�
 
 Dotyczą kilku kamieni naraz; szczegóły w checklistach.
 
-1. **Wersje rozkładu.** Feed ZTP jest kroczący: `service_id` i `trip_id` mają prefiks daty pokolenia (np. `20261005_1_…`), kalendarz jest tylko w `calendar_dates.txt`. Rozkład kursu bierzemy po `trip_id` z najnowszej wersji, która go zawiera (ten sam `trip_id` ma identyczne `stop_times` we wszystkich wersjach); kalendarz dnia D z najnowszej wersji, która ma wpis na D. Data obsługi zdarzenia: wczoraj / dziś / jutro, tylko spośród dni, w których usługa kursu jest aktywna; brak dopasowania = brak daty (nie cichy wybór „wczoraj”). Implementacja: `sandbox/gtfs-experiments/gtfs_versions.py`.
+1. **Wersje rozkładu.** Feed ZTP jest kroczący: `service_id` i `trip_id` mają prefiks daty pokolenia (np. `20261005_1_…`), kalendarz jest tylko w `calendar_dates.txt`. Rozkład kursu bierzemy po `trip_id` z najnowszej wersji, która go zawiera (ten sam `trip_id` ma identyczne `stop_times` we wszystkich wersjach); kalendarz dnia D z najnowszej wersji, która ma wpis na D. Data obsługi zdarzenia: wczoraj / dziś / jutro, tylko spośród dni, w których usługa kursu jest aktywna; brak dopasowania = brak daty (nie cichy wybór „wczoraj”). Implementacja: `tools/observations/gtfs_versions.py`.
 2. **Walidacja na liniach spoza kalibracji przy kalibracji per linia.** Skoro docelowo każda linia dostaje własne parametry, linie walidacyjne z TEMAT (194, 494, 139, 138, 123, porównawczo 704) walidujemy **leave-line-out**: symulacja z warstwy global/grupa, bez danych tej linii w kalibracji. Wyniki zapisujemy i zamrażamy (M3) **zanim** tor N dopasuje te linie. Metryki po dopasowaniu per linia to dopasowanie na danych uczących, nie walidacja.
 3. **Identyfikacja `u`.** Na jednej linii wspólne zakłócenie `u` zlewa się z dryfem `a` i szumem `η` — wyróżnia je dopiero korelacja między liniami na wspólnych odcinkach. Dlatego parametry `u` kalibrujemy wspólnie co najmniej na korytarzu (M3), a nie na samym 179. Korelacja między liniami na wspólnych odcinkach jest wtedy składową S do kalibracji `u`, ale jej wzór dobowy i korelacja na liniach spoza korytarza zostają do walidacji.
 4. **Łańcuchy międzyliniowe.** `block_id` czasem przechodzi między liniami. W jobie kalibracji pojedynczej linii opóźnienie wjeżdżające z innej linii jest warunkiem brzegowym z danych (obserwowane opóźnienie na końcu poprzedniego kursu w łańcuchu), a nie zerem. W symulacji city-wide łańcuch jedzie w całości.
@@ -111,7 +111,7 @@ Dotyczą kilku kamieni naraz; szczegóły w checklistach.
    - **B. Próg przejścia.** Reguła pętli `max(...)` jest nieliniowa: przy dużych zapasach zaburzenie zostaje lokalne, przy małych rozlewa się po łańcuchach i blokach międzyliniowych. Skan zapasu (i siły `u`) z miarą zasięgu i rozkładem wielkości kaskad z pojedynczego źródła (M5 E), liczony szybką ścieżką.
    - **C. Sprzężenie pośrednie przez sieć.** Bloki międzyliniowe (101 bloków w dniu roboczym) łączą linie bez wspólnych odcinków. Model kalibrowany na statystykach lokalnych przewiduje korelację opóźnień linii połączonych tylko blokami; sprawdzamy ją w danych jako walidację, której nie ma w funkcji celu (M4 C2).
    
-   Ablacje (M4 D) pokazują wkład każdego filaru. Szybka ścieżka zostaje do kalibracji przy γ = 0 i do skanów B; wszystko z interakcją A liczy SimPy. `TEMAT.md` bez zmian: rozszerzenie γ mieści się w jego opisie sprzężenia od odstępu.
+   Ablacje (M4 D) pokazują wkład każdego filaru. Szybka ścieżka zostaje do kalibracji przy γ = 0 i do skanów B; wszystko z interakcją A liczy SimPy.
 
 10. **Źródła i przygotowanie miasta dla Unity (17.10).** Budynki bierzemy z lokalnych zbiorów Geoportalu (LoD1 Kraków 2024, LoD2 Kraków 2017; aktualność i układ wysokościowy do sprawdzenia przy imporcie). NMT i ortofotomapę pobieramy kodem z oficjalnych WCS GUGiK (`uv run --group geodata fetch-geoportal`), zamiast ręcznego klikania arkuszy. Wyjście: kafelki GeoTIFF w EPSG: 2180; NMT 1 m w PL-EVRF2007-NH, ortofotomapa zadanego rastra 0, 5 m/piksel. Rozdzielczości, endpointy i limity w `configs/config.yaml`. Dane zostają w ignorowanym `data/geoportal/`; metadane każdego kafelka zapisują URL, czas pobrania, parametry, kompletność i SHA-256. Cache utrzymuje lokalną migawkę; czas pobrania nie jest datą pomiaru i nie gwarantujemy odtworzenia identycznej mozaiki z aktualizowanej usługi. WCS dla małych obszarów został potwierdzony pobraniem i odczytem obu rastrów przy Rynku Głównym. Dopasowanie wysokości/układu lokalnego, import terenu, tekstur i budynków oraz geometria OSM to kolejne zadania toru U; nie wpływają na logikę DES.
 
@@ -132,7 +132,7 @@ src/krakbus/             # pakiet (uv sync), komendy w [project.scripts]
   calib/                 # S, Optuna/ABC, per-route batch runner, leave-line-out
   scenarios/
   viz/
-sandbox/gtfs-experiments/ # logger, week_analysis.py (eksploracja)
+tools/observations/ # logger, week_analysis.py (eksploracja)
 notebooks/
 tests/                   # lustro src/krakbus/ (ingest/, observed/, ...)
 docs/

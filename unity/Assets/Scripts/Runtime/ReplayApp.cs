@@ -203,7 +203,7 @@ namespace BusReplay
         }
 
         const string NetworkCmd = "uv run export-network --positions data/processed/unity_samples/obs_peak30.meta.json";
-        const string PositionsCmd = "uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --out data/processed/unity_samples/obs_peak30";
+        const string PositionsCmd = "uv run tools/unity/export_gps_positions.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --out data/processed/unity_samples/obs_peak30";
 
         ReplayLayer ReadLayer(string dir,string file,bool verifyHash=false)
         {

@@ -4,7 +4,7 @@ Dokument opisuje kod danych, jego zależności i kolejność uruchamiania.
 
 ## Układ folderów
 
-Logika przetwarzania jest w pakiecie `src/krakbus/` (instalowany przez `uv sync`, komendy `uv run build-events` i `uv run events-quality`). W `sandbox/gtfs-experiments/` zostają logger i eksploracyjna analiza `week_analysis.py`. Ścieżki i progi są w `configs/config.yaml` (względem katalogu głównego repozytorium), więc komendy działają z dowolnego katalogu. Logger robi inaczej: zapisuje do `data/raw_A` obok własnego pliku (na komputerze z loggerem to `C:\gtfs\data\raw_A`), chyba że ustawiono `OUT_DIR`.
+Logika przetwarzania jest w pakiecie `src/krakbus/` (instalowany przez `uv sync`, komendy `uv run build-events` i `uv run events-quality`). W `tools/observations/` są logger i eksploracyjna analiza `week_analysis.py`. Ścieżki i progi są w `configs/config.yaml` (względem katalogu głównego repozytorium), więc komendy działają z dowolnego katalogu. Logger robi inaczej: zapisuje do `data/raw_A` obok własnego pliku (na komputerze z loggerem to `C:\gtfs\data\raw_A`), chyba że ustawiono `OUT_DIR`.
 
 ```
 Symulacja-sieci.../                <- katalog glowny repozytorium
@@ -22,7 +22,7 @@ Symulacja-sieci.../                <- katalog glowny repozytorium
     observed/pipeline.py           <- komenda build-events
     observed/quality.py            <- komenda events-quality
     observed/store.py              <- load_events() do analiz
-  sandbox/gtfs-experiments/
+  tools/observations/
     logger_autobusy.py
     week_analysis.py
   data/
@@ -59,7 +59,7 @@ uv run events-quality
 uv run route-ranking
 uv run propose-split
 uv run simulate --date 2026-10-14 --scope pilot
-uv run sandbox/gtfs-experiments/week_analysis.py 179
+uv run tools/observations/week_analysis.py 179
 uv run marey 179 2026-10-14
 uv run marey 179 --sim 2026-10-14_pilot_simpy_s0
 uv run export-unity --sim 2026-10-14_pilot_simpy_s0
@@ -138,7 +138,7 @@ uv run simulate --date 2026-10-14 --scope city --engine fast
 
 ## marey (`krakbus.viz.marey`)
 
-`uv run marey [linia] [YYYY-MM-DD] [--sim RUN_ID] [--no-obs]` (domyślnie 179 i ostatni pełny dzień roboczy, a przy `--sim` dzień przebiegu). Jeden panel na kierunek; oś pionowa to odległość wzdłuż najczęstszego wariantu trasy (proste między przystankami, bo feed nie ma `shape_dist_traveled`). Rozkład kursów obecnych na wykresie jest szary. Sama obserwacja (`delay_class` = ok) jest kolorowana wg pojazdu; z `--sim` obserwacja jest niebieska, symulacja pomarańczowa (legenda). Wynik `data/processed/week_report/figures/marey_<linia>_<dzień>[_<run_id>].png`. `sandbox/gtfs-experiments/marey.py` to nakładka na tę komendę (te same argumenty).
+`uv run marey [linia] [YYYY-MM-DD] [--sim RUN_ID] [--no-obs]` (domyślnie 179 i ostatni pełny dzień roboczy, a przy `--sim` dzień przebiegu). Jeden panel na kierunek; oś pionowa to odległość wzdłuż najczęstszego wariantu trasy (proste między przystankami, bo feed nie ma `shape_dist_traveled`). Rozkład kursów obecnych na wykresie jest szary. Sama obserwacja (`delay_class` = ok) jest kolorowana wg pojazdu; z `--sim` obserwacja jest niebieska, symulacja pomarańczowa (legenda). Wynik `data/processed/week_report/figures/marey_<linia>_<dzień>[_<run_id>].png`.
 
 ## export-unity (`krakbus.viz.export_unity`)
 
@@ -159,7 +159,7 @@ Testy: `uv run pytest`.
 
 ## week_analysis.py
 
-Pełna analiza zebranych danych, uruchamiana z linią pilotową jako argumentem (domyślnie 179). Domyślnie bierze wszystkie dni `complete` z `days.csv`; zbiór dni można wybrać ręcznie (dowolny status): `DAYS=2026-10-05,2026-10-06 uv run sandbox/gtfs-experiments/week_analysis.py 179`. Dzień roboczy jest uznany za pełny, gdy ma co najmniej 70% mediany liczby zdarzeń.
+Pełna analiza zebranych danych, uruchamiana z linią pilotową jako argumentem (domyślnie 179). Domyślnie bierze wszystkie dni `complete` z `days.csv`; zbiór dni można wybrać ręcznie (dowolny status): `DAYS=2026-10-05,2026-10-06 uv run tools/observations/week_analysis.py 179`. Dzień roboczy jest uznany za pełny, gdy ma co najmniej 70% mediany liczby zdarzeń.
 
 Sekcje raportu:
 

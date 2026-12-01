@@ -41,12 +41,12 @@ Model odtwarzany w Unity daje dłuższe przejazdy i krótsze postoje w tej sparo
 
 ## Odtworzenie
 
-1. Przygotuj paczkę dla [sceny miejskiej](../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta). Uruchom `BusReplayComparisonCity` w Play i zaczekaj na wczytanie obu warstw oraz terenu. Do próbkowania użyj [skryptu Unity](../../tools/m6/sample_unity_counts.csx) w narzędziu `execute_code` Unity MCP. Przed treścią skryptu zadeklaruj `string outputPath = "/tmp/krakbus-86-unity.csv"; long exampleTime = 1793962684;`. Użyj nowej ścieżki CSV. Skrypt próbuje faktyczne `VehicleTrack.Sample` i zamrożony stan pokrycia terenu z bieżącej sceny. W pięciu chwilach porównuje wynik z licznikiem `BusFleet.VisibleCount` i przywraca pozycje floty na pierwotny czas.
+1. Przygotuj paczkę dla [sceny miejskiej](../unity/UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta). Uruchom `BusReplayComparisonCity` w Play i zaczekaj na wczytanie obu warstw oraz terenu. Do próbkowania użyj [skryptu Unity](../../tools/network_experiments/sample_unity_counts.csx) w narzędziu `execute_code` Unity MCP. Przed treścią skryptu zadeklaruj `string outputPath = "/tmp/krakbus-86-unity.csv"; long exampleTime = 1793962684;`. Użyj nowej ścieżki CSV. Skrypt próbuje faktyczne `VehicleTrack.Sample` i zamrożony stan pokrycia terenu z bieżącej sceny. W pięciu chwilach porównuje wynik z licznikiem `BusFleet.VisibleCount` i przywraca pozycje floty na pierwotny czas.
 2. Uruchom skrypt poniżej z checkoutu zawierającego kod i z lokalnymi artefaktami [przebiegu M6](WYNIKI_M6.md#odtworzenie). Skrypt niezależnie odtwarza stany trajektorii z JSONL, sprawdza je względem próbek Unity i zapisuje CSV, wykres i podsumowanie par. Skróty wejść oraz liczby są w [podsumowaniu audytu](../benchmarks/scheduled-refit-count-audit.json).
 
 ```bash
 m6_data=data/processed/scheduled-start-refit-v1
-uv run python tools/m6/audit_replay_counts.py \
+uv run python tools/network_experiments/audit_replay_counts.py \
   --bundle unity/Assets/StreamingAssets/data/m6_city \
   --raw data/raw_A \
   --replay "$m6_data/replay-v1" \
