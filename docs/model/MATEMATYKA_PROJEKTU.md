@@ -1155,4 +1155,3 @@ W planach pozostają m.in. pełniejsze pokrycie kalibracją indywidualną całej
 - Walidacja i generalizacja: [instrukcja](WALIDACJA.md), [wyniki M4](../results/WYNIKI_M4.md).
 - Interwencje i koszty ich założeń: [instrukcja](SCENARIUSZE.md), [wyniki M5](../results/WYNIKI_M5.md), [`configs/scenarios`](../../configs/scenarios/).
 - Geometria i odtwarzanie: [Unity](../unity/README.md), [dane przestrzenne](../data/README.md), [`viz`](../../src/krakbus/viz/), [`Unity Core`](../../unity/Assets/Scripts/Core/).
-- Syntetyczny materiał na spotkanie jest w [wersji dla prowadzącego](../meetings/2026-10-30/README.md); ten dokument jest znacznie szerszym materiałem do zrozumienia matematyki i implementacji.

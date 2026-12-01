@@ -88,7 +88,7 @@ Nie są to dodatkowe interwencje, tylko pomiar zachowania zbiorowego modelu; lic
 
 ### D. Narracja
 
-- [x] Materiał na kolejne spotkanie: trzy wyniki #33-#35, wybrane wykresy, pokaz Mareya GIF i jawne ograniczenia. [Zbiór punktów i ilustracji](../materialy/PUNKTY_DO_SPOTKANIA.md). Uzupełniono o syntezę kosztów i interwencji; dokument pozostaje zbiorem punktów do późniejszego wyboru, nie konspektem wystąpienia.
+- [x] Materiał na kolejne spotkanie: trzy wyniki #33-#35, wybrane wykresy, pokaz Mareya GIF i jawne ograniczenia. Uzupełniono o syntezę kosztów i interwencji.
 
 - [x] [Synteza M5](../results/M5_SYNTEZA.md): definicja historycznego resetu 83,6%, efekty i koszty częstotliwości/holdingu/priorytetu oraz rezerwy, CI i odrębne konteksty. Zamiast nieuzasadnionego „najlepsza interwencja” podano kompromisy: np. holding60 w reference obniża agregat sigma_e 179 opisowo o 12,44%, kosztem 1,9647 h dodatkowego postoju dziennie i +30,586 s mediany czasu kursu. Nie jest to procentowy CI, wspólny ranking ani rekomendacja wdrożenia.
 - [x] Oddzielić scenariusze oparte na danych S1-S3 od jawnie warunkowych założeń S4-S5; wszystkie CI pozostają warunkowe na modelu

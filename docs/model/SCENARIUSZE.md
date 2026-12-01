@@ -183,7 +183,7 @@ Przekroczenie opóźnienia 86400 s odrzuca całą realizację bez obcinania zega
 
 ## Ilustracje do materiałów
 
-Zbiór [punktów do późniejszego materiału na spotkanie](../materialy/PUNKTY_DO_SPOTKANIA.md) można rozszerzać wraz z kolejnymi wynikami. Nie jest konspektem wystąpienia ani ustaloną agendą. Tytuły wykresów opisują zjawisko i parametry, bez numerów zadań GitHuba.
+Tytuły wykresów opisują zjawisko i parametry, bez numerów zadań GitHuba.
 
 ```bash
 uv run python tools/reports/render_m5_figures.py

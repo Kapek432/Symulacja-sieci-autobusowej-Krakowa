@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-12-01 - lokalne materiały ze spotkań
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) wycofaj materiały ze spotkań z repozytorium.
+
+Zrobione:
+- Wycofano materiały ze spotkań z Gita, zachowując pliki na dysku. Zaktualizowano odnośniki i inwentarz pakietu odtwarzania.
+
+Decyzje:
+- Konspekty i punkty na spotkania są materiałami roboczymi zespołu. Indeks dokumentacji prowadzi do raportów i wyników, które pozostają dostępne w repozytorium.
+
+Sprawdzone:
+- Ruff i 9 testów narzędzia odtwarzania. Testy obejmują pomijanie notatek w inwentarzu i w kopii raportu.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
 ## 2026-12-01 - katalog narzędzi do eksperymentów sieciowych
 
 **Kto:** Kacper Lipiec

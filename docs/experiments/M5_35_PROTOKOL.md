@@ -26,7 +26,7 @@ Baseline może już zawierać bliskie pary przez szum i rozkład. Nie nazywamy p
 
 ## Bramka wykonania i materiały
 
-Audit zapisuje populację i protokół. Smoke N=1/dzień obejmuje całą siatkę, oba panele i zakresy, kontrolę gamma=0 względem C1 oraz zgodność zegarów, jazdy, postojów, obrotu i banku. Full wymaga zaliczonego smoke z identycznym kodem/protokołem/konfiguracją/wejściami. Partycje z SHA, kontrola kompletności i wznowienie bez przeliczenia poprawnych partycji. Pełne wyniki, wykresy CV_h/gamma i udziału bliskich par oraz Marey i animacja dla z góry wybranych 179, 06.10, rep=0, gamma=0/0.01/0.05, scope=route. Materiał obejmuje rozkład i symulacje z jednym zegarem; nie wybieramy najbardziej widowiskowej replikacji. Pierwsze spotkanie ma osobny konspekt w docs/meetings/2026-10-30; nowy materiał nie zmienia jego historycznych wniosków. Dane i duże artefakty pozostają poza Gitem.
+Audit zapisuje populację i protokół. Smoke N=1/dzień obejmuje całą siatkę, oba panele i zakresy, kontrolę gamma=0 względem C1 oraz zgodność zegarów, jazdy, postojów, obrotu i banku. Full wymaga zaliczonego smoke z identycznym kodem/protokołem/konfiguracją/wejściami. Partycje z SHA, kontrola kompletności i wznowienie bez przeliczenia poprawnych partycji. Pełne wyniki, wykresy CV_h/gamma i udziału bliskich par oraz Marey i animacja dla z góry wybranych 179, 06.10, rep=0, gamma=0/0.01/0.05, scope=route. Materiał obejmuje rozkład i symulacje z jednym zegarem; nie wybieramy najbardziej widowiskowej replikacji. Dane i duże artefakty pozostają poza Gitem.
 
 ## Rewizja bramki po technicznym smoke v1, przed pełnym N
 

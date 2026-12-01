@@ -60,7 +60,6 @@ Na 179, scope=route, odsetek realizacji ze znalezioną parą wynosi 12,22% przy 
 
 ## Punkty i ilustracje do późniejszego wykorzystania
 
-[Punkty do późniejszego materiału na spotkanie](../materialy/PUNKTY_DO_SPOTKANIA.md) łączy wpływ rezerwy #33, kaskady #34 i interakcje #35. Zawiera wyniki, odnośniki, ograniczenia i ilustracje do wyboru przy późniejszym składaniu finalnego materiału, bez harmonogramu mówienia.
 
 ![Marey rozkład i symulacje 179](../figures/m5/bunching-marey.png)
 

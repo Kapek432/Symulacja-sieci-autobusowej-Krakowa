@@ -106,4 +106,4 @@ Sprawdzono migawki analiz S3, obu kontekstów S4/S5, C4, kaskad i interakcji. Ni
 - Godziny przeliczono przez podzielenie sekund przez 3600. Opisowy procent redukcji sigma_e to `100 * (wartość bazowa - wartość wariantu) / wartość bazowa`. Nie wyprowadzano procentowego CI z procentu redukcji ani nie odejmowano granic niezależnych CI.
 - Lokalny audyt: `data/processed/scenarios/m5-synthesis-20261105-v1/evidence.json` zachowuje wybrane rekordy, SHA tabel i manifestów oraz obliczenia jednostek. Skrypt audytu i log pozostają obok. Historyczny reset sprawdzono w report.txt i jego implementacji, nie przeliczano obserwacji.
 
-Dokument można cytować jako syntezę z odnośnikami do szczegółowych wyników. Punkty do wyboru przy późniejszym składaniu materiału są w [zbiorze punktów](../materialy/PUNKTY_DO_SPOTKANIA.md); nie ustala to jeszcze zakresu kolejnego spotkania.
+Dokument można cytować jako syntezę z odnośnikami do szczegółowych wyników.

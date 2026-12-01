@@ -89,6 +89,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [ ] Lista ścieżek do figurek i demo Unity
 - [x] Krótki opis tematu i drzewo katalogów w [głównym README](../../README.md).
 - [x] Uporządkować katalogi narzędzi, połączyć instrukcje eksportu Unity i sprawdzić, czy nowe ścieżki pozwalają odtworzyć opublikowane tabele i wykresy.
+- [x] Wycofać materiały robocze ze spotkań z Gita i z pakietu odtwarzania.
 
 ## Definition of Done
 
@@ -103,11 +104,11 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 ## Przygotowanie spotkania — 24.10.2026
 
-- [x] Konspekt najbliższego spotkania 24.10, sześć odpowiedzi FAQ i lokalny film pomocniczy 16 s; częściowy zakres #39, [materiały](../meetings/2026-10-30/KONSPEKT.md). Próba zespołowa z timerem i finalna prezentacja pozostają otwarte.
+- [x] Konspekt najbliższego spotkania 24.10, sześć odpowiedzi FAQ i lokalny film pomocniczy 16 s; częściowy zakres #39. Próba zespołowa z timerem i finalna prezentacja pozostają otwarte.
 
-- [x] Uzgodniony z użytkownikiem główny materiał Markdown na 30.10: 10 minut pokazu, dokładniejsza metoda dopasowania, najpierw całe miasto, następnie GPS/DES 179, bez scenariusza zakłóceń; [konspekt](../meetings/2026-10-30/KONSPEKT.md). Wyniki nowej kalibracji pozostają do uzupełnienia.
+- [x] Uzgodniony z użytkownikiem główny materiał Markdown na 30.10: 10 minut pokazu, dokładniejsza metoda dopasowania, najpierw całe miasto, następnie GPS/DES 179, bez scenariusza zakłóceń. Wyniki nowej kalibracji pozostają do uzupełnienia.
 
-- [x] Osobny [materiał dla prowadzącego na 30.10](../meetings/2026-10-30/README.md), z zachowanym wewnętrznym konspektem; bez instrukcji prezentera, z jawnymi polami wyników do uzupełnienia.
+- [x] Osobny materiał dla prowadzącego na 30.10, z zachowanym wewnętrznym konspektem; bez instrukcji prezentera, z jawnymi polami wyników do uzupełnienia.
 
 - [x] Uporządkowana dokumentacja: [główny indeks](../README.md), kategorie model/wyniki/dane/Unity, osobny folder spotkania i wzorce; odwołania sprawdzone po przenosinach (25.10.2026).
 
@@ -125,7 +126,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [x] Wykonać końcowy TEST. Ukończono pięć zwykłych i trzy nietypowe doby z wyborem i modelami utrwalonymi przed oceną. [Raport, wyniki i ograniczenia](../results/FINAL_TEST_MODELI.md).
 - [x] Powtórzyć scenariusze pozostające jako końcowe wyniki; jawnie wydzielić studia historyczne. Uruchomiono końcowe sześć lokalizacji z dawkami 2/5/10 min oraz zapas 0/2/5/8 min na 301: pięć zwykłych dób TEST, po 30 sparowanych powtórzeń. Ukończono i opublikowano [przerwy 301](../results/FINAL_PRZERWY_301.md), w tym zmianę rzeczywistego przyjazdu oraz koszt zajętości pojazdów. Ukończono i sprawdzono [autobus rezerwowy](../results/FINAL_AUTOBUS_REZERWOWY.md): 150 symulacji incydentu, 1350 ocen oferty, dwie reguły i reakcje 2/5/10 min. Dla linii do Areny zaliczono smoke 5x1x13: zerowa różnica trajektorii oryginałów, poprawna chronologia i dopasowanie kosztu. Ukończono i sprawdzono [pełną serię Areny](../results/FINAL_LINIA_ARENA.md): 1950 przebiegów, poprawna chronologia i identyczne trajektorie oryginałów. Ukończono i zweryfikowano [sześć lokalizacji zakłóceń](../results/FINAL_ZAKLOCENIA.md): 150 par doba/seed, komplet 2700 interwencji z trzema dawkami. Pozostałe analizy, aktualizacja dokumentu i eksporty Unity pozostają otwarte.
 - [ ] Odświeżyć raport, agregaty, wykresy i sceny Unity oraz zweryfikować odtwarzalność.
-- [x] Domknąć rozszerzenie TEST o 15-19 listopada. Przeliczono ocenę modeli, diagnostyki i scenariusze, a wyniki uwzględniono w [sprawozdaniu](../raport/main.tex), [indeksie wyników](../results/FINAL_WYNIKI.md) i [materiale na spotkanie](../meetings/spotkanie-2/README.md).
+- [x] Domknąć rozszerzenie TEST o 15-19 listopada. Przeliczono ocenę modeli, diagnostyki i scenariusze, a wyniki uwzględniono w [sprawozdaniu](../raport/main.tex) i [indeksie wyników](../results/FINAL_WYNIKI.md).
 
 - [x] Opracować [diagnostykę historii i granic](../results/FINAL_DIAGNOSTYKA_DOPASOWANIA.md): 310 restartów, 155 modeli, zakresy liniowe i logarytmiczne, jawne ograniczenia budżetu i identyfikacji. Parametry pozostają bez zmian.
 
@@ -159,7 +160,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 ## Przegląd dokumentacji przed spotkaniem 27.11.2026
 
-- [x] Uzgodnić [materiał spotkania](../meetings/spotkanie-3/README.md), [konspekt](../meetings/spotkanie-2/KONSPEKT.md) i indeksy z końcowym TEST: aktualne liczby, wagi metryk i pakiety Unity; odróżnić historyczne podróże do Areny.
+- [x] Uzgodnić materiał spotkania, konspekt pokazu i indeksy z końcowym TEST: aktualne liczby, wagi metryk i pakiety Unity; odróżnić historyczne podróże do Areny.
 - [x] Doprecyzować próbę krótkich odstępów, diagnostykę po TEST i rzeczywisty zakres badania rezerwy; poprawić wniosek RMSE/MAE transferu zgodnie z tabelą źródłową.
 - [x] Uzgodnić generator raportu transferu z tabelą wyników i odtworzyć raport wraz z jego sumą kontrolną.
 - [ ] Domknąć kontrolę kodu produkcyjnego przy wznawianiu dodatkowego porównania sprzężenia; [ustalenie przeglądu PR #102](../results/FINAL_KROTKIE_ODSTEPY.md#odtwarzanie-i-otwarte-ustalenie-przeglądu).
