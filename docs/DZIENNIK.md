@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-12-01 - wkład autorów w sprawozdaniu (#46)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj wkład autorów do sprawozdania.
+
+Zrobione:
+- Dodano sekcję „Wkład autorów” w podsumowaniu sprawozdania. Opisano prace przy zbieraniu danych, modelu, wizualizacji, rozeznaniu dokumentów miejskich i testowaniu eksperymentów.
+
+Decyzje:
+- Każdemu autorowi poświęcono osobny akapit z zadaniami i zakresem odpowiedzialności.
+
+Sprawdzone:
+- Kompilacja PDF, wpis w spisie treści, skład sekcji i zgodność publicznego manifestu.
+
+Otwarte / dalej:
+- Końcowy przegląd sprawozdania przez zespół (#37, #46).
+
 ## 2026-11-30 - doprecyzowanie wniosków dla organizatora (#106, #37)
 
 **Kto:** Kacper Lipiec
