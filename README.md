@@ -118,31 +118,31 @@ Porównanie GPS z DES na 179 i w całym mieście, pokaz zakłócenia oraz sceny 
 
 ~~~text
 .
-|-- apps/
-|   `-- panel-walidacji/      # panel wyników i eksperymentów
-|-- configs/                  # parametry modelu i konfiguracje eksperymentów
-|   `-- final/                # ustawienia końcowej serii badań
-|-- data/                     # lokalne dane i wyniki obliczeń
-|-- docs/
-|   |-- data/                 # źródła danych i instrukcje przygotowania
-|   |-- raport/               # źródła LaTeX i sprawozdanie PDF
-|   |-- results/              # wyniki, metody i wnioski
-|   `-- unity/                # instrukcje scen i eksportów
-|-- src/
-|   `-- krakbus/              # przetwarzanie danych, model DES i walidacja
-|-- tests/                    # testy Pythona
-|-- tools/
-|   |-- calibration/          # skrypty dopasowania i oceny modelu
-|   |-- geodata/              # obróbka danych mapowych
-|   |-- journeys/             # porównanie czasów podróży
-|   |-- network_experiments/  # eksperymenty w skali sieci
-|   |-- observations/         # logger GPS i analiza obserwacji
-|   |-- reports/              # generatory tabel, raportów i wykresów
-|   `-- unity/                # przygotowanie pakietów do odtwarzania
-`-- unity/
-    `-- Assets/
-        |-- Scenes/           # sceny GPS, DES i eksperymentów
-        `-- StreamingAssets/  # dane odtwarzania
+├── apps/
+│   └── panel-walidacji/      # panel wyników i eksperymentów
+├── configs/                  # parametry modelu i konfiguracje eksperymentów
+│   └── final/                # ustawienia końcowej serii badań
+├── data/                     # lokalne dane i wyniki obliczeń
+├── docs/
+│   ├── data/                 # źródła danych i instrukcje przygotowania
+│   ├── raport/               # źródła LaTeX i sprawozdanie PDF
+│   ├── results/              # wyniki, metody i wnioski
+│   └── unity/                # instrukcje scen i eksportów
+├── src/
+│   └── krakbus/              # przetwarzanie danych, model DES i walidacja
+├── tests/                    # testy Pythona
+├── tools/
+│   ├── calibration/          # skrypty dopasowania i oceny modelu
+│   ├── geodata/              # obróbka danych mapowych
+│   ├── journeys/             # porównanie czasów podróży
+│   ├── network_experiments/  # eksperymenty w skali sieci
+│   ├── observations/         # logger GPS i analiza obserwacji
+│   ├── reports/              # generatory tabel, raportów i wykresów
+│   └── unity/                # przygotowanie pakietów do odtwarzania
+└── unity/
+    └── Assets/
+        ├── Scenes/           # sceny GPS, DES i eksperymentów
+        └── StreamingAssets/  # dane odtwarzania
 ~~~
 
 ## Testy
