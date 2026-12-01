@@ -111,7 +111,7 @@ def main():
     ax.legend(fontsize=9)
     ax.grid(axis="y", alpha=0.2)
     ax.set_axisbelow(True)
-    figure = ROOT / "docs/figures/m6/scheduled-refit-loo.png"
+    figure = ROOT / "docs/figures/network-experiments/scheduled-refit-loo.png"
     fig.savefig(figure, dpi=180)
     plt.close(fig)
     n = int(

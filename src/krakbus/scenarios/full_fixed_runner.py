@@ -67,7 +67,7 @@ def run_full(design: Path, output: Path, *, resume=False, gate_only=False):
     } != {k: v for k, v in old["source_design"].items() if k != "references"}:
         raise ValueError("wejścia C4 różne od referencji C3")
     model = replace(cfg.model, min_travel_s=1.0)
-    protocol = ROOT / "docs/experiments/M5_33_PELNY_C4.md"
+    protocol = ROOT / "docs/experiments/REZERWA_SKAN_ZAKLOCEN.md"
     source_part = previous / "partitions/inputs"
     source_record = verify_snapshot(source_part)
     sources = {name: source_part / name for name in source_record["files"]}

@@ -18,6 +18,16 @@ from matplotlib import pyplot as plt
 HELPER = ROOT / "tools/network_experiments/disruption_sensitivity.py"
 
 
+def verify_historical_helper(historical):
+    """Sprawdza zgodność skryptu po uwzględnieniu zmiany ścieżki konfiguracji."""
+    expected = historical.replace(
+        b'Path("configs/experiments/m6_20261107")',
+        b'Path("configs/experiments/city-20261107")',
+    )
+    if HELPER.read_bytes() != expected:
+        raise ValueError("zmieniony wzór rankingu względem zapisanego planu")
+
+
 def rank_correlation(predicted, actual):
     """Zwraca Spearmana ze średnimi rangami remisów; stałe rankingi dają NaN."""
     pred = pd.Series(predicted).rank()
@@ -32,9 +42,9 @@ def run(root):
     source = root / "scenario-disruptions"
     contract = json.loads((source / "run.json").read_text())["identity"]
     plan = root / "diagnostics-rankings-plan"
-    record = verify_snapshot(plan)
-    if sha256(HELPER) != record["files"]["formula.py"]:
-        raise ValueError("zmieniony wzór rankingu względem zapisanego planu")
+    verify_snapshot(plan)
+    frozen_formula = plan / "formula.py"
+    verify_historical_helper(frozen_formula.read_bytes())
     predictors = pd.read_parquet(plan / "predictors.parquet")
     if not completed_partition(source, "summary"):
         raise ValueError("brak efektów DES")
@@ -145,7 +155,7 @@ def run(root):
         "plan_snapshot_sha256": sha256(plan / "snapshot.json"),
         "effect_snapshot_sha256": sha256(source / "partitions/summary/snapshot.json"),
         "formula_commit": "bdc80c3d",
-        "formula_sha256": sha256(HELPER),
+        "formula_sha256": sha256(frozen_formula),
         "report_sha256": sha256(path),
         "figure_sha256": sha256(figure),
     }

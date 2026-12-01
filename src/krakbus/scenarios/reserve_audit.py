@@ -35,7 +35,7 @@ def audit_reserve(design: Path, output: Path, *, resume: bool = False) -> Path:
     """
     raw = load_design(design)
     inputs, cfg, _, _ = prepare_inputs(raw)
-    protocol = ROOT / "docs/experiments/M5_33_ROZKLAD_C2.md"
+    protocol = ROOT / "docs/experiments/REZERWA_PLAN_ODJAZDOW.md"
     identity = {
         "revision": "C2-timetable-audit-only",
         "source_design": raw,

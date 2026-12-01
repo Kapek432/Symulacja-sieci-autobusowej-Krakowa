@@ -230,8 +230,8 @@ def run_smoke(design: Path, output: Path, *, resume=False):
     raw = load_design(design)
     inputs, cfg, origins, accepted = prepare_inputs(raw)
     model = replace(cfg.model, min_travel_s=1.0)
-    protocol = ROOT / "docs/experiments/M5_33_C2_SMOKE.md"
-    plan_protocol = ROOT / "docs/experiments/M5_33_ROZKLAD_C2.md"
+    protocol = ROOT / "docs/experiments/REZERWA_PROBA_TECHNICZNA.md"
+    plan_protocol = ROOT / "docs/experiments/REZERWA_PLAN_ODJAZDOW.md"
     seed = replication_seeds(raw["base_seed"], 30)[0]
     sources = {
         "design.yaml": design,

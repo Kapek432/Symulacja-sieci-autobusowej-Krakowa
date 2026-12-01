@@ -5,6 +5,7 @@ import importlib.util
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import matplotlib
@@ -21,9 +22,11 @@ from krakbus.validation.artifacts import completed_partition
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
-HELPER = ROOT / "tools/network_experiments/disruption_sensitivity.py"
 old_path = sys.path.copy()
 try:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from publish_final_rankings import HELPER, verify_historical_helper
+
     sys.path.insert(0, str(ROOT / "tools/network_experiments"))
     spec = importlib.util.spec_from_file_location("old_rank_formula", HELPER)
     formula = importlib.util.module_from_spec(spec)
@@ -48,8 +51,7 @@ def run(root, *, plan_only=False):
     historical = subprocess.check_output(
         ["git", "show", "bdc80c3d:tools/m6/disruption_sensitivity.py"], cwd=ROOT
     )
-    if historical != HELPER.read_bytes():
-        raise ValueError("wzór rankingu zmieniony względem historycznej wersji")
+    verify_historical_helper(historical)
     raw = root / "raw-inputs"
     verify_snapshot(raw)
     if sha256(raw / "snapshot.json") != contract["raw"]:
@@ -83,21 +85,24 @@ def run(root, *, plan_only=False):
                     }
                 )
     predictors = pd.DataFrame(rows)
-    plan = create_snapshot(
-        root,
-        "diagnostics-rankings-plan",
-        {
-            "scope": "GTFS_only_fixed_historical_formula",
-            "formula_commit": "bdc80c3d",
-            "retrospective_recalculation": True,
-        },
-        {"predictors.parquet": predictors},
-        {
-            "formula.py": HELPER,
-            "run.json": source / "run.json",
-            "raw.json": raw / "snapshot.json",
-        },
-    )
+    with tempfile.TemporaryDirectory() as work:
+        archived_formula = Path(work) / "formula.py"
+        archived_formula.write_bytes(historical)
+        plan = create_snapshot(
+            root,
+            "diagnostics-rankings-plan",
+            {
+                "scope": "GTFS_only_fixed_historical_formula",
+                "formula_commit": "bdc80c3d",
+                "retrospective_recalculation": True,
+            },
+            {"predictors.parquet": predictors},
+            {
+                "formula.py": archived_formula,
+                "run.json": source / "run.json",
+                "raw.json": raw / "snapshot.json",
+            },
+        )
     if plan_only:
         return plan
     if not completed_partition(source, "summary"):
@@ -197,7 +202,7 @@ def run(root, *, plan_only=False):
         "plan_snapshot_sha256": sha256(plan / "snapshot.json"),
         "effect_snapshot_sha256": sha256(source / "partitions/summary/snapshot.json"),
         "formula_commit": "bdc80c3d",
-        "formula_sha256": sha256(HELPER),
+        "formula_sha256": sha256(plan / "formula.py"),
         "report_sha256": sha256(path),
         "figure_sha256": sha256(figure),
     }

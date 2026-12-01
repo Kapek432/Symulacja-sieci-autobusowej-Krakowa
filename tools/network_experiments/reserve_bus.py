@@ -316,7 +316,7 @@ def main():
     parser.add_argument(
         "--protocol",
         type=Path,
-        default=Path("configs/experiments/m6_20261107/disruptions.json"),
+        default=Path("configs/experiments/city-20261107/disruptions.json"),
     )
     parser.add_argument(
         "--reaction-minutes", type=int, nargs="+", default=[DEFAULT_REACTION_MIN]

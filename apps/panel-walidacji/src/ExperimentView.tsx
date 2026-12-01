@@ -1,6 +1,6 @@
 import { useState } from "react";
 import gorkaMap from "../../../docs/figures/gorka-narodowa/gorka-trasy.png";
-import arenaMap from "../../../docs/figures/s6/wybrana-trasa.png";
+import arenaMap from "../../../docs/figures/arena-service/wybrana-trasa.png";
 import libertowMap from "../../../docs/figures/unity-demo/libertow.png";
 import { EXPERIMENTS } from "./experiments";
 import type { Comparison, Experiment } from "./experiments";

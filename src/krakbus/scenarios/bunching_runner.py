@@ -124,7 +124,7 @@ def run_bunching(
     if mode not in {"audit", "smoke", "full"}:
         raise ValueError("nieobsługiwany etap zbijania")
     output = Path(output)
-    design = Path(design or ROOT / "docs/experiments/M5_33_PROTOKOL.yaml")
+    design = Path(design or ROOT / "docs/experiments/REZERWA_PROTOKOL.yaml")
     raw = load_design(design)
     config = read_yaml(DEFAULT_CONFIG)
     settings = dict(config["scenarios"]["bunching"])
@@ -165,7 +165,7 @@ def run_bunching(
         "replications_used": reps,
         "inputs": inputs.fingerprints,
         "origins": {r: origins[r] for r in settings["routes"]},
-        "protocol_sha256": sha256(ROOT / "docs/experiments/M5_35_PROTOKOL.md"),
+        "protocol_sha256": sha256(ROOT / "docs/experiments/ZBIJANIE_PROTOKOL.md"),
         "config_sha256": sha256(DEFAULT_CONFIG),
         "design_sha256": sha256(design),
         "code": {
@@ -207,7 +207,7 @@ def run_bunching(
     if not completed_partition(output, "inputs"):
         sources = {
             "config.yaml": DEFAULT_CONFIG,
-            "protocol.md": ROOT / "docs/experiments/M5_35_PROTOKOL.md",
+            "protocol.md": ROOT / "docs/experiments/ZBIJANIE_PROTOKOL.md",
             "design.yaml": design,
         }
         for name, spec in raw["model"].items():

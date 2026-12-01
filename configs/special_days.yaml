@@ -1,4 +1,4 @@
-# Dni nietypowe: poza kalibracja i walidacja OOS, raportowane osobno (decyzja 7 w docs/PLAN_REALIZACJI.md).
+# Rejestr dni nietypowych uwzględniany przy klasyfikacji dób obsługi.
 # decision: exclude = poza analizami, regime = osobny rezim, check = sprawdzic w danych i zdecydowac
 days:
   - date: "2026-10-25"

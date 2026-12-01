@@ -99,7 +99,7 @@ def main():
     """Sprawdza kompletność, zapisuje agregaty, koszty i manifest prezentacji."""
     root = ROOT / "data/processed/scheduled-start-refit-v1"
     dest = ROOT / "docs/benchmarks"
-    figdir = ROOT / "docs/figures/m5/scheduled-start-v2"
+    figdir = ROOT / "docs/figures/scenario-experiments/scheduled-start-v2"
     figdir.mkdir(parents=True, exist_ok=True)
     result = {}
     sources = {}
@@ -215,7 +215,7 @@ def main():
     fig.suptitle(
         "Zapas między kursami i zasięg zakłócenia po ponownym dopasowaniu\n30 powtórzeń na dobę, trzy doby z równymi wagami; 95% przedziały Monte Carlo"
     )
-    fig.savefig(figdir / "reserve-city-c4.png", dpi=160)
+    fig.savefig(figdir / "reserve-city.png", dpi=160)
     plt.close(fig)
     for filename in ["demo-marey.png", "demo-marey.gif"]:
         source = root / "bunching-full-v1/reports" / filename

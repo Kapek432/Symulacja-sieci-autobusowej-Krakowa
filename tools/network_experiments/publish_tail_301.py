@@ -242,7 +242,7 @@ def main():
         ax.grid(alpha=0.25)
         ax.legend(fontsize=9)
     figure.tight_layout()
-    figure.savefig(ROOT / "docs/figures/m6/tail-301.png", dpi=180)
+    figure.savefig(ROOT / "docs/figures/network-experiments/tail-301.png", dpi=180)
     plt.close(figure)
     print(json.dumps(summary, indent=2))
 

@@ -2,7 +2,7 @@
 
 Czyta raporty pojazdów i rozkład GTFS. Zapisuje po jednym wierszu JSONL
 na raport oraz osobny plik metadanych. Format, jednostki i sposób uruchomienia
-opisano w docs/unity/EXPORT_UNITY.md.
+opisano w docs/unity/eksport.md.
 """
 
 import argparse

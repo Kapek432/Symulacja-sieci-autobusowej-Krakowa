@@ -54,7 +54,7 @@ def run_cascades(
     """
     if mode not in {"audit", "smoke", "full"}:
         raise ValueError("nieobsługiwany etap kaskad")
-    design_path = Path(design or ROOT / "docs/experiments/M5_33_PROTOKOL.yaml")
+    design_path = Path(design or ROOT / "docs/experiments/REZERWA_PROTOKOL.yaml")
     raw = load_design(design_path)
     cfg_raw = read_yaml(DEFAULT_CONFIG)["scenarios"]
     settings = dict(cfg_raw["cascades"])
@@ -90,7 +90,7 @@ def run_cascades(
     sources = {name: previous / "partitions/inputs" / name for name in record["files"]}
     expected = dict(record["files"])
     for name, path in [
-        ("cascade-protocol.md", ROOT / "docs/experiments/M5_34_PROTOKOL.md"),
+        ("cascade-protocol.md", ROOT / "docs/experiments/KASKADY_PROTOKOL.md"),
         ("cascade-config.yaml", DEFAULT_CONFIG),
         ("cascade-design.yaml", design_path),
         ("c4-run.json", previous / "run.json"),

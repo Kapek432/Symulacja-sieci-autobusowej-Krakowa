@@ -102,7 +102,7 @@ def main():
         "Porównanie modeli na tych samych przyjazdach\n28-30.10 i 3-4.11.2026, 704 844 obserwacje",
         fontsize=12,
     )
-    fig.savefig(ROOT / "docs/figures/m6/scheduled-refit-models.png", dpi=180)
+    fig.savefig(ROOT / "docs/figures/network-experiments/scheduled-refit-models.png", dpi=180)
     plt.close(fig)
 
 

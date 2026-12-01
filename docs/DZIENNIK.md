@@ -1,6 +1,6 @@
 # Dziennik prac
 
-Po każdej zakończonej implementacji (kod, zmiana danych/pipeline'u, decyzja metodologiczna) dopisujemy wpis **na górze** listy. Wpis robi osoba (albo jej agent), która wykonała pracę. Dziennik mówi „co i dlaczego”; szczegóły kodu są w commitach, a stan zadań w `docs/milestones/`.
+Po każdej zakończonej implementacji (kod, zmiana danych/pipeline'u, decyzja metodologiczna) dopisujemy wpis **na górze** listy. Wpis robi osoba (albo jej agent), która wykonała pracę. Dziennik wyjaśnia zakres i powody zmian. Szczegóły kodu są w commitach.
 
 Szablon:
 
@@ -25,11 +25,141 @@ Otwarte / dalej:
 
 Zasady:
 
-- Decyzja, która zmienia plan (zakres, metodologię, dane), trafia też do `docs/PLAN_REALIZACJI.md` albo odpowiedniego kamienia milowego; w dzienniku zostaje krótka notka z odnośnikiem.
+- Decyzje o zakresie, metodologii lub danych odnotowujemy w dzienniku i uwzględniamy w odpowiedniej instrukcji lub opisie badania.
 - Liczby z dziennika muszą dać się odtworzyć: podawać dni danych (albo hash manifestu z `build-events`) i komendę.
 - Bez wpisów dla drobiazgów (literówka, formatowanie).
 
 ---
+
+## 2026-12-01 - odwołania między protokołami
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) opisz powiązania między protokołami bez oznaczeń etapów.
+
+Zrobione:
+- Zastąpiono skróty etapów i numery zadań w treści sześciu protokołów opisami badań. Odwołanie do wycofanego sprawozdania z próby prowadzi teraz do opisu jej metody.
+
+Decyzje:
+- Identyfikatory zamrożonych artefaktów pozostają w ścieżkach i metadanych. Publiczny manifest zawiera sumy aktualnych dokumentów.
+
+Sprawdzone:
+- Lokalne odnośniki, manifest oraz testy scenariuszy i odtwarzania.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
+## 2026-12-01 - opisowe tytuły protokołów eksperymentów
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) usuń oznaczenia etapów z nagłówków protokołów.
+
+Zrobione:
+- Zastąpiono oznaczenia etapów i numery zadań w nagłówkach sześciu protokołów opisami badanych zagadnień.
+
+Decyzje:
+- Aktualne sumy plików zapisano w publicznym manifeście. Przy wznawianiu wcześniejszych przebiegów obowiązuje wersja protokołu wskazana w metadanych przebiegu.
+
+Sprawdzone:
+- Publiczny manifest, porównanie treści protokołów poza nagłówkami oraz testy scenariuszy i odtwarzania.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
+## 2026-12-01 - krótsza dokumentacja projektu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) oddziel lokalne kopie raportów od pakietu źródeł, (docs) uporządkuj instrukcje i wyniki badań.
+
+Zrobione:
+- Z 115 plików Markdown pod `docs/` powstały 23 dokumenty do czytania i 6 protokołów wykorzystywanych przez kod.
+- Wyniki zebrano w dziewięciu opisach tematycznych. Instrukcje danych, modelu i Unity pokazują aktualne polecenia i wymagane pliki.
+- Wycofano z Gita 101 starszych dokumentów z kopią w `local/archiwum-dokumentacji/`. Pełne raporty generują się podczas odtwarzania.
+
+Decyzje:
+- Zachowano wejścia i opublikowane wyniki liczbowe. Indeks publikacji obejmuje tabele, wykresy i metadane. Protokoły, które kod odczytuje lub kopiuje do wyników, zachowują dotychczasowe sumy kontrolne.
+
+Sprawdzone:
+- Lokalne odnośniki, publiczny manifest i odtworzenie tabel oraz wykresów. Sprawdzono też testy Pythona, kompilację PDF oraz testy i kompilację panelu.
+
+Otwarte / dalej:
+- Oddzielna decyzja o zawartości końcowej paczki.
+
+## 2026-12-01 - instrukcja danych i specyfikacje robocze
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) popraw drzewo danych i wycofaj specyfikacje robocze.
+
+Zrobione:
+- Dodano polskie znaki i klasyczne drzewo w instrukcji skryptów danych.
+- Przeniesiono robocze plany i specyfikacje do `local/plany/`. Odnośniki w instrukcjach prowadzą do dokumentacji i protokołów operacyjnych.
+
+Decyzje:
+- Pakiet odtwarzania pomija katalog roboczy. Historyczne ścieżki pozostają częścią zapisów archiwalnych.
+
+Sprawdzone:
+- Weryfikacja publicznego manifestu, testy odtwarzania i kontrola zmienionych odnośników.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
+## 2026-12-01 - opisowe nazwy plików i katalogów
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) zastąp kody etapów nazwami opisowymi.
+
+Zrobione:
+- Zmieniono ścieżki 134 plików, w tym konfiguracji, instrukcji, narzędzi, tabel i wykresów. Zaktualizowano odwołania w panelu, LaTeX-u, kodzie i manifestach.
+
+Decyzje:
+- Dotychczasowe identyfikatory źródeł zostają w zapisach historycznych, które wskazują konkretne zamrożone przebiegi. Weryfikacja historycznego wzoru rankingu dopuszcza wyłącznie zmianę ścieżki konfiguracji.
+
+Sprawdzone:
+- Ruff, 1105 testów Pythona, kompilacja sprawozdania w Tectonic, 13 testów i kompilacja panelu, weryfikacja manifestu oraz zgodność 81 odtworzonych tabel i wykresów z indeksem publikacji.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
+## 2026-12-01 - lokalne plany i kamienie milowe
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) wycofaj plany i kamienie milowe z repozytorium.
+
+Zrobione:
+- Przeniesiono plan realizacji i plan badawczy do lokalnego `local/plany/`. Checklisty `docs/milestones/` są plikami lokalnymi.
+- Przeniesiono instrukcję pobierania i scalania danych z checklisty do dokumentacji danych. Uporządkowano odnośniki i inwentarz pakietu odtwarzania.
+
+Decyzje:
+- Checklisty służą do pracy zespołu. Instrukcje uruchomienia, protokoły i wyniki pozostają źródłem informacji dla odbiorcy projektu.
+
+Sprawdzone:
+- Ruff i 9 testów odtwarzania, w tym kontrola wykluczenia kamieni milowych z inwentarza i kopii raportu.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
+## 2026-12-01 - lokalne materiały ze spotkań
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) wycofaj materiały ze spotkań z repozytorium.
+
+Zrobione:
+- Wycofano materiały ze spotkań z Gita, zachowując pliki na dysku. Zaktualizowano odnośniki i inwentarz pakietu odtwarzania.
+
+Decyzje:
+- Konspekty i punkty na spotkania są materiałami roboczymi zespołu. Indeks dokumentacji prowadzi do raportów i wyników, które pozostają dostępne w repozytorium.
+
+Sprawdzone:
+- Ruff i 9 testów narzędzia odtwarzania. Testy obejmują pomijanie notatek w inwentarzu i w kopii raportu.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
 
 ## 2026-12-01 - katalog narzędzi do eksperymentów sieciowych
 

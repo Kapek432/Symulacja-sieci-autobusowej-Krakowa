@@ -10,7 +10,7 @@ import pandas as pd
 from krakbus.calib.snapshot import sha256
 from krakbus.validation.artifacts import completed_partition
 
-PROTOCOL = Path("configs/experiments/m6_20261107/city-evaluation.json")
+PROTOCOL = Path("configs/experiments/city-20261107/city-evaluation.json")
 VARIANTS = ("schedule", "ar", "empirical", "base", "full", "no_u", "gps")
 LABELS = {
     "schedule": "Rozkład",

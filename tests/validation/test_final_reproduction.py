@@ -39,9 +39,28 @@ def test_report_runs_in_copy_and_does_not_overwrite_checkout(tmp_path):
         (repo / folder).mkdir(parents=True)
     original = repo / "docs/results/result.md"
     original.write_text("original")
+    (repo / "README.md").write_text("instrukcja odtwarzania")
+    publication_index = repo / "docs/benchmarks/final-v1/publication-index.json"
+    publication_index.parent.mkdir(parents=True)
+    publication_index.write_text("{}")
+    local_materials = (
+        "docs/meetings/spotkanie/README.md",
+        "docs/materialy/PUNKTY_DO_SPOTKANIA.md",
+        "docs/milestones/README.md",
+        "docs/superpowers/specs/projekt.md",
+        "docs/results/FINAL_NIEAKTUALNY.md",
+        "docs/results/PONOWIONE_EKSPERYMENTY_DES.md",
+        "local/archiwum-dokumentacji/docs/results/stary.md",
+    )
+    for name in local_materials:
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("notatki lokalne")
     publisher = repo / "tools/reports/demo.py"
     publisher.write_text(
-        "from pathlib import Path\np=Path('docs/results/result.md')\np.write_text('regenerated')\n"
+        "from pathlib import Path\n"
+        "Path('docs/results/result.md').write_text('regenerated')\n"
+        "Path('docs/results/FINAL_NOWY.md').write_text('generated report')\n"
     )
     panel = repo / "apps/panel-walidacji"
     (panel / "src").mkdir(parents=True)
@@ -49,11 +68,21 @@ def test_report_runs_in_copy_and_does_not_overwrite_checkout(tmp_path):
     (panel / "dist").mkdir()
     (panel / "dist/index.html").write_text("local build")
     out = tmp_path / "report"
-    module().report_stage(repo, tmp_path / "data", out, ["demo.py"])
+    tool = module()
+    files = dict(tool.public_files(repo))
+    assert "docs/results/result.md" in files
+    assert files["docs/benchmarks/final-v1/publication-index.json"] == publication_index
+    tool.report_stage(repo, tmp_path / "data", out, ["demo.py"])
     assert original.read_text() == "original"
     assert (out / "docs/results/result.md").read_text() == "regenerated"
+    assert (out / "docs/results/FINAL_NOWY.md").read_text() == "generated report"
+    assert (out / "README.md").read_text() == "instrukcja odtwarzania"
     assert (out / "apps/panel-walidacji/src/main.tsx").read_text() == "panel"
     assert not (out / "apps/panel-walidacji/dist").exists()
+    for name in local_materials:
+        assert name not in files
+        assert (repo / name).read_text() == "notatki lokalne"
+        assert not (out / name).exists()
     with pytest.raises(FileExistsError):
         module().report_stage(repo, tmp_path / "data", out, ["demo.py"])
 

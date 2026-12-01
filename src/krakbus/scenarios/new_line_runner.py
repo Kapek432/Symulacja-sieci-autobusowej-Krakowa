@@ -376,7 +376,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument(
-        "--design", type=Path, default=ROOT / "docs/experiments/M5_S6_PROTOKOL.yaml"
+        "--design", type=Path, default=ROOT / "docs/experiments/ARENA_PROTOKOL.yaml"
     )
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     p.add_argument("--mode", choices=["audit", "smoke", "full"], default="audit")

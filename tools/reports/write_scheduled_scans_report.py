@@ -84,7 +84,7 @@ def main():
         )
     lines += [
         "",
-        "![Zmiana odsetka dotkniętych kursów przy różnych zapasach i dawkach](../figures/m5/scheduled-start-v2/reserve-city-c4.png)",
+        "![Zmiana odsetka dotkniętych kursów przy różnych zapasach i dawkach](../figures/scenario-experiments/scheduled-start-v2/reserve-city.png)",
         "",
         f"Zmiana planu ma koszt. Przy mnożniku 1 planowy czas zajęcia obiegów jest średnio o {fmt(cost.loc[1, 'additional_block_hours_vs_original'])} h na dobę większy niż w oryginalnym planie. Przy mnożniku 2 różnica wynosi {fmt(cost.loc[2, 'additional_block_hours_vs_original'])} h, czyli dodatkowe {fmt(cost.loc[2, 'additional_block_hours_vs_original'] - cost.loc[1, 'additional_block_hours_vs_original'])} h względem kontroli x1. Są to godziny zajęcia pojazdów, bez modelu pracy kierowców i kosztów pieniężnych. Nie traktujemy spadku opóźnień jako wystarczającego argumentu za zwiększeniem zapasu.",
         "",
@@ -112,7 +112,7 @@ def main():
             )
     lines += [
         "",
-        "![Rozkłady wielkości kaskad](../figures/m5/scheduled-start-v2/cascade-ccdf.png)",
+        "![Rozkłady wielkości kaskad](../figures/scenario-experiments/scheduled-start-v2/cascade-ccdf.png)",
         "",
         "Koniec dostępnego obiegu ogranicza obserwowany zasięg. Jeśli opóźnienie utrzymuje się przy ostatnim zapisanym kursie, nie oznacza to naturalnego wygaszenia. Krótki ogon lub brak dużych kaskad w próbie nie dowodzi braku ryzyka na innych dniach. Kształt wykresu log-log nie wystarcza do stwierdzenia prawa potęgowego.",
         "",
@@ -145,7 +145,7 @@ def main():
         "",
         f"Łącznie {checks['rejected_realizations']} z 2520 przebiegów przekroczyło domenę. Największe opóźnienie wśród kompletnych przebiegów wyniosło {fmt(checks['max_delay_s'] / 3600)} h. Nawet formalnie kompletny przebieg nie musi więc być realistyczny. Dodatnie gamma są analizą wrażliwości, a nie nowym dopasowaniem sprzężenia do ruchu. Operacyjny punkt odniesienia nadal ma gamma=0.",
         "",
-        "![Regularność odstępów i częstość przekroczenia domeny](../figures/m5/scheduled-start-v2/bunching-gamma.png)",
+        "![Regularność odstępów i częstość przekroczenia domeny](../figures/scenario-experiments/scheduled-start-v2/bunching-gamma.png)",
         "",
         "Na wykresie osobno pokazujemy linię 179 i korytarz sześciu linii. Porównanie poprzednika tej samej linii i kierunku odróżniamy od porównania linii spotykających się na wspólnym przystanku. Osie gamma przy miarach regularności powiększono do zakresu kompletnych wariantów.",
         "",
