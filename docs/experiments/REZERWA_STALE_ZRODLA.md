@@ -1,4 +1,4 @@
-# M5 #33 - stałe zdarzenia źródłowe i przyrosty, C3
+# Porównanie przerw przy tych samych zakłóceniach
 
 ## Pytanie przed pomiarem
 

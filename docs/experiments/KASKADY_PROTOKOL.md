@@ -1,4 +1,4 @@
-# M5 #34 - pojedyncze źródła i rozkład wielkości kaskad
+# Zasięg kaskad po pojedynczym zakłóceniu
 
 ## Wybory przed odczytem efektów
 

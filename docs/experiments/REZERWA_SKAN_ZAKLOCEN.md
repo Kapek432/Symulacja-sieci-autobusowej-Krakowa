@@ -1,4 +1,4 @@
-# M5 #33 - pełny skan C4 przy stałych źródłach i wymuszeniach
+# Wpływ zapasu czasu i wielkości zakłócenia na kolejne kursy
 
 ## Zamrożone pytanie
 

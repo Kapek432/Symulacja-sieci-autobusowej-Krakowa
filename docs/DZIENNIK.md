@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-12-01 - opisowe tytuły protokołów eksperymentów
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) usuń oznaczenia etapów z nagłówków protokołów.
+
+Zrobione:
+- Zastąpiono oznaczenia etapów i numery zadań w nagłówkach sześciu protokołów opisami badanych zagadnień.
+
+Decyzje:
+- Aktualne sumy plików zapisano w publicznym manifeście. Przy wznawianiu wcześniejszych przebiegów obowiązuje wersja protokołu wskazana w metadanych przebiegu.
+
+Sprawdzone:
+- Publiczny manifest, porównanie treści protokołów poza nagłówkami oraz testy scenariuszy i odtwarzania.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
 ## 2026-12-01 - krótsza dokumentacja projektu
 
 **Kto:** Kacper Lipiec

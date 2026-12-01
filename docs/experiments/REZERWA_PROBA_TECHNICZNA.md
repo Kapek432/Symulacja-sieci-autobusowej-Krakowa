@@ -1,4 +1,4 @@
-# M5 #33 - sparowany smoke C2 z zakłóceniem
+# Próba techniczna zakłócenia przy różnych długościach przerw
 
 ## Zamrożony zakres przed przebiegiem
 

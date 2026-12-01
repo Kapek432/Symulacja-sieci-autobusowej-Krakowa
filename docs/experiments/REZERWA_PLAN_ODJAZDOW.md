@@ -1,4 +1,4 @@
-# M5 #33 - fizyczna rezerwa w stałych obiegach, C2
+# Zapas czasu między kursami w tych samych obiegach
 
 ## Pytanie i zakres
 

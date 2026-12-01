@@ -25,3 +25,5 @@ uv run --frozen python tools/calibration/run_final_arena.py --mode full --smoke-
 ~~~
 
 [Arena](../results/agh-arena.md), [Libertów](../results/libertow.md), [Górka Narodowa](../results/gorka-narodowa.md) i [Płaszów](../results/krakow-plaszow.md) mają osobne wejścia do porównań podróży. [Linia 301](../results/linia-301.md) zawiera też osobny pilotaż korekty godzin odjazdu w stałych obiegach.
+
+Przy wznawianiu wcześniejszych skanów zapasu, kaskad lub odstępów użyj wersji kodu i protokołu zgodnych z sumami w zapisanym `run.json`. Kontrola wznowienia obejmuje cały plik protokołu, w tym nagłówki.

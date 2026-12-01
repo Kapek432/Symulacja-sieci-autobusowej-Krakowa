@@ -1,4 +1,4 @@
-# M5 #35 - protokół zbijania autobusów
+# Wpływ sprzężenia na odstępy między autobusami
 
 Projekt ustalony 02.11.2026 przed obliczeniem efektów. Pytanie: jak gamma zmienia regularność odstępów w chronologicznym modelu SimPy? Nie dopasowujemy nowych parametrów, nie zakładamy dodatniej gamma w danych ani obowiązkowego pojawienia się zbijania.
 
@@ -28,13 +28,13 @@ Baseline może już zawierać bliskie pary przez szum i rozkład. Nie nazywamy p
 
 Audit zapisuje populację i protokół. Smoke N=1/dzień obejmuje całą siatkę, oba panele i zakresy, kontrolę gamma=0 względem C1 oraz zgodność zegarów, jazdy, postojów, obrotu i banku. Full wymaga zaliczonego smoke z identycznym kodem/protokołem/konfiguracją/wejściami. Partycje z SHA, kontrola kompletności i wznowienie bez przeliczenia poprawnych partycji. Pełne wyniki, wykresy CV_h/gamma i udziału bliskich par oraz Marey i animacja dla z góry wybranych 179, 06.10, rep=0, gamma=0/0.01/0.05, scope=route. Materiał obejmuje rozkład i symulacje z jednym zegarem; nie wybieramy najbardziej widowiskowej replikacji. Dane i duże artefakty pozostają poza Gitem.
 
-## Rewizja bramki po technicznym smoke v1, przed pełnym N
+## Granica opóźnienia dopuszczalnego w symulacji
 
 Smoke v1 ujawnił eksplozję dodatniego sprzężenia: zegary rzędu 1e17 s przestają zachowywać dokładność mikrosekundową. Nie rozluźniamy kontroli fizyki. Rewizja zachowuje całą siatkę gamma i ustala jawną inżynierską granicę zastosowania: opóźnienie ponad 86400 s (jedna doba) unieważnia całą realizację. Nie jest to empiryczny próg ruchowy, nie obcinamy opóźnień do limitu. Zapisujemy status i pierwsze przekroczenie, osobno estymujemy udział takich realizacji. Jeśli choć jedna realizacja danej kombinacji panel/scope/gamma jest nieważna, nie publikujemy średniej ani CI jej metryk odstępów z pozostałych realizacji. Nie zastępujemy nieważnego wyniku zerem ani nie usuwamy go z mianownika.
 
 Pokaz z góry ograniczamy do gamma=0/0.01/0.05, czyli zakresu M3; jeżeli wybrana realizacja okaże się nieważna, panel ma jawny komunikat o przekroczeniu zamiast zastępczego losowania. Historyczny techniczny smoke v1 pozostaje osobno jako niezaliczony; pełny przebieg wymaga nowego smoke z identyczną rewizją domeny. Granica 24 h i zmiana paneli pokazu są decyzjami po diagnostyce technicznej, nie pierwotną prerejestracją.
 
-## Rewizja pokrycia kohort po smoke v3
+## Pokrycie badanych linii i wybór przebiegów do pokazu
 
 Kontrola składu kohort wykazała, że minimum 10 przyjazdów na dwugodzinną grupę kwalifikuje wyłącznie 179, więc panel korytarza nie mierzył pozostałych linii. Przed pełnym N obniżamy minimum do 5 przyjazdów (co najmniej 4 planowe odstępy), zachowując okno i dwugodzinne grupy. Raport zapisuje pokrycie wszystkich sześciu linii i rozkład liczebności; średnie CV krótkich grup pozostają opisową miarą z zależnością od liczebności. Zmiana wynika z audytu planowej populacji, nie maksymalizacji efektu gamma.
 
