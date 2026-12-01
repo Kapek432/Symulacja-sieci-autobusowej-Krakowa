@@ -1,6 +1,6 @@
 """Komenda `export-network`: graf sieci (przystanki i odcinki z lamanymi) dla Unity.
 
-Kontrakt: `docs/unity/EXPORT_UNITY.md` (`schema_version` 1).
+Kontrakt: `docs/unity/eksport.md` (`schema_version` 1).
 """
 
 import argparse

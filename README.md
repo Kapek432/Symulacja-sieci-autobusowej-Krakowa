@@ -3,7 +3,7 @@
 Badamy, jak opóźnienia rozchodzą się w sieci autobusowej Krakowa i jak zmiana rozkładu lub lokalne utrudnienie wpływa na ofertę dla pasażerów. Model symulacji zdarzeń dyskretnych (DES) odtwarza obiegi autobusów i pozwala śledzić przenoszenie opóźnień na kolejne kursy. Parametry dopasowaliśmy do danych GTFS-Realtime ZTP w Krakowie, a dokładność oceniliśmy na osobnych dobach.
 
 - [Sprawozdanie PDF](docs/raport/main.pdf)
-- [Końcowe wyniki i wykresy](docs/results/FINAL_WYNIKI.md)
+- [Wyniki i wnioski](docs/results/README.md)
 - [Indeks dokumentacji](docs/README.md)
 
 ## Szybki start bez pobierania danych
@@ -41,7 +41,7 @@ Pierwsze sprawdzenie uruchamia dwa silniki DES na tych samych kursach i porównu
 2. W oknie **Project** otwórz `Assets/Scenes/BusReplay.unity` i kliknij **Play**.
 3. W oknie **Game** zobaczysz ruch autobusów na podstawie półgodzinnego nagrania GPS. Użyj suwaka czasu lub kliknij wybrany autobus. Dane tego przykładu są w `unity/Assets/StreamingAssets/data/`.
 
-Do obejrzenia sceny wystarczy edytor. Przy pracy nad projektem przydadzą się [instrukcja sterowania w Unity](docs/unity/UNITY_PRESENTATION.md#sterowanie) i [konfiguracja Unity MCP](docs/unity/UNITY_MCP.md).
+Do obejrzenia sceny wystarczy edytor. [Sterowanie](docs/unity/README.md#sterowanie), [konfiguracja Unity MCP](docs/unity/README.md#konfiguracja-unity-mcp)
 
 ### Sprawozdanie
 
@@ -59,7 +59,7 @@ Otwórz [folder projektu na Dysku Google](https://drive.google.com/drive/folders
 
 ### Przygotowanie obserwacji i symulacja linii 179
 
-Po otrzymaniu dostępu pobierz surowe dane autobusowe i umieść je w `data/raw_A/`. W środku powinny być katalogi `vehicle_positions/`, `trip_updates/` i `static/` z archiwami rozkładów GTFS. [Szczegółowy układ i scalanie danych](docs/data/SKRYPTY_DANYCH.md#pobranie-i-scalanie-danych)
+Po otrzymaniu dostępu pobierz surowe dane autobusowe i umieść je w `data/raw_A/`. W środku powinny być katalogi `vehicle_positions/`, `trip_updates/` i `static/` z archiwami rozkładów GTFS. [Układ i scalanie danych](docs/data/README.md#pobranie-i-scalanie-danych)
 
 Z głównego katalogu repozytorium przygotuj zdarzenia, sprawdź ich jakość i uruchom przykładowy przebieg dla doby obsługi 14 października 2026 r. Przykład wymaga danych z tej doby, a przyrostowe `build-events` przetwarza wszystkie dostępne nowe lub zmienione doby. Wariant symulacji poniżej korzysta z parametrów startowych zapisanych w repozytorium.
 
@@ -71,11 +71,11 @@ uv run --frozen simulate --date 2026-10-14 --scope pilot --engine fast --seed 0 
 uv run --frozen marey 179 --sim 2026-10-14_pilot_fast_s0
 ```
 
-`build-events` zapisuje przyjazdy i odjazdy w `data/processed/events/`, obiegi w `data/processed/chains/` oraz rejestr dni w `data/processed/days.csv`. Symulowany przebieg znajdziesz w `data/processed/sim/2026-10-14_pilot_fast_s0/` (`events.parquet`, `run.json`). Wykres rozkładu, GPS i DES trafia do `data/processed/week_report/figures/`. [Diagnostyka obserwacji i pozostałe polecenia](docs/data/SKRYPTY_DANYCH.md)
+`build-events` zapisuje przyjazdy i odjazdy w `data/processed/events/`, obiegi w `data/processed/chains/` oraz rejestr dni w `data/processed/days.csv`. Symulowany przebieg znajdziesz w `data/processed/sim/2026-10-14_pilot_fast_s0/` (`events.parquet`, `run.json`). Wykres rozkładu, GPS i DES trafia do `data/processed/week_report/figures/`. [Diagnostyka obserwacji](docs/data/README.md#budowa-zdarzeń-i-kontrola-jakości)
 
 ### Zbieranie nowych danych
 
-Logger zapisuje bieżące komunikaty ZTP oraz kolejne wersje rozkładu. Jeśli chcesz zacząć osobny zapis, ustaw katalog wyjściowy i uruchom go z głównego katalogu repozytorium. Dane pojawią się w `data/logger/raw_A/`. Do zakończenia zbierania użyj Ctrl+C. [Parametry loggera](docs/data/SKRYPTY_DANYCH.md#logger_autobusypy)
+Logger zapisuje bieżące komunikaty ZTP oraz kolejne wersje rozkładu. Jeśli chcesz zacząć osobny zapis, ustaw katalog wyjściowy i uruchom go z głównego katalogu repozytorium. Dane pojawią się w `data/logger/raw_A/`. Do zakończenia zbierania użyj Ctrl+C. [Parametry loggera](docs/data/README.md#logger)
 
 ```bash
 OUT_DIR=data/logger/raw_A uv run --frozen --with requests --with gtfs-realtime-bindings python tools/observations/logger_autobusy.py
@@ -92,7 +92,7 @@ uv run --frozen python tools/reproduce_final.py --phase report --output data/pro
 
 Tryb `verify` sprawdza sumy kontrolne plików projektu i obu katalogów danych. Tryb `report` po weryfikacji odtwarza tabele i wykresy z zapisanych przebiegów w kopii roboczej. Wybierz nowy katalog wyjściowy poza katalogami wejść, kodu i dokumentacji. Wynik zawiera `docs/`, `reproduction.log` i `report-manifest.json`. Do utworzenia kopii roboczej potrzeba dodatkowego miejsca o rozmiarze zbliżonym do obu katalogów danych razem. Wersje tabel i wykresów są w [indeksie publikacji](docs/benchmarks/final-v1/publication-index.json).
 
-Do ponownego dopasowania modelu, walidacji na nowych danych lub uruchamiania innych scenariuszy skorzystaj z instrukcji [kalibracji](docs/model/KALIBRACJA.md), [walidacji](docs/model/WALIDACJA.md) i [eksperymentów](docs/model/SCENARIUSZE.md).
+Ponowne obliczenia opisują instrukcje [kalibracji i oceny](docs/model/README.md#kalibracja-wybór-i-ocena) oraz [eksperymentów](docs/model/eksperymenty.md).
 
 #### Archiwum robocze dla zespołu
 
@@ -109,10 +109,9 @@ Tryb `--phase lock` aktualizuje listę plików i sumy kontrolne po świadomych z
 
 Porównanie GPS z DES na 179 i w całym mieście, pokaz zakłócenia oraz sceny rezerwy i proponowanych linii korzystają z osobnych pakietów replayu lub map. Po przygotowaniu pakietu we wskazanej ścieżce otwórz właściwą scenę i kliknij **Play**.
 
-- [Lista scen i sposobów uruchomienia](docs/unity/UNITY_PRESENTATION.md#sceny-do-pokazu) obejmuje także Arenę, Libertów i autobus rezerwowy.
-- [Przygotowanie paczek końcowych](docs/unity/UNITY_FINAL.md) opisuje eksport GPS i DES z zamrożonej serii.
-- [Ortofotomapa i model terenu dla 179](docs/unity/UNITY_TERRAIN.md), [mapa całego miasta](docs/unity/UNITY_CITY.md) i [fotogrametria MSIP](docs/unity/UNITY_MSIP_CITY.md) mają osobne instrukcje pozyskania i przygotowania plików.
-- [Indeks Unity](docs/unity/README.md) prowadzi również do instrukcji warstw OpenStreetMap, budynków, modeli autobusów i mebli przystankowych.
+- [Sceny i pakiety odtwarzania](docs/unity/README.md#sceny-do-pokazu)
+- [Mapa miasta, teren 179, ortofotomapa, budynki i fotogrametria MSIP](docs/unity/mapy.md)
+- [Modele autobusów i wyposażenie przystanków](docs/unity/modele.md)
 
 ## Struktura repozytorium
 
@@ -125,6 +124,7 @@ Porównanie GPS z DES na 179 i w całym mieście, pokaz zakłócenia oraz sceny 
 ├── data/                     # lokalne dane i wyniki obliczeń
 ├── docs/
 │   ├── data/                 # źródła danych i instrukcje przygotowania
+│   ├── model/                # model, kalibracja i uruchamianie eksperymentów
 │   ├── raport/               # źródła LaTeX i sprawozdanie PDF
 │   ├── results/              # wyniki, metody i wnioski
 │   └── unity/                # instrukcje scen i eksportów
@@ -148,12 +148,12 @@ Porównanie GPS z DES na 179 i w całym mieście, pokaz zakłócenia oraz sceny 
 ## Testy
 
 ```bash
-uv run --frozen pytest
+PYTHONPATH=tools/calibration uv run --frozen pytest
 uv run --frozen ruff check src tests
 npm --prefix apps/panel-walidacji test
 npm --prefix apps/panel-walidacji run build
 ```
 
-Testy panelu uruchom po instalacji jego zależności.
+W PowerShell przed testami Pythona ustaw `$env:PYTHONPATH = "tools/calibration"`, a następnie uruchom `uv run --frozen pytest`. Testy panelu uruchom po instalacji jego zależności.
 
 - [Dziennik prac](docs/DZIENNIK.md)

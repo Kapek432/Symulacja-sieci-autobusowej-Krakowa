@@ -1,31 +1,11 @@
 # Dokumentacja projektu
 
-## Najważniejsze dokumenty
+- [Uruchomienie panelu, symulacji i Unity](../README.md)
+- [Sprawozdanie końcowe PDF](raport/main.pdf) i [kompilacja](raport/README.md)
+- [Przygotowanie obserwacji](data/README.md), [podział danych](data/zamrozenie.md) i [dane Geoportalu](data/geoportal.md)
+- [Model DES, kalibracja i ocena](model/README.md) oraz [uruchamianie eksperymentów](model/eksperymenty.md)
+- [Wyniki i wnioski według tematów](results/README.md)
+- [Sceny i sterowanie w Unity](unity/README.md), [mapy](unity/mapy.md), [eksport](unity/eksport.md) i [modele pojazdów](unity/modele.md)
+- [Historia prac](DZIENNIK.md) i [wzorzec AGH SSD](templates/README.md)
 
-- [Opis projektu i szybki start](../README.md).
-- [Dziennik](DZIENNIK.md) - historia zmian, decyzji i sprawdzeń.
-- [Końcowa seria wyników](results/FINAL_WYNIKI.md) - dane do 19.11.2026, ocena TEST i scenariusze.
-
-## Instrukcje i wyniki
-
-- [Model i eksperymenty](model/README.md) - kalibracja, walidacja, scenariusze i wariant chronologiczny.
-- [Matematyka projektu od podstaw](model/MATEMATYKA_PROJEKTU.md) - obszerny przewodnik po danych, równaniach, kalibracji, walidacji, scenariuszach i geometrii wizualizacji, z przykładami oraz odnośnikami do kodu.
-- [Wyniki badań](results/README.md) - końcowa seria oraz historyczne podsumowania M3-M6.
-- [Dane przestrzenne](data/README.md) - zamrożenie obserwacji, odtwarzanie wyników, audyt pokrycia oraz pozyskiwanie NMT i ortofotomapy.
-- [Unity](unity/README.md) - eksport, sceny, modele, budynki, odtwarzanie i wydajność.
-- [Raport](raport/README.md) - robocze źródła LaTeX i generowanie wyników.
-- [Wzorzec AGH SSD](templates/README.md) - oryginalne materiały do sprawozdania.
-
-## Materiały pomocnicze
-
-- `benchmarks/` - małe raporty pomiarowe, pochodzenie i wyniki kontroli. Dane źródłowe i duże artefakty pozostają poza Gitem.
-- `images/` - zrzuty i ilustracje dokumentacji.
-- `figures/` - wykresy do omówienia wyników.
-
-## Organizacja i odwołania
-
-W głównym katalogu dokumentacji znajdują się indeks i dziennik. Nowe instrukcje dodajemy do odpowiedniej kategorii, a linki zapisujemy względem pliku, w którym występują. Ścieżki poleceń w przykładach odnoszą się do głównego katalogu repozytorium, o ile opis nie wskazuje inaczej.
-
-Dawny katalog wzorca AGH znajduje się w `templates/agh-ssd/`. Materiały ze spotkań, plany robocze i checklisty są przechowywane lokalnie.
-
-Historyczne raporty JSON oraz tekstowe opisy dawnych ścieżek w dzienniku zachowują stan z chwili pomiaru lub wpisu. Aktualne lokalizacje dokumentów wskazują powyższe indeksy; nie należy interpretować starych ścieżek i hashy jako identyfikacji obecnej wersji pliku.
+Tabele i wykresy końcowych obliczeń są wymienione w [indeksie publikacji](benchmarks/final-v1/publication-index.json). Historyczne sumy, ścieżki i identyfikatory w dzienniku oraz protokołach odnoszą się do zapisanych wersji projektu. Wersję dokumentacji sprzed scalenia można odczytać z commita `48ea4406`.

@@ -30,7 +30,7 @@ Krótkie opisy i wartości użyte w zakładce są zapisane w `src/experiments.ts
 
 ## Źródło i kontrola wyników
 
-[Dane panelu](../../docs/benchmarks/final-v1/test-panel.json) zawierają tylko liczebności oraz sumy błędów w rozbiciu na linie, warianty i doby. Powstają razem z [raportem TEST](../../docs/results/FINAL_TEST_MODELI.md) podczas publikowania rozszerzonego zamrożonego TEST z zapisanych wyników. Dla całej sieci każda doba waży tyle samo. Dla wybranej linii każdy przyjazd ma równą wagę.
+[Dane panelu](../../docs/benchmarks/final-v1/test-panel.json) zawierają liczebności oraz sumy błędów według linii, wariantu i doby. Powstają z zapisanych wyników podczas publikowania rozszerzonego TEST. Dla całej sieci każda doba waży tyle samo. Dla wybranej linii każdy przyjazd ma równą wagę. [Metoda i wyniki oceny](../../docs/results/ocena-modeli.md)
 
 Mapa korzysta z [geometrii rozkładu GTFS](../../docs/benchmarks/final-v1/test-route-map.json). Dla danej doby i kierunku pokazuje przebieg z największą liczbą zaplanowanych kursów. Przy wyborze grupy dób wyświetla zestaw kierunków powtarzający się w największej liczbie dób. Przy remisie używa wcześniejszej doby ze wskazanej grupy. Wyświetlona data dotyczy mapy; metryki dalej obejmują cały wybrany zakres.
 

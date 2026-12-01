@@ -31,6 +31,26 @@ Zasady:
 
 ---
 
+## 2026-12-01 - krótsza dokumentacja projektu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) oddziel lokalne kopie raportów od pakietu źródeł, (docs) uporządkuj instrukcje i wyniki badań.
+
+Zrobione:
+- Z 115 plików Markdown pod `docs/` powstały 23 dokumenty do czytania i 6 protokołów wykorzystywanych przez kod.
+- Wyniki zebrano w dziewięciu opisach tematycznych. Instrukcje danych, modelu i Unity pokazują aktualne polecenia i wymagane pliki.
+- Wycofano z Gita 101 starszych dokumentów z kopią w `local/archiwum-dokumentacji/`. Pełne raporty generują się podczas odtwarzania.
+
+Decyzje:
+- Zachowano wejścia i opublikowane wyniki liczbowe. Indeks publikacji obejmuje tabele, wykresy i metadane. Protokoły, które kod odczytuje lub kopiuje do wyników, zachowują dotychczasowe sumy kontrolne.
+
+Sprawdzone:
+- Lokalne odnośniki, publiczny manifest i odtworzenie tabel oraz wykresów. Sprawdzono też testy Pythona, kompilację PDF oraz testy i kompilację panelu.
+
+Otwarte / dalej:
+- Oddzielna decyzja o zawartości końcowej paczki.
+
 ## 2026-12-01 - instrukcja danych i specyfikacje robocze
 
 **Kto:** Kacper Lipiec

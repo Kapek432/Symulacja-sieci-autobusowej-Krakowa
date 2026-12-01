@@ -385,7 +385,7 @@ Sprawdziliśmy, jak często autobus rusza w kolejny kurs co najmniej dwie minuty
 
 ## Co oznacza para kursów
 
-Poprzednika wyznacza obieg GTFS. Potrzebujemy dobrego przyjazdu na rzeczywisty ostatni przystanek poprzednika i dobrego odjazdu z pierwszego przystanku następcy. Nie zastępujemy brakującego końca ostatnim widocznym przystankiem ani nie przeskakujemy niewidocznego kursu. Główna próba wymaga tego samego niepustego identyfikatora pojazdu na obu końcach pary, zgodnie z [wcześniejszą analizą CALIB](FINAL_PROPAGACJA_GPS.md). Kursy z niejednoznacznym pojazdem odrzuca już normalizacja zdarzeń.
+Poprzednika wyznacza obieg GTFS. Potrzebujemy dobrego przyjazdu na rzeczywisty ostatni przystanek poprzednika i dobrego odjazdu z pierwszego przystanku następcy. Nie zastępujemy brakującego końca ostatnim widocznym przystankiem ani nie przeskakujemy niewidocznego kursu. Główna próba wymaga tego samego niepustego identyfikatora pojazdu na obu końcach pary, zgodnie z [wcześniejszą analizą CALIB](obserwacje-gps.md#przenoszenie-opóźnienia-na-kolejny-kurs). Kursy z niejednoznacznym pojazdem odrzuca już normalizacja zdarzeń.
 
 W zwykłych dobach TEST znaleźliśmy {int(totals["planned_endpoints"])} par z oboma dobrymi końcami; {int(totals["same_vehicle"])} potwierdziło ten sam pojazd. W dodatkowej kontroli {int(totals["observed_sequence"])} par było również kolejnymi kursami tego pojazdu w dostępnych raportach GPS, ze zgodnością z następnikiem GTFS. Brak raportów może jednak ukryć pośredni kurs. Plan zawiera {planned_total} połączeń z nieujemną przerwą; oba dobre końce obserwowaliśmy w {coverage_pct:.1f}% z nich. Dokładny audyt braków i podmian pojazdu znajduje się w tabeli źródłowej.
 
