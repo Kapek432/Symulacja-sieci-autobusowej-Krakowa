@@ -5,7 +5,7 @@ local/
 AGENTS.local.md
 
 # Plany robocze agentów
-/docs/superpowers/plans/
+/docs/superpowers/
 /.agents/plans/
 /.claude/plans/
 /.codex/plans/

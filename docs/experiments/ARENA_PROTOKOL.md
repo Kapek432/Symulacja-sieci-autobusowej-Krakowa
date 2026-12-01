@@ -1,6 +1,6 @@
 # S6 - nowa linia Przybyszewskiego - Miasteczko AGH - Arena
 
-Projekt zaakceptowany 05.11.2026: [specyfikacja](../superpowers/specs/2026-11-05-agh-arena-design.md). Wykonawczy protokół jest rozdzielony na [geometrię i źródła](ARENA_PROTOKOL.yaml) oraz scenarios.new_line w configs/config.yaml. Efekty S6 są warunkową predykcją modelu, bez indywidualnej kalibracji nowej linii.
+Projekt zaakceptowano 05.11.2026. [Geometria i źródła](ARENA_PROTOKOL.yaml) oraz sekcja `scenarios.new_line` w [konfiguracji](../../configs/config.yaml) określają wejścia eksperymentu. Wyniki dla nowej linii są prognozą modelu opartą na danych z istniejących linii.
 
 ## Źródła i plan
 

@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-12-01 - instrukcja danych i specyfikacje robocze
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) popraw drzewo danych i wycofaj specyfikacje robocze.
+
+Zrobione:
+- Dodano polskie znaki i klasyczne drzewo w instrukcji skryptów danych.
+- Przeniesiono robocze plany i specyfikacje do `local/plany/`. Odnośniki w instrukcjach prowadzą do dokumentacji i protokołów operacyjnych.
+
+Decyzje:
+- Pakiet odtwarzania pomija katalog roboczy. Historyczne ścieżki pozostają częścią zapisów archiwalnych.
+
+Sprawdzone:
+- Weryfikacja publicznego manifestu, testy odtwarzania i kontrola zmienionych odnośników.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
 ## 2026-12-01 - opisowe nazwy plików i katalogów
 
 **Kto:** Kacper Lipiec

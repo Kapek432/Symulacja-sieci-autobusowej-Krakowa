@@ -6,38 +6,43 @@ Dokument opisuje kod danych, jego zależności i kolejność uruchamiania.
 
 Logika przetwarzania jest w pakiecie `src/krakbus/` (instalowany przez `uv sync`, komendy `uv run build-events` i `uv run events-quality`). W `tools/observations/` są logger i eksploracyjna analiza `week_analysis.py`. Ścieżki i progi są w `configs/config.yaml` (względem katalogu głównego repozytorium), więc komendy działają z dowolnego katalogu. Logger robi inaczej: zapisuje do `data/raw_A` obok własnego pliku (na komputerze z loggerem to `C:\gtfs\data\raw_A`), chyba że ustawiono `OUT_DIR`.
 
-```
-Symulacja-sieci.../                <- katalog glowny repozytorium
-  configs/
-    config.yaml                    <- sciezki, progi zdarzen i klasyfikacji dni
-    special_days.yaml              <- dni nietypowe (swieta, zmiana czasu)
-    days_split.yaml                <- (od M3) zamrozony podzial dni calib/excluded
-  src/krakbus/
-    config.py, logger.py
-    ingest/gtfs_versions.py        <- laczenie wersji GTFS, data obslugi
-    ingest/raw.py                  <- partycje loggera, okno D-1..D+1
-    observed/events.py             <- zdarzenia przystankowe jednego dnia
-    observed/days.py               <- statystyki, status i rola dnia
-    observed/manifest.py           <- odciski wejsc, zapis atomowy
-    observed/pipeline.py           <- komenda build-events
-    observed/quality.py            <- komenda events-quality
-    observed/store.py              <- load_events() do analiz
-  tools/observations/
-    logger_autobusy.py
-    week_analysis.py
-  data/
-    raw_A/                         <- dane z loggera (kopia z C:\gtfs\data\raw_A)
-      vehicle_positions/date=YYYY-MM-DD/part-*.parquet
-      trip_updates/date=YYYY-MM-DD/part-*.parquet
-      static/GTFS_KRK_A_<stamp>.zip
-      static/GTFS_KRK_A.sha256
-    processed/
-      events/YYYY-MM-DD.parquet    <- zdarzenia per data obslugi
-      chains/YYYY-MM-DD.parquet    <- lancuchy kursow pojazdow per data obslugi
-      days.csv                     <- rejestr dni
-      manifest.json                <- odciski wejsc kazdego dnia
-      week_report/report.txt
-      week_report/figures/*.png
+```text
+Symulacja-sieci-autobusowej-Krakowa/
+├── configs/
+│   ├── config.yaml                       # Ścieżki, progi zdarzeń i klasyfikacji dni
+│   ├── special_days.yaml                 # Dni nietypowe (święta, zmiana czasu)
+│   └── days_split.yaml                   # Zamrożony podział dni kalibracji, walidacji i wykluczeń
+├── src/krakbus/
+│   ├── config.py
+│   ├── logger.py
+│   ├── ingest/
+│   │   ├── gtfs_versions.py               # Łączenie wersji GTFS i ustalanie daty obsługi
+│   │   └── raw.py                         # Odczyt danych z trzech sąsiednich dat zapisu
+│   └── observed/
+│       ├── events.py                      # Zdarzenia przystankowe z jednej doby obsługi
+│       ├── days.py                        # Statystyki, status i rola dnia
+│       ├── manifest.py                    # Sumy kontrolne wejść i zapis atomowy
+│       ├── pipeline.py                    # Polecenie build-events
+│       ├── quality.py                     # Polecenie events-quality
+│       └── store.py                       # Wczytywanie zdarzeń do analiz
+├── tools/observations/
+│   ├── logger_autobusy.py
+│   └── week_analysis.py
+└── data/
+    ├── raw_A/                             # Kopia danych z loggera (C:\gtfs\data\raw_A)
+    │   ├── vehicle_positions/date=YYYY-MM-DD/part-*.parquet
+    │   ├── trip_updates/date=YYYY-MM-DD/part-*.parquet
+    │   └── static/
+    │       ├── GTFS_KRK_A_<stamp>.zip
+    │       └── GTFS_KRK_A.sha256
+    └── processed/
+        ├── events/YYYY-MM-DD.parquet      # Zdarzenia z danej doby obsługi
+        ├── chains/YYYY-MM-DD.parquet      # Łańcuchy kursów pojazdów w danej dobie
+        ├── days.csv                      # Rejestr dni
+        ├── manifest.json                 # Sumy kontrolne wejść dla poszczególnych dni
+        └── week_report/
+            ├── report.txt
+            └── figures/*.png
 ```
 
 Logger działa na osobnym komputerze (`C:\gtfs`, zadanie ZTP-logger). Osoba z dostępem do komputera aktualizuje archiwum na Dysku Google.
@@ -140,7 +145,7 @@ Robocza propozycja podziału dni `complete` na `calib` i `valid`. Warstwy to typ
 
 ## simulate (`krakbus.sim.run`)
 
-Doba obsługi w symulacji zdarzeń dyskretnych (SimPy), parametry w `configs/sim.yaml` (spec: `docs/superpowers/specs/2026-10-16-des-design.md`). Sieć dnia jest budowana z całego GTFS (wszystkie linie aktywne w efektywnym kalendarzu, bloki z `block_id`), zakres wybiera tylko kursy do symulacji: `pilot` (179), `corridor` (179, 169, 174, 173, 144, 124), `city` (wszystko) albo jawna lista `--routes`. Pojazd jedzie cały blok z planu; kurs, którego poprzednik w bloku jest spoza zakresu, startuje z opóźnieniem z warunku brzegowego (`boundary: observed` = opóźnienie na końcu poprzednika z `chains/` dnia przez regułę pętli, brak obserwacji albo `delta` = losowe δ). Szum losowany z góry z ziarna, `u` wspólne dla linii na tym samym skierowanym odcinku, niezależne między odcinkami, AR(1) po oknach 900 s. Parametry modelu robocze (kalibracja w M3).
+Doba obsługi w symulacji zdarzeń dyskretnych (SimPy), parametry w `configs/sim.yaml`. Sieć dnia jest budowana z całego GTFS (wszystkie linie aktywne w efektywnym kalendarzu, bloki z `block_id`), zakres wybiera tylko kursy do symulacji: `pilot` (179), `corridor` (179, 169, 174, 173, 144, 124), `city` (wszystko) albo jawna lista `--routes`. Pojazd jedzie cały blok z planu; kurs, którego poprzednik w bloku jest spoza zakresu, startuje z opóźnieniem z warunku brzegowego (`boundary: observed` = opóźnienie na końcu poprzednika z `chains/` dnia przez regułę pętli, brak obserwacji albo `delta` = losowe δ). Szum losowany z góry z ziarna, `u` wspólne dla linii na tym samym skierowanym odcinku, niezależne między odcinkami, AR(1) po oknach 900 s. [Opis modelu i kalibracji](../model/MATEMATYKA_PROJEKTU.md).
 
 ```
 uv run simulate --date 2026-10-14 --scope pilot

@@ -23,6 +23,7 @@ LOCAL_DOCUMENTS = (
     Path("docs/meetings"),
     Path("docs/materialy/PUNKTY_DO_SPOTKANIA.md"),
     Path("docs/milestones"),
+    Path("docs/superpowers"),
 )
 BASE_PUBLISHERS = [
     "publish_final_mc.py",

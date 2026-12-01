@@ -21,7 +21,6 @@
 - `benchmarks/` - małe raporty pomiarowe, pochodzenie i wyniki kontroli. Dane źródłowe i duże artefakty pozostają poza Gitem.
 - `images/` - zrzuty i ilustracje dokumentacji.
 - `figures/` - wykresy do omówienia wyników.
-- `superpowers/specs/` - specyfikacje techniczne implementacji.
 
 ## Organizacja i odwołania
 

@@ -43,6 +43,7 @@ def test_report_runs_in_copy_and_does_not_overwrite_checkout(tmp_path):
         "docs/meetings/spotkanie/README.md",
         "docs/materialy/PUNKTY_DO_SPOTKANIA.md",
         "docs/milestones/README.md",
+        "docs/superpowers/specs/projekt.md",
     )
     for name in local_materials:
         path = repo / name

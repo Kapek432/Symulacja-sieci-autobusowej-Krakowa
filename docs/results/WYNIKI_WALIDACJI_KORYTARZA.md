@@ -10,7 +10,7 @@ Ponowiono ocenę sześciu linii korytarza na trzech dobach roboczych i dwóch we
 
 Poniższe liczby DES dokumentują wcześniejszą wersję modelu i nie opisują nowego rejestru. Części oparte wyłącznie na GPS lub rozkładzie nie zależą od reguły startów.
 
-Stan: M4 wykonane dla dostępnych danych. Zatwierdzony protokół opisuje [specyfikacja](../superpowers/specs/2026-10-20-validation-design.md).
+Sposób oceny opisuje [instrukcja walidacji](../model/WALIDACJA.md).
 
 ## Dane i pochodzenie
 
