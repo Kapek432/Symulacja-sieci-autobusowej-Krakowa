@@ -273,7 +273,7 @@
     "tools/reports/render_shared_ablation.py": "4814b837161a2ccfff1edd027fbd21f221b2ef58778956ef2946b8551f8ca1c5",
     "tools/reports/summarize_scheduled_301.py": "4c3b3442fd1191c17d09da5a7c3c665ec5e1a2c301e486762f74a82d9b158c80",
     "tools/reports/write_scheduled_scans_report.py": "364a8e9f5196498648991fdf325af835a20c5179a1fdf7b5918adaaee2659492",
-    "tools/reproduce_final.py": "af83d0723d8edd618f3adf2ae4607cccf0c0aa9796dcdc8a3748f8227d424a33",
+    "tools/reproduce_final.py": "219b9ee17aaafeb2dbd2cd9c1e55fe4a8799c440a4736a3087750362c0efa22d",
     "tools/unity/MsipBusDemo.cs": "2ad4b09f4627323588f9926fc25011f7cff9268e4167496a88db4062dc681017",
     "tools/unity/MsipCorridorDemo.cs": "f5c1606294859e2be961346885a0a18784fc793852eea82902947a59507a2c7a",
     "tools/unity/MsipLodComparisonControls.cs": "0fbbfb0ffbe7769483f1ed71e2bbe2477681b6fb9eaf7d1b8c0006326ade9bd8",
@@ -482,7 +482,7 @@
     "tests/validation/test_final_rankings.py": "4e877811ac043d06a4e21c84b4d943bc25a1c6ac223f429d04bba2d4e9185963",
     "tests/validation/test_final_refinement.py": "a06477c4f36de8dee765d798fd671af5fc3f63b63abf2d757614eeb92492769f",
     "tests/validation/test_final_replay_audit.py": "1d6d1641f40b3cc728f797e42c42bbc5e640c57e5017aacdd5ee313790cba07a",
-    "tests/validation/test_final_reproduction.py": "525741b7d61b988fd33576b4348bf53704a73f473806a7e45a2aaf539b28986f",
+    "tests/validation/test_final_reproduction.py": "fb60c43f2cb18b10c8da94fc706ad5a491102cb5c5e58903e3746c4a99aa111d",
     "tests/validation/test_final_reserve_bus.py": "b6ca4bc3d6fb1db9fe6d93273f23c4a86e5ccb910aeb5e173dceb86d1a4d83a7",
     "tests/validation/test_final_retry.py": "11aa18dcf5161deb9f40d3d8ea147963713fdc1fe45d1cfb9524a67d7c83aca7",
     "tests/validation/test_final_scenario_reports.py": "6994049c732af09f1be7ee94f59493c57c8366bb7cdf8e6c236589854534df8e",
@@ -1309,7 +1309,8 @@
     "tools/network_experiments/summarize_city.py": "b7234c45b6f725a2925769d50851c53d64dec58c68b26f1006a5c34b04f1b5c1",
     "tools/network_experiments/summarize_model_comparison.py": "9de171e919b5a859d9065dcf73d4869c0d035c698ca06b473a440839af2d6415",
     "tools/network_experiments/tail_301.py": "378f0474be14c6e5eb0d91491534ad9c9351b0a9d7c2aa0318967521590820a7",
-    "tools/network_experiments/tail_301_fast.py": "138e9bd141179ca86abb75723d221e8525279f360c004266106ee3ae1a68be82"
+    "tools/network_experiments/tail_301_fast.py": "138e9bd141179ca86abb75723d221e8525279f360c004266106ee3ae1a68be82",
+    "docs/benchmarks/final-v1/publication-index.json": "bbb2e62d36148f68e58009c586d8539d5274208f2b22cfd2942fb5df58c5f878"
   },
   "data_files": {
     ".chronology-audit-v1.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

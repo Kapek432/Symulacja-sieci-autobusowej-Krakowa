@@ -16,6 +16,10 @@ AGENTS.local.md
 /docs/materialy/PUNKTY_DO_SPOTKANIA.md
 /docs/milestones/
 
+# Lokalne kopie raportów generowanych poleceniami publikacji
+/docs/results/FINAL_*.md
+/docs/results/PONOWIONE_EKSPERYMENTY_DES.md
+
 # Data
 data/**
 

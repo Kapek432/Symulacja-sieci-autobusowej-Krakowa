@@ -15,7 +15,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "docs/benchmarks/final-v1/reproduction-manifest.json"
-INDEX = "docs/benchmarks/final-v1/publication-index.json"
 BASE_LOCATION = "data/processed/final-v1"
 EXTENDED_LOCATION = "data/processed/final-v1-extended-test"
 PANEL_LOCATION = "apps/panel-walidacji"
@@ -24,7 +23,9 @@ LOCAL_DOCUMENTS = (
     Path("docs/materialy/PUNKTY_DO_SPOTKANIA.md"),
     Path("docs/milestones"),
     Path("docs/superpowers"),
+    Path("docs/results/PONOWIONE_EKSPERYMENTY_DES.md"),
 )
+RESULTS = Path("docs/results")
 BASE_PUBLISHERS = [
     "publish_final_mc.py",
     "final_fit_diagnostics.py",
@@ -83,6 +84,7 @@ def panel_files(root):
         "index.html",
         "metrics.test.mjs",
         "map.test.mjs",
+        "experiments.test.mjs",
         "package.json",
         "package-lock.json",
         "tsconfig.json",
@@ -100,9 +102,15 @@ def panel_files(root):
                 yield str(path.relative_to(root)), path
 
 
+def local_document(relative):
+    """Rozpoznaje materiały robocze i kopie raportów generowane w repozytorium."""
+    return any(relative.is_relative_to(item) for item in LOCAL_DOCUMENTS) or (
+        relative.parent == RESULTS and relative.match("FINAL_*.md")
+    )
+
+
 def public_files(root):
     """Wybiera źródła, testy, konfiguracje i dokumentację potrzebne w pakiecie analiz."""
-    skip = {MANIFEST, INDEX}
     suffixes = {
         ".py",
         ".cs",
@@ -130,10 +138,10 @@ def public_files(root):
                 and not path.is_symlink()
                 and path.suffix in suffixes
                 and "__pycache__" not in path.parts
-                and rel not in skip
+                and rel != MANIFEST
                 and rel != "docs/raport/main.pdf"
                 and not rel.startswith("docs/raport/generated/")
-                and not any(relative.is_relative_to(item) for item in LOCAL_DOCUMENTS)
+                and not local_document(relative)
             ):
                 yield rel, path
     yield from panel_files(root)
@@ -218,7 +226,7 @@ def report_stage(repo, data, output, publishers=None, *, extended=None):
     def ignore_local_files(directory, names):
         relative = Path(directory).relative_to(repo)
         return ignore_patterns(directory, names) | {
-            item.name for item in LOCAL_DOCUMENTS if item.parent == relative
+            name for name in names if local_document(relative / name)
         }
 
     with tempfile.TemporaryDirectory(
@@ -226,6 +234,9 @@ def report_stage(repo, data, output, publishers=None, *, extended=None):
     ) as temporary:
         stage = Path(temporary) / "project"
         stage.mkdir()
+        readme = repo / "README.md"
+        if readme.is_file():
+            shutil.copy2(readme, stage / readme.name)
         for folder in ["src", "tools", "configs", "docs"]:
             shutil.copytree(
                 repo / folder,
