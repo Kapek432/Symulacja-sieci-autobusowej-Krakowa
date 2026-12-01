@@ -42,4 +42,4 @@ Dni oceny są rozłączne z kalibracją, ale były już analizowane diagnostyczn
 
 Pełne obiegi 301 zachowują poprzedników i następców z innych linii. Losowania powstają na pełnej sieci. Kontrola zgodności z całą siecią na trzech dobach i dwóch ziarnach zachowała czasy 301 z dokładnością do 0,000001 s.
 
-Publikację odtwarza `uv run python tools/m6/publish_tail_301.py`; wymaga lokalnej zamrożonej oceny w `data/processed/301-tail-pilot-v1/evaluation`. Dopasowanie i źródła są opisane w protokole `configs/experiments/tail-301.yaml`. Surowe dane i pełne przebiegi pozostają poza Gitem.
+Publikację odtwarza `uv run python tools/network_experiments/publish_tail_301.py`; wymaga lokalnej zamrożonej oceny w `data/processed/301-tail-pilot-v1/evaluation`. Dopasowanie i źródła są opisane w protokole `configs/experiments/tail-301.yaml`. Surowe dane i pełne przebiegi pozostają poza Gitem.

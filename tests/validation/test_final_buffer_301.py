@@ -15,7 +15,7 @@ def test_shifted_plan_can_be_more_punctual_but_arrive_later(monkeypatch):
         Path(__file__).resolve().parents[2]
         / "tools/calibration/run_final_buffer_301.py"
     )
-    monkeypatch.syspath_prepend(str(path.parents[1] / "m6"))
+    monkeypatch.syspath_prepend(str(path.parents[1] / "network_experiments"))
     monkeypatch.syspath_prepend(str(path.parent))
     spec = importlib.util.spec_from_file_location("final_buffer_301", path)
     module = importlib.util.module_from_spec(spec)

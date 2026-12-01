@@ -13,7 +13,10 @@ from tests.sim.operational_fixtures import operational_net
 
 
 def tool():
-    path = Path(__file__).resolve().parents[2] / "tools/m6/evaluate_scheduled_refit.py"
+    path = (
+        Path(__file__).resolve().parents[2]
+        / "tools/network_experiments/evaluate_scheduled_refit.py"
+    )
     spec = importlib.util.spec_from_file_location("scheduled_refit_evaluation", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

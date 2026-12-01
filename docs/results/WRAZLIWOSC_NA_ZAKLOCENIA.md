@@ -36,7 +36,7 @@ Potrzebne są trzy archiwa GTFS z protokołu w `data/raw_A/static` i rejestr `da
 
 ```sh
 for day in 2026-10-30 2026-11-03 2026-11-04; do
-  uv run python tools/m6/disruption_sensitivity.py \
+  uv run python tools/network_experiments/disruption_sensitivity.py \
     --static data/raw_A/static \
     --registry data/processed/scheduled-start-refit-v1/routes/registries/batch-051 \
     --protocol configs/experiments/scheduled-start-v2/disruption-sensitivity.json \

@@ -21,10 +21,10 @@ from krakbus.validation.artifacts import completed_partition
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
-HELPER = ROOT / "tools/m6/disruption_sensitivity.py"
+HELPER = ROOT / "tools/network_experiments/disruption_sensitivity.py"
 old_path = sys.path.copy()
 try:
-    sys.path.insert(0, str(ROOT / "tools/m6"))
+    sys.path.insert(0, str(ROOT / "tools/network_experiments"))
     spec = importlib.util.spec_from_file_location("old_rank_formula", HELPER)
     formula = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(formula)

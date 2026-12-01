@@ -34,7 +34,7 @@ Wyniki dotyczą wybranych trzech dób i parametrów 301. Kolejne ziarna nie zwi�
 ## Odtworzenie
 
 ```bash
-uv run python tools/m6/evaluate_scheduled_301.py
+uv run python tools/network_experiments/evaluate_scheduled_301.py
 uv run python tools/reports/summarize_scheduled_301.py
 ```
 

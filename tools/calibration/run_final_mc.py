@@ -29,7 +29,7 @@ from krakbus.validation.artifacts import (
 from krakbus.validation.inputs import _observation
 
 logger = logging.getLogger(__name__)
-HELPER = "tools/m6/tail_301_fast.py"
+HELPER = "tools/network_experiments/tail_301_fast.py"
 spec = importlib.util.spec_from_file_location("final_mc_projection", ROOT / HELPER)
 projection = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(projection)

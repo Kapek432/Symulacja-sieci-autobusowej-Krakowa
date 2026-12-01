@@ -16,8 +16,8 @@ matplotlib.use("Agg")
 from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/viz"))
-from export_unity import TZ, build, load_schedule
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "unity"))
+from export_gps_positions import TZ, build, load_schedule
 
 GAP_S = 120
 SOURCES = {"gps": "obs-city.jsonl", "des": "city-m6-replay.jsonl"}

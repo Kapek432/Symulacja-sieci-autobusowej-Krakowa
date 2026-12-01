@@ -31,14 +31,14 @@ Pełny wykaz bezpośrednich wywołań silników, raportów, odnośników do arte
 ## Raporty i eksperymenty do ponownego obliczenia
 
 - [x] Kalibracja i walidacja korytarza: `WYNIKI_M3.md`, `WYNIKI_M4.md`, `DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md`, `REKALIBRACJA_179_20261027.md`; wygenerowane tabele i figury korytarza w `docs/raport/generated/`.
-- [x] Cała sieć i ablacje: `WYNIKI_M6.md`, `POROWNANIE_MODELI_CALEJ_SIECI.md`, `WSPOLNE_ZAKLOCENIA_DES.md`; `tools/m6/evaluate_{city,model_comparison,shared_ablation,chronological,chronological_retro}.py` i odpowiednie podsumowania/figury.
+- [x] Cała sieć i ablacje: `WYNIKI_M6.md`, `POROWNANIE_MODELI_CALEJ_SIECI.md`, `WSPOLNE_ZAKLOCENIA_DES.md`; `tools/network_experiments/evaluate_{city,model_comparison,shared_ablation,chronological,chronological_retro}.py` i odpowiednie podsumowania/figury.
 - [x] Przenoszenie opóźnień: `ZAPAS_NA_PETLI.md`, `tools/reports/render_loop_propagation.py`. Część wyłącznie obserwacyjna pozostaje bez zmian; części GPS/DES i DES bez obiegów wymagają przeliczenia.
 - [x] Oznaczyć jako archiwalne scenariusze historyczne M5: `WYNIKI_M5.md`, `M5_SYNTEZA.md`, `M5_33_*.md`, `M5_34_KASKADY.md`, `M5_35_ZBIJANIE.md`; odpowiadające moduły `scenarios/*_runner.py`, `chronology_baseline.py`, `fixed_source.py`, `reserve_smoke.py`. Wyników starych, nieodtwarzanych wariantów nie przenosimy do nowej syntezy.
-- [x] Zakłócenia całej sieci: `M6_MAPA_ZAKLOCEN.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/m6/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
-- [x] Autobus rezerwowy: `tools/m6/{reserve_bus,export_reserve_bus_demo}.py` oraz odnośniki w dokumentacji; odtworzyć kontrolę i obie polityki z nowym modelem.
+- [x] Zakłócenia całej sieci: `M6_MAPA_ZAKLOCEN.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/network_experiments/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
+- [x] Autobus rezerwowy: `tools/network_experiments/{reserve_bus,export_reserve_bus_demo}.py` oraz odnośniki w dokumentacji; odtworzyć kontrolę i obie polityki z nowym modelem.
 - [x] Przykład 301: [aktualna ocena](PRZELICZENIE_301.md) obejmuje ponowne dopasowanie i efekt zapasu. Materiał prezentuje przyjęty model i interwencje przez przesunięcie planu.
 - [x] Nowa linia: `M5_S6_NOWA_LINIA.md` i operacyjne wyniki `new_line_runner.py`; geometria trasy, graf pieszy, kontrolowane rozkładowe czasy podróży i koszt planowej oferty nie zależą od tej poprawki. Przeliczyć wyłącznie komponent DES, z jawnym rozróżnieniem w raporcie.
-- [x] Liczniki i replay: `M6_AUDYT_LICZNIKOW.md`, `tools/m6/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
+- [x] Liczniki i replay: `M6_AUDYT_LICZNIKOW.md`, `tools/network_experiments/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
 
 ## Unity i materiały do aktualizacji
 

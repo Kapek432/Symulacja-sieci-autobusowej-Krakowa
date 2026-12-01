@@ -99,7 +99,7 @@ def main():
         raise ValueError("Zmieniony wybór odcinków")
     dependencies = [
         "src/krakbus/sim/chronological.py",
-        "tools/m6/pilot_301.py",
+        "tools/network_experiments/pilot_301.py",
         "src/krakbus/sim/model.py",
     ]
     open_run(

@@ -88,6 +88,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 - [ ] Tag / commit „submission” (gdy będziecie gotowi commitować)
 - [ ] Lista ścieżek do figurek i demo Unity
 - [x] Krótki opis tematu i drzewo katalogów w [głównym README](../../README.md).
+- [x] Uporządkować katalogi narzędzi, połączyć instrukcje eksportu Unity i sprawdzić, czy nowe ścieżki pozwalają odtworzyć opublikowane tabele i wykresy.
 
 ## Definition of Done
 

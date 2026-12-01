@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-12-01 - katalog narzędzi do eksperymentów sieciowych
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) nazwij narzędzia eksperymentów według zastosowania.
+
+Zrobione:
+- Przeniesiono 34 pliki do `tools/network_experiments/`. Dostosowano polecenia w instrukcjach, importy, testy i manifest odtwarzania. Przygotowanie sceny miejskiej i audyt liczników korzystają z przeniesionego eksportera GPS.
+
+Decyzje:
+- Zachowano pierwotne ścieżki w zapisach zamrożonych przebiegów, gdzie identyfikują konkretną wersję kodu.
+
+Sprawdzone:
+- Ruff i pełna seria Pythona, 1105 zaliczonych testów. Uruchomiono odtwarzanie raportów z zamrożonych artefaktów. Wszystkie 81 tabel CSV i wykresów PNG z indeksu publikacji zachowało swoje sumy SHA-256.
+- Eksport GPS dla linii 179 z 14.10.2026 w godz. 07:30-08:00 dał identyczne dane i metadane przed i po przeniesieniu narzędzia. Próba objęła 2775 pozycji 15 pojazdów.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
 ## 2026-12-01 - porządki w instrukcji i narzędziach projektu
 
 **Kto:** Kacper Lipiec

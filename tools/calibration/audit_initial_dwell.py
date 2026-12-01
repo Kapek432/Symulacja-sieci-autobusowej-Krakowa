@@ -15,7 +15,7 @@ from krakbus.sim.network import build_network
 
 
 def main():
-    sys.path.insert(0, str(ROOT / "tools/m6"))
+    sys.path.insert(0, str(ROOT / "tools/network_experiments"))
     from evaluate_shared_ablation import _read_day
 
     root = ROOT / "data/processed/scheduled-start-refit-v1"

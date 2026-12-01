@@ -38,9 +38,9 @@ logger = logging.getLogger(__name__)
 # Korzystamy z tej samej transformacji planu co w historycznym eksperymencie.
 previous_path = sys.path.copy()
 try:
-    sys.path.insert(0, str(ROOT / "tools/m6"))
+    sys.path.insert(0, str(ROOT / "tools/network_experiments"))
     spec = importlib.util.spec_from_file_location(
-        "final_buffer_transform", ROOT / "tools/m6/starts_301.py"
+        "final_buffer_transform", ROOT / "tools/network_experiments/starts_301.py"
     )
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
@@ -106,7 +106,8 @@ def run(root, decision_path, output):
             raise ValueError("zmieniony kod oceny: " + name)
     protocol = {"window_s": [54000, 68400]}
     helpers = tuple(
-        str(path.relative_to(ROOT)) for path in (ROOT / "tools/m6").glob("*.py")
+        str(path.relative_to(ROOT))
+        for path in (ROOT / "tools/network_experiments").glob("*.py")
     )
     identity = {
         "days": cohorts["test"],

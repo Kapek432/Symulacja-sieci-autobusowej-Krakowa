@@ -14,8 +14,8 @@ from krakbus.ingest.raw import window_dates
 from krakbus.viz.geo import ORIGIN_LAT, ORIGIN_LON
 
 # Samodzielny eksporter GPS ma ten sam kontrakt, którego używa porównanie linii 179.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/viz"))
-from export_unity import TZ, build, load_schedule, load_vp
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "unity"))
+from export_gps_positions import TZ, build, load_schedule, load_vp
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--replay", type=Path, required=True, help="Katalog eksportu DES.")

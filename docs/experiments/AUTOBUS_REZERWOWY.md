@@ -47,7 +47,7 @@ Po 10 min żadna prognozowana przerwa nie spełniła warunku wysłania rezerwy. 
 ## Odtworzenie
 
 ```sh
-uv run python tools/m6/reserve_bus.py --root data/processed/scheduled-start-refit-v1 --protocol configs/experiments/scheduled-start-v2/disruptions.json --reaction-minutes 2 5 10 --out data/processed/scheduled-start-refit-v1/reserve-bus-v1
+uv run python tools/network_experiments/reserve_bus.py --root data/processed/scheduled-start-refit-v1 --protocol configs/experiments/scheduled-start-v2/disruptions.json --reaction-minutes 2 5 10 --out data/processed/scheduled-start-refit-v1/reserve-bus-v1
 ```
 
 Skrypt odczytuje lokalną migawkę GTFS i parametry modelu ze zweryfikowanych wejść scenariusza miejskiego. Zapisuje decyzje i miary w `pairs.csv`, prognozy dostępne w chwili decyzji w `forecasts.csv`, agregaty i sumy kontrolne w `summary.json` oraz wykres w `example.png`. Wybierz nową nazwę katalogu przy kolejnym uruchomieniu.
@@ -63,7 +63,7 @@ Przy kilku czasach reakcji skrypt zapisuje wyniki w podkatalogach `reaction-2m`,
 Po obliczeniu wariantu 2 min i przygotowaniu paczki mapy Krakowa wyeksportuj dane sceny. [Przygotowanie mapy](../unity/UNITY_CITY.md)
 
 ```sh
-uv run python tools/m6/export_reserve_bus_demo.py \
+uv run python tools/network_experiments/export_reserve_bus_demo.py \
   --root data/processed/scheduled-start-refit-v1 \
   --protocol configs/experiments/scheduled-start-v2/disruptions.json \
   --pilot data/processed/scheduled-start-refit-v1/reserve-bus-v1/reaction-2m \

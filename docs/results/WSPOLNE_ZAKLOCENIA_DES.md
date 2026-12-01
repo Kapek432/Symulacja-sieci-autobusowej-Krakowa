@@ -27,7 +27,7 @@ Wszystkie kwalifikujące się pary obejmują linię 102. Wartości dotyczą wybr
 ## Odtworzenie
 
 ```bash
-uv run python tools/m6/evaluate_scheduled_shared.py
+uv run python tools/network_experiments/evaluate_scheduled_shared.py
 uv run python tools/reports/render_shared_ablation.py \
   --protocol data/processed/scheduled-start-refit-v1/evaluation-spec/city-evaluation.json \
   --results data/processed/scheduled-start-refit-v1/shared-ablation-v2 \

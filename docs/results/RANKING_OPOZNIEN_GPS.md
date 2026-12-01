@@ -88,7 +88,7 @@ Protokół określa dobór dni, minimalne liczebności i definicję rankingu. Sk
 Mapa wymaga lokalnego eksportu `data/osm/city/features.geojson` oraz granicy miasta w `unity/Assets/StreamingAssets/data/city_krakow/city.json`. Geometrię trzech linii i obecność pięciu par przystanków sprawdzono na rozkładzie z doby mapy. [Źródła geometrii i oznaczeń](../benchmarks/gps-delay-map.json)
 
 ```sh
-uv run python tools/m6/rank_observed_delays.py \
+uv run python tools/network_experiments/rank_observed_delays.py \
   --out data/processed/gps-delay-ranking-v1 \
   --figure docs/figures/m6/gps-delay-ranking.png
 
@@ -97,5 +97,5 @@ for table in ranking daily segments profiles supported terminal_summary; do
 done
 cp data/processed/gps-delay-ranking-v1/summary.json docs/benchmarks/gps-delay-summary.json
 
-uv run python tools/m6/map_observed_delays.py
+uv run python tools/network_experiments/map_observed_delays.py
 ```

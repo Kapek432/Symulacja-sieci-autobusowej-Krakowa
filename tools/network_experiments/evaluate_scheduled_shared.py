@@ -35,7 +35,8 @@ def main():
             "registry_sha256": sha256(registry_path / "snapshot.json"),
             "script_sha256": sha256(Path(__file__)),
             "runtime": runtime_fingerprint(
-                ROOT, extra_files=("tools/m6/evaluate_shared_ablation.py",)
+                ROOT,
+                extra_files=("tools/network_experiments/evaluate_shared_ablation.py",),
             ),
             "helper_sha256": sha256(
                 Path(__file__).with_name("evaluate_shared_ablation.py")
