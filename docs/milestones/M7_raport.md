@@ -87,7 +87,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [ ] Tag / commit „submission” (gdy będziecie gotowi commitować)
 - [ ] Lista ścieżek do figurek i demo Unity
-- [ ] Sprawdzenie, że `TEMAT.md` nadal jest czystym opisem tematu (plan realizacji osobno)
+- [x] Krótki opis tematu i drzewo katalogów w [głównym README](../../README.md).
 
 ## Definition of Done
 

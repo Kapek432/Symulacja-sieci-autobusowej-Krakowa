@@ -1,4 +1,4 @@
-"""Testy skryptu src/viz/export_unity.py: opoznienie z pozycji i rozkladu."""
+"""Testy szacowania opóźnień na podstawie pozycji GPS i rozkładu."""
 
 import importlib.util
 import zipfile
@@ -9,7 +9,7 @@ import pytest
 
 from krakbus.viz.geo import ORIGIN_LAT, ORIGIN_LON
 
-_PATH = Path(__file__).resolve().parents[2] / "src" / "viz" / "export_unity.py"
+_PATH = Path(__file__).resolve().parents[2] / "tools/unity/export_gps_positions.py"
 _spec = importlib.util.spec_from_file_location("export_unity_obs", _PATH)
 eu = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(eu)

@@ -2,7 +2,7 @@
 
 ## Najważniejsze dokumenty
 
-- [Temat projektu](../TEMAT.md) - zakres przedstawiony prowadzącemu.
+- [Opis projektu i szybki start](../README.md).
 - [Plan realizacji](PLAN_REALIZACJI.md) i [kamienie milowe](milestones/README.md) - zadania, kolejność i status prac.
 - [Dziennik](DZIENNIK.md) - historia zmian, decyzji i sprawdzeń.
 - [Aktualny materiał na spotkanie 27.11.2026](meetings/spotkanie-3/README.md), [szczegółowe wyniki z wykresami](meetings/spotkanie-2/README.md) i [konspekt pokazu](meetings/spotkanie-2/KONSPEKT.md).

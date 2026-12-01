@@ -1,20 +1,8 @@
-"""export_unity.py: export bus positions for playback in Unity (contract: EXPORT.md).
+"""Eksportuje pozycje GPS i przybliżone opóźnienia do odtwarzania w Unity.
 
-Input: data/raw_A/vehicle_positions (logger) + GTFS schedule from data/raw_A/static.
-Output: <out>.jsonl (one row = one vehicle report) and <out>.meta.json.
-
-Delay is computed from positions and the schedule (ZTP TripUpdates carry no delays):
-- STOPPED_AT (1) at stop s: veh_ts - scheduled arrival at s if early, veh_ts - scheduled
-  departure from s if late, 0 during the scheduled dwell in between,
-- en route to s (0, 2): scheduled time interpolated between departure from s-1 and
-  arrival at s by straight-line distance to both stops.
-Service date: today or yesterday (local time), whichever gives the smaller |delay|.
-Vehicle waiting at the terminus before departure: layover=true, delay_s=null.
-Trip missing from the schedule: delay_s=null, service_date=null (position still exported).
-
-Examples:
-  uv run src/viz/export_unity.py
-  uv run src/viz/export_unity.py --from 2026-10-16T07:00 --to 2026-10-16T09:00 --routes 179,169,174
+Czyta raporty pojazdów i rozkład GTFS. Zapisuje po jednym wierszu JSONL
+na raport oraz osobny plik metadanych. Format, jednostki i sposób uruchomienia
+opisano w docs/unity/EXPORT_UNITY.md.
 """
 
 import argparse
@@ -31,13 +19,15 @@ from krakbus.viz.geo import ORIGIN_LAT, ORIGIN_LON, to_xz
 
 SCHEMA_VERSION = 1
 TZ = "Europe/Warsaw"
-LAYOVER_RADIUS_M = 150  # this close to the 1st stop = still at the terminus (buses park away from the pole)
+LAYOVER_RADIUS_M = (
+    150  # Autobus może czekać na obrót poza bezpośrednim sąsiedztwem słupka.
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def hms(col):
-    # reindex: an empty column (no matched trips) splits into zero columns
+    # Bez dopasowanych kursów podział tekstu zwraca pusty zestaw kolumn.
     """Przelicza GTFS HH:MM:SS na sekundy od początku dnia obsługi.
 
     Args:
@@ -65,7 +55,7 @@ def pick_gtfs(static_dir, first_ts):
     """
     zips = sorted(glob.glob(str(static_dir / "GTFS_KRK_A_*.zip")))
     if not zips:
-        raise SystemExit(f"no schedule in {static_dir}")
+        raise SystemExit(f"brak rozkładu w {static_dir}")
     stamps = [re.search(r"_(\d{8}_\d{6})\.zip$", z).group(1) for z in zips]
     stamps = pd.to_datetime(stamps, format="%Y%m%d_%H%M%S").tz_localize("UTC")
     ok = [z for z, s in zip(zips, stamps) if s <= first_ts]
@@ -200,11 +190,11 @@ def scheduled_offset(vp, st):
     )
 
     stopped = (vp["current_status"] == 1).fillna(False).to_numpy()
-    # the first stop of a trip has no previous stop: use that stop's schedule only
+    # Dla pierwszego słupka dostępne są tylko jego planowe czasy.
     at_stop = stopped | np.isnan(between)
     lo = np.where(at_stop, df["arr_cur"].to_numpy(), between)
     hi = np.where(at_stop, df["dep_cur"].to_numpy(), between)
-    # vehicle at the origin terminus: at stop 1, or "en route" to stop 2 but still near stop 1
+    # Raport jazdy do drugiego słupka może nadal pochodzić z pętli.
     first = df["trip_id"].map(st.groupby("trip_id")["stop_sequence"].min()).to_numpy()
     seq = df["stop_sequence"].to_numpy(dtype=float)
     on_first = seq == first
@@ -242,10 +232,9 @@ def build(vp, st):
     use0 = np.abs(ts - (mid0 + sched)) <= np.abs(ts - (mid1 + sched))
     mid = np.where(use0, mid0, mid1)
     t = ts - mid
-    # early before arrival, 0 during the scheduled dwell, late after departure
     # Wewnątrz planowego postoju wynik jest zerowy; poza nim liczy się najbliższa granica.
     delay = t - np.clip(t, sched, hi)
-    # before leaving the terminus a negative "delay" is just time to departure, not delay
+    # Przed wyjazdem z pętli ujemna różnica oznacza czas do planowego odjazdu.
     layover = at_origin & ((delay < 0) | (t < dep_origin))
     delay = np.where(layover, np.nan, delay)
     sim_time = np.where(np.isnan(sched), np.nan, ts - mid)
@@ -273,7 +262,7 @@ def build(vp, st):
             "source": "obs",
         }
     )
-    out.loc[np.isnan(sched), "service_date"] = None  # trip not in schedule
+    out.loc[np.isnan(sched), "service_date"] = None  # Kurs spoza rozkładu.
     return out
 
 
@@ -298,16 +287,20 @@ def main():
         type=Path,
         default=ROOT / "data" / "processed" / "unity_samples" / "obs",
     )
-    ap.add_argument("--from", dest="t_from", help="local time, e.g. 2026-10-16T07:00")
-    ap.add_argument("--to", dest="t_to", help="local time (exclusive)")
-    ap.add_argument("--routes", help="comma-separated routes, e.g. 179,169")
-    ap.add_argument("--run-id", default=None, help="default obs_<first timestamp>")
+    ap.add_argument("--from", dest="t_from", help="czas lokalny, np. 2026-10-16T07:00")
+    ap.add_argument("--to", dest="t_to", help="czas lokalny (granica wyłączna)")
+    ap.add_argument(
+        "--routes", help="numery linii rozdzielone przecinkami, np. 179,169"
+    )
+    ap.add_argument(
+        "--run-id", default=None, help="domyślnie obs_<znacznik pierwszego raportu>"
+    )
     a = ap.parse_args()
 
     routes = [r.strip() for r in a.routes.split(",")] if a.routes else None
     vp = load_vp(a.raw, parse_local(a.t_from), parse_local(a.t_to), routes)
     if vp.empty:
-        raise SystemExit("no vehicle reports in the given range")
+        raise SystemExit("brak raportów pozycji pojazdów w podanym zakresie")
     first_ts = pd.Timestamp(int(vp["veh_ts"].min()), unit="s", tz="UTC")
     zpath = pick_gtfs(a.raw / "static", first_ts)
     st = load_schedule(zpath, set(vp["trip_id"]))
@@ -336,11 +329,11 @@ def main():
 
     d = out["delay_s"].dropna()
     print(
-        f"saved {jsonl}: {len(out)} rows, {meta['vehicles']} vehicles, schedule {zpath.name}"
+        f"zapisano {jsonl}: {len(out)} wierszy, {meta['vehicles']} pojazdów, rozkład {zpath.name}"
     )
     print(
-        f"delay computed for {len(d) / len(out):.1%} of rows,"
-        f" layover before departure: {out['layover'].mean():.1%}"
+        f"opóźnienie obliczono dla {len(d) / len(out):.1%} wierszy,"
+        f" postój przed odjazdem: {out['layover'].mean():.1%}"
     )
     if len(d):
         print(d.describe(percentiles=[0.05, 0.5, 0.95]).round(0).to_string())

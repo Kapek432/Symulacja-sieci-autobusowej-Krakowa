@@ -124,7 +124,7 @@ def bake_bundle(destination: Path, size: int = 256, minimum_lod: int = 2) -> dic
     manifest = json.loads((destination / "city.json").read_text())
     source = destination / safe_path(manifest["generation"])
     check_coverage(manifest, source)
-    # Read-only hardlinks share old large geometry. Only new PNGs and a detached index are written.
+    # Geometrię współdzielimy przez dowiązania twarde. Zapisujemy nowe PNG i osobny indeks.
     with tempfile.TemporaryDirectory(prefix=".overview-", dir=destination) as temp:
         work = Path(temp) / "bundle"
         shutil.copytree(source, work, copy_function=os.link)

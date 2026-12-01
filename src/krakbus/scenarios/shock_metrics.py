@@ -221,7 +221,7 @@ def score_impact_pair(events, plan, protocol):
             add("recovery_restricted_s", rec["restricted_s"], "s", status)
             add("recovery_censored", rec["censored"], "fraction", status)
         # Fixed route × route grid. A target can have more than one directly exposed origin;
-        # cells are overlapping reach sets, not a partition of the network count.
+        # Komórki obejmują zbiory kursów, które mogą się pokrywać.
         observed_trips = set(peaks.index.tolist())
         eligible_counts = {
             route: len(observed_trips & selected)

@@ -63,7 +63,7 @@ Projekt ma także pakiet `com.unity.pipeline`, używany przez **Unity CLI**. To 
 
 ## Zasady
 
-- Logika modelu pozostaje w Pythonie; kontrakt danych opisuje [EXPORT.md](../../src/viz/EXPORT.md), `schema_version: 1`.
+- Logika modelu pozostaje w Pythonie. Format pozycji opisuje [kontrakt eksportu GPS](EXPORT_UNITY.md#pozycje-gps-obs_peak30jsonl), `schema_version: 1`.
 - Duże eksporty i cache edytora pozostają lokalne. Wyjątek stanowią trzy pliki demonstracyjne w `unity/Assets/StreamingAssets/data/`, jawnie dopuszczone przez `.gitignore` tej gałęzi.
 
 ## Replay v1: uruchomienie
@@ -78,7 +78,7 @@ Ponizsze kroki eksportu sa potrzebne dopiero przy przygotowywaniu wlasnego zesta
 
 1. **Pozycje** (skrypt wymaga `data/raw_A/vehicle_positions`; `--out` to rdzen nazwy bez rozszerzenia; okno 30 min szczytu, 14.10.2026):
    ```
-   uv run src/viz/export_unity.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --out data/processed/unity_samples/obs_peak30
+   uv run tools/unity/export_gps_positions.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --out data/processed/unity_samples/obs_peak30
    ```
    Powstaja `obs_peak30.jsonl` i `obs_peak30.meta.json` (537 pojazdow).
 2. **Siec** (przystanki i lamane tras; GTFS i linie bierze z meta pozycji, ok. 19 s):

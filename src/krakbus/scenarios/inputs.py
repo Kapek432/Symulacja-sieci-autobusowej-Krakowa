@@ -126,7 +126,7 @@ def load_scenario_inputs(protocol: ScenarioProtocol, config: Path) -> ScenarioIn
             result.operational_targets[day, "regions"] = prepare_regions(net, points)
         return result
     base = load_protocol(config)
-    # M4 controls the training identity and selects the empirical calib bank.
+    # Konfiguracja treningu wskazuje tożsamość danych i empiryczny bank kalibracyjny.
     from krakbus.calib.snapshot import verify_snapshot
 
     meta = verify_snapshot(protocol.snapshot)["metadata"]
@@ -145,7 +145,7 @@ def load_scenario_inputs(protocol: ScenarioProtocol, config: Path) -> ScenarioIn
         calibration_days=tuple(meta["split"]["calib"]),
     )
     source = load_inputs(protocol.snapshot, protocol.registry, p)
-    # Only activity is mandatory; evaluation observations do not drive M5.
+    # Do symulacji potrzebna jest aktywność linii z rozkładu. Obserwacje służą ocenie.
     if source.statuses.n_planned.eq(0).any():
         raise ValueError("brak aktywnej wymaganej linii w dniu scenariusza")
     cfg, origins = source.registry.resolve(protocol.routes)

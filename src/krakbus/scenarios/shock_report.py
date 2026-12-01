@@ -87,7 +87,7 @@ def render_shock_figures(run, analysis, output, protocol, summary):
     for variant, rows in profile.loc[profile.route_id.eq("__network__")].groupby(
         "variant", sort=True
     ):
-        # Each day/replication has equal weight; missing windows stay visible as missing.
+        # Doby i powtórzenia mają równe wagi. Brakujące okna zachowujemy jako braki danych.
         complete = rows.assign(valid=rows.n.ge(protocol.metrics.min_n)).copy()
         complete.loc[~complete.valid, "mean_extra_s"] = np.nan
         curve = complete.groupby("bin_start_s").mean_extra_s.agg(

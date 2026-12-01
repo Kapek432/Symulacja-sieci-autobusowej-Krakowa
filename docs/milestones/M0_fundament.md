@@ -9,8 +9,8 @@ Utrzymać zbieranie danych i mieć wspólny punkt odniesienia: temat, skrypty, p
 
 ## Już jest (nie robić od zera)
 
-- [x] `TEMAT.md` — opis dla prowadzącego (nie edytować pod plan realizacji)
-- [x] Logger `sandbox/gtfs-experiments/logger_autobusy.py` na osobnym PC (od ~4.10)
+- [x] Krótki [opis projektu](../../README.md) dla prowadzącego.
+- [x] Logger `tools/observations/logger_autobusy.py` na osobnym PC (od ~4.10)
 - [x] `uv run build-events` (`src/krakbus/observed/`) → `data/processed/events/YYYY-MM-DD.parquet`, `days.csv`, `manifest.json` (przyrostowo, M1 A2)
 - [x] `week_analysis.py` → `data/processed/week_report/`
 - [x] Pilot 179, korytarz (169, 174, 173, 144, 124, …) z raportu
@@ -48,7 +48,7 @@ Dane trafiają z komputera loggera na Google Drive, a każdy pobiera je stamtąd
 6. [ ] Kopia zapasowa: Google Drive pełni rolę kopii poza dyskiem loggera; dodatkowo raz w tygodniu jedna osoba trzyma kopię `data/raw_A` na **innym dysku** (ta sama komenda scalania, inny cel)
 7. [ ] Przeliczyć przyrostowo: `uv run build-events` (tylko zmienione dni; `--dry-run` pokazuje które; `--full` tylko po zmianie logiki, choć podbicie `PIPELINE_VERSION` też wymusza przeliczenie)
 8. [ ] Przejrzeć wydruk `build-events`: które dni przeliczono, które zmieniły status (`provisional` → `complete`), ile jest dni w każdym statusie i roli; potem `uv run events-quality` (ostatnie 3 dni `complete`: niepewność, opóźnienia, kontrola z TripUpdates)
-9. [ ] Raport: `uv run sandbox/gtfs-experiments/week_analysis.py 179` (domyślnie tylko dni `complete`)
+9. [ ] Raport: `uv run tools/observations/week_analysis.py 179` (domyślnie tylko dni `complete`)
 10. [ ] Jeśli dziura w dzień roboczy: status `gap` w `days.csv` ustawia się sam; przyczynę, jeśli znana (restart, awaria sieci), dopisać w Notatkach niżej
 11. [ ] Nie commitować surowego `raw_A` ani `data/processed/` do publicznego repo (`.gitignore`)
 

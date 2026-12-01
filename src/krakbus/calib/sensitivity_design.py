@@ -29,7 +29,7 @@ def design(bounds, options):
     ):
         raise ValueError("niepoprawny projekt Morrisa")
     names = sorted(bounds)
-    # Validate all physical bounds before generating the experiment.
+    # Sprawdzamy ograniczenia fizyczne przed wyznaczeniem punktów eksperymentu.
     physical_values(names, np.zeros(len(names)), bounds)
     problem = {
         "num_vars": len(names),

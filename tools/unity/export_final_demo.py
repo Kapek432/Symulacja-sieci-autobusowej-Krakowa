@@ -133,7 +133,7 @@ def export_events(
 def export_gps(root, net, schedule, network, folder, sources):
     """Odtwarza GPS z zamrożonych raportów i tego samego scalonego planu co DES."""
     spec = importlib.util.spec_from_file_location(
-        "final_raw_replay", ROOT / "src/viz/export_unity.py"
+        "final_raw_replay", ROOT / "tools/unity/export_gps_positions.py"
     )
     raw_export = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(raw_export)

@@ -12,7 +12,7 @@ Działająca symulacja zdarzeń dyskretnych (SimPy): debug i testy na **179**, a
 ## Wejście
 
 - GTFS static (przestanki, stop_times, trips, shapes, block_id)
-- Spec modelu z `TEMAT.md` (równania Δ, pętla, γ)
+- Opis modelu w [dokumentacji matematycznej](../model/MATEMATYKA_PROJEKTU.md) (równania Δ, pętla, γ)
 - (Preferowane) poprawione zdarzenia z M1 do sanity-checków jakościowych
 
 ## Wyjście

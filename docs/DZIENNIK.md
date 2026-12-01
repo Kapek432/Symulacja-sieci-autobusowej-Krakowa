@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-12-01 - porządki w instrukcji i narzędziach projektu
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) uporządkuj pliki projektu i instrukcje.
+
+Zrobione:
+- Przeniesiono opis tematu i dodano drzewo katalogów w głównym README. Scalono instrukcje eksportu Unity i przeniesiono eksporter pozycji GPS do narzędzi Unity. Logger i tygodniowa analiza obserwacji trafiły do `tools/observations/`.
+- Usunięto prototypy Geoportalu, ich ilustracje i dodatkowy punkt wejścia do Mareya. Ujednolicono język opisów w narzędziu eksportu GPS i wskazanych modułach Pythona.
+
+Decyzje:
+- Eksport pozycji GPS zachowuje osobne polecenie, ponieważ odtwarza surowe raporty pojazdów. Jego polecenie i format plików opisano w instrukcji eksportów Unity.
+
+Sprawdzone:
+- Ruff i 17 testów eksportu GPS oraz weryfikacji manifestu. Drzewa składniowe 14 zmienionych modułów produkcyjnych są zgodne po pominięciu docstringów.
+
+Otwarte / dalej:
+- W kolejnym commicie zmiana nazwy katalogu eksperymentów sieciowych.
+
 ## 2026-12-01 - instrukcja uruchomienia dla nowej osoby (#38)
 
 **Kto:** Kacper Lipiec

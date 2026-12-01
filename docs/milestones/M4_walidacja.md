@@ -8,14 +8,14 @@ Projekt pipeline'u i protokołu oceny: [specyfikacja M4](../superpowers/specs/20
 
 ## Cel
 
-Udowodnić wartość modelu poza dopasowaniem S; domknąć **korytarz**; **domknąć MVP z `TEMAT.md`** (sekcja 4) jako zobowiązanie wobec prowadzącego; równolegle odpalić **pierwsze batche kalibracji per linia** poza korytarzem (tor N). Nie czekamy z city-wide do M6.
+Udowodnić wartość modelu poza dopasowaniem S; domknąć **korytarz**; **domknąć podstawowy zakres projektu** jako zobowiązanie wobec prowadzącego; równolegle odpalić **pierwsze batche kalibracji per linia** poza korytarzem (tor N). Nie czekamy z city-wide do M6.
 
 ## Wejście
 
 - Parametry / job calib z M3, `global.yaml`, `groups.yaml`
 - Zamrożone wyniki leave-line-out (`data/processed/calib/leave_line_out/`)
 - Ranking linii z M1
-- Lista z `TEMAT.md` (pilot, korytarz, OOS)
+- Zakres podstawowy (pilot, korytarz, OOS)
 
 ## Wyjście
 
@@ -40,10 +40,10 @@ Udowodnić wartość modelu poza dopasowaniem S; domknąć **korytarz**; **domkn
 
 ### B. Walidacja przestrzenna (linie OOS) — leave-line-out
 
-Linie walidacyjne walidujemy wynikami z M3 F (warstwa global + grupa, bez danych tej linii). To jest walidacja z TEMAT.
+Linie walidacyjne walidujemy wynikami z M3 F (warstwa global + grupa, bez danych tej linii). To wynik dla linii spoza dopasowania.
 
 - [x] 194, 494, 139 (częściowo wspólne z korytarzem)
-- [x] 138, 123 (zewnętrzne wg TEMAT)
+- [x] 138, 123 (linie odłożone z dopasowania)
 - [x] 704 porównawczo (krótkie zapasy na pętli)
 - [x] Sprawdzić, że wyniki pochodzą z zamrożonego configu (hash z M3 F), a nie z rejestru po batchach N
 - [x] Osobno jako `post_route_fit`: te same metryki po kalibracji per linia w torze N; ocena czasowa nie jest ponowną walidacją przestrzenną
@@ -100,7 +100,7 @@ Szczegóły batchy: [N_siec_krakow.md](N_siec_krakow.md).
 
 ## Definition of Done
 
-- **MVP z TEMAT sekcja 4 kompletne:** pilot + korytarz w symulacji, kalibracja na dniach roboczych, walidacja na dniach OOS i liniach spoza kalibracji (leave-line-out), ablacje, baseline'y, viz podstawowa. Scenariusze domyka M5.
+- **Podstawowy zakres projektu ukończony:** pilot + korytarz w symulacji, kalibracja na dniach roboczych, walidacja na dniach OOS i liniach spoza kalibracji (leave-line-out), ablacje, baseline'y, viz podstawowa. Scenariusze domyka M5.
 - Walidacja + ablacje + baseline’y udokumentowane.
 - Korytarz jeździ end-to-end ze wspólnym `u`.
 - Tor N ma **więcej niż pilot**: korytarz skalibrowany per linia + kolejny batch city wystartowany / domknięty wg celu % powyżej.

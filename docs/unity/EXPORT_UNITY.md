@@ -74,7 +74,13 @@ Generuje go `uv run export-network --positions data/processed/unity_samples/obs_
 
 ## Pozycje GPS: `obs_peak30.jsonl`
 
-Pozycje pojazdów w stałym kroku czasu, jeden wiersz JSON na pojazd i chwilę.
+Eksporter `tools/unity/export_gps_positions.py` zapisuje surowe raporty pozycji jako JSON Lines, po jednym wierszu na pojazd i raport. Oprócz pozycji z GPS zapisuje przybliżone opóźnienie względem rozkładu. Czyta `data/raw_A/vehicle_positions/` i `data/raw_A/static/`. Zakres czasu można zawęzić w lokalnej strefie Europe/Warsaw. Granica `--to` jest wyłączna, a numery linii przekazuje się w postaci listy rozdzielonej przecinkami.
+
+~~~bash
+uv run tools/unity/export_gps_positions.py --from 2026-10-14T07:30 --to 2026-10-14T08:00 --routes 179 --out data/processed/unity_samples/obs_179
+~~~
+
+Powstają `obs_179.jsonl` i `obs_179.meta.json`. Domyślną nazwą plików jest `obs`. Unity interpoluje pozycję między kolejnymi raportami tego samego pojazdu.
 
 | Pole | Typ | Znaczenie |
 |---|---|---|
@@ -93,6 +99,8 @@ Pozycje pojazdów w stałym kroku czasu, jeden wiersz JSON na pojazd i chwilę.
 | `source` | str | `obs` albo `sim` |
 
 Metadane (`obs_peak30.meta.json`): `schema_version`, `run_id`, `gtfs` (nazwa ZIP-a w `data/raw_*/static`), `origin`, `t_min`, `t_max`, `rows`, `vehicles`, `routes`.
+
+Przy postoju planowy czas tworzy przedział od przyjazdu do odjazdu. Opóźnienie jest zerowe podczas tego przedziału, ujemne przed nim i dodatnie po nim. Między przystankami planowy czas przybliża się proporcjonalnie do odległości od sąsiednich słupków. Raport otrzymuje bieżącą lub poprzednią lokalną dobę obsługi, w zależności od tego, która daje mniejszą wartość bezwzględną odchylenia. Pojazd czekający na rozpoczęcie kursu ma `layover=true` i puste `delay_s`. Pozycję bez pasującego kursu GTFS też można wyświetlić. Jej `delay_s` i `service_date` są puste.
 
 ## Replay DES linii 179 — issue #8
 

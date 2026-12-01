@@ -1,6 +1,6 @@
 # Symulacja sieci autobusowej Krakowa
 
-Badamy, jak opóźnienie autobusu przechodzi na jego kolejne kursy i jak zmiana rozkładu lub lokalne utrudnienie wpływa na ofertę dla pasażerów. Model symulacji zdarzeń dyskretnych (DES) porównaliśmy z przyjazdami odtworzonymi z danych GTFS-Realtime ZTP w Krakowie.
+Badamy, jak opóźnienia rozchodzą się w sieci autobusowej Krakowa i jak zmiana rozkładu lub lokalne utrudnienie wpływa na ofertę dla pasażerów. Model symulacji zdarzeń dyskretnych (DES) odtwarza obiegi autobusów i pozwala śledzić przenoszenie opóźnień na kolejne kursy. Parametry dopasowaliśmy do danych GTFS-Realtime ZTP w Krakowie, a dokładność oceniliśmy na osobnych dobach.
 
 - [Sprawozdanie PDF](docs/raport/main.pdf)
 - [Końcowe wyniki i wykresy](docs/results/FINAL_WYNIKI.md)
@@ -71,14 +71,14 @@ uv run --frozen simulate --date 2026-10-14 --scope pilot --engine fast --seed 0 
 uv run --frozen marey 179 --sim 2026-10-14_pilot_fast_s0
 ```
 
-`build-events` zapisuje przyjazdy i odjazdy w `data/processed/events/`, obiegi w `data/processed/chains/` oraz rejestr dni w `data/processed/days.csv`. Symulowany przebieg znajdziesz w `data/processed/sim/2026-10-14_pilot_fast_s0/` (`events.parquet`, `run.json`). Wykres rozkładu, GPS i DES trafia do `data/processed/week_report/figures/`. [Diagnostyka obserwacji i pozostałe polecenia](sandbox/gtfs-experiments/README_skrypty.md)
+`build-events` zapisuje przyjazdy i odjazdy w `data/processed/events/`, obiegi w `data/processed/chains/` oraz rejestr dni w `data/processed/days.csv`. Symulowany przebieg znajdziesz w `data/processed/sim/2026-10-14_pilot_fast_s0/` (`events.parquet`, `run.json`). Wykres rozkładu, GPS i DES trafia do `data/processed/week_report/figures/`. [Diagnostyka obserwacji i pozostałe polecenia](docs/data/SKRYPTY_DANYCH.md)
 
 ### Zbieranie nowych danych
 
-Logger zapisuje bieżące komunikaty ZTP oraz kolejne wersje rozkładu. Jeśli chcesz zacząć osobny zapis, ustaw katalog wyjściowy i uruchom go z głównego katalogu repozytorium. Dane pojawią się w `data/logger/raw_A/`. Do zakończenia zbierania użyj Ctrl+C. [Parametry loggera](sandbox/gtfs-experiments/README_skrypty.md#logger_autobusypy)
+Logger zapisuje bieżące komunikaty ZTP oraz kolejne wersje rozkładu. Jeśli chcesz zacząć osobny zapis, ustaw katalog wyjściowy i uruchom go z głównego katalogu repozytorium. Dane pojawią się w `data/logger/raw_A/`. Do zakończenia zbierania użyj Ctrl+C. [Parametry loggera](docs/data/SKRYPTY_DANYCH.md#logger_autobusypy)
 
 ```bash
-OUT_DIR=data/logger/raw_A uv run --frozen --with requests --with gtfs-realtime-bindings python sandbox/gtfs-experiments/logger_autobusy.py
+OUT_DIR=data/logger/raw_A uv run --frozen --with requests --with gtfs-realtime-bindings python tools/observations/logger_autobusy.py
 ```
 
 ### Odtworzenie końcowych wyników
@@ -114,7 +114,37 @@ Porównanie GPS z DES na 179 i w całym mieście, pokaz zakłócenia oraz sceny 
 - [Ortofotomapa i model terenu dla 179](docs/unity/UNITY_TERRAIN.md), [mapa całego miasta](docs/unity/UNITY_CITY.md) i [fotogrametria MSIP](docs/unity/UNITY_MSIP_CITY.md) mają osobne instrukcje pozyskania i przygotowania plików.
 - [Indeks Unity](docs/unity/README.md) prowadzi również do instrukcji warstw OpenStreetMap, budynków, modeli autobusów i mebli przystankowych.
 
-## Testy i kod
+## Struktura repozytorium
+
+~~~text
+.
+|-- apps/
+|   `-- panel-walidacji/   # panel wyników i eksperymentów
+|-- configs/               # parametry modelu i konfiguracje eksperymentów
+|   `-- final/             # ustawienia końcowej serii badań
+|-- data/                  # lokalne dane i wyniki obliczeń
+|-- docs/
+|   |-- data/              # źródła danych i instrukcje przygotowania
+|   |-- raport/            # źródła LaTeX i sprawozdanie PDF
+|   |-- results/           # wyniki, metody i wnioski
+|   `-- unity/             # instrukcje scen i eksportów
+|-- src/
+|   `-- krakbus/           # przetwarzanie danych, model DES i walidacja
+|-- tests/                 # testy Pythona
+|-- tools/
+|   |-- calibration/       # skrypty dopasowania i oceny modelu
+|   |-- geodata/           # obróbka danych mapowych
+|   |-- journeys/          # porównanie czasów podróży
+|   |-- observations/      # logger GPS i analiza obserwacji
+|   |-- reports/           # generatory tabel, raportów i wykresów
+|   `-- unity/             # przygotowanie pakietów do odtwarzania
+`-- unity/
+    `-- Assets/
+        |-- Scenes/        # sceny GPS, DES i eksperymentów
+        `-- StreamingAssets/ # dane odtwarzania
+~~~
+
+## Testy
 
 ```bash
 uv run --frozen pytest
@@ -123,8 +153,7 @@ npm --prefix apps/panel-walidacji test
 npm --prefix apps/panel-walidacji run build
 ```
 
-Testy panelu uruchom po instalacji jego zależności. Kod modelu i przetwarzania danych jest w `src/krakbus/`, konfiguracje w `configs/`, panel w `apps/panel-walidacji/`, a projekt wizualizacji w `unity/`.
+Testy panelu uruchom po instalacji jego zależności.
 
-- [Temat projektu](TEMAT.md)
 - [Plan realizacji](docs/PLAN_REALIZACJI.md)
 - [Dziennik prac](docs/DZIENNIK.md)
