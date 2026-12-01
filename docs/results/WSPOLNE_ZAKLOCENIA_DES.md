@@ -6,7 +6,7 @@ Sprawdziliśmy, czy wspólny składnik zakłócenia czasu jazdy pomaga odtworzy�
 
 ## Porównanie
 
-Wykorzystaliśmy pięć odłożonych dni roboczych: 28-30 października oraz 3 i 4 listopada 2026 r. Zastosowaliśmy wariant chronologiczny scheduled-start-v2 i nowy rejestr 148 indywidualnych dopasowań. Wykonaliśmy po 10 sparowanych replikacji na dobę. W obu przebiegach zachowaliśmy ten sam rozkład, obiegi, parametry i losowania. W wariancie uproszczonym wyzerowaliśmy składnik wspólny dla odcinka i okna modelu. Pary linii i mediany odniesienia pochodzą z wcześniejszej walidacji. [Protokół dób i skrót grafu par](../../configs/experiments/m6_20261107/city-evaluation.json)
+Wykorzystaliśmy pięć odłożonych dni roboczych: 28-30 października oraz 3 i 4 listopada 2026 r. Zastosowaliśmy wariant chronologiczny scheduled-start-v2 i nowy rejestr 148 indywidualnych dopasowań. Wykonaliśmy po 10 sparowanych replikacji na dobę. W obu przebiegach zachowaliśmy ten sam rozkład, obiegi, parametry i losowania. W wariancie uproszczonym wyzerowaliśmy składnik wspólny dla odcinka i okna modelu. Pary linii i mediany odniesienia pochodzą z wcześniejszej walidacji. [Protokół dób i skrót grafu par](../../configs/experiments/city-20261107/city-evaluation.json)
 
 Dla obserwowanych przejazdów po odcinku odejmowaliśmy opóźnienie odjazdu od opóźnienia przyjazdu na następny przystanek. Następnie odejmowaliśmy medianę przyrostu z danych kalibracyjnych, ustaloną dla linii, skierowanego odcinka i godziny. Jeśli taka mediana była niedostępna, używaliśmy mediany wszystkich centrów kalibracyjnych. Dla każdej linii uśrednialiśmy reszty w obrębie odcinka i dwugodzinnego okna rozkładowego. Korelację Pearsona liczyliśmy dla każdej pary linii i doby, łącząc komórki odcinek-okno, w których występowały obie linie. Wymagaliśmy co najmniej 10 takich komórek. Każdy przebieg DES ocenialiśmy na tych samych kluczach odcinków co GPS.
 
@@ -14,7 +14,7 @@ Dla każdego powtórzenia liczyliśmy bezwzględną różnicę między korelacj�
 
 ## Wyniki
 
-![Korelacje dla poszczególnych par linii i dni w GPS oraz w obu wariantach DES](../figures/m6/scheduled-refit-shared.png)
+![Korelacje dla poszczególnych par linii i dni w GPS oraz w obu wariantach DES](../figures/network-experiments/scheduled-refit-shared.png)
 
 Próg liczebności spełniło 19 zestawień pary linii i doby, łącznie 1232 komórki odcinek-okno zliczone w obrębie par i dób. W próbie znalazły się cztery pary: 102/126, 102/134, 102/192 i 102/194. Dla 102/126 4 listopada było tylko osiem komórek, więc ta obserwacja nie weszła do oceny korelacji.
 
@@ -32,5 +32,5 @@ uv run python tools/reports/render_shared_ablation.py \
   --protocol data/processed/scheduled-start-refit-v1/evaluation-spec/city-evaluation.json \
   --results data/processed/scheduled-start-refit-v1/shared-ablation-v2 \
   --summary docs/benchmarks/scheduled-refit-shared.json \
-  --figure docs/figures/m6/scheduled-refit-shared.png
+  --figure docs/figures/network-experiments/scheduled-refit-shared.png
 ```

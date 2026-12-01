@@ -31,7 +31,7 @@ def run(root):
         days["calib"]
     ):
         raise ValueError("niezgodne role dni scenariusza")
-    design_path = ROOT / "docs/experiments/M5_S6_PROTOKOL.yaml"
+    design_path = ROOT / "docs/experiments/ARENA_PROTOKOL.yaml"
     config = ROOT / "configs/final/v1/calibration.yaml"
     design = load_new_line_design(design_path)
     settings = yaml.safe_load(config.read_text())["scenarios"]["new_line"]

@@ -50,8 +50,8 @@ def run_fixed_sources(design: Path, output: Path, *, resume=False):
         raise ValueError("zmieniona referencja C2")
     sources = {
         "design.yaml": design,
-        "protocol.md": ROOT / "docs/experiments/M5_33_STALE_ZRODLA.md",
-        "plan-protocol.md": ROOT / "docs/experiments/M5_33_ROZKLAD_C2.md",
+        "protocol.md": ROOT / "docs/experiments/REZERWA_STALE_ZRODLA.md",
+        "plan-protocol.md": ROOT / "docs/experiments/REZERWA_PLAN_ODJAZDOW.md",
         "c2-run.json": oracle / "run.json",
     }
     expected = {name: sha256(path) for name, path in sources.items()}

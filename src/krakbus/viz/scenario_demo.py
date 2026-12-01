@@ -94,7 +94,7 @@ def main():
     parser.add_argument("--date", default="2026-10-14")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument(
-        "--model", type=Path, default=ROOT / "configs/replay/179_m3_chronological.yaml"
+        "--model", type=Path, default=ROOT / "configs/replay/179_chronological.yaml"
     )
     parser.add_argument(
         "--output",

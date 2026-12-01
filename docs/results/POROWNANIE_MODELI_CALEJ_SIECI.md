@@ -19,7 +19,7 @@ AR i model empiryczny ponownie dopasowaliśmy na tych samych pięciu dniach, z m
 
 Najmniejszy MAE w tej próbie miał **DES bez wspólnych zakłóceń (298,7 s)**, o **13,8 s mniej** niż rozkład. Pełny DES uzyskał **312,3 s**, a rozkład **312,4 s**, więc ich średnie błędy były praktycznie takie same. Opisowy przedział 95% różnicy pełnego DES względem rozkładu wyniósł od -12,0 do +13,5 s. Dla wariantu bez wspólnych zakłóceń wyniósł od -25,0 do -1,5 s. Przedziały opisują pięć badanych dób. Skalę dużych odchyleń najbliżej GPS odtworzył AR (599,9 s wobec 633,4 s w GPS); oba warianty DES ją zaniżały. Wyniki przeliczymy po zamrożeniu końcowego zestawu danych.
 
-![Błędy przyjazdów względem GPS i skala dużych odchyleń od planu](../figures/m6/scheduled-refit-models.png)
+![Błędy przyjazdów względem GPS i skala dużych odchyleń od planu](../figures/network-experiments/scheduled-refit-models.png)
 
 Dla każdego przebiegu liczymy MAE i średni kwadrat błędu. Uśredniamy je po ziarnach, a doby ważymy liczbą obserwowanych przyjazdów. RMSE jest pierwiastkiem z tak zagregowanego średniego kwadratu błędu. Dla dużych odchyleń od planu liczymy osobno 90. percentyl w każdej replikacji i dobie, po czym uśredniamy po ziarnach i po dobach z równymi wagami. Przedziały różnic MAE powstały z 5000 losowań całych dób, z zachowaniem sparowania wariantów. Nie opisują stabilności sezonowej ani niepewności samej kalibracji. Na korytarzu stosujemy inną miarę: RMSE średniej prognozy z replikacji, uśredniony po dobach.
 

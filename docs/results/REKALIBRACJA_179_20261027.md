@@ -103,8 +103,8 @@ setup_logging()
 run(load_config(Path('configs/experiments/179_20261027/pipeline.yaml')))
 PY
 uv run prepare-calibration --config configs/experiments/179_20261027/pipeline.yaml --sim-config configs/experiments/179_20261027/baseline.yaml --routes 179 --snapshot 179-chronological-20261027-v1
-uv run calibrate-route --snapshot data/processed/recalibration179-20261027/calib/179-chronological-20261027-v1 --route 179 --config configs/experiments/179_20261027/fit_s179.yaml --output data/processed/recalibration179-20261027/fit-s179 --trials 64
-uv run calibrate-route --snapshot data/processed/recalibration179-20261027/calib/179-chronological-20261027-v1 --route 179 --config configs/experiments/179_20261027/fit_s180.yaml --output data/processed/recalibration179-20261027/fit-s180 --trials 64
+uv run calibrate-route --snapshot data/processed/recalibration179-20261027/calib/179-chronological-20261027-v1 --route 179 --config configs/experiments/179_20261027/fit_seed179.yaml --output data/processed/recalibration179-20261027/fit-s179 --trials 64
+uv run calibrate-route --snapshot data/processed/recalibration179-20261027/calib/179-chronological-20261027-v1 --route 179 --config configs/experiments/179_20261027/fit_seed180.yaml --output data/processed/recalibration179-20261027/fit-s180 --trials 64
 ```
 
 Przywrócenie dokładnie tej migawki wymaga zgodnych SHA danych, konfiguracji i źródeł zapisanych w `snapshot.json`. Zmiana któregokolwiek wejścia oznacza nową wersję eksperymentu. `--resume` jest dopuszczalne tylko dla przerwanego fitu z niezmienionym kontraktem; nie przenosi trialów do nowej próby. Polecenie przygotowania nie kwalifikuje ponownie valid do calib.

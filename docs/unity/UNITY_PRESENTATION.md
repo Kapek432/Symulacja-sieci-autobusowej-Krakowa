@@ -6,12 +6,12 @@ Aktualne pakiety i pochodzenie końcowych przebiegów opisuje [Unity po zamroże
 
 W edytorze Unity otwórz wybraną scenę w `Assets/Scenes` i kliknij Play. Pliki odtwarzania i mapy przygotuj zgodnie z podlinkowanymi instrukcjami.
 
-- `BusReplayComparisonCity` - GPS i DES dla całego Krakowa na wspólnym zegarze. Koła oznaczają GPS, a romby DES. Liczniki pokazują pozycje dostępne na mapie w bieżącej chwili, także na postoju, bez względu na kadr. GPS liczy identyfikatory pojazdów, a DES symulowane obiegi. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta) · [Audyt liczników](../results/M6_AUDYT_LICZNIKOW.md)
+- `BusReplayComparisonCity` - GPS i DES dla całego Krakowa na wspólnym zegarze. Koła oznaczają GPS, a romby DES. Liczniki pokazują pozycje dostępne na mapie w bieżącej chwili, także na postoju, bez względu na kadr. GPS liczy identyfikatory pojazdów, a DES symulowane obiegi. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta) · [Audyt liczników](../results/AUDYT_LICZNIKOW_REPLAY.md)
 - `BusReplayDesCity` - osobna scena do odtworzenia całej doby DES. [Uruchomienie](UNITY_CITY.md#des-i-porównanie-gps-z-des-dla-całego-miasta)
 - `BusReplayComparison179` - porównanie końcowego GPS i DES na linii 179, bez listy scenariuszy. [Uruchomienie](UNITY_FINAL.md)
-- `BusReplayCityIncident` - porównanie przebiegu kontrolnego z zakłóceniem na odcinku Muzeum Narodowe - Jubilat. [Uruchomienie](../results/M6_MAPA_ZAKLOCEN.md)
+- `BusReplayCityIncident` - porównanie przebiegu kontrolnego z zakłóceniem na odcinku Muzeum Narodowe - Jubilat. [Uruchomienie](../results/MAPA_ZAKLOCEN_SIECI.md)
 - `BusReplayReserveBus` - porównanie trzech decyzji o wysłaniu rezerwy z Os. Podwawelskiego z licznikiem czasu od odjazdu. [Uruchomienie](../experiments/AUTOBUS_REZERWOWY.md#pokaz-w-unity)
-- `BusReplayNowaLinia` - hipotetyczna linia przez Miasteczko Studenckie AGH do TAURON Areny, z wyborem częstotliwości. [Uruchomienie](UNITY_S6.md)
+- `BusReplayNowaLinia` - hipotetyczna linia przez Miasteczko Studenckie AGH do TAURON Areny, z wyborem częstotliwości. [Uruchomienie](UNITY_ARENA.md)
 - `BusReplayLibertow` - proponowana linia przez Libertów z porównaniem przejazdów przy dwóch zestawach parametrów modelu. Dostępne są kadry całej trasy, Borku Fałęckiego, Libertowa, Korabnik i Czerwonych Maków. [Uruchomienie](UNITY_LIBERTOW.md)
 
 ## Sceny pomocnicze i wcześniejsze porównania

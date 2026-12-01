@@ -27,7 +27,7 @@ Czasy w tabeli podano w minutach i sekundach. Odsetek przyjazdów spóźnionych 
 | 9 | 310 | 5:54 | 39,3% | 8 158 | 59,4% |
 | 10 | 128 | 5:52 | 35,4% | 8 193 | 52,3% |
 
-![Ranking opóźnień oraz wyniki pierwszej trójki według dni](../figures/m6/gps-delay-ranking.png)
+![Ranking opóźnień oraz wyniki pierwszej trójki według dni](../figures/network-experiments/gps-delay-ranking.png)
 
 ## Gdzie przebiegają te linie?
 
@@ -35,7 +35,7 @@ Na mapie zaznaczyliśmy trasy pierwszej trójki z GTFS dla 28 października 2026
 
 Numery 1-5 odpowiadają parom przystanków w tabeli poniżej. Dolne panele pokazują je w powiększeniu, a czarne strzałki łączą przystanki w badanym kierunku. Przebiegi tras odczytano z geometrii GTFS. Podkład dróg i rzek pochodzi z lokalnego eksportu OpenStreetMap.
 
-![Mapa linii 301, 204 i 307 oraz pięciu wskazanych par przystanków](../figures/m6/gps-delay-map.png)
+![Mapa linii 301, 204 i 307 oraz pięciu wskazanych par przystanków](../figures/network-experiments/gps-delay-map.png)
 
 ## Czy czołówka utrzymuje się między dobami?
 
@@ -90,7 +90,7 @@ Mapa wymaga lokalnego eksportu `data/osm/city/features.geojson` oraz granicy mia
 ```sh
 uv run python tools/network_experiments/rank_observed_delays.py \
   --out data/processed/gps-delay-ranking-v1 \
-  --figure docs/figures/m6/gps-delay-ranking.png
+  --figure docs/figures/network-experiments/gps-delay-ranking.png
 
 for table in ranking daily segments profiles supported terminal_summary; do
   cp "data/processed/gps-delay-ranking-v1/$table.csv" "docs/benchmarks/gps-delay-$table.csv"

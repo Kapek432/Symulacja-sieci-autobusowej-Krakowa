@@ -17,7 +17,7 @@ Najpierw uśredniamy trzy prognozy dla każdego przyjazdu. Z tego liczymy dobowy
 | 494 | 393,0 | 341,9 | 299,5 |
 | 704 | 488,2 | 378,9 | 434,4 |
 
-![Błąd średniej prognozy na sześciu liniach](../figures/m6/scheduled-refit-loo.png)
+![Błąd średniej prognozy na sześciu liniach](../figures/network-experiments/scheduled-refit-loo.png)
 
 DES bez danych ocenianej linii miał mniejszy RMSE niż rozkład na pięciu z sześciu linii. Wyjątkiem była 123: 276,9 s wobec 254,7 s rozkładu. Po lokalnym dopasowaniu błąd zmalał względem wariantu bez danych linii na 123, 139, 194 i 494, ale wzrósł na 138 i 704. Samo dodanie lokalnych parametrów nie gwarantuje mniejszego błędu poza treningiem. Fit optymalizuje zestaw statystyk rozkładu i zależności, a nie wyłącznie RMSE przyjazdu.
 

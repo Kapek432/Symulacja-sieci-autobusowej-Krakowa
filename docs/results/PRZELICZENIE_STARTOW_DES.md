@@ -30,15 +30,15 @@ Pełny wykaz bezpośrednich wywołań silników, raportów, odnośników do arte
 
 ## Raporty i eksperymenty do ponownego obliczenia
 
-- [x] Kalibracja i walidacja korytarza: `WYNIKI_M3.md`, `WYNIKI_M4.md`, `DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md`, `REKALIBRACJA_179_20261027.md`; wygenerowane tabele i figury korytarza w `docs/raport/generated/`.
-- [x] Cała sieć i ablacje: `WYNIKI_M6.md`, `POROWNANIE_MODELI_CALEJ_SIECI.md`, `WSPOLNE_ZAKLOCENIA_DES.md`; `tools/network_experiments/evaluate_{city,model_comparison,shared_ablation,chronological,chronological_retro}.py` i odpowiednie podsumowania/figury.
+- [x] Kalibracja i walidacja korytarza: `WYNIKI_KALIBRACJI_PILOTAZOWEJ.md`, `WYNIKI_WALIDACJI_KORYTARZA.md`, `DOKLADNOSC_DES_WZGLEDEM_ROZKLADU.md`, `REKALIBRACJA_179_20261027.md`; wygenerowane tabele i figury korytarza w `docs/raport/generated/`.
+- [x] Cała sieć i ablacje: `WYNIKI_CALEJ_SIECI.md`, `POROWNANIE_MODELI_CALEJ_SIECI.md`, `WSPOLNE_ZAKLOCENIA_DES.md`; `tools/network_experiments/evaluate_{city,model_comparison,shared_ablation,chronological,chronological_retro}.py` i odpowiednie podsumowania/figury.
 - [x] Przenoszenie opóźnień: `ZAPAS_NA_PETLI.md`, `tools/reports/render_loop_propagation.py`. Część wyłącznie obserwacyjna pozostaje bez zmian; części GPS/DES i DES bez obiegów wymagają przeliczenia.
-- [x] Oznaczyć jako archiwalne scenariusze historyczne M5: `WYNIKI_M5.md`, `M5_SYNTEZA.md`, `M5_33_*.md`, `M5_34_KASKADY.md`, `M5_35_ZBIJANIE.md`; odpowiadające moduły `scenarios/*_runner.py`, `chronology_baseline.py`, `fixed_source.py`, `reserve_smoke.py`. Wyników starych, nieodtwarzanych wariantów nie przenosimy do nowej syntezy.
-- [x] Zakłócenia całej sieci: `M6_MAPA_ZAKLOCEN.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/network_experiments/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
+- [x] Oznaczyć jako archiwalne scenariusze historyczne M5: `WYNIKI_SCENARIUSZY.md`, `SYNTEZA_SCENARIUSZY.md`, `M5_33_*.md`, `KASKADY_OPOZNIEN.md`, `ZBIJANIE_AUTOBUSOW.md`; odpowiadające moduły `scenarios/*_runner.py`, `chronology_baseline.py`, `fixed_source.py`, `reserve_smoke.py`. Wyników starych, nieodtwarzanych wariantów nie przenosimy do nowej syntezy.
+- [x] Zakłócenia całej sieci: `MAPA_ZAKLOCEN_SIECI.md`, `WRAZLIWOSC_NA_ZAKLOCENIA.md`; `tools/network_experiments/{city_disruptions,disruption_sensitivity}.py` i generatory wykresów. Ponownie ocenić ranking lokalizacji i kaskady.
 - [x] Autobus rezerwowy: `tools/network_experiments/{reserve_bus,export_reserve_bus_demo}.py` oraz odnośniki w dokumentacji; odtworzyć kontrolę i obie polityki z nowym modelem.
 - [x] Przykład 301: [aktualna ocena](PRZELICZENIE_301.md) obejmuje ponowne dopasowanie i efekt zapasu. Materiał prezentuje przyjęty model i interwencje przez przesunięcie planu.
-- [x] Nowa linia: `M5_S6_NOWA_LINIA.md` i operacyjne wyniki `new_line_runner.py`; geometria trasy, graf pieszy, kontrolowane rozkładowe czasy podróży i koszt planowej oferty nie zależą od tej poprawki. Przeliczyć wyłącznie komponent DES, z jawnym rozróżnieniem w raporcie.
-- [x] Liczniki i replay: `M6_AUDYT_LICZNIKOW.md`, `tools/network_experiments/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
+- [x] Nowa linia: `ARENA_NOWA_LINIA.md` i operacyjne wyniki `new_line_runner.py`; geometria trasy, graf pieszy, kontrolowane rozkładowe czasy podróży i koszt planowej oferty nie zależą od tej poprawki. Przeliczyć wyłącznie komponent DES, z jawnym rozróżnieniem w raporcie.
+- [x] Liczniki i replay: `AUDYT_LICZNIKOW_REPLAY.md`, `tools/network_experiments/{export_replay,audit_replay_counts,split_replay}.py`; ponownie sprawdzić liczby autobusów i czasy GPS/DES.
 
 ## Unity i materiały do aktualizacji
 
@@ -91,12 +91,12 @@ Pierwsza publikacja wykryła odziedziczony znacznik parent_training_identity, kt
 
 ## Dalsze przeliczenia - stan po scenariuszach
 
-- Ukończono [wspólne zakłócenia](WSPOLNE_ZAKLOCENIA_DES.md), [przerwy między kursami](ZAPAS_NA_PETLI.md), [mapę zakłóceń](M6_MAPA_ZAKLOCEN.md) i [1620 porównań wielkości zakłócenia](WRAZLIWOSC_NA_ZAKLOCENIA.md). Nowe figury i agregaty mają prefiks scheduled-refit, bez zastępowania starszych plików wynikowych.
+- Ukończono [wspólne zakłócenia](WSPOLNE_ZAKLOCENIA_DES.md), [przerwy między kursami](ZAPAS_NA_PETLI.md), [mapę zakłóceń](MAPA_ZAKLOCEN_SIECI.md) i [1620 porównań wielkości zakłócenia](WRAZLIWOSC_NA_ZAKLOCENIA.md). Nowe figury i agregaty mają prefiks scheduled-refit, bez zastępowania starszych plików wynikowych.
 - Ukończono [autobus rezerwowy](../experiments/AUTOBUS_REZERWOWY.md) dla reakcji po 2, 5 i 10 min. Różnica między regułami nie jest jednoznaczna; wcześniejszy przykład zmienił kierunek wyniku po ponownym dopasowaniu.
 - Ukończono [360 przebiegów 301](PRZELICZENIE_301.md) z aktualnymi parametrami. Zapas pięciu minut daje średnie spóźnienie 297,8 s względem własnego planu wobec 329,3 s bez interwencji, przy faktycznym przyjeździe o 228,2 s później.
 - Opublikowano 148 zestawów parametrów w configs/calib/scheduled-start-v2, z manifestem identycznym jak końcowa migawka rejestru. Pliki danych i badania pozostają poza Gitem.
 - Odświeżono lokalne paczki m6_city, m6_incident, m6_reserve_bus, des_179 i des_179_fit_20261027, przy zachowaniu ścieżek używanych przez sceny oraz istniejących obserwacji GPS. [Skróty eksportów miejskich](../benchmarks/scheduled-refit-unity-exports.json). Kontrolę Play, konsoli, terenu i liczników ukończono 12.11, zgodnie z manifestem eksportów.
-- Pełny eksperyment nowej linii ukończył 90 jednostek doba/powtórzenie i 1170 realizacji, z niezmienionymi trajektoriami oryginalnych kursów. [Nowe wyniki](M5_S6_NOWA_LINIA.md). Ukończono także 60 miejskich przebiegów z kontrolą obiegów między liniami; jedyną parą z wynikiem we wszystkich trzech dobach była 229-310, z małą różnicą korelacji +0,0022. [Agregaty](../benchmarks/scheduled-refit-city-blocks.json).
+- Pełny eksperyment nowej linii ukończył 90 jednostek doba/powtórzenie i 1170 realizacji, z niezmienionymi trajektoriami oryginalnych kursów. [Nowe wyniki](ARENA_NOWA_LINIA.md). Ukończono także 60 miejskich przebiegów z kontrolą obiegów między liniami; jedyną parą z wynikiem we wszystkich trzech dobach była 229-310, z małą różnicą korelacji +0,0022. [Agregaty](../benchmarks/scheduled-refit-city-blocks.json).
 - Po dodaniu ochrony wersji wejść scenariuszy przeszło 957 testów projektu (150,53 s). Nowe testy najpierw odtworzyły brak zachowania wersji w eksporcie i brak jawnego kontekstu modelu; po poprawkach przeszły. Ruff src/tests jest czysty.
 
 Dodatkowa ocena 301 na 1000 ziaren daje MAE 463,6 s; żaden dodatni szum odcinka nie przekroczył godziny. Model pozostaje nieograniczony, a końcowa ocena wymaga zamrożenia danych. Starsze skany M5 i historyczna diagnoza startów pozostają jawnie oznaczone; nie podmieniamy ich liczb bez odtworzenia odpowiadającego protokołu.

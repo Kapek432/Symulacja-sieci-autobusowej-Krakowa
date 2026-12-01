@@ -47,7 +47,7 @@ def test_design_loader_accepts_explicit_scheduled_revision(tmp_path):
 
     from krakbus.config import ROOT
 
-    raw = yaml.safe_load((ROOT / "docs/experiments/M5_33_PROTOKOL.yaml").read_text())
+    raw = yaml.safe_load((ROOT / "docs/experiments/REZERWA_PROTOKOL.yaml").read_text())
     raw["model"].update(
         revision="scheduled-start-v2", min_travel_s=1.0, not_before_schedule=True
     )

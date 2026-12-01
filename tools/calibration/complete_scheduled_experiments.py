@@ -42,7 +42,7 @@ def save_design(path, raw):
 
 def prepare_design():
     """Przypina nowe modele, zachowując historyczne dni i 27-liniowy panel."""
-    raw = yaml.safe_load((ROOT / "docs/experiments/M5_33_PROTOKOL.yaml").read_text())
+    raw = yaml.safe_load((ROOT / "docs/experiments/REZERWA_PROTOKOL.yaml").read_text())
     old = verify_snapshot(ROOT / raw["model"]["registry"]["path"])
     raw["network_routes"] = sorted(map(str, old["metadata"]["accepted_routes"]))
     for name, path in [

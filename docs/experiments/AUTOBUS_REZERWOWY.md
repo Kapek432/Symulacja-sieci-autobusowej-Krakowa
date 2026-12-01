@@ -26,7 +26,7 @@ Reguła opóźnienia skróciła najdłuższą przerwę średnio o 232,2 s (opiso
 
 Reguły wybrały różne linie w 3 z 30 powtórzeń. Według opóźnienia rezerwa jechała na 124 w 27 powtórzeniach i na 300 w trzech. Według przerwy zawsze jechała na 124. Żadna reguła nie wybrała 708. Wszystkie wysłania po 2 min rzeczywiście podzieliły przerwę, która trwała o 17:00. Średni czas kursu rezerwy wyniósł 43 min 12 s według opóźnienia i 45 min według przerwy.
 
-![Pierwsze powtórzenie z różnymi decyzjami o wysłaniu rezerwy](../figures/m6/scheduled-refit-reserve-bus.png)
+![Pierwsze powtórzenie z różnymi decyzjami o wysłaniu rezerwy](../figures/network-experiments/scheduled-refit-reserve-bus.png)
 
 Na wykresie pokazano pierwsze powtórzenie z różnymi decyzjami (ziarno 6). Reguła opóźnienia wysłała rezerwę na 300, a reguła przerwy na 124. W tym przykładzie najdłuższa rzeczywista przerwa trwała na 300. Wysłanie na tę linię zmniejszyło najgorszą przerwę z 19 min 57 s do 14 min 46 s; wysłanie na 124 jej nie skróciło. Decyzje korzystają z prognoz dostępnych o 17:00, a nie z przyszłych czasów odjazdów. Po nowym dopasowaniu ten przykład daje inny wniosek niż poprzedni pokaz, dlatego aktualizujemy także jego opis.
 

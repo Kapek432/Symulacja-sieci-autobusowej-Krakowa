@@ -110,7 +110,7 @@ Z korzenia repozytorium, przy wyłączonym Play:
 
 ```bash
 # Jeśli nie ma jeszcze wskazanego przebiegu: osobny wariant chronologiczny.
-uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_m3_chronological.yaml
+uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_chronological.yaml
 uv run export-network --gtfs data/raw_A/static/GTFS_KRK_A_20261012_123022.zip --routes 179 --out unity/Assets/StreamingAssets/data/des_179
 uv run export-unity --replay --sim 2026-10-14_179_m3_c1_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
 ```

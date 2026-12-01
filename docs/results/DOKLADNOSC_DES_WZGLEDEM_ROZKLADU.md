@@ -6,4 +6,4 @@ Na tych samych 704 844 przyjazdach pełny DES po ponownym dopasowaniu miał MAE 
 
 [Aktualne porównanie modeli](POROWNANIE_MODELI_CALEJ_SIECI.md) - [pełny stan i zakres przeliczeń](PRZELICZENIE_STARTOW_DES.md).
 
-Po korekcie reguły początkowego odjazdu ponownie dopasowaliśmy DES i przeliczyliśmy wyniki. Bieżące porównania opisuje [aktualny raport modeli](POROWNANIE_MODELI_CALEJ_SIECI.md), a [audyt liczników](M6_AUDYT_LICZNIKOW.md) wyjaśnia różnice między GPS i DES w Unity.
+Po korekcie reguły początkowego odjazdu ponownie dopasowaliśmy DES i przeliczyliśmy wyniki. Bieżące porównania opisuje [aktualny raport modeli](POROWNANIE_MODELI_CALEJ_SIECI.md), a [audyt liczników](AUDYT_LICZNIKOW_REPLAY.md) wyjaśnia różnice między GPS i DES w Unity.

@@ -23,7 +23,7 @@ from krakbus.validation.ablations import transform_noise
 from krakbus.validation.artifacts import completed_partition, open_run, write_partition
 from krakbus.validation.shared import score_shared_segments
 
-CONFIG = Path("configs/experiments/m6_20261107")
+CONFIG = Path("configs/experiments/city-20261107")
 PAIR_KEYS = ["service_date", "route_a", "route_b"]
 
 

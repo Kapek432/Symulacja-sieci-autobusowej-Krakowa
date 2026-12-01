@@ -223,7 +223,7 @@ def test_design_requires_smoke_for_small_n(tmp_path):
     from krakbus.config import ROOT
     from krakbus.scenarios.threshold_inputs import load_design
 
-    raw = yaml.safe_load((ROOT / "docs/experiments/M5_33_PROTOKOL.yaml").read_text())
+    raw = yaml.safe_load((ROOT / "docs/experiments/REZERWA_PROTOKOL.yaml").read_text())
     raw["replications"] = 1
     path = tmp_path / "smoke.yaml"
     path.write_text(yaml.safe_dump(raw))

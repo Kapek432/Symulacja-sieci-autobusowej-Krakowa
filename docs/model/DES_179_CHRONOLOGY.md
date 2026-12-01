@@ -64,7 +64,7 @@ PY
 
 ## Wdrożony wariant chronologiczny (23.10.2026)
 
-Użytkownik zatwierdził osobny `chronological-v1`. `model.min_travel_s: null` (lub brak pola) zachowuje historyczne równania; skończona dodatnia wartość włącza minimum. Konfiguracja [179_m3_chronological.yaml](../../configs/replay/179_m3_chronological.yaml) ustawia 1 s. To techniczne minimum, bez interpretacji jako realistyczny czas przejazdu całego odcinka. Odcinki o czasie 1 s mogą w animacji wyglądać jak gwałtowny skok; kolejnym etapem jest ponowna ocena i ewentualna kalibracja tego wariantu.
+Użytkownik zatwierdził osobny `chronological-v1`. `model.min_travel_s: null` (lub brak pola) zachowuje historyczne równania; skończona dodatnia wartość włącza minimum. Konfiguracja [179_chronological.yaml](../../configs/replay/179_chronological.yaml) ustawia 1 s. To techniczne minimum, bez interpretacji jako realistyczny czas przejazdu całego odcinka. Odcinki o czasie 1 s mogą w animacji wyglądać jak gwałtowny skok; kolejnym etapem jest ponowna ocena i ewentualna kalibracja tego wariantu.
 
 Dla rozkładowego czasu od odjazdu do następnego przyjazdu `t_s` i przyrostu opóźnienia `step` silnik stosuje `step = max(step, min_travel_s - t_s)`. Ograniczenie następuje po sprzężeniu gamma, przed aktualizacją opóźnienia; uwzględnia postój rozkładowy, wpływa na następne przystanki i regułę pętli. Działa w SimPy, fast (nadal tylko gamma=0) oraz oddzielnym silniku interakcji. Eksporter i `to_events` nie przesuwają zdarzeń po symulacji. Metadane przebiegu zapisują `model_variant` i pełny model, a metadane replayu również `min_travel_s`.
 
@@ -73,7 +73,7 @@ Konfiguracja jest osobną, zamrożoną kopią rozwiązania global → grupa → 
 Odtworzenie z korzenia repozytorium, przy wyłączonym Play (symulację uruchomić tylko przy braku tego runu; dla nowego eksperymentu użyć nowej nazwy zakresu):
 
 ```bash
-uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_m3_chronological.yaml
+uv run simulate --date 2026-10-14 --scope 179_m3_c1 --seed 0 --engine simpy --config configs/replay/179_chronological.yaml
 uv run export-unity --replay --sim 2026-10-14_179_m3_c1_simpy_s0 --routes 179 --network unity/Assets/StreamingAssets/data/des_179/network.json --out unity/Assets/StreamingAssets/data/des_179
 ```
 

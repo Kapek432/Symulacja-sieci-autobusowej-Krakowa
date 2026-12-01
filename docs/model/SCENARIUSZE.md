@@ -4,17 +4,17 @@
 
 ## Uruchomienie S1
 
-Konfiguracja `configs/scenarios/s1-layover.yaml` wskazuje migawkę `m3-a-corridor-v2`, rejestr po fitach M4 `m4-scaleout-v2/registries/batch-017`, sześć linii korytarza i trzy dni valid. Wymagane artefakty są lokalne i ignorowane przez Git. Brak plików wymaga odtworzenia ich według dokumentacji M3/M4; klon repozytorium sam ich nie zawiera.
+Konfiguracja `configs/scenarios/layover.yaml` wskazuje migawkę `m3-a-corridor-v2`, rejestr po fitach M4 `m4-scaleout-v2/registries/batch-017`, sześć linii korytarza i trzy dni valid. Wymagane artefakty są lokalne i ignorowane przez Git. Brak plików wymaga odtworzenia ich według dokumentacji M3/M4; klon repozytorium sam ich nie zawiera.
 
 ```bash
-uv run run-scenarios --scenario configs/scenarios/s1-layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage audit
-uv run run-scenarios --scenario configs/scenarios/s1-layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage audit
+uv run run-scenarios --scenario configs/scenarios/layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage all
 ```
 
 Wznowienie identycznego eksperymentu wymaga `--resume`. Runner sprawdza konfigurację, hashe danych/modeli/kodu i biblioteki. Kompletna partycja obejmuje dzień, replikację i wszystkie warianty. Uszkodzone pliki są odrzucane; przerwany zapis bez manifestu partycji jest zachowywany pod nazwą techniczną i obliczany ponownie. Nie uruchamiać równocześnie dwóch procesów piszących do tego samego katalogu.
 
 ```bash
-uv run run-scenarios --scenario configs/scenarios/s1-layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage all --resume
+uv run run-scenarios --scenario configs/scenarios/layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage all --resume
 ```
 
 Smoke przygotowujemy jako osobny YAML z `smoke: true`, `replications: 2` i inną nazwą oraz katalogiem wyjściowym. Nie jest to pełny wynik badawczy. Pełny eksperyment wymaga minimum 30 replikacji. Zmiana silnika, dni, modeli albo konfiguracji wymaga nowego katalogu.
@@ -22,8 +22,8 @@ Smoke przygotowujemy jako osobny YAML z `smoke: true`, `replications: 2` i inną
 ## Metryki i raport bez ponownej symulacji
 
 ```bash
-uv run run-scenarios --scenario configs/scenarios/s1-layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage metrics
-uv run run-scenarios --scenario configs/scenarios/s1-layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage report
+uv run run-scenarios --scenario configs/scenarios/layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage metrics
+uv run run-scenarios --scenario configs/scenarios/layover.yaml --output data/processed/scenarios/m5-s1-v1 --stage report
 ```
 
 Etapy te odczytują kompletne partycje zdarzeń i plany. Nie wymagają ponownego wywołania silnika. `analysis.json` wskazuje bieżącą wersję metryk w `analyses/metrics-<hash>/`; zapisane analizy mają własne manifesty. HTML i PNG trafiają do `reports/metrics-<hash>/`. Zmiana kodu raportowania może utworzyć nową analizę, zachowując zdarzenia i stare wyniki. Protokół raportowania musi odpowiadać protokołowi symulacji.
@@ -49,13 +49,13 @@ Nowa kalibracja oznacza nową tożsamość treningu, rejestr i walidację. Kopiu
 
 ## S2 — lokalne zakłócenie korytarza i szerszej sieci
 
-`configs/scenarios/s2-corridor.yaml` obejmuje sześć linii i odcinek Konopnickiej (10560) → Jubilat (11248). `configs/scenarios/s2-network27.yaml` obejmuje 27 linii z indywidualnymi modelami M4 i odcinek Muzeum Narodowe (12940) → Jubilat (12967). Zakres 27 linii jest dużym skalibrowanym podzbiorem, nie pełną siecią Krakowa. Wyboru odcinków dokonano na GTFS dnia calib 05.10 według liczby obsługujących linii i przejazdów: odpowiednio pięć i 14 linii w całej dobie. Ekspozycję w konkretnym oknie wyznacza się osobno; nie każda z tych linii musi przejeżdżać wtedy przez odcinek.
+`configs/scenarios/disruption-corridor.yaml` obejmuje sześć linii i odcinek Konopnickiej (10560) → Jubilat (11248). `configs/scenarios/disruption-network27.yaml` obejmuje 27 linii z indywidualnymi modelami M4 i odcinek Muzeum Narodowe (12940) → Jubilat (12967). Zakres 27 linii jest dużym skalibrowanym podzbiorem, nie pełną siecią Krakowa. Wyboru odcinków dokonano na GTFS dnia calib 05.10 według liczby obsługujących linii i przejazdów: odpowiednio pięć i 14 linii w całej dobie. Ekspozycję w konkretnym oknie wyznacza się osobno; nie każda z tych linii musi przejeżdżać wtedy przez odcinek.
 
 Każdy YAML ma baseline, kontrolę zerową `identity` oraz warianty `plus120` i `plus300`. Do wspólnego składnika `u` dodaje się odpowiednio 0/120/300 s na wybranym skierowanym odcinku w oknie 07:00–07:30 czasu usługi GTFS. Przynależność do okna zależy od rozkładowego odjazdu z początku odcinka, zgodnie z istniejącym modelem M3; nie jest to model korka reagującego na rzeczywisty czas wjazdu. Końce okna muszą pasować do siatki `u.window_s`; końcowa granica jest wyłączona. Efekt dotyczy każdego przejazdu tego odcinka w oknie, nie każdego dalszego odcinka trasy.
 
 ```bash
-uv run run-scenarios --scenario configs/scenarios/s2-corridor.yaml --output data/processed/scenarios/m5-s2-corridor-v1 --stage all
-uv run run-scenarios --scenario configs/scenarios/s2-network27.yaml --output data/processed/scenarios/m5-s2-network27-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/disruption-corridor.yaml --output data/processed/scenarios/m5-s2-corridor-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/disruption-network27.yaml --output data/processed/scenarios/m5-s2-network27-v1 --stage all
 ```
 
 Oba eksperymenty używają zamrożonych wejść M4, dni 06/08/14.10.2026, po 30 replikacji na dzień i tych samych seedów wariantów. Nie zmieniają dopasowanych parametrów. Skok jest deterministycznie dodawany do kopii `u`; wszystkie pozostałe szumy oraz losowania banku pozostają wspólne. Identyfikatory odcinków w YAML są parami identyfikatorów przystanków, nie niestabilnymi numerami wierszy `seg_id`.
@@ -83,12 +83,12 @@ Runner archiwizuje współrzędne przystanków i plan w partycji wejść oraz ek
 
 ## S3 — częstotliwość i wykonalne obiegi (#31)
 
-`configs/scenarios/s3-frequency.yaml` obejmuje sześć linii, a `s3-frequency-network27.yaml` — 27 linii z parametrami M4. W obu zmieniamy tylko 179, oba kierunki, odjazdy 05:00–23:00 w sekundach usługi GTFS. Grupujemy po linii, kierunku i pełnej sekwencji przystanków. Wariant `fewer` usuwa co czwarty kurs wewnętrzny grupy, zachowując skrajne kursy okna; `more` dodaje kurs w połowie co czwartej dodatniej przerwy, z geometrią wcześniejszego kursu i jednakowym przesunięciem wszystkich czasów. Raport podaje rzeczywistą zmianę liczebności, zamiast zakładać dokładne ±25%.
+`configs/scenarios/frequency.yaml` obejmuje sześć linii, a `frequency-network27.yaml` — 27 linii z parametrami M4. W obu zmieniamy tylko 179, oba kierunki, odjazdy 05:00–23:00 w sekundach usługi GTFS. Grupujemy po linii, kierunku i pełnej sekwencji przystanków. Wariant `fewer` usuwa co czwarty kurs wewnętrzny grupy, zachowując skrajne kursy okna; `more` dodaje kurs w połowie co czwartej dodatniej przerwy, z geometrią wcześniejszego kursu i jednakowym przesunięciem wszystkich czasów. Raport podaje rzeczywistą zmianę liczebności, zamiast zakładać dokładne ±25%.
 
 ```bash
-uv run run-scenarios --scenario configs/scenarios/s3-frequency.yaml --output data/processed/scenarios/m5-s3-corridor-v1 --stage audit
-uv run run-scenarios --scenario configs/scenarios/s3-frequency.yaml --output data/processed/scenarios/m5-s3-corridor-v1 --stage all
-uv run run-scenarios --scenario configs/scenarios/s3-frequency-network27.yaml --output data/processed/scenarios/m5-s3-network27-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/frequency.yaml --output data/processed/scenarios/m5-s3-corridor-v1 --stage audit
+uv run run-scenarios --scenario configs/scenarios/frequency.yaml --output data/processed/scenarios/m5-s3-corridor-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/frequency-network27.yaml --output data/processed/scenarios/m5-s3-network27-v1 --stage all
 ```
 
 `baseline` zachowuje oryginalny GTFS. `reblock_control` zachowuje rozkład i przebudowuje obiegi. `fewer` i `more` zmieniają rozkład i przebudowują te same oryginalne bloki. Główne efekty częstotliwości liczymy wobec `reblock_control`; tabela `reference=baseline` pokazuje efekt całkowity i wpływ samego przeplanowania. Przebudowa nie jest kontrolą tożsamości i może zmienić trajektorie nawet bez zmiany rozkładu.
@@ -103,7 +103,7 @@ Warianty korzystają z tych samych zamrożonych modeli, dni i sparowanych seedó
 
 ## S4/S5 - holding i selektywny priorytet (#32)
 
-Protokoły `s4-holding-{reference,candidate}.yaml` i `s5-priority-{reference,candidate}.yaml` wykonują oddzielne eksperymenty na 179 w obu kierunkach. `reference` pochodzi z `configs/experiments/179_20261027/baseline.yaml`, a `candidate` z `fitted.yaml`. Są to dwa zamrożone konteksty wariantu chronologicznego (minimum jazdy 1 s, gamma=0), bez zmiany aktywnego rejestru modeli. Kandydat nie jest tutaj uznawany za empirycznie lepszy model. Cztery dni oceny 06/08/14/26.10.2026 były już dostępne podczas wcześniejszej walidacji; nie są nowym hold-outem. Bank brzegowy pochodzi wyłącznie z 11 dni calib. Loader sprawdza oba manifesty, rodzica oceny, SHA modelu i deklarowane pochodzenie jego treningu; kandydat musi mieć zgodne pochodzenie. Kopie archiwalne są związane z tymi samymi SHA, także gdy plik zmieni się po przygotowaniu danych.
+Protokoły `holding-{reference,candidate}.yaml` i `priority-{reference,candidate}.yaml` wykonują oddzielne eksperymenty na 179 w obu kierunkach. `reference` pochodzi z `configs/experiments/179_20261027/baseline.yaml`, a `candidate` z `fitted.yaml`. Są to dwa zamrożone konteksty wariantu chronologicznego (minimum jazdy 1 s, gamma=0), bez zmiany aktywnego rejestru modeli. Kandydat nie jest tutaj uznawany za empirycznie lepszy model. Cztery dni oceny 06/08/14/26.10.2026 były już dostępne podczas wcześniejszej walidacji; nie są nowym hold-outem. Bank brzegowy pochodzi wyłącznie z 11 dni calib. Loader sprawdza oba manifesty, rodzica oceny, SHA modelu i deklarowane pochodzenie jego treningu; kandydat musi mieć zgodne pochodzenie. Kopie archiwalne są związane z tymi samymi SHA, także gdy plik zmieni się po przygotowaniu danych.
 
 S4 kontroluje Jubilat: słupek `11248` w kierunku `0` i `12967` w kierunku `1`. Rozkładowe odjazdy [05:00,23:00) wyznaczają ekspozycję. Dla gotowości R równej rzeczywistemu przyjazdowi plus planowy postój cel H jest dodatnim rozkładowym odstępem do poprzedniego kursu na tym samym słupku. P to ostatni rzeczywiście zakończony odjazd znany w R. Dodatkowy postój wynosi `min(cap, max(0, H-(R-P)))`, z cap=0/30/60/120 s. Brak poprzednika, remis rozkładowy lub terminal daje pominięcie z zapisaną przyczyną. Każda decyzja jest jednorazowa; historia odjazdów aktualizuje się dopiero po zakończeniu postoju. Model dopuszcza wyprzedzanie i nie symuluje kolejki do stanowiska. Wielokrotna wizyta w tym samym punkcie w obrębie jednego kursu jest odrzucana.
 
@@ -118,11 +118,11 @@ Każdy kontekst ma 30 sparowanych replikacji na dzień, cztery dni i własny bas
 ### Uruchomienie i aktualizacja S4/S5
 
 ```bash
-uv run run-scenarios --scenario configs/scenarios/s4-holding-reference.yaml --output data/processed/scenarios/m5-s4-reference-v1 --stage audit
-uv run run-scenarios --scenario configs/scenarios/s4-holding-reference.yaml --output data/processed/scenarios/m5-s4-reference-v1 --stage all
-uv run run-scenarios --scenario configs/scenarios/s4-holding-candidate.yaml --output data/processed/scenarios/m5-s4-candidate-v1 --stage all
-uv run run-scenarios --scenario configs/scenarios/s5-priority-reference.yaml --output data/processed/scenarios/m5-s5-reference-v1 --stage all
-uv run run-scenarios --scenario configs/scenarios/s5-priority-candidate.yaml --output data/processed/scenarios/m5-s5-candidate-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/holding-reference.yaml --output data/processed/scenarios/m5-s4-reference-v1 --stage audit
+uv run run-scenarios --scenario configs/scenarios/holding-reference.yaml --output data/processed/scenarios/m5-s4-reference-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/holding-candidate.yaml --output data/processed/scenarios/m5-s4-candidate-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/priority-reference.yaml --output data/processed/scenarios/m5-s5-reference-v1 --stage all
+uv run run-scenarios --scenario configs/scenarios/priority-candidate.yaml --output data/processed/scenarios/m5-s5-candidate-v1 --stage all
 ```
 
 Audyt nie wykonuje symulacji. `--resume` wznawia zgodne uruchomienie i odmawia wznowienia po zmianie kodu, źródeł lub polityki. Wyniki obejmują `partitions/inputs` z kopiami modelu, manifestów, sieci i masek; każda para ma `events.parquet`, `holding.parquet` i `chronology.parquet`. `analyses/<id>/summary.parquet` i CSV zawierają pełną siatkę regionów, wsparcie i CI. `reports/<id>/index.html`, `operational-sensitivity.png` oraz `operational-cost.png` pokazują wrażliwość i koszt. Lokalne `checks.json` zapisuje kontrolę wszystkich partycji, kluczy, chronologii, kontroli zerowych i wznowienia. Dane pozostają poza Gitem.
@@ -131,29 +131,29 @@ Po nowych danych lub nowej kalibracji zachowujemy kod, a tworzymy nowe niezmienn
 
 ## Siatka zapasu i amplitudy #33
 
-Dedykowany runner `uv run -m krakbus.scenarios.threshold_runner` korzysta z [protokołu](../experiments/M5_33_PROTOKOL.md) i [instrukcji uruchomienia](../experiments/M5_33_URUCHOMIENIE.md). Kontrola zakłócenia ma ten sam mnożnik zapasu co badany wariant; kontrasty reserve i total są zapisane osobno. City obejmuje aktywne linie per dzień, z jawnym pochodzeniem modeli, a network27 jest porównaniem pomocniczym. [Diagnostyczny smoke](../results/M5_33_SMOKE.md) wykazał naruszenia chronologii historycznego wariantu; przed pełnym N=30 wymagany jest nowy projekt kontekstu chronologicznego i ocena baseline. Nie zmienia to historycznych protokołów S1-S5.
+Dedykowany runner `uv run -m krakbus.scenarios.threshold_runner` korzysta z [protokołu](../experiments/REZERWA_PROTOKOL.md) i [instrukcji uruchomienia](../experiments/REZERWA_URUCHOMIENIE.md). Kontrola zakłócenia ma ten sam mnożnik zapasu co badany wariant; kontrasty reserve i total są zapisane osobno. City obejmuje aktywne linie per dzień, z jawnym pochodzeniem modeli, a network27 jest porównaniem pomocniczym. [Diagnostyczny smoke](../results/REZERWA_SMOKE.md) wykazał naruszenia chronologii historycznego wariantu; przed pełnym N=30 wymagany jest nowy projekt kontekstu chronologicznego i ocena baseline. Nie zmienia to historycznych protokołów S1-S5.
 
 ## Baseline chronologiczny C1 sieci
 
-`uv run -m krakbus.scenarios.chronology_baseline` wykonuje osobną ocenę bez zakłócenia i bez mnożnika zapasu. [Protokół](../experiments/M5_33_BASELINE_CHRONO.md) oraz [wyniki i odtworzenie](../results/M5_33_BASELINE_CHRONO.md) opisują minimum jazdy 1 s, dostępność pojazdu, bank calib i wspólne porównanie z historycznym modelem. `run_chronological` wymaga zgodności layover_in_s z oryginalnym rozkładem i nie służy do algebraicznego mnożenia L. Rejestr i historyczne wyniki pozostają zachowane.
+`uv run -m krakbus.scenarios.chronology_baseline` wykonuje osobną ocenę bez zakłócenia i bez mnożnika zapasu. [Protokół](../experiments/REZERWA_BASELINE_CHRONO.md) oraz [wyniki i odtworzenie](../results/REZERWA_BASELINE_CHRONO.md) opisują minimum jazdy 1 s, dostępność pojazdu, bank calib i wspólne porównanie z historycznym modelem. `run_chronological` wymaga zgodności layover_in_s z oryginalnym rozkładem i nie służy do algebraicznego mnożenia L. Rejestr i historyczne wyniki pozostają zachowane.
 
 Opcjonalny argument `not_before_schedule=True` ogranicza początkowe opóźnienie każdego wybranego kursu od dołu zerem, po uwzględnieniu dostępności poprzednika i minimum obrotu. Przesuwa to cały kurs i może wpłynąć na dalszy obieg. Regułę sprawdzono w osobnej [ocenie 301 na wspólnej próbie GPS/DES](../results/STARTY_301.md). Domyślna wartość False odpowiada dotychczasowym przebiegom.
 
 ## Rzeczywista rezerwa C2
 
-[Protokół C2](../experiments/M5_33_ROZKLAD_C2.md) zmienia godziny kursów w stałych obiegach, skalując wyłącznie rezerwę ponad minimum obrotu i pierwszy postój. Kontrola m=1 normalizuje za krótkie przerwy; nie jest tożsama z GTFS/C1. Audyt uruchamia moduł krakbus.scenarios.reserve_audit z parametrami --design i --output, opcjonalnie --resume. Nie wykonuje skanu szoku. [Wyniki 24 planów](../results/M5_33_ROZKLAD_C2.md) pokazują koszt i silną zmianę godzin oferty, którą trzeba uwzględnić przed pełnym #33.
+[Protokół C2](../experiments/REZERWA_PLAN_ODJAZDOW.md) zmienia godziny kursów w stałych obiegach, skalując wyłącznie rezerwę ponad minimum obrotu i pierwszy postój. Kontrola m=1 normalizuje za krótkie przerwy; nie jest tożsama z GTFS/C1. Audyt uruchamia moduł krakbus.scenarios.reserve_audit z parametrami --design i --output, opcjonalnie --resume. Nie wykonuje skanu szoku. [Wyniki 24 planów](../results/REZERWA_PLAN_ODJAZDOW.md) pokazują koszt i silną zmianę godzin oferty, którą trzeba uwzględnić przed pełnym #33.
 
 ## Sparowany smoke C2 z szokiem
 
-Moduł krakbus.scenarios.reserve_smoke przyjmuje --design i --output, opcjonalnie --resume. Uruchamia wyłącznie N=1/dzień, A=0/300 s, oba zakresy i wszystkie mnożniki, z jednym wspólnym polem losowym na maksymalnym horyzoncie. Dawka jest liczona według nowych godzin, kohorta według oryginalnych; kontrasty clock obejmują także przesunięcie planu. [Protokół](../experiments/M5_33_C2_SMOKE.md), [wyniki i odtworzenie](../results/M5_33_C2_SMOKE.md). Smoke nie przechodzi automatycznie do N=30 i nie izoluje pochłaniania przy zmiennym zbiorze źródeł.
+Moduł krakbus.scenarios.reserve_smoke przyjmuje --design i --output, opcjonalnie --resume. Uruchamia wyłącznie N=1/dzień, A=0/300 s, oba zakresy i wszystkie mnożniki, z jednym wspólnym polem losowym na maksymalnym horyzoncie. Dawka jest liczona według nowych godzin, kohorta według oryginalnych; kontrasty clock obejmują także przesunięcie planu. [Protokół](../experiments/REZERWA_PROBA_TECHNICZNA.md), [wyniki i odtworzenie](../results/REZERWA_PROBA_TECHNICZNA.md). Smoke nie przechodzi automatycznie do N=30 i nie izoluje pochłaniania przy zmiennym zbiorze źródeł.
 
 ## C3 - stałe źródła i wymuszenia
 
-Moduł krakbus.scenarios.fixed_source_runner przyjmuje --design i --output, opcjonalnie --resume. Wykonuje N=3/dzień, A=0/300 s, źródła wybrane w C2 m=1 i zamrożone przyrosty na zdarzeniach. Techniczna korekta eta zachowuje przyrosty, delta i bank reszt; nie jest nową kalibracją. Wymaga utrwalonej referencji C2 opisanej w [protokole](../experiments/M5_33_STALE_ZRODLA.md). [Wyniki i odtworzenie](../results/M5_33_STALE_ZRODLA.md) zawierają osobną interpretację warunkową, koszt planu i otwarty zakres pełnego #33.
+Moduł krakbus.scenarios.fixed_source_runner przyjmuje --design i --output, opcjonalnie --resume. Wykonuje N=3/dzień, A=0/300 s, źródła wybrane w C2 m=1 i zamrożone przyrosty na zdarzeniach. Techniczna korekta eta zachowuje przyrosty, delta i bank reszt; nie jest nową kalibracją. Wymaga utrwalonej referencji C2 opisanej w [protokole](../experiments/REZERWA_STALE_ZRODLA.md). [Wyniki i odtworzenie](../results/REZERWA_STALE_ZRODLA.md) zawierają osobną interpretację warunkową, koszt planu i otwarty zakres pełnego #33.
 
 ## C4 - pełny skan #33
 
-Pełne N=30 wykonuje krakbus.scenarios.full_fixed_runner z --design i --output, opcjonalnie --resume. Pierwsze trzy replikacje wszystkich dni/źródeł/zakresów są bramką zgodności z utrwalonym C3; --gate-only kończy wyłącznie na niej. Pozostałe replikacje startują dopiero po bramce. Osobny krakbus.scenarios.full_fixed_report --output sprawdza kompletność i zapisuje CI, jednoczesne pasma różnic, granice empiryczne, pochodzenie parametrów i wykresy. [Protokół](../experiments/M5_33_PELNY_C4.md), [wyniki i odtworzenie](../results/M5_33_PELNY_C4.md).
+Pełne N=30 wykonuje krakbus.scenarios.full_fixed_runner z --design i --output, opcjonalnie --resume. Pierwsze trzy replikacje wszystkich dni/źródeł/zakresów są bramką zgodności z utrwalonym C3; --gate-only kończy wyłącznie na niej. Pozostałe replikacje startują dopiero po bramce. Osobny krakbus.scenarios.full_fixed_report --output sprawdza kompletność i zapisuje CI, jednoczesne pasma różnic, granice empiryczne, pochodzenie parametrów i wykresy. [Protokół](../experiments/REZERWA_SKAN_ZAKLOCEN.md), [wyniki i odtworzenie](../results/REZERWA_SKAN_ZAKLOCEN.md).
 
 Skan zamraża zdarzenia źródłowe i przyrosty kontroli m=1, używając wspólnej rekursji macierzowej tych samych równań co C3. Wymaga wskazanej w protokole referencji C3 z SHA. Pełny wynik potwierdza verification.json i komplet partycji, nie gate.json. Nowe dni/model wymagają nowej tożsamości protokołu i ponowienia siatki wraz z baseline; niczego nie dopasowujemy do wyników scenariuszy.
 
@@ -161,7 +161,7 @@ Skan zamraża zdarzenia źródłowe i przyrosty kontroli m=1, używając wspóln
 
 Konfiguracja scenarios.cascades w configs/config.yaml ustala populację, źródła, rezerwy, dawkę, progi i warunki ogona. Moduł krakbus.scenarios.cascade_runner obsługuje --mode audit/smoke/full, --output i --resume; full wymaga --smoke-reference z tym samym kodem i źródłami. Audyt zapisuje pełne panele po 100 kursów, smoke korzysta z ich pierwszych 10 i N=1, full z 100 i N=30. Wymuszenia i delta są pobierane z zamrożonego C4, bez nowego fitu ani losowania tła po obejrzeniu wyników.
 
-Osobny krakbus.scenarios.cascade_report --output sprawdza kompletność, liczy skrzyżowany bootstrap źródeł i wspólnych replikacji oraz zapisuje rozkłady, ogon i wykresy. N=1 nie ma naukowych CI, a brak wsparcia ogona daje jawny status. S dotyczy całej dostępnej ścieżki; boundary_limited nie oznacza potwierdzonego wygaszenia poza historią. [Protokół](../experiments/M5_34_PROTOKOL.md), [wyniki i polecenia odtworzenia](../results/M5_34_KASKADY.md).
+Osobny krakbus.scenarios.cascade_report --output sprawdza kompletność, liczy skrzyżowany bootstrap źródeł i wspólnych replikacji oraz zapisuje rozkłady, ogon i wykresy. N=1 nie ma naukowych CI, a brak wsparcia ogona daje jawny status. S dotyczy całej dostępnej ścieżki; boundary_limited nie oznacza potwierdzonego wygaszenia poza historią. [Protokół](../experiments/KASKADY_PROTOKOL.md), [wyniki i polecenia odtworzenia](../results/KASKADY_OPOZNIEN.md).
 
 ## #35 - interakcje gamma i odstępy w SimPy
 
@@ -179,16 +179,16 @@ Istniejący przebieg runnera wymaga --resume i identycznej tożsamości kodu, pr
 
 Miary są liczone w stałych grupach linia/kierunek/przystanek/przedział planowej pory dnia. scope=stop rozszerza mechanizm interakcji, nie miesza ofert linii w mianowniku odstępów. W wariancie korytarza historia obejmuje wyłącznie sześć linii, a w panelu dense wyłącznie 179. Udział bliskich par nie jest prognozą liczby pasażerów ani bezpośrednią oceną korków.
 
-Przekroczenie opóźnienia 86400 s odrzuca całą realizację bez obcinania zegara. Raport zachowuje takie komórki i podaje ich częstość; jeśli choć jedna realizacja wariantu jest nieważna, jego średnie odstępów i CI pozostają NaN. Nie liczymy ich tylko z poprawnej części próby. Granica domeny jest decyzją inżynierską, nie krytyczną wartością gamma. [Protokół z jawną historią rewizji smoke](../experiments/M5_35_PROTOKOL.md), [wyniki](../results/M5_35_ZBIJANIE.md).
+Przekroczenie opóźnienia 86400 s odrzuca całą realizację bez obcinania zegara. Raport zachowuje takie komórki i podaje ich częstość; jeśli choć jedna realizacja wariantu jest nieważna, jego średnie odstępów i CI pozostają NaN. Nie liczymy ich tylko z poprawnej części próby. Granica domeny jest decyzją inżynierską, nie krytyczną wartością gamma. [Protokół z jawną historią rewizji smoke](../experiments/ZBIJANIE_PROTOKOL.md), [wyniki](../results/ZBIJANIE_AUTOBUSOW.md).
 
 ## Ilustracje do materiałów
 
 Tytuły wykresów opisują zjawisko i parametry, bez numerów zadań GitHuba.
 
 ```bash
-uv run python tools/reports/render_m5_figures.py
+uv run python tools/reports/render_scenario_figures.py
 # Inny katalog wyjściowy:
-uv run python tools/reports/render_m5_figures.py --output /tmp/m5-figures
+uv run python tools/reports/render_scenario_figures.py --output /tmp/m5-figures
 ```
 
 Polecenie sprawdza manifesty ukończonych eksperymentów oraz migawki tabel analiz i renderuje figury z istniejących wyników. Nie uruchamia ponownie symulacji ani nie nadpisuje historycznych run.json, checks.json i tabel. Korzysta z m5-cascades-full-v1 i m5-bunching-full-v2 oraz kopii figur rezerwy i trajektorii. Zapisuje osobny sources.json z SHA źródeł, kodu renderowania i wynikowych grafik. Zmiana tytułów z 04.11.2026 jest korektą prezentacji; historyczne hashe kodu eksperymentów pozostają zachowane i nie powinny być zastępowane nowymi hashami renderera. Pełny runner/raport nadal wymaga własnej zgodnej tożsamości i nie służy do aktualizacji samej prezentacji starych wyników.

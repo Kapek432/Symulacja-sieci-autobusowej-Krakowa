@@ -218,7 +218,7 @@ def main():
     parser.add_argument(
         "--evaluation",
         type=Path,
-        default=Path("configs/experiments/m6_20261107/city-evaluation.json"),
+        default=Path("configs/experiments/city-20261107/city-evaluation.json"),
     )
     parser.add_argument("--static", type=Path, default=Path("data/raw_A/static"))
     parser.add_argument(

@@ -17,7 +17,7 @@ def test_evaluation_spec_is_frozen_and_rejects_changed_inputs(tmp_path, monkeypa
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     monkeypatch.setattr(module, "ROOT", tmp_path)
-    source = tmp_path / "configs/experiments/m6_20261107/city-evaluation.json"
+    source = tmp_path / "configs/experiments/city-20261107/city-evaluation.json"
     source.parent.mkdir(parents=True)
     source.write_text('{"held_out": {"2026-10-28": {}}}\n')
     protocol = {

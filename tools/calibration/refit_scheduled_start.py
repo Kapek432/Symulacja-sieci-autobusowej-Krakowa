@@ -20,7 +20,7 @@ from krakbus.validation.scaleout_run import freeze_worker
 
 def freeze_evaluation(output, protocol):
     """Przypina manifest przyszłej oceny i odmawia podmiany jego treści."""
-    source = ROOT / "configs/experiments/m6_20261107/city-evaluation.json"
+    source = ROOT / "configs/experiments/city-20261107/city-evaluation.json"
     return create_snapshot(
         output,
         "evaluation-spec",
@@ -42,7 +42,7 @@ def prepare(output):
     verify_snapshot(registry)
     training = old["metadata"]["split"]["calib"]
     evaluation = json.loads(
-        (ROOT / "configs/experiments/m6_20261107/city-evaluation.json").read_text()
+        (ROOT / "configs/experiments/city-20261107/city-evaluation.json").read_text()
     )
     if set(training) & set(evaluation["held_out"]):
         raise ValueError("Trening i ocena muszą być rozłączne")

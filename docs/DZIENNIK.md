@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-12-01 - opisowe nazwy plików i katalogów
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) zastąp kody etapów nazwami opisowymi.
+
+Zrobione:
+- Zmieniono ścieżki 134 plików, w tym konfiguracji, instrukcji, narzędzi, tabel i wykresów. Zaktualizowano odwołania w panelu, LaTeX-u, kodzie i manifestach.
+
+Decyzje:
+- Dotychczasowe identyfikatory źródeł zostają w zapisach historycznych, które wskazują konkretne zamrożone przebiegi. Weryfikacja historycznego wzoru rankingu dopuszcza wyłącznie zmianę ścieżki konfiguracji.
+
+Sprawdzone:
+- Ruff, 1105 testów Pythona, kompilacja sprawozdania w Tectonic, 13 testów i kompilacja panelu, weryfikacja manifestu oraz zgodność 81 odtworzonych tabel i wykresów z indeksem publikacji.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
 ## 2026-12-01 - lokalne plany i kamienie milowe
 
 **Kto:** Kacper Lipiec

@@ -32,7 +32,7 @@ Dla 6 listopada wykonaliśmy 1000 dodatkowych powtórzeń, z ziarnami 1000-1999.
 
 RMSE wyznaczono z błędów wszystkich przyjazdów i powtórzeń łącznie. Największy dodatni szum wyniósł około 27 minut. Rozkład nadal nie ma górnej granicy: brak losowania ponad godzinę w tej próbie nie gwarantuje jego niemożliwości. Wszystkie losowania uwzględniono bez obcinania ani usuwania przebiegów.
 
-![Maksima dodatniego szumu i stabilność średniego błędu przyjazdu DES 301](../figures/m6/tail-301.png)
+![Maksima dodatniego szumu i stabilność średniego błędu przyjazdu DES 301](../figures/network-experiments/tail-301.png)
 
 Lewy panel pokazuje maksimum szumu w każdym z 30 przebiegów 6 listopada. Prawy panel pokazuje, jak zmienia się średni MAE po dołączeniu kolejnych dodatkowych powtórzeń. Oba panele dotyczą tych samych parametrów modelu.
 

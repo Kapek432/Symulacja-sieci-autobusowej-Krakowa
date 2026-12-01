@@ -31,7 +31,7 @@ def main():
     if checks["original_trajectory_max_error_s"] != 0:
         raise ValueError("Dodatkowa oferta zmieniła oryginalne trajektorie")
     report = run / "report"
-    destination = ROOT / "docs/figures/s6/scheduled-start-v2"
+    destination = ROOT / "docs/figures/arena-service/scheduled-start-v2"
     destination.mkdir(exist_ok=True, parents=True)
     for name in ["koszt-oferty.png", "oczekiwanie-nowej-linii.png"]:
         shutil.copyfile(report / name, destination / name)

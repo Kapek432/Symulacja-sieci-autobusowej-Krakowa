@@ -77,7 +77,7 @@ def test_after_window_uses_flagged_edge_bin():
 
 
 def test_design_has_two_21_stop_directions():
-    d = load_new_line_design(Path("docs/experiments/M5_S6_PROTOKOL.yaml"))
+    d = load_new_line_design(Path("docs/experiments/ARENA_PROTOKOL.yaml"))
     assert d["route_id"] == "S6-AGH-ARENA"
     assert (
         len(d["directions"]["0"]["stops"]) == len(d["directions"]["1"]["stops"]) == 21

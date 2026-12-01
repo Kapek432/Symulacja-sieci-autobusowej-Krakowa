@@ -78,10 +78,10 @@ def main():
     """Weryfikuje wejścia z rankingu i zapisuje mapę oraz pochodzenie jej geometrii."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--figure", type=Path, default=Path("docs/figures/m6/gps-delay-map.png")
+        "--figure", type=Path, default=Path("docs/figures/network-experiments/gps-delay-map.png")
     )
     args = parser.parse_args()
-    evaluation_path = Path("configs/experiments/m6_20261107/city-evaluation.json")
+    evaluation_path = Path("configs/experiments/city-20261107/city-evaluation.json")
     evaluation = json.loads(evaluation_path.read_text())
     ranking_protocol = json.loads(
         Path("configs/experiments/gps-delay-ranking.json").read_text()

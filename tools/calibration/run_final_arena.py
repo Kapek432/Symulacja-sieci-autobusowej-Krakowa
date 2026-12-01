@@ -172,7 +172,7 @@ def run(root, decision_path, output, mode, smoke_reference=None):
     ):
         raise ValueError("niezgodne dni profili dawców")
     config = ROOT / "configs/final/v1/calibration.yaml"
-    design_path = ROOT / "docs/experiments/M5_S6_PROTOKOL.yaml"
+    design_path = ROOT / "docs/experiments/ARENA_PROTOKOL.yaml"
     for name, path in {
         "config.yaml": config,
         "design.yaml": design_path,

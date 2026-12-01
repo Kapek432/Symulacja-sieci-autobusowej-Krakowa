@@ -32,7 +32,7 @@ from krakbus.sim.noise import draw_noise
 from krakbus.validation.artifacts import completed_partition, open_run, write_partition
 
 DOSES = (120, 300, 600)
-EXPERIMENTS = Path("configs/experiments/m6_20261107")
+EXPERIMENTS = Path("configs/experiments/city-20261107")
 
 
 def _load_day(static, day, source):

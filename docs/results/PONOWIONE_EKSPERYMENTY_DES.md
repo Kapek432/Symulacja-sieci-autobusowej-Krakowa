@@ -20,7 +20,7 @@ Poniżej średnia liczba dotkniętych kursów w całej sieci przy dodatkowych 5 
 | Kliny -> Kliny Zacisze (kotwica 494) | 31,77 [29,59; 34,16] | 10,10 [10,02; 10,19] | 10,00 [10,00; 10,00] |
 | Radio Kraków -> Plac Inwalidów (kotwica 179) | 98,43 [96,48; 100,40] | 13,30 [13,20; 13,40] | 13,00 [13,00; 13,00] |
 
-![Zmiana odsetka dotkniętych kursów przy różnych zapasach i dawkach](../figures/m5/scheduled-start-v2/reserve-city-c4.png)
+![Zmiana odsetka dotkniętych kursów przy różnych zapasach i dawkach](../figures/scenario-experiments/scheduled-start-v2/reserve-city.png)
 
 Zmiana planu ma koszt. Przy mnożniku 1 planowy czas zajęcia obiegów jest średnio o 7,36 h na dobę większy niż w oryginalnym planie. Przy mnożniku 2 różnica wynosi 3068,33 h, czyli dodatkowe 3060,97 h względem kontroli x1. Są to godziny zajęcia pojazdów, bez modelu pracy kierowców i kosztów pieniężnych. Nie traktujemy spadku opóźnień jako wystarczającego argumentu za zwiększeniem zapasu.
 
@@ -41,7 +41,7 @@ Rozmiar kaskady to liczba kursów z przyrostem co najmniej 30 s; obejmuje kurs �
 | Panel 27 linii | 1,00 | 1,33 [1,28; 1,39] | 27,14 | 0,00 |
 | Panel 27 linii | 2,00 | 1,12 [1,09; 1,16] | 12,42 | 0,00 |
 
-![Rozkłady wielkości kaskad](../figures/m5/scheduled-start-v2/cascade-ccdf.png)
+![Rozkłady wielkości kaskad](../figures/scenario-experiments/scheduled-start-v2/cascade-ccdf.png)
 
 Koniec dostępnego obiegu ogranicza obserwowany zasięg. Jeśli opóźnienie utrzymuje się przy ostatnim zapisanym kursie, nie oznacza to naturalnego wygaszenia. Krótki ogon lub brak dużych kaskad w próbie nie dowodzi braku ryzyka na innych dniach. Kształt wykresu log-log nie wystarcza do stwierdzenia prawa potęgowego.
 
@@ -63,7 +63,7 @@ CV to odchylenie standardowe odstępu podzielone przez jego średnią, liczone w
 
 Łącznie 1429 z 2520 przebiegów przekroczyło domenę. Największe opóźnienie wśród kompletnych przebiegów wyniosło 23,68 h. Nawet formalnie kompletny przebieg nie musi więc być realistyczny. Dodatnie gamma są analizą wrażliwości, a nie nowym dopasowaniem sprzężenia do ruchu. Operacyjny punkt odniesienia nadal ma gamma=0.
 
-![Regularność odstępów i częstość przekroczenia domeny](../figures/m5/scheduled-start-v2/bunching-gamma.png)
+![Regularność odstępów i częstość przekroczenia domeny](../figures/scenario-experiments/scheduled-start-v2/bunching-gamma.png)
 
 Na wykresie osobno pokazujemy linię 179 i korytarz sześciu linii. Porównanie poprzednika tej samej linii i kierunku odróżniamy od porównania linii spotykających się na wspólnym przystanku. Osie gamma przy miarach regularności powiększono do zakresu kompletnych wariantów.
 

@@ -156,7 +156,7 @@ def main():
     parser.add_argument(
         "--protocol",
         type=Path,
-        default=Path("configs/experiments/m6_20261107/disruptions.json"),
+        default=Path("configs/experiments/city-20261107/disruptions.json"),
     )
     args = parser.parse_args()
     if args.out.name != DEMO_DIR or args.out.exists():

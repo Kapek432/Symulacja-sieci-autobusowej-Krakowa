@@ -130,7 +130,7 @@ def main():
     training_path = CONFIG / "city.json"
     evaluation = json.loads(evaluation_path.read_text())
     training = json.loads(training_path.read_text())
-    coverage = json.loads(Path("docs/benchmarks/m6-coverage.json").read_text())
+    coverage = json.loads(Path("docs/benchmarks/coverage.json").read_text())
     snapshot = Path(training["training_snapshot"])
     base = Path(training["registry"])
     expanded = args.m6 / "scaleout-remaining-v1/registry"
