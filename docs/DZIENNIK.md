@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-12-01 - instrukcja uruchomienia dla nowej osoby (#38)
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) uporządkuj instrukcję uruchomienia projektu.
+
+Zrobione:
+- Przebudowano główny README. Dodano szybki start panelu, próbę DES, publiczną weryfikację, odtwarzanie demonstracji w Unity i skład PDF. Opisano dostęp do surowego archiwum poprzez Dysk Google, pracę loggera i przygotowanie własnej symulacji. Uzupełniono instrukcje odtworzenia, Unity i PDF.
+
+Decyzje:
+- Oddzielono pokazy z publicznych plików od odtworzenia obserwacji i publikacji z lokalnych danych. Kompilacja zapisuje lokalne `build/main.pdf`, dzięki czemu weryfikacja nadal obejmuje opublikowany PDF.
+
+Sprawdzone:
+- W czystej kopii przeprowadzono instalację zależności, publiczną kontrolę manifestu, małą próbę DES, start panelu i jego 13 testów oraz kompilację PDF. Przykład 179 sprawdzono na surowych partycjach 13-15 października. Dla 14 października powstał przebieg DES z 246 kursami i wykres Mareya.
+
+Otwarte / dalej:
+- Powtórzyć próbę z rozpakowanego ZIP-a przy składaniu pakietu oddania (#40).
+
 ## 2026-12-01 - wkład autorów w sprawozdaniu (#46)
 
 **Kto:** Kacper Lipiec

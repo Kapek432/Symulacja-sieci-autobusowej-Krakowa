@@ -6,7 +6,10 @@ Rozdziały korzystają z [końcowej serii po zamrożeniu danych](../results/FINA
 
 ```bash
 cd docs/raport
-tectonic --keep-logs main.tex
+mkdir -p build
+tectonic --keep-logs --outdir build main.tex
 ```
+
+Wynik kompilacji to `docs/raport/build/main.pdf`. PDF zapisany w repozytorium i objęty publicznym manifestem jest dostępny jako [main.pdf](main.pdf).
 
 Przy kompilowaniu w edytorze z ograniczonym dostępem do plików ustaw katalog projektu na `docs`, a plik główny na `raport/main.tex`, aby obrazy z `docs/figures` należały do tego samego projektu. Nie trzeba kopiować figur ani tworzyć drugiego dokumentu. Wszystkie tabele i figury używają `[H]`. Wstępna wersja końcowego sprawozdania zawiera przegląd literatury i [zestawienie źródeł oraz dowodów](ZRODLA_I_DOWODY.md). Końcowy przegląd autorów i próba prezentacji pozostają otwarte. [Materiał na spotkanie 27.11.2026](../meetings/spotkanie-3/README.md) streszcza zakres i wnioski.

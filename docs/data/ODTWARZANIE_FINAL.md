@@ -6,6 +6,8 @@ Narzędzie `tools/reproduce_final.py` sprawdza sumy, odtwarza końcowe publikacj
 
 Wymagane są Python >=3.14 zgodnie z `pyproject.toml` (wersja wykonania jest zapisana w manifeście), `uv` oraz zależności z `uv.lock`. W katalogu projektu wykonaj `uv sync --frozen`. Pełna kontrola i publikacja wymagają prywatnych danych. Same pliki Git wystarczają tylko do kontroli części publicznej.
 
+[Instrukcja dostępu do surowego archiwum](../../README.md#dostęp-do-archiwum-danych) opisuje dane potrzebne do odtworzenia obserwacji. Do odtworzenia końcowych tabel i wykresów potrzebujesz gotowych katalogów z zapisanymi wynikami przebiegów, wymienionych powyżej.
+
 ## Weryfikacja i publikacja
 
 ```bash
@@ -13,7 +15,7 @@ uv run python tools/reproduce_final.py --phase verify
 uv run python tools/reproduce_final.py --phase report --output data/processed/final-v1-extended-report-nowy
 ```
 
-Pierwsze polecenie porównuje SHA-256 kodu, dokumentacji i lokalnych danych z `docs/benchmarks/final-v1/reproduction-manifest.json`. Brak lub zmiana pliku przerywa kontrolę. Drugie wykonuje tę samą kontrolę, kopiuje źródła i dane do katalogu tymczasowego i uruchamia publikatory. Wynik zawiera `docs/`, `reproduction.log` i `report-manifest.json`. Katalog wyjściowy musi być nowy i znajdować się poza `src/`, `tools/`, `configs/`, `docs/` oraz katalogami danych źródłowych. Oryginalne dane i bieżący dokument pozostają bez zmian. Na czas publikacji potrzeba dodatkowo około łącznego rozmiaru obu katalogów analiz wolnego miejsca; kopia danych jest usuwana po udanym wykonaniu. Kompilacja PDF jest osobna: `tectonic --keep-logs main.tex` w `docs/raport`.
+Pierwsze polecenie porównuje SHA-256 kodu, dokumentacji i lokalnych danych z `docs/benchmarks/final-v1/reproduction-manifest.json`. Brak lub zmiana pliku przerywa kontrolę. Drugie wykonuje tę samą kontrolę, kopiuje źródła i dane do katalogu tymczasowego i uruchamia publikatory. Wynik zawiera `docs/`, `reproduction.log` i `report-manifest.json`. Katalog wyjściowy musi być nowy i znajdować się poza `src/`, `tools/`, `configs/`, `docs/` oraz katalogami danych źródłowych. Oryginalne dane i bieżący dokument pozostają bez zmian. Na czas publikacji potrzeba dodatkowo około łącznego rozmiaru obu katalogów analiz wolnego miejsca; kopia danych jest usuwana po udanym wykonaniu. Osobna [instrukcja kompilacji PDF](../raport/README.md) prowadzi do lokalnej kopii sprawozdania w `docs/raport/build/`.
 
 ```bash
 uv run python tools/reproduce_final.py --phase verify --public-only
