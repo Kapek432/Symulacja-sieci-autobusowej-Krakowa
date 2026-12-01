@@ -35,10 +35,10 @@ Zasady:
 
 **Kto:** Kacper Lipiec
 
-**Commity:** (docs) uporządkuj instrukcję uruchomienia projektu.
+**Commity:** (docs) uporządkuj instrukcję uruchomienia projektu, (docs) scal instrukcję odtwarzania wyników z README.
 
 Zrobione:
-- Przebudowano główny README. Dodano szybki start panelu, próbę DES, publiczną weryfikację, odtwarzanie demonstracji w Unity i skład PDF. Opisano dostęp do surowego archiwum poprzez Dysk Google, pracę loggera i przygotowanie własnej symulacji. Uzupełniono instrukcje odtworzenia, Unity i PDF.
+- Przebudowano główny README. Dodano szybki start panelu, próbę DES, publiczną weryfikację, odtwarzanie demonstracji w Unity i skład PDF. Opisano dostęp do surowego archiwum poprzez Dysk Google, pracę loggera i przygotowanie własnej symulacji. Instrukcję odtwarzania wyników scalono z głównym README, a dotychczasowe odnośniki prowadzą do krótkiego przekierowania.
 
 Decyzje:
 - Oddzielono pokazy z publicznych plików od odtworzenia obserwacji i publikacji z lokalnych danych. Kompilacja zapisuje lokalne `build/main.pdf`, dzięki czemu weryfikacja nadal obejmuje opublikowany PDF.

@@ -2,7 +2,9 @@
 
 Badamy, jak opóźnienie autobusu przechodzi na jego kolejne kursy i jak zmiana rozkładu lub lokalne utrudnienie wpływa na ofertę dla pasażerów. Model symulacji zdarzeń dyskretnych (DES) porównaliśmy z przyjazdami odtworzonymi z danych GTFS-Realtime ZTP w Krakowie.
 
-[Sprawozdanie PDF](docs/raport/main.pdf) · [Końcowe wyniki i wykresy](docs/results/FINAL_WYNIKI.md) · [Indeks dokumentacji](docs/README.md)
+- [Sprawozdanie PDF](docs/raport/main.pdf)
+- [Końcowe wyniki i wykresy](docs/results/FINAL_WYNIKI.md)
+- [Indeks dokumentacji](docs/README.md)
 
 ## Szybki start bez pobierania danych
 
@@ -39,7 +41,7 @@ Pierwsze sprawdzenie uruchamia dwa silniki DES na tych samych kursach i porównu
 2. W oknie **Project** otwórz `Assets/Scenes/BusReplay.unity` i kliknij **Play**.
 3. W oknie **Game** zobaczysz ruch autobusów na podstawie półgodzinnego nagrania GPS. Użyj suwaka czasu lub kliknij wybrany autobus. Dane tego przykładu są w `unity/Assets/StreamingAssets/data/`.
 
-Do obejrzenia sceny wystarczy edytor. [Sterowanie w Unity](docs/unity/UNITY_PRESENTATION.md#sterowanie) · [Konfiguracja Unity MCP do pracy nad projektem](docs/unity/UNITY_MCP.md)
+Do obejrzenia sceny wystarczy edytor. Przy pracy nad projektem przydadzą się [instrukcja sterowania w Unity](docs/unity/UNITY_PRESENTATION.md#sterowanie) i [konfiguracja Unity MCP](docs/unity/UNITY_MCP.md).
 
 ### Sprawozdanie
 
@@ -81,14 +83,27 @@ OUT_DIR=data/logger/raw_A uv run --frozen --with requests --with gtfs-realtime-b
 
 ### Odtworzenie końcowych wyników
 
-Pełna kontrola i ponowne wygenerowanie tabel oraz wykresów korzystają z zamrożonych artefaktów w `data/processed/final-v1/` oraz `data/processed/final-v1-extended-test/`. Do tej ścieżki potrzebne są oba katalogi z zapisanymi wynikami przebiegów. Ścieżki do plików, sposób weryfikacji i wymagane miejsce na dysku opisuje [instrukcja odtworzenia](docs/data/ODTWARZANIE_FINAL.md).
+Do pełnej kontroli i ponownego wygenerowania tabel oraz wykresów potrzebujesz obu katalogów z zapisanymi wynikami przebiegów. `data/processed/final-v1/` zawiera zamrożone źródła i analizy o stałym zakresie, a `data/processed/final-v1-extended-test/` wyniki dla pełnego TEST.
 
 ```bash
 uv run --frozen python tools/reproduce_final.py --phase verify
 uv run --frozen python tools/reproduce_final.py --phase report --output data/processed/final-v1-extended-report-nowy
 ```
 
-Wybierz nowy katalog wyjściowy. Wyniki publikacji pojawią się w jego podkatalogu `docs/` razem z logiem `reproduction.log` i manifestem `report-manifest.json`. Do ponownego dopasowania modelu, walidacji na nowych danych lub uruchamiania innych scenariuszy skorzystaj z instrukcji [kalibracji](docs/model/KALIBRACJA.md), [walidacji](docs/model/WALIDACJA.md) i [eksperymentów](docs/model/SCENARIUSZE.md).
+Tryb `verify` sprawdza sumy kontrolne plików projektu i obu katalogów danych. Tryb `report` po weryfikacji odtwarza tabele i wykresy z zapisanych przebiegów w kopii roboczej. Wybierz nowy katalog wyjściowy poza katalogami wejść, kodu i dokumentacji. Wynik zawiera `docs/`, `reproduction.log` i `report-manifest.json`. Do utworzenia kopii roboczej potrzeba dodatkowego miejsca o rozmiarze zbliżonym do obu katalogów danych razem. Wersje tabel i wykresów są w [indeksie publikacji](docs/benchmarks/final-v1/publication-index.json).
+
+Do ponownego dopasowania modelu, walidacji na nowych danych lub uruchamiania innych scenariuszy skorzystaj z instrukcji [kalibracji](docs/model/KALIBRACJA.md), [walidacji](docs/model/WALIDACJA.md) i [eksperymentów](docs/model/SCENARIUSZE.md).
+
+#### Archiwum robocze dla zespołu
+
+```bash
+uv run --frozen python tools/reproduce_final.py --phase bundle --output data/exports/final-v1-extended-analysis.tar.gz
+uv run --frozen python tools/reproduce_final.py --archive data/exports/final-v1-extended-analysis.tar.gz
+```
+
+Archiwum zawiera kod, testy, konfiguracje, dokumentację i lokalne artefakty analiz. Z drugiego polecenia dowiesz się, czy zawartość jest zgodna z wewnętrznym manifestem. Po otrzymaniu archiwum sprawdź również sumę SHA-256 całego pliku przekazaną przez nadawcę, rozpakuj je do nowego katalogu i wykonaj `uv sync --frozen`, a potem `verify` i `report`. Projekt Unity, replaye i mapy przygotuj według instrukcji Unity poniżej.
+
+Tryb `--phase lock` aktualizuje listę plików i sumy kontrolne po świadomych zmianach w kodzie lub dokumentacji. Przy aktualizacji inwentarza końcowej serii wskaż też `--extended-data-root data/processed/final-v1-extended-test`.
 
 ### Sceny Unity z wynikami i mapami
 
@@ -108,4 +123,8 @@ npm --prefix apps/panel-walidacji test
 npm --prefix apps/panel-walidacji run build
 ```
 
-Testy panelu uruchom po instalacji jego zależności. Kod modelu i przetwarzania danych jest w `src/krakbus/`, konfiguracje w `configs/`, panel w `apps/panel-walidacji/`, a projekt wizualizacji w `unity/`. [Temat projektu](TEMAT.md) · [Plan realizacji](docs/PLAN_REALIZACJI.md) · [Dziennik prac](docs/DZIENNIK.md)
+Testy panelu uruchom po instalacji jego zależności. Kod modelu i przetwarzania danych jest w `src/krakbus/`, konfiguracje w `configs/`, panel w `apps/panel-walidacji/`, a projekt wizualizacji w `unity/`.
+
+- [Temat projektu](TEMAT.md)
+- [Plan realizacji](docs/PLAN_REALIZACJI.md)
+- [Dziennik prac](docs/DZIENNIK.md)
