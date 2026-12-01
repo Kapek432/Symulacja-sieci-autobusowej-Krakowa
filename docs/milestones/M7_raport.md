@@ -150,7 +150,7 @@ Draft M4 (20.10.2026): `docs/raport/main.tex`, osiem rozdziałów, dane/model/ w
 
 - [x] Powtórzyć końcowy [audyt liczników, postojów i wspólnych czasów odcinków](../results/FINAL_AUDYT_LICZNIKOW.md): 1758 chwil, pięć kontroli BusFleet i sparowane zdarzenia tej samej doby.
 
-- [x] Dodać wspólne [verify/report i lokalne archiwum](../data/ODTWARZANIE_FINAL.md): 15 publikatorów, 81 identycznych tabel i figur, fizyczna izolacja publikacji i kontrola SHA.
+- [x] Dodać wspólne [verify/report i lokalne archiwum](../../README.md#odtworzenie-końcowych-wyników): 15 publikatorów, 81 identycznych tabel i figur, fizyczna izolacja publikacji i kontrola SHA.
 
 - [x] Uzupełnić abstrakt, kontekst literaturowy z [dowodami źródłowymi](../raport/ZRODLA_I_DOWODY.md), rzeczywiste ustawienia zasobów, audyt Unity i wyprowadzenia w dodatku. Niewykonane badania opisano jako dalszą pracę; pozostaje końcowy przegląd autorów.
 

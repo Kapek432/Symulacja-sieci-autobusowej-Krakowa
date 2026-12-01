@@ -48,9 +48,9 @@
     "2026-11-19": "133afbfb083ad84c861ae790364b718444d6d88bf64a4f639f1d2b578db86a66",
     "fit-support": "0974115e8704fb727be708bc7e744caeba634aa680a7403b57bb4fda75db4635"
   },
-  "publisher_sha256": "e22edab80b2f120c366076fa3b648e7fa81c8b4f9443a76a53c4a5bab7744d00",
+  "publisher_sha256": "97af3e451faca936cf44c82aaa4fe11062325bbe4fb8be45aeb2bfba48588529",
   "files": {
-    "docs/results/FINAL_AUDYT_CHRONOLOGII.md": "eb0894506e93823798a2883d5b8702b34a799a37c17c7cf439b1f79f46089447",
+    "docs/results/FINAL_AUDYT_CHRONOLOGII.md": "09e6f50751a82fa2a406537d799aec2eb5bef5b05d46b5447a7fe4c8da8a5424",
     "docs/figures/final-v1/gps-source-chronology.png": "618ef26548ebc922e03fdc4fb0770c9faff2e37f1df7dc53b40135003d3bd2b7",
     "docs/benchmarks/final-v1/chronology-cohorts.csv": "64d104a46b447a96049e47e17dde211c6df29ca5d85c99056f52cd89084b0974",
     "docs/benchmarks/final-v1/chronology-daily.csv": "b77d1356dfce5ec8168b36b50d927c87a396a71548a9817789382a3ae0b465e0",

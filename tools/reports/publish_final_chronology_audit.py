@@ -286,7 +286,7 @@ Przebudowa rekonstrukcji wymagałaby określenia i sprawdzenia reguł fizycznego
 
 ## Odtwarzalność
 
-Wejścia, partycje dobowe i zapisane wsparcie CALIB mają manifesty SHA. Identyfikatory kursów i surowe raporty pozostają lokalnie; w repo są agregaty i anonimowe przypadki opisane datą oraz linią. [Odtworzenie publikacji końcowej](../data/ODTWARZANIE_FINAL.md).
+Wejścia, partycje dobowe i zapisane wsparcie CALIB mają manifesty SHA. Identyfikatory kursów i surowe raporty pozostają lokalnie; w repo są agregaty i anonimowe przypadki opisane datą oraz linią. [Odtworzenie publikacji końcowej](../../README.md#odtworzenie-końcowych-wyników).
 
 [Kohorty](../benchmarks/final-v1/chronology-cohorts.csv), [doby i linie](../benchmarks/final-v1/chronology-daily.csv), [przecięcie wsparcia CALIB](../benchmarks/final-v1/chronology-fit-support.csv), [18 przykładów źródłowych](../benchmarks/final-v1/chronology-source-examples.csv), [manifest publikacji](../benchmarks/final-v1/chronology-sources.json).
 """

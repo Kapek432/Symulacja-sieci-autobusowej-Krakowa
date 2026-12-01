@@ -15,9 +15,9 @@
     "2026-11-18": "a5527f074f277eac0137b7c8814d25cf0a02547a7675b05dd10250a41a4d6766",
     "2026-11-19": "f2c86d469441369d395073f7fc6d2aa526175c7a7bf088a4585d905d5ae94e19"
   },
-  "publisher_sha256": "ea9fc3e542839701bb1279ef23bab18c1ded8435c316a0c0cb6864a1cbc918a0",
+  "publisher_sha256": "fb568e49806f984e9f9a51777a9fbd69b8c64442798aa44f91d589e47c69e9b6",
   "files": {
-    "docs/results/FINAL_POROWNANIE_SZCZEGOLOWE.md": "114818ed6b6e67ee1b057080da392768609507e7e0d55562dcbe9cd0934cb22c",
+    "docs/results/FINAL_POROWNANIE_SZCZEGOLOWE.md": "0c8a44c84ea51316055e4d7fd8c0c8e014e890be5dcfdcc227d8f55ed41522ca",
     "docs/figures/final-v1/test-detailed-errors.png": "951130175db337f3a22545cad262ac8b63abcf8db6d9d79e15588d7b16653db5",
     "docs/benchmarks/final-v1/detailed-strata.csv": "b6f773b66072729c42438adb91b8f93a16448a094c0c93962821b25f031f7902",
     "docs/benchmarks/final-v1/detailed-line-ranks.csv": "22bcdad2b13d0962c9678f09865ec182c74f6d0b23b9a9f74b1322b955a14611",

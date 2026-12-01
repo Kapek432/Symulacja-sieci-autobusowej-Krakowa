@@ -399,7 +399,7 @@ Ocena dotyczy wspólnych odcinków między słupkami, nie dokładnego położeni
 
 Pełną sieć symulowano bez danych GPS ocenianej doby na wejściu modelu. Dla każdej linii, modelu i seeda oraz średniej prognozy potwierdzono n/MAE/RMSE/bias zgodne z głównym TEST do 1e-6 s. Publikacja wymaga kompletu wszystkich par, metod i replikacji; nie usuwa gorszych seedów. Niezmienne wejścia i wyniki lokalne są w `data/processed/final-v1/comparison-shared-test-v2`.
 
-[Odtworzenie publikacji końcowej](../data/ODTWARZANIE_FINAL.md). [Pary CALIB](../benchmarks/final-v1/shared-pairs.csv), [każda para i doba](../benchmarks/final-v1/shared-pair-days.csv), [średnie dobowe](../benchmarks/final-v1/shared-daily.csv), [grupy i przedziały](../benchmarks/final-v1/shared-summary.csv), [statusy braków](../benchmarks/final-v1/shared-statuses.csv), [pokrycie i centra](../benchmarks/final-v1/shared-coverage.csv), [kontrola zgodności TEST](../benchmarks/final-v1/shared-reproduction.csv), [manifest publikacji](../benchmarks/final-v1/shared-sources.json).
+[Odtworzenie publikacji końcowej](../../README.md#odtworzenie-końcowych-wyników). [Pary CALIB](../benchmarks/final-v1/shared-pairs.csv), [każda para i doba](../benchmarks/final-v1/shared-pair-days.csv), [średnie dobowe](../benchmarks/final-v1/shared-daily.csv), [grupy i przedziały](../benchmarks/final-v1/shared-summary.csv), [statusy braków](../benchmarks/final-v1/shared-statuses.csv), [pokrycie i centra](../benchmarks/final-v1/shared-coverage.csv), [kontrola zgodności TEST](../benchmarks/final-v1/shared-reproduction.csv), [manifest publikacji](../benchmarks/final-v1/shared-sources.json).
 """
     report_path = ROOT / "docs/results/FINAL_WSPOLNE_ODCINKI.md"
     report_path.write_text(report)

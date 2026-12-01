@@ -35,16 +35,17 @@ Zasady:
 
 **Kto:** Kacper Lipiec
 
-**Commity:** (docs) uporządkuj instrukcję uruchomienia projektu, (docs) scal instrukcję odtwarzania wyników z README.
+**Commity:** (docs) uporządkuj instrukcję uruchomienia projektu, (docs) scal instrukcję odtwarzania wyników z README, (docs) usuń przeniesioną instrukcję odtwarzania.
 
 Zrobione:
-- Przebudowano główny README. Dodano szybki start panelu, próbę DES, publiczną weryfikację, odtwarzanie demonstracji w Unity i skład PDF. Opisano dostęp do surowego archiwum poprzez Dysk Google, pracę loggera i przygotowanie własnej symulacji. Instrukcję odtwarzania wyników scalono z głównym README, a dotychczasowe odnośniki prowadzą do krótkiego przekierowania.
+- Przebudowano główny README. Dodano szybki start panelu, próbę DES, publiczną weryfikację, odtwarzanie demonstracji w Unity i skład PDF. Opisano dostęp do surowego archiwum poprzez Dysk Google, pracę loggera i przygotowanie własnej symulacji. Instrukcję odtwarzania wyników scalono z głównym README. Odnośniki w dokumentacji i generatorach raportów prowadzą bezpośrednio do tej sekcji.
 
 Decyzje:
 - Oddzielono pokazy z publicznych plików od odtworzenia obserwacji i publikacji z lokalnych danych. Kompilacja zapisuje lokalne `build/main.pdf`, dzięki czemu weryfikacja nadal obejmuje opublikowany PDF.
 
 Sprawdzone:
 - W czystej kopii przeprowadzono instalację zależności, publiczną kontrolę manifestu, małą próbę DES, start panelu i jego 13 testów oraz kompilację PDF. Przykład 179 sprawdzono na surowych partycjach 13-15 października. Dla 14 października powstał przebieg DES z 246 kursami i wykres Mareya.
+- Po przeniesieniu odnośników przeszło 27 testów publikacji i odtwarzania wyników oraz weryfikacja publicznego manifestu.
 
 Otwarte / dalej:
 - Powtórzyć próbę z rozpakowanego ZIP-a przy składaniu pakietu oddania (#40).
@@ -788,7 +789,7 @@ Otwarte / dalej:
 **Commity:** `(feat) przygotuj pakiet odtwarzania i uzupełnij sprawozdanie`.
 
 Zrobione:
-- Dodano wspólne verify/report/bundle: inwentarz SHA, 15 publikatorów w fizycznej kopii i lokalne archiwum kodu oraz analiz. Wszystkie 81 porównanych tabel CSV i figur PNG odtworzono identycznie. [Instrukcja](data/ODTWARZANIE_FINAL.md).
+- Dodano wspólne verify/report/bundle: inwentarz SHA, 15 publikatorów w fizycznej kopii i lokalne archiwum kodu oraz analiz. Wszystkie 81 porównanych tabel CSV i figur PNG odtworzono identycznie. [Instrukcja](../README.md#odtworzenie-końcowych-wyników).
 - Uzupełniono abstrakt, przegląd literatury i zakres porównań, rzeczywiste ustawienia zasobów, wyniki audytu liczników oraz wyprowadzenia w dodatku. [Dowody pełnotekstowe źródeł](raport/ZRODLA_I_DOWODY.md). Materiał spotkania zawiera krótkie wyjaśnienie liczników i figurę.
 
 Decyzje:

@@ -259,7 +259,7 @@ def publish(run, decision_path):
         "",
         "[Tabele i sumy kontrolne](../benchmarks/final-v1/test-complete.json), [metryki kohort](../benchmarks/final-v1/test-metrics.csv), [RMSE według linii](../benchmarks/final-v1/test-line-rmse.csv), [zliczenie najniższych RMSE](../benchmarks/final-v1/test-line-winners.csv).",
         "",
-        "[Odtworzenie publikacji końcowej](../data/ODTWARZANIE_FINAL.md).",
+        "[Odtworzenie publikacji końcowej](../../README.md#odtworzenie-końcowych-wyników).",
         "",
     ]
     report = ROOT / "docs/results/FINAL_TEST_MODELI.md"
