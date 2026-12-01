@@ -31,6 +31,24 @@ Zasady:
 
 ---
 
+## 2026-12-01 - odwołania między protokołami
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) opisz powiązania między protokołami bez oznaczeń etapów.
+
+Zrobione:
+- Zastąpiono skróty etapów i numery zadań w treści sześciu protokołów opisami badań. Odwołanie do wycofanego sprawozdania z próby prowadzi teraz do opisu jej metody.
+
+Decyzje:
+- Identyfikatory zamrożonych artefaktów pozostają w ścieżkach i metadanych. Publiczny manifest zawiera sumy aktualnych dokumentów.
+
+Sprawdzone:
+- Lokalne odnośniki, manifest oraz testy scenariuszy i odtwarzania.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
+
 ## 2026-12-01 - opisowe tytuły protokołów eksperymentów
 
 **Kto:** Kacper Lipiec
