@@ -1,6 +1,6 @@
 # Dziennik prac
 
-Po każdej zakończonej implementacji (kod, zmiana danych/pipeline'u, decyzja metodologiczna) dopisujemy wpis **na górze** listy. Wpis robi osoba (albo jej agent), która wykonała pracę. Dziennik mówi „co i dlaczego”; szczegóły kodu są w commitach, a stan zadań w `docs/milestones/`.
+Po każdej zakończonej implementacji (kod, zmiana danych/pipeline'u, decyzja metodologiczna) dopisujemy wpis **na górze** listy. Wpis robi osoba (albo jej agent), która wykonała pracę. Dziennik wyjaśnia zakres i powody zmian. Szczegóły kodu są w commitach.
 
 Szablon:
 
@@ -25,11 +25,30 @@ Otwarte / dalej:
 
 Zasady:
 
-- Decyzja, która zmienia plan (zakres, metodologię, dane), trafia też do `docs/PLAN_REALIZACJI.md` albo odpowiedniego kamienia milowego; w dzienniku zostaje krótka notka z odnośnikiem.
+- Decyzje o zakresie, metodologii lub danych odnotowujemy w dzienniku i uwzględniamy w odpowiedniej instrukcji lub opisie badania.
 - Liczby z dziennika muszą dać się odtworzyć: podawać dni danych (albo hash manifestu z `build-events`) i komendę.
 - Bez wpisów dla drobiazgów (literówka, formatowanie).
 
 ---
+
+## 2026-12-01 - lokalne plany i kamienie milowe
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (chore) wycofaj plany i kamienie milowe z repozytorium.
+
+Zrobione:
+- Przeniesiono plan realizacji i plan badawczy do lokalnego `local/plany/`. Checklisty `docs/milestones/` są plikami lokalnymi.
+- Przeniesiono instrukcję pobierania i scalania danych z checklisty do dokumentacji danych. Uporządkowano odnośniki i inwentarz pakietu odtwarzania.
+
+Decyzje:
+- Checklisty służą do pracy zespołu. Instrukcje uruchomienia, protokoły i wyniki pozostają źródłem informacji dla odbiorcy projektu.
+
+Sprawdzone:
+- Ruff i 9 testów odtwarzania, w tym kontrola wykluczenia kamieni milowych z inwentarza i kopii raportu.
+
+Otwarte / dalej:
+- Końcowe przygotowanie paczki do oddania.
 
 ## 2026-12-01 - lokalne materiały ze spotkań
 

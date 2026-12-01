@@ -1,6 +1,6 @@
 # Tor N: równoległa kolejka linii, profil doby city-wide, rejestr błędów i retry - projekt
 
-Data: 2026-10-27. Issues: #22, #23. Kamień: [N](../../milestones/N_siec_krakow.md), sekcje B i C. Zatwierdzone w rozmowie 27.10.
+Data: 2026-10-27. Issues: #22, #23. Zatwierdzone w rozmowie 27.10.
 
 ## Cel i dlaczego
 
@@ -123,7 +123,6 @@ W `retry-NNN/` każda linia jest osobną partią tego samego harmonogramu (`--ro
 ## Dokumentacja
 
 - `docs/model/WALIDACJA.md`: `--route-jobs`, `calibration.queue`, `--retry-failed`, statusy coverage, `failures.jsonl`, polecenia profilu i ich interpretacja.
-- `docs/milestones/N_siec_krakow.md`: punkty B (profil doby, warm-start) i C (rejestr nieudanych linii + retry).
 - `docs/DZIENNIK.md`: wpis z decyzjami; otwarte: zgodna migawka do #24.
 
 ## Decyzje pozostawione wykonawcy

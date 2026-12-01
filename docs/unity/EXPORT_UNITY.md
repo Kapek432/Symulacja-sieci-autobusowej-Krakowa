@@ -1,6 +1,6 @@
 # Eksport dla Unity, kontrakt v1
 
-Unity tylko odtwarza wyniki; model zostaje w Pythonie (tor U, `docs/milestones/U_unity_mcp.md`).
+Model działa w Pythonie, a Unity odtwarza wyeksportowane wyniki.
 
 ## Pliki
 

@@ -59,7 +59,7 @@ Otwórz [folder projektu na Dysku Google](https://drive.google.com/drive/folders
 
 ### Przygotowanie obserwacji i symulacja linii 179
 
-Po otrzymaniu dostępu pobierz surowe dane autobusowe i umieść je w `data/raw_A/`. W środku powinny być katalogi `vehicle_positions/`, `trip_updates/` i `static/` z archiwami rozkładów GTFS. [Szczegółowy układ i scalanie danych](docs/milestones/M0_fundament.md#rutyna-po-każdym-wgraniu-danych-z-maszyny-loggera)
+Po otrzymaniu dostępu pobierz surowe dane autobusowe i umieść je w `data/raw_A/`. W środku powinny być katalogi `vehicle_positions/`, `trip_updates/` i `static/` z archiwami rozkładów GTFS. [Szczegółowy układ i scalanie danych](docs/data/SKRYPTY_DANYCH.md#pobranie-i-scalanie-danych)
 
 Z głównego katalogu repozytorium przygotuj zdarzenia, sprawdź ich jakość i uruchom przykładowy przebieg dla doby obsługi 14 października 2026 r. Przykład wymaga danych z tej doby, a przyrostowe `build-events` przetwarza wszystkie dostępne nowe lub zmienione doby. Wariant symulacji poniżej korzysta z parametrów startowych zapisanych w repozytorium.
 
@@ -156,5 +156,4 @@ npm --prefix apps/panel-walidacji run build
 
 Testy panelu uruchom po instalacji jego zależności.
 
-- [Plan realizacji](docs/PLAN_REALIZACJI.md)
 - [Dziennik prac](docs/DZIENNIK.md)

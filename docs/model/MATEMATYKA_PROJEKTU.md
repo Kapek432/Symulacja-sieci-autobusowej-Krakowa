@@ -320,7 +320,7 @@ W historycznej analizie M1 korelacja między liniami była wyraźniejsza na tym 
 
 Ciężkie ogony badamy m.in. przez kwantyle i kurtozę. Nadwyżkowa kurtoza porównuje czwarty moment ze wzorcem normalnym; dla rozkładu normalnego wynosi zero. Duże dodatnie wartości wskazują większe znaczenie ekstremów. Pomiar jest bardzo wrażliwy na błędy danych i rzadkie skrajności, dlatego wybór t-Studenta wymaga równolegle kontroli jakości zdarzeń.
 
-Kod: [`s10`](../../tools/observations/week_analysis.py#L1185), [`s13`](../../tools/observations/week_analysis.py#L1432). Uzasadnienie decyzji: [plan realizacji](../PLAN_REALIZACJI.md).
+Kod: [`s10`](../../tools/observations/week_analysis.py#L1185), [`s13`](../../tools/observations/week_analysis.py#L1432).
 
 <a id="rozdzial-06"></a>
 
@@ -911,13 +911,13 @@ Wariant `no_cross_route_blocks` przecina relacje poprzedników tylko przy zmiani
 
 Planowane S4 ma badać przytrzymywanie do rozkładu lub według odstępu, z parametrem siły i oceną oczekiwania oraz czasu przejazdu. Matematycznie trzeba będzie jawnie określić regułę dodatkowego postoju, jego ograniczenia i to, na których przystankach działa. Obecna lista etapów nie zawiera ukończonego eksperymentu S4, więc żadnej konkretnej takiej reguły nie należy przedstawiać jako już zastosowanej implementacji.
 
-Planowane S5 ma reprezentować priorytet lub wydzielony pas przez założone zmniejszenie wariancji $\eta$ albo dryfu $a$ na wybranych odcinkach. Plan przewiduje siatkę dwóch lub trzech wartości założenia i wykres wrażliwości. Jeśli przyszły wariant przyjmie mniejszy rozrzut, lepszy wynik będzie warunkowy właśnie na przyjętej skuteczności priorytetu. Sam eksperyment nie dowiedzie, o ile prawdziwy buspas zmniejsza szum ruchu. S4 i S5 są jawnymi planami, a nie ukończonymi wynikami. Źródło: [M5_scenariusze.md:38](../milestones/M5_scenariusze.md#L38).
+Planowane S5 ma reprezentować priorytet lub wydzielony pas przez założone zmniejszenie wariancji $\eta$ albo dryfu $a$ na wybranych odcinkach. Plan przewiduje siatkę dwóch lub trzech wartości założenia i wykres wrażliwości. Jeśli przyszły wariant przyjmie mniejszy rozrzut, lepszy wynik będzie warunkowy właśnie na przyjętej skuteczności priorytetu. Sam eksperyment nie dowiedzie, o ile prawdziwy buspas zmniejsza szum ruchu. S4 i S5 są jawnymi planami, a nie ukończonymi wynikami.
 
 ### Granice wniosków z dotychczasowych rezultatów
 
 Dokumentacja historycznego S3 z 22.10.2026 podaje dla częstszego wariantu 179 względem kontroli skrócenie $W$ o 18,70 s, wzrost mediany opóźnienia o 23,90 s i wzrost $\sigma_e$ o 77,72 s. Rzadszy wariant wydłuża $W$ o 134 s mimo spadku mediany opóźnienia. To przykład różnych celów jakości: mniejsze opóźnienie rozkładowe nie musi oznaczać krótszego oczekiwania. Liczby dotyczą trzech zamrożonych dni, modeli po fitach M4, 30 replikacji na dzień i silnika fast przy $\gamma=0$. Nie są pomiarem wpływu dodatkowych autobusów na kongestię, cenę obsługi ani minimalną flotę. Źródło: [WYNIKI_M5.md:132](../results/WYNIKI_M5.md#L132).
 
-S1-S3 są zaimplementowane i opisane w wynikach, natomiast S4-S5 i badania progu, kaskad oraz samoistnego zbijania pozostają otwarte w planie M5. W szczególności miar planowanych do zbijania, takich jak $CV_H$ i udział par z odstępem poniżej jednej czwartej rozkładowego, nie należy przedstawiać jako już ukończonych wyników scenariuszy. Grafika Unity pokazuje zapisane trajektorie i ich przybliżenia geometryczne; sam realistyczny obraz nie potwierdza kalibracji modelu transportowego. Źródła: [WYNIKI_M5.md:5](../results/WYNIKI_M5.md#L5), [M5_scenariusze.md:80](../milestones/M5_scenariusze.md#L80).
+S1-S3 są zaimplementowane i opisane w wynikach, natomiast S4-S5 i badania progu, kaskad oraz samoistnego zbijania pozostają otwarte w planie M5. W szczególności miar planowanych do zbijania, takich jak $CV_H$ i udział par z odstępem poniżej jednej czwartej rozkładowego, nie należy przedstawiać jako już ukończonych wyników scenariuszy. Grafika Unity pokazuje zapisane trajektorie i ich przybliżenia geometryczne; sam realistyczny obraz nie potwierdza kalibracji modelu transportowego. Źródła: [WYNIKI_M5.md:5](../results/WYNIKI_M5.md#L5).
 
 <a id="rozdzial-30"></a>
 
@@ -1141,15 +1141,15 @@ Tylko jako nowy, jawnie opisany model wymagający oceny. Wynik dotyczy całego k
 
 ### Co faktycznie pozostało do rozwinięcia?
 
-W planach pozostają m.in. pełniejsze pokrycie kalibracją indywidualną całej sieci, dalsza ocena na nowych niezależnych dniach, scenariusze S4-S5 oraz badania progów i kaskad. Szczegóły należy czytać w aktualnych checklistach, a nie wyprowadzać z samego istnienia funkcji lub efektownej sceny. Ten przewodnik nie oznacza zakończenia całego projektu ani wszystkich badań.
+W planach pozostają m.in. pełniejsze pokrycie kalibracją indywidualną całej sieci, dalsza ocena na nowych niezależnych dniach, scenariusze S4-S5 oraz badania progów i kaskad. Ten przewodnik nie oznacza zakończenia całego projektu ani wszystkich badań.
 
-Źródła statusu: [M3](../milestones/M3_kalibracja.md), [M4](../milestones/M4_walidacja.md), [M5](../milestones/M5_scenariusze.md), [M6](../milestones/M6_cala_siec.md), [tor sieci](../milestones/N_siec_krakow.md), [tor Unity](../milestones/U_unity_mcp.md).
+[Końcowe wyniki i ograniczenia badań](../results/FINAL_WYNIKI.md).
 
 <a id="rozdzial-35"></a>
 
 ## Mapa dalszej lektury
 
-- Dane, kalendarz, jakość i początek eksperymentów: [M1](../milestones/M1_dane.md), [`configs/config.yaml`](../../configs/config.yaml), [`observed`](../../src/krakbus/observed/).
+- Dane, kalendarz, jakość i początek eksperymentów: [instrukcja danych](../data/SKRYPTY_DANYCH.md), [`configs/config.yaml`](../../configs/config.yaml), [`observed`](../../src/krakbus/observed/).
 - Równania, silniki i warianty: [`sim`](../../src/krakbus/sim/), [chronologia](DES_179_CHRONOLOGY.md).
 - Kalibracja i interpretacja jej badań: [instrukcja](KALIBRACJA.md), [historyczne wyniki M3](../results/WYNIKI_M3.md), [nowy fit 179](../results/REKALIBRACJA_179_20261027.md).
 - Walidacja i generalizacja: [instrukcja](WALIDACJA.md), [wyniki M4](../results/WYNIKI_M4.md).

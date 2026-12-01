@@ -1,6 +1,6 @@
 # M2: DES pilota i grafu miasta, projekt
 
-Data: 2026-10-16. Kamień: [M2](../../milestones/M2_des.md). Zatwierdzone w rozmowie 16.10 (wariant „szum losowany z góry, dwa silniki na tych samych tablicach”).
+Data: 2026-10-16. Zatwierdzone w rozmowie 16.10 (wariant „szum losowany z góry, dwa silniki na tych samych tablicach”).
 
 ## Cel i zakres
 

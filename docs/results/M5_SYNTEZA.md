@@ -26,7 +26,7 @@ Historyczna analiza obserwacji na ośmiu pełnych dniach roboczych podała reset
 
 Jest to około 83,6% redukcji ilorazu dwóch median w tej próbie. Nie oznacza, że każda pętla pochłania 83,6% opóźnienia, ani że jest to mediana indywidualnych procentów. Nie jest oszacowaniem przyczynowego efektu dodania zapasu. Nie przenosimy tej liczby jako prognozy nowych dni lub nowej linii.
 
-Źródło: [M1 - historyczne statystyki i CI](../milestones/M1_dane.md), sekcja o bootstrapie; lokalny `data/processed/week_report/report.txt`, wiersz reset_X. Definicja i bootstrap: [week_analysis.py](../../tools/observations/week_analysis.py), sekcja pętli i podsumowanie bootstrapu. To obserwacja z M1, a nie wynik dopasowania M5.
+Źródło: lokalny `data/processed/week_report/report.txt`, wiersz reset_X. Definicja i bootstrap: [week_analysis.py](../../tools/observations/week_analysis.py), sekcja pętli i podsumowanie bootstrapu. To obserwacja z M1, a nie wynik dopasowania M5.
 
 ## Rezerwa - mechanizm i koszt planu
 

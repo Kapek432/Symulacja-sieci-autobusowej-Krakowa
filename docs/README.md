@@ -3,7 +3,6 @@
 ## Najważniejsze dokumenty
 
 - [Opis projektu i szybki start](../README.md).
-- [Plan realizacji](PLAN_REALIZACJI.md) i [kamienie milowe](milestones/README.md) - zadania, kolejność i status prac.
 - [Dziennik](DZIENNIK.md) - historia zmian, decyzji i sprawdzeń.
 - [Końcowa seria wyników](results/FINAL_WYNIKI.md) - dane do 19.11.2026, ocena TEST i scenariusze.
 
@@ -22,12 +21,12 @@
 - `benchmarks/` - małe raporty pomiarowe, pochodzenie i wyniki kontroli. Dane źródłowe i duże artefakty pozostają poza Gitem.
 - `images/` - zrzuty i ilustracje dokumentacji.
 - `figures/` - wykresy do omówienia wyników.
-- `superpowers/specs/` - specyfikacje; stan projektu sprawdzamy w kamieniach milowych i wynikach.
+- `superpowers/specs/` - specyfikacje techniczne implementacji.
 
 ## Organizacja i odwołania
 
-W głównym katalogu dokumentacji pozostają indeks, plan i dziennik. Nowe instrukcje dodajemy do odpowiedniej kategorii, a linki zapisujemy względem pliku, w którym występują. Ścieżki poleceń w przykładach odnoszą się do głównego katalogu repozytorium, o ile opis nie wskazuje inaczej.
+W głównym katalogu dokumentacji znajdują się indeks i dziennik. Nowe instrukcje dodajemy do odpowiedniej kategorii, a linki zapisujemy względem pliku, w którym występują. Ścieżki poleceń w przykładach odnoszą się do głównego katalogu repozytorium, o ile opis nie wskazuje inaczej.
 
-Dawny katalog wzorca AGH znajduje się w `templates/agh-ssd/`. Robocze materiały ze spotkań są przechowywane lokalnie.
+Dawny katalog wzorca AGH znajduje się w `templates/agh-ssd/`. Materiały ze spotkań, plany robocze i checklisty są przechowywane lokalnie.
 
 Historyczne raporty JSON oraz tekstowe opisy dawnych ścieżek w dzienniku zachowują stan z chwili pomiaru lub wpisu. Aktualne lokalizacje dokumentów wskazują powyższe indeksy; nie należy interpretować starych ścieżek i hashy jako identyfikacji obecnej wersji pliku.

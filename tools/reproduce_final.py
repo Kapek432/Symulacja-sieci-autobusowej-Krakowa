@@ -19,9 +19,10 @@ INDEX = "docs/benchmarks/final-v1/publication-index.json"
 BASE_LOCATION = "data/processed/final-v1"
 EXTENDED_LOCATION = "data/processed/final-v1-extended-test"
 PANEL_LOCATION = "apps/panel-walidacji"
-LOCAL_MEETING_MATERIALS = (
+LOCAL_DOCUMENTS = (
     Path("docs/meetings"),
     Path("docs/materialy/PUNKTY_DO_SPOTKANIA.md"),
+    Path("docs/milestones"),
 )
 BASE_PUBLISHERS = [
     "publish_final_mc.py",
@@ -131,9 +132,7 @@ def public_files(root):
                 and rel not in skip
                 and rel != "docs/raport/main.pdf"
                 and not rel.startswith("docs/raport/generated/")
-                and not any(
-                    relative.is_relative_to(item) for item in LOCAL_MEETING_MATERIALS
-                )
+                and not any(relative.is_relative_to(item) for item in LOCAL_DOCUMENTS)
             ):
                 yield rel, path
     yield from panel_files(root)
@@ -218,7 +217,7 @@ def report_stage(repo, data, output, publishers=None, *, extended=None):
     def ignore_local_files(directory, names):
         relative = Path(directory).relative_to(repo)
         return ignore_patterns(directory, names) | {
-            item.name for item in LOCAL_MEETING_MATERIALS if item.parent == relative
+            item.name for item in LOCAL_DOCUMENTS if item.parent == relative
         }
 
     with tempfile.TemporaryDirectory(

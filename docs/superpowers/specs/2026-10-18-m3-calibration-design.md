@@ -2,7 +2,7 @@
 
 Data: 18.10.2026. Status: zaakceptowany do realizacji; etap A wdrożony 18.10.2026. Split zamrożony, przygotowane wejścia i S; etap B ma lokalny pilot Optuny 179 z baseline i wznowieniem. Wspólna kalibracja korytarza i pozostałe etapy M3 pozostają otwarte.
 
-Podstawa: [M3](../../milestones/M3_kalibracja.md), decyzje 2–9 z [planu](../../PLAN_REALIZACJI.md). Celem M3 jest powtarzalna kalibracja 179, wspólnych zakłóceń na korytarzu oraz API pod kolejne linie, z oddzielną walidacją. Unity jest osobnym torem Bartka.
+Celem M3 jest powtarzalna kalibracja 179, wspólnych zakłóceń na korytarzu oraz API pod kolejne linie, z oddzielną walidacją. Unity jest osobnym torem Bartka.
 
 ## Stan wejścia
 

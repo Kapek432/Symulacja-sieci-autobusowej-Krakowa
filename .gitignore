@@ -11,9 +11,10 @@ AGENTS.local.md
 /.codex/plans/
 /.cursor/plans/
 
-# Materiały robocze na spotkania
+# Materiały robocze zespołu
 /docs/meetings/
 /docs/materialy/PUNKTY_DO_SPOTKANIA.md
+/docs/milestones/
 
 # Data
 data/**

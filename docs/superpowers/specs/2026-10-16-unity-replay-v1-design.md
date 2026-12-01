@@ -1,6 +1,6 @@
 # Unity: replay 30 minut ruchu autobusów (v1), projekt
 
-Data: 2026-10-16. Tor: [U](../../milestones/U_unity_mcp.md), faza 1 i część fazy 2. Zatwierdzone w rozmowie 16.10 (wariant „Python przygotowuje pliki, Unity je tylko czyta”).
+Data: 2026-10-16. Zakres: odtwarzanie danych w Unity, faza 1 i część fazy 2. Zatwierdzone w rozmowie 16.10 (wariant „Python przygotowuje pliki, Unity je tylko czyta”).
 
 ## Cel i zakres
 
@@ -160,4 +160,4 @@ Zasada: komunikat jest czytelny i widoczny, a aplikacja się nie wywraca.
 
 - `docs/unity/EXPORT_UNITY.md`: sekcja o `network.json` i o pliku pozycji GPS (obecny format `obs_peak30.jsonl`).
 - README projektu Unity albo sekcja w `docs/unity/UNITY_MCP.md`: jak wygenerować pliki, skopiować je do `StreamingAssets/data/` i uruchomić scenę.
-- `docs/milestones/U_unity_mcp.md`: odhaczenie punktów fazy 1. Wpis w `docs/DZIENNIK.md` po implementacji.
+- Wpis w `docs/DZIENNIK.md` po implementacji.

@@ -71,4 +71,4 @@ Raporty są odczytywane z partycji UTC D-1, D i D+1, filtrowane do okna `veh_ts`
 
 16 testów audytu obejmuje brak środkowego autobusu, wyprzedzenie przy komplecie obserwacji, duplikaty między plikami, wszystkie statusy w mianowniku, jakość granic postoju, niejednoznaczność pojazdu, rozdzielenie kierunków, końce tras, powtarzające się słupki, remisy, puste obserwacje, brak plików/dni, ochronę istniejących wyników i zmianę kodu w trakcie analizy. Oba problemy znalezione w niezależnym przeglądzie odtworzono testami, które początkowo nie przechodziły, i poprawiono: klasyfikację wyprzedzeń oraz kontrolę SHA kodu przed/po przebiegu. Pełny zestaw projektu: 987 testów zaliczonych; Ruff i formatowanie produkcji oraz zmienionych testów sprawdzone. Figury obejrzano po wygenerowaniu.
 
-Powrót do [danych](README.md) i [M1](../milestones/M1_dane.md).
+Powrót do [dokumentacji danych](README.md).

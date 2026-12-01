@@ -1,6 +1,6 @@
 # M4 — specyfikacja walidacji i rozszerzenia sieci
 
-Data: 2026-10-20. Zakres: issue #13 i `docs/milestones/M4_walidacja.md`. Status: specyfikacja zatwierdzona przez użytkownika 2026-10-20. Dokument opisuje wymagania, nie potwierdza ukończenia M4.
+Data: 2026-10-20. Zakres: issue #13. Status: specyfikacja zatwierdzona przez użytkownika 2026-10-20. Dokument opisuje wymagania, nie potwierdza ukończenia M4.
 
 ## Cel i granice
 

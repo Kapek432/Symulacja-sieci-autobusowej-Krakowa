@@ -40,7 +40,26 @@ Symulacja-sieci.../                <- katalog glowny repozytorium
       week_report/figures/*.png
 ```
 
-Logger działa na osobnym komputerze (`C:\gtfs`, zadanie ZTP-logger). Dane z niego trafiają co jakiś czas na wspólny Google Drive; każdy pobiera stamtąd folder `raw_A` (razem z `static`) i scala go z `data/raw_A` w katalogu projektu. Procedura krok po kroku, z komendą scalania dla macOS/Linux i Windows: `docs/milestones/M0_fundament.md`.
+Logger działa na osobnym komputerze (`C:\gtfs`, zadanie ZTP-logger). Osoba z dostępem do komputera aktualizuje archiwum na Dysku Google.
+
+## Pobranie i scalanie danych
+
+Pobierz folder `raw_A` zgodnie z [instrukcją dostępu](../../README.md#dostęp-do-archiwum-danych). Jeżeli Dysk Google podzieli pobranie na kilka ZIP-ów, rozpakuj wszystkie części do jednego katalogu tymczasowego. W poniższych poleceniach rozpakowany katalog to `Downloads/raw_A_import/raw_A`. Sprawdź, czy zawiera `vehicle_positions/`, `trip_updates/` i `static/`. Następnie z głównego katalogu repozytorium dołącz pliki do lokalnego `data/raw_A/`.
+
+macOS i Linux
+
+```bash
+mkdir -p data/raw_A
+rsync -av --size-only ~/Downloads/raw_A_import/raw_A/ data/raw_A/
+```
+
+Windows (PowerShell)
+
+```powershell
+robocopy "$HOME\Downloads\raw_A_import\raw_A" "data\raw_A" /E /XO
+```
+
+Oba polecenia zachowują pliki obecne już w katalogu docelowym, których nie ma w pobranej paczce. Użyj najnowszego pobrania. Po scaleniu uruchom `uv run build-events`, które przelicza dni ze zmienionymi wejściami, a następnie `uv run events-quality`.
 
 ## Kolejność uruchamiania
 
@@ -83,7 +102,7 @@ Logger GTFS-Realtime ZTP Kraków. Co `POLL_S` sekund (domyślnie 15) pobiera `Ve
 
 Buduje zdarzenia przystankowe z VehiclePositions: epizody postoju ze statusem 1 (`STOPPED_AT`), łączone w kursach i przystankach (przerwa dłuższa niż `episode_gap_s` = 600 s zaczyna nowy epizod). Dla każdego zdarzenia liczy czas przyjazdu i odjazdu, niepewność czasu (odstęp do sąsiednich raportów pojazdu), dopasowuje rozkład z właściwej wersji GTFS, wyznacza datę obsługi i opóźnienia przyjazdu i odjazdu. Flagi `arr_ok` i `dep_ok` oznaczają niepewność do `unc_ok_s` = 30 s, `arr_ok` dodatkowo wyklucza pierwszy przystanek kursu.
 
-Przetwarzanie przyrostowe (decyzja 8 w `docs/PLAN_REALIZACJI.md`):
+Przetwarzanie przyrostowe:
 
 - Dzień obsługi D jest liczony z partycji UTC D-1, D, D+1 (lokalna doba zaczyna się o 22:00/23:00 UTC poprzedniego dnia, kursy nocne kończą się po północy). Zachowywane są tylko zdarzenia z `service_date == D`.
 - Odcisk wejść dnia w `manifest.json`: nazwy i rozmiary plików `part-*` z okna, wersja GTFS będąca właścicielem kalendarza dla D-1..D+1, progi z sekcji `events` configu, `PIPELINE_VERSION` (stała w `pipeline.py`, podbijana przy zmianie logiki). Przeliczane są tylko dni ze zmienionym odciskiem albo brakującym plikiem.
