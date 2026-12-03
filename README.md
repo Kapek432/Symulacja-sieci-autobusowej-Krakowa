@@ -53,6 +53,10 @@ mkdir -p build
 tectonic --outdir build main.tex
 ```
 
+### Prezentacja końcowa
+
+[Slajdy PDF](docs/prezentacja/main.pdf) przedstawiają model, analizę propozycji mieszkańców i miasta, pomysł linii AGH - Arena oraz eksperymenty dotyczące zakłóceń, rezerwy i rozkładu. [Źródło, kompilacja i przebieg wystąpienia](docs/prezentacja/README.md)
+
 ## Dostęp do archiwum danych
 
 Otwórz [folder projektu na Dysku Google](https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link). Jeśli pojawi się informacja o braku dostępu, zaloguj się na konto Google i wybierz **Poproś o dostęp**, a następnie wyślij prośbę. Dostęp zatwierdza właściciel folderu.
@@ -125,6 +129,7 @@ Porównanie GPS z DES na 179 i w całym mieście, pokaz zakłócenia oraz sceny 
 ├── docs/
 │   ├── data/                 # źródła danych i instrukcje przygotowania
 │   ├── model/                # model, kalibracja i uruchamianie eksperymentów
+│   ├── prezentacja/          # slajdy, źródła LaTeX i przebieg wystąpienia
 │   ├── raport/               # źródła LaTeX i sprawozdanie PDF
 │   ├── results/              # wyniki, metody i wnioski
 │   └── unity/                # instrukcje scen i eksportów

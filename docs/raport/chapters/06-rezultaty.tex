@@ -193,19 +193,17 @@ Jeśli potrzeba skierowania rezerwy na kilka linii pojawia się tylko po włącz
 Gdy w szczycie pojawia się utrudnienie, dyspozytor musi ustalić, które późniejsze odjazdy mogą ucierpieć i jak długo opóźnienie wywołane zdarzeniem może być widoczne. Porównanie miejsc i siły spowolnienia pozwala ocenić, gdzie warto wcześniej przygotować plan reakcji i które kursy objąć monitoringiem po zdarzeniu.
 
 Od tego miejsca przedstawiamy wyniki zmian wprowadzanych w symulacji po zamrożeniu modelu. Ocena dokładności porównywała przyjazdy z GPS. W eksperymentach scenariuszowych zestawiamy przebiegi z symulacją kontrolną, aby oszacować skutek zakłócenia lub zmiany oferty w modelu.
-\subsection{Liczba pośrednio opóźnionych kursów i czas utrzymywania się skutków}
-W każdym wariancie dodawaliśmy 2, 5 albo 10 min do obliczanego czasu jazdy na jednym odcinku. Zmiana obejmowała tylko kursy z planowym odjazdem z początku tego odcinka między 16:30 a 17:00. Te kursy były bezpośrednio narażone na spowolnienie. Skutek pośredni mógł wystąpić w dalszych kursach tego samego autobusu, które przejmowały opóźnienie wyłącznie przez obieg.
+\subsection{Które kursy się opóźniły i jak długo utrzymywał się skutek?}
+Po dodaniu 5 min jazdy z Ronda Grunwaldzkiego do Konopnickiej opóźniły się wszystkie kursy z planowym odjazdem z początku odcinka między 16:30 a 17:00. Były to 24 kursy w każdej z sześciu dób roboczych i 16 w każdej z czterech dób weekendowych, co daje średnio 20,8 kursu na dobę. Na odcinku od Placu Inwalidów do AGH / UR liczby były takie same.
 
-Przerwa między kursami może pochłonąć część lub całość opóźnienia. Jeśli autobus kończy kurs 10 min po czasie, a z 15 min planowanej przerwy potrzebuje 5 min na obrót, nadal może rozpocząć następny kurs punktualnie. Gdy zapas jest krótszy, część opóźnienia może przejść na następny kurs.
-
-W obu grupach liczyliśmy kurs, jeśli na co najmniej jednym przystanku autobus przyjechał o minutę lub więcej później niż w odpowiadającej mu symulacji bez utrudnienia. Łącznie wykonaliśmy 5\,400 porównań w 10 dobach.
+Różnicę widać, gdy te autobusy ruszają w kolejne kursy. Przy Rondzie Grunwaldzkim średnia liczba dalszych opóźnionych kursów wyniosła 12,4, a przy Placu Inwalidów 5,4. W obu grupach liczyliśmy kursy z co najmniej jednym przyjazdem o minutę lub więcej późniejszym niż w symulacji bez utrudnienia (sekcja~\ref{sec:metoda-zaklocenia}). Zasięg utrudnienia zależy także od dalszych zadań autobusów i długości przerw między ich kursami.
 
 \begin{table}[H]
 \centering\small
-\caption{Średnia liczba kursów opóźnionych bezpośrednio i pośrednio na przebieg po dodaniu 5 min jazdy na wybranym odcinku.}
-\begin{tabular}{lrr}
+\caption{Średnia liczba opóźnionych kursów w jednej dobie po dodaniu 5 min jazdy na wybranym odcinku. Każdy odcinek badaliśmy osobno, w 30 próbach na każdą z 10 dób.}
+\begin{tabular}{lcc}
 \toprule
-Odcinek & Bezpośrednio & Pośrednio \\
+Odcinek (od - do) & \shortstack{Kursy objęte\\spowolnieniem} & \shortstack{Dalsze kursy tych\\samych autobusów} \\
 \midrule
 Muzeum Narodowe - Jubilat & 29,4 & 13,9 \\
 Rondo Grunwaldzkie - Konopnickiej & 20,8 & 12,4 \\
@@ -217,14 +215,12 @@ Nowy Kleparz - Radio Kraków & 15,4 & 3,0 \\
 \end{tabular}
 \end{table}
 
-Na odcinkach Rondo Grunwaldzkie - Konopnickiej i Plac Inwalidów - AGH / UR zakłócenie objęło bezpośrednio średnio po 20,8 kursu na przebieg. Średnia liczba dalszych opóźnionych kursów wyniosła odpowiednio 12,4 i 5,4. Na zasięg opóźnienia wpływa także to, które kursy pojazd obsługuje później.
-
 \subsection{Wrażliwość na wielkość zakłócenia i dobę obsługi}
-Przy 5 min najwięcej dalszych kursów opóźnia odcinek Muzeum Narodowe - Jubilat (średnio 13,9 kursu na przebieg), a przy 10 min odcinek Rondo Grunwaldzkie - Konopnickiej (21,1). Jeżeli opóźnienie utrzymuje się do końca obiegu, jego dalszego przebiegu nie możemy wyznaczyć. Przedziały otrzymaliśmy przez losowanie całych dób objętych eksperymentem.
+Poza spowolnieniem o 5 min sprawdziliśmy też warianty z dodatkową jazdą o 2 i 10 min. We wszystkich wariantach wykonaliśmy łącznie 5\,400 porównań z symulacją bez utrudnienia. Wykres pokazuje, ile dalszych kursów przejęło opóźnienie w każdej lokalizacji. Przedziały otrzymaliśmy przez wielokrotne losowanie całych dób eksperymentu.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/disruptions-dose.png}
-\caption{Liczba dalszych opóźnionych kursów przy trzech dawkach; szare linie oznaczają doby, a pas opisowy bootstrap dni.}
+\caption{Liczba dalszych kursów tych samych autobusów, które przejęły opóźnienie przy wydłużeniu jazdy o 2, 5 lub 10 min. Szare linie pokazują średnie dla poszczególnych dób, niebieska linia średnią ze wszystkich dób, a pas wokół niej przedział 95\% z losowania dób.}
 \end{figure}
 
 Przy spowolnieniu o 5 min w pierwszej kolejności należałoby prześledzić dalsze kursy autobusów z odcinka Muzeum Narodowe - Jubilat. Tam zakłócenie dotknęło średnio 13,9 dalszego kursu, a ostatni przyjazd opóźniony przez zdarzenie o co najmniej minutę wypadał w symulacji średnio około 19:54, niemal trzy godziny po końcu okna zakłócenia. Wśród badanych odcinków dla utrudnienia o 10 min największy zasięg miał odcinek Rondo Grunwaldzkie - Konopnickiej (21,1 dalszego kursu na przebieg).

@@ -164,13 +164,18 @@ W zależności od przypadku można przełączyć relację, częstotliwość, bad
 Po zakończeniu kalibracji i wyboru modelu zmieniamy warunki symulacji, na przykład czas jazdy na odcinku lub ofertę przewozową. Parametry zachowujemy zgodnie z zamrożoną konfiguracją, a efekt mierzymy względem symulacji kontrolnej. Scenariusze uruchamiamy na zwykłych dobach TEST z wymaganym rozkładem. Dla proponowanych linii sprawdzamy wyniki przy przeniesieniu wcześniej dopasowanych parametrów.
 
 \subsection{Zakłócenia i przebiegi kontrolne}
-Spowolnienie na jednym odcinku może opóźnić także późniejsze kursy tego samego autobusu. W symulacji mierzyliśmy liczbę takich kursów i czas utrzymywania się skutków.
+\label{sec:metoda-zaklocenia}
+Symulacja miała pomóc ocenić, ile dalszych kursów może się opóźnić po utrudnieniu i jak długo dyspozytor powinien śledzić odjazdy tych autobusów.
 
-Na podstawie rozkładu z 6 listopada 2026 r. wybraliśmy sześć odcinków, każdy w jednym kierunku. Szukaliśmy miejsc, w których między 16:30 a 17:00 były zaplanowane przejazdy co najmniej dwóch linii. Pierwszeństwo miały odcinki z największą liczbą zaplanowanych przejazdów. Środki wybranych odcinków musiały być oddalone od siebie o co najmniej 750 m. Tych samych sześciu miejsc użyliśmy w eksperymentach na dobach TEST.
+Z rozkładu na 6 listopada 2026 r. wybraliśmy sześć odcinków, każdy w jednym kierunku. Pierwszeństwo miały miejsca z największą liczbą przejazdów między 16:30 a 17:00. W tym oknie odcinek musiały obsługiwać co najmniej dwie linie, a środki odcinków dzieliło co najmniej 750 m.
 
-W jednej symulacji utrudnienie dotyczyło jednego odcinka. Dodawaliśmy 2, 5 lub 10 minut do obliczanego przez model czasu przejazdu. Zmiana obejmowała kurs, jeśli według rozkładu miał odjechać z pierwszego przystanku tego odcinka między 16:30 a 17:00. Użyliśmy pełnego DES z minimalnym czasem przejazdu odcinka równym 1 s i parametrem sprzężenia $\gamma=0$.
+W każdej próbie wydłużaliśmy jazdę na jednym odcinku o 2, 5 lub 10 min. Dotyczyło to kursów z planowym odjazdem z jego pierwszego przystanku od 16:30 do chwili przed 17:00. Użyliśmy pełnego DES z minimalnym czasem przejazdu odcinka równym 1 s i parametrem sprzężenia $\gamma=0$.
 
-Dla każdego odcinka, każdej wartości wydłużenia przejazdu i każdej doby wykonaliśmy 30 porównań z symulacją bez utrudnienia. W obu przebiegach z danej pary używaliśmy tego samego rozkładu, obiegów i losowań. Kurs uznawaliśmy za dotknięty zakłóceniem, jeśli na którymkolwiek przystanku przyjechał co najmniej minutę później niż w przebiegu bez utrudnienia. Osobno liczyliśmy kursy objęte utrudnieniem na odcinku oraz dalsze kursy, które przejęły opóźnienie od wcześniejszych kursów tego samego autobusu.
+Dla każdego odcinka, wariantu i doby TEST wykonaliśmy 30 porównań z symulacją bez utrudnienia, zachowując rozkład, obiegi pojazdów i losowania. Kurs liczyliśmy raz, jeśli przynajmniej jeden przyjazd nastąpił co najmniej minutę później niż bez utrudnienia. Opóźnione kursy podzieliliśmy na dwie grupy.
+\begin{itemize}
+  \item \textbf{Kursy objęte spowolnieniem.} To kursy, którym wydłużyliśmy jazdę na wybranym odcinku. Przykładowo kurs z planowym odjazdem z Muzeum Narodowego o 16:45 w stronę Jubilatu otrzymałby dodatkowe 5 min na tym odcinku.
+  \item \textbf{Dalsze kursy tych samych autobusów.} To kursy spoza pierwszej grupy, które przejęły opóźnienie od wcześniejszych kursów. Jeśli przerwa wystarczyła na nadrobienie opóźnienia, autobus mógł rozpocząć następny kurs o tej samej porze co w symulacji bez utrudnienia.
+\end{itemize}
 
 \subsection{Rankingi podatności odcinków}
 Czy z samego rozkładu można przewidzieć, na których odcinkach utrudnienie opóźni najwięcej dalszych kursów? Aby na to odpowiedzieć, zestawiliśmy dwa rankingi oparte na rozkładzie z wynikami symulacji.
