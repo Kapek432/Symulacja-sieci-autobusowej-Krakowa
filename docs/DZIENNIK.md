@@ -31,6 +31,103 @@ Zasady:
 
 ---
 
+## 2026-12-03 - mapa trasy linii 301
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj prezentację końcową i konspekt.
+
+Zrobione:
+- Dodano slajd z trasą między Nowym Kleparzem a dworcem w Niepołomicach. Zaktualizowano konspekt i numerację następnych slajdów.
+
+Decyzje:
+- Najpierw omawiamy wyniki korekty rozkładu, a na następnym slajdzie pokazujemy trasę i pętlę, z której zaczynały się badane odjazdy z Niepołomic.
+
+Sprawdzone:
+- Przebiegi w obu kierunkach z archiwalnego rozkładu GTFS i układ slajdu w PDF-ie.
+
+Otwarte / dalej:
+- Próba prezentacji z pomiarem czasu.
+
+## 2026-12-03 - konspekt wystąpienia
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj prezentację końcową i konspekt.
+
+Zrobione:
+- Rozpisano konspekt wszystkich 19 slajdów w formie haseł z dopowiedzeniami, w tym rozwinięcia skrótów i objaśnienia najważniejszych liczb.
+
+Decyzje:
+- Konspekt pozostaje w instrukcji prezentacji. Czasy przy slajdach dotyczą krótkiej wypowiedzi, a szczegóły liczb przydają się przy pytaniach.
+
+Sprawdzone:
+- Numerację, kolejność i wartości w konspekcie zestawiono z aktualnym PDF-em prezentacji i opisami eksperymentów.
+
+Otwarte / dalej:
+- Próba prezentacji z pomiarem czasu.
+
+## 2026-12-03 - opis eksperymentu ze spowolnieniem
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj prezentację końcową i konspekt.
+
+Zrobione:
+- Na slajdzie porównano liczbę opóźnionych kursów objętych spowolnieniem i dalszych kursów tych samych autobusów dla wszystkich sześciu odcinków.
+- W sprawozdaniu doprecyzowano zasady eksperymentu i wyjaśniono na przykładzie Ronda Grunwaldzkiego i Placu Inwalidów, skąd bierze się średnia 20,8 oraz czego dotyczą wyniki 12,4 i 5,4.
+
+Decyzje:
+- Każdy odcinek pokazano na dwóch wspólnych skalach, żeby porównać obie grupy kursów i powiązać je z tym samym miejscem utrudnienia.
+
+Sprawdzone:
+- Definicje grup w symulacji, wyniki dobowe i zbiorcze oraz kompilacja i układ obu PDF-ów.
+
+Otwarte / dalej:
+- Próba prezentacji z pomiarem czasu.
+
+## 2026-12-03 - zdjęcia w prezentacji
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj prezentację końcową i konspekt.
+
+Zrobione:
+- Libertów, Górka Narodowa i Kraków Płaszów mają osobne slajdy z opisem i ze zdjęciem oraz mapą. Zaktualizowano konspekt.
+- Porównanie błędu względem GPS przeniesiono przed propozycje zmian w sieci.
+- Na slajdzie o zakłóceniach pokazano sześć odcinków z kierunkami przejazdu i wynikami dla dodatkowych 5 min jazdy.
+- Wprowadzenia do przypadków zaczynają się od źródła propozycji i problemu transportowego. Opisy położenia umieszczono przy mapach.
+- Zdjęcie Zakopianki z 2007 r. zastąpiono zdjęciem GDDKiA z czerwca 2026 r. Punkt na mapie odpowiada pozycji zapisanej w metadanych zdjęcia.
+
+Decyzje:
+- Każdy przypadek zaczyna się od opisu sytuacji i badanych wariantów. Następny slajd pokazuje miejsce, a kolejny wynik. Pod zdjęciami podano autorstwo i licencję.
+- Wszystkie mapy mają wspólny zasięg, który obejmuje większą część Krakowa oraz Libertów. Wyróżniono rejon zdjęcia Zakopianki, pętlę Górka Narodowa i stację Kraków Płaszów. Podkład pochodzi z wycinka OpenStreetMap używanego w projekcie.
+- Po opisie działania modelu pokazano jego dokładność, aby odbiorcy mogli ocenić wyniki scenariuszy w tym kontekście.
+
+Sprawdzone:
+- Kompilacja prezentacji, układ nowych slajdów, odsyłacze oraz publiczny manifest.
+
+Otwarte / dalej:
+- Próba prezentacji z pomiarem czasu.
+
+## 2026-12-02 - prezentacja końcowa
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) dodaj prezentację końcową i konspekt.
+
+Zrobione:
+- Przygotowano 12 slajdów głównych i dwa do dyskusji w LaTeX-u, PDF oraz przebieg wystąpienia z pytaniami do dyskusji.
+
+Decyzje:
+- Po wprowadzeniu do modelu pokazano trzy sprawy z dokumentów mieszkańców i miasta, propozycję zespołu dla AGH - Arena i trzy eksperymenty dotyczące działania sieci. Szczegóły oceny GPS i pokaz narzędzi przeniesiono na slajdy do dyskusji.
+
+Sprawdzone:
+- Kompilacja Tectonic, skład wszystkich slajdów oraz zgodność przytoczonych wyników z publikacjami.
+
+Otwarte / dalej:
+- Próba zespołowa z pomiarem czasu i sprawdzenie pokazu na sprzęcie używanym podczas prezentacji.
+
 ## 2026-12-01 - odwołania między protokołami
 
 **Kto:** Kacper Lipiec
