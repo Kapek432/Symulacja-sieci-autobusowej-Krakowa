@@ -59,7 +59,7 @@ tectonic --outdir build main.tex
 
 ## Dostęp do archiwum danych
 
-Otwórz [folder projektu na Dysku Google](https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link). Jeśli pojawi się informacja o braku dostępu, zaloguj się na konto Google i wybierz **Poproś o dostęp**, a następnie wyślij prośbę. Dostęp zatwierdza właściciel folderu.
+W [folderze projektu na Dysku Google](https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link) znajdują się archiwum danych i nagranie pokazujące działanie scen Unity. Aby uzyskać dostęp, zaloguj się na konto Google i wybierz **Poproś o dostęp**. Prośbę zatwierdza właściciel folderu.
 
 ### Przygotowanie obserwacji i symulacja linii 179
 
