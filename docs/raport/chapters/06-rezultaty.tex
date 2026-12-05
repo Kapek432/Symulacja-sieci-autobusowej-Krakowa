@@ -5,7 +5,7 @@ Dane GPS pokazują, jak często po krótszej lub dłuższej przerwie na pętli a
 Układając rozkład, organizator musi zdecydować, ile czasu zostawić autobusowi na pętli przed następnym kursem. Krótka przerwa pozwala lepiej wykorzystać pojazd, ale może sprawić, że spóźni się także następny odjazd. Dane GPS pomagają wskazać obiegi, w których warto rozważyć zmianę długości przerw.
 
 \subsection{Zależność od zapasu na pętli}
-Po kontroli chronologii (sekcja~\ref{sec:kontrola-chronologii-gps}) oceniliśmy, jak często autobus ponownie ruszał z opóźnieniem po przyjeździe spóźnionym o co najmniej 10 min. Odsetek następnych odjazdów spóźnionych o co najmniej 2 min wyniósł 97,7\% przy przerwie 5--10 min (531 par), 44,6\% przy przerwie 10--15 min (1\,539 par) oraz 11,5\% przy przerwie co najmniej 15 min (5\,331 par). Dłuższym przerwom towarzyszyły rzadsze późne odjazdy. Na odsetki wpływa także skład linii i pór dnia.
+Po kontroli chronologii (sekcja~\ref{sec:kontrola-chronologii-gps}) oceniliśmy, jak często autobus ponownie ruszał z opóźnieniem po przyjeździe spóźnionym o co najmniej 10 min. Przy planowanej przerwie krótszej niż 5 min kolejny odjazd spóźnił się o co najmniej 2 min we wszystkich 70 parach. Przy przerwie od 5 do poniżej 10 min było to 97,7\% (531 par), przy przerwie od 10 do poniżej 15 min 44,6\% (1\,539 par), a przy przerwie co najmniej 15 min 11,5\% (5\,331 par). Dłuższym przerwom towarzyszyły rzadsze późne odjazdy. Na odsetki wpływa także skład linii i pór dnia.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/gps-propagation-test.png}
@@ -14,7 +14,7 @@ Po kontroli chronologii (sekcja~\ref{sec:kontrola-chronologii-gps}) oceniliśmy,
 \end{figure}
 
 \subsection{Sprawdzenie wyniku bez linii 704}
-W danych kalibracyjnych wiele najkrótszych przerw między kursami dotyczyło linii 704. Żeby ocenić, jak mocno ta linia wpływa na wynik, powtórzyliśmy obliczenie bez par, w których co najmniej jeden kurs należał do 704. Gdy zarówno planowa przerwa, jak i wcześniejsze spóźnienie były krótsze niż 5 min, odsetek odjazdów spóźnionych o co najmniej 2 min spadł z 49,2\% (2\,822 par) do 37,5\% (1\,979 par).
+W danych kalibracyjnych wiele najkrótszych przerw między kursami dotyczyło linii 704. Wynik na TEST przeliczyliśmy po wyłączeniu par, w których co najmniej jeden kurs należał do 704. Gdy zarówno planowa przerwa, jak i wcześniejsze spóźnienie były krótsze niż 5 min, odsetek odjazdów spóźnionych o co najmniej 2 min spadł z 49,2\% (2\,822 par) do 37,5\% (1\,979 par).
 
 Jeśli w danym obiegu autobus regularnie dojeżdża na pętlę co najmniej 10 min po czasie i ma mniej niż 10 min przerwy, od tego obiegu warto zacząć przegląd rozkładu. W badanych parach przy przerwie co najmniej 15 min kolejny odjazd był spóźniony o 2 min lub więcej w około jednej parze na dziewięć. Na tej podstawie 15 min łącznej przerwy można przyjąć jako wariant do sprawdzenia dla obiegów z podobnymi spóźnieniami.
 
@@ -49,7 +49,7 @@ Na tych samych grupach przyjazdów porównaliśmy GPS z trzema wariantami DES. S
 
 \begin{table}[H]
 \centering\small
-\caption{Krótkie odstępy w GPS i DES dla całej sieci oraz średni dobowy RMSE prognozy z dziesięciu powtórzeń na dobę.}
+\caption{Krótkie odstępy w grupach z pełnymi obserwacjami na 61 liniach oraz średni dobowy RMSE dla sieci. Każdą dobową prognozę DES uśredniono z dziesięciu przebiegów.}
 \begin{tabular}{lrrrr}
 \toprule
  & \shortstack{Krótkie\\odstępy [\%]} & \shortstack{Utrzymane na następnym\\przystanku [\%]} & \shortstack{RMSE\\{[s]}} & \shortstack{Ukończone\\przebiegi} \\
@@ -99,7 +99,7 @@ Przy zmianie siatki połączeń organizator może chcieć ocenić linię, dla kt
 
 W tym porównaniu oceniamy, ile daje indywidualne dopasowanie parametrów dla linii, których dane wcześniej odłożyliśmy (sekcja~\ref{sec:dobor-linii-transfer}). Porównanie obejmuje 139\,095 przyjazdów w zwykłym TEST. Średni dobowy RMSE wynosi 250,3 s przy użyciu parametrów dopasowanych na innych liniach, 242,3 s po indywidualnym dopasowaniu i 260,8 s przy przewidywaniu samych godzin z rozkładu.
 
-Indywidualne dopasowanie dało niższy RMSE na czterech z sześciu linii (123, 139, 194 i 494). Średni dobowy RMSE był niższy o 8,0 s. Opisowy przedział 95\% dla różnicy obejmuje wartości od -18,2 do 1,3 s. Przy zmianie zestawu badanych dób różnica może więc zmienić znak.
+Indywidualne dopasowanie dało niższy RMSE na czterech z sześciu linii (123, 139, 194 i 494). Średni dobowy RMSE był niższy o 8,0 s względem transferu. Rozkład dał za to najniższy średni dobowy MAE: 170,8 s wobec 172,0 s po kalibracji lokalnej i 183,8 s po przeniesieniu parametrów. Opisowy przedział 95\% dla różnicy obejmuje wartości od -18,2 do 1,3 s. Przy zmianie zestawu badanych dób różnica może więc zmienić znak.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/spatial-comparison.png}
@@ -176,7 +176,7 @@ Do ustalenia, które odjazdy trzeba monitorować po utrudnieniu, należy zachowa
 \subsection{Porównanie z wariantem bez wspólnych zakłóceń}
 Jeżeli opóźnienia kilku linii rosną razem, pasażer może mieć mniej punktualnych alternatyw na tym samym korytarzu. Sprawdziliśmy, czy model odtwarza siłę tej zależności. Ma to znaczenie przy ocenie, czy dodatkowy autobus powinien obsłużyć jedną linię, czy utrudnienie wymaga szerszej reakcji.
 
-Jeśli dwie linie jadą tym samym odcinkiem w zbliżonym czasie, ich opóźnienia mogą zmieniać się podobnie. Na podstawie CALIB wybraliśmy 390 par linii z wystarczającą liczbą wspólnych przejazdów w 15-minutowych oknach. Aby porównać zmiany ponad to, czego zwykle spodziewamy się na danym odcinku, odjęliśmy typowe przyrosty opóźnienia z CALIB dla danej linii, odcinka i godziny. W zwykłym TEST średnia korelacja wyniosła 0,326 w GPS, 0,753 w pełnym DES i 0,437 w DES bez wspólnych zakłóceń. Średni błąd bezwzględny korelacji względem GPS wyniósł odpowiednio 0,447 i 0,304. Przedział różnicy tych błędów wyniósł od 0,130 do 0,157.
+Jeśli dwie linie jadą tym samym odcinkiem w zbliżonym czasie, ich opóźnienia mogą zmieniać się podobnie. Na podstawie CALIB wybraliśmy 390 par linii z wystarczającą liczbą wspólnych przejazdów w 15-minutowych oknach. Aby porównać zmiany ponad to, czego zwykle spodziewamy się na danym odcinku, odjęliśmy typowe przyrosty opóźnienia z CALIB dla danej linii, odcinka i godziny. W zwykłym TEST średnia korelacja wyniosła 0,326 w GPS, 0,753 w pełnym DES i 0,437 w DES bez wspólnych zakłóceń. Średni błąd bezwzględny korelacji wyniósł 0,447 dla pełnego DES i 0,304 po wyłączeniu wspólnego składnika. Przedział 95\% dla różnicy tych błędów wyniósł od 0,130 do 0,157.
 
 W dodatkowym porównaniu odjęliśmy także średnią dla danego odcinka i doby. Pozwoliło to skupić się na zmianach w kolejnych oknach czasowych na tym samym odcinku. Średnia korelacja wyniosła 0,251 w GPS, 0,727 w pełnym DES i 0,284 w DES bez wspólnych zakłóceń. Na wykresie pokazujemy też wynik ograniczony do par, które dało się ocenić w każdej dobie. Dzięki temu różnice między dobami nie wynikają ze zmiany zestawu par.
 
@@ -187,7 +187,7 @@ W dodatkowym porównaniu odjęliśmy także średnią dla danego odcinka i doby.
 
 Przy ocenie, czy utrudnienie wymaga reakcji na jednej czy na kilku liniach, trzeba uwzględnić, że pełny DES wyolbrzymiał współzmienność opóźnień. Po uwzględnieniu poziomu dla danego odcinka i doby korelacja wyniosła 0,727 w pełnym modelu, 0,251 w GPS i 0,284 w wariancie bez wspólnego składnika.
 
-Jeśli potrzeba skierowania rezerwy na kilka linii pojawia się tylko po włączeniu wspólnego składnika, przed decyzją warto potwierdzić ją danymi o konkretnym utrudnieniu lub powtórzyć porównanie przy słabszej zależności. Zaobserwowana korelacja opisuje podobieństwo zmian opóźnienia w 390 parach linii. Do ustalenia przyczyn byłyby potrzebne dane o zdarzeniach drogowych.
+Jeśli potrzeba skierowania rezerwy na kilka linii pojawia się tylko po włączeniu wspólnego składnika, przed decyzją warto potwierdzić ją danymi o konkretnym utrudnieniu lub powtórzyć porównanie przy słabszej zależności. Korelacje liczyliśmy na dostępnych obserwacjach dla par z listy 390 wybranej na CALIB. W poszczególnych dobach zwykłego TEST do głównego porównania kwalifikowało się od 159 do 343 par. Do ustalenia przyczyn byłyby potrzebne dane o zdarzeniach drogowych.
 
 \section{Eksperyment scenariuszowy: podatność sieci na zakłócenia}
 Gdy w szczycie pojawia się utrudnienie, dyspozytor musi ustalić, które późniejsze odjazdy mogą ucierpieć i jak długo opóźnienie wywołane zdarzeniem może być widoczne. Porównanie miejsc i siły spowolnienia pozwala ocenić, gdzie warto wcześniej przygotować plan reakcji i które kursy objąć monitoringiem po zdarzeniu.
@@ -203,7 +203,7 @@ Różnicę widać, gdy te autobusy ruszają w kolejne kursy. Przy Rondzie Grunwa
 \caption{Średnia liczba opóźnionych kursów w jednej dobie po dodaniu 5 min jazdy na wybranym odcinku. Każdy odcinek badaliśmy osobno, w 30 próbach na każdą z 10 dób.}
 \begin{tabular}{lcc}
 \toprule
-Odcinek (od - do) & \shortstack{Kursy objęte\\spowolnieniem} & \shortstack{Dalsze kursy tych\\samych autobusów} \\
+Odcinek (od - do) & \shortstack{Opóźnione kursy\\objęte spowolnieniem} & \shortstack{Dalsze opóźnione\\kursy} \\
 \midrule
 Muzeum Narodowe - Jubilat & 29,4 & 13,9 \\
 Rondo Grunwaldzkie - Konopnickiej & 20,8 & 12,4 \\
@@ -246,7 +246,7 @@ Przy 2 i 5 min wskaźnik oparty na obiegach dawał ten sam wynik dla wszystkich 
 \subsection{Dodanie zapasu między kursami linii 301}
 Jeśli kolejne kursy często ruszają z opóźnieniem, organizator może rozważyć wydłużenie przerw między nimi. Taki zapas daje autobusowi czas na nadrobienie spóźnienia, ale zajmuje pojazd na dłużej i może przesunąć przyjazdy na później. Sprawdziliśmy, czy ewentualna poprawa punktualności uzasadnia ten koszt na linii 301, która miała najwyższe średnie spóźnienie w uprzednim zestawieniu GPS dla pięciu dni roboczych.
 
-Przed wybranymi kursami planowanymi między 15:00 a 19:00 dodaliśmy 2, 5 lub 8 min przerwy (sekcja~\ref{sec:metoda-zapas-301}). Średnie spóźnienie względem planu wyniosło 110,7 s w pierwotnym rozkładzie, a po wydłużeniu przerw odpowiednio 111,1 s, 111,6 s i 111,8 s. Przy zapasie 5 min spóźnienie względem rozkładu wzrosło średnio o 0,9 s, a autobus przyjeżdżał średnio o 271,8 s później, czyli o około 4 min i 32 s. Zajętość pojazdów, z przerwami między kursami, wzrosła łącznie o 1,5 pojazdogodziny na dobę. Porównanie obejmuje przyjazdy linii 301 z całej doby, od drugiego przystanku każdego kursu.
+Przed wybranymi kursami planowanymi między 15:00 a 19:00 dodaliśmy 2, 5 lub 8 min przerwy (sekcja~\ref{sec:metoda-zapas-301}). Średnie spóźnienie względem planu, przy liczeniu przyjazdów o czasie i przed czasem jako 0 s, wyniosło 110,7 s w pierwotnym rozkładzie, a po wydłużeniu przerw odpowiednio 111,1 s, 111,6 s i 111,8 s. Przy zapasie 5 min spóźnienie względem rozkładu wzrosło średnio o 0,9 s, a autobus przyjeżdżał średnio o 271,8 s później, czyli o około 4 min i 32 s. Zajętość pojazdów, z przerwami między kursami, wzrosła łącznie o 1,5 pojazdogodziny na dobę. Porównanie obejmuje przyjazdy linii 301 z całej doby, od drugiego przystanku każdego kursu.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/buffer-301.png}
@@ -266,9 +266,9 @@ Jeśli priorytetem jest ograniczenie najdłuższej przerwy, w pierwszej kolejno�
 \subsection{Autobus rezerwowy po incydencie}
 Jeśli po utrudnieniu dyspozytor ma do dyspozycji jeden autobus rezerwowy, musi zdecydować, na którą linię go wysłać i kiedy dodatkowy odjazd da największą korzyść. Rezerwa może skrócić wyjątkowo długą przerwę albo poprawić średnie oczekiwanie na pętli. Porównanie reguł i czasów reakcji pomaga opracować sposób użycia autobusu, który odpowiada wybranemu celowi.
 
-Na odcinku Muzeum Narodowe - Jubilat dodaliśmy 5 min jazdy kursom z planowym odjazdem w oknie 16:30--17:00. Przyjęliśmy, że o 17:00 autobus i kierowca są już do dyspozycji na Os. Podwawelskim. Z tego miejsca rezerwa mogła wykonać dodatkowy odjazd na linii 124 do Areny, 300 do lotniska lub 708 do Bronowic Małych. Linię wybieraliśmy według największego przewidywanego opóźnienia lub najdłuższej przewidywanej przerwy między odjazdami. Obie reguły korzystały z informacji dostępnych do chwili decyzji. W 300 symulacjach incydentu oceniliśmy łącznie 2\,700 wariantów decyzji, w tym przebiegi kontrolne.
+Na odcinku Muzeum Narodowe - Jubilat dodaliśmy 5 min jazdy kursom z planowym odjazdem w oknie 16:30--17:00. Przyjęliśmy, że o 17:00 autobus i kierowca są już do dyspozycji na Os. Podwawelskim. Z tego miejsca rezerwa mogła wykonać dodatkowy odjazd na linii 124 do Areny, 300 do lotniska lub 708 do Bronowic Małych. Obie reguły korzystały z informacji dostępnych do chwili decyzji (sekcja~\ref{sec:metoda-rezerwa}). Wykonaliśmy 300 symulacji incydentu. Każdy przebieg posłużył do dziewięciu ocen: dla każdego z trzech czasów reakcji porównaliśmy dwie reguły z tą samą kontrolą bez rezerwy. Łącznie zapisaliśmy 2\,700 ocen.
 
-Dla reguły najdłuższej przerwy odjazd po 2 min skrócił średnie oczekiwanie o 4,4 s względem incydentu bez rezerwy. Najdłuższa część przerwy wokół 17:00 była krótsza o 273,9 s. Po 5 min uzyskaliśmy odpowiednio 5,9 i 206,8 s. Średnie oczekiwanie dotyczy osób przychodzących równomiernie od 17:00 do 18:00, z taką samą wagą dla każdej z trzech linii. Przy dzieleniu przerwy przez dodatkowy autobus liczymy jej dłuższą część. Obie miary dotyczą odjazdów z pętli.
+Dla reguły najdłuższej przerwy odjazd po 2 min skrócił średnie oczekiwanie o 4,4 s względem incydentu bez rezerwy. Najdłuższa część przerwy wokół 17:00 była krótsza o 273,9 s. Po 5 min uzyskaliśmy odpowiednio 5,9 i 206,8 s. Średnie oczekiwanie dotyczy osób przychodzących równomiernie od 17:00 do 18:00, z taką samą wagą dla każdej z trzech linii. Druga miara dotyczy przerwy między regularnymi odjazdami otaczającymi 17:00. Jeśli dodatkowy autobus ją dzieli, bierzemy dłuższą część. Następnie wybieramy największą z tych wartości dla trzech linii.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/final-v1/reserve-bus.png}
@@ -338,7 +338,7 @@ Tabela~\ref{tab:libertow-czasy} pokazuje medianę czasu podróży, razem z czeka
 \label{tab:libertow-czasy}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-Początek & Cel & Rozkład & \shortstack{Dodatkowe\\kursy 235} & \shortstack{Zgrane\\kursy 235} & \shortstack{Nowa\\linia} \\
+Początek & Cel & Baza z DES & \shortstack{Dodatkowe\\kursy 235} & \shortstack{Zgrane\\kursy 235} & \shortstack{Nowa\\linia} \\
 \midrule
 Szkoła & Czerwone Maki & 64,7 & 54,4 & 53,9 & 47,0--48,4 \\
 Czerwone Maki & Szkoła & 65,3 & 50,9 & 50,9 & 47,0--48,0 \\
@@ -379,18 +379,18 @@ Na rys.~\ref{fig:gorka-odjazdy} dodatnia wartość oznacza krótszą podróż ni
 W każdej z sześciu kombinacji krótsza linia skracała dojazd do Parku Wodnego średnio o 3,5--5,5 min, a powrót o 4,9--6,0 min. Wydłużenie do Czyżyn dawało niemal ten sam czas dojazdu do Parku Wodnego. Pasażer jadący do dworca zyskiwał dzięki wydłużeniu dodatkowo średnio 1,2--5,7 min w porównaniu z krótszą linią. W powrocie z dworca zysk wynosił 1,5--4,9 min. W tym kierunku najszybsza podróż była bezpośrednia w 53--67\% prób przy dłuższej linii i w 8--13\% przy krótszej. W piątek wydłużenie również pomagało w obu kierunkach, dając średnio od 0,8 do 2,1 min zysku w zależności od ustawienia rozkładu i parametrów.
 
 \subsection{Wnioski dla organizatora transportu}
-Jeżeli głównym celem jest dojazd do Parku Wodnego, można zacząć od krótszej linii. Potrzebuje dwóch autobusów, których łączny czas pracy z przerwami wynosi ok. 15,4 godziny na dobę. Wydłużenie wymaga trzeciego pojazdu i dodatkowych ok. 7,5 godziny pracy taboru. Korzyść z wydłużenia utrzymała się przy wszystkich sprawdzonych godzinach dla podróży do dworca i z powrotem. Warto porównać ją z przewidywaną liczbą pasażerów na odcinku za Parkiem Wodnym oraz potwierdzić dostępność stanowisk na obu pętlach.
+Jeżeli głównym celem jest dojazd do Parku Wodnego, można zacząć od krótszej linii. Potrzebuje dwóch autobusów, których łączny czas pracy z przerwami wynosi ok. 15,4 godziny na dobę. Wydłużenie wymaga trzeciego pojazdu i dodatkowych ok. 7,5 godziny pracy taboru. Wydłużenie skracało średni czas podróży do dworca i z powrotem we wszystkich sprawdzonych kombinacjach przesunięcia rozkładu i parametrów modelu. Warto porównać ją z przewidywaną liczbą pasażerów na odcinku za Parkiem Wodnym oraz potwierdzić dostępność stanowisk na obu pętlach.
 
 Jeżeli priorytetem jest poprawa konkretnych przesiadek przy Rondzie Barei, można zmienić godziny części odjazdów 128 w ramach obecnych obiegów. Po zmianie pasażer zdążyłby na kurs wybrany z rozkładu w 615 z 620 prób w stronę Górki Narodowej, wobec 600 z 620 w bazie. Średni czas od przyjazdu do osiągalnego odjazdu skrócił się z 16,9 do 15,5 min. Korzyść zależy od dalszej podróży: w weekendowy wieczór średni powrót z dworca skrócił się o nieco ponad minutę, podczas gdy powrót z Parku Wodnego wydłużył się średnio o ok. 20 s.
 
 \section{Dowóz do dworca Kraków Płaszów}
 \label{sec:wyniki-plaszow}
-Przy omawianiu planu dla rejonu ulic Wielickiej i Prokocimskiej na sesji Rady Miasta w styczniu 2026 r. rozważano nową linię autobusową do dworca \cite{plaszow-sesja-2026}. Sprawdziliśmy, jaką korzyść w obecnej sieci daje podjazd pod budynek stacji. Organizator może skierować tam część kursów 143 albo uruchomić osobny dowóz z Kokotowa. W obu wariantach autobus korzysta z istniejącej pętli przy placu Braci Dudzińskich \cite{plaszow-wykaz-przystankow-2026}.
+Przy omawianiu planu dla rejonu ulic Wielickiej i Prokocimskiej na sesji Rady Miasta w styczniu 2026 r. rozważano nową linię autobusową do dworca \cite{plaszow-sesja-2026}. Na podstawie badanej siatki połączeń przygotowaliśmy dwie własne propozycje: podjazd wybranych kursów 143 pod budynek stacji oraz osobny dowóz z Kokotowa. W obu wariantach autobus korzysta z istniejącej pętli przy placu Braci Dudzińskich \cite{plaszow-wykaz-przystankow-2026}.
 
-Porównaliśmy podróże z Kabla, Prokocimia Rynku, Bieżanowa Szkoły i Złocieniowej do Krakowa Głównego i stacji Kraków Lotnisko. W trzy doby od 13 do 15 listopada rozpoczynaliśmy każdą podróż co minutę od 15:00 do 18:59. W bazie uwzględniliśmy dojście lub dojazd do kilku stacji kolejowych, w tym bliższych punktowi startu, oraz tramwaje. Do Krakowa Głównego można było też dojechać bezpośrednio komunikacją miejską. Ocenę oparto na planowych odjazdach i oszacowanych dojściach z OpenStreetMap. Przyjęliśmy marsz 1,25 m/s i 3 min zapasu przed pociągiem. Dla osobnego dowozu porównaliśmy dwie minuty odjazdu, w tym wariant zgrany z odjazdem SKA1 do centrum \cite{plaszow-rozklady-kolejowe-2026}.
+Porównaliśmy podróże z Kabla, Prokocimia Rynku, Bieżanowa Szkoły i Złocieniowej do Krakowa Głównego i stacji Kraków Lotnisko. W trzech dobach od 13 do 15 listopada 2026 r. rozpoczynaliśmy każdą podróż co minutę od 15:00 do 18:59. W bazie uwzględniliśmy dojście lub dojazd do kilku stacji kolejowych, w tym bliższych punktowi startu, oraz tramwaje. Do Krakowa Głównego można było też dojechać bezpośrednio komunikacją miejską. Ocenę oparto na planowych odjazdach i oszacowanych dojściach z OpenStreetMap. Przyjęliśmy marsz 1,25 m/s i 3 min zapasu przed pociągiem. Dla osobnego dowozu porównaliśmy odjazdy o 45. i 55. minucie godziny. Druga oferta była zgrana z odjazdem SKA1 do centrum \cite{plaszow-rozklady-kolejowe-2026}.
 
 \subsection{Czas podróży i długość dojścia}
-Przy głównych założeniach podjazd 143 zachował godzinę dotarcia w każdej z 5760 porównanych podróży. Przy wolniejszym marszu lub większym zapasie na przesiadkę szybsze podróże pojawiały się tylko z Kabla. Osobny dowóz zgrany z pociągami do centrum poprawił czas o co najmniej minutę w 8 z 720 prób z Kabla i 12 z 720 ze Złocieniowej dla każdego z dwóch celów. W tym drugim przypadku można było przyjechać 30 min wcześniej, jeżeli dowóz pozwolił zdążyć na poprzedni pociąg. Średni zysk ze Złocieniowej, po uwzględnieniu wszystkich prób, wyniósł 30 s do każdego z celów.
+Przy głównych założeniach podjazd 143 zachował godzinę dotarcia w każdej z 5\,760 porównanych podróży. Przy wolniejszym marszu lub większym zapasie na przesiadkę szybsze podróże pojawiały się tylko z Kabla. Osobny dowóz zgrany z pociągami do centrum poprawił czas o co najmniej minutę w 8 z 720 prób z Kabla i 12 z 720 ze Złocieniowej dla każdego z dwóch celów. W tym drugim przypadku można było przyjechać 30 min wcześniej, jeżeli dowóz pozwolił zdążyć na poprzedni pociąg. Średni zysk ze Złocieniowej, po uwzględnieniu wszystkich prób, wyniósł 30 s do każdego z celów.
 
 Podjazd dawał krótszy marsz w części podróży przy tej samej godzinie dotarcia. W drodze na lotnisko marsz skrócił się o co najmniej 100 m w 247 z 720 prób z Prokocimia Rynku, 285 z 720 z Bieżanowa Szkoły i 327 z 720 ze Złocieniowej. W osobnym porównaniu dojść do wejść na perony 2 i 3, po pominięciu schodów na mapie, od pętli do peronu było około 310 m bliżej niż od Dworcowej 04. Dostępność wind i rzeczywisty czas takiego przejścia wymagają sprawdzenia na miejscu.
 

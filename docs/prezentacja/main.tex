@@ -40,7 +40,7 @@
 \begin{frame}{Jak zamieniliśmy rozkład i GPS w symulację?}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.47\textwidth}
-\textbf{Rozkład GTFS} mówi, kiedy i gdzie autobus ma jechać oraz jakie kursy wykonuje po kolei.
+\textbf{Rozkład GTFS autobusów MPK} podaje godziny, kolejność przystanków i kursy przypisane każdemu pojazdowi.
 \medskip
 
 Z samodzielnie zebranych \textbf{raportów GPS} odtworzyliśmy czasy przyjazdów i odjazdów.
@@ -89,11 +89,11 @@ Z samodzielnie zebranych \textbf{raportów GPS} odtworzyliśmy czasy przyjazdów
 {\small sprawdzonych przyjazdów}
 \medskip
 
-{\small W tej próbie średni dobowy RMSE pełnego DES był o 21 s niższy niż przy użyciu samego rozkładu.}
+{\small Na TEST najniższy RMSE miał DES z rozciętymi obiegami. Pełny DES uzyskał RMSE o 21 s niższy od rozkładu.}
 \end{column}
 \end{columns}
 
-\takeaway{Pełny DES zachowuje kolejność kursów tego samego autobusu. To pozwala sprawdzać, co się dzieje z dalszymi kursami po utrudnieniu.}
+\takeaway{Na SELECT wybraliśmy pełny DES do eksperymentów. Zachowuje obiegi, więc pozwala śledzić opóźnienia w dalszych kursach tego samego autobusu.}
 \end{frame}
 
 \begin{frame}{Libertów. Jak dojechać do Czerwonych Maków?}

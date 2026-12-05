@@ -18,16 +18,16 @@ Pogrubienia to hasła do szybkiego zerknięcia podczas mówienia. Dopowiedzenia 
 
 ### Slajd 2. Dane i działanie modelu (55 s)
 
-- **Rozkład GTFS** - skrót od *General Transit Feed Specification*. To standard zapisu rozkładów komunikacji. Z niego wiemy, gdzie autobus ma się zatrzymać, w jakiej kolejności, o której ma odjechać i jakie kursy przypisano temu samemu pojazdowi.
+- **Rozkład GTFS** - skrót od *General Transit Feed Specification*. To standard zapisu rozkładów komunikacji. Główna symulacja obejmuje sieć autobusową MPK. Z jej rozkładu wiemy, gdzie autobus ma się zatrzymać, w jakiej kolejności, o której ma odjechać i jakie kursy przypisano temu samemu pojazdowi.
 - **GTFS Realtime i GPS** - sami zbieraliśmy publikowane na bieżąco raporty o pozycjach autobusów. Z kolejnych raportów postoju odtworzyliśmy przybliżone godziny przyjazdów i odjazdów. Dzięki temu mamy obserwacje, z którymi możemy porównać symulację.
 - **DES** - po angielsku *Discrete Event Simulation*, czyli symulacja zdarzeń dyskretnych. Model wyznacza czasy kolejnych przyjazdów i odjazdów. Gdy na pętli zabraknie czasu na nadrobienie spóźnienia, autobus może ruszyć w kolejny kurs z opóźnieniem. Autobusy jadące tym samym odcinkiem mogą też odczuć wspólne spowolnienie.
-- **CALIB, SELECT, TEST** - na 19 dobach dobraliśmy parametry modelu, np. skalę wahań czasu jazdy. Na kolejnych 9 wybraliśmy wariant modelu. Potem ustaliliśmy ostateczną konfigurację, a 10 pozostałych dób posłużyło do oceny i eksperymentów. Zwykła doba oznacza tutaj typowy dzień roboczy lub weekend. Dni związane ze świętami i zmianą czasu oznaczyliśmy osobno.
+- **CALIB, SELECT, TEST** - na 19 dobach dobraliśmy parametry modelu, np. skalę wahań czasu jazdy. Na kolejnych 9 wybraliśmy pełny DES do eksperymentów. Po zamrożeniu tej konfiguracji oceniliśmy dokładność wszystkich wariantów i przeprowadziliśmy eksperymenty na 10 zwykłych dobach TEST. Zwykła doba oznacza tutaj typowy dzień roboczy lub weekend. Dni związane ze świętami i zmianą czasu oznaczyliśmy osobno.
 
 ### Slajd 3. Czy model przybliża czasy przyjazdu? (30 s)
 
 - **Co porównujemy** - dla tego samego kursu i przystanku zestawiamy godzinę przyjazdu odtworzoną z GPS z godziną z rozkładu albo z prognozą modelu. Na 10 dobach mieliśmy około 1,16 mln takich przyjazdów.
 - **RMSE** - *Root Mean Square Error*. To miara błędu w sekundach, w której duże pomyłki ważą więcej. Najpierw liczyliśmy ją osobno dla każdej doby, a potem braliśmy średnią. Im niższa liczba, tym bliżej do obserwacji GPS.
-- **Pełny DES i rozcięte obiegi** - około 257 s błędu dla rozkładu, 236 s dla pełnego DES i 229 s po rozcięciu obiegów. Rozcięcie oznacza, że opóźnienie przestaje przechodzić z końca jednego kursu na początek kolejnego kursu tego samego pojazdu. Oba warianty zachowują wspólne zakłócenia na odcinkach. Do badania dalszych skutków utrudnień potrzebujemy mechanizmu z pełnego DES.
+- **Pełny DES i rozcięte obiegi** - na TEST najniższy RMSE uzyskał DES z rozciętymi obiegami, około 229 s. Dla pełnego DES było to 236 s, a dla rozkładu 257 s. Oba warianty DES zachowują wspólne zakłócenia na odcinkach. Pełny DES pozwala też śledzić, jak opóźnienie przechodzi na kolejne kursy tego samego pojazdu. Dlatego nadaje się do badania dalszych skutków utrudnień.
 
 ### Slajd 4. Libertów i petycja mieszkańców (15 s)
 

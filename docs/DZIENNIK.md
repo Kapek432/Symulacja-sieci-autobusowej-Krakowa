@@ -31,6 +31,25 @@ Zasady:
 
 ---
 
+## 2026-12-05 - sprawdzenie spójności sprawozdania
+
+**Kto:** Kacper Lipiec
+
+**Commity:** (docs) ujednolić raport i prezentację.
+
+Zrobione:
+- Uzupełniono streszczenie o Kraków Płaszów i wynik DES z rozciętymi obiegami. Doprecyzowano podział danych, równania DES, zakres porównań GPS i sposoby liczenia wyników scenariuszy.
+- Ujednolicono slajdy 2 i 3 oraz konspekt z raportem w zakresie sieci MPK, wyboru pełnego DES na SELECT i najniższego RMSE na TEST.
+
+Decyzje:
+- Opis wyboru pełnego DES do scenariuszy oparto na SELECT. Ranking dokładności wszystkich modeli podano dla TEST. Dla studiów nowych połączeń wskazano, kiedy wyniki pochodzą z rozkładów, a kiedy z symulacji.
+
+Sprawdzone:
+- Zestawiono treść raportu z opublikowanymi tabelami wyników i implementacją. Przebudowano PDF i sprawdzono sumy kontrolne plików raportu.
+
+Otwarte / dalej:
+- Końcowy przegląd autorów.
+
 ## 2026-12-03 - mapa trasy linii 301
 
 **Kto:** Kacper Lipiec

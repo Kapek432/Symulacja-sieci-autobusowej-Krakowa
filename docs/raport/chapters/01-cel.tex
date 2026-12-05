@@ -30,15 +30,15 @@ Etap doboru modelu kończy się przed użyciem danych TEST. Od tego miejsca prow
 \end{figure}
 
 \subsection{Zakres projektu}
-Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalibrację, walidację i wizualizację. Symulację zdarzeń dyskretnych oznaczamy dalej skrótem DES, od angielskiego \emph{discrete-event simulation}. Badanie obejmuje pełną sieć autobusową. Sześć wcześniej wybranych linii pokazujemy jako przykłady, a błędy analizujemy także według godziny, kierunku i pozycji przystanku w kursie. Możliwości zmiany oferty porównujemy w czterech studiach przypadku. Badamy dojazd z Miasteczka Studenckiego AGH do TAURON Areny, połączenia przez Libertów, obsługę Parku Wodnego i Czyżyn z Górki Narodowej oraz dowóz do dworca Kraków Płaszów.
+Zakres obejmuje przygotowanie rozkładów GTFS i obserwacji ruchu GTFS-RT, kalibrację, walidację i wizualizację. Symulację zdarzeń dyskretnych oznaczamy dalej skrótem DES, od angielskiego \emph{discrete-event simulation}. Główna ocena obejmuje pełną sieć autobusową MPK. Sześć wcześniej wybranych linii pokazujemy jako przykłady, a błędy analizujemy także według godziny, kierunku i pozycji przystanku w kursie. Możliwości zmiany oferty porównujemy w czterech studiach przypadku. Badamy dojazd z Miasteczka Studenckiego AGH do TAURON Areny, połączenia przez Libertów, obsługę Parku Wodnego i Czyżyn z Górki Narodowej oraz dowóz do dworca Kraków Płaszów.
 
 \subsection{Pytania badawcze}
 \begin{enumerate}
-  \item Ile opóźnienia przechodzi na następny kurs tego samego pojazdu przy różnym zapasie na pętli?
+  \item Jak często następny kurs tego samego autobusu rusza z opóźnieniem przy różnych długościach planowanej przerwy?
   \item Z jaką dokładnością symulacja odtwarza rzeczywiste przyjazdy i rozkład opóźnień w dniach spoza kalibracji?
   \item Co do modelu wnoszą obiegi pojazdów i wspólne zakłócenia na odcinkach?
   \item Jak lokalizacja i wielkość zakłócenia wpływają na liczbę pośrednio opóźnionych kursów i czas utrzymywania się skutków? Czy planowane obiegi pozwalają wskazać podatne odcinki lepiej niż sama liczba przejazdów?
 \end{enumerate}
 
 \section{Oczekiwane rezultaty}
-Rezultatem jest odtwarzalny zestaw danych i konfiguracji, model DES, ocena sześciu wariantów prognozowania oraz scenariusze zakłóceń, zmian rozkładu i dodatkowej oferty. Unity służy do oglądania zapisanych przebiegów. Dokładność symulacji oceniamy, porównując czasy przyjazdu z DES i GPS dla tych samych kursów i tych samych wizyt na przystankach.
+Rezultatem jest odtwarzalny zestaw danych i konfiguracji, model DES, porównanie sześciu wariantów prognozowania oraz analizy zakłóceń, zmian rozkładu i dodatkowej oferty. Unity służy do oglądania zapisanych przebiegów, a panel w przeglądarce do porównywania błędów modeli i wyników eksperymentów.

@@ -1,7 +1,7 @@
 \chapter{DANE PORÓWNAWCZE}
 \section{Źródła i zgodność rozkładu}
 \subsection{Rozkłady GTFS i obserwacje GPS}
-Rozkłady jazdy do badania pobraliśmy z pakietów GTFS. Dane o ruchu autobusów zbieraliśmy samodzielnie w trakcie ich kursowania. Przygotowany przez nas program pobierał komunikaty GTFS-RT z pozycjami pojazdów, publikowane przez ZTP w Krakowie, i zapisywał je w archiwum projektu. Pobrania były zaplanowane co około 5 sekund. Z zapisanych raportów odtworzyliśmy czasy przyjazdów i odjazdów na przystankach.
+Podstawą symulacji całej sieci są rozkłady autobusowe MPK w formacie GTFS. Dane o ruchu zbieraliśmy samodzielnie. Przygotowany przez nas program zapisywał w archiwum komunikaty GTFS-RT z pozycjami autobusów publikowane przez ZTP w Krakowie. Pobrania zaplanowaliśmy co około 5 sekund. Z raportów odtworzyliśmy czasy przyjazdów i odjazdów. W wybranych studiach podróży korzystaliśmy też z rozkładów Mobilisu, tramwajów lub kolei.
 
 Ruch autobusów odtwarzamy na podstawie czasu pomiaru podanego w raporcie pojazdu.
 
@@ -29,7 +29,7 @@ Zwykłe doby testowe obejmują sześć dni roboczych i cztery weekendowe. Po zas
 \label{sec:kontrola-chronologii-gps}
 W zwykłych dobach TEST znaleźliśmy 45\,392 par kolejnych kursów z wiarygodnymi czasami przyjazdu i odjazdu oraz zgodnym identyfikatorem pojazdu. To około 56\% par zaplanowanych z nieujemną przerwą między kursami. W 238 parach odjazd następnego kursu wypadał przed przyjazdem z poprzedniego. W 231 z nich kolejność pozostawała odwrócona po uwzględnieniu niepewności obu czasów. Po odłożeniu wszystkich par z odwróconą kolejnością do analizy pozostało 45\,154 par.
 
-W całym TEST, razem z dniami nietypowymi, wykryliśmy 307 takich odwróceń. Zmiany kursu lub numeru przystanku w raportach mogą wyznaczać pozorne granice postoju. W danych użytych do kalibracji odwrócone czasy wystąpiły w 625 z 91\,122 par. W 596 z nich utrzymały się po uwzględnieniu niepewności obu czasów.
+W całym TEST, razem z dniami nietypowymi, wykryliśmy 307 takich odwróceń. Zmiany kursu lub numeru przystanku w raportach mogą wyznaczać pozorne granice postoju. W 19 zwykłych dobach CALIB odwrócone czasy wystąpiły w 631 z 91\,356 par. W podzbiorze użytym do dopasowania parametrów było to 625 z 91\,122 par, w tym 596 z odwróconą kolejnością także po uwzględnieniu niepewności obu czasów.
 
 \subsection{Porównywanie przyjazdów i łączenie kolejnych kursów}
 Dokładność symulacji oceniamy, porównując czas przyjazdu odtworzony z GPS z czasem przyjazdu w symulacji. Oba czasy muszą dotyczyć tej samej wizyty na przystanku, w tym samym kursie i tej samej dobie obsługi. Kurs odnajdujemy w rozkładzie GTFS po identyfikatorze z raportu GPS. Numer przystanku w kolejności kursu wskazuje, którą wizytę porównać i jaka była jej planowa godzina. Przydaje się to, gdy autobus podczas jednego kursu zatrzymuje się na tym samym przystanku dwa razy.
@@ -37,10 +37,10 @@ Dokładność symulacji oceniamy, porównując czas przyjazdu odtworzony z GPS z
 Gdy badamy przenoszenie opóźnienia, z obiegu w rozkładzie odczytujemy, który kurs autobus miał wykonać jako następny. Zestawiamy jego przyjazd na ostatni przystanek pierwszego kursu z odjazdem z pierwszego przystanku następnego kursu. Taką parę uwzględniamy, gdy identyfikator pojazdu w obu obserwacjach wskazuje ten sam autobus. Ten identyfikator służy też do łączenia raportów tego samego pojazdu podczas odtwarzania postoju.
 
 \section{Podział danych na kalibrację, wybór i ocenę}
-Podział chronologiczny utrwalono przed końcową oceną. CALIB służy dopasowaniu parametrów, SELECT wyborowi wariantu, a TEST jego ocenie. Osobno oznaczamy doby nietypowe. Nie wykorzystujemy pomiarów z ocenianego dnia do inicjalizacji opóźnień ani poprawiania prognozy.
+CALIB służy dopasowaniu parametrów, SELECT wyborowi wariantu, a TEST jego końcowej ocenie. Po zamrożeniu modelu włączyliśmy do TEST pięć kolejnych pełnych dób, od 15 do 19 listopada. Parametry i decyzja z SELECT pozostały wtedy ustalone. Osobno oznaczamy doby nietypowe. Nie wykorzystujemy pomiarów z ocenianego dnia do inicjalizacji opóźnień ani poprawiania prognozy.
 
 \subsection{Doby kalibracji i wyboru modelu}
-CALIB obejmuje 19 zwykłych dób od 5 do 24 października 2026 r. Dobę 23 października pominęliśmy z powodu ponad pięciogodzinnej przerwy w raportowaniu. SELECT obejmuje dziewięć zwykłych dób od 26 do 30 października oraz od 3 do 6 listopada. Do końcowej oceny wybraliśmy pełny DES, ponieważ na danych SELECT miał niższy średni dobowy RMSE niż wariant bez wspólnych zakłóceń. Parametry i wybór utrwalono przed TEST.
+CALIB obejmuje 19 zwykłych dób od 5 do 24 października 2026 r. Dobę 23 października pominęliśmy z powodu ponad pięciogodzinnej przerwy w raportowaniu. SELECT obejmuje dziewięć zwykłych dób od 26 do 30 października oraz od 3 do 6 listopada. Na danych SELECT wybieraliśmy model do symulacji scenariuszy spośród dwóch wariantów DES zachowujących obiegi pojazdów. Pełny DES uzyskał średni dobowy RMSE 293,63 s, a wariant bez wspólnych zakłóceń 295,80 s. Parametry i wybór pełnego DES zapisaliśmy przed oceną na TEST.
 
 W rejestrze osobno oznaczyliśmy dni nietypowe z obu okresów. W okresie CALIB był to 25 października, kiedy zmiana czasu wydłużyła dobę do 25 godzin. W okresie SELECT były to dni od 31 października do 2 listopada, czyli Wszystkich Świętych oraz dzień przed i dzień po.
 

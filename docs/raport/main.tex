@@ -19,11 +19,11 @@
   {\Huge\bfseries Streszczenie\par}
 \end{center}
 \vspace{60pt}
-Opracowaliśmy symulację zdarzeń dyskretnych (DES) dla krakowskiej sieci autobusowej. Wykorzystaliśmy rozkłady GTFS oraz samodzielnie zbierane komunikaty GTFS Realtime. Model odwzorowuje następstwo kursów tego samego pojazdu oraz losowe zakłócenia czasu jazdy. W Unity można odtwarzać pozycje obserwowane i symulowane ze wspólnym zegarem.
+Opracowaliśmy symulację zdarzeń dyskretnych (DES) dla sieci autobusowej MPK w Krakowie. Wykorzystaliśmy rozkłady GTFS oraz samodzielnie zbierane komunikaty GTFS Realtime. Model odwzorowuje następstwo kursów tego samego pojazdu oraz losowe zakłócenia czasu jazdy. W Unity można odtwarzać pozycje obserwowane i symulowane ze wspólnym zegarem.
 
-Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na dziesięciu zwykłych dobach testowych, obejmujących 1\,157\,284 przyjazdów, średni dobowy błąd RMSE wyniósł 235,93 s dla pełnego DES i 257,22 s dla rozkładu. Przedział dla różnicy obejmuje zero, więc wynik zależy od tego, które doby bierzemy pod uwagę. Osobno zbadaliśmy rozkłady opóźnień, ich przenoszenie między kursami, zależności na wspólnych odcinkach i jakość obserwacji.
+Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na dziesięciu zwykłych dobach testowych oceniliśmy 1\,157\,284 przyjazdy. Najniższy średni dobowy RMSE uzyskał DES z rozciętymi obiegami (229,09 s). Dla pełnego DES, wybranego wcześniej do eksperymentów, RMSE wyniósł 235,93 s, a dla rozkładu 257,22 s. Przedział niepewności różnicy między pełnym DES a rozkładem obejmował zero. Osobno zbadaliśmy rozkłady opóźnień, ich przenoszenie między kursami, zależności na wspólnych odcinkach i jakość obserwacji.
 
-Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakłóceń, zmian zapasu w rozkładzie i wykorzystania autobusu rezerwowego. Przeanalizowaliśmy też propozycje nowych linii w trzech rejonach: między Miasteczkiem Studenckim AGH a TAURON Areną, przez Libertów do Czerwonych Maków oraz z Górki Narodowej w stronę Parku Wodnego i Czyżyn. Wyniki opisują skutki tych zmian w modelu. Zakres wniosków ograniczają niepewność momentów rozpoczęcia i zakończenia postojów oraz uproszczony opis postojów na przystankach.
+Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakłóceń, zmian zapasu w rozkładzie i wykorzystania autobusu rezerwowego. W czterech studiach przypadku oceniliśmy zmiany w ofercie autobusowej: połączenie Miasteczka Studenckiego AGH z TAURON Areną, dojazd przez Libertów do Czerwonych Maków, połączenie Górki Narodowej z Parkiem Wodnym i Czyżynami oraz dowóz do dworca Kraków Płaszów. Zależnie od pytania porównywaliśmy podróże na podstawie rozkładów, symulowanych czasów przyjazdów i odjazdów albo obu źródeł. Ocena modelu uwzględnia ograniczenia pomiarów GPS i uproszczony opis postojów na przystankach.
 \clearpage
 \pagenumbering{arabic}
 \pagestyle{ssd}
@@ -44,7 +44,7 @@ Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakł
 \chapter{Odtwarzalność wyników}
 
 \section{Archiwum danych}
-Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy lokalnie poza repozytorium.
+Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy poza repozytorium. Archiwum można uzyskać przez opcję \textit{Poproś o dostęp} w \href{https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link}{folderze projektu na Dysku Google}.
 
 \section{Parametry i ziarna losowania}
 W głównych porównaniach użyliśmy ziaren losowania od 60101 do 60130. Parametry ustaliliśmy przed rozpoczęciem końcowej oceny.
@@ -54,7 +54,7 @@ Dla obserwacji $y$ i $K$ realizacji prognozy $\hat y_k$, przy $\bar y=K^{-1}\sum
 \[
 \frac{1}{K}\sum_{k=1}^{K}(\hat y_k-y)^2=(\bar y-y)^2+\frac{1}{K}\sum_{k=1}^{K}(\hat y_k-\bar y)^2.
 \]
-Po zapisaniu $\hat y_k-y=(\hat y_k-\bar y)+(\bar y-y)$ składnik mieszany znika, ponieważ suma odchyleń od średniej jest zerowa. Błąd średniej prognozy i średni błąd realizacji opisują więc różne wielkości; drugi zawiera dodatkowo zmienność losowań.
+Po zapisaniu $\hat y_k-y=(\hat y_k-\bar y)+(\bar y-y)$ składnik mieszany znika, ponieważ suma odchyleń od średniej jest zerowa. Średni błąd kwadratowy pojedynczych realizacji obejmuje więc zarówno kwadrat błędu średniej prognozy, jak i zmienność realizacji wokół tej średniej.
 
 Przy równomiernym czasie przyjścia pasażera i pełnych odstępach $h_i$ między odjazdami oczekiwanie spełnia
 \[

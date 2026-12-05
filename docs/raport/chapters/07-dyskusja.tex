@@ -6,7 +6,7 @@ Daganzo i Pilachowski \cite{daganzo2009} badali regulację odstępów między au
 
 \section{Dokładność modelu i zakres generalizacji}
 \subsection{Dni robocze, weekendy i późniejsze doby}
-Zwykły TEST obejmuje sześć dni roboczych i cztery weekendowe. RMSE pełnego DES względem rozkładu jest niższy w dni robocze i wyższy w weekendy. Przedział różnicy RMSE z losowania całych dób obejmuje zero. Wnioski dotyczą badanych dni i dostępnych obserwacji.
+Zwykły TEST obejmuje sześć dni roboczych i cztery weekendowe. W porównaniu z czasami przyjazdu z GPS pełny DES uzyskał niższy średni dobowy RMSE od rozkładu w dni robocze i wyższy w weekendy. Przedział różnicy RMSE z losowania całych dób obejmuje zero. Wnioski dotyczą badanych dni i dostępnych obserwacji.
 
 Pełny DES zbyt często odtwarza przyjazdy ponad minutę przed czasem. Średni dobowy 90. percentyl bezwzględnego odchylenia od rozkładu to 441,3 s dla DES i 388,7 s dla GPS. Dla 99. percentyla otrzymujemy odpowiednio 855,9 i 964,5 s.
 
@@ -48,7 +48,7 @@ W prognozie dla pasażera autobus może być już w trasie. Punktem wyjścia by�
 \section{Ograniczenia danych i modelu}
 Obserwacje obejmują około półtora miesiąca jesienią 2026 r. W tym okresie możemy porównać działanie modelu w dni robocze i weekendy. Ocena, czy model zachowuje podobną dokładność w innych porach roku i w kolejnych latach, wymagałaby danych z dłuższego okresu.
 
-Liczby dopasowanych linii i ocenialnych linii oznaczają różne rzeczy: 155 linii ma parametry indywidualne, a 160 ma wspólne wyniki sześciu modeli na zwykłym TEST. Pokrycie nie jest miarą trafności. Prognozy dla linii bez własnych parametrów korzystają z grup. Nie modelujemy liczby pasażerów, zapełnienia, reakcji dyspozytora ani przenoszenia korków na sąsiednie odcinki.
+Liczby dopasowanych linii i ocenialnych linii oznaczają różne rzeczy: 155 linii ma parametry indywidualne, a 160 ma wspólne wyniki sześciu modeli na zwykłym TEST. Pokrycie nie jest miarą trafności. Prognozy dla linii bez własnych parametrów korzystają z grup. Model pomija liczbę pasażerów, zapełnienie pojazdów i przenoszenie korków na sąsiednie odcinki. W eksperymencie z rezerwą reakcję dyspozytora zastępują dwie z góry ustalone reguły.
 
 \section{Interpretacja scenariuszy i ich koszty}
 Nasze porównanie sześciu odcinków pomaga wskazać kursy, które mogą przejąć opóźnienie. Candelieri i współautorzy \cite{candelieri2019} badali dostępność połączeń po wyłączeniu części sieci. Przy ocenie incydentu warto uwzględnić zarówno zagrożone kursy, jak i dostępne trasy alternatywne.

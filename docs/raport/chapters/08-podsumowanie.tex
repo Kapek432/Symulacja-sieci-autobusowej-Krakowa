@@ -1,10 +1,10 @@
 \chapter{PODSUMOWANIE}
 \section{Zrealizowany zakres projektu}
-Przygotowaliśmy archiwum własnych pomiarów GTFS-RT, rekonstrukcję zdarzeń, model DES i odtwarzalne porównania. Oddzieliliśmy CALIB, SELECT i TEST. Zaakceptowaliśmy 155 modeli indywidualnych, porównaliśmy sześć wariantów prognoz na wspólnych przyjazdach oraz przeprowadziliśmy scenariusze z kontrolą i wspólnymi losowaniami. Unity służy do oglądania zapisanych trajektorii.
+Przygotowaliśmy archiwum własnych pomiarów GTFS-RT, rekonstrukcję zdarzeń, model DES i odtwarzalne porównania. Oddzieliliśmy CALIB, SELECT i TEST. Dopasowaliśmy indywidualne parametry dla 155 linii, porównaliśmy sześć wariantów prognoz na wspólnych przyjazdach oraz przeprowadziliśmy scenariusze z kontrolą i wspólnymi losowaniami. Unity służy do oglądania zapisanych trajektorii.
 
 \section{Odpowiedzi na pytania badawcze}
 \subsection{Przenoszenie opóźnienia na kolejny kurs}
-Gdy poprzedni przyjazd był spóźniony o co najmniej 10 min, kolejny odjazd ruszał co najmniej 2 min po czasie w 97,7\% par z przerwą 5--10 min i w 11,5\% par z przerwą co najmniej 15 min. Przegląd rozkładu warto zacząć od obiegów, gdzie duże spóźnienia powtarzają się przy krótkiej przerwie. Dla takich obiegów 15 min łącznej przerwy jest wariantem do sprawdzenia, z uwzględnieniem czasu potrzebnego na obrót.
+Gdy poprzedni przyjazd był spóźniony o co najmniej 10 min, kolejny odjazd ruszał co najmniej 2 min po czasie w 97,7\% par z przerwą od 5 do poniżej 10 min i w 11,5\% par z przerwą co najmniej 15 min. Przegląd rozkładu warto zacząć od obiegów, gdzie duże spóźnienia powtarzają się przy krótkiej przerwie. Dla takich obiegów 15 min łącznej przerwy jest wariantem do sprawdzenia, z uwzględnieniem czasu potrzebnego na obrót.
 
 \subsection{Dokładność DES}
 Na 1\,157\,284 przyjazdach z dziesięciu zwykłych dób najniższe średnie dobowe błędy uzyskał DES z rozciętymi obiegami (RMSE 229,09 s, MAE 145,74 s). Za nim znalazły się DES bez wspólnych zakłóceń (233,14 i 149,56 s) i pełny DES (235,93 i 153,31 s). Wszystkie trzy warianty miały w tej próbie niższy RMSE i MAE od rozkładu (257,22 i 162,39 s). Przedział różnicy RMSE między pełnym DES a rozkładem obejmuje zero, więc przewaga pełnego modelu może zależeć od zestawu ocenianych dób.
@@ -13,26 +13,26 @@ Na 1\,157\,284 przyjazdach z dziesięciu zwykłych dób najniższe średnie dobo
 Pełny DES pozwala prześledzić, jak spóźnienie przechodzi na następny kurs pojazdu. Wspólny składnik zbyt silnie wiązał zmiany opóźnień różnych linii. Oba uproszczone warianty miały niższe błędy przyjazdu w końcowej ocenie.
 
 \subsection{Podatność sieci i zasięg zakłóceń}
-Największy wpływ na dalsze kursy miał odcinek Muzeum Narodowe - Jubilat przy 5 min dodatkowej jazdy oraz Rondo Grunwaldzkie - Konopnickiej przy 10 min. W drugim przypadku ranking oparty na obiegach i przerwach lepiej zgadzał się z wynikami DES.
+Po wydłużeniu jazdy o 5 min najwięcej dalszych kursów przejmowało opóźnienie po przejeździe odcinka Muzeum Narodowe - Jubilat. Przy 10 min pierwsze miejsce zajmował odcinek Rondo Grunwaldzkie - Konopnickiej. Dla spowolnienia o 10 min ranking oparty na obiegach i przerwach lepiej zgadzał się z wynikami DES dla sześciu badanych odcinków.
 
 \section{Wnioski dla organizatora transportu}
 Na linii 301 dodanie przerw przez przesunięcie kolejnych kursów opóźniało przyjazdy i zwiększało zajęcie taboru. W osobnym eksperymencie zachowaliśmy liczbę autobusów i czas ich pracy. Korekta dwóch weekendowych odjazdów z Niepołomic skróciła najdłuższą przerwę o około 5 min, a średnie oczekiwanie o 10 s. W dni robocze najdłuższa przerwa z Niepołomic też się skróciła, a średnie oczekiwanie wzrosło o 21 s.
 
-W badanym incydencie na Os. Podwawelskim odjazd gotowej rezerwy po 2 min na linii 124 skrócił najdłuższą część przerwy wokół 17:00 o około 4 min i 34 s. W najlepszym wariancie średnie oczekiwanie na trzy linie skróciło się o około 6 s. Zysk dotyczył przede wszystkim pojedynczej długiej przerwy. Przy decyzji o stałym dyżurze liczy się również koszt gotowości i liczba korzystających pasażerów.
+Po symulowanym utrudnieniu na odcinku Muzeum Narodowe - Jubilat odjazd gotowej rezerwy z Os. Podwawelskiego po 2 min na linii 124 skrócił najdłuższą część przerwy wokół 17:00 o około 4 min i 34 s. W najlepszym wariancie średnie oczekiwanie na trzy linie skróciło się o około 6 s. Zysk dotyczył przede wszystkim pojedynczej długiej przerwy. Przy decyzji o stałym dyżurze liczy się również koszt gotowości i liczba korzystających pasażerów.
 
 Jeśli celem jest bezpośredni dojazd z Miasteczka AGH do Areny, odpowiada mu nowa linia. Przy odjazdach co 15 min wymaga siedmiu autobusów w szczycie. Jeżeli organizator chce przede wszystkim skrócić oczekiwanie na Placu Inwalidów, dodatkowe kursy 139 i 124 też przynoszą poprawę przy podobnym nakładzie pojazdogodzin.
 
 W Libertowie przy dwóch dodatkowych autobusach nowa linia lepiej skracała dojazd do Czerwonych Maków, a częstsza 235 lepiej skracała podróż spod szkoły do Borku Fałęckiego. Do wyboru oferty potrzebne są dane o tym, ilu mieszkańców podróżuje w każdym z tych kierunków (sekcja~\ref{sec:wyniki-libertow}).
 
-Dla Górki Narodowej wariant do Parku Wodnego z dwoma autobusami dawał zbliżony czas dojazdu do tego celu jak wariant z trzema. Dodatkowy autobus przynosił wyraźniejszy zysk w podróżach do dworca Czyżyny i z powrotem. Przesunięcie części kursów 128 może ułatwić przesiadkę na Rondzie Barei przy obecnej flocie (sekcja~\ref{sec:wyniki-gorka}).
+Z Górki Narodowej do Parku Wodnego krótsza linia z dwoma autobusami dawała podobny czas podróży jak dłuższa z trzema. Wydłużenie pomagało głównie w podróżach do dworca Czyżyny. Korekta odjazdów 128 ułatwiała wybrane przesiadki na Rondzie Barei (sekcja~\ref{sec:wyniki-gorka}).
 
-Wyniki dla Krakowa Płaszowa nie uzasadniają stałego osobnego dowozu w badanej ofercie, jeśli celem jest szybszy dojazd do centrum lub na lotnisko. Dodatkowy autobus był zajęty przez prawie cztery godziny dziennie, a zysk czasowy dotyczył niewielkiej części badanych godzin startu. Podjazd 143 warto dalej ocenić jako sposób na skrócenie dojścia do pociągu, uwzględniając dodatkowe 4 min jazdy osób pozostających w autobusie i krótsze przerwy przed kolejnymi kursami (sekcja~\ref{sec:wyniki-plaszow}).
+Osobny dowóz do dworca Kraków Płaszów skracał podróż w niewielu próbach i zajmował autobus przez prawie cztery godziny na dobę. Podjazd linii 143 może skrócić dojście do pociągu kosztem dodatkowych 4 min jazdy osób jadących dalej (sekcja~\ref{sec:wyniki-plaszow}).
 
 \section{Możliwości dalszego rozwoju}
 \begin{itemize}
-\item Dane z innych pór roku pozwoliłyby sprawdzić, czy dokładność i kolejność modeli utrzymują się w dłuższym okresie.
-\item Dokładniejsze odtworzenie postojów i kalibracja na różnych zestawach dni pomogłyby ocenić stabilność parametrów.
-\item Zestawienie krótkich odstępów z czasem jazdy, postojami i danymi o ruchu pomogłoby ustalić, gdzie i dlaczego autobusy się zbliżają.
+\item Dane z innych pór roku pozwoliłyby porównać dokładność modeli w dłuższym okresie.
+\item Dokładniejsze czasy postojów i powtórzenie kalibracji na różnych próbach pomogłyby ocenić stabilność parametrów.
+\item Czasy jazdy i postojów oraz dane o ruchu pomogłyby ustalić przyczyny zbliżania się autobusów.
 \end{itemize}
 
 \section{Wkład autorów}
