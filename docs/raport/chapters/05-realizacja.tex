@@ -1,16 +1,13 @@
 \chapter{REALIZACJA PRAKTYCZNA}
 \section{Założenia projektowe}
-Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane cechy ruchu. Zestaw statystyk używanych do tego porównania oznaczamy przez $S$. Statystyki odniesienia, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważoną sumę bezwzględnych różnic między statystykami symulacji i obserwacji. Każdą różnicę dzielimy przez skalę danej statystyki. Następnie wybieramy wariant na SELECT i oceniamy modele na TEST. Dla linii odłożonych do walidacji przestrzennej zapisujemy prognozy przed rozpoczęciem ich indywidualnej kalibracji.
-
-\section{Komponenty sprzętowe}
-Obliczenia wykonaliśmy lokalnie na komputerze z 16 GiB pamięci. Po próbnym pomiarze zużycia pamięci uruchomiliśmy końcową kalibrację z dwoma równoległymi zadaniami.
+Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane cechy ruchu. Zestaw statystyk używanych do tego porównania oznaczamy przez $S$. Statystyki odniesienia, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważoną sumę bezwzględnych różnic między statystykami symulacji i obserwacji. Każdą różnicę dzielimy przez skalę danej statystyki.
 
 \section{Oprogramowanie}
 Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji zdarzeń dyskretnych \cite{simpy}, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta.
 
 \section{Szczegóły implementacji}
 \subsection{Kalibracja i zamrożenie modelu}
-Warstwę wspólną dopasowano w dwóch restartach po 256 prób, grupową w dwóch po 96 prób, a każdą lokalną w dwóch po 64 próby. Zaakceptowano modele indywidualne 155 linii. Linie bez własnych parametrów korzystają z warstwy grupowej.
+Warstwę wspólną dopasowano w dwóch restartach po 256 prób, grupową w dwóch po 96 prób, a każdą lokalną w dwóch po 64 próby. Indywidualne parametry dopasowaliśmy dla 155 linii.
 
 Dla każdej linii z indywidualnym dopasowaniem dobieramy osiem parametrów.
 \begin{itemize}
@@ -25,24 +22,19 @@ Dla każdej linii z indywidualnym dopasowaniem dobieramy osiem parametrów.
 \end{itemize}
 Dwa restarty pozwalają sprawdzić, czy osobne uruchomienia optymalizacji dają podobne wyniki.
 
-Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików. Zachowujemy wersję kodu używaną do kalibracji, żeby móc wznowić przerwane obliczenia. Każdy ukończony przebieg zachowuje własny identyfikator.
+Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików.
 
 \subsection{Weryfikacja implementacji}
 Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolejności danych, warunki brzegowe oraz rozdział danych kalibracyjnych i walidacyjnych. Przy $\gamma=0$ sprawdzamy też zgodność wyników szybszej metody obliczeń z wynikami silnika SimPy.
 
 \subsection{Protokół oceny modelu na danych TEST}
-W głównym porównaniu w każdej dobie TEST wykonujemy po 30 realizacji każdego modelu losowego z ziarnami 60101--60130. Prognozą podstawową jest średni czas przyjazdu z tych realizacji. Błędy pojedynczych realizacji i rozkład opóźnień zapisujemy oddzielnie. W każdym modelu liczymy błąd dla tych samych przyjazdów z GPS. Przed porównaniem sprawdzamy, czy każdy model podał czas dla wszystkich przyjazdów w tej próbie.
+W głównym porównaniu w każdej dobie TEST wykonujemy po 30 realizacji każdego modelu losowego z ziarnami 60101--60130. Prognozą podstawową jest średni czas przyjazdu z tych realizacji. Błędy modeli liczymy na wspólnym zestawie przyjazdów z GPS.
 
 Błąd przyjazdu to czas przewidywany pomniejszony o czas odtworzony z GPS, w sekundach. Ujemny średni błąd oznacza, że model przewiduje średnio wcześniejszy przyjazd. Średni błąd bezwzględny (MAE) pokazuje przeciętną wielkość pomyłki bez względu na jej kierunek. Pierwiastek ze średniego błędu kwadratowego (RMSE) silniej uwzględnia duże pomyłki.
 
-Najpierw uśredniamy prognozy każdego przyjazdu, następnie liczymy MAE i RMSE osobno w każdej dobie. W wyniku dla całej sieci nadajemy dobom tę samą wagę, żeby dni z większą liczbą przyjazdów nie zdominowały porównania. W rankingu linii i zestawieniu według godzin każdemu przyjazdowi w danej grupie nadajemy tę samą wagę. Przedziały dla różnic między modelami wyznaczamy, losując całe doby, ponieważ opóźnienia przyjazdów z tego samego dnia mogą być ze sobą związane. Przy każdym losowaniu porównujemy modele na tych samych wylosowanych dobach.
+W porównaniu całej sieci najpierw liczymy MAE i RMSE dla prognoz z każdej doby, a następnie uśredniamy miary, nadając dobom tę samą wagę. W rankingu linii i zestawieniu według godzin każdemu przyjazdowi w danej grupie nadajemy tę samą wagę. Przedziały dla różnic między modelami wyznaczamy, losując całe doby, ponieważ opóźnienia przyjazdów z tego samego dnia mogą być ze sobą związane. Przy każdym losowaniu porównujemy modele na tych samych wylosowanych dobach.
 
 Rozkład odchyleń od rozkładu opisujemy m.in. przez 90. i 99. percentyl wartości bezwzględnych, liczonych dla GPS i każdego wariantu prognozy. Przykładowo 90. percentyl równy 600 s oznacza, że około 90\% przyjazdów odbiegało od rozkładu o najwyżej 10 min. Zestawienie tych wartości pokazuje, czy model odtwarza skalę odchyleń od planu. MAE opisuje zgodność czasów tych samych przyjazdów.
-
-\subsection{Ocena roli obiegów i wspólnych zakłóceń}
-Dokładność prognoz może zależeć od tego, czy model przenosi opóźnienia między kursami tego samego autobusu i uwzględnia wspólne zakłócenia na odcinkach. Wpływ obu mechanizmów oceniamy osobno.
-
-Najpierw porównujemy pełny DES z przebiegiem, w którym każdy kurs rozpoczyna nowy łańcuch. W drugim porównaniu pozostawiamy obiegi i wyłączamy wspólne zakłócenia przypisane do odcinków i okien czasowych. Każdy wariant oceniamy na tych samych obserwacjach GPS z TEST. Modelem odniesienia dla scenariuszy pozostaje pełny DES wybrany na SELECT.
 
 \subsection{Wizualizacja i odtwarzanie przebiegów w Unity}
 Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 listopada 2026 r. oraz pierwszą replikację DES dla tej doby (seed 60101). Scena miasta obejmuje 155 linii, 10\,280 kursów i 573 obiegi.
@@ -89,6 +81,12 @@ Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 
 
 \begin{figure}[H]
 \centering
+\includegraphics[width=0.85\linewidth,trim=290bp 215bp 355bp 135bp,clip]{../images/bus_variants_2026-11-04.png}
+\caption{Modele autobusów używane w Unity. Po lewej autobus przegubowy, po prawej jednoczłonowy.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
 \includegraphics[width=0.95\linewidth]{../figures/unity-demo/zaklocenie.png}
 \caption{Scena zakłócenia na odcinku Muzeum Narodowe - Jubilat. Lista wariantów pozwala przełączyć przebieg kontrolny i przejazd wydłużony o pięć minut.}
 \end{figure}
@@ -109,8 +107,13 @@ Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.90\linewidth]{../figures/unity-demo/msip-panorama.png}
+\caption{Panorama Krakowa i pozycje symulowanych autobusów w Unity. Źródło modelu 3D: MSIP 2023, Urząd Miasta Krakowa.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
 \includegraphics[width=0.90\linewidth]{../figures/unity-demo/msip-muzeum.png}
-\caption{Fotogrametryczny model MSIP Krakowa w Unity. U góry panorama miasta, u dołu zbliżenie na okolice Muzeum Narodowego. Źródło modelu 3D: MSIP 2023, Urząd Miasta Krakowa.}
+\caption{Zbliżenie na okolice Muzeum Narodowego w Unity. Źródło modelu 3D: MSIP 2023, Urząd Miasta Krakowa.}
 \end{figure}
 
 Nagranie pokazuje działanie scen Unity oraz zmianę widoków i wariantów odtwarzania. Plik jest dostępny w \href{https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link}{folderze projektu na Dysku Google}, razem z archiwum danych. Aby uzyskać dostęp, należy wybrać opcję \textit{Poproś o dostęp}.
@@ -119,9 +122,7 @@ Nagranie pokazuje działanie scen Unity oraz zmianę widoków i wariantów odtwa
 \label{sec:panel-walidacji}
 Panel pozwala sprawdzić, na których liniach i w jakich dobach modele odtwarzają przyjazdy z GPS dokładniej niż sam rozkład.
 
-Filtry linii, rodzaju dnia i doby obsługi zawężają tabelę porównującą sześć wariantów. Tabela pokazuje średni błąd bezwzględny (MAE), błąd silniej uwzględniający duże pomyłki (RMSE) i różnicę RMSE względem rozkładu. Ujemna różnica oznacza mniejszy błąd modelu. Na wykresie można zmieniać miarę, ukrywać wybrane serie i odczytywać wartości dla kolejnych dób. Wybrana doba pozostaje wyróżniona na wykresie na tle pozostałych dni z grupy.
-
-Panel korzysta z opublikowanych wyników zamrożonego zbioru TEST. Dla całej sieci uśredniamy błędy dobowe z równą wagą dób. Dla wybranej linii każdy oceniony przyjazd ma taką samą wagę. Liczba przyjazdów GPS i dób z obserwacjami wskazuje, na jakiej próbie oparto porównanie. Na rys.~\ref{fig:panel-porownanie} DES z rozciętymi obiegami ma RMSE o 28,13 s niższy od rozkładu. Na wykresie można sprawdzić, jak ta różnica zmienia się między dobami.
+Wyniki można filtrować według linii, rodzaju dnia i doby obsługi. Obok tabeli z MAE, RMSE i różnicą RMSE względem rozkładu panel pokazuje liczbę przyjazdów GPS i liczbę dób z obserwacjami. Na wykresie można przełączać miarę, ukrywać serie i odczytywać wartości po wskazaniu punktu. Wybrana doba pozostaje wyróżniona na tle pozostałych dni z grupy (rys.~\ref{fig:panel-porownanie}).
 
 \begin{figure}[H]
 \centering
@@ -142,9 +143,9 @@ Po wybraniu linii pod wynikami pojawia się mapa trasy z rozkładu GTFS (rys.~\r
 Panel uruchamia się lokalnie w przeglądarce. Po instalacji zależności do korzystania z widoku wystarczą dane opublikowane w repozytorium. Polecenia i wymagania opisano w \href{https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa/blob/main/apps/panel-walidacji/README.md}{instrukcji uruchomienia panelu}.
 
 \subsection{Zakładka Eksperymenty}
-Zakładka przedstawia siedem przypadków. Trzy dotyczą nowych linii do Areny, przez Libertów i z Górki Narodowej. Studium Krakowa Płaszowa porównuje osobny dowóz z podjazdem wybranych kursów 143. Pozostałe przypadki pokazują korekty rozkładu 301, skutki zakłócenia na odcinku oraz użycie autobusu rezerwowego. Każdy przypadek podaje źródło pomysłu, pytanie organizatora, porównane warianty i wniosek. Przy Górce Narodowej, Libertowie i Płaszowie dodano odnośniki do dokumentów miejskich. Połączenie AGH z Areną opisano jako pomysł zespołu. Zakres danych i założenia porównania opisano w sekcji „Metoda”.
+Zakładka przedstawia siedem przypadków. Każdy podaje źródło pomysłu, pytanie organizatora, porównane warianty i wniosek. Do spraw zgłaszanych lub omawianych przez miasto dołączono odnośniki do dokumentów. Sekcja „Metoda” opisuje zakres użytych danych i założenia porównania.
 
-W zależności od przypadku można przełączyć relację, częstotliwość, badaną korektę, czas dodatkowej jazdy lub czas reakcji rezerwy. W studium Górki Narodowej mapa pozostaje punktem odniesienia przy wyborze relacji (rys.~\ref{fig:panel-eksperyment-gorka}). Na linii 301 można porównać odstępy w bazie i po korekcie oraz odczytać zmianę oczekiwania i koszt w godzinach pracy floty (rys.~\ref{fig:panel-eksperyment-301}). Każdy przypadek ma własny adres. Wyniki i ilustracje pochodzą z plików zapisanych w repozytorium.
+W zależności od przypadku można przełączyć relację, częstotliwość, badaną korektę, czas dodatkowej jazdy lub czas reakcji rezerwy. W studium Górki Narodowej mapa pozostaje punktem odniesienia przy wyborze relacji (rys.~\ref{fig:panel-eksperyment-gorka}). Na linii 301 można porównać odstępy w bazie i po korekcie oraz odczytać zmianę oczekiwania i koszt w godzinach pracy floty (rys.~\ref{fig:panel-eksperyment-301}).
 
 \begin{figure}[H]
 \centering
@@ -161,7 +162,7 @@ W zależności od przypadku można przełączyć relację, częstotliwość, bad
 \end{figure}
 
 \section{Eksperymenty scenariuszowe na zamrożonym modelu}
-Po zakończeniu kalibracji i wyboru modelu zmieniamy warunki symulacji, na przykład czas jazdy na odcinku lub ofertę przewozową. Parametry zachowujemy zgodnie z zamrożoną konfiguracją, a efekt mierzymy względem symulacji kontrolnej. Scenariusze sieciowe uruchamiamy na dziesięciu zwykłych dobach TEST. Studium Libertowa i Górki Narodowej korzysta z trzech dób z tego okresu, a w symulacjach nowych linii sprawdzamy różne zestawy przeniesionych parametrów. Osobno porównujemy podróże według rozkładu w studiach Areny i Krakowa Płaszowa.
+Do eksperymentów sieciowych używamy pełnego DES wybranego na SELECT i dziesięciu zwykłych dób TEST. Efekt każdej zmiany mierzymy względem przebiegu kontrolnego przy ustalonych parametrach.
 
 \subsection{Zakłócenia i przebiegi kontrolne}
 \label{sec:metoda-zaklocenia}
@@ -169,7 +170,7 @@ Symulacja miała pomóc ocenić, ile dalszych kursów może się opóźnić po u
 
 Z rozkładu na 6 listopada 2026 r. wybraliśmy sześć odcinków, każdy w jednym kierunku. Pierwszeństwo miały miejsca z największą liczbą przejazdów między 16:30 a 17:00. W tym oknie odcinek musiały obsługiwać co najmniej dwie linie, a środki odcinków dzieliło co najmniej 750 m.
 
-W każdej próbie dodawaliśmy 2, 5 lub 10 min do czasu jazdy wyliczonego dla jednego odcinka przed zastosowaniem dolnej granicy 1 s. Zmiana dotyczyła kursów z planowym odjazdem z początku odcinka od 16:30 do chwili przed 17:00. Użyliśmy pełnego DES z minimalnym czasem przejazdu odcinka równym 1 s i parametrem sprzężenia $\gamma=0$.
+W każdej próbie dodawaliśmy 2, 5 lub 10 min do czasu jazdy wyliczonego dla jednego odcinka. Zmiana dotyczyła kursów z planowym odjazdem z początku odcinka od 16:30 do chwili przed 17:00. Użyliśmy pełnego DES z minimalnym czasem przejazdu odcinka równym 1 s i parametrem sprzężenia $\gamma=0$.
 
 Dla każdego odcinka, wariantu i doby TEST wykonaliśmy 30 porównań z symulacją bez utrudnienia, zachowując rozkład, obiegi pojazdów i losowania. Kurs liczyliśmy raz, jeśli przynajmniej jeden przyjazd nastąpił co najmniej minutę później niż bez utrudnienia. Opóźnione kursy podzieliliśmy na dwie grupy.
 \begin{itemize}
@@ -180,9 +181,9 @@ Dla każdego odcinka, wariantu i doby TEST wykonaliśmy 30 porównań z symulacj
 \subsection{Rankingi podatności odcinków}
 Czy z samego rozkładu można przewidzieć, na których odcinkach utrudnienie opóźni najwięcej dalszych kursów? Aby na to odpowiedzieć, zestawiliśmy dwa rankingi oparte na rozkładzie z wynikami symulacji.
 
-Pierwszy ranking porządkuje odcinki według liczby planowych przejazdów w czasie zakłócenia. Drugi uwzględnia planowane przerwy między kursami tego samego pojazdu. Z opóźnienia na końcu kursu odejmujemy całą przerwę. W tym wskaźniku zakładamy, że cała przerwa jest dostępna na nadrobienie opóźnienia. Jeżeli opóźnienie przekracza zapas, pozostałe sekundy przechodzą na następny kurs. W rankingu liczymy kursy spoza grupy bezpośrednio dotkniętej, do których w ten sposób przechodzi co najmniej 60 s opóźnienia.
+Pierwszy ranking porządkuje odcinki według liczby planowych przejazdów w czasie zakłócenia. Drugi zakłada, że całą planowaną przerwę między kursami tego samego pojazdu można wykorzystać na nadrobienie opóźnienia. Jeżeli opóźnienie przekracza zapas, pozostałe sekundy przechodzą na następny kurs. W rankingu liczymy kursy spoza grupy bezpośrednio dotkniętej, do których w ten sposób przechodzi co najmniej 60 s opóźnienia.
 
-Dla każdej doby i dawki zakłócenia porównujemy oba rankingi z kolejnością odcinków według średniej liczby pośrednio dotkniętych kursów w DES. Zgodność kolejności mierzymy korelacją rang Spearmana. Jeżeli wszystkie odcinki dostały ten sam wynik, korelacja dla takiego rankingu jest nieokreślona.
+W każdej dobie, osobno dla wydłużenia jazdy o 2, 5 i 10 min, porównujemy oba rankingi z kolejnością odcinków według średniej liczby pośrednio dotkniętych kursów w DES. Zgodność kolejności mierzymy korelacją rang Spearmana. Jeżeli wszystkie odcinki dostały ten sam wynik, korelacja dla takiego rankingu jest nieokreślona.
 
 \subsection{Dodanie zapasu między kursami linii 301}
 \label{sec:metoda-zapas-301}
@@ -194,19 +195,21 @@ W osobnym pilotażu rozłożyliśmy istniejący zapas między kursami inaczej, p
 
 \subsection{Autobus rezerwowy po zakłóceniu}
 \label{sec:metoda-rezerwa}
-Po zakłóceniu na odcinku Muzeum Narodowe - Jubilat jeden autobus rezerwowy mógł wykonać dodatkowy odjazd z Osiedla Podwawelskiego. Badaliśmy, kiedy i na którą linię go wysłać, aby skrócić oczekiwanie. Linię wybieraliśmy według największego przewidywanego opóźnienia następnego odjazdu albo najdłuższej przewidywanej przerwy między odjazdami. Dla obu reguł porównaliśmy reakcję po 2, 5 i 10 minutach z przebiegiem tego samego incydentu bez rezerwy. Rezerwa mogła wyjechać, jeśli przewidywana godzina dodatkowego odjazdu pozostawiała co najmniej minutę odstępu od poprzedniego i następnego regularnego odjazdu.
+W scenariuszu zakłócenia na odcinku Muzeum Narodowe - Jubilat założyliśmy, że jeden dodatkowy autobus z kierowcą jest już o 17:00 gotowy do wyjazdu z pętli na Osiedlu Podwawelskim. Badaliśmy, kiedy i na którą linię go wysłać, aby skrócić oczekiwanie. Linię wybieraliśmy według największego przewidywanego opóźnienia następnego odjazdu albo najdłuższej przewidywanej przerwy między odjazdami. Dla obu reguł porównaliśmy reakcję po 2, 5 i 10 minutach z przebiegiem tego samego incydentu bez rezerwy. Rezerwa mogła wyjechać, jeśli przewidywana godzina dodatkowego odjazdu pozostawiała co najmniej minutę odstępu od poprzedniego i następnego regularnego odjazdu.
 
 \subsection{Nowa linia i wariant dodatkowych kursów 139 i 124}
 Rozważyliśmy dwa sposoby poprawy dojazdu do Areny. Pierwszy to nowa linia przez Miasteczko Studenckie AGH, drugi to dodatkowe kursy linii 139 i 124. Zestawiliśmy obie propozycje przy podobnym nakładzie pracy pojazdów.
 
-Punktem odniesienia był obowiązujący rozkład. Nową linię oceniliśmy dla odjazdów co 10, 15 i 20 min. W historycznym studium rozkładowym koszt obu rozszerzeń różnił się o mniej niż 2\%. Końcowa symulacja DES stosuje osobną ofertę wyznaczoną z 19 dób CALIB i tolerancję kosztu 5\% osobno dla każdej doby i częstotliwości. Koszt oznacza godziny zajęcia pojazdów z przerwami w obiegach.
+Punktem odniesienia był obowiązujący rozkład. Nową linię oceniliśmy dla odjazdów co 10, 15 i 20 min. W porównaniu opartym na rozkładach koszt obu rozszerzeń różnił się o mniej niż 2\%. Końcowa symulacja DES stosuje osobną ofertę wyznaczoną z 19 dób CALIB i tolerancję kosztu 5\% osobno dla każdej doby i częstotliwości. Koszt oznacza godziny zajęcia pojazdów z przerwami w obiegach.
 
-W historycznym studium rozkładowym miarą był czas podróży od punktu wyjścia do celu. Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.
+Z rozkładów wyznaczyliśmy czas całej podróży od punktu wyjścia do celu. Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.
 
 Symulacja DES pozwoliła ocenić regularność połączeń bezpośrednich. Z odstępów między odjazdami wyznaczyliśmy czas oczekiwania pasażera przychodzącego na przystanek w przypadkowym momencie między pierwszym a ostatnim odjazdem.
 
 \subsection{Nowa linia przez Libertów i dodatkowe kursy 235}
 \label{sec:metoda-libertow}
+W petycji nr 85/2026 zaproponowano autobus z Borku Fałęckiego przez Libertów do Czerwonych Maków P+R \cite{petycja-libertow}. W odpowiedzi miasto uznało, że brakuje uzasadnienia do uruchomienia nowej linii i zapowiedziało rozmowy o wzmocnieniu istniejącej 235 \cite{odpowiedz-libertow}.
+
 Porównaliśmy obowiązujący rozkład z trzema sposobami poprawy dojazdu z Libertowa: nową linią co 50 min, dodatkowymi kursami 235 co 40 min oraz tymi samymi dodatkowymi kursami przesuniętymi w rozkładzie w celu ułatwienia przesiadek. Nową linię zbudowaliśmy z fragmentów tras 235 i 233, łącząc je w Korabnikach i przyjmując 2 min na postój i manewr. Dla nowej linii użyliśmy kolejno wcześniej dopasowanych parametrów 233 i 235. Każde rozszerzenie oferty wymagało dwóch autobusów. Dla wszystkich ofert zachowaliśmy te same symulowane czasy istniejących kursów.
 
 W symulacjach z 13, 14 i 15 listopada 2026 r. wyszukiwaliśmy najwcześniejszy możliwy przyjazd w każdym przebiegu, licząc czas od wybranej godziny na przystanku początkowym. W każdym kierunku sprawdziliśmy po 28 godzin startu na dobę, co 15 min w przedziałach 6:00--9:00 i 15:00--19:00, oraz 10 losowań na dobę. Dopuszczaliśmy jedną przesiadkę z co najmniej 5 min zapasu. Dla dojazdu do Czerwonych Maków uwzględniliśmy wszystkie autobusy z archiwum rozkładów MPK. Dla dojazdu do Borku porównanie objęło linie 204, 233 i 235 oraz kursy dodane w danej ofercie. Obliczenia obejmują podróż od przystanku do przystanku.
@@ -215,8 +218,16 @@ Godziny dodatkowych kursów 235 zmienialiśmy wspólnie o kilka minut, zachowuj�
 
 \subsection{Dojazd z Górki Narodowej do Parku Wodnego i Czyżyn}
 \label{sec:metoda-gorka}
+Punktem wyjścia była uchwała Zarządu Dzielnicy IV Prądnik Biały z 28 listopada 2024 r. Zarząd wystąpił w niej o uruchomienie połączenia z Górki Narodowej przez ul. Dobrego Pasterza i Park Wodny do Czyżyn. W uzasadnieniu wskazał trudne przesiadki z linii 128 na Rondzie Barei, szczególnie wieczorami i w weekendy \cite{uchwala-gorka-narodowa}. Na tej podstawie przygotowaliśmy własne warianty do porównania.
+
 Porównaliśmy listopadowy rozkład z trzema zmianami: przesunięciem wybranych odjazdów 128, dodatkową linią przez Park Wodny do pętli Mistrzejowice i jej dłuższym wariantem do dworca Czyżyny. Obie nowe oferty przewidują odjazdy co 30 min i co najmniej 6 min przerwy między kursami na pętli. Budując je, połączyliśmy fragmenty tras 128, 139, 183 i 152. Dwa brakujące połączenia w rejonie Ronda Barei oszacowaliśmy po 2 min na podstawie trasowania drogowego. W korekcie 128 przyspieszyliśmy o 5 min 21 wieczornych kursów w stronę Górki Narodowej, zachowując obiegi i długość pracy pojazdów.
 
 Zbadaliśmy piątek, sobotę i niedzielę 13--15 listopada 2026 r. z dziesięcioma losowaniami na dobę. W każdej symulacji odtwarzaliśmy wszystkie kursy MPK, a godziny tramwajów i Mobilisu przyjmowaliśmy z obowiązujących w tych dniach rozkładów. Opóźnienia nowej linii obliczyliśmy kolejno z użyciem wcześniej dopasowanych parametrów linii 128 i 139. Przy porównywaniu wariantów zachowaliśmy losowania dla istniejących kursów. Wyszukiwarka znała czasy z całego przebiegu i wybierała najwcześniejszy przyjazd z uwzględnieniem dojścia, oczekiwania i maksymalnie jednej przesiadki. Dojścia wyznaczyliśmy na podstawie grafu OpenStreetMap, przy prędkości marszu 1,25 m/s i dodatkowej minucie zapasu na przesiadkę.
 
 W celu sprawdzenia wpływu godzin odjazdów powtórzyliśmy wyszukiwanie w czterech głównych relacjach z początkiem podróży co 5 min między 19:00 a 21:55. Kursy każdej nowej linii przesuwaliśmy wspólnie w obu kierunkach o $-5$, 0 lub $+5$ min. Długość przerw, liczba autobusów i łączny czas ich pracy pozostawały takie same. Osobno na Rondzie Barei sprawdziliśmy, czy po przyjeździe pierwszym autobusem pasażer zdążyłby na kurs wybrany z rozkładu.
+
+\subsection{Dowóz do dworca Kraków Płaszów}
+\label{sec:metoda-plaszow}
+Przy omawianiu planu dla rejonu ulic Wielickiej i Prokocimskiej na sesji Rady Miasta w styczniu 2026 r. rozważano nową linię autobusową do dworca \cite{plaszow-sesja-2026}. Na podstawie badanej siatki połączeń przygotowaliśmy dwie własne propozycje: podjazd wybranych kursów 143 pod budynek stacji oraz osobny dowóz z Kokotowa. W obu wariantach autobus korzysta z istniejącej pętli przy placu Braci Dudzińskich \cite{plaszow-wykaz-przystankow-2026}.
+
+Porównaliśmy podróże z Kabla, Prokocimia Rynku, Bieżanowa Szkoły i Złocieniowej do Krakowa Głównego i stacji Kraków Lotnisko. W trzech dobach od 13 do 15 listopada 2026 r. rozpoczynaliśmy każdą podróż co minutę od 15:00 do 18:59. W bazie uwzględniliśmy dojście lub dojazd do kilku stacji kolejowych, w tym bliższych punktowi startu, oraz tramwaje. Do Krakowa Głównego można było też dojechać bezpośrednio komunikacją miejską. Ocenę oparto na planowych odjazdach i oszacowanych dojściach z OpenStreetMap. Przyjęliśmy marsz 1,25 m/s i 3 min zapasu przed pociągiem. Dla osobnego dowozu porównaliśmy odjazdy o 45. i 55. minucie godziny. Druga oferta była zgrana z odjazdem SKA1 do centrum \cite{plaszow-rozklady-kolejowe-2026}.

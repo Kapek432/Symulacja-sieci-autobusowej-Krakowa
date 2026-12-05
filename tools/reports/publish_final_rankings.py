@@ -91,7 +91,7 @@ def run(root):
             scores.dose_s / 60 + shift, scores[metric], color=color, alpha=0.35, s=20
         )
     ax.set(
-        xlabel="Dawka zakłócenia [min]",
+        xlabel="Dodatkowy czas jazdy [min]",
         ylabel="Korelacja rang Spearmana",
         xticks=[2, 5, 10],
         ylim=(-1.05, 1.05),

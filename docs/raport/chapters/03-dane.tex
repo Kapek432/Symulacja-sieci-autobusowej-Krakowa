@@ -13,7 +13,7 @@ Doba obsługi wynika z rozkładu jazdy. Jeśli autobus rusza o 23:55 i kończy k
 \section{Przygotowanie i jakość danych}
 
 \subsection{Rekonstrukcja przyjazdów i odjazdów}
-Do odtworzenia postoju potrzebujemy czterech informacji z raportu GTFS-RT: czasu pomiaru, numeru kursu, miejsca przystanku w kolejności kursu oraz statusu pojazdu, który mówi, czy autobus stoi na przystanku. Pomijamy raporty bez tych informacji. Gdy jeden autobus ma kilka raportów z tą samą godziną pomiaru, zostawiamy jeden.
+Do odtworzenia postoju potrzebujemy czterech informacji z raportu GTFS-RT: czasu pomiaru, numeru kursu, miejsca przystanku w kolejności kursu oraz statusu pojazdu, który mówi, czy autobus stoi na przystanku. Pomijamy raporty bez tych informacji. Jeśli dla tego samego autobusu i czasu pomiaru mamy kilka kompletnych raportów, zachowujemy pierwszy w kolejności odczytu z archiwum.
 
 Kolejne raporty o postoju tego samego autobusu podczas tej samej wizyty na przystanku łączymy w jeden postój. Dłuższa przerwa między raportami rozdziela postoje. Za przybliżony czas przyjazdu przyjmujemy godzinę pierwszego raportu o postoju, a za przybliżony czas odjazdu godzinę ostatniego.
 
@@ -24,10 +24,10 @@ Jakość przyjazdu i odjazdu oceniamy oddzielnie. Zdarzenie kwalifikuje się do 
 
 Do oceny przyjmujemy zdarzenia, dla których przedział niepewności ma najwyżej 30 s. Przerwa dłuższa niż 10 min między raportami rozdziela postoje. Pomijamy zdarzenia, których czas różni się od rozkładu o ponad 30 min, oraz kursy, do których nie udało się jednoznacznie przypisać pojazdu.
 
-Zwykłe doby testowe obejmują sześć dni roboczych i cztery weekendowe. Po zastosowaniu filtrów pozostało w nich 1\,157\,284 przyjazdów wspólnych dla wszystkich modeli. Osobno oceniliśmy Narodowe Święto Niepodległości (11 listopada) oraz dzień przed nim i dzień po nim, ponieważ ruch w tym okresie mógł odbiegać od typowego. W tych trzech dobach do porównania zakwalifikowało się 345\,485 przyjazdów.
+Po zastosowaniu filtrów do porównania wszystkich modeli zakwalifikowało się 1\,157\,284 przyjazdów w zwykłych dobach testowych i 345\,485 w dobach nietypowych. Podział na te grupy opisujemy w sekcji~\ref{sec:doby-oceny-modelu}.
 
 \label{sec:kontrola-chronologii-gps}
-W zwykłych dobach TEST znaleźliśmy 45\,392 par kolejnych kursów z wiarygodnymi czasami przyjazdu i odjazdu oraz zgodnym identyfikatorem pojazdu. To około 56\% par zaplanowanych z nieujemną przerwą między kursami. W 238 parach odjazd następnego kursu wypadał przed przyjazdem z poprzedniego. W 231 z nich kolejność pozostawała odwrócona po uwzględnieniu niepewności obu czasów. Po odłożeniu wszystkich par z odwróconą kolejnością do analizy pozostało 45\,154 par.
+W zwykłych dobach testowych rozkład przewidywał 81\,168 par kolejnych kursów tego samego autobusu, w których następny kurs miał się rozpocząć z chwilą zakończenia poprzedniego lub później. Dla 45\,392 z tych par dane GPS pozwoliły wiarygodnie ustalić czas przyjazdu na koniec pierwszego kursu i czas odjazdu następnego oraz potwierdzić, że oba kursy wykonał ten sam autobus. W 238 parach odjazd następnego kursu wypadał przed przyjazdem z poprzedniego. W 231 z nich kolejność pozostawała odwrócona po uwzględnieniu niepewności obu czasów. Po odłożeniu wszystkich par z odwróconą kolejnością do analizy pozostało 45\,154 par.
 
 W całym TEST, razem z dniami nietypowymi, wykryliśmy 307 takich odwróceń. Zmiany kursu lub numeru przystanku w raportach mogą wyznaczać pozorne granice postoju. W 19 zwykłych dobach CALIB odwrócone czasy wystąpiły w 631 z 91\,356 par. W podzbiorze użytym do dopasowania parametrów było to 625 z 91\,122 par, w tym 596 z odwróconą kolejnością także po uwzględnieniu niepewności obu czasów.
 
@@ -37,28 +37,27 @@ Dokładność symulacji oceniamy, porównując czas przyjazdu odtworzony z GPS z
 Gdy badamy przenoszenie opóźnienia, z obiegu w rozkładzie odczytujemy, który kurs autobus miał wykonać jako następny. Zestawiamy jego przyjazd na ostatni przystanek pierwszego kursu z odjazdem z pierwszego przystanku następnego kursu. Taką parę uwzględniamy, gdy identyfikator pojazdu w obu obserwacjach wskazuje ten sam autobus. Ten identyfikator służy też do łączenia raportów tego samego pojazdu podczas odtwarzania postoju.
 
 \section{Podział danych na kalibrację, wybór i ocenę}
-CALIB służy dopasowaniu parametrów, SELECT wyborowi wariantu, a TEST jego końcowej ocenie. Po zamrożeniu modelu włączyliśmy do TEST pięć kolejnych pełnych dób, od 15 do 19 listopada. Parametry i decyzja z SELECT pozostały wtedy ustalone. Osobno oznaczamy doby nietypowe. Nie wykorzystujemy pomiarów z ocenianego dnia do inicjalizacji opóźnień ani poprawiania prognozy.
+CALIB służy dopasowaniu parametrów, SELECT wyborowi wariantu, a TEST jego końcowej ocenie. Nie wykorzystujemy pomiarów z ocenianego dnia do inicjalizacji opóźnień ani poprawiania prognozy. Podział poszczególnych dób pokazano na rysunku~\ref{fig:kalendarz-dob}.
 
 \subsection{Doby kalibracji i wyboru modelu}
-CALIB obejmuje 19 zwykłych dób od 5 do 24 października 2026 r. Dobę 23 października pominęliśmy z powodu ponad pięciogodzinnej przerwy w raportowaniu. SELECT obejmuje dziewięć zwykłych dób od 26 do 30 października oraz od 3 do 6 listopada. Na danych SELECT wybieraliśmy model do symulacji scenariuszy spośród dwóch wariantów DES zachowujących obiegi pojazdów. Pełny DES uzyskał średni dobowy RMSE 293,63 s, a wariant bez wspólnych zakłóceń 295,80 s. Parametry i wybór pełnego DES zapisaliśmy przed oceną na TEST.
+CALIB obejmuje 19 zwykłych dób. Dobę 23 października pominęliśmy z powodu ponad pięciogodzinnej przerwy w raportowaniu. Na dziewięciu zwykłych dobach SELECT wybieraliśmy model do symulacji scenariuszy spośród dwóch wariantów DES zachowujących obiegi pojazdów. Pełny DES uzyskał średni dobowy RMSE 293,63 s, a wariant bez wspólnych zakłóceń 295,80 s. Parametry i wybór pełnego DES zapisaliśmy przed oceną na TEST.
 
 W rejestrze osobno oznaczyliśmy dni nietypowe z obu okresów. W okresie CALIB był to 25 października, kiedy zmiana czasu wydłużyła dobę do 25 godzin. W okresie SELECT były to dni od 31 października do 2 listopada, czyli Wszystkich Świętych oraz dzień przed i dzień po.
 
 \subsection{Doby końcowej oceny modelu}
-Główna ocena modelu (TEST) objęła dziesięć dób, od 7 do 9 i od 13 do 19 listopada. Było wśród nich sześć dni roboczych i cztery dni weekendowe. Wyniki dla 10--12 listopada policzyliśmy osobno, ponieważ ruch w Święto Niepodległości oraz w dniach bezpośrednio przed nim i po nim mógł odbiegać od typowego. Dobę 20 listopada pominęliśmy z powodu przerwy w raportowaniu i braku kompletnych danych z nocy.
+\label{sec:doby-oceny-modelu}
+Zbiór testowy (TEST) obejmował 13 dób obsługi od 7 do 19 listopada 2026 r. Główną ocenę oparliśmy na dziesięciu zwykłych dobach, w tym sześciu roboczych i czterech weekendowych. Wyniki dla pozostałych trzech dób, od 10 do 12 listopada, policzyliśmy osobno, ponieważ ruch w Święto Niepodległości oraz w dniach bezpośrednio przed nim i po nim mógł odbiegać od typowego. Dobę 20 listopada pominęliśmy z powodu przerwy w raportowaniu i braku kompletnych danych z nocy.
 
 \subsection{Czy parametry można przenieść na inne linie?}
 \label{sec:dobor-linii-transfer}
 Chcieliśmy ustalić, jak dokładne są prognozy dla linii, której danych nie użyto do dopasowania modelu. Linie do tej próby wybraliśmy na początku projektu na podstawie ich podobieństwa do linii 179, od której zaczęliśmy badanie. Linie 139, 194 i 494 dzieliły z nią część odcinków, a 123 i 138 miały dużo obserwacji i nie dzieliły z nią żadnego odcinka. Linię 704 dołączyliśmy jako przypadek porównawczy ze względu na krótkie przerwy między kursami.
 
-Dane wszystkich sześciu linii odłożyliśmy na czas dopasowania parametrów wspólnych i grupowych. Najpierw przygotowaliśmy dla nich prognozy z parametrami wyznaczonymi na liniach spoza tej szóstki. Dopiero potem dopasowaliśmy parametry osobno do danych każdej z sześciu linii. Porównanie pokazuje, ile daje indywidualna kalibracja względem użycia parametrów z innych linii.
-
-W tym eksperymencie symulowaliśmy tylko sześć wybranych linii. Jeśli autobus wcześniej wykonywał kurs na innej linii, opóźnienie z tego kursu losowaliśmy z danych kalibracyjnych (CALIB). Tę samą zasadę stosowaliśmy w obu wariantach, aby porównać wpływ parametrów przy tych samych warunkach początkowych.
+Dane wszystkich sześciu linii odłożyliśmy na czas dopasowania parametrów wspólnych i grupowych. Najpierw przygotowaliśmy dla nich prognozy z parametrami wyznaczonymi na liniach spoza tej szóstki. Dopiero potem dopasowaliśmy parametry osobno do danych każdej z sześciu linii.
 
 \section{Dane do studium nowej linii}
 
 \subsection{Rozkłady autobusów i tramwajów}
-Historyczne studium planowych podróży, niezależne od końcowej oceny DES, obejmuje rozkłady autobusów i tramwajów obowiązujące 6, 8 i 14 października 2026 r. Hipotetyczna linia prowadzi z pętli przy Przybyszewskiego przez Miasteczko Studenckie AGH do TAURON Areny przy al. Pokoju. Przebieg obu kierunków przedstawia rys.~\ref{fig:arena-trasa}.
+Bezpośredni autobus z Miasteczka Studenckiego AGH do Areny to pomysł naszego zespołu. Do porównania dojazdu do TAURON Areny wykorzystaliśmy rozkłady autobusów i tramwajów obowiązujące 6, 8 i 14 października 2026 r. Hipotetyczna linia prowadzi z pętli przy Przybyszewskiego przez Miasteczko Studenckie AGH do TAURON Areny przy al. Pokoju. Przebieg obu kierunków przedstawia rys.~\ref{fig:arena-trasa}.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{../figures/arena-service/wybrana-trasa.png}
@@ -67,7 +66,7 @@ Historyczne studium planowych podróży, niezależne od końcowej oceny DES, obe
 \end{figure}
 
 \subsection{Graf pieszy i punkty rozpoczęcia podróży}
-Graf pieszy to sieć połączonych chodników, ścieżek i przejść z OpenStreetMap. Dołączyliśmy do niego wejścia do budynków, słupki autobusowe i perony tramwajowe. Główna relacja łączy drzwi Klubu Studio z wejściem nr 1 Areny (rys.~\ref{fig:arena-wejscia}). Dwie relacje kontrolne łączą Arenę ze słupkami Przybyszewskiego i Plac Inwalidów. Każdą relację sprawdziliśmy w obu kierunkach. Na podstawie lokalnego sprawdzenia dla dwóch słupków przy Miasteczku Studenckim przyjęliśmy po około 120 s marszu do Klubu Studio. W każdym wariancie użyliśmy tych samych dojść.
+Graf pieszy to sieć połączonych chodników, ścieżek i przejść z OpenStreetMap. Dołączyliśmy do niego wejścia do budynków, słupki autobusowe i perony tramwajowe. Główna relacja łączy drzwi Klubu Studio z wejściem nr 1 Areny (rys.~\ref{fig:arena-wejscia}). Dwie relacje kontrolne łączą Arenę z przystankiem Przybyszewskiego i przystankiem na placu Inwalidów. Każdą relację sprawdziliśmy w obu kierunkach. Na podstawie lokalnego sprawdzenia dla dwóch słupków przy Miasteczku Studenckim przyjęliśmy po około 120 s marszu do Klubu Studio. W każdym wariancie użyliśmy tych samych dojść.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{../figures/arena-journey-inputs/wejscia-osm.png}

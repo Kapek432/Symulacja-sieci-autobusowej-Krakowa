@@ -31,6 +31,42 @@ Zasady:
 
 ---
 
+## 2026-12-05 - uzupełnienie dodatku do sprawozdania
+
+**Kto:** Kacper Lipiec
+
+**Commity:** brak.
+
+Zrobione:
+- Dodano kalendarz dób, tabelę dopasowanych parametrów linii 179 i 301 oraz histogram różnic RMSE pełnego DES i rozkładu dla 160 linii.
+
+Decyzje:
+- W kalendarzu użyto podziału danych z końcowym zakresem TEST. Histogram porównuje modele na tych samych przyjazdach w obrębie linii.
+
+Sprawdzone:
+- Daty względem podziału danych i kwalifikacji rozszerzenia TEST, 16 wartości i ich oznaczenia względem wyników kalibracji, liczebności przedziałów względem wyników według linii oraz układ dodatku w skompilowanym PDF.
+
+Otwarte / dalej:
+- Przegląd redakcyjny autorów.
+
+## 2026-12-05 - przebudowa dyskusji wyników
+
+**Kto:** Kacper Lipiec
+
+**Commity:** brak.
+
+Zrobione:
+- Uporządkowano rozdział 7 wokół interpretacji miar, wiarygodności różnic i zakresu uogólnienia. Analizę dopasowania parametrów z wykresem zachowano w dyskusji, a analizę liczby powtórzeń przeniesiono do dodatku.
+
+Decyzje:
+- Wyniki kalibracji pozostają w głównym tekście, ponieważ tam omawiamy przebieg dopasowania i położenie parametrów względem granic zakresu.
+
+Sprawdzone:
+- Kompilacja LaTeX i położenie obu analiz w PDF.
+
+Otwarte / dalej:
+- Przegląd redakcyjny autorów.
+
 ## 2026-12-05 - sprawdzenie spójności sprawozdania
 
 **Kto:** Kacper Lipiec
