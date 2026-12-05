@@ -5,6 +5,10 @@
 \author{Kacper Lipiec\\Bartosz Lech\\Kamil Trojan}
 \date{} % Wpisać uzgodnioną datę oddania.
 \begin{document}
+% Przekazujemy ustawienia stylu do BibTeX bez dodawania cytowania w dokumencie.
+\makeatletter
+\immediate\write\@auxout{\string\citation{ieee-bibliography-control}}
+\makeatother
 \hypersetup{pageanchor=false}
 \ssdtitlepage
 \clearpage
@@ -41,15 +45,12 @@ Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakł
 \addcontentsline{toc}{chapter}{Bibliografia}
 \bibliography{references}
 \appendix
-\chapter{Odtwarzalność wyników}
+\chapter{Materiały uzupełniające}
 
-\section{Archiwum danych}
+\section{Dane do odtworzenia wyników}
 Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy poza repozytorium. Archiwum można uzyskać przez opcję \textit{Poproś o dostęp} w \href{https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link}{folderze projektu na Dysku Google}.
 
-\section{Parametry i ziarna losowania}
-W głównych porównaniach użyliśmy ziaren losowania od 60101 do 60130. Parametry ustaliliśmy przed rozpoczęciem końcowej oceny.
-
-\section{Uzupełniające wyprowadzenia i wyniki}
+\section{Uzupełniające wyprowadzenia}
 Dla obserwacji $y$ i $K$ realizacji prognozy $\hat y_k$, przy $\bar y=K^{-1}\sum_k\hat y_k$, zachodzi
 \[
 \frac{1}{K}\sum_{k=1}^{K}(\hat y_k-y)^2=(\bar y-y)^2+\frac{1}{K}\sum_{k=1}^{K}(\hat y_k-\bar y)^2.
@@ -63,4 +64,132 @@ E[W]=\frac{\sum_i h_i^2}{2\sum_i h_i}.
 Prawdopodobieństwo trafienia w odstęp wynosi $h_i/\sum_j h_j$, a średni pozostały czas w tym odstępie to $h_i/2$. Miara nie wymaga modelu liczby pasażerów, lecz jej interpretacja zależy od założenia równomiernego napływu i sposobu obsługi granic okna. Scenariusz rezerwy stosuje własne jawnie zdefiniowane okno i reguły brzegowe.
 
 Dla planowej przerwy $L$ i odchyleń od planu $D_{\mathrm{arr}}$ oraz $D_{\mathrm{dep}}$ rzeczywista przerwa wynosi $G=L+D_{\mathrm{dep}}-D_{\mathrm{arr}}$. Wszystkie składniki mają jednostkę sekund. Ujemny wynik wskazuje odwróconą chronologię albo niepewne granice zdarzeń; nie jest czasem fizycznego postoju.
+
+\section{Wpływ liczby powtórzeń na prognozę}
+\label{sec:diagnostyka-symulacji}
+Prognozę przyjazdu uśrednioną z 30 losowych przebiegów porównaliśmy ze średnią z 1000 dodatkowych przebiegów. Analizę wykonaliśmy na dziesięciu liniach, w tym na linii 301, dla pierwszego poniedziałku, soboty i niedzieli w CALIB (5, 10 i 11 października). Łącznie wykonaliśmy 3090 przebiegów.
+
+Średnie z podstawowych 30 powtórzeń różniły się od średnich z 1000 powtórzeń przeciętnie o 20,7--23,4 s na przyjazd, zależnie od doby. Po uśrednieniu 100 lub 300 spośród dodatkowych powtórzeń różnice wyniosły odpowiednio 11,0--11,9 s i 5,6--7,4 s. Te liczby pokazują wpływ losowania na prognozę dla ustalonego modelu. Porównanie dla 100 i 300 przebiegów korzysta z części tych samych losowań co średnia z 1000.
+
+Nie wystąpił szum odcinka o bezwzględnej wartości ponad godzinę. Największy dodatni szum wyniósł 764,5 s, a czas jazdy odcinka 928,9 s.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{../figures/final-v1/mc-stability-tails.png}
+\caption{Stabilność średniej prognozy i skrajne szumy przy stałych parametrach, na trzech dobach CALIB.}
+\end{figure}
+
+\clearpage
+\section{Kalendarz wykorzystanych dób}
+\label{sec:kalendarz-dob}
+Kalendarz pokazuje przeznaczenie każdej doby od początku kalibracji do ostatniej sprawdzonej daty. Kreskowane obramowanie oznacza dobę nietypową, którą wydzielono z danej części zbioru. Znak $\times$ oznacza dobę pominiętą z powodu braków w danych.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.62cm,font=\small]
+  \tikzset{doba/.style={minimum width=0.72cm,minimum height=0.53cm,inner sep=0pt},
+    kalibracja/.style={doba,fill=teal!23}, wybor/.style={doba,fill=orange!26},
+    ocena/.style={doba,fill=blue!17}, nietypowa/.style={draw=black,dashed},
+    pominieta/.style={doba,fill=black!9}}
+  \foreach \shift/\miesiac in {0/Październik,8/Listopad} {
+    \node[font=\bfseries] at ({\shift+3},1.95) {\miesiac\ 2026};
+    \foreach \dzien [count=\kolumna from 0] in {Pn,Wt,Śr,Cz,Pt,So,Nd} {
+      \node at ({\shift+\kolumna},1) {\dzien};
+    }
+  }
+  % Pozycje dni w tygodniach od poniedziałku do niedzieli.
+  \foreach \dzien in {5,...,22,24} {
+    \pgfmathtruncatemacro{\kolumna}{mod(\dzien-5,7)}
+    \pgfmathtruncatemacro{\wiersz}{int((\dzien-5)/7)}
+    \node[kalibracja] at (\kolumna,-\wiersz) {\dzien};
+  }
+  \node[pominieta] at (4,-2) {23$\times$};
+  \node[kalibracja,nietypowa] at (6,-2) {25};
+  \foreach \dzien in {26,...,30} {
+    \node[wybor] at ({\dzien-26},-3) {\dzien};
+  }
+  \node[wybor,nietypowa] at (5,-3) {31};
+  \node[wybor,nietypowa] at (14,0) {1};
+  \node[wybor,nietypowa] at (8,-1) {2};
+  \foreach \dzien in {3,...,19} {
+    \pgfmathtruncatemacro{\kolumna}{8+mod(\dzien-2,7)}
+    \pgfmathtruncatemacro{\wiersz}{1+int((\dzien-2)/7)}
+    \ifnum\dzien<7
+      \node[wybor] at (\kolumna,-\wiersz) {\dzien};
+    \else
+      \ifnum\dzien<10
+        \node[ocena] at (\kolumna,-\wiersz) {\dzien};
+      \else
+        \ifnum\dzien<13
+          \node[ocena,nietypowa] at (\kolumna,-\wiersz) {\dzien};
+        \else
+          \node[ocena] at (\kolumna,-\wiersz) {\dzien};
+        \fi
+      \fi
+    \fi
+  }
+  \node[pominieta] at (12,-3) {20$\times$};
+  \node[kalibracja,minimum width=0.48cm] at (1,-4.2) {};
+  \node[anchor=west] at (1.35,-4.2) {Kalibracja};
+  \node[wybor,minimum width=0.48cm] at (5.5,-4.2) {};
+  \node[anchor=west] at (5.85,-4.2) {Wybór modelu};
+  \node[ocena,minimum width=0.48cm] at (10.7,-4.2) {};
+  \node[anchor=west] at (11.05,-4.2) {Końcowa ocena};
+\end{tikzpicture}
+\caption{Podział dób obsługi między kalibrację (CALIB), wybór wariantu (SELECT) i końcową ocenę (TEST).}
+\label{fig:kalendarz-dob}
+\end{figure}
+
+\section{Dopasowane parametry linii 179 i 301}
+\label{sec:przyklady-parametrow}
+Linia 179 była punktem wyjścia do budowy modelu, a linię 301 wykorzystaliśmy w scenariuszach zmiany rozkładu. Tabela pokazuje zestawy ośmiu parametrów indywidualnych użytych w zamrożonym modelu. Położenie blisko granicy zakresu wskazuje, które wartości warto ponownie sprawdzić przy kalibracji z innym zakresem prób.
+
+\begin{table}[H]
+\centering
+\caption{Dopasowane wartości parametrów linii 179 i 301. Gwiazdka oznacza położenie w górnych 5\% zakresu przyjętego w kalibracji.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Parametr & Jednostka & Linia 179 & Linia 301 \\
+\midrule
+Dryf w szczycie porannym & s/min & $-0{,}04$ & $11{,}09^{*}$ \\
+Dryf w szczycie popołudniowym & s/min & $6{,}23$ & $-5{,}97$ \\
+Dryf poza szczytem & s/min & $11{,}79^{*}$ & $-0{,}70$ \\
+Skala szumu odcinka & s & $1{,}99$ & $15{,}95$ \\
+Liczba stopni swobody szumu & bezwymiarowa & $5{,}36$ & $5{,}78$ \\
+Minimalny postój między kursami & s & $60{,}48$ & $72{,}50$ \\
+Średnia losowej poprawki odjazdu & s & $-36{,}86$ & $-8{,}45$ \\
+Odchylenie standardowe poprawki odjazdu & s & $98{,}93$ & $105{,}63$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Różnica błędu między pełnym DES a rozkładem}
+\label{sec:roznica-rmse-linii}
+Dla każdej linii obliczyliśmy RMSE pełnego DES i rozkładu na tych samych przyjazdach z dziesięciu zwykłych dób TEST. W obrębie linii każdy przyjazd miał tę samą wagę. Na wykresie każda linia wchodzi do jednego przedziału według różnicy między błędami. Pełny DES uzyskał niższy RMSE na 123 ze 160 linii, a na 37 niższy błąd dawał rozkład.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.029cm,y=0.091cm,font=\small]
+  \foreach \poziom in {0,10,20,30,40} {
+    \draw[black!16] (-140,\poziom) -- (260,\poziom);
+    \node[anchor=east] at (-147,\poziom) {\poziom};
+  }
+  % Liczebności przedziałów 20 s z test-line-rmse.csv, pełny DES minus rozkład.
+  \foreach \poczatek/\liczba in {-140/4,-120/2,-100/9,-80/17,-60/16,-40/37,-20/38} {
+    \fill[teal!78!black] ({\poczatek+1},0) rectangle ({\poczatek+19},\liczba);
+  }
+  \foreach \poczatek/\liczba in {0/15,20/11,40/3,60/3,80/1,100/1,200/1,220/1,240/1} {
+    \fill[orange!80!black] ({\poczatek+1},0) rectangle ({\poczatek+19},\liczba);
+  }
+  \draw[black!60] (-140,0) -- (260,0);
+  \draw[dashed,black!75] (0,0) -- (0,41);
+  \foreach \wartosc in {-120,-60,0,60,120,180,240} {
+    \draw (\wartosc,0) -- (\wartosc,-1);
+    \node[anchor=north] at (\wartosc,-1.3) {$\wartosc$};
+  }
+  \node[rotate=90] at (-173,20) {Liczba linii};
+  \node at (60,-10) {Różnica RMSE [s] (pełny DES minus rozkład)};
+\end{tikzpicture}
+\caption{Rozkład różnic RMSE między pełnym DES a rozkładem na 160 liniach. Wartości ujemne oznaczają niższy błąd pełnego DES. Szerokość przedziału wynosi 20~s.}
+\end{figure}
 \end{document}
