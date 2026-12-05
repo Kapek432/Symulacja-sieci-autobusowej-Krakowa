@@ -19,6 +19,7 @@ BASE_LOCATION = "data/processed/final-v1"
 EXTENDED_LOCATION = "data/processed/final-v1-extended-test"
 PANEL_LOCATION = "apps/panel-walidacji"
 LOCAL_DOCUMENTS = (
+    Path("docs/DZIENNIK.md"),
     Path("docs/meetings"),
     Path("docs/materialy/PUNKTY_DO_SPOTKANIA.md"),
     Path("docs/milestones"),
@@ -147,7 +148,6 @@ def public_files(root):
     yield from panel_files(root)
     for name in [
         "README.md",
-        "AGENTS.md",
         "pyproject.toml",
         "uv.lock",
         ".python-version",

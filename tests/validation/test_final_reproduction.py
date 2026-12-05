@@ -44,6 +44,9 @@ def test_report_runs_in_copy_and_does_not_overwrite_checkout(tmp_path):
     publication_index.parent.mkdir(parents=True)
     publication_index.write_text("{}")
     local_materials = (
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/DZIENNIK.md",
         "docs/meetings/spotkanie/README.md",
         "docs/materialy/PUNKTY_DO_SPOTKANIA.md",
         "docs/milestones/README.md",

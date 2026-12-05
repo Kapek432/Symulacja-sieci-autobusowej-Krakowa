@@ -35,13 +35,17 @@ uv run --frozen python tools/reproduce_final.py --phase verify --public-only
 
 Pierwsze sprawdzenie uruchamia dwa silniki DES na tych samych kursach i porównuje symulowane opóźnienia. Oczekiwany wynik to `1 passed`. Drugie sprawdza sumy kontrolne opublikowanych plików. Powinno zakończyć się komunikatem `Zakończono verify; zakres publiczny`.
 
-### Przykładowe odtwarzanie GPS w Unity
+### Sceny Unity gotowe do uruchomienia
 
 1. W Unity Hub dodaj projekt z istniejącego katalogu `unity/`. Wybierz Unity **6000.6.6f1**, wersję zapisaną w [`ProjectVersion.txt`](unity/ProjectSettings/ProjectVersion.txt), i poczekaj na import pakietów.
-2. W oknie **Project** otwórz `Assets/Scenes/BusReplay.unity` i kliknij **Play**.
-3. W oknie **Game** zobaczysz ruch autobusów na podstawie półgodzinnego nagrania GPS. Użyj suwaka czasu lub kliknij wybrany autobus. Dane tego przykładu są w `unity/Assets/StreamingAssets/data/`.
+2. W oknie **Project** przejdź do `Assets/Scenes/`, otwórz wybraną scenę i kliknij **Play**.
+3. W oknie **Game** użyj suwaka czasu albo kliknij autobus. W scenie Libertowa można też przełączać zestawy parametrów.
 
-Do obejrzenia sceny wystarczy edytor. [Sterowanie](docs/unity/README.md#sterowanie), [konfiguracja Unity MCP](docs/unity/README.md#konfiguracja-unity-mcp)
+- **`BusReplay.unity`** - pół godziny ruchu autobusów odtworzonego z GPS. Pliki przykładu są w repozytorium i w ZIP-ie.
+- **`BusReplayMixedFleetDemo.unity`** - to samo odtwarzanie z przykładową flotą autobusów jednoczłonowych i przegubowych. Pliki są w repozytorium i w ZIP-ie.
+- **`BusReplayLibertow.unity`** - symulacja nowej linii przez Libertów na ortofotomapie, z parametrami linii 233 i 235. Dane i mapa są dołączone do ZIP-a. Przy pracy z klonem repozytorium przygotuj pakiety `libertow/` i `terrain_libertow/` według instrukcji Unity.
+
+Do odtwarzania wystarczy edytor. [Sceny i wymagane pliki](docs/unity/README.md#sceny-do-pokazu), [sterowanie](docs/unity/README.md#sterowanie)
 
 ### Sprawozdanie
 
@@ -111,7 +115,7 @@ Tryb `--phase lock` aktualizuje listę plików i sumy kontrolne po świadomych z
 
 ### Sceny Unity z wynikami i mapami
 
-Porównanie GPS z DES na 179 i w całym mieście, pokaz zakłócenia oraz sceny rezerwy i proponowanych linii korzystają z osobnych pakietów replayu lub map. Po przygotowaniu pakietu we wskazanej ścieżce otwórz właściwą scenę i kliknij **Play**.
+Porównania GPS z DES, pokaz zakłócenia, rezerwa i linia AGH - Arena wymagają dodatkowych map i pakietów odtwarzania. W tabeli scen znajdziesz wymagane katalogi, a w instrukcji map źródła i polecenia przygotowania plików. Po umieszczeniu pakietów w podanych ścieżkach otwórz właściwą scenę i kliknij **Play**.
 
 - [Sceny i pakiety odtwarzania](docs/unity/README.md#sceny-do-pokazu)
 - [Mapa miasta, teren 179, ortofotomapa, budynki i fotogrametria MSIP](docs/unity/mapy.md)
@@ -160,5 +164,3 @@ npm --prefix apps/panel-walidacji run build
 ```
 
 W PowerShell przed testami Pythona ustaw `$env:PYTHONPATH = "tools/calibration"`, a następnie uruchom `uv run --frozen pytest`. Testy panelu uruchom po instalacji jego zależności.
-
-- [Dziennik prac](docs/DZIENNIK.md)
