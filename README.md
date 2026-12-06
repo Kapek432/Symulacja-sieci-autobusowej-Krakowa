@@ -1,5 +1,7 @@
 # Symulacja sieci autobusowej Krakowa
 
+Projekt zrealizowano w ramach przedmiotu **Symulacja Systemów Dyskretnych** na AGH w Krakowie.
+
 Badamy, jak opóźnienia rozchodzą się w sieci autobusowej Krakowa i jak zmiana rozkładu lub lokalne utrudnienie wpływa na ofertę dla pasażerów. Model symulacji zdarzeń dyskretnych (DES) odtwarza obiegi autobusów i pozwala śledzić przenoszenie opóźnień na kolejne kursy. Parametry dopasowaliśmy do danych GTFS-Realtime ZTP w Krakowie, a dokładność oceniliśmy na osobnych dobach.
 
 - [Sprawozdanie PDF](docs/raport/main.pdf)
