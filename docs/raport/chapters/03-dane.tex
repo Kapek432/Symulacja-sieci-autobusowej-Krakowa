@@ -1,4 +1,5 @@
 \chapter{DANE PORÓWNAWCZE}
+\label{chap:dane-porownawcze}
 \section{Źródła i zgodność rozkładu}
 \subsection{Rozkłady GTFS i obserwacje GPS}
 Podstawą symulacji całej sieci są rozkłady autobusowe MPK w formacie GTFS. Dane o ruchu zbieraliśmy samodzielnie. Przygotowany przez nas program zapisywał w archiwum komunikaty GTFS-RT z pozycjami autobusów publikowane przez ZTP w Krakowie. Pobrania zaplanowaliśmy co około 5 sekund. Z raportów odtworzyliśmy czasy przyjazdów i odjazdów. W wybranych studiach podróży korzystaliśmy też z rozkładów Mobilisu, tramwajów lub kolei.
@@ -35,6 +36,21 @@ W całym TEST, razem z dniami nietypowymi, wykryliśmy 307 takich odwróceń. Zm
 Dokładność symulacji oceniamy, porównując czas przyjazdu odtworzony z GPS z czasem przyjazdu w symulacji. Oba czasy muszą dotyczyć tej samej wizyty na przystanku, w tym samym kursie i tej samej dobie obsługi. Kurs odnajdujemy w rozkładzie GTFS po identyfikatorze z raportu GPS. Numer przystanku w kolejności kursu wskazuje, którą wizytę porównać i jaka była jej planowa godzina. Przydaje się to, gdy autobus podczas jednego kursu zatrzymuje się na tym samym przystanku dwa razy.
 
 Gdy badamy przenoszenie opóźnienia, z obiegu w rozkładzie odczytujemy, który kurs autobus miał wykonać jako następny. Zestawiamy jego przyjazd na ostatni przystanek pierwszego kursu z odjazdem z pierwszego przystanku następnego kursu. Taką parę uwzględniamy, gdy identyfikator pojazdu w obu obserwacjach wskazuje ten sam autobus. Ten identyfikator służy też do łączenia raportów tego samego pojazdu podczas odtwarzania postoju.
+
+\begin{table}[H]
+\centering
+\caption{Pola używane do odtworzenia zdarzenia na przystanku i porównania go z symulacją.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\toprule
+Źródło & Pola & Zastosowanie \\
+\midrule
+GTFS Schedule & \texttt{trip\_id}, \texttt{block\_id} & Identyfikacja kursu i kolejnych kursów w obiegu pojazdu. \\
+GTFS Schedule & \texttt{stop\_id}, \texttt{stop\_sequence}, planowe czasy przyjazdu i odjazdu & Ustalenie przystanku, kolejności wizyty i godzin z rozkładu. \\
+GTFS Realtime & Identyfikatory pojazdu i kursu, czas pomiaru, \texttt{current\_stop\_sequence}, \texttt{current\_status} & Grupowanie raportów postoju i przypisanie oszacowanych czasów do wizyty z rozkładu. \\
+Zdarzenie po połączeniu danych & Doba obsługi, kurs, pozycja przystanku, czasy planowe i odtworzone, niepewność [s] & Porównanie odpowiadających sobie zdarzeń GPS i DES. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Podział danych na kalibrację, wybór i ocenę}
 CALIB służy dopasowaniu parametrów, SELECT wyborowi wariantu, a TEST jego końcowej ocenie. Nie wykorzystujemy pomiarów z ocenianego dnia do inicjalizacji opóźnień ani poprawiania prognozy. Podział poszczególnych dób pokazano na rysunku~\ref{fig:kalendarz-dob}.

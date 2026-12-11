@@ -14,7 +14,7 @@ Do uruchomienia symulacji potrzebujemy rozkładu i planu obiegów na jedną dob�
 \subsection{Dryf, efekt dnia i składniki losowe}
 Wszystkie końcowe przebiegi DES zachowują chronologię przejazdu i oczekiwanie na rozkład na początku kursu.
 
-Na odcinku opóźnienie zmienia się pod wpływem dryfu zależnego od linii, pory doby i planowanego czasu jazdy, efektu dnia $e_d$, wspólnego zakłócenia $u_{s,w}$ oraz szumu indywidualnego $\eta_i$. Efekt dnia losujemy raz na dobę. Wspólne zakłócenia na tym samym skierowanym odcinku są powiązane między kolejnymi oknami przez stacjonarny proces AR(1). Szum indywidualny ma rozkład Studenta ze skalą i liczbą stopni swobody określonymi przez parametry danej linii lub jej grupy. Liczba stopni swobody szumu wynosi co najmniej pięć. Im większe wydłużenie czasu jazdy na odcinku, tym rzadziej model je losuje. Dla tej losowej poprawki model nie narzuca górnego limitu.
+Na odcinku opóźnienie zmienia się pod wpływem dryfu zależnego od linii, pory doby i planowanego czasu jazdy, efektu dnia $e_d$, wspólnego zakłócenia $u_{s,w}$ oraz szumu indywidualnego $\eta_i$. Efekt dnia losujemy raz na dobę z rozkładu normalnego o średniej zero. Wspólne zakłócenia na tym samym skierowanym odcinku są powiązane między kolejnymi oknami przez stacjonarny proces AR(1). Jego wartość w kolejnym oknie to korelacja $\rho_u$ pomnożona przez poprzednie zakłócenie oraz dodana do niej niezależna poprawka z rozkładu normalnego. Odchylenie standardowe zakłócenia przy zachowaniu tego procesu wynosi $\sigma_u$. Szum indywidualny ma rozkład Studenta ze skalą i liczbą stopni swobody określonymi przez parametry danej linii lub jej grupy. Liczba stopni swobody szumu wynosi co najmniej pięć. Im większe wydłużenie czasu jazdy na odcinku, tym rzadziej model je losuje. Dla tej losowej poprawki model nie narzuca górnego limitu.
 
 Parametr $\gamma$ określa, jak mocno różnica między symulowanym a planowanym odstępem od poprzedniego autobusu wpływa na czas jazdy. W modelu końcowym przyjęliśmy $\gamma=0$, więc czas jazdy $T_i$ między przystankami $i$ i $i+1$ obliczamy ze wzoru
 \[
@@ -23,7 +23,7 @@ Parametr $\gamma$ określa, jak mocno różnica między symulowanym a planowanym
 W tym wzorze $t_i$ to planowy czas jazdy w sekundach, a $a_{r,p}$ to dryf w sekundach na minutę. Zmiana opóźnienia na odcinku wynosi $T_i-t_i$. Postoje w obrębie kursu trwają tyle, ile przewiduje rozkład.
 
 \subsection{Zakłócenia wspólne dla linii}
-Jeśli dwa autobusy jadą tym samym odcinkiem w tym samym kierunku i w tym samym oknie rozkładowym, oba otrzymują tę samą wartość $u_{s,w}$. Współdzielenie tego składnika pozwala symulować podobne zmiany czasu jazdy na różnych liniach. Aby sprawdzić jego znaczenie, w jednym z porównań podstawiamy $u_{s,w}=0$ i zachowujemy pozostałe losowania.
+Jeśli dwa autobusy mają planowy odjazd na tym samym skierowanym odcinku w tym samym oknie rozkładowym, oba otrzymują tę samą wartość $u_{s,w}$. Każdy odcinek ma osobny, niezależnie losowany ciąg zakłóceń. Współdzielenie tego składnika pozwala symulować podobne zmiany czasu jazdy na różnych liniach. Aby sprawdzić jego znaczenie, w jednym z porównań podstawiamy $u_{s,w}=0$ i zachowujemy pozostałe losowania.
 
 \section{Łańcuchy i pętle}
 \subsection{Reguła przenoszenia opóźnienia}
@@ -31,7 +31,7 @@ Dla kolejnych kursów w obiegu oznaczamy opóźnienie poprzedniego przyjazdu prz
 \[
  D_{\mathrm{odj}}=\max\{0,\ D+L_{\mathrm{wym}}-L,\ \delta\}.
 \]
-Zero oznacza, że każdy kurs rozpoczyna się najwcześniej o godzinie rozkładowej. Zasada dotyczy także początków obiegów i kursów z warunkiem brzegowym. Na przystankach pośrednich pojazd zachowuje planową długość postoju i może odjechać przed godziną z rozkładu.
+Poprawkę $\delta$ losujemy osobno dla każdego kursu z rozkładu normalnego o średniej i odchyleniu standardowym przypisanych do linii lub jej grupy. Zero we wzorze oznacza, że każdy kurs rozpoczyna się najwcześniej o godzinie rozkładowej. Zasada dotyczy także początków obiegów i kursów z warunkiem brzegowym. Na przystankach pośrednich pojazd zachowuje planową długość postoju i może odjechać przed godziną z rozkładu.
 
 \subsection{Warunki brzegowe}
 W głównej ocenie symulujemy całą sieć, uwzględniając wszystkie kursy w obiegu każdego autobusu. Opóźnienie pierwszego odjazdu w obiegu wyznacza model na podstawie losowania. Przy następnych kursach uwzględnia też opóźnienie z poprzedniego kursu. W badaniu przenoszenia parametrów symulujemy tylko sześć wybranych linii (sekcja~\ref{sec:dobor-linii-transfer}). Poprzedni kurs autobusu może wtedy należeć do linii poza symulacją. W takim przypadku opóźnienie na końcu tego kursu losujemy z przygotowanego wcześniej zbioru obserwacji kalibracyjnych (CALIB). Tę samą zasadę stosujemy w obu wariantach.
@@ -40,10 +40,30 @@ Wartości losowe przygotowujemy dla całej sieci, zanim wybierzemy kursy do symu
 
 \section{Interakcje i hierarchia parametrów}
 \subsection{Sprzężenie od odstępu między pojazdami}
-Dla $\gamma=0$ obliczamy opóźnienia bezpośrednio wzdłuż obiegów. Gdy $\gamma>0$, korzystamy z silnika zdarzeniowego, który śledzi odstępy między autobusami w trakcie symulacji.
+Dla $\gamma=0$ obliczamy opóźnienia bezpośrednio wzdłuż obiegów. Gdy $\gamma>0$, silnik zdarzeniowy mnoży przez $\gamma$ różnicę między symulowanym a rozkładowym odstępem od poprzedniego autobusu tej samej linii i kierunku. Tak otrzymaną poprawkę dodaje do czasu jazdy na następnym odcinku. W końcowym modelu zachowaliśmy $\gamma=0$. Dodatkowe porównanie pokazało niewielką poprawę odwzorowania krótkich odstępów przy małym sprzężeniu w skali sieci oraz niestabilne przebiegi przy silniejszym sprzężeniu (sekcja~\ref{sec:sprzezenie-odstepy-gps}). Wspólne zakłócenia $u_{s,w}$ działają niezależnie od ustawienia $\gamma$.
 
 \subsection{Parametry wspólne, grupowe i lokalne}
-Zestaw parametrów zapisujemy w rejestrze. Przy uruchomieniu symulacji rejestr określa, które wartości są wspólne dla sieci, które dotyczą grupy linii, a które dopasowano do konkretnej linii. Parametry lokalne mają pierwszeństwo przed grupowymi, a grupowe przed wspólnymi dla całej sieci. Dla linii bez własnego dopasowania stosujemy parametry jej grupy.
+Zestaw parametrów zapisujemy w rejestrze. Rozrzut efektu dnia oraz skala i korelacja wspólnych zakłóceń są wspólne dla całej sieci. Pozostałe osiem parametrów dopasowujemy dla poszczególnych linii i grup (sekcja~\ref{sec:kalibracja-modelu}). Wartości dopasowane do konkretnej linii mają pierwszeństwo. W grupie częstszych linii typowy planowy odstęp między odjazdami wynosi najwyżej 20 min, a w drugiej grupie jest dłuższy. Próg to mediana odstępów wyznaczonych dla sześciu linii użytych do dopasowania warstwy wspólnej. Przy braku przypisania do grupy stosujemy zestaw ogólny z rejestru. Wartości dla linii 179 i 301 podano w sekcji~\ref{sec:przyklady-parametrow}, a źródło pełnego rejestru w sekcji~\ref{sec:archiwum-wynikow}.
+
+\begin{table}[H]
+\centering
+\caption{Parametry wspólne i stałe ustawienia pełnego DES. Wartości dopasowane zaokrąglono.}
+\label{tab:parametry-wspolne-des}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
+\toprule
+Parametr lub ustawienie & Wartość & Znaczenie i pochodzenie \\
+\midrule
+$\sigma_d$ & 4,12 s & Odchylenie standardowe efektu dnia. Dopasowanie na CALIB. \\
+$\sigma_u$ & 33,20 s & Odchylenie standardowe wspólnego zakłócenia na odcinku. Dopasowanie na CALIB. \\
+$\rho_u$ & 0,828 (bez jednostki) & Zależność zakłóceń w sąsiednich oknach. Dopasowanie na CALIB. \\
+Okno zakłóceń & 15 min & Stała szerokość okna od początku doby obsługi. Okno wybieramy według planowego odjazdu. \\
+Pory szczytu & 07:00--09:00 i 15:00--18:00 & Stałe przedziały wyboru dryfu, bez końcowej godziny. Poza nimi obowiązuje osobny dryf. \\
+$\gamma$ & 0 (bez jednostki) & Sprzężenie od odstępu wyłączone w wybranym modelu. \\
+Minimum czasu jazdy & 1 s & Stała dolna granica czasu przejazdu utrzymująca kolejność zdarzeń. \\
+Najwcześniejszy start kursu & Godzina z rozkładu & Stała reguła dla pierwszego odjazdu w każdym kursie. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Modele odniesienia i warianty uproszczone}
 Sam rozkład przewiduje przyjazd o planowanej godzinie. Model autoregresyjny (AR) wyznacza opóźnienie na następnym przystanku na podstawie poprzedniego opóźnienia generowanego przez ten model. Nie otrzymuje rzeczywistego poprzedniego opóźnienia z TEST. Model empiryczny losuje przyrosty opóźnienia z danych kalibracyjnych. Te warianty służą jako punkty odniesienia przy ocenie dokładności przyjazdów. Porównujemy też dwa warianty uproszczone. DES z rozciętymi obiegami zaczyna każdy kurs niezależnie od poprzedniego kursu pojazdu, zachowując wspólne zakłócenia $u$. DES bez wspólnych zakłóceń zachowuje obiegi i efekt dnia, a wyłącza składnik $u$.

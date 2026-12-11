@@ -1,5 +1,6 @@
 \chapter{REZULTATY SYMULACJI}
 \section{Przenoszenie opóźnień między kursami w danych GPS}
+\label{sec:wyniki-zapas-gps}
 Układając rozkład, organizator musi zdecydować, ile czasu zostawić autobusowi na pętli przed następnym kursem. Krótka przerwa pozwala lepiej wykorzystać pojazd, ale może sprawić, że spóźni się także następny odjazd. Dane GPS pomagają wskazać obiegi, w których warto rozważyć zmianę długości przerw.
 
 \subsection{Zależność od zapasu na pętli}
@@ -68,6 +69,8 @@ Przed oceną wstrzymywania autobusów na linii 179 należy sprawdzić, czy model
 
 \section{Ocena dokładności DES na danych TEST}
 Organizator, który chce porównać dwie wersje rozkładu przed wdrożeniem, potrzebuje punktu odniesienia do oceny wiarygodności symulacji. Kluczowe jest, o ile lepiej od samych godzin rozkładowych model odtwarza przyjazdy z GPS i dla jakich linii oraz pór dnia daje tę poprawę. Takie porównanie pomaga dobrać model do zadania i ocenić, czy spodziewany zysk z planowanej zmiany jest duży w stosunku do obserwowanych błędów.
+
+W głównej ocenie zestawiliśmy sześć wariantów na tych samych 1\,157\,284 przyjazdach z dziesięciu zwykłych dób TEST. Osobno oceniliśmy 345\,485 przyjazdów z trzech dób wokół Święta Niepodległości (sekcja~\ref{sec:doby-oceny-modelu}). Wyniki odnoszą się do przyjazdów, których czasy można było wiarygodnie odtworzyć z GPS. Zgodność obu silników na tych samych wejściach sprawdziliśmy osobno (sekcja~\ref{sec:wydajnosc-des}).
 
 \subsection{Błąd przyjazdów na korytarzu}
 Główna ocena obejmuje całą sieć. W tabeli pokazujemy linie z korytarza, od którego zaczęliśmy projekt: linię 179 i pięć linii dzielących z nią część trasy. Tabela podaje RMSE średniej prognozy z 30 powtórzeń na przyjazdach dziesięciu zwykłych dób TEST. Każdy przyjazd ma tutaj tę samą wagę, a niższa wartość oznacza mniejszy błąd.
@@ -164,6 +167,7 @@ Do oszacowania typowej godziny przyjazdu w skali sieci najlepiej sprawdził się
 Przy planowaniu rezerwy istotne jest, jak często i o ile autobusy się spóźniają. Pełny DES był najbliżej GPS dla 99. percentyla bezwzględnych odchyleń od rozkładu, ale nadal zaniżał go o blisko 109 s. Dlatego przy ocenie ryzyka dużych spóźnień warto zestawić symulację z rozkładem odchyleń zaobserwowanych w GPS.
 
 \section{Wpływ obiegów i wspólnych zakłóceń}
+\label{sec:wyniki-obiegi-u}
 Przy utrudnieniu dyspozytor potrzebuje wiedzieć, czy opóźnienie wpłynie na późniejsze kursy tego samego pojazdu i czy w tym samym czasie ucierpią inne linie. Porównanie wariantów DES pomaga ustalić, które mechanizmy są potrzebne do takiej analizy i jaki mają wpływ na dokładność przyjazdów.
 
 \subsection{Porównanie z wariantem z rozciętymi obiegami}
@@ -186,9 +190,10 @@ Przy ocenie, czy utrudnienie wymaga reakcji na jednej czy na kilku liniach, trze
 Jeśli potrzeba skierowania rezerwy na kilka linii pojawia się tylko po włączeniu wspólnego składnika, przed decyzją warto potwierdzić ją danymi o konkretnym utrudnieniu lub powtórzyć porównanie przy słabszej zależności. Korelacje liczyliśmy na dostępnych obserwacjach dla par z listy 390 wybranej na CALIB. W poszczególnych dobach zwykłego TEST do głównego porównania kwalifikowało się od 159 do 343 par. Do ustalenia przyczyn byłyby potrzebne dane o zdarzeniach drogowych.
 
 \section{Eksperyment scenariuszowy: podatność sieci na zakłócenia}
+\label{sec:wyniki-zaklocenia}
 Gdy w szczycie pojawia się utrudnienie, dyspozytor musi ustalić, które późniejsze odjazdy mogą ucierpieć i jak długo opóźnienie wywołane zdarzeniem może być widoczne. Porównanie miejsc i siły spowolnienia pozwala ocenić, gdzie warto wcześniej przygotować plan reakcji i które kursy objąć monitoringiem po zdarzeniu.
 
-Poniższe wyniki pochodzą z eksperymentów na zamrożonym modelu. Punktem odniesienia jest symulacja bez utrudnienia.
+Porównanie z GPS weryfikuje dokładność przyjazdów w ocenianych dobach. Zasięg zakłócenia oceniamy na podstawie różnicy między symulacją ze spowolnieniem a symulacją bez spowolnienia. Wynik pokazuje, które kursy mogą przejąć opóźnienie przy założonej lokalizacji, czasie i sile utrudnienia. Przykładowy przebieg dla odcinka Muzeum Narodowe - Jubilat pokazano w Unity (rys.~\ref{fig:unity-zaklocenie}).
 \subsection{Które kursy się opóźniły i jak długo utrzymywał się skutek?}
 Po dodaniu 5 min jazdy z Ronda Grunwaldzkiego do Konopnickiej opóźniły się wszystkie kursy z planowym odjazdem z początku odcinka między 16:30 a 17:00. Były to 24 kursy w każdej z sześciu dób roboczych i 16 w każdej z czterech dób weekendowych, co daje średnio 20,8 kursu na dobę. Na odcinku od Placu Inwalidów do AGH / UR liczby były takie same.
 

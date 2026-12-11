@@ -1,5 +1,6 @@
 \documentclass[12pt,a4paper,oneside]{report}
 \usepackage{agh_ssd}
+\usepackage{array}
 \usepackage{tikz}
 \title{Symulacja propagacji opóźnień w sieci autobusowej Krakowa}
 \author{Kacper Lipiec\\Bartosz Lech\\Kamil Trojan}
@@ -48,7 +49,8 @@ Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakł
 \chapter{Materiały uzupełniające}
 
 \section{Dane do odtworzenia wyników}
-Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy poza repozytorium. Archiwum można uzyskać przez opcję \textit{Poproś o dostęp} w \href{https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link}{folderze projektu na Dysku Google}.
+\label{sec:archiwum-wynikow}
+Surowe raporty GTFS-RT oraz rozkłady GTFS przechowujemy poza repozytorium. Archiwum można uzyskać przez opcję \textit{Poproś o dostęp} w \href{https://drive.google.com/drive/folders/1Ou5NgUdetd-nhAqDQBy03UHO1_KZZ-WL?usp=drive_link}{folderze projektu na Dysku Google}. Zamrożony zbiór do odtwarzania analiz obejmuje rejestr wybranego modelu z parametrami wspólnymi, grupowymi i indywidualnymi. Instrukcja projektu wskazuje, jak rozmieścić pliki obu części archiwum i sprawdzić ich zgodność z wynikami opublikowanymi w repozytorium.
 
 \section{Uzupełniające wyprowadzenia}
 Dla obserwacji $y$ i $K$ realizacji prognozy $\hat y_k$, przy $\bar y=K^{-1}\sum_k\hat y_k$, zachodzi
@@ -139,25 +141,26 @@ Kalendarz pokazuje przeznaczenie każdej doby od początku kalibracji do ostatni
 \label{fig:kalendarz-dob}
 \end{figure}
 
+\clearpage
 \section{Dopasowane parametry linii 179 i 301}
 \label{sec:przyklady-parametrow}
-Linia 179 była punktem wyjścia do budowy modelu, a linię 301 wykorzystaliśmy w scenariuszach zmiany rozkładu. Tabela pokazuje zestawy ośmiu parametrów indywidualnych użytych w zamrożonym modelu. Położenie blisko granicy zakresu wskazuje, które wartości warto ponownie sprawdzić przy kalibracji z innym zakresem prób.
+Linia 179 była punktem wyjścia do budowy modelu, a linię 301 wykorzystaliśmy w scenariuszach zmiany rozkładu. Tabela zestawia zakresy przeszukiwane w kalibracji indywidualnej i wartości zapisane w zamrożonym modelu. Położenie blisko granicy zakresu wskazuje, które wartości warto ponownie sprawdzić przy kalibracji z innym zakresem prób.
 
 \begin{table}[H]
-\centering
+\centering\small
 \caption{Dopasowane wartości parametrów linii 179 i 301. Gwiazdka oznacza położenie w górnych 5\% zakresu przyjętego w kalibracji.}
-\begin{tabular}{@{}llrr@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}lrrr@{}}
 \toprule
-Parametr & Jednostka & Linia 179 & Linia 301 \\
+Parametr & Jednostka & Zakres & Linia 179 & Linia 301 \\
 \midrule
-Dryf w szczycie porannym & s/min & $-0{,}04$ & $11{,}09^{*}$ \\
-Dryf w szczycie popołudniowym & s/min & $6{,}23$ & $-5{,}97$ \\
-Dryf poza szczytem & s/min & $11{,}79^{*}$ & $-0{,}70$ \\
-Skala szumu odcinka & s & $1{,}99$ & $15{,}95$ \\
-Liczba stopni swobody szumu & bezwymiarowa & $5{,}36$ & $5{,}78$ \\
-Minimalny postój między kursami & s & $60{,}48$ & $72{,}50$ \\
-Średnia losowej poprawki odjazdu & s & $-36{,}86$ & $-8{,}45$ \\
-Odchylenie standardowe poprawki odjazdu & s & $98{,}93$ & $105{,}63$ \\
+Dryf w szczycie porannym & s/min & $[-12,12]$ & $-0{,}04$ & $11{,}09^{*}$ \\
+Dryf w szczycie popołudniowym & s/min & $[-12,12]$ & $6{,}23$ & $-5{,}97$ \\
+Dryf poza szczytem & s/min & $[-12,12]$ & $11{,}79^{*}$ & $-0{,}70$ \\
+Skala szumu odcinka & s & $[1,80]$ & $1{,}99$ & $15{,}95$ \\
+Liczba stopni swobody szumu & bezwymiarowa & $[5,15]$ & $5{,}36$ & $5{,}78$ \\
+Minimalny postój między kursami & s & $[0,300]$ & $60{,}48$ & $72{,}50$ \\
+Średnia losowej poprawki odjazdu & s & $[-120,120]$ & $-36{,}86$ & $-8{,}45$ \\
+Odchylenie standardowe poprawki odjazdu & s & $[0,120]$ & $98{,}93$ & $105{,}63$ \\
 \bottomrule
 \end{tabular}
 \end{table}

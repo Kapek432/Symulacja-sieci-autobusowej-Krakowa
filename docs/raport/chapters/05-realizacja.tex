@@ -1,12 +1,51 @@
 \chapter{REALIZACJA PRAKTYCZNA}
+\section{Przebieg prac}
+Prace zaczęliśmy od uruchomienia rejestratora danych ZTP i zbudowania modelu dla linii 179. Na jednej linii można było sprawdzić, czy planowane przyjazdy i odjazdy da się połączyć z obserwacjami i jak model przekazuje opóźnienie na następny kurs. Następnie objęliśmy analizą linie dzielące część trasy z 179, a później sieć autobusową MPK. Przy przejściu do całej sieci zachowaliśmy pełne obiegi, bo ten sam autobus może w ciągu doby obsługiwać różne linie. Parametry dopasowaliśmy w kolejności od wspólnych dla sieci do grupowych i indywidualnych.
+
+Jednym z problemów była niejednoznaczna kolejność zdarzeń w raportach GPS. W części par kursów odtworzony odjazd następnego kursu wypadał przed przyjazdem poprzedniego. Porównaliśmy przedziały niepewności obu czasów i w analizie przenoszenia opóźnień odłożyliśmy pary z odwróconą chronologią (rozdział~\ref{chap:dane-porownawcze}).
+
+Po kalibracji wybraliśmy wariant na osobnych dobach SELECT, zamroziliśmy parametry i wykonaliśmy ocenę oraz eksperymenty. W dodatkowej próbie z większym sprzężeniem odstępów część przebiegów przerwano po przekroczeniu granicy 24 godzin opóźnienia. Słabsze sprzężenie tylko nieznacznie poprawiło odtworzenie krótkich odstępów w całej sieci i nadal dawało ich za mało na linii 179. Dlatego nie zmieniliśmy ustawienia użytego w końcowych scenariuszach (sekcja~\ref{sec:sprzezenie-odstepy-gps}).
+
 \section{Założenia projektowe}
-Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane cechy ruchu. Zestaw statystyk używanych do tego porównania oznaczamy przez $S$. Statystyki odniesienia, ich skale i wagi wyznaczamy na danych kalibracyjnych. Parametry dobieramy tak, aby zminimalizować ważoną sumę bezwzględnych różnic między statystykami symulacji i obserwacji. Każdą różnicę dzielimy przez skalę danej statystyki.
+Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane cechy ruchu. Porównujemy cztery rodziny statystyk:
+\begin{itemize}
+  \item kwantyle 10\%, 50\%, 90\% i 95\% odchylenia czasu przejazdu od planu dla poszczególnych linii i pór doby,
+  \item medianę opóźnienia pochłoniętego podczas przerwy oraz odsetek następnych odjazdów mieszczących się w granicach minuty od rozkładu, według długości planowanej przerwy,
+  \item korelację opóźnienia końcowego przyjazdu z opóźnieniem odjazdu następnego kursu tego samego pojazdu,
+  \item korelację zmian czasu jazdy dla par linii korzystających ze wspólnych odcinków, po odjęciu typowej wartości dla linii, odcinka i pory doby.
+\end{itemize}
+Zestaw statystyk oznaczamy przez $S$. Minimalizujemy ważoną sumę bezwzględnych różnic między $S$ z symulacji i obserwacji. Każdą różnicę dzielimy przez skalę wyznaczoną przez wielokrotne losowanie całych dób z CALIB. Uwzględnione w danym dopasowaniu rodziny mają tę samą łączną wagę, dzieloną po równo między statystyki należące do każdej z nich.
 
 \section{Oprogramowanie}
-Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji zdarzeń dyskretnych \cite{simpy}, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta.
+Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji zdarzeń dyskretnych \cite{simpy}, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta, a panel wyników działa w przeglądarce i wykorzystuje React oraz TypeScript.
+
+\subsection{Uruchomienie przykładu}
+W głównym katalogu rozpakowanego projektu należy wykonać poniższe polecenia. Potrzebne są \texttt{uv} i Python 3.14 lub nowszy. Przykład korzysta z małego rozkładu zapisanego w testach, uruchamia oba silniki DES i porównuje opóźnienia przyjazdów. Poprawny wynik to \texttt{1 passed}.
+
+{\small
+\begin{verbatim}
+uv sync --frozen
+uv run --frozen pytest -q \
+  tests/sim/test_run.py::test_fast_engine_gives_same_events_as_simpy
+\end{verbatim}
+}
+
+\begin{minipage}{\linewidth}
+Panel można uruchomić po instalacji Node.js~24 z npm. Po wykonaniu poleceń poniżej jest dostępny pod adresem \url{http://localhost:5180/}.
+
+{\small
+\begin{verbatim}
+npm --prefix apps/panel-walidacji ci
+npm --prefix apps/panel-walidacji run dev
+\end{verbatim}
+}
+\end{minipage}
+
+Do pokazu odtwarzania należy otworzyć katalog \texttt{unity/} w Unity~6000.6.6f1, w folderze \texttt{Assets/Scenes/} wybrać scenę \texttt{BusReplay} i nacisnąć \textit{Play}. Przykładowe dane tej sceny znajdują się w paczce. Szczegóły pozostałych scen i przygotowania obserwacji można znaleźć w \href{https://github.com/Kapek432/Symulacja-sieci-autobusowej-Krakowa#readme}{instrukcji projektu}. Dostęp do archiwum potrzebnego do odtworzenia końcowych analiz opisano w sekcji~\ref{sec:archiwum-wynikow}.
 
 \section{Szczegóły implementacji}
 \subsection{Kalibracja i zamrożenie modelu}
+\label{sec:kalibracja-modelu}
 Warstwę wspólną dopasowano w dwóch restartach po 256 prób, grupową w dwóch po 96 prób, a każdą lokalną w dwóch po 64 próby. Indywidualne parametry dopasowaliśmy dla 155 linii.
 
 Dla każdej linii z indywidualnym dopasowaniem dobieramy osiem parametrów.
@@ -25,7 +64,13 @@ Dwa restarty pozwalają sprawdzić, czy osobne uruchomienia optymalizacji dają 
 Wraz z wynikami zapisujemy protokół, podział dni, źródła parametrów, wersje bibliotek i sumy kontrolne plików.
 
 \subsection{Weryfikacja implementacji}
-Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolejności danych, warunki brzegowe oraz rozdział danych kalibracyjnych i walidacyjnych. Przy $\gamma=0$ sprawdzamy też zgodność wyników szybszej metody obliczeń z wynikami silnika SimPy.
+Testy sprawdzają kolejność kursów, powtarzalność losowań po zmianie kolejności danych, warunki brzegowe oraz rozdział danych kalibracyjnych i walidacyjnych. Przy $\gamma=0$ porównaliśmy też zgodność obliczeń bezpośrednio wzdłuż obiegów (silnik \texttt{fast}) z wynikami silnika SimPy.
+
+\subsection{Czas obliczeń dla całej sieci}
+\label{sec:wydajnosc-des}
+Pomiar wykonaliśmy na komputerze z Apple M1 Pro i 16 GB pamięci, dla doby obsługi 14 października 2026 r. z CALIB. W każdym przebiegu symulowaliśmy 154 linie i 10\,279 kursów, uzyskując 218\,738 wierszy z czasami wizyt na przystankach. Dla obu silników użyliśmy końcowych parametrów i tych samych pięciu ziaren losowania (60101--60105). Maksymalna różnica między odpowiadającymi sobie czasami przyjazdów i odjazdów była mniejsza niż $10^{-6}$~s.
+
+Mediana czasu jednego przebiegu wyniosła 1,18 s dla silnika \texttt{fast} i 1,73 s dla SimPy. Pomiar obejmował przygotowanie losowań, obliczenie opóźnień i utworzenie tabeli wyników w pamięci. Sieć z rozkładu przygotowaliśmy przed pomiarem.
 
 \subsection{Protokół oceny modelu na danych TEST}
 W głównym porównaniu w każdej dobie TEST wykonujemy po 30 realizacji każdego modelu losowego z ziarnami 60101--60130. Prognozą podstawową jest średni czas przyjazdu z tych realizacji. Błędy modeli liczymy na wspólnym zestawie przyjazdów z GPS.
@@ -89,6 +134,7 @@ Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 
 \centering
 \includegraphics[width=0.95\linewidth]{../figures/unity-demo/zaklocenie.png}
 \caption{Scena zakłócenia na odcinku Muzeum Narodowe - Jubilat. Lista wariantów pozwala przełączyć przebieg kontrolny i przejazd wydłużony o pięć minut.}
+\label{fig:unity-zaklocenie}
 \end{figure}
 
 \begin{figure}[H]
