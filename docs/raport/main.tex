@@ -23,10 +23,12 @@
 \begin{center}
   {\Huge\bfseries Streszczenie\par}
 \end{center}
-\vspace{60pt}
+\vspace{20pt}
 Opracowaliśmy symulację zdarzeń dyskretnych (DES) dla sieci autobusowej MPK w Krakowie. Wykorzystaliśmy rozkłady GTFS oraz samodzielnie zbierane komunikaty GTFS Realtime. Model odwzorowuje następstwo kursów tego samego pojazdu oraz losowe zakłócenia czasu jazdy. W Unity można odtwarzać pozycje obserwowane i symulowane ze wspólnym zegarem. Panel w przeglądarce pozwala porównać dokładność modeli i przeglądać wyniki eksperymentów.
 
-Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na dziesięciu zwykłych dobach testowych oceniliśmy 1\,157\,284 przyjazdy. Najniższy średni dobowy RMSE uzyskał DES z rozciętymi obiegami (229,09 s). Dla pełnego DES, wybranego wcześniej do eksperymentów, RMSE wyniósł 235,93 s, a dla rozkładu 257,22 s. Przedział niepewności różnicy między pełnym DES a rozkładem obejmował zero. Osobno zbadaliśmy rozkłady opóźnień, ich przenoszenie między kursami, zależności na wspólnych odcinkach i jakość obserwacji.
+Parametry dopasowaliśmy indywidualnie dla 155 linii. Do kalibracji, wyboru wariantu i końcowej oceny użyliśmy osobnych dób. Na dziesięciu zwykłych dobach testowych oceniliśmy 1\,157\,284 przyjazdy. Najniższy średni dobowy RMSE uzyskał DES z rozciętymi obiegami (229,09 s). Dla pełnego DES, wybranego wcześniej do eksperymentów, RMSE wyniósł 235,93 s, a dla rozkładu 257,22 s. Różnica RMSE (pełny DES minus rozkład) wyniosła $-21{,}29$ s z przedziałem 95\% od $-43{,}28$ do $+4{,}46$ s, obejmującym zero.
+
+Po przyjeździe spóźnionym o co najmniej 10 min, przy przerwie od 10 do poniżej 15 min, następny kurs ruszał co najmniej 2 min po czasie w 44,6\% par w GPS i 67,9\% w pełnym DES. Model rzadziej osiągał próg spóźnienia przyjazdu, lecz po jego przekroczeniu zbyt często przenosił opóźnienie na kolejny kurs.
 
 Po zamrożeniu modelu porównaliśmy z przebiegami kontrolnymi scenariusze zakłóceń, zmian zapasu w rozkładzie i wykorzystania autobusu rezerwowego. W czterech studiach przypadku oceniliśmy zmiany w ofercie autobusowej: połączenie Miasteczka Studenckiego AGH z TAURON Areną, dojazd przez Libertów do Czerwonych Maków, połączenie Górki Narodowej z Parkiem Wodnym i Czyżynami oraz dowóz do dworca Kraków Płaszów. Zależnie od pytania porównywaliśmy podróże na podstawie rozkładów, symulowanych czasów przyjazdów i odjazdów albo obu źródeł. Ocena modelu uwzględnia ograniczenia pomiarów GPS i uproszczony opis postojów na przystankach.
 \clearpage

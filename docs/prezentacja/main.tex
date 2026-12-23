@@ -64,7 +64,50 @@ Z samodzielnie zebranych \textbf{raportów GPS} odtworzyliśmy czasy przyjazdów
 \source{Zwykła doba to typowy dzień roboczy albo weekendowy. Święta, dni bezpośrednio przed nimi i po nich oraz dobę zmiany czasu oznaczyliśmy osobno.}
 \end{frame}
 
+\begin{frame}{Kiedy opóźnienie przechodzi na następny kurs?}
+Po przyjeździe spóźnionym o \emphasis{co najmniej 10 min} sprawdzamy, jak często kolejny kurs ruszał \emphasis{co najmniej 2 min po czasie}.
+\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.69cm,font=\small]
+\node[anchor=east,font=\bfseries\small] at (0,5) {Planowa przerwa};
+\node[anchor=west,font=\bfseries\small] at (.3,5) {Późne odjazdy w GPS};
+\node[anchor=east,font=\bfseries\small] at (10.4,5) {Pary};
+\foreach \y/\t/\v/\lab/\n in {4/{poniżej 5 min}/100/100/70,3/{5 do poniżej 10 min}/97.74/{97,7}/531,2/{10 do poniżej 15 min}/44.64/{44,6}/{1\,539},1/{co najmniej 15 min}/11.46/{11,5}/{5\,331}}{
+\node[anchor=east] at (0,\y) {\t};
+\fill[KrakbusLight] (.4,\y-.27) rectangle (7.4,\y+.27);
+\fill[KrakbusGreen] (.4,\y-.27) rectangle ({.4+.07*\v},\y+.27);
+\node[anchor=west,font=\bfseries] at ({.4+.07*\v},\y) {\lab\%};
+\node[anchor=east] at (10.4,\y) {\n};}
+\end{tikzpicture}
+\end{center}
+\takeaway{Warto zacząć od obiegów, w których duże spóźnienia regularnie poprzedzają krótką przerwę na pętli.}
+\source{Własne obserwacje GPS, 10 zwykłych dób TEST. Próg spóźnienia przyjazdu spełniło 7\,471 z 45\,154 par.}
+\end{frame}
+
+\begin{frame}{Czy pięć minut więcej na pętli wystarczy?}
+\small Autobus miał dojechać na pętlę o 16:00. Przyjechał 12 minut później i potrzebuje dwóch minut na obrót. Porównajmy dwa rozkłady dla tego samego pojazdu.
+\medskip
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.85cm,font=\small]
+\draw[->,thick,KrakbusMuted] (0,0)--(16.2,0);
+\draw[line width=3pt,KrakbusGray] (0,0)--(12,0);
+\draw[line width=3pt,KrakbusGreen] (12,0)--(14,0);
+\foreach \x in {0,10,12,14,15} \draw[thick] (\x,-.1)--(\x,.1);
+\node[align=left,anchor=west] at (-.2,.75) {Planowy przyjazd\\16:00};
+\node[align=center] at (10,-.77) {16:10\\plan A};
+\node[align=right,anchor=east] at (12.3,.75) {Przyjazd po czasie\\16:12};
+\node[align=left,anchor=west,text=KrakbusGreen] at (13.5,.75) {Gotowość\\16:14};
+\node[align=center] at (15,-.77) {16:15\\plan B};
+\node[anchor=west,text=KrakbusMuted] at (0,-.7) {Spóźnienie 12 min, obrót 2 min};
+\end{tikzpicture}
+\end{center}
+\emphasis{A. Przerwa 10 min}\quad Odjazd o 16:14, czyli 4 min po czasie.\par
+\emphasis{B. Przerwa 15 min}\quad Autobus czeka i rusza o 16:15 zgodnie z planem.
+\source{Przykład przy zerowej poprawce losowej odjazdu. Odjazd z pętli może nastąpić najwcześniej o godzinie rozkładowej.}
+\end{frame}
+
 \begin{frame}{Czy symulacja przybliża czasy przyjazdu z GPS?}
+\small Porównaliśmy prognozy z przyjazdami odtworzonymi z GPS. Im niższy RMSE, tym mniejszy błąd prognozy. Duże pomyłki mają większy wpływ na wynik.\par\medskip
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.59\textwidth}
 {\small\textbf{Średni dobowy RMSE przyjazdu [s]}}\par
@@ -85,15 +128,108 @@ Z samodzielnie zebranych \textbf{raportów GPS} odtworzyliśmy czasy przyjazdów
 \end{tikzpicture}
 \end{column}
 \begin{column}{.36\textwidth}
-\headlinevalue{1{,}16 mln}\par
+\headlinevalue{1\,157\,284}\par
 {\small sprawdzonych przyjazdów}
 \medskip
 
-{\small Na TEST najniższy RMSE miał DES z rozciętymi obiegami. Pełny DES uzyskał RMSE o 21 s niższy od rozkładu.}
+{\small Pełny DES minus rozkład\\\emphasis{$-21{,}3$ s}. Przedział 95\% od $-43{,}3$ do $+4{,}5$ s obejmuje zero.}
 \end{column}
 \end{columns}
 
-\takeaway{Na SELECT wybraliśmy pełny DES do eksperymentów. Zachowuje obiegi, więc pozwala śledzić opóźnienia w dalszych kursach tego samego autobusu.}
+\takeaway{Pełny DES zachowuje obiegi. Przy przerwie od 10 do poniżej 15 min i spóźnieniu od 10 min odsetek późnych odjazdów wyniósł 67,9\% wobec 44,6\% w GPS.}
+\source{Prognoza modeli losowych to średnia z 30 realizacji na dobę. Każda doba ma tę samą wagę w średnim RMSE.}
+\end{frame}
+
+\begin{frame}{Gdzie lokalne utrudnienie opóźni dalsze kursy?}
+\small Przy utrudnieniu o \textbf{5 min} na każdym z tych dwóch odcinków spóźniało się bezpośrednio średnio \textbf{20,8 kursu na dobę}.
+\par\bigskip
+\textbf{Dalsze opóźnione kursy na 100 opóźnionych bezpośrednio}
+\par\medskip
+\begin{tikzpicture}[x=1cm,y=.8cm,font=\small]
+\foreach \tick in {0,20,40,60} {
+  \draw[KrakbusGray] ({4.72+.13*\tick},.85) -- ({4.72+.13*\tick},3.28);
+  \node[below,text=KrakbusMuted,font=\scriptsize] at ({4.72+.13*\tick},.85) {\tick};
+}
+\foreach \y/\place/\destination/\rate in {
+  2.8/{Rondo Grunwaldzkie}/{Konopnickiej}/60,
+  1.55/{Plac Inwalidów}/{AGH / UR}/26} {
+  \node[anchor=east,align=right,inner sep=0pt] at (4.47,\y) {\textbf{\place}\\[-.2em]{\scriptsize do \destination}};
+  \fill[KrakbusGreen] (4.72,\y-.27) rectangle ({4.72+.13*\rate},\y+.27);
+  \node[right,inner sep=5pt,font=\bfseries\large] at ({4.72+.13*\rate},\y) {\rate};
+}
+\end{tikzpicture}
+\takeaway{Po utrudnieniu warto sprawdzić, jakie kursy te same autobusy mają wykonać później.}
+\source{Średnie z 10 dni testowych. Przeliczenie z 12,4 i 5,4 dalszego opóźnionego kursu na dobę. Liczyliśmy kursy z przyjazdem co najmniej minutę później niż bez utrudnienia.}
+\end{frame}
+
+\begin{frame}{Rezerwa skraca przede wszystkim długą przerwę}
+\small Po utrudnieniu między Muzeum Narodowym a Jubilatem dyspozytor ma \textbf{jeden wolny autobus} na Osiedlu Podwawelskim.
+\par\medskip
+O 17:02 wysyła go na \textbf{linię 124}, bo tam zapowiada się najdłuższa przerwa między odjazdami.
+\vspace{1.25em}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\headlinevalue{4 min 34 s}\\[.4em]
+O tyle krótsza jest najdłuższa przerwa po dodaniu odjazdu.
+\end{column}
+\begin{column}{.44\textwidth}
+\headlinevalue{4,4 s}\\[.4em]
+O tyle krócej pasażerowie czekają średnio na trzech liniach łącznie.
+\end{column}
+\end{columns}
+
+\vspace{1em}
+\takeaway{Żeby skrócić długą przerwę, wyślij rezerwę tam, gdzie zapowiada się najdłuższe oczekiwanie na kolejny autobus.}
+\source{Linie 124, 300 i 708. Średnie z 300 porównań z tym samym utrudnieniem bez rezerwy. Czas oczekiwania od 17:00 do 18:00.}
+\end{frame}
+
+\begin{frame}{Linia 301. Co można poprawić tą samą flotą?}
+\small Linia 301 miała najwyższe średnie spóźnienie w przeglądzie pięciu dni roboczych. Chcieliśmy ustalić, ile może dać dodatkowa przerwa, a ile sama zmiana godzin odjazdów.
+\vspace{1em}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\emphasis{Dodanie 5 min przerwy}\par\smallskip
+Przesunęliśmy też dalsze kursy pojazdu. Autobusy docierały średnio \textbf{4 min 32 s później}, a planowe zajęcie taboru wzrosło o około 1,5 pojazdogodziny dziennie.
+\end{column}
+\begin{column}{.47\textwidth}
+\emphasis{Korekta godzin przy tej samej flocie}\par\smallskip
+Przesunięcie dwóch weekendowych odjazdów z Niepołomic skróciło najdłuższy odstęp z \textbf{71 do 66 min}, a średnie oczekiwanie o \textbf{10 s}.
+\end{column}
+\end{columns}
+\vspace{.6em}
+\takeaway{Najpierw sprawdźmy, czy po zmianie dwóch weekendowych odjazdów pasażerowie zdążą na przesiadki.}
+\source{W dni robocze z Niepołomic średnie oczekiwanie wzrosło o 21 s mimo skrócenia najdłuższego odstępu.}
+\end{frame}
+
+\begin{frame}{Linia 301. Z Krakowa do Niepołomic}
+\vspace{.2em}
+{\centering\includegraphics[width=\linewidth,height=.76\textheight,keepaspectratio]{mapy/linia-301.pdf}\par}
+\source{Przebieg w obu kierunkach z GTFS, 7--19 listopada 2026 r. Podkład © OpenStreetMap contributors.}
+\end{frame}
+
+\begin{frame}{Jak oceniliśmy pomysły na nowe połączenia?}
+\noindent{\large Wzięliśmy na warsztat pomysły zgłaszane przez mieszkańców, dzielnicę i omawiane przez Radę Miasta.\par}
+\bigskip
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.57\textwidth}
+\emphasis{Pomysły z lokalnych dyskusji}\par\smallskip
+\begin{itemize}
+\item Libertów - dojazd do Czerwonych Maków
+\item Górka Narodowa - dojazd do Parku Wodnego i Czyżyn
+\item Płaszów - podjazd pod dworzec
+\end{itemize}
+\end{column}
+\begin{column}{.37\textwidth}
+\emphasis{Nasz pomysł}\par\smallskip
+Bezpośredni autobus z AGH do Areny.
+\end{column}
+\end{columns}
+\bigskip
+
+\takeaway{W każdym przypadku sprawdziliśmy, co zyskują pasażerowie i ile autobusów potrzeba do obsługi.}
 \end{frame}
 
 \begin{frame}{Libertów. Jak dojechać do Czerwonych Maków?}
@@ -126,7 +262,7 @@ Wzmocnić istniejący dojazd bez wyznaczania nowej trasy.
 \end{frame}
 
 \begin{frame}{Jak wykorzystać dwa dodatkowe autobusy w Libertowie?}
-\small Z petycji mieszkańców wzięliśmy pomysł nowej linii przez Libertów. Sprawdziliśmy go obok wzmocnienia istniejącej 235. Oba warianty wymagają \textbf{dwóch dodatkowych autobusów}.
+\small Dwa dodatkowe autobusy w każdym wariancie. Wyszukiwarka wybiera najwcześniejszy przyjazd, znając cały przebieg DES. Bazą jest dotychczasowa oferta z opóźnieniami.
 \medskip
 
 \begin{center}
@@ -141,7 +277,7 @@ Borku Fałęckiego & 52,3 & \emphasis{29,8} & 33,0-34,4\\
 \end{tabular}
 \end{center}
 
-\takeaway{Nowa linia pomaga bardziej w dojeździe do Czerwonych Maków. Częstsza 235 daje większy zysk osobom jadącym w stronę Borku.}
+\takeaway{Do Czerwonych Maków wygrywa nowa linia, do Borku częstsza 235. Wybór zależy od tego, ilu mieszkańców jeździ w każdym z tych kierunków.}
 \source{13-15 listopada 2026 r. Dla Borku uwzględniono linie 204, 233 i 235. Zakres nowej linii wynika z dwóch zestawów parametrów DES.}
 \end{frame}
 
@@ -177,18 +313,18 @@ Uruchomić linię przez Park Wodny i porównać dwa warianty trasy.
 \begin{frame}{Górka Narodowa. Co daje trzeci autobus?}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.43\textwidth}
-\small Porównaliśmy lepsze zgranie odjazdów 128 z dwiema trasami nowej linii. Zgranie odjazdów pomagało przy Rondzie Barei, a nowa linia skracała podróż do Parku Wodnego.
+\headlinevalue{1,2-5,7 min}\par\smallskip
+\small O tyle krócej trwała średnio podróż do Czyżyn po dodaniu trzeciego autobusu i wydłużeniu trasy. W powrocie zysk wyniósł \textbf{1,5-4,9 min}.
 \medskip
 
-\headlinevalue{3,5-5,5 min}\par\smallskip
-Tyle średnio oszczędzał pasażer jadący do Parku Wodnego w weekendowy wieczór przy krótszej trasie. Wystarczały \textbf{dwa autobusy}.
+Do Parku Wodnego krótsza linia z dwoma autobusami dawała \textbf{3,5-5,5 min} zysku względem bazy.
 \end{column}
 \begin{column}{.54\textwidth}
 \includegraphics[width=\linewidth]{gorka-narodowa/gorka-trasy.pdf}
 \end{column}
 \end{columns}
-\takeaway{Trzeci autobus wnosił korzyść przede wszystkim w podróżach do Czyżyn i z powrotem.}
-\source{Zakres wynika ze sprawdzenia różnych przesunięć godzin odjazdu nowej linii.}
+\takeaway{Do Parku Wodnego dwa autobusy dały podobny czas podróży jak trzy. O przydziale trzeciego warto zdecydować na podstawie liczby podróży do Czyżyn i z powrotem.}
+\source{Weekendowe wieczory, 14 i 15 listopada. Trzy przesunięcia odjazdów i dwa zestawy parametrów. Wybór po symulacji.}
 \end{frame}
 
 \begin{frame}{Kraków Płaszów. Jak podjechać pod dworzec?}
@@ -221,7 +357,7 @@ Uruchomić autobus z Kokotowa z przesiadką na pociąg w Płaszowie.
 \end{frame}
 
 \begin{frame}{Płaszów. Krótsze dojście czy szybsza podróż?}
-\small Sprawdziliśmy, czy podjazd linii 143 pod dworzec albo osobny dowóz z Kokotowa pomogłyby w przesiadce na pociąg do centrum lub na lotnisko.
+\small W głównym wariancie rozkładowym podjazd 143 pod dworzec nie skrócił czasu żadnej z \textbf{5\,760 podróży} do centrum lub na lotnisko.
 \vspace{1em}
 
 \begin{columns}[T,onlytextwidth]
@@ -237,18 +373,18 @@ pracy dodatkowego autobusu na dobę. Szybszy dojazd wypadał tylko przy niewielu
 \end{column}
 \end{columns}
 \medskip
-\takeaway{Jeżeli celem jest dostęp do peronów, warto dokładniej ocenić podjazd 143 i policzyć, ilu pasażerów z niego skorzysta.}
+\takeaway{Podjazd 143 może ułatwić dostęp do peronów. Decyzja zależy od dojścia i działania wind oraz od liczby osób wysiadających przy dworcu i jadących dalej.}
 \source{Porównanie na podstawie rozkładów i dojść z 13-15 listopada 2026 r.}
 \end{frame}
 
 \begin{frame}{Nasz pomysł. Bezpośredni autobus z AGH do Areny}
-\small Chcieliśmy sprawdzić, co zmieni bezpośredni dojazd z Miasteczka Studenckiego AGH do TAURON Areny. Zaproponowaliśmy linię od Przybyszewskiego przez Miasteczko i Plac Inwalidów, wykorzystując fragmenty tras \textbf{139 i 124}.
+\small Linia od Przybyszewskiego przez Miasteczko Studenckie AGH i Plac Inwalidów do TAURON Areny wykorzystuje fragmenty tras \textbf{139 i 124}.
 \smallskip
 
 {\centering
 \includegraphics[width=.96\linewidth,height=.51\textheight,keepaspectratio,trim=48bp 117bp 0 21bp,clip]{arena-service-street/przebieg-gtfs-osm.png}\par}
 \source{Przebiegi w obu kierunkach odtworzone z GTFS na podkładzie © OpenStreetMap contributors.}
-\takeaway{Sprawdziliśmy, czy bezpośrednia linia daje większą korzyść niż dodatkowe kursy 139 i 124 przy podobnym nakładzie pracy autobusów.}
+\takeaway{Przy podobnej liczbie pojazdogodzin możemy też dodać kursy 139 i 124.}
 \end{frame}
 
 \begin{frame}{AGH - Arena. Co zyskujemy za siedem autobusów?}
@@ -270,86 +406,8 @@ Przy odjazdach co 20 min wystarcza \textbf{6 autobusów}.
 \end{column}
 \end{columns}
 \vspace{.7em}
-\takeaway{Bezpośrednia linia poprawia część podróży. Wybór częstotliwości zależy od liczby pasażerów, zwłaszcza w godzinach wydarzeń.}
+\takeaway{W obu wariantach mediana zmiany wyniosła 0 min. O przydziale siedmiu autobusów decyduje to, ilu pasażerów zyska na krótszym dojeździe na wydarzenia lub powrocie z Areny.}
 \source{Porównanie planowe używa tych samych godzin startu. Czas oczekiwania na bezpośredni autobus oszacowano osobno w DES.}
-\end{frame}
-
-\begin{frame}{Gdzie lokalne utrudnienie opóźni dalsze kursy?}
-\small Badaliśmy po jednym odcinku. Dodawaliśmy \textbf{5 min jazdy} kursom, które według rozkładu miały ruszyć z jego pierwszego przystanku między 16:30 a 17:00. Jeśli autobus nie zdążył nadrobić opóźnienia, mogło ono przejść na jego dalsze kursy.
-\par\medskip
-\textbf{Średnia liczba opóźnionych kursów w jednej dobie}\par\smallskip
-\begin{tikzpicture}[x=1cm,y=.405cm,font=\scriptsize]
-\node[anchor=west,inner sep=0pt,font=\bfseries\scriptsize] at (4.72,7) {Kursy objęte spowolnieniem};
-\node[anchor=west,inner sep=0pt,font=\bfseries\scriptsize] at (9.67,7) {Dalsze kursy tych samych autobusów};
-\foreach \start in {4.72,9.67} {
-  \foreach \tick in {0,10,20,30} {
-    \draw[KrakbusGray] ({\start+.137*\tick},.55) -- ({\start+.137*\tick},6.45);
-    \node[below,text=KrakbusMuted] at ({\start+.137*\tick},.5) {\tick};
-  }
-}
-\foreach \y/\barlabel/\direct/\directlabel/\later/\laterlabel in {
-  6/{Muzeum Narodowe $\to$ Jubilat}/29.4/{29,4}/13.87/{13,9},
-  5/{Rondo Grunwaldzkie $\to$ Konopnickiej}/20.8/{20,8}/12.3667/{12,4},
-  4/{Plac Inwalidów $\to$ AGH / UR}/20.8/{20,8}/5.3733/{5,4},
-  3/{Rondo Ofiar Katynia $\to$ Bronowice SKA}/11.0/{11,0}/4.72/{4,7},
-  2/{Góra Borkowska $\to$ Borek Fałęcki}/11.0/{11,0}/3.0633/{3,1},
-  1/{Nowy Kleparz $\to$ Radio Kraków}/15.4/{15,4}/3.0433/{3,0}} {
-  \node[anchor=east,inner sep=0pt] at (4.58,\y) {\barlabel};
-  \fill[KrakbusGray] (4.72,\y-.26) rectangle ({4.72+.137*\direct},\y+.26);
-  \node[right,inner sep=3pt,font=\bfseries\scriptsize] at ({4.72+.137*\direct},\y) {\directlabel};
-  \fill[KrakbusGreen] (9.67,\y-.26) rectangle ({9.67+.137*\later},\y+.26);
-  \node[right,inner sep=3pt,font=\bfseries\scriptsize] at ({9.67+.137*\later},\y) {\laterlabel};
-}
-\end{tikzpicture}\par
-\takeaway{Przy Rondzie Grunwaldzkim i Placu Inwalidów spowolnienie objęło średnio po 20,8 kursu. Opóźnienie przejęło średnio 12,4 dalszego kursu przy Rondzie i 5,4 przy Placu.}
-\source{10 zwykłych dób TEST. Liczyliśmy kurs, gdy przynajmniej jeden przyjazd był o minutę lub więcej późniejszy niż w symulacji bez utrudnienia.}
-\end{frame}
-
-\begin{frame}{Rezerwa skraca przede wszystkim długą przerwę}
-\small W symulacji dodaliśmy \textbf{5 min jazdy od Muzeum Narodowego do Jubilatu} kursom z planowym odjazdem z Muzeum Narodowego między 16:30 a 17:00.
-\par\smallskip
-O 17:00 dyspozytor miał jeden autobus rezerwowy na Os.~Podwawelskim. Spośród linii 124, 300 i 708 wybierał tę z największym przewidywanym opóźnieniem albo najdłuższą przewidywaną przerwą między odjazdami.
-\vspace{.9em}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\headlinevalue{4 min 34 s}\par\smallskip
-O tyle skróciła się najdłuższa część przerwy wokół 17:00.
-\end{column}
-\begin{column}{.45\textwidth}
-\headlinevalue{4,4 s}\par\smallskip
-O tyle skróciło się średnie oczekiwanie dla trzech linii łącznie.
-\end{column}
-\end{columns}
-
-\vspace{.9em}
-\takeaway{Przy reakcji po 2 min reguła najdłuższej przerwy wskazała linię 124. Obie reguły dały zbliżony efekt.}
-\source{Wyniki dla reguły najdłuższej przerwy po 2 min, średnie z 300 porównań z incydentem bez rezerwy. Założono równomierne przychodzenie pasażerów od 17:00 do 18:00.}
-\end{frame}
-
-\begin{frame}{Linia 301. Co można poprawić tą samą flotą?}
-\small Linia 301 miała najwyższe średnie spóźnienie w przeglądzie pięciu dni roboczych. Chcieliśmy ustalić, ile może dać dodatkowa przerwa, a ile sama zmiana godzin odjazdów.
-\vspace{1em}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.47\textwidth}
-\emphasis{Dodanie 5 min przerwy}\par\smallskip
-Przesunęliśmy też dalsze kursy pojazdu. Autobusy docierały średnio \textbf{4 min 32 s później}, a punktualność względem przesuniętego rozkładu się nie poprawiła.
-\end{column}
-\begin{column}{.47\textwidth}
-\emphasis{Korekta godzin przy tej samej flocie}\par\smallskip
-Przesunięcie dwóch weekendowych odjazdów z Niepołomic skróciło najdłuższą przerwę o \textbf{około 5 min}, a średnie oczekiwanie o \textbf{10 s}.
-\end{column}
-\end{columns}
-\vspace{.6em}
-\takeaway{Warto zacząć od sprawdzenia tych dwóch odjazdów i przesiadek, które zależą od ich godzin.}
-\source{W dni robocze z Niepołomic krótsza największa przerwa szła w parze ze wzrostem średniego oczekiwania.}
-\end{frame}
-
-\begin{frame}{Linia 301. Z Krakowa do Niepołomic}
-\vspace{.2em}
-{\centering\includegraphics[width=\linewidth,height=.76\textheight,keepaspectratio]{mapy/linia-301.pdf}\par}
-\source{Przebieg w obu kierunkach z GTFS, 7--19 listopada 2026 r. Podkład © OpenStreetMap contributors.}
 \end{frame}
 
 \begin{frame}{Jaką decyzję można podjąć po symulacji?}
@@ -365,21 +423,40 @@ Ustalić, jak długa przerwa uzasadnia dodatkowy odjazd i ile kosztuje utrzymani
 \takeaway{Przed wdrożeniem warto zestawić efekty z liczbą pasażerów i kosztami obsługi.}
 \end{frame}
 
-\appendix
+\begin{frame}{Co warto przetestować w Krakowie?}
+\emphasis{Linia 301. Korekta dwóch weekendowych odjazdów}\par
+\small Przy tej samej flocie najdłuższy odstęp z Niepołomic spadł z 71 do 66 min. O zmianie decyduje też zachowanie przesiadek. W badanym wariancie roboczym średnie oczekiwanie wzrosło o 21 s.\par\medskip
+\emphasis{Rezerwa. Pomoc przy długiej przerwie}\par
+Na linii 124 przerwa krótsza o 4 min 34 s, średnie oczekiwanie na trzech liniach krótsze o 4,4 s. Stały dyżur zależy od częstości długich przerw i liczby pasażerów, których dotyczą.\par\medskip
+\emphasis{Libertów. Wybór zależy od celu podróży}\par
+Przy dwóch dodatkowych autobusach do Czerwonych Maków korzystniejsza była nowa linia, a do Borku częstsza 235. Do wyboru potrzebna jest liczba podróżnych w obu kierunkach oraz koszty kierowców i dojazdów z zajezdni.
+\end{frame}
 
-\begin{frame}{Tak można sprawdzić wynik przed podjęciem decyzji}
+\begin{frame}{Panel wyników symulacji}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
-\includegraphics[width=\linewidth,trim=0 180bp 0 0,clip]{panel-walidacji/porownanie-sieci.png}\par\smallskip
-\emphasis{Panel wyników}\par
-{\small Wybierz linię lub dzień i porównaj błędy względem GPS.}
+\centering
+\emphasis{Porównanie modeli z GPS}\par\smallskip
+\includegraphics[width=\linewidth,height=.31\textheight,keepaspectratio]{panel-walidacji/porownanie-sieci.png}\par\smallskip
+\emphasis{Zmiana rozkładu linii 301}\par\smallskip
+\includegraphics[width=\linewidth,height=.31\textheight,keepaspectratio]{panel-walidacji/eksperyment-linia-301.png}
 \end{column}
 \begin{column}{.48\textwidth}
-\includegraphics[width=\linewidth]{unity-demo/msip-panorama.png}\par\smallskip
-\emphasis{Odtwarzanie w Unity}\par
-{\small Zatrzymaj czas, znajdź przystanek i prześledź kurs na modelu miasta.}
+\centering
+\emphasis{Mapa linii 179}\par\smallskip
+\includegraphics[width=\linewidth,height=.31\textheight,keepaspectratio]{panel-walidacji/mapa-linii-179.png}\par\smallskip
+\emphasis{Górka Narodowa - warianty dojazdu}\par\smallskip
+\includegraphics[width=\linewidth,height=.31\textheight,keepaspectratio]{panel-walidacji/eksperyment-gorka-narodowa.png}
 \end{column}
 \end{columns}
+\end{frame}
+
+\appendix
+
+\begin{frame}{Nagranie z Unity}
+\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{unity-demo/msip-panorama.png}\par\medskip
+\small Odtwarzanie ruchu autobusów na mapie Krakowa.
 \end{frame}
 
 \end{document}

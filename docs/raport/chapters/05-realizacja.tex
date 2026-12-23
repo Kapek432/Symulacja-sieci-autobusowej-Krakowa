@@ -14,7 +14,14 @@ Kalibracja polega na dobraniu parametrów tak, aby symulacja odtwarzała wybrane
   \item korelację opóźnienia końcowego przyjazdu z opóźnieniem odjazdu następnego kursu tego samego pojazdu,
   \item korelację zmian czasu jazdy dla par linii korzystających ze wspólnych odcinków, po odjęciu typowej wartości dla linii, odcinka i pory doby.
 \end{itemize}
-Zestaw statystyk oznaczamy przez $S$. Minimalizujemy ważoną sumę bezwzględnych różnic między $S$ z symulacji i obserwacji. Każdą różnicę dzielimy przez skalę wyznaczoną przez wielokrotne losowanie całych dób z CALIB. Uwzględnione w danym dopasowaniu rodziny mają tę samą łączną wagę, dzieloną po równo między statystyki należące do każdej z nich.
+Dla zestawu parametrów $\theta$ minimalizujemy bezwymiarową odległość między statystykami $S_j$ z DES i GPS na dobach CALIB (sekcja~\ref{sec:kalibracja-modelu}).
+\[
+J(\theta)=\sum_{j\in A}w_j\frac{|S_j^{\mathrm{DES}}(\theta)-S_j^{\mathrm{GPS}}|}{s_j},
+\qquad s_j=\max\{\widehat{\sigma}_{j,\mathrm{boot}},s_{\min,j}\}.
+\]
+W zbiorze $A$ pozostają statystyki z określoną wartością w GPS, dostępną skalą i wynikiem w co najmniej 80\% prób losowania całych dób ze zwracaniem. Odchylenie standardowe tych wyników $\widehat{\sigma}_{j,\mathrm{boot}}$ ma dolną granicę $s_{\min,j}$ równą 5 s dla czasów oraz 0,05 dla udziałów i korelacji.
+
+Przy $F$ aktywnych rodzinach każda z $n$ statystyk danej rodziny ma wagę $w_j=1/(F n)$. Wagi sumują się do 1 i każda rodzina wnosi tyle samo niezależnie od liczby statystyk. Na SELECT wybieramy wariant według średniego dobowego RMSE, a na TEST oceniamy też m.in. częstość przenoszenia opóźnień.
 
 \section{Oprogramowanie}
 Model działa w Pythonie, a jego zależności instalujemy za pomocą \texttt{uv}. NumPy i pandas służą do przetwarzania danych, SimPy do symulacji zdarzeń dyskretnych \cite{simpy}, a Optuna do doboru parametrów. Wykresy tworzymy w Matplotlib, mapy w pydeck. Unity odtwarza zapisane wyniki symulacji na mapie miasta, a panel wyników działa w przeglądarce i wykorzystuje React oraz TypeScript.
@@ -102,7 +109,7 @@ Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\linewidth]{../figures/unity-demo/wyszukiwarka.png}
+\includegraphics[width=\linewidth,trim=340bp 450bp 530bp 90bp,clip]{../figures/unity-demo/wyszukiwarka.png}
 \caption{Wyniki wyszukiwania przystanku Muzeum Narodowe. Identyfikatory pozwalają rozróżnić słupki o tej samej nazwie.}
 \end{figure}
 
@@ -133,7 +140,7 @@ Unity odtwarza wcześniej zapisane trajektorie. Główne sceny pokazują ruch 9 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\linewidth]{../figures/unity-demo/zaklocenie.png}
-\caption{Scena zakłócenia na odcinku Muzeum Narodowe - Jubilat. Lista wariantów pozwala przełączyć przebieg kontrolny i przejazd wydłużony o pięć minut.}
+\caption{Scena zakłócenia na odcinku Muzeum Narodowe - Jubilat. Lista wariantów pozwala przełączyć przebieg kontrolny i wariant z utrudnieniem o sile 5 min.}
 \label{fig:unity-zaklocenie}
 \end{figure}
 
@@ -202,7 +209,9 @@ W zależności od przypadku można przełączyć relację, częstotliwość, bad
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../figures/panel-walidacji/eksperyment-linia-301.png}
+\includegraphics[width=\linewidth,trim=460bp 235bp 200bp 223bp,clip]{../figures/panel-walidacji/eksperyment-linia-301.png}
+\par\smallskip
+\includegraphics[width=.82\linewidth,trim=990bp 480bp 216bp 455bp,clip]{../figures/panel-walidacji/eksperyment-linia-301.png}
 \caption{Porównanie weekendowych odjazdów linii 301 z Niepołomic. Widać średni najdłuższy odstęp między kursami przed przesunięciem odjazdów i po korekcie.}
 \label{fig:panel-eksperyment-301}
 \end{figure}
@@ -216,11 +225,11 @@ Symulacja miała pomóc ocenić, ile dalszych kursów może się opóźnić po u
 
 Z rozkładu na 6 listopada 2026 r. wybraliśmy sześć odcinków, każdy w jednym kierunku. Pierwszeństwo miały miejsca z największą liczbą przejazdów między 16:30 a 17:00. W tym oknie odcinek musiały obsługiwać co najmniej dwie linie, a środki odcinków dzieliło co najmniej 750 m.
 
-W każdej próbie dodawaliśmy 2, 5 lub 10 min do czasu jazdy wyliczonego dla jednego odcinka. Zmiana dotyczyła kursów z planowym odjazdem z początku odcinka od 16:30 do chwili przed 17:00. Użyliśmy pełnego DES z minimalnym czasem przejazdu odcinka równym 1 s i parametrem sprzężenia $\gamma=0$.
+Ekspozycja obejmuje kursy z planowym odjazdem z początku odcinka od 16:30 do chwili przed 17:00. Do czasu jazdy przed zastosowaniem minimum 1 s dodajemy $q$ równe 2, 5 lub 10 min. W pełnym DES zachowujemy $\gamma=0$.
 
 Dla każdego odcinka, wariantu i doby TEST wykonaliśmy 30 porównań z symulacją bez utrudnienia, zachowując rozkład, obiegi pojazdów i losowania. Kurs liczyliśmy raz, jeśli przynajmniej jeden przyjazd nastąpił co najmniej minutę później niż bez utrudnienia. Opóźnione kursy podzieliliśmy na dwie grupy.
 \begin{itemize}
-  \item \textbf{Kursy objęte spowolnieniem.} To kursy, którym wydłużyliśmy jazdę na wybranym odcinku. Przykładowo kurs z planowym odjazdem z Muzeum Narodowego o 16:45 w stronę Jubilatu otrzymałby dodatkowe 5 min na tym odcinku.
+  \item \textbf{Kursy bezpośrednio opóźnione.} To kursy objęte ekspozycją, które osiągnęły próg minuty względem kontroli. Sam planowy przejazd przez odcinek w oknie incydentu nie gwarantuje przekroczenia progu.
   \item \textbf{Dalsze kursy tych samych autobusów.} To kursy spoza pierwszej grupy, które przejęły opóźnienie od wcześniejszych kursów. Jeśli przerwa wystarczyła na nadrobienie opóźnienia, autobus mógł rozpocząć następny kurs o tej samej porze co w symulacji bez utrudnienia.
 \end{itemize}
 
@@ -248,9 +257,9 @@ Rozważyliśmy dwa sposoby poprawy dojazdu do Areny. Pierwszy to nowa linia prze
 
 Punktem odniesienia był obowiązujący rozkład. Nową linię oceniliśmy dla odjazdów co 10, 15 i 20 min. W porównaniu opartym na rozkładach koszt obu rozszerzeń różnił się o mniej niż 2\%. Końcowa symulacja DES stosuje osobną ofertę wyznaczoną z 19 dób CALIB i tolerancję kosztu 5\% osobno dla każdej doby i częstotliwości. Koszt oznacza godziny zajęcia pojazdów z przerwami w obiegach.
 
-Z rozkładów wyznaczyliśmy czas całej podróży od punktu wyjścia do celu. Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.
+Z październikowych rozkładów wyznaczyliśmy czas całej podróży od punktu wyjścia do celu. Dla każdej oferty szukaliśmy połączenia o najwcześniejszej planowej godzinie dotarcia. Wliczaliśmy dojście, oczekiwanie, jazdę i przesiadki. Przyjęliśmy prędkość marszu 1,3 m/s, bufor 30 s przed pierwszym odjazdem i 60 s na przesiadkę. Dopuszczaliśmy najwyżej dwie przesiadki i 2000 m marszu łącznie. Początkowe i końcowe dojście mogło mieć do 1000 m każde, a odcinek pieszy w ramach przesiadki do 600 m. Godziny wyjścia wyznaczyliśmy co pięć minut od 07:00 do 18:55. Skrócenie podróży oznaczało zysk ponad 1 s względem tej samej daty, godziny i kierunku w rozkładzie odniesienia.
 
-Symulacja DES pozwoliła ocenić regularność połączeń bezpośrednich. Z odstępów między odjazdami wyznaczyliśmy czas oczekiwania pasażera przychodzącego na przystanek w przypadkowym momencie między pierwszym a ostatnim odjazdem.
+Osobno na listopadowych dobach TEST symulacja DES pozwoliła ocenić regularność połączeń bezpośrednich. Z odstępów między odjazdami wyznaczyliśmy czas oczekiwania pasażera przychodzącego na przystanek w przypadkowym momencie między pierwszym a ostatnim odjazdem.
 
 \subsection{Nowa linia przez Libertów i dodatkowe kursy 235}
 \label{sec:metoda-libertow}
@@ -258,7 +267,7 @@ W petycji nr 85/2026 zaproponowano autobus z Borku Fałęckiego przez Libertów 
 
 Porównaliśmy obowiązujący rozkład z trzema sposobami poprawy dojazdu z Libertowa: nową linią co 50 min, dodatkowymi kursami 235 co 40 min oraz tymi samymi dodatkowymi kursami przesuniętymi w rozkładzie w celu ułatwienia przesiadek. Nową linię zbudowaliśmy z fragmentów tras 235 i 233, łącząc je w Korabnikach i przyjmując 2 min na postój i manewr. Dla nowej linii użyliśmy kolejno wcześniej dopasowanych parametrów 233 i 235. Każde rozszerzenie oferty wymagało dwóch autobusów. Dla wszystkich ofert zachowaliśmy te same symulowane czasy istniejących kursów.
 
-W symulacjach z 13, 14 i 15 listopada 2026 r. wyszukiwaliśmy najwcześniejszy możliwy przyjazd w każdym przebiegu, licząc czas od wybranej godziny na przystanku początkowym. W każdym kierunku sprawdziliśmy po 28 godzin startu na dobę, co 15 min w przedziałach 6:00--9:00 i 15:00--19:00, oraz 10 losowań na dobę. Dopuszczaliśmy jedną przesiadkę z co najmniej 5 min zapasu. Dla dojazdu do Czerwonych Maków uwzględniliśmy wszystkie autobusy z archiwum rozkładów MPK. Dla dojazdu do Borku porównanie objęło linie 204, 233 i 235 oraz kursy dodane w danej ofercie. Obliczenia obejmują podróż od przystanku do przystanku.
+W symulacjach z 13, 14 i 15 listopada 2026 r. wyszukiwaliśmy najwcześniejszy możliwy przyjazd, znając zrealizowane czasy całego przebiegu. Czas liczyliśmy od wybranej godziny na przystanku początkowym. W każdym kierunku sprawdziliśmy po 28 godzin startu na dobę, co 15 min w przedziałach 6:00--9:00 i 15:00--19:00, oraz 10 losowań na dobę. Dopuszczaliśmy jedną przesiadkę z co najmniej 5 min zapasu. Dla dojazdu do Czerwonych Maków uwzględniliśmy wszystkie autobusy z archiwum rozkładów MPK. Dla dojazdu do Borku porównanie objęło linie 204, 233 i 235 oraz kursy dodane w danej ofercie. Obliczenia obejmują podróż od przystanku do przystanku.
 
 Godziny dodatkowych kursów 235 zmienialiśmy wspólnie o kilka minut, zachowując ich liczbę, odstępy i czas pracy autobusów. Dla każdej doby wybraliśmy przesunięcie na podstawie planowych czasów podróży z zapasem 8 min na przesiadkę. Później oceniliśmy ten wariant w DES z tym samym minimum 5 min co pozostałe oferty.
 

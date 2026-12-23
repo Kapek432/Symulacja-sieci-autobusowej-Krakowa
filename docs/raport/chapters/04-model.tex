@@ -10,6 +10,28 @@ Zdarzeniami w symulacji są przyjazdy i odjazdy. Każde z nich przypisujemy do d
 \subsection{Wejścia i wyniki symulacji}
 Do uruchomienia symulacji potrzebujemy rozkładu i planu obiegów na jedną dobę, parametrów modelu oraz ziarna losowania, które pozwala powtórzyć te same losowania. Wynikiem są symulowane czasy przyjazdów i odjazdów na przystankach.
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw=black!55,fill=black!3,align=center,minimum width=9.6cm,minimum height=1.02cm},ask/.style={box,fill=black!12,minimum width=6cm},flow/.style={->,thick}]
+\node[box] (data) at (0,0) {GTFS i obiegi pojazdów, rejestr parametrów, ziarno doby};
+\node[box] (noise) at (0,-1.45) {Losowania dla całej sieci $\ e_d,\delta,\eta_i,u_{s,w}$};
+\node[box] (start) at (0,-3.15) {Początek kursu zgodnie z rozkładem lub później\\Pierwszy kurs zależy od $\delta$, kolejne także od poprzedniego przyjazdu};
+\node[box] (drive) at (0,-5.05) {Przejazd do kolejnego przystanku z uwzględnieniem\\wspólnego zakłócenia $u_{s,w}$ i minimum jazdy 1 s};
+\node[box] (stop) at (0,-6.75) {Przyjazd, planowy postój i zapis czasów zdarzeń};
+\node[ask] (more) at (0,-8.25) {Czy jest następny przystanek?};
+\node[ask] (next) at (0,-10.05) {Czy pojazd ma kolejny kurs?};
+\node[box] (end) at (0,-11.85) {Koniec obiegu. Po ostatnim obiegu kończymy dobę.};
+\foreach \a/\b in {data/noise,noise/start,start/drive,drive/stop,stop/more}
+  \draw[flow] (\a) -- (\b);
+\draw[flow] (more) -- node[right]{nie} (next);
+\draw[flow] (next) -- node[right]{nie} (end);
+\draw[flow] (more.east) -- node[below]{tak, odjazd} (5.9,-8.25) |- (drive.east);
+\draw[flow] (next.west) -- node[below]{tak, obrót} (-6.25,-10.05) |- (start.west);
+\end{tikzpicture}
+\caption{Przebieg doby w pełnym DES przy $\gamma=0$. Po wspólnym losowaniu każdy obieg można obliczyć oddzielnie. Strzałki pokazują kolejność zdarzeń dla jednego pojazdu.}
+\label{fig:obieg-des}
+\end{figure}
+
 \section{Przyrosty opóźnienia}
 \subsection{Dryf, efekt dnia i składniki losowe}
 Wszystkie końcowe przebiegi DES zachowują chronologię przejazdu i oczekiwanie na rozkład na początku kursu.
@@ -18,9 +40,9 @@ Na odcinku opóźnienie zmienia się pod wpływem dryfu zależnego od linii, por
 
 Parametr $\gamma$ określa, jak mocno różnica między symulowanym a planowanym odstępem od poprzedniego autobusu wpływa na czas jazdy. W modelu końcowym przyjęliśmy $\gamma=0$, więc czas jazdy $T_i$ między przystankami $i$ i $i+1$ obliczamy ze wzoru
 \[
- T_i=\max\{1\,\mathrm{s},\ t_i+a_{r,p}\,t_i/60+e_d+u_{s,w}+\eta_i\}.
+ X_i=t_i+a_{r,p}\,t_i/60+e_d+u_{s,w}+\eta_i,\qquad T_i=\max\{1\,\mathrm{s},X_i\}.
 \]
-W tym wzorze $t_i$ to planowy czas jazdy w sekundach, a $a_{r,p}$ to dryf w sekundach na minutę. Zmiana opóźnienia na odcinku wynosi $T_i-t_i$. Postoje w obrębie kursu trwają tyle, ile przewiduje rozkład.
+W tym wzorze $t_i$ to planowy czas jazdy w sekundach, a $a_{r,p}$ to dryf w sekundach na minutę. W eksperymencie z utrudnieniem dodajemy dawkę $q$ przed ograniczeniem czasu jazdy. Otrzymujemy $T_i(q)=\max\{1\,\mathrm{s},X_i+q\}$. Gdy $X_i<1\,\mathrm{s}$, różnica $T_i(q)-T_i$ może być mniejsza od $q$. Zmiana opóźnienia na odcinku wynosi $T_i-t_i$. Postoje w obrębie kursu trwają tyle, ile przewiduje rozkład.
 
 \subsection{Zakłócenia wspólne dla linii}
 Jeśli dwa autobusy mają planowy odjazd na tym samym skierowanym odcinku w tym samym oknie rozkładowym, oba otrzymują tę samą wartość $u_{s,w}$. Każdy odcinek ma osobny, niezależnie losowany ciąg zakłóceń. Współdzielenie tego składnika pozwala symulować podobne zmiany czasu jazdy na różnych liniach. Aby sprawdzić jego znaczenie, w jednym z porównań podstawiamy $u_{s,w}=0$ i zachowujemy pozostałe losowania.
@@ -32,6 +54,10 @@ Dla kolejnych kursów w obiegu oznaczamy opóźnienie poprzedniego przyjazdu prz
  D_{\mathrm{odj}}=\max\{0,\ D+L_{\mathrm{wym}}-L,\ \delta\}.
 \]
 Poprawkę $\delta$ losujemy osobno dla każdego kursu z rozkładu normalnego o średniej i odchyleniu standardowym przypisanych do linii lub jej grupy. Zero we wzorze oznacza, że każdy kurs rozpoczyna się najwcześniej o godzinie rozkładowej. Zasada dotyczy także początków obiegów i kursów z warunkiem brzegowym. Na przystankach pośrednich pojazd zachowuje planową długość postoju i może odjechać przed godziną z rozkładu.
+
+Przykładowo autobus przyjeżdża 12 min po czasie, potrzebuje 2 min na obrót, a poprawka losowa wynosi 0 min. Przy planowej przerwie 10 min ruszy $12+2-10=4$ min po czasie. Przy przerwie 15 min będzie gotowy minutę przed czasem i zaczeka na planowy odjazd. To przykład działania reguły z rys.~\ref{fig:obieg-des}.
+
+W kontroli pojedynczego przejścia podstawiamy $D$ z GPS. Jeżeli $D+L_{\mathrm{wym}}-L\geq120$ s, spóźnienie wyniesie co najmniej 2 min z prawdopodobieństwem 1. W pozostałych parach prawdopodobieństwo to wynosi $P(\delta\geq120\,\mathrm{s})$. Minimum obrotu i rozkład $\delta$ pochodzą z linii rozpoczynającej kolejny kurs. W pełnym przebiegu również $D$ wynika z symulacji.
 
 \subsection{Warunki brzegowe}
 W głównej ocenie symulujemy całą sieć, uwzględniając wszystkie kursy w obiegu każdego autobusu. Opóźnienie pierwszego odjazdu w obiegu wyznacza model na podstawie losowania. Przy następnych kursach uwzględnia też opóźnienie z poprzedniego kursu. W badaniu przenoszenia parametrów symulujemy tylko sześć wybranych linii (sekcja~\ref{sec:dobor-linii-transfer}). Poprzedni kurs autobusu może wtedy należeć do linii poza symulacją. W takim przypadku opóźnienie na końcu tego kursu losujemy z przygotowanego wcześniej zbioru obserwacji kalibracyjnych (CALIB). Tę samą zasadę stosujemy w obu wariantach.

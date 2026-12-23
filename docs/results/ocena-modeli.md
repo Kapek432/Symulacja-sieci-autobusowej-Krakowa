@@ -25,9 +25,11 @@ Dodatkowa diagnostyka 390 par linii pokazała, że pełny DES zawyża siłę wsp
 
 ## Przenoszenie parametrów na inne linie
 
-Sześć linii odłożono przed dopasowaniem warstw wspólnej i grupowej. Na 139 095 przyjazdach tych linii w zwykłym TEST średni RMSE wyniósł 250,3 s dla parametrów przeniesionych, 242,3 s po indywidualnym dopasowaniu i 260,8 s dla rozkładu. Indywidualne dopasowanie wygrało na czterech liniach. Przedział 95% dla jego różnicy względem transferu obejmuje zero, od -18,2 do 1,3 s. To wynik dla wybranych linii i dni. [Wyniki według linii](../benchmarks/final-v1/spatial-line.csv), [porównania sparowane](../benchmarks/final-v1/spatial-paired-differences.csv)
+Sześć linii odłożono przed dopasowaniem warstw wspólnej i grupowej. Na 139 095 przyjazdach tych linii w zwykłym TEST średni RMSE wyniósł 250,3 s dla parametrów przeniesionych, 242,3 s po indywidualnym dopasowaniu i 260,8 s dla rozkładu. Indywidualne dopasowanie wygrało na czterech liniach. Różnica RMSE (dopasowanie lokalne minus transfer) wyniosła -8,0 s. Przedział 95% od -18,2 do +1,3 s obejmuje zero. To wynik dla wybranych linii i dni. [Wyniki według linii](../benchmarks/final-v1/spatial-line.csv), [porównania sparowane](../benchmarks/final-v1/spatial-paired-differences.csv)
 
 ## Rozrzut, duże odchylenia i stabilność
+
+W [kontroli przenoszenia opóźnień](kontrole-test.md) przy przerwie od 10 do poniżej 15 min i przyjeździe spóźnionym o co najmniej 10 min następny odjazd był spóźniony o co najmniej 2 min w 44,64% par GPS i 67,94% par pełnego DES. Symulacja rzadziej osiągała próg spóźnienia przyjazdu.
 
 Do oceny dużych opóźnień użyliśmy rozkładów pojedynczych realizacji. W zwykłym TEST średni dobowy 90. percentyl bezwzględnego odchylenia od rozkładu wyniósł 441,3 s w pełnym DES i 388,7 s w GPS. Dla 99. percentyla było to odpowiednio 855,9 i 964,5 s. Osobna próba Monte Carlo na trzech dobach pokazała, że średnie z podstawowych 30 realizacji różniły się od średniej z 1000 dodatkowych realizacji o około 21-23 s według MAE. Jest to miara zmienności losowań. W diagnostyce kalibracji najlepszą wartość funkcji celu uzyskano w ostatniej ćwiartce budżetu na 99 ze 155 linii, co wskazuje, że wartość celu mogła jeszcze maleć. [Rozkłady opóźnień](../benchmarks/final-v1/distributions-summary.csv), [stabilność losowań](../benchmarks/final-v1/mc-stability-daily.csv), [historie dopasowania](../benchmarks/final-v1/fit-selected-histories.csv)
 
