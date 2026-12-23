@@ -9,36 +9,29 @@ tectonic main.tex
 
 ## Konspekt wystąpienia
 
-Plan części głównej zajmuje 10 min 30 s. Po walidacji powinny upłynąć 4 min, po linii 301 kolejne 3 min 15 s. Na cztery studia przypada łącznie 2 min 30 s, a na wnioski 45 s. Pokaz zaczyna się po zakończeniu części głównej.
+Część główna jest zaplanowana na 10 min 30 s. Pierwsze 2 min 30 s obejmują pytania organizatora, dane i ocenę modelu. Na zakłócenia, rezerwę i linię 301 przypadają 3 min 15 s, na cztery studia przypadku 3 min 40 s, a na rekomendacje 1 min 5 s. Pokaz jest osobno.
 
-### Slajd 1. Kiedy jedno spóźnienie dotyka kilku kursów? (30 s)
+### Slajd 1. Kiedy jedno spóźnienie dotyka kilku kursów? (20 s)
 
-- **Ten sam autobus, różne kursy.** Wyobraźmy sobie, że autobus dociera na pętlę 12 minut po czasie. Za chwilę ma ruszyć w przeciwną stronę albo obsłużyć inną linię. Czy zdąży? Sprawdziliśmy to w danych z Krakowa, a potem w symulacji całej sieci autobusowej MPK.
-- **Decyzja.** Chcemy wskazać, które kolejne odjazdy warto obserwować i kiedy dodatkowy autobus może pomóc.
+- **Pytanie.** Autobus kończy kurs 12 minut po czasie. Za chwilę ma ruszyć w drugą stronę. Czy zdąży? Sprawdziliśmy, kiedy opóźnienie przechodzi na następny kurs i co może wtedy zrobić organizator transportu.
 
-### Slajd 2. Od rozkładu do par kursów (45 s)
+### Slajd 2. Jak wykorzystać dostępne autobusy? (30 s)
 
-- **GTFS.** Rozkład podaje godziny i kolejność przystanków. Łącząc kursy przypisane jednemu pojazdowi w planie, otrzymujemy jego obieg.
-- **GTFS Realtime.** Sami zbieraliśmy raporty położenia. Z komunikatów o postoju odtworzyliśmy przybliżony przyjazd i odjazd. Potrzebowaliśmy obu czasów i potwierdzenia, że pojazd się nie zmienił.
-- **Kontrola czasu.** Z ponad 81 tysięcy planowych par pozostało 45 392. W 238 odtworzony odjazd wypadał przed przyjazdem. Po ich pominięciu możemy sprawdzić, ile z planowej przerwy zostało na nadrobienie spóźnienia.
+- **Dwie decyzje.** Dyspozytor może wysłać rezerwę na najbardziej spóźnioną linię albo tam, gdzie grozi najdłuższa przerwa. Planując rozkład, możemy przesunąć kursy albo dołożyć autobusy. W każdym przypadku pytamy, ile czasu zyskają pasażerowie i ile godzin będą pracować pojazdy.
+- **Dane.** Z rozkładu GTFS znamy kolejność kursów. Z własnego zapisu GPS odtworzyliśmy przejazdy tych samych autobusów.
 
-### Slajd 3. Zależność w GPS (45 s)
+### Slajd 3. Które obiegi sprawdzić najpierw? (30 s)
 
-- **Dwa progi.** Zostawiamy 7471 par, w których autobus przyjechał co najmniej 10 min po czasie. Pytamy, czy kolejny kurs rozpoczął co najmniej 2 min po czasie.
-- **Czytanie słupków.** Poniżej 5 min przerwy zdarzyło się to we wszystkich 70 parach. Przy przerwie od 5 do poniżej 10 min w 97,7%, a od 15 min w 11,5%. Nie można z tego wywnioskować, że wszystkim liniom należy ustawić 15 min. Grupy różniły się też porą dnia i składem linii.
-- **Przejście.** Sprawdźmy, w jaki sposób symulator rozstrzyga taki przypadek.
+- **Przerwa na pętli.** Gdy autobus przyjechał co najmniej 10 min po czasie, kolejny kurs ruszał co najmniej 2 min po czasie w 97,7% par z przerwą od 5 do poniżej 10 min. Przy przerwie od 15 min było to 11,5%. Zacznijmy od miejsc, gdzie brakuje czasu na obrót. Na różnych liniach potrzeby będą inne.
 
-### Slajd 4. Przejazd i obrót na pętli (60 s)
+### Slajd 4. Czy pięć minut więcej wystarczy? (30 s)
 
-- **DES.** W symulacji zdarzeń dyskretnych wyznaczamy godziny przyjazdów i odjazdów. Na odcinku czas jazdy zależy m.in. od linii i pory dnia. Pojazdy jadące tym samym odcinkiem w tym samym kwadransie według rozkładu mają wspólny składnik losowy.
-- **Wskaż oś czasu.** Autobus miał przyjechać o 16:00, a dotarł o 16:12. Potrzebuje dwóch minut na obrót. Najwcześniej ruszy o 16:14. Przy odjeździe planowanym na 16:10 jest cztery minuty spóźniony. Jeżeli miał wyjechać o 16:15, zaczeka jeszcze minutę.
-- **Granice przykładu.** Tu przyjęliśmy zerową poprawkę losową. W kolejnych kursach liczą się i ta poprawka, i gotowość pojazdu. Sprawdziliśmy osobno prognozę przyjazdu oraz przenoszenie opóźnienia.
+- **Wskaż oś czasu.** Autobus przyjechał o 16:12. Potrzebuje dwóch minut na obrót. Jeśli miał ruszyć o 16:10, odjedzie cztery minuty po czasie. Przy planie na 16:15 zdąży, ale pasażerowie wyruszą minutę później niż w pierwszym wariancie. Sama poprawa punktualności może więc oznaczać późniejszy dojazd.
 
-### Slajd 5. Dwa testy modelu (60 s)
+### Slajd 5. Na ile można zaufać symulacji? (40 s)
 
-- **Osobne doby.** Na 19 dobach dobraliśmy parametry. Na 9 wybraliśmy pełny DES spośród wariantów zachowujących obiegi. Na 10 zwykłych dobach TEST oceniliśmy sześć modeli. Wykres pokazuje trzy.
-- **RMSE.** Prognozę przyjazdu uśredniamy z 30 realizacji. RMSE mocniej waży duże pomyłki. Liczymy go na każdej dobie, a potem uśredniamy po dobach. Najmniejszy błąd miały rozcięte obiegi. Pełny DES pozwala śledzić kolejne kursy. Jego przewaga nad rozkładem jest niepewna, bo przedział obejmuje zero.
-- **Przerwa od 10 do poniżej 15 min.** Po przyjeździe spóźnionym o co najmniej 10 min późnych odjazdów było 44,6% w GPS, 61,9% w regule ze znanym spóźnieniem i 67,9% w całej symulacji. DES rzadziej osiągał próg przyjazdu. Mianowniki są różne.
+- **Prognoza.** Model wybraliśmy przed końcową oceną. Na dziesięciu dobach testowych najmniejszy błąd przyjazdu miał wariant z rozciętymi obiegami. Żeby sprawdzić, co stanie się z kolejnymi kursami, potrzebujemy pełnego modelu. Jego przewaga nad rozkładem jest niepewna, bo przedział obejmuje zero.
+- **Ograniczenie.** Przy przerwach od 10 do poniżej 15 min po dużym spóźnieniu model za często opóźnia kolejny odjazd. Dlatego traktujemy wyniki jako wskazówkę, które kursy sprawdzić w terenie.
 
 ### Slajd 6. Gdzie utrudnienie opóźnia dalsze kursy? (75 s)
 
@@ -63,44 +56,48 @@ Plan części głównej zajmuje 10 min 30 s. Po walidacji powinny upłynąć 4 m
 - **Ta sama flota.** Przy zmianie dwóch weekendowych odjazdów z Niepołomic najdłuższy odstęp skrócił się z 71 do 66 min. Średnie oczekiwanie spadło o 10 s. W dni robocze z Niepołomic wzrosło o 21 s mimo krótszego maksymalnego odstępu.
 - **Przejście.** Zmiana godzin i nowa linia mogą też odpowiadać na różne potrzeby mieszkańców.
 
-### Slajd 10. Petycja z Libertowa (10 s)
+### Slajd 10. Petycja z Libertowa (15 s)
 
 - **Wskaż dwa cele.** Mieszkańcy chcieli bezpośredniego dojazdu do Czerwonych Maków. Miasto rozważało częstszą 235 do Borku.
 
-### Slajd 11. Dwa dodatkowe autobusy (25 s)
+### Slajd 11. Dwa dodatkowe autobusy (40 s)
 
 - **Ze szkoły w Libertowie.** Do Czerwonych Maków niższą medianę dała nowa linia, do Borku częstsza 235. Oba warianty potrzebują dwóch autobusów. W porównaniu do Borku ograniczyliśmy istniejącą ofertę do trzech linii. Wyszukiwarka znała czasy z całej symulacji, więc to optymistyczny wybór połączenia.
+- **Decyzja.** Do Czerwonych Maków nowa linia daje około 6 do 7 minut przewagi nad częstszą 235. Do Borku to 235 jest szybsza o około 3 do 5 minut. Wybór zależy od tego, ile osób jedzie w każdą stronę.
 
-### Slajd 12. Górka Narodowa (10 s)
+### Slajd 12. Górka Narodowa (15 s)
 
 - **Wskaż pętlę.** Dzielnica wnioskowała o lepszy dojazd do Parku Wodnego i Czyżyn, zwłaszcza w weekendowe wieczory.
 
-### Slajd 13. Trzeci autobus (25 s)
+### Slajd 13. Trzeci autobus (40 s)
 
 - **Dwa punkty odniesienia.** Dwa autobusy skracały dojazd do Parku Wodnego o 3,5 do 5,5 min względem bazy. Trzeci pozwalał wydłużyć trasę do Czyżyn. W porównaniu z krótszą trasą zysk do Czyżyn wyniósł 1,2 do 5,7 min, w powrocie 1,5 do 4,9 min.
+- **Decyzja.** Jeżeli priorytetem jest Park Wodny, krótsza trasa pozwala zostawić trzeci autobus do innych zadań. Przed wydłużeniem trasy sprawdźmy, ile osób wieczorem podróżuje do Czyżyn i wraca z Czyżyn.
 
-### Slajd 14. Stacja Kraków Płaszów (10 s)
+### Slajd 14. Stacja Kraków Płaszów (15 s)
 
 - **Wskaż perony.** Zestawiliśmy podjazd 143 i osobny dowóz z Kokotowa. Czy bliższy przystanek oznacza wcześniejszy pociąg?
 
-### Slajd 15. Dojście i czas podróży (25 s)
+### Slajd 15. Dojście i czas podróży (40 s)
 
 - **Rozkłady i dojścia.** W głównym wariancie podjazd 143 nie przyspieszył żadnej z 5760 podróży. Droga bez schodów była krótsza o około 310 m względem Dworcowej 04. Trzeba sprawdzić windy. Jadący dalej tracą cztery minuty. Osobny dowóz zajmuje autobus na prawie cztery godziny dziennie.
+- **Decyzja.** Osobom z bagażem krótsza droga może pomóc nawet wtedy, gdy wsiądą do tego samego pociągu. Policzmy, ile osób wysiada przy dworcu, a ile jedzie dalej i straci cztery minuty.
 
 ### Slajd 16. Własny pomysł AGH - Arena (15 s)
 
 - **Wskaż przebieg.** Połączyliśmy fragmenty tras 139 i 124. Zamiast uruchamiać linię przez Miasteczko, moglibyśmy przy podobnej liczbie pojazdogodzin dodać kursy obu istniejących linii.
 
-### Slajd 17. Korzyści i flota (30 s)
+### Slajd 17. Korzyści i flota (40 s)
 
 - **Październik.** Z 864 startów nowa linia co 15 min skracała 339 podróży, dodatkowe kursy 72. W obu wariantach mediana zmiany wyniosła zero.
 - **Listopad.** W osobnej symulacji na bezpośredni autobus do Areny czekało się średnio 7,7 min. Przy takcie 15 min potrzeba siedmiu autobusów w szczycie, przy 20 min sześciu.
+- **Decyzja.** Sprawdźmy, czy godziny, w których nowa linia skraca podróż, pokrywają się z rozpoczęciem i zakończeniem imprez. Od tego zależy, czy warto kierować tam siedem autobusów.
 
-### Slajd 18. Trzy wnioski (45 s)
+### Slajd 18. Co warto przetestować w Krakowie? (65 s)
 
-- **GPS.** Po dużym spóźnieniu kolejny kurs ruszał za późno w 97,7% par z przerwą od 5 do poniżej 10 min i w 11,5% przy przerwie od 15 min.
-- **DES.** Ta sama liczba kursów opóźnionych bezpośrednio może oznaczać bardzo różne skutki później. W naszych dwóch przykładach to średnio 12,4 i 5,4 dalszego kursu.
-- **Rezerwa.** Cztery minuty i 34 sekundy w jednej przerwie to 4,4 sekundy w średnim oczekiwaniu. Model może zawyżać przenoszenie spóźnienia. Do decyzji o wdrożeniu potrzeba danych o popycie i kosztach.
+- **Pierwszy pilotaż.** Proponujemy przesunięcie dwóch weekendowych kursów 301 z Niepołomic. Nie potrzeba dodatkowego autobusu, a najdłuższy odstęp skraca się o około pięć minut. Przed próbą sprawdzilibyśmy przesiadki. W dni robocze podobna zmiana wydłuża średnie oczekiwanie o 21 sekund.
+- **Rezerwa.** Gotowy autobus pomógł głównie osobom, które trafiłyby na długą przerwę. Zanim zaplanujemy stały dyżur, sprawdźmy, jak często taka przerwa występuje i ilu pasażerów wtedy czeka.
+- **Nowa oferta.** W Libertowie za te same dwa autobusy możemy poprawić dojazd do dwóch różnych celów. O wyborze między nową linią a częstszą 235 powinny zdecydować liczby pasażerów. Do rachunku kosztów trzeba też doliczyć pracę kierowców i dojazdy z zajezdni.
 
 ### Slajd 19. Pokaz dodatkowy
 
@@ -111,6 +108,8 @@ Plan części głównej zajmuje 10 min 30 s. Po walidacji powinny upłynąć 4 m
 ## Pytania do dyskusji
 
 Numery sekcji odnoszą się do [sprawozdania](../raport/main.pdf).
+
+- **Jak wybraliście pary kursów?** Z 81 168 par rozkładowych w 45 392 potwierdziliśmy pojazd i oba czasy. Odrzuciliśmy 238 przypadków, w których odjazd wypadał przed przyjazdem. Pozostały 45 154 pary. Sekcja 3.2.2.
 
 - **Dlaczego pełny DES, skoro rozcięcie obiegów daje niższy RMSE?** Wybraliśmy go na SELECT spośród wariantów zachowujących obiegi. Rozcięcie poprawia prognozę przyjazdu na TEST, ale usuwa możliwość przejęcia spóźnienia przez następny kurs. Sekcje 3.3.1 i 6.4.1.
 - **Jak dobrze model przenosi spóźnienie?** Dla przerwy od 10 do poniżej 15 min po przyjeździe spóźnionym od 10 min odsetki odjazdów spóźnionych od 2 min wyniosły 44,64% w GPS, 61,88% przy znanym poprzednim spóźnieniu i 67,94% w pełnym DES. Próg przyjazdu osiągnęło 1539 par GPS i średnio 791,7 w DES. Sekcja 6.1.3, tabela 6.1.
