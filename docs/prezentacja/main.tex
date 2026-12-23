@@ -37,15 +37,31 @@
 \titlepage
 \end{frame}
 
-\begin{frame}{Na co przeznaczyć dodatkowy autobus?}
-\emphasis{Dyspozytor ma jeden autobus w rezerwie.}\par
-Czy wysłać go na najbardziej opóźnioną linię, czy tam, gdzie pasażerowie najdłużej czekają na kolejny kurs?
-\par\bigskip
-\emphasis{Organizator planuje rozkład na kolejny sezon.}\par
-Gdzie wystarczy przesunąć dwa odjazdy? Kiedy warto zwiększyć częstotliwość albo uruchomić nową linię?
-\par\bigskip
-\takeaway{Ile czasu zyskają pasażerowie i ile godzin pracy autobusów będzie to kosztować?}
-\source{Rozkład GTFS podaje kolejność kursów pojazdu. Z własnego zapisu GTFS Realtime odtworzyliśmy przyjazdy i odjazdy dla 45\,154 par kolejnych kursów.}
+\begin{frame}{Jak zamieniliśmy rozkład i GPS w symulację?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.47\textwidth}
+\textbf{Rozkład GTFS autobusów MPK} podaje godziny, kolejność przystanków i kursy przypisane każdemu pojazdowi.
+\medskip
+
+Z samodzielnie zebranych \textbf{raportów GPS} odtworzyliśmy czasy przyjazdów i odjazdów.
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Symulacja zdarzeń dyskretnych (DES)} odtwarza przyjazdy i odjazdy. Autobusy jadące tym samym odcinkiem mogą odczuć wspólne zakłócenie, a krótka przerwa może przenieść spóźnienie na następny kurs pojazdu.
+\end{column}
+\end{columns}
+
+\vspace{1em}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\tikzset{stage/.style={text width=3.85cm,minimum height=1.55cm,align=center,inner sep=4pt}}
+\node[stage,fill=KrakbusLight] (calib) at (0,0) {\textbf{CALIB}\strut\\Dopasowanie parametrów\\{\footnotesize 19 zwykłych dób}};
+\node[stage,fill=KrakbusLight] (select) at (4.9,0) {\textbf{SELECT}\strut\\Wybór wariantu DES\\{\footnotesize 9 zwykłych dób}};
+\node[stage,fill=KrakbusGreen,text=white] (test) at (10.35,0) {\textbf{TEST}\strut\\Ocena i eksperymenty\\{\footnotesize 10 zwykłych dób}};
+\draw[->,thick,KrakbusMuted] (calib.east) -- (select.west);
+\draw[->,thick,KrakbusMuted] (select.east) -- node[above,font=\scriptsize] {zamrożenie} (test.west);
+\end{tikzpicture}
+\end{center}
+\source{Zwykła doba to typowy dzień roboczy albo weekendowy. Święta, dni bezpośrednio przed nimi i po nich oraz dobę zmiany czasu oznaczyliśmy osobno.}
 \end{frame}
 
 \begin{frame}{Kiedy opóźnienie przechodzi na następny kurs?}
@@ -69,7 +85,7 @@ Po przyjeździe spóźnionym o \emphasis{co najmniej 10 min} sprawdzamy, jak cz�
 \end{frame}
 
 \begin{frame}{Czy pięć minut więcej na pętli wystarczy?}
-\small W symulacji zdarzeń dyskretnych (DES) autobus przejeżdża odcinek, zatrzymuje się i rusza dalej. Na wspólnym odcinku w tym samym oknie różne linie odczuwają to samo losowe zakłócenie.
+\small Autobus miał dojechać na pętlę o 16:00. Przyjechał 12 minut później i potrzebuje dwóch minut na obrót. Porównajmy dwa rozkłady dla tego samego pojazdu.
 \medskip
 \begin{center}
 \begin{tikzpicture}[x=.78cm,y=.85cm,font=\small]
@@ -91,8 +107,7 @@ Po przyjeździe spóźnionym o \emphasis{co najmniej 10 min} sprawdzamy, jak cz�
 \end{frame}
 
 \begin{frame}{Czy symulacja przybliża czasy przyjazdu z GPS?}
-\small \emphasis{CALIB} 19 dób na dopasowanie \quad $\to$ \quad \emphasis{SELECT} 9 na wybór \quad $\to$ \quad \emphasis{TEST} 10 na ocenę
-\par\medskip
+\small Porównaliśmy prognozy z przyjazdami odtworzonymi z GPS. Im niższy RMSE, tym mniejszy błąd prognozy. Duże pomyłki mają większy wpływ na wynik.\par\medskip
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.59\textwidth}
 {\small\textbf{Średni dobowy RMSE przyjazdu [s]}}\par

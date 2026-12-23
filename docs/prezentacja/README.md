@@ -9,29 +9,30 @@ tectonic main.tex
 
 ## Konspekt wystąpienia
 
-Część główna jest zaplanowana na 10 min 30 s. Pierwsze 2 min 30 s obejmują pytania organizatora, dane i ocenę modelu. Na zakłócenia, rezerwę i linię 301 przypadają 3 min 15 s, na cztery studia przypadku 3 min 40 s, a na rekomendacje 1 min 5 s. Pokaz jest osobno.
+Część główna jest zaplanowana na 10 min 30 s. Pierwsze 2 min 30 s obejmują cel projektu, dane, działanie symulacji i ocenę modelu. Na zakłócenia, rezerwę i linię 301 przypadają 3 min 15 s, na cztery studia przypadku 3 min 40 s, a na rekomendacje 1 min 5 s. Pokaz jest osobno.
 
-### Slajd 1. Kiedy jedno spóźnienie dotyka kilku kursów? (20 s)
+### Slajd 1. Cel projektu (20 s)
 
-- **Pytanie.** Autobus kończy kurs 12 minut po czasie. Za chwilę ma ruszyć w drugą stronę. Czy zdąży? Sprawdziliśmy, kiedy opóźnienie przechodzi na następny kurs i co może wtedy zrobić organizator transportu.
+- **Jedno spóźnienie, kilka kursów.** Ten sam autobus wykonuje w ciągu dnia wiele kursów, czasem na różnych liniach. Chcieliśmy sprawdzić, kiedy spóźnienie z jednego kursu przechodzi na następny. W tym celu zbudowaliśmy symulację sieci autobusowej MPK w Krakowie.
 
-### Slajd 2. Jak wykorzystać dostępne autobusy? (30 s)
+### Slajd 2. Jak zamieniliśmy rozkład i GPS w symulację? (40 s)
 
-- **Dwie decyzje.** Dyspozytor może wysłać rezerwę na najbardziej spóźnioną linię albo tam, gdzie grozi najdłuższa przerwa. Planując rozkład, możemy przesunąć kursy albo dołożyć autobusy. W każdym przypadku pytamy, ile czasu zyskają pasażerowie i ile godzin będą pracować pojazdy.
-- **Dane.** Z rozkładu GTFS znamy kolejność kursów. Z własnego zapisu GPS odtworzyliśmy przejazdy tych samych autobusów.
+- **Rozkład i obserwacje.** Z rozkładu GTFS wiemy, które kursy ma wykonać ten sam autobus. To jego obieg. Sami zbieraliśmy raporty GPS i na podstawie postojów odtworzyliśmy godziny przyjazdów i odjazdów.
+- **Model.** W symulacji zdarzeń dyskretnych, czyli DES, wyznaczamy te godziny dla kolejnych przystanków. Uwzględniamy też wspólne spowolnienia na trasach różnych linii.
+- **Osobne dni.** Na 19 dobach dobraliśmy parametry, na 9 wybraliśmy wariant modelu, a 10 zostawiliśmy na ocenę i eksperymenty. Zobaczmy najpierw, co zaobserwowaliśmy w GPS.
 
-### Slajd 3. Które obiegi sprawdzić najpierw? (30 s)
+### Slajd 3. Kiedy opóźnienie przechodzi na następny kurs? (25 s)
 
-- **Przerwa na pętli.** Gdy autobus przyjechał co najmniej 10 min po czasie, kolejny kurs ruszał co najmniej 2 min po czasie w 97,7% par z przerwą od 5 do poniżej 10 min. Przy przerwie od 15 min było to 11,5%. Zacznijmy od miejsc, gdzie brakuje czasu na obrót. Na różnych liniach potrzeby będą inne.
+- **Przerwa na pętli.** Gdy autobus przyjechał co najmniej 10 min po czasie, kolejny kurs ruszał co najmniej 2 min po czasie w 97,7% par z przerwą od 5 do poniżej 10 min. Przy przerwie od 15 min było to 11,5%. Jak to działa w symulacji?
 
-### Slajd 4. Czy pięć minut więcej wystarczy? (30 s)
+### Slajd 4. Czy pięć minut więcej wystarczy? (25 s)
 
-- **Wskaż oś czasu.** Autobus przyjechał o 16:12. Potrzebuje dwóch minut na obrót. Jeśli miał ruszyć o 16:10, odjedzie cztery minuty po czasie. Przy planie na 16:15 zdąży, ale pasażerowie wyruszą minutę później niż w pierwszym wariancie. Sama poprawa punktualności może więc oznaczać późniejszy dojazd.
+- **Wskaż oś czasu.** Autobus przyjechał o 16:12. Potrzebuje dwóch minut na obrót. Jeśli miał ruszyć o 16:10, odjedzie cztery minuty po czasie. Przy planie na 16:15 zdąży, ale pasażerowie wyruszą minutę później niż w pierwszym wariancie.
 
 ### Slajd 5. Na ile można zaufać symulacji? (40 s)
 
 - **Prognoza.** Model wybraliśmy przed końcową oceną. Na dziesięciu dobach testowych najmniejszy błąd przyjazdu miał wariant z rozciętymi obiegami. Żeby sprawdzić, co stanie się z kolejnymi kursami, potrzebujemy pełnego modelu. Jego przewaga nad rozkładem jest niepewna, bo przedział obejmuje zero.
-- **Ograniczenie.** Przy przerwach od 10 do poniżej 15 min po dużym spóźnieniu model za często opóźnia kolejny odjazd. Dlatego traktujemy wyniki jako wskazówkę, które kursy sprawdzić w terenie.
+- **Ograniczenie.** Przy przerwach od 10 do poniżej 15 min po dużym spóźnieniu model za często opóźnia kolejny odjazd. Dlatego wyniki traktujemy jako wskazówkę, które kursy sprawdzić w terenie. Zobaczmy, co dzieje się po utrudnieniu na jednym odcinku.
 
 ### Slajd 6. Gdzie utrudnienie opóźnia dalsze kursy? (75 s)
 
