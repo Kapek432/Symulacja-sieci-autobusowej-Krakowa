@@ -9,108 +9,108 @@ tectonic main.tex
 
 ## Konspekt wystąpienia
 
-Część główna jest zaplanowana na 10 min 30 s. Pierwsze 2 min 30 s obejmują cel projektu, dane, działanie symulacji i ocenę modelu. Na zakłócenia, rezerwę i linię 301 przypadają 3 min 15 s, na cztery studia przypadku 3 min 40 s, a na rekomendacje 1 min 5 s. Pokaz jest osobno.
+Część główna jest zaplanowana na 8 min 30 s. Pierwsze 2 min obejmują cel projektu, dane, działanie symulacji i ocenę modelu. Na zakłócenia, rezerwę i linię 301 przypadają 2 min 38 s, na cztery studia przypadku 3 min, a na rekomendacje 52 s. Pokaz jest osobno.
 
-### Slajd 1. Cel projektu (20 s)
+### Slajd 1. Cel projektu (16 s)
 
 - **Jedno spóźnienie, kilka kursów.** Ten sam autobus wykonuje w ciągu dnia wiele kursów, czasem na różnych liniach. Chcieliśmy sprawdzić, kiedy spóźnienie z jednego kursu przechodzi na następny. W tym celu zbudowaliśmy symulację sieci autobusowej MPK w Krakowie.
 
-### Slajd 2. Jak zamieniliśmy rozkład i GPS w symulację? (40 s)
+### Slajd 2. Jak zamieniliśmy rozkład i GPS w symulację? (32 s)
 
 - **Rozkład i obserwacje.** Z rozkładu GTFS wiemy, które kursy ma wykonać ten sam autobus. To jego obieg. Sami zbieraliśmy raporty GPS i na podstawie postojów odtworzyliśmy godziny przyjazdów i odjazdów.
 - **Model.** W symulacji zdarzeń dyskretnych, czyli DES, wyznaczamy te godziny dla kolejnych przystanków. Uwzględniamy też wspólne spowolnienia na trasach różnych linii.
 - **Osobne dni.** Na 19 dobach dobraliśmy parametry, na 9 wybraliśmy wariant modelu, a 10 zostawiliśmy na ocenę i eksperymenty. Zobaczmy najpierw, co zaobserwowaliśmy w GPS.
 
-### Slajd 3. Kiedy opóźnienie przechodzi na następny kurs? (25 s)
+### Slajd 3. Kiedy opóźnienie przechodzi na następny kurs? (20 s)
 
 - **Przerwa na pętli.** Gdy autobus przyjechał co najmniej 10 min po czasie, kolejny kurs ruszał co najmniej 2 min po czasie w 97,7% par z przerwą od 5 do poniżej 10 min. Przy przerwie od 15 min było to 11,5%. Jak to działa w symulacji?
 
-### Slajd 4. Czy pięć minut więcej wystarczy? (25 s)
+### Slajd 4. Czy pięć minut więcej wystarczy? (20 s)
 
 - **Wskaż oś czasu.** Autobus przyjechał o 16:12. Potrzebuje dwóch minut na obrót. Jeśli miał ruszyć o 16:10, odjedzie cztery minuty po czasie. Przy planie na 16:15 zdąży, ale pasażerowie wyruszą minutę później niż w pierwszym wariancie.
 
-### Slajd 5. Na ile można zaufać symulacji? (40 s)
+### Slajd 5. Na ile można zaufać symulacji? (32 s)
 
 - **Prognoza.** Model wybraliśmy przed końcową oceną. Na dziesięciu dobach testowych najmniejszy błąd przyjazdu miał wariant z rozciętymi obiegami. Żeby sprawdzić, co stanie się z kolejnymi kursami, potrzebujemy pełnego modelu. Jego przewaga nad rozkładem jest niepewna, bo przedział obejmuje zero.
 - **Ograniczenie.** Przy przerwach od 10 do poniżej 15 min po dużym spóźnieniu model za często opóźnia kolejny odjazd. Dlatego wyniki traktujemy jako wskazówkę, które kursy sprawdzić w terenie. Zobaczmy, co dzieje się po utrudnieniu na jednym odcinku.
 
-### Slajd 6. Gdzie utrudnienie opóźnia dalsze kursy? (75 s)
+### Slajd 6. Gdzie utrudnienie opóźnia dalsze kursy? (61 s)
 
 - **Kontrola.** Badamy jeden odcinek naraz. Planowy odjazd od 16:30 do chwili przed 17:00 kwalifikuje kurs do utrudnienia. Dodajemy pięć minut przed zastosowaniem minimum jednej sekundy jazdy. W kontroli zachowujemy te same losowania.
 - **Słupki.** Liczymy kurs raz, jeśli choć jeden przyjazd był o minutę lub więcej późniejszy niż w kontroli. Szary słupek pokazuje bezpośrednio opóźnione kursy, zielony dalsze kursy tych samych autobusów.
 - **Porównanie.** Przy Rondzie Grunwaldzkim i Placu Inwalidów było po 24 bezpośrednio opóźnione kursy w dzień roboczy i po 16 w weekend. To średnio po 20,8. Dalszych było 12,4 przy Rondzie i 5,4 przy Placu.
 - **Czy wynik jest stabilny?** Model zawyża korelację zmian opóźnień między liniami. Zmniejszenie i wyłączenie losowego tła nie zmieniło kolejności odcinków. Zmieniła ją siła incydentu. Przy pięciu minutach prowadzi Muzeum Narodowe, przy dziesięciu Rondo Grunwaldzkie.
 
-### Slajd 7. Dwa cele rezerwy (60 s)
+### Slajd 7. Dwa cele rezerwy (49 s)
 
 - **Założenie.** Przyjmijmy ten sam incydent między Muzeum Narodowym a Jubilatem. O 17:00 na Osiedlu Podwawelskim mamy gotowy autobus z kierowcą. Porównujemy z tym samym zdarzeniem bez rezerwy.
 - **Decyzja.** Wybieramy spośród linii 124, 300 i 708 według przewidywanego opóźnienia albo najdłuższej przerwy. Po dwóch minutach druga reguła wskazuje 124. Dodatkowy odjazd dzieli przerwę. Patrzymy, ile wynosi najdłuższa pozostała część.
 - **Różne cele.** Skróciliśmy ją o 4 min 34 s. Średnie oczekiwanie między 17:00 a 18:00 dla trzech linii spadło o 4,4 s. Przy reakcji po pięciu minutach spadło o 5,9 s. Najlepszy moment zależy od tego, komu chcemy pomóc.
 
-### Slajd 8. Trasa 301 (15 s)
+### Slajd 8. Trasa 301 (12 s)
 
 - **Wskaż obie pętle.** Od Nowego Kleparza przez Wieliczkę do Niepołomic. Na tej linii obserwowaliśmy duże spóźnienia. Zobaczmy, co dają zmiany godzin odjazdu z Niepołomic.
 
-### Slajd 9. Dwie zmiany rozkładu (45 s)
+### Slajd 9. Dwie zmiany rozkładu (36 s)
 
 - **Pięć minut przerwy.** Przesunęliśmy też dalsze kursy pojazdu. Autobusy przyjeżdżały średnio o 4 min 32 s później. Planowe zajęcie taboru wzrosło o około 1,5 pojazdogodziny dziennie.
 - **Ta sama flota.** Przy zmianie dwóch weekendowych odjazdów z Niepołomic najdłuższy odstęp skrócił się z 71 do 66 min. Średnie oczekiwanie spadło o 10 s. W dni robocze z Niepołomic wzrosło o 21 s mimo krótszego maksymalnego odstępu.
 - **Przejście.** Zmiana godzin i nowa linia mogą też odpowiadać na różne potrzeby mieszkańców.
 
-### Slajd 10. Petycja z Libertowa (15 s)
+### Slajd 10. Petycja z Libertowa (12 s)
 
 - **Dwa warianty.** Mieszkańcy chcieli bezpośredniego autobusu do Czerwonych Maków. Miasto zapowiedziało rozmowy o częstszych kursach 235. Sprawdziliśmy, co każda z tych propozycji daje przy dwóch dodatkowych autobusach.
 
-### Slajd 11. Zakopianka w Libertowie (10 s)
+### Slajd 11. Zakopianka w Libertowie (8 s)
 
 - **Wskaż na mapie** Libertów i dwa cele podróży. Na północ leży Borek Fałęcki, a dalej na zachód Czerwone Maki.
 
-### Slajd 12. Dwa dodatkowe autobusy (30 s)
+### Slajd 12. Dwa dodatkowe autobusy (25 s)
 
 - **Ze szkoły w Libertowie.** Do Czerwonych Maków mediana czasu podróży nową linią była o 6 do 7 minut krótsza niż przy częstszej 235. Do Borku to częstsza 235 dawała od 3 do 5 minut przewagi. Tutaj porównanie obejmuje tylko trzy istniejące linie.
 - **Decyzja.** Przed wyborem policzmy, ilu mieszkańców jeździ w każdym z tych kierunków.
 
-### Slajd 13. Górka Narodowa i wniosek dzielnicy (15 s)
+### Slajd 13. Górka Narodowa i wniosek dzielnicy (12 s)
 
 - **Wieczorne przesiadki.** Dzielnica wnioskowała o lepszy dojazd do Parku Wodnego i Czyżyn. Sprawdziliśmy, czy wystarczy zgrać odjazdy 128 na Rondzie Barei i co dałby bezpośredni autobus.
 
-### Slajd 14. Pętla Górka Narodowa P+R (10 s)
+### Slajd 14. Pętla Górka Narodowa P+R (8 s)
 
 - **Wskaż pętlę ze zdjęcia** na północy Krakowa. Oba warianty nowej linii prowadzą przez Park Wodny, dłuższy dociera do Czyżyn.
 
-### Slajd 15. Co daje trzeci autobus? (30 s)
+### Slajd 15. Co daje trzeci autobus? (25 s)
 
 - **Dwa autobusy** skracały dojazd do Parku Wodnego o 3,5 do 5,5 min względem dotychczasowej oferty. Trzeci pozwalał wydłużyć trasę do Czyżyn. W porównaniu z krótszą trasą zysk do Czyżyn wyniósł 1,2 do 5,7 min, w powrocie 1,5 do 4,9 min.
 - **Decyzja.** Przydział trzeciego autobusu zależy więc głównie od liczby podróży do Czyżyn i z powrotem.
 
-### Slajd 16. Podjazd pod dworzec Kraków Płaszów (15 s)
+### Slajd 16. Podjazd pod dworzec Kraków Płaszów (12 s)
 
 - **Dwa sposoby dowozu.** Porównaliśmy podjazd wybranych kursów 143 i osobny autobus z Kokotowa. Czy bliższy przystanek pozwoli pasażerom zdążyć na wcześniejszy pociąg do centrum lub na lotnisko?
 
-### Slajd 17. Perony stacji Kraków Płaszów (10 s)
+### Slajd 17. Perony stacji Kraków Płaszów (8 s)
 
 - **Wskaż perony i położenie stacji.** Dla osób z bagażem liczy się też długość dojścia bez schodów, nawet jeśli wsiądą do tego samego pociągu.
 
-### Slajd 18. Dojście i czas podróży (30 s)
+### Slajd 18. Dojście i czas podróży (25 s)
 
 - **Podjazd 143** w głównym wariancie nie przyspieszył żadnej z 5760 podróży. Droga bez schodów była krótsza o około 310 m względem Dworcowej 04. Jadący dalej tracą cztery minuty. Osobny dowóz zajmuje autobus na prawie cztery godziny dziennie.
 - **Decyzja.** Sprawdźmy działanie wind i policzmy, ile osób wysiada przy dworcu, a ile jedzie dalej.
 
-### Slajd 19. Własny pomysł AGH - Arena (15 s)
+### Slajd 19. Własny pomysł AGH - Arena (12 s)
 
 - **Wskaż przebieg.** Połączyliśmy fragmenty tras 139 i 124. Zamiast uruchamiać linię przez Miasteczko, moglibyśmy przy podobnej liczbie pojazdogodzin dodać kursy obu istniejących linii.
 
-### Slajd 20. Korzyści i flota (40 s)
+### Slajd 20. Korzyści i flota (33 s)
 
 - **Październik.** Z 864 startów nowa linia co 15 min skracała 339 podróży, dodatkowe kursy 72. W obu wariantach mediana zmiany wyniosła zero.
 - **Listopad.** W osobnej symulacji na bezpośredni autobus do Areny czekało się średnio 7,7 min. Przy takcie 15 min potrzeba siedmiu autobusów w szczycie, przy 20 min sześciu.
 - **Decyzja.** Sprawdźmy, czy godziny, w których nowa linia skraca podróż, pokrywają się z rozpoczęciem i zakończeniem imprez. Od tego zależy, czy warto kierować tam siedem autobusów.
 
-### Slajd 21. Jaką decyzję można podjąć po symulacji? (20 s)
+### Slajd 21. Jaką decyzję można podjąć po symulacji? (16 s)
 
 - **Trzy decyzje organizatora.** Którą ofertę dopracować przy dostępnej flocie? Gdzie wystarczy przesunąć odjazdy? Kiedy wysłać rezerwę? Do każdej decyzji potrzebujemy innej miary. Wróćmy do trzech przykładów z Krakowa.
 
-### Slajd 22. Co warto przetestować w Krakowie? (45 s)
+### Slajd 22. Co warto przetestować w Krakowie? (36 s)
 
 - **Linia 301.** Zacznijmy od dwóch weekendowych kursów z Niepołomic. Przy tej samej flocie najdłuższy odstęp skrócił się o pięć minut. Przed próbą sprawdźmy przesiadki.
 - **Rezerwa.** Gotowy autobus pomógł głównie osobom, które trafiłyby na długą przerwę. Przed wprowadzeniem stałego dyżuru sprawdźmy, jak często zdarza się taka przerwa i ilu pasażerów wtedy czeka.
