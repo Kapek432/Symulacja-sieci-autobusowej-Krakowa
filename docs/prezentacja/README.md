@@ -9,7 +9,7 @@ tectonic main.tex
 
 ## Konspekt wystąpienia
 
-Czasy poszczególnych slajdów dają łącznie 8 min 30 s. Na wstęp przypada 1 min 31 s, na zakłócenia, rezerwę i linię 301 przypadają 2 min 38 s, na wprowadzenie do nowych połączeń i cztery studia przypadku 3 min 20 s, na rekomendacje 52 s, a na pokazanie panelu 9 s. Nagranie z Unity jest zaplanowane po części głównej.
+Czasy poszczególnych slajdów dają łącznie 7 min 56 s bez filmu z Unity. Na wstęp przypada 1 min 31 s, na zakłócenia, rezerwę i linię 301 przypadają 2 min 8 s, na wprowadzenie do nowych połączeń i cztery studia przypadku 3 min 4 s, na rekomendacje 52 s, na panel 9 s, a na zapowiedź filmu 12 s. W limicie 8 min 30 s zostają 34 s na film.
 
 ### Slajd 1. Symulacja propagacji opóźnień w sieci autobusowej Krakowa (12 s)
 
@@ -36,13 +36,13 @@ Czasy poszczególnych slajdów dają łącznie 8 min 30 s. Na wstęp przypada 1 
 - Na dziesięciu dniach testowych najbliżej czasów z GPS był model, w którym każdy kurs zaczyna się niezależnie. Żeby zobaczyć, jak spóźnienie przechodzi na następny kurs, korzystamy z pełnego modelu. Jego przewaga nad samym rozkładem jest niepewna.
 - Przy przerwie od 10 do niespełna 15 minut po dużym spóźnieniu model za często opóźnia kolejny odjazd. Dlatego wyniki traktujemy jako wskazówkę, które kursy sprawdzić w terenie. Na następnym slajdzie zobaczymy, jak utrudnienie na jednym odcinku wpływa na dalsze kursy.
 
-### Slajd 6. Gdzie lokalne utrudnienie opóźni dalsze kursy? (61 s)
+### Slajd 6. Gdzie lokalne utrudnienie opóźni dalsze kursy? (40 s)
 
 - Wyobraźmy sobie, że autobus traci pięć minut na jednym odcinku. Potem kończy kurs i rusza w kolejny. Jeśli na pętli nie nadrobi spóźnienia, pasażerowie następnego kursu też będą czekać. Sprawdziliśmy taki scenariusz na sześciu odcinkach, po jednym naraz.
 - Spójrzmy na Rondo Grunwaldzkie i plac Inwalidów. W obu miejscach spóźniło się bezpośrednio tyle samo kursów. Słupki pokazują, na ile dalszych kursów przeszło to opóźnienie. Na każde 100 kursów spóźnionych bezpośrednio przypadało około 60 dalszych spóźnionych kursów przy Rondzie i około 26 przy placu Inwalidów.
 - Dla dyspozytora to wskazówka, żeby sprawdzić też następne kursy tych autobusów. Przy silniejszym utrudnieniu kolejność odcinków może się zmienić. Na następnym slajdzie zobaczymy, jak w takiej sytuacji pomaga autobus rezerwowy.
 
-### Slajd 7. Rezerwa skraca przede wszystkim długą przerwę (49 s)
+### Slajd 7. Rezerwa skraca przede wszystkim długą przerwę (40 s)
 
 - Tym razem utrudnienie jest między Muzeum Narodowym a Jubilatem. O 17:00 dyspozytor ma jeden wolny autobus z kierowcą. Może go wysłać na jedną z trzech linii. Jak wybrać?
 - W symulacji sprawdziliśmy, co się stanie, jeśli wyślemy go tam, gdzie zapowiada się najdłuższa przerwa między odjazdami. Po dwóch minutach wybór padł na linię 124. Dodatkowy autobus odjechał w trakcie tej przerwy i skrócił jej najdłuższą pozostałą część o 4 minuty i 34 sekundy. Dla pasażerów, którzy trafiliby na tę przerwę, to kilka minut różnicy.
@@ -66,7 +66,7 @@ Czasy poszczególnych slajdów dają łącznie 8 min 30 s. Na wstęp przypada 1 
 
 - Chcieliśmy też sprawdzić pomysły, które pojawiły się w petycji mieszkańców, we wniosku dzielnicy i podczas obrad Rady Miasta. Dodaliśmy własną propozycję połączenia AGH z Areną. W każdym przypadku pytaliśmy, co zyskają pasażerowie i ile autobusów potrzeba. Zacznijmy od Libertowa.
 
-### Slajd 11. Libertów. Jak dojechać do Czerwonych Maków? (12 s)
+### Slajd 11. Libertów. Jak dojechać do Czerwonych Maków? (13 s)
 
 - Mieszkańcy chcieli bezpośredniego autobusu do Czerwonych Maków. Miasto zapowiedziało rozmowy o częstszych kursach linii 235. Sprawdziliśmy obie propozycje, zakładając dwa dodatkowe autobusy.
 
@@ -91,7 +91,7 @@ Czasy poszczególnych slajdów dają łącznie 8 min 30 s. Na wstęp przypada 1 
 
 - To pętla Górka Narodowa. Obie proponowane trasy prowadzą przez Park Wodny. Dłuższa jedzie dalej do Czyżyn.
 
-### Slajd 16. Górka Narodowa. Co daje trzeci autobus? (25 s)
+### Slajd 16. Górka Narodowa. Co daje trzeci autobus? (18 s)
 
 - Przy dwóch autobusach dojazd do Parku Wodnego był od 3,5 do 5,5 minuty krótszy niż przy obecnym rozkładzie. Trzeci autobus pozwala wydłużyć trasę do Czyżyn. W porównaniu z krótszą trasą pasażerowie zyskują od 1,2 do 5,7 minuty w drodze do Czyżyn i od 1,5 do 4,9 minuty w drodze powrotnej.
 - Decyzja o trzecim autobusie zależy więc głównie od tego, ile osób jeździ do Czyżyn i z powrotem.
@@ -117,7 +117,7 @@ Czasy poszczególnych slajdów dają łącznie 8 min 30 s. Na wstęp przypada 1 
 
 - Nasz pomysł to bezpośredni autobus z AGH do Tauron Areny, poprowadzony fragmentami tras 139 i 124. Przy podobnym czasie pracy autobusów można też dodać kursy na obu obecnych liniach.
 
-### Slajd 21. AGH - Arena. Co zyskujemy za siedem autobusów? (33 s)
+### Slajd 21. AGH - Arena. Co zyskujemy za siedem autobusów? (23 s)
 
 - Na październikowym rozkładzie sprawdziliśmy 864 podróże. Nowa linia z odjazdem co 15 minut skracała 339 z nich, a dodatkowe kursy na obecnych liniach skracały 72. W obu wariantach mediana zmiany czasu podróży wyniosła zero.
 - W listopadowej symulacji na bezpośredni autobus do Areny czekało się średnio 7,7 minuty. Odjazdy co 15 minut wymagają siedmiu autobusów w szczycie. Przy odjazdach co 20 minut wystarczy sześć.
@@ -137,7 +137,7 @@ Czasy poszczególnych slajdów dają łącznie 8 min 30 s. Na wstęp przypada 1 
 
 - Przygotowaliśmy też panel, w którym można porównać wyniki symulacji z GPS, obejrzeć trasy na mapie i sprawdzić, co zmieniają poszczególne warianty rozkładu.
 
-### Slajd 25. Nagranie z Unity
+### Slajd 25. Nagranie z Unity (12 s, bez video)
 
 - W Unity przygotowaliśmy kilka scen. Można w nich śledzić autobusy na mapie Krakowa, porównać ruch z symulacji z danymi GPS i zobaczyć, co dzieje się po utrudnieniu albo po wysłaniu autobusu rezerwowego. Na nagraniu załączonym do repozytorium widać, jak to działa.
 
