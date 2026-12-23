@@ -1,6 +1,6 @@
 # Prezentacja końcowa
 
-[Prezentacja PDF](main.pdf) zawiera 18 slajdów głównych i jeden do pokazu. [Źródło LaTeX](main.tex) korzysta z motywu Beamer AGH Stanisława Polaka, zaczerpniętego z prezentacji projektu XAI, i obrazów z dokumentacji symulacji.
+[Prezentacja PDF](main.pdf) zawiera 22 slajdy główne i jeden do pokazu. [Źródło LaTeX](main.tex) korzysta z motywu Beamer AGH Stanisława Polaka, zaczerpniętego z prezentacji projektu XAI, i obrazów z dokumentacji symulacji.
 
 ```bash
 cd docs/prezentacja
@@ -58,48 +58,64 @@ Część główna jest zaplanowana na 10 min 30 s. Pierwsze 2 min 30 s obejmują
 
 ### Slajd 10. Petycja z Libertowa (15 s)
 
-- **Wskaż dwa cele.** Mieszkańcy chcieli bezpośredniego dojazdu do Czerwonych Maków. Miasto rozważało częstszą 235 do Borku.
+- **Dwa warianty.** Mieszkańcy chcieli bezpośredniego autobusu do Czerwonych Maków. Miasto zapowiedziało rozmowy o częstszych kursach 235. Sprawdziliśmy, co każda z tych propozycji daje przy dwóch dodatkowych autobusach.
 
-### Slajd 11. Dwa dodatkowe autobusy (40 s)
+### Slajd 11. Zakopianka w Libertowie (10 s)
 
-- **Ze szkoły w Libertowie.** Do Czerwonych Maków niższą medianę dała nowa linia, do Borku częstsza 235. Oba warianty potrzebują dwóch autobusów. W porównaniu do Borku ograniczyliśmy istniejącą ofertę do trzech linii. Wyszukiwarka znała czasy z całej symulacji, więc to optymistyczny wybór połączenia.
-- **Decyzja.** Do Czerwonych Maków nowa linia daje około 6 do 7 minut przewagi nad częstszą 235. Do Borku to 235 jest szybsza o około 3 do 5 minut. Wybór zależy od tego, ile osób jedzie w każdą stronę.
+- **Wskaż na mapie** Libertów i dwa cele podróży. Na północ leży Borek Fałęcki, a dalej na zachód Czerwone Maki.
 
-### Slajd 12. Górka Narodowa (15 s)
+### Slajd 12. Dwa dodatkowe autobusy (30 s)
 
-- **Wskaż pętlę.** Dzielnica wnioskowała o lepszy dojazd do Parku Wodnego i Czyżyn, zwłaszcza w weekendowe wieczory.
+- **Ze szkoły w Libertowie.** Do Czerwonych Maków mediana czasu podróży nową linią była o 6 do 7 minut krótsza niż przy częstszej 235. Do Borku to częstsza 235 dawała od 3 do 5 minut przewagi. Tutaj porównanie obejmuje tylko trzy istniejące linie.
+- **Decyzja.** Przed wyborem policzmy, ilu mieszkańców jeździ w każdym z tych kierunków.
 
-### Slajd 13. Trzeci autobus (40 s)
+### Slajd 13. Górka Narodowa i wniosek dzielnicy (15 s)
 
-- **Dwa punkty odniesienia.** Dwa autobusy skracały dojazd do Parku Wodnego o 3,5 do 5,5 min względem bazy. Trzeci pozwalał wydłużyć trasę do Czyżyn. W porównaniu z krótszą trasą zysk do Czyżyn wyniósł 1,2 do 5,7 min, w powrocie 1,5 do 4,9 min.
-- **Decyzja.** Jeżeli priorytetem jest Park Wodny, krótsza trasa pozwala zostawić trzeci autobus do innych zadań. Przed wydłużeniem trasy sprawdźmy, ile osób wieczorem podróżuje do Czyżyn i wraca z Czyżyn.
+- **Wieczorne przesiadki.** Dzielnica wnioskowała o lepszy dojazd do Parku Wodnego i Czyżyn. Sprawdziliśmy, czy wystarczy zgrać odjazdy 128 na Rondzie Barei i co dałby bezpośredni autobus.
 
-### Slajd 14. Stacja Kraków Płaszów (15 s)
+### Slajd 14. Pętla Górka Narodowa P+R (10 s)
 
-- **Wskaż perony.** Zestawiliśmy podjazd 143 i osobny dowóz z Kokotowa. Czy bliższy przystanek oznacza wcześniejszy pociąg?
+- **Wskaż pętlę ze zdjęcia** na północy Krakowa. Oba warianty nowej linii prowadzą przez Park Wodny, dłuższy dociera do Czyżyn.
 
-### Slajd 15. Dojście i czas podróży (40 s)
+### Slajd 15. Co daje trzeci autobus? (30 s)
 
-- **Rozkłady i dojścia.** W głównym wariancie podjazd 143 nie przyspieszył żadnej z 5760 podróży. Droga bez schodów była krótsza o około 310 m względem Dworcowej 04. Trzeba sprawdzić windy. Jadący dalej tracą cztery minuty. Osobny dowóz zajmuje autobus na prawie cztery godziny dziennie.
-- **Decyzja.** Osobom z bagażem krótsza droga może pomóc nawet wtedy, gdy wsiądą do tego samego pociągu. Policzmy, ile osób wysiada przy dworcu, a ile jedzie dalej i straci cztery minuty.
+- **Dwa autobusy** skracały dojazd do Parku Wodnego o 3,5 do 5,5 min względem dotychczasowej oferty. Trzeci pozwalał wydłużyć trasę do Czyżyn. W porównaniu z krótszą trasą zysk do Czyżyn wyniósł 1,2 do 5,7 min, w powrocie 1,5 do 4,9 min.
+- **Decyzja.** Przydział trzeciego autobusu zależy więc głównie od liczby podróży do Czyżyn i z powrotem.
 
-### Slajd 16. Własny pomysł AGH - Arena (15 s)
+### Slajd 16. Podjazd pod dworzec Kraków Płaszów (15 s)
+
+- **Dwa sposoby dowozu.** Porównaliśmy podjazd wybranych kursów 143 i osobny autobus z Kokotowa. Czy bliższy przystanek pozwoli pasażerom zdążyć na wcześniejszy pociąg do centrum lub na lotnisko?
+
+### Slajd 17. Perony stacji Kraków Płaszów (10 s)
+
+- **Wskaż perony i położenie stacji.** Dla osób z bagażem liczy się też długość dojścia bez schodów, nawet jeśli wsiądą do tego samego pociągu.
+
+### Slajd 18. Dojście i czas podróży (30 s)
+
+- **Podjazd 143** w głównym wariancie nie przyspieszył żadnej z 5760 podróży. Droga bez schodów była krótsza o około 310 m względem Dworcowej 04. Jadący dalej tracą cztery minuty. Osobny dowóz zajmuje autobus na prawie cztery godziny dziennie.
+- **Decyzja.** Sprawdźmy działanie wind i policzmy, ile osób wysiada przy dworcu, a ile jedzie dalej.
+
+### Slajd 19. Własny pomysł AGH - Arena (15 s)
 
 - **Wskaż przebieg.** Połączyliśmy fragmenty tras 139 i 124. Zamiast uruchamiać linię przez Miasteczko, moglibyśmy przy podobnej liczbie pojazdogodzin dodać kursy obu istniejących linii.
 
-### Slajd 17. Korzyści i flota (40 s)
+### Slajd 20. Korzyści i flota (40 s)
 
 - **Październik.** Z 864 startów nowa linia co 15 min skracała 339 podróży, dodatkowe kursy 72. W obu wariantach mediana zmiany wyniosła zero.
 - **Listopad.** W osobnej symulacji na bezpośredni autobus do Areny czekało się średnio 7,7 min. Przy takcie 15 min potrzeba siedmiu autobusów w szczycie, przy 20 min sześciu.
 - **Decyzja.** Sprawdźmy, czy godziny, w których nowa linia skraca podróż, pokrywają się z rozpoczęciem i zakończeniem imprez. Od tego zależy, czy warto kierować tam siedem autobusów.
 
-### Slajd 18. Co warto przetestować w Krakowie? (65 s)
+### Slajd 21. Jaką decyzję można podjąć po symulacji? (20 s)
 
-- **Pierwszy pilotaż.** Proponujemy przesunięcie dwóch weekendowych kursów 301 z Niepołomic. Nie potrzeba dodatkowego autobusu, a najdłuższy odstęp skraca się o około pięć minut. Przed próbą sprawdzilibyśmy przesiadki. W dni robocze podobna zmiana wydłuża średnie oczekiwanie o 21 sekund.
-- **Rezerwa.** Gotowy autobus pomógł głównie osobom, które trafiłyby na długą przerwę. Zanim zaplanujemy stały dyżur, sprawdźmy, jak często taka przerwa występuje i ilu pasażerów wtedy czeka.
-- **Nowa oferta.** W Libertowie za te same dwa autobusy możemy poprawić dojazd do dwóch różnych celów. O wyborze między nową linią a częstszą 235 powinny zdecydować liczby pasażerów. Do rachunku kosztów trzeba też doliczyć pracę kierowców i dojazdy z zajezdni.
+- **Trzy decyzje organizatora.** Którą ofertę dopracować przy dostępnej flocie? Gdzie wystarczy przesunąć odjazdy? Kiedy wysłać rezerwę? Do każdej decyzji potrzebujemy innej miary. Wróćmy do trzech przykładów z Krakowa.
 
-### Slajd 19. Pokaz dodatkowy
+### Slajd 22. Co warto przetestować w Krakowie? (45 s)
+
+- **Linia 301.** Zacznijmy od dwóch weekendowych kursów z Niepołomic. Przy tej samej flocie najdłuższy odstęp skrócił się o pięć minut. Przed próbą sprawdźmy przesiadki.
+- **Rezerwa.** Gotowy autobus pomógł głównie osobom, które trafiłyby na długą przerwę. Przed wprowadzeniem stałego dyżuru sprawdźmy, jak często zdarza się taka przerwa i ilu pasażerów wtedy czeka.
+- **Libertów.** Przy dwóch dodatkowych autobusach wybór między nową linią i częstszą 235 zależy od tego, dokąd jadą mieszkańcy. Do rachunku kosztów doliczmy pracę kierowców i dojazdy z zajezdni.
+
+### Slajd 23. Pokaz dodatkowy
 
 - **[Panel](../../README.md#panel-walidacji-i-eksperymentów).** Wybierz dzień lub linię i porównaj błędy z GPS. W eksperymentach otwórz linię 301 i wybierz weekend z Niepołomic. Pokaż najdłuższy odstęp i średnie oczekiwanie.
 - **[Unity](../unity/README.md#sceny-do-pokazu).** Zatrzymaj ruch, znajdź Muzeum Narodowe i wybierz słupek. W scenie zakłócenia prześledź kurs w kontroli i z utrudnieniem.
