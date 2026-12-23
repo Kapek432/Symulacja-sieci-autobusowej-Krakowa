@@ -3,6 +3,7 @@
 [Sprawozdanie](../raport/main.pdf) przedstawia metody i wnioski z całego badania. Poniżej są skrócone wyniki z odnośnikami do tabel, wykresów i poleceń.
 
 - [Ocena modeli](ocena-modeli.md) - dokładność przyjazdów, porównanie z rozkładem i transfer parametrów.
+- [Walidacja propagacji i wrażliwość rankingu](kontrole-test.md) - porównanie reguły pętli i pełnego DES z GPS oraz powtórzenie scenariuszy przy słabszych wspólnych zakłóceniach.
 - [Obserwacje GPS](obserwacje-gps.md) - przenoszenie opóźnień, krótkie odstępy, jakość pomiaru i liczniki Unity.
 - [Zakłócenia w sieci](zaklocenia-sieci.md) - skutki pojedynczego spowolnienia dla kolejnych kursów i rankingi odcinków.
 - [Linia 301](linia-301.md) - dodanie zapasu między kursami i korekta odstępów przy tej samej flocie.

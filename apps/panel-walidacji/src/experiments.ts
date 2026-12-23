@@ -202,8 +202,8 @@ export const EXPERIMENTS: Experiment[] = [
     title: "Gdzie opóźnienie przechodzi na kolejne kursy?", scope: testDays,
     origin: { text: "Scenariusz opracowany przez zespół. Z rozkładu wybraliśmy odcinki obsługiwane przez kilka linii, biorąc pod uwagę liczbę przejazdów i odległość między lokalizacjami." },
     problem: "Czy odcinki o podobnej liczbie przejazdów mają podobny wpływ na resztę sieci po utrudnieniu?",
-    approach: "Na jednym odcinku naraz wydłużaliśmy jazdę w oknie 16:30–17:00. Zliczaliśmy kolejne kursy, które przejęły opóźnienie przez obieg pojazdu.",
-    conclusion: "Przy wyborze odcinków do ochrony liczą się dalsze obiegi i zapas między kursami. Lokalizacja z największym skutkiem zależy od rozmiaru zakłócenia.",
+    approach: "Na jednym odcinku wybieraliśmy planowe odjazdy od 16:30 do chwili przed 17:00. Dawkę dodawaliśmy przed zastosowaniem minimum 1 s jazdy. Liczyliśmy dalsze kursy, które przejęły opóźnienie przez obieg pojazdu.",
+    conclusion: "Przy wyborze odcinków do ochrony liczą się dalsze obiegi i zapas między kursami. Lider zależy od siły incydentu. Przy tej samej dawce osłabienie lub wyłączenie wspólnego tła nie zmieniło kolejności sześciu odcinków.",
     method: "Kurs zaliczaliśmy, gdy choć jeden przyjazd był co najmniej 60 s później od kontroli. Wartości oznaczają średnią z 30 sparowanych powtórzeń na dobę i równoważnych dób. Pokazujemy tylko kursy opóźnione pośrednio.",
     control: "Dodatkowy czas jazdy", initial: 1,
     options: [2, 5, 10].map((dose, index) => {

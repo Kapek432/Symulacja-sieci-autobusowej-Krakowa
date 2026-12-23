@@ -3,10 +3,18 @@
 \section{Od czego zależy ocena modelu?}
 Miary błędu przyjazdu mówią, jak blisko obserwacji GPS wypada prognozowana godzina. Przy ocenie skutków utrudnienia ważne jest również to, czy model odtwarza duże odchylenia i zależności między kolejnymi kursami. Rozcięcie obiegów może poprawić prognozę godziny przyjazdu, ale pomija wpływ spóźnienia z poprzedniego kursu na następny. Warto więc dobierać miarę dokładności do zjawiska, które ma wyjaśnić symulacja (sekcja~\ref{sec:porownanie-z-rozkladem}).
 
+Przy przerwach od 10 do poniżej 15 min model zbyt często przenosi spóźnienie po dużym opóźnieniu przyjazdu (tabela~\ref{tab:przejscie-des}). Może przez to zawyżać liczbę dalszych opóźnionych kursów w takich obiegach. Pełny DES rzadziej wytwarza jednak samo duże opóźnienie. Różnicy 17,24 pp z kontroli reguły nie można więc odejmować od skutków incydentu. Możliwe przyczyny obejmują zbyt długie minimum obrotu, rozkład poprawki odjazdu oraz błędy rekonstrukcji postojów. Wynik zależy też od składu linii. Próby wrażliwości nie rozstrzygają, jaka część błędu pochodzi z każdego źródła.
+
+Na wspólnych odcinkach średnia korelacja zmian opóźnienia wynosiła 0,326 w GPS, 0,753 w pełnym DES i 0,437 bez składnika $u$. Jedna skala wspólna dla sieci może zbyt silnie wiązać linie na części tras. Kolejność sześciu lokalizacji była stabilna (tabela~\ref{tab:tlo-des}), ale przed wyznaczeniem czasu dyżuru lub wysłaniem rezerw na kilka linii potrzeba obserwacji z danego korytarza.
+
+Stały czas postoju pomija wahania związane z wymianą pasażerów. Na linii 179 krótkie odstępy wystąpiły w około 0,02\% par w DES wobec 0,81\% w GPS. Przy tak rzadkim występowaniu problemu w symulacji trudno oszacować, jak często warto wstrzymać odjazd.
+
 Wynik dla całej sieci zależy też od tego, ile w próbie jest dni roboczych i weekendów. Rozkład okazał się mocnym punktem odniesienia w weekendy, dlatego ocena modelu dla konkretnej zmiany oferty powinna uwzględniać dni, w których miałaby ona obowiązywać. Z kolei przy regulacji odstępów między autobusami warto uwzględnić perspektywę osób już jadących autobusem. Wstrzymanie odjazdu może poprawić regularność i jednocześnie wydłużyć ich podróż.
 
 \section{Wiarygodność różnic między wariantami}
-Jeśli przewidywana korzyść to kilkanaście sekund, warto sprawdzić, czy utrzymuje się po zwiększeniu liczby powtórzeń. W badanej próbie średnie prognozy zmieniały się po dodaniu losowań przy tych samych parametrach modelu. Pomocne jest ponowne porównanie obu wariantów na większym zestawie wspólnych losowań. Przy rzadkich utrudnieniach warto obejrzeć również przebiegi z największymi opóźnieniami, bo średnia może ukryć ich wpływ na pojedyncze kursy. Wyniki porównania różnych liczb powtórzeń podano w sekcji~\ref{sec:diagnostyka-symulacji}.
+Na trzech dobach CALIB średnie z 30 i 1000 przebiegów różniły się o 20,7 do 23,4 s na przyjazd (dodatek~\ref{sec:diagnostyka-symulacji}). To miara zmienności prognozy. W eksperymencie z rezerwą porównujemy różne decyzje dla tego samego przebiegu incydentu, więc część zmienności znosi się przy odejmowaniu. W pilotażu korekty godzin na linii 301 warianty korzystały z dziesięciu wspólnych losowań na dobę. Niepewność różnicy w oczekiwaniu trzeba wyznaczać z takich par.
+
+Dla różnic rzędu sekund warto powtórzyć porównanie na większej liczbie wspólnych losowań. Przy rzadkich zdarzeniach warto sprawdzić też przebiegi z największymi opóźnieniami.
 
 \subsection{Stabilność dopasowania parametrów}
 Na 99 ze 155 linii najlepszy zestaw parametrów pojawił się w ostatniej ćwiartce prób. Na 71 liniach wynik funkcji celu poprawił się wtedy o ponad 2\%. Na 81 liniach co najmniej jeden parametr leży blisko dolnej lub górnej granicy zakresu dopuszczonego w kalibracji (w skrajnych 5\% tego zakresu).
@@ -16,9 +24,11 @@ Na 99 ze 155 linii najlepszy zestaw parametrów pojawił się w ostatniej ćwiar
 \caption{Historie optymalizacji i parametry blisko granic dopuszczalnych zakresów. Funkcja celu mierzy zgodność ze statystykami z dób kalibracyjnych.}
 \end{figure}
 
-Jeżeli funkcja celu wciąż wyraźnie poprawia się pod koniec kalibracji albo parametry dochodzą blisko granic dopuszczalnego zakresu, warto sprawdzić inne zakresy lub wykonać więcej prób. Osobne doby pozwalają ocenić, czy lepsze dopasowanie statystyk z kalibracji przekłada się na trafniejsze prognozy. Przykładowe wartości parametrów dla linii 179 i 301 podano w sekcji~\ref{sec:przyklady-parametrow}.
+Dla linii z parametrami blisko granic warto sprawdzić szersze zakresy. Późna poprawa wyniku uzasadnia więcej prób. O trafności prognoz rozstrzygają osobne doby. Przykładowe parametry linii 179 i 301 podano w sekcji~\ref{sec:przyklady-parametrow}.
 
 \section{Jak daleko można uogólnić wyniki?}
-Około półtora miesiąca obserwacji jesienią pozwala porównać działanie modelu w dni robocze i weekendy. Ocena, czy podobną dokładność można uzyskać zimą lub w wakacje, wymagałaby danych z tych okresów. Wyniki opisują symulację uruchamianą od początku doby. W prognozie podawanej pasażerowi w trakcie kursu można byłoby uwzględnić aktualną pozycję i ostatnie opóźnienie autobusu, a dokładność ocenić osobno dla różnych wyprzedzeń.
+Obserwacje z półtora miesiąca jesienią pozwalają porównać dni robocze i weekendy. Do oceny zimy i wakacji potrzeba danych z tych okresów. Prognozę od początku doby warto też porównać z prognozą uwzględniającą bieżącą pozycję autobusu.
 
-Przy ocenie zmian oferty da się oszacować czas podróży i potrzebny tabor. Do oceny korzyści dla ogółu pasażerów potrzebne są dodatkowo dane o tym, ile osób korzysta z poszczególnych połączeń i przesiadek. To pozwoliłoby ustalić, czy oszczędność czasu w jednej relacji uzasadnia dłuższą podróż w innej lub większe zajęcie taboru. Przy utrudnieniach znaczenie ma również dostępność tras zastępczych \cite{candelieri2019}. Przed wdrożeniem warto sprawdzić, czy walidacja modelu obejmuje warunki istotne dla danej decyzji \cite{sargent2013}.
+W Libertowie i na Górce Narodowej wyszukiwarka znała przyszłe odjazdy. Mogła wybrać przesiadkę, której pasażer nie rozpoznałby w chwili wyjścia. Czasy są więc optymistyczne przy takiej wiedzy. Osobna próba na Rondzie Barei sprawdzała szansę zdążenia na kurs wybrany wcześniej według rozkładu. Dla AGH i Areny październikowy czas całej podróży i listopadowe oczekiwanie na bezpośredni autobus opisują różne sytuacje. W Płaszowie trasa bez schodów na grafie wymaga sprawdzenia dojść i działania wind w terenie.
+
+Do oceny korzyści dla ogółu pasażerów potrzebujemy liczby osób w poszczególnych relacjach. Przy utrudnieniach liczy się też dostępność tras zastępczych \cite{candelieri2019}. Walidacja powinna obejmować warunki istotne dla danej decyzji \cite{sargent2013}.

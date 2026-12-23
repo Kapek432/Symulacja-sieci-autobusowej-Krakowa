@@ -102,6 +102,8 @@ uv run --frozen python tools/reproduce_final.py --phase report --output data/pro
 
 Tryb `verify` sprawdza sumy kontrolne plików projektu i obu katalogów danych. Tryb `report` po weryfikacji odtwarza tabele i wykresy z zapisanych przebiegów w kopii roboczej. Wybierz nowy katalog wyjściowy poza katalogami wejść, kodu i dokumentacji. Wynik zawiera `docs/`, `reproduction.log` i `report-manifest.json`. Do utworzenia kopii roboczej potrzeba dodatkowego miejsca o rozmiarze zbliżonym do obu katalogów danych razem. Wersje tabel i wykresów są w [indeksie publikacji](docs/benchmarks/final-v1/publication-index.json).
 
+Osobne [kontrole propagacji i wrażliwości rankingu](docs/results/kontrole-test.md) wymagają ponownego uruchomienia symulacji na zamrożonym modelu. Polecenia podano w opisie tych kontroli.
+
 Ponowne obliczenia opisują instrukcje [kalibracji i oceny](docs/model/README.md#kalibracja-wybór-i-ocena) oraz [eksperymentów](docs/model/eksperymenty.md).
 
 #### Archiwum robocze dla zespołu

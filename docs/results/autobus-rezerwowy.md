@@ -2,7 +2,7 @@
 
 Gdy jeden autobus jest dostępny na pętli, dyspozytor może wysłać go na najbardziej opóźnioną linię lub w największą przewidywaną lukę. Sprawdziliśmy, czy ten wybór oraz szybkość reakcji zmieniają ofertę dla osób czekających na Os. Podwawelskim 01.
 
-Po dodaniu pięciu minut jazdy na Muzeum Narodowe -> Jubilat dla odjazdów 16:30-17:00 o 17:00 wybieraliśmy spośród 124, 300 i 708. Obie reguły korzystały z rozkładu i znanych w tej chwili zdarzeń. Porównaliśmy czasy reakcji 2, 5 i 10 min w dziesięciu zwykłych dobach TEST, po 30 sparowanych przebiegów na dzień. Kontrolą było to samo zakłócenie bez wysłania rezerwy.
+Na odcinku Muzeum Narodowe -> Jubilat wprowadziliśmy utrudnienie o sile 5 min dla planowych odjazdów od 16:30 do chwili przed 17:00. O 17:00 gotowy autobus z kierowcą mógł obsłużyć linię 124, 300 lub 708. Obie reguły korzystały z rozkładu i znanych w tej chwili zdarzeń. Porównaliśmy czasy reakcji 2, 5 i 10 min w dziesięciu zwykłych dobach TEST, po 30 sparowanych przebiegów na dzień. Kontrolą było to samo zakłócenie bez wysłania rezerwy.
 
 ![Wpływ reguły i czasu reakcji](../figures/final-v1/reserve-bus.png)
 
